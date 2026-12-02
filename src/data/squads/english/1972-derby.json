@@ -1,0 +1,366 @@
+{
+  "id": "1972-derby",
+  "year": 1972,
+  "club": "Derby County",
+  "shortName": "DER",
+  "title": {
+    "pt": "First Division 1972",
+    "en": "First Division 1972",
+    "es": "First Division 1972"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1B1B1B"
+  },
+  "curiosity": {
+    "pt": "O Derby County de Brian Clough e Peter Taylor conquistou seu primeiro título de liga em 1971-72, garantindo-o enquanto estavam de férias, com os rivais tropeçando na noite final.",
+    "en": "Brian Clough and Peter Taylor's Derby County won their first-ever league title in 1971-72, clinching it while on holiday as rivals slipped up on the final night.",
+    "es": "El Derby County de Brian Clough y Peter Taylor conquistó su primer título de liga en 1971-72, asegurándolo mientras estaban de vacaciones, con los rivales tropezando en la noche final."
+  },
+  "players": [
+    {
+      "name": "Colin Boulton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present goalkeeper who played every game of the title campaign"
+      }
+    },
+    {
+      "name": "Graham Moseley",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve goalkeeper in the championship squad"
+      }
+    },
+    {
+      "name": "Ron Webster",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loyal one-club right-back and unsung mainstay of the title side"
+      }
+    },
+    {
+      "name": "John Robson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable young left-back of the championship defence"
+      }
+    },
+    {
+      "name": "Roy McFarland",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-half and the cornerstone of Clough's defence"
+      }
+    },
+    {
+      "name": "Colin Todd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cool, quick England defender and McFarland's brilliant partner"
+      }
+    },
+    {
+      "name": "Peter Daniel",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile reserve defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Tony Bailey",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad defender offering depth in the title-winning year"
+      }
+    },
+    {
+      "name": "Alan Durban",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-working Welsh international inside-forward and goal threat"
+      }
+    },
+    {
+      "name": "Archie Gemmill",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dynamic Scottish midfield dynamo and the side's tireless engine"
+      }
+    },
+    {
+      "name": "John McGovern",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Clough's trusted midfield organiser who followed him to Forest glory"
+      }
+    },
+    {
+      "name": "Terry Hennessey",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Welsh captain and versatile midfield anchor when fit"
+      }
+    },
+    {
+      "name": "Alan Hinton",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Gladys', a left-winger with a wicked cross and a fearsome shot"
+      }
+    },
+    {
+      "name": "Kevin Hector",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "'The King', prolific forward and Derby's record goalscorer"
+      }
+    },
+    {
+      "name": "John O'Hare",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "intelligent Scottish centre-forward, a Clough favourite for his hold-up play"
+      }
+    },
+    {
+      "name": "Frank Wignall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced reserve striker offering attacking depth"
+      }
+    },
+    {
+      "name": "Jim Walker",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fringe attacking midfielder in the championship squad"
+      }
+    },
+    {
+      "name": "Steve Powell",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage utility player who made his mark in the title run-in"
+      }
+    },
+    {
+      "name": "Tony Parry",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad midfielder providing cover in central areas"
+      }
+    },
+    {
+      "name": "Jim Webster",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve wide man in Clough's championship squad"
+      }
+    },
+    {
+      "name": "Roger Davies",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall young striker who would shine in Derby's 1975 title side"
+      }
+    },
+    {
+      "name": "Barry Butlin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve forward on the books in the championship season"
+      }
+    }
+  ]
+}

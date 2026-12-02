@@ -1,0 +1,275 @@
+{
+  "id": "1994-brazil",
+  "year": 1994,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeões Mundiais de 1994",
+    "en": "1994 World Champions",
+    "es": "Campeones Mundiales de 1994"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "curiosity": {
+    "pt": "Nos Estados Unidos, o Brasil de Parreira encerrou um jejum de 24 anos e conquistou seu quarto título na primeira final decidida nos pênaltis, com a dupla Romário-Bebeto no ataque e a segurança de Taffarel diante da Itália.",
+    "en": "In the United States, Parreira's Brazil ended a 24-year drought and claimed their fourth title in the first final decided on penalties, with the Romário-Bebeto duo up front and Taffarel's safe hands against Italy.",
+    "es": "En los Estados Unidos, el Brasil de Parreira puso fin a una sequía de 24 años y conquistó su cuarto título en la primera final decidida en los penaltis, con la dupla Romário-Bebeto en el ataque y la seguridad de Taffarel ante Italia."
+  },
+  "players": [
+    {
+      "name": "Taffarel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved Massaro's penalty in the Pasadena shootout and watched Baggio blaze the title-deciding kick over the bar."
+      }
+    },
+    {
+      "name": "Zetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gilmar Rinaldi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Full-back named to the Team of the Tournament, he went off injured in the 21st minute of the final and made way for Cafu."
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A substitute who came on early in the final for the injured Jorginho; the start of a journey that would take him to three consecutive finals."
+      }
+    },
+    {
+      "name": "Aldair",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The technical pillar of the tournament's least-breached defence and the side's ball-playing anchor on the way to the fourth title."
+      }
+    },
+    {
+      "name": "Márcio Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Named to the Team of the Tournament; his penalty in the final was saved by Pagliuca, but the fourth title came all the same."
+      }
+    },
+    {
+      "name": "Ricardo Rocha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A veteran centre-back, he was injured in the opening match and became a leader from the bench during the title run."
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Branco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Took over at full-back in the knockout rounds and scored the historic free-kick that knocked the Netherlands out in the quarter-finals."
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Started at left-back until his sending-off for the elbow on Tab Ramos in the round of 16, which ended his World Cup."
+      }
+    },
+    {
+      "name": "Dunga",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The symbol of the pragmatic era, he made the Team of the Tournament and lifted the fourth-title trophy as captain."
+      }
+    },
+    {
+      "name": "Mauro Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Dunga's partner in the defensive-midfield pairing that shielded the tournament's least-breached defence."
+      }
+    },
+    {
+      "name": "Mazinho",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A utility man who inherited Raí's place in the knockout rounds and joined Bebeto in the famous baby-rocking celebration."
+      }
+    },
+    {
+      "name": "Raí",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and number 10 in the group stage, the PSG star lost his place to Mazinho in the knockout rounds of the title run."
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "A creative workhorse in midfield, a starter throughout the entire title-winning campaign."
+      }
+    },
+    {
+      "name": "Paulo Sérgio",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A quick winger from Bayer Leverkusen, an attacking option off the bench during the title run."
+      }
+    },
+    {
+      "name": "Bebeto",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Romário's perfect partner in the title run: 3 goals at the World Cup, including the one that knocked out the Netherlands, immortalised by the baby-rocking celebration."
+      }
+    },
+    {
+      "name": "Romário",
+      "pos": [
+        "CA"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The little magician of the fourth title: 5 goals, the Golden Ball, and FIFA World Player of the Year in 1994."
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "A veteran of two World Cups, a pace option coming off the bench during the title run."
+      }
+    },
+    {
+      "name": "Viola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Came on in extra time in the final and tormented the Italian defence right up to the penalties."
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "At 17, the Ronaldinho of that era watched the title win from the bench before becoming the Phenomenon."
+      }
+    }
+  ]
+}

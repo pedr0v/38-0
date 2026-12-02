@@ -1,0 +1,241 @@
+{
+  "id": "2019-leyton-orient",
+  "year": 2019,
+  "club": "Leyton Orient",
+  "shortName": "LEY",
+  "title": {
+    "pt": "National League 2019",
+    "en": "National League 2019",
+    "es": "National League 2019"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D40000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Orient garantiu o título na rodada final sob o comando de Justin Edinburgh, que tragicamente faleceu poucas semanas após selar o retorno do clube à EFL.",
+    "en": "Orient clinched the title on the final day under Justin Edinburgh, who tragically died just weeks after sealing the club's return to the EFL.",
+    "es": "El Orient aseguró el título en la última jornada bajo el mando de Justin Edinburgh, quien trágicamente falleció pocas semanas después de sellar el regreso del club a la EFL."
+  },
+  "players": [
+    {
+      "name": "Dean Brill",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper and squad leader"
+      }
+    },
+    {
+      "name": "Josh Coulson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club captain marshalling the back line"
+      }
+    },
+    {
+      "name": "Marvin Ekpiteta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical centre-back who later moved up the leagues"
+      }
+    },
+    {
+      "name": "Dan Happe",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy product solid in defence"
+      }
+    },
+    {
+      "name": "Joe Widdowson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back with good delivery"
+      }
+    },
+    {
+      "name": "Jobi McAnuff",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran captain and former Championship winger leading by example"
+      }
+    },
+    {
+      "name": "Craig Clay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield enforcer breaking up play"
+      }
+    },
+    {
+      "name": "Jamie Turley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable defensive cover"
+      }
+    },
+    {
+      "name": "James Brophy",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct winger stretching defences"
+      }
+    },
+    {
+      "name": "Macauley Bonne",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "top scorer and talisman of the title-winning side"
+      }
+    },
+    {
+      "name": "Josh Koroma",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "exciting young forward who earned a Championship move"
+      }
+    },
+    {
+      "name": "Matt Harrold",
+      "pos": [
+        "CA"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced target man off the bench"
+      }
+    },
+    {
+      "name": "George Elokobi",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful veteran defender adding steel"
+      }
+    },
+    {
+      "name": "Charlie Grainger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 54,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "back-up goalkeeper"
+      }
+    }
+  ]
+}

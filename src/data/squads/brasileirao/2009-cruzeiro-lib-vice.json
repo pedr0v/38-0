@@ -1,0 +1,340 @@
+{
+  "id": "2009-cruzeiro-lib-vice",
+  "year": 2009,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Vice da Libertadores 2009",
+    "en": "Libertadores 2009 runners-up",
+    "es": "Subcampeón de la Libertadores 2009"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Universidad de Chile, São Paulo e Grêmio caíram em sequência diante do Cruzeiro de Adílson Batista, que segurou o 0 a 0 em La Plata com o goleiro Fábio eleito o melhor em campo. No Mineirão, Henrique abriu o placar no começo do segundo tempo com um chute de fora da área, mas o Estudiantes de Verón virou para 2 a 1 com gols de Gastón Fernández e Boselli e ficou com o título.",
+    "en": "Universidad de Chile, São Paulo and Grêmio fell in succession to Adílson Batista's Cruzeiro, who then held Estudiantes 0-0 in La Plata, where goalkeeper Fábio was named man of the match. At the Mineirão, Henrique put them ahead early in the second half with a shot from outside the box, but Juan Sebastián Verón's Estudiantes hit back through Gastón Fernández and Mauro Boselli to win 2-1 and take the title.",
+    "es": "Universidad de Chile, São Paulo y Grêmio cayeron en fila ante el Cruzeiro de Adílson Batista, que sostuvo el 0 a 0 en La Plata con el arquero Fábio elegido figura del partido. En el Mineirão, Henrique abrió el marcador al comienzo del segundo tiempo con un remate desde fuera del área, pero el Estudiantes de Verón lo dio vuelta 2 a 1 con goles de Gastón Fernández y Boselli y se quedó con el título."
+  },
+  "players": [
+    {
+      "name": "Fábio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão, foi eleito o melhor em campo no 0 a 0 de La Plata"
+      }
+    },
+    {
+      "name": "Andrey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jonathan",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jancarlos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Leonardo Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 1 sobre o São Paulo na ida das quartas de final"
+      }
+    },
+    {
+      "name": "Thiago Heleno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular no jogo de volta da final, no Mineirão"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular no 0 a 0 de La Plata, na ida da final"
+      }
+    },
+    {
+      "name": "Gérson Magrão",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Estreou na Libertadores em março de 2009 e foi titular nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Athirson",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Contratado em abril de 2009, entrou no segundo tempo do jogo de volta"
+      }
+    },
+    {
+      "name": "Marquinhos Paraná",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou na vitória por 2 a 1 sobre a Universidad de Chile, em Santiago"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Abriu o placar no Mineirão com um chute de fora da área no jogo de volta da final"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Elicarlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Estreou em competições continentais na Libertadores de 2009"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o terceiro gol do 3 a 1 sobre o Grêmio na ida da semifinal"
+      }
+    },
+    {
+      "name": "Ramires",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Disputou a final já negociado com o Benfica, que o contratou em maio de 2009"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Grêmio na ida da semifinal"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Subiu ao profissional em 2009 depois de ser artilheiro da Copa São Paulo de Juniores"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez dois gols no 3 a 0 sobre o Estudiantes na fase de grupos e marcou contra o São Paulo"
+      }
+    },
+    {
+      "name": "Wellington Paulista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez 5 gols no torneio, três deles na semifinal contra o Grêmio"
+      }
+    },
+    {
+      "name": "Thiago Ribeiro",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol da vitória sobre o Universitario em Sucre, na fase de grupos"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 1 sobre o São Paulo na ida das quartas de final"
+      }
+    }
+  ]
+}

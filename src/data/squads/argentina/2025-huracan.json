@@ -1,0 +1,256 @@
+{
+  "id": "2025-huracan",
+  "year": 2025,
+  "club": "Huracán",
+  "shortName": "HUR",
+  "title": {
+    "pt": "Vice do Campeonato Argentino Apertura 2025",
+    "en": "Argentine Primera División Apertura 2025 runners-up",
+    "es": "Subcampeón del Campeonato Argentino Apertura 2025"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#e2231a"
+  },
+  "curiosity": {
+    "pt": "O Huracán buscava no Apertura 2025 o primeiro título do campeonato desde 1973 e ficou a um gol dele: perdeu a final para o Platense por 1 a 0, em 1º de junho, em Santiago del Estero. Quarto da sua zona, o time de Frank Darío Kudelka tinha passado pelo Deportivo Riestra por 3 a 2, pelo Rosario Central por 1 a 0 fora de casa e pelo Independiente nos pênaltis, por 6 a 5, depois de um 0 a 0. Na Copa Sul-Americana, caiu nas oitavas para o Once Caldas.",
+    "en": "Huracán went into the 2025 Apertura final chasing a first league title since 1973 and lost it by a single goal, 1-0 to Platense on 1 June in Santiago del Estero. Fourth in their zone, Frank Darío Kudelka's side had beaten Deportivo Riestra 3-2, Rosario Central 1-0 away and Independiente 6-5 on penalties after a goalless draw. In the Copa Sudamericana they went out to Once Caldas in the round of 16.",
+    "es": "Huracán buscaba en el Apertura 2025 su primer título de campeonato desde 1973 y se quedó a un gol: perdió la final con Platense por 1 a 0, el 1 de junio en Santiago del Estero. Cuarto de su zona, el equipo de Frank Darío Kudelka había dejado en el camino a Deportivo Riestra por 3 a 2, a Rosario Central por 1 a 0 de visitante y a Independiente por penales, 6 a 5, tras un 0 a 0. Su Copa Sudamericana terminó en octavos, ante Once Caldas."
+  },
+  "players": [
+    {
+      "name": "Hernán Galíndez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Goitea",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonel Pérez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabio Pereyra",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matías Tissera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leonardo Gil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Ábila",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Walter Mazzantti",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Urzi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Cabral",
+      "pos": [
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Alanís",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matko Miljevic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro Lezcano",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emmanuel Ojeda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Franco Watson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Zabala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Víctor Cantillo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tomás Guidara",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Ibáñez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Sequeira",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hernán de la Fuente",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Pellegrino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eric Ramírez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

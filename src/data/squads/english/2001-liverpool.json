@@ -1,0 +1,362 @@
+{
+  "id": "2001-liverpool",
+  "year": 2001,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Tríplice Coroa de Copas 2001",
+    "en": "Cup Treble 2001",
+    "es": "Triplete de Copas 2001"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Gerard Houllier conquistou uma tríplice coroa de copas sem precedentes em 2001, erguendo a FA Cup, a League Cup e a Copa da UEFA em uma única temporada dramática.",
+    "en": "Gerard Houllier's Liverpool won an unprecedented cup treble in 2001, lifting the FA Cup, League Cup and UEFA Cup in a single dramatic season.",
+    "es": "El Liverpool de Gerard Houllier conquistó un triplete de copas sin precedentes en 2001, levantando la FA Cup, la League Cup y la Copa de la UEFA en una sola temporada dramática."
+  },
+  "players": [
+    {
+      "name": "Sander Westerveld",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dutch goalkeeper who saved the decisive League Cup final penalty"
+      }
+    },
+    {
+      "name": "Chris Kirkland",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "highly-rated young English goalkeeper providing back-up"
+      }
+    },
+    {
+      "name": "Markus Babbel",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy Germany defender who scored in the UEFA Cup final on a superb debut season"
+      }
+    },
+    {
+      "name": "Stephane Henchoz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uncompromising Swiss centre-back at the heart of the treble defence"
+      }
+    },
+    {
+      "name": "Sami Hyypia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "imperious Finnish centre-half and the rock of the back line"
+      }
+    },
+    {
+      "name": "Jamie Carragher",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile local hero who filled in across the defence during the treble"
+      }
+    },
+    {
+      "name": "Stig Inge Bjornebye",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Norway left-back offering experienced cover out wide"
+      }
+    },
+    {
+      "name": "Gregory Vignal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French full-back providing depth on the left"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "emerging local prodigy whose driving displays announced a future captain"
+      }
+    },
+    {
+      "name": "Dietmar Hamann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "disciplined German anchorman who shielded the back four all season"
+      }
+    },
+    {
+      "name": "Gary McAllister",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "veteran Scot whose inspired run-in and last-gasp free-kick lit up the treble"
+      }
+    },
+    {
+      "name": "Danny Murphy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "creative midfielder with a knack for vital goals during the run"
+      }
+    },
+    {
+      "name": "Jamie Redknapp",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England midfielder and former captain hampered by injury that season"
+      }
+    },
+    {
+      "name": "Patrik Berger",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech wide man with a ferocious left-foot shot"
+      }
+    },
+    {
+      "name": "Vladimir Smicer",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech attacker offering creativity and goals from wide areas"
+      }
+    },
+    {
+      "name": "Nicky Barmby",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England forward who crossed Stanley Park and chipped in with goals"
+      }
+    },
+    {
+      "name": "Michael Owen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "lightning England striker whose two late goals won the FA Cup final almost single-handedly"
+      }
+    },
+    {
+      "name": "Robbie Fowler",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'God' to the Kop, a natural finisher who scored in the League Cup final"
+      }
+    },
+    {
+      "name": "Emile Heskey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful England striker whose hold-up play and goals stretched defences"
+      }
+    },
+    {
+      "name": "Jari Litmanen",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted Finnish playmaker whose touch added class when fit"
+      }
+    },
+    {
+      "name": "Igor Biscan",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tall Croatian signing providing midfield and defensive cover"
+      }
+    },
+    {
+      "name": "Christian Ziege",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking Germany wing-back with a fine delivery from the left"
+      }
+    }
+  ]
+}

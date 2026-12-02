@@ -1,0 +1,279 @@
+{
+  "id": "1985-america-de-cali-lib",
+  "year": 1985,
+  "club": "América de Cali",
+  "shortName": "AME",
+  "title": {
+    "pt": "Libertadores 1985",
+    "en": "Libertadores 1985",
+    "es": "Libertadores 1985"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#D2001C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Foi o primeiro de três vices seguidos do América de Cali na Libertadores (1985-86-87); em 1985 a final contra o Argentinos Juniors terminou empatada e foi decidida nos pênaltis (5-4) num terceiro jogo de desempate em Assunção.",
+    "en": "It was the first of América de Cali's three straight Libertadores runner-up finishes (1985-86-87); the 1985 final against Argentinos Juniors finished level and was decided on penalties (5-4) in a third playoff match in Asunción.",
+    "es": "Fue el primero de los tres subcampeonatos seguidos del América de Cali en la Libertadores (1985-86-87); la final de 1985 ante Argentinos Juniors terminó igualada y se definió por penales (5-4) en un tercer partido de desempate en Asunción."
+  },
+  "players": [
+    {
+      "name": "Julio César Falcioni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Hugo Valencia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Porras",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gonzalo Soto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Henry Viáfara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gabriel Chaparro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Pedro Sarmiento",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gerardo González Aquino",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Penagós",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Álex Escobar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Hernán Darío Herrera",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Roberto Cabañas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ricardo Gareca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Willington Ortiz",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Anthony de Ávila",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Manuel Battaglia",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Armando Dely Valdés",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

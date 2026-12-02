@@ -1,0 +1,294 @@
+{
+  "id": "2022-inter-milan",
+  "year": 2022,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice da Serie A 2022",
+    "en": "Serie A 2022 runners-up",
+    "es": "Subcampeón de la Serie A 2022"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Simone Inzaghi, a então campeã fez 84 gols, mais do que qualquer outro time do campeonato, e mesmo assim ficou dois pontos atrás do Milan, com 84. A Inter levou duas taças, ambas em finais contra a Juventus: a Supercopa da Itália, por 2 a 1 com gol de Alexis Sánchez aos 121 minutos, e a Copa da Itália, por 4 a 2. Lautaro Martínez marcou 21 gols na liga.",
+    "en": "In Simone Inzaghi's first season, the defending champions scored 84 goals, more than any other team in the league, and still finished two points behind Milan, on 84. Inter won two trophies, both in finals against Juventus: the Supercoppa Italiana, 2-1 with an Alexis Sánchez goal in the 121st minute, and the Coppa Italia, 4-2. Lautaro Martínez scored 21 league goals.",
+    "es": "En la primera temporada de Simone Inzaghi, el entonces campeón hizo 84 goles, más que cualquier otro equipo de la liga, y aun así quedó a dos puntos del Milan, con 84. El Inter ganó dos trofeos, ambos en finales contra la Juventus: la Supercopa de Italia, por 2 a 1 con gol de Alexis Sánchez a los 121 minutos, y la Copa Italia, por 4 a 2. Lautaro Martínez marcó 21 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Samir Handanović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ionuț Radu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Denzel Dumfries",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefan de Vrij",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Ranocchia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Robin Gosens",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Dimarco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danilo D'Ambrosio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Darmian",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milan Škriniar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mattia Zanotti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Gagliardini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matías Vecino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ivan Perišić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hakan Çalhanoğlu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolò Barella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Brozović",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edin Džeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joaquín Correa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felipe Caicedo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefano Sensi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martín Satriano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "2020-vila-nova-c",
+  "year": 2020,
+  "club": "Vila Nova",
+  "shortName": "VIL",
+  "title": {
+    "pt": "Série C 2020",
+    "en": "Série C 2020",
+    "es": "Série C 2020"
+  },
+  "titleType": "seriec",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E2001A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Tigrão se tornou tricampeão da Série C em 2020 e devolveu o clube goiano à Série B do Brasileirão.",
+    "en": "Tigrão became a three-time Série C champion in 2020 and brought the Goiás club back to the Série B of the Brasileirão.",
+    "es": "El Tigrão se convirtió en tricampeón de la Série C en 2020 y devolvió al club goiano a la Série B del Brasileirão."
+  },
+  "players": [
+    {
+      "name": "Georgemy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Cleriston",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "John Lennon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Celsinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Rafael Donato",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Adalberto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Saimon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Willian Formiga",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Mário Henrique",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Pablo Roberto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Pedro Bambu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Alan Mineiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Emanuel Biancucchi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Kallyl",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Maurinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Rodrigo Alves",
+      "pos": [
+        "PE"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gilsinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Henan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Rafhael Lucas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Pedro Júnior",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

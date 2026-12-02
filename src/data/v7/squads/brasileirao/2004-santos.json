@@ -1,0 +1,406 @@
+{
+  "id": "2004-santos",
+  "year": 2004,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Brasileirão 2004",
+    "en": "Brasileirão 2004",
+    "es": "Brasileirão 2004"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Mesmo perdendo Diego e Renato no meio do ano e com Robinho vivendo o drama do sequestro da mãe, o Peixe de Luxemburgo confirmou o bicampeonato na última rodada contra o Vasco.",
+    "en": "Even after losing Diego and Renato mid-year and with Robinho living through the drama of his mother's kidnapping, Luxemburgo's Peixe confirmed back-to-back titles on the final matchday against Vasco.",
+    "es": "Incluso perdiendo a Diego y Renato a mitad de año y con Robinho viviendo el drama del secuestro de su madre, el Peixe de Luxemburgo confirmó el bicampeonato en la última jornada contra Vasco."
+  },
+  "players": [
+    {
+      "name": "Mauro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Assumiu o gol na reta final e segurou o título na última rodada"
+      }
+    },
+    {
+      "name": "Júlio Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva confiável que depois defenderia a Roma"
+      }
+    },
+    {
+      "name": "Flávio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Titular da lateral direita no jogo do título contra o Vasco"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala de rodízio na campanha do bicampeonato"
+      }
+    },
+    {
+      "name": "Ávalos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro paraguaio de entrega total, titular na decisão"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Firmeza na zaga do time campeão na última rodada"
+      }
+    },
+    {
+      "name": "André Luís",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Experiência no rodízio da defesa bicampeã"
+      }
+    },
+    {
+      "name": "Domingos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem zagueiro do elenco que conquistou o bi"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Arraso pela esquerda, ídolo do bicampeonato santista"
+      }
+    },
+    {
+      "name": "Márcio Careca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cobertura da lateral esquerda no elenco campeão"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante de marcação do time-base do bi"
+      }
+    },
+    {
+      "name": "Preto Casagrande",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Guerreiro do meio-campo, titular na decisão contra o Vasco"
+      }
+    },
+    {
+      "name": "Zé Elias",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ex-Inter de Milão, experiência europeia no rodízio"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Peça-chave do início da campanha antes de partir para o Sevilla"
+      }
+    },
+    {
+      "name": "Elano",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Menino da Vila que chegou à Seleção em 2004 puxando o time pela direita"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Formou trio inesquecível com Robinho e Deivid no Brasileirão 2004"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brilhou no primeiro turno antes da transferência para o Porto"
+      }
+    },
+    {
+      "name": "Robinho",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 2004 com 22 gols, superou o sequestro da mãe e decidiu o bi"
+      }
+    },
+    {
+      "name": "Deivid",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "22 gols na campanha, dividiu a artilharia do Peixe com Robinho"
+      }
+    },
+    {
+      "name": "Basílio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante reserva do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Narciso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Símbolo de superação encerrando o ciclo vitorioso na Vila"
+      }
+    },
+    {
+      "name": "Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro de reposição na campanha do bi"
+      }
+    },
+    {
+      "name": "Bóvio",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Defensor versátil do banco no elenco bicampeão"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Remanescente do título de 2002 no grupo do bi"
+      }
+    },
+    {
+      "name": "Robgol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Veterano de área como opção no ataque santista"
+      }
+    }
+  ]
+}

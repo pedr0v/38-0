@@ -1,0 +1,284 @@
+{
+  "id": "2009-inter-milan",
+  "year": 2009,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Serie A 2009",
+    "en": "Serie A 2009",
+    "es": "Serie A 2009"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Na estreia de José Mourinho, a Inter ganhou a Supercopa da Itália nos pênaltis contra a Roma e trocou o 4-3-3 inicial pelo 4-3-1-2, com Dejan Stanković atrás de Zlatan Ibrahimović. O quarto título seguido foi garantido em 16 de maio de 2009, com a derrota do Milan para a Udinese, e o time fechou com 84 pontos, dez à frente de Juventus e Milan. Ibrahimović foi o artilheiro da Serie A com 25 gols.",
+    "en": "In José Mourinho's first season, Inter won the Supercoppa Italiana on penalties against Roma and switched from an early 4-3-3 to a 4-3-1-2, with Dejan Stanković behind Zlatan Ibrahimović. A fourth straight title was confirmed on 16 May 2009 when Milan lost at Udinese, and Inter finished on 84 points, ten clear of Juventus and Milan. Ibrahimović was Serie A's top scorer with 25 goals.",
+    "es": "En el debut de José Mourinho, el Inter ganó la Supercopa de Italia por penales ante la Roma y pasó del 4-3-3 inicial al 4-3-1-2, con Dejan Stanković detrás de Zlatan Ibrahimović. El cuarto título seguido quedó asegurado el 16 de mayo de 2009, con la derrota del Milan ante el Udinese, y el equipo cerró con 84 puntos, diez más que Juventus y Milan. Ibrahimović fue el goleador de la Serie A con 25 tantos."
+  },
+  "players": [
+    {
+      "name": "Francesco Toldo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paolo Orlandoni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Iván Córdoba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Zanetti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Burdisso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Materazzi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nelson Rivas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Walter Samuel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Chivu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Davide Santon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dejan Stanković",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luís Figo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Jiménez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Olivier Dacourt",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Esteban Cambiasso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sulley Muntari",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mancini",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Zlatan Ibrahimović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Cruz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hernán Crespo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Victor Obinna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Balotelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

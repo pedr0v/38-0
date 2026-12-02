@@ -1,0 +1,199 @@
+// @vitest-environment jsdom
+//
+// The two prints of the headline card (buildHeadlineCard in src/share.ts). Every player gets the
+// standard print: 1080×1350 with the site bar at the bottom. A Patrono gets the same sheet at twice
+// the pixels and without the bar. The standard print is pinned call for call: a free or Membro
+// account must keep exactly the card it had before the Patrono print existed.
+import { createHash } from 'node:crypto'
+import { afterEach, describe, expect, it } from 'vitest'
+import {
+  buildHeadlineCard,
+  cardFooterText,
+  HEADLINE_CARD_HEIGHT,
+  HEADLINE_CARD_WIDTH,
+  PATRON_CARD_SCALE,
+  type HeadlineCard,
+  type HeadlineCardPrint,
+} from '../src/share'
+import { LANGS, setLang } from '../src/i18n'
+import { recordHeadlineCardCanvas, type HeadlineCardDraw } from './headline-card-canvas'
+
+const W = HEADLINE_CARD_WIDTH
+const H = HEADLINE_CARD_HEIGHT
+const BAR_HEIGHT = 104
+const MARGIN = 20
+const LINEUP_HEADER = { pt: 'A ESCALAÇÃO', en: 'THE LINEUP', es: 'LA ALINEACIÓN' }
+
+const xi = [
+  ['Peter Shilton', 'Nottingham Forest 1979', 88], ['Glen Johnson', 'Portsmouth 2008', 79], ['Paul McGrath', 'Aston Villa 1993', 86],
+  ['Bobby Moncur', 'Newcastle United 1969', 76], ['Graeme Le Saux', 'Blackburn Rovers 1994', 80], ['Steven Gerrard', 'Liverpool 2001', 84],
+  ['Eberechi Eze', 'Crystal Palace 2025', 82], ['John Barnes', 'Liverpool 1990', 87], ['Leroy Sane', 'Manchester City 2018', 85],
+  ['Jackie Milburn', 'Newcastle United 1955', 84], ['Thierry Henry', 'Arsenal 2000', 91],
+].map(([name, meta, ovr]) => ({ name: name as string, meta: meta as string, ovr: ovr as number }))
+
+// A title run with its short challenge link: the bar of the standard print prints the link.
+const title: HeadlineCard = {
+  brand: '38',
+  stamp: '★ CAMPEÃO ★',
+  headline: 'É CAMPEÃO!',
+  tone: 'good',
+  team: 'TEST XI',
+  comp: 'Premier League',
+  blurb: 'Levantou a taça e entrou pra história.',
+  rec: '29-6-3',
+  pts: '93',
+  gd: '+61',
+  resultIcon: '🏆',
+  resultLabel: 'Campeão',
+  note: 'Bateu Arsenal 2004 na final',
+  highlight: { name: 'Thierry Henry', detail: '31 gols' },
+  xi,
+  linkId: 'x7k2m9p',
+}
+
+// A long season with its retrospective: the tallest card, whose lineup rows the sheet squeezes.
+const retrospective: HeadlineCard = {
+  ...title,
+  stamp: 'EDIÇÃO EXTRA',
+  headline: '2 DE 4 TAÇAS',
+  comp: 'Temporada Brasileira',
+  resultIcon: '2/4',
+  resultLabel: 'Taças',
+  note: undefined,
+  linkId: undefined,
+  dailyTag: undefined,
+  seasonSummaries: [
+    { key: 'league', name: 'Brasileirão', status: 'Campeão', trophy: true, w: 26, d: 8, l: 4, gf: 77, ga: 30 },
+    { key: 'cup', name: 'Copa do Brasil', status: 'Semifinal', trophy: false, w: 6, d: 2, l: 2, gf: 15, ga: 9 },
+    { key: 'continental', name: 'Libertadores', status: 'Campeão', trophy: true, w: 10, d: 1, l: 2, gf: 28, ga: 11 },
+    { key: 'state', name: 'Estadual', status: 'Vice · Final', trophy: false, w: 6, d: 1, l: 1, gf: 14, ga: 6 },
+  ] as HeadlineCard['seasonSummaries'],
+  seasonTrophyLabel: '2/4 taças',
+  seasonNote: 'Convocação da Copa: você treinou Brasil e voltou ao clube.',
+}
+
+interface Drawn {
+  size: { width: number; height: number }
+  draws: HeadlineCardDraw[]
+  texts: string[]
+}
+
+async function draw(card: HeadlineCard, print?: HeadlineCardPrint): Promise<Drawn> {
+  const canvas = recordHeadlineCardCanvas({ draws: true, exportAfterMs: 0 })
+  try {
+    await (print ? buildHeadlineCard(card, print) : buildHeadlineCard(card))
+    return { size: canvas.sizes[0]!, draws: canvas.draws[0]!, texts: canvas.cards[0]! }
+  } finally {
+    canvas.restore()
+  }
+}
+
+const digest = (draws: HeadlineCardDraw[]) => createHash('sha256').update(JSON.stringify(draws)).digest('hex')
+const calls = (drawn: Drawn, method: string) => drawn.draws.filter((call) => call[0] === method)
+const rects = (drawn: Drawn, method: 'fillRect' | 'strokeRect') => calls(drawn, method).map((call) => call[1] as number[])
+const textIndex = (drawn: Drawn, text: string) => drawn.draws.findIndex((call) => call[0] === 'fillText' && call[1][0] === text)
+
+// The lineup: where its last row ends (the rule under the row) and the step between two rows.
+function lineup(drawn: Drawn, header: string) {
+  const rules = drawn.draws.slice(textIndex(drawn, header)).filter((call) => call[0] === 'fillRect' && call[1][3] === 1).map((call) => call[1][1] as number)
+  const rows = [...new Set(rules)]
+  return { rows: rows.length, step: rows[1]! - rows[0]!, bottom: Math.max(...rules) + 2 }
+}
+
+afterEach(() => setLang('pt'))
+
+describe('standard print of the headline card', () => {
+  // The digests are of the card as it was drawn before the Patrono print existed (origin/main at
+  // eac342ec). A change meant for the Patrono print must never move them. A deliberate change of
+  // the card of every player does: then draw the card again and write the new digests here.
+  it.each([
+    ['a title run with its challenge link', title, 15_284, '9f4f00bf0dbb9cde9ad0b12924e6107c41786f23a7cca86bae37df17cfbb9422'],
+    ['a long season with its retrospective', retrospective, 15_300, 'cf9576cb4b90d43b07ab97eea9e078086cad871c60f6ed6b23be6c3ace4b0ca1'],
+  ] as const)('draws %s call for call as before', async (_name, card, count, expected) => {
+    setLang('pt')
+    const standard = await draw(card)
+    expect(standard.size).toEqual({ width: 1080, height: 1350 })
+    expect(standard.draws).toHaveLength(count)
+    expect(digest(standard.draws)).toBe(expected)
+    // Asking for the standard print by name is the same card.
+    expect((await draw(card, { patron: false })).draws).toEqual(standard.draws)
+  })
+
+  it('draws in pixels, with the site bar and the sheet closing above it', async () => {
+    const standard = await draw(title)
+    expect(calls(standard, 'scale')).toEqual([])
+    expect(rects(standard, 'fillRect')).toContainEqual([0, H - BAR_HEIGHT, W, BAR_HEIGHT])
+    expect(rects(standard, 'strokeRect')[0]).toEqual([MARGIN, MARGIN, W - 2 * MARGIN, H - BAR_HEIGHT - 14 - MARGIN])
+    expect(standard.texts.join('')).toContain(cardFooterText(title.linkId))
+  })
+})
+
+describe('Patrono print of the headline card', () => {
+  it('has twice the pixels of the standard print, in the same proportion', async () => {
+    const patron = await draw(title, { patron: true })
+    expect(PATRON_CARD_SCALE).toBe(2)
+    expect(patron.size).toEqual({ width: 2160, height: 2700 })
+    expect(patron.size.width / patron.size.height).toBe(W / H)
+    // The drawing itself is scaled, once, before anything is drawn: nothing is enlarged afterwards.
+    expect(patron.draws[0]!.slice(0, 2)).toEqual(['scale', [2, 2]])
+    expect(calls(patron, 'scale')).toHaveLength(1)
+  })
+
+  it.each(LANGS)('leaves the site bar out and keeps every other text of the card (%s)', async (lang) => {
+    setLang(lang)
+    for (const card of [title, { ...title, linkId: undefined }, { ...title, dailyTag: 'DESAFIO DO DIA #25' }, retrospective]) {
+      const standard = await draw(card)
+      const patron = await draw(card, { patron: true })
+      const bar = [...cardFooterText(card.linkId)]
+      // The standard print draws the bar first, one character at a time.
+      expect(standard.texts.slice(0, bar.length)).toEqual(bar)
+      expect(patron.texts).toEqual(standard.texts.slice(bar.length))
+      expect(patron.texts.join('')).not.toContain(cardFooterText(card.linkId))
+      expect(patron.texts.join('')).not.toMatch(/38ZERO\.COM\.BR|38NIL\.FUN|\/D\//)
+      expect(rects(patron, 'fillRect')).not.toContainEqual([0, H - BAR_HEIGHT, W, BAR_HEIGHT])
+    }
+  })
+
+  it('closes the sheet at the bottom margin and draws everything above the lineup as the standard print', async () => {
+    const standard = await draw(title)
+    const patron = await draw(title, { patron: true })
+    expect(rects(patron, 'strokeRect').slice(0, 2)).toEqual([
+      [MARGIN, MARGIN, W - 2 * MARGIN, H - 2 * MARGIN],
+      [MARGIN + 6, MARGIN + 6, W - 2 * MARGIN - 12, H - 2 * MARGIN - 12],
+    ])
+    // From the masthead down to the lineup header, both prints make the same calls.
+    const body = (drawn: Drawn) => drawn.draws.slice(
+      drawn.draws.findIndex((call) => call[0] === 'strokeRect') + 2,
+      textIndex(drawn, LINEUP_HEADER.pt) + 1,
+    )
+    expect(body(patron).length).toBeGreaterThan(30)
+    expect(body(patron)).toEqual(body(standard))
+  })
+
+  it('gives the height of the bar to the lineup rows, so no empty band takes its place', async () => {
+    const standard = await draw(title)
+    const patron = await draw(title, { patron: true })
+    const standardSheetBottom = H - BAR_HEIGHT - 14
+    const patronSheetBottom = H - MARGIN
+    const before = lineup(standard, LINEUP_HEADER.pt)
+    const after = lineup(patron, LINEUP_HEADER.pt)
+    expect(before).toMatchObject({ rows: 6, step: 40 })
+    expect(after.rows).toBe(6)
+    expect(after.step).toBeGreaterThan(before.step)
+    // The paper left under the lineup is what the standard print leaves, give or take the pixels
+    // six rows cannot share evenly.
+    const emptier = (patronSheetBottom - after.bottom) - (standardSheetBottom - before.bottom)
+    expect(emptier).toBeGreaterThanOrEqual(0)
+    expect(emptier).toBeLessThan(after.rows)
+  })
+
+  it('keeps the lineup of the tallest card inside the sheet', async () => {
+    const standard = await draw(retrospective)
+    const patron = await draw(retrospective, { patron: true })
+    const before = lineup(standard, LINEUP_HEADER.pt)
+    const after = lineup(patron, LINEUP_HEADER.pt)
+    expect(before.step).toBeLessThan(40)
+    expect(after.step).toBeGreaterThanOrEqual(before.step)
+    expect(after.bottom).toBeLessThanOrEqual(H - MARGIN - 16)
+  })
+})

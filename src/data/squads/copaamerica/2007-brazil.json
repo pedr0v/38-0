@@ -1,0 +1,290 @@
+{
+  "id": "copaamerica-2007-brazil",
+  "year": 2007,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeão da Copa América de 2007",
+    "en": "2007 Copa América champions",
+    "es": "Campeón de la Copa América de 2007"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2007.",
+    "en": "This team won the 2007 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2007."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Helton",
+      "no": "1",
+      "club": "Porto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maicon",
+      "no": "2",
+      "club": "Inter Milan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex",
+      "no": "3",
+      "club": "PSV",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan",
+      "no": "4",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mineiro",
+      "no": "5",
+      "club": "Hertha BSC",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gilberto",
+      "no": "6",
+      "club": "Hertha BSC",
+      "pos": [
+        "LE",
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elano",
+      "no": "7",
+      "club": "Shakhtar Donetsk",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gilberto Silva",
+      "no": "8",
+      "club": "Arsenal",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vágner Love",
+      "no": "9",
+      "club": "CSKA Moscow",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego",
+      "no": "10",
+      "club": "Werder Bremen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robinho",
+      "no": "11",
+      "club": "Real Madrid",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Doni",
+      "no": "12",
+      "club": "Roma",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dani Alves",
+      "no": "13",
+      "club": "Sevilla",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alex Silva",
+      "no": "14",
+      "club": "São Paulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Naldo",
+      "no": "15",
+      "club": "Werder Bremen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kléber",
+      "no": "16",
+      "club": "Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josué",
+      "no": "17",
+      "club": "São Paulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Menegazzo",
+      "no": "18",
+      "club": "Bordeaux",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Júlio Baptista",
+      "no": "19",
+      "club": "Arsenal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Anderson",
+      "no": "20",
+      "club": "Porto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Afonso Alves",
+      "no": "21",
+      "club": "Heerenveen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fred",
+      "no": "22",
+      "club": "Lyon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

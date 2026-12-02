@@ -1,0 +1,364 @@
+{
+  "id": "2021-man-city",
+  "year": 2021,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Premier League 2021",
+    "en": "Premier League 2021",
+    "es": "Premier League 2021"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "O City reconquistou o título e chegou à sua primeira final de Champions League, mas caiu por 1 a 0 diante do Chelsea no Porto, sendo privado de uma coroa europeia esquiva.",
+    "en": "City reclaimed the title and reached their first Champions League final, but fell 1-0 to Chelsea in Porto to be denied an elusive European crown.",
+    "es": "El City reconquistó el título y alcanzó su primera final de Champions League, pero cayó por 1 a 0 ante el Chelsea en Oporto, quedándose sin una esquiva corona europea."
+  },
+  "players": [
+    {
+      "name": "Ederson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sweeper-keeper who won the Golden Glove behind a mean defence"
+      }
+    },
+    {
+      "name": "Zack Steffen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "American keeper who featured in cup competitions as backup"
+      }
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Rapid England right-back whose pace underpinned the high line"
+      }
+    },
+    {
+      "name": "Joao Cancelo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Inverted full-back whose passing made him a creative force on both flanks"
+      }
+    },
+    {
+      "name": "Ruben Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Commanding Portuguese signing voted Footballer of the Year for transforming the defence"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reborn England centre-half whose partnership with Dias was the bedrock"
+      }
+    },
+    {
+      "name": "Aymeric Laporte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Classy French defender providing left-sided balance at the back"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutch defender signed to deepen the back line"
+      }
+    },
+    {
+      "name": "Oleksandr Zinchenko",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ukrainian who excelled as a ball-playing left-back"
+      }
+    },
+    {
+      "name": "Benjamin Mendy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking French full-back limited by fitness and form"
+      }
+    },
+    {
+      "name": "Rodri",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Metronomic Spanish anchor who controlled the tempo from deep"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran captain whose leadership steadied the side in big games"
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Reigning Player of the Year whose passing remained without equal"
+      }
+    },
+    {
+      "name": "Ilkay Gundogan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German midfielder who top-scored from deep with a remarkable goal run"
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless Portuguese creator drifting across the front line"
+      }
+    },
+    {
+      "name": "Phil Foden",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Academy gem who blossomed into a match-winner across the front three"
+      }
+    },
+    {
+      "name": "Riyad Mahrez",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial Algerian whose Champions League goals fired the run to Porto"
+      }
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Devastating England winger contributing goals across the campaign"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian forward leading the line and pressing relentlessly"
+      }
+    },
+    {
+      "name": "Sergio Aguero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Club legend who bowed out with a goal in his farewell season"
+      }
+    },
+    {
+      "name": "Ferran Torres",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Spaniard who chipped in with goals from wide and centrally"
+      }
+    },
+    {
+      "name": "Eric Garcia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed young Spanish defender in his final season at the club"
+      }
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "id": "copaamerica-1921-argentina",
+  "year": 1921,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1921",
+    "en": "1921 Copa América champions",
+    "es": "Campeón de la Copa América de 1921"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1921.",
+    "en": "This team won the 1921 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1921."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Florindo Bearzotti",
+      "no": null,
+      "club": "Belgrano (Rosario)",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Calomino",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adolfo Celli",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Chavín",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Dellavalle",
+      "no": null,
+      "club": "Belgrano (C)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Echeverría",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfredo Elli",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vicente González",
+      "no": null,
+      "club": "Gimnasia y Esgrima (Mza)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Libonatti",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Alfredo López",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Kiessel",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Presta",
+      "no": null,
+      "club": "Porteño",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Blas Saruppo",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emilio Solari",
+      "no": null,
+      "club": "Nueva Chicago",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabino Sosa",
+      "no": null,
+      "club": "Central Córdoba (R)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Américo Tesoriere",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "id": "1979-liverpool",
+  "year": 1979,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "First Division 1979",
+    "en": "First Division 1979",
+    "es": "First Division 1979"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "Os campeões de 1978-79 de Bob Paisley sofreram apenas 16 gols em 42 jogos, um recorde da First Division, e perderam apenas quatro vezes em toda a temporada.",
+    "en": "Bob Paisley's 1978-79 champions conceded just 16 goals in 42 games, a First Division record, and lost only four times all season.",
+    "es": "Los campeones de 1978-79 de Bob Paisley encajaron apenas 16 goles en 42 partidos, un récord de la First Division, y perdieron solo cuatro veces en toda la temporada."
+  },
+  "players": [
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England keeper who kept 28 clean sheets in the record-breaking defence"
+      }
+    },
+    {
+      "name": "Steve Ogrizovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall reserve goalkeeper understudying Ray Clemence"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ever-present England right-back and Mr Reliable of the era"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-half who marshalled the meanest defence in the land"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ball-playing Scottish defender of immense composure in his first title year"
+      }
+    },
+    {
+      "name": "Emlyn Hughes",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "veteran England captain leading the record-conceding back line"
+      }
+    },
+    {
+      "name": "Alan Kennedy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "marauding left-back signed to power forward down the flank"
+      }
+    },
+    {
+      "name": "Joey Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh left-back providing cover in the title-winning squad"
+      }
+    },
+    {
+      "name": "Graeme Souness",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "imperious Scottish midfield general who dominated the centre of the park"
+      }
+    },
+    {
+      "name": "Terry McDermott",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "PFA and FWA Player of the Year in 1980, the engine of the midfield"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful, cultured left-sided midfielder with an eye for goal"
+      }
+    },
+    {
+      "name": "Jimmy Case",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ferocious midfielder with a cannonball shot from the right"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "veteran club legend in the twilight of a record-breaking career"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "King Kenny, the peerless Scottish forward and the team's top scorer and heartbeat"
+      }
+    },
+    {
+      "name": "David Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England striker and Dalglish's mobile partner in attack"
+      }
+    },
+    {
+      "name": "Steve Heighway",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "clever Irish winger still supplying width in his later years"
+      }
+    },
+    {
+      "name": "David Fairclough",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the legendary 'Supersub' whose late goals decided matches"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic young midfielder breaking into the first team"
+      }
+    },
+    {
+      "name": "Colin Irwin",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising centre-back providing depth in the title squad"
+      }
+    },
+    {
+      "name": "Avi Cohen",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Israel international defender, a versatile cover signing at Anfield"
+      }
+    },
+    {
+      "name": "Kevin Sheedy",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed reserve who later starred for Everton and Ireland"
+      }
+    },
+    {
+      "name": "Frank McGarvey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Scottish forward on the books during the record season"
+      }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-1957-argentina",
+  "year": 1957,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1957",
+    "en": "1957 Copa América champions",
+    "es": "Campeón de la Copa América de 1957"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1957.",
+    "en": "This team won the 1957 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1957."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Antonio Valentín Angelillo",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Benegas",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Brookes",
+      "no": null,
+      "club": "Chacarita Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Alberto Castro",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oreste Corbatta",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo Héctor Cruz",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor De Bourgoing",
+      "no": null,
+      "club": "Tigre",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Rodolfo Dellacha",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rogelio Antonio Domínguez",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Giménez",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Hector Guidi",
+      "no": null,
+      "club": "Lanús",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Juárez",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Iñigo",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Mantegari",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Humberto Maschio",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Pizarro",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Roma",
+      "no": null,
+      "club": "Ferro Carril Oeste",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Néstor Raul Rossi",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Sanfilippo",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ángel Schandlein",
+      "no": null,
+      "club": "Gimnasia y Esgrima (LP)",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Omar Sívori",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Vairo",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

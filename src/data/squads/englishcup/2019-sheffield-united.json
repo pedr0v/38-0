@@ -1,0 +1,238 @@
+{
+  "id": "2019-sheffield-united",
+  "year": 2019,
+  "club": "Sheffield United",
+  "shortName": "SHU",
+  "title": {
+    "pt": "Championship 2019 (vice)",
+    "en": "Championship 2019 (vice)",
+    "es": "Championship 2019 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#EE2737",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Os zagueiros que avançavam pelas pontas de Chris Wilder levaram o Sheffield United ao vice-campeonato em 2018-19 e ao acesso à Premier League.",
+    "en": "Chris Wilder's overlapping centre-backs powered Sheffield United to a runners-up finish in 2018-19 and promotion to the Premier League.",
+    "es": "Los centrales que se sumaban al ataque por las bandas de Chris Wilder llevaron al Sheffield United al subcampeonato en 2018-19 y al ascenso a la Premier League."
+  },
+  "players": [
+    {
+      "name": "Dean Henderson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Manchester United loanee and outstanding keeper of the season"
+      }
+    },
+    {
+      "name": "George Baldock",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right wing-back in Wilder's system"
+      }
+    },
+    {
+      "name": "Chris Basham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "overlapping centre-back who defined the style"
+      }
+    },
+    {
+      "name": "Jack O'Connell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing centre-back and defensive cornerstone"
+      }
+    },
+    {
+      "name": "Enda Stevens",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless left wing-back bombing forward"
+      }
+    },
+    {
+      "name": "John Egan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish centre-back completing the back three"
+      }
+    },
+    {
+      "name": "John Fleck",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfield engine of the side"
+      }
+    },
+    {
+      "name": "Oliver Norwood",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deep-lying passer who dictated the rhythm"
+      }
+    },
+    {
+      "name": "Mark Duffy",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "nimble attacking midfielder linking play"
+      }
+    },
+    {
+      "name": "Billy Sharp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "captain and record-scoring striker for the Blades"
+      }
+    },
+    {
+      "name": "David McGoldrick",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever centre-forward linking midfield and attack"
+      }
+    },
+    {
+      "name": "Kieran Dowell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Everton loanee adding craft off the bench"
+      }
+    },
+    {
+      "name": "Scott Hogan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loan striker providing attacking depth"
+      }
+    },
+    {
+      "name": "Kieron Freeman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-back cover on the right side"
+      }
+    }
+  ]
+}

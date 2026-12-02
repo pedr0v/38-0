@@ -1,0 +1,424 @@
+{
+  "id": "2026-spain",
+  "year": 2026,
+  "club": "Spain",
+  "shortName": "ESP",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#C60B1E",
+    "secondary": "#FFC400"
+  },
+  "curiosity": {
+    "pt": "A Espanha de Luis de la Fuente começou com um 0 a 0 diante de Cabo Verde e depois passou por Arábia Saudita, Uruguai, Áustria, Portugal, Bélgica e França, sofrendo um único gol em todo o torneio. Na final, no MetLife Stadium, Ferran Torres marcou na prorrogação o 1 a 0 sobre a Argentina, e Rodri ganhou a Bola de Ouro. Foi campeã pela segunda vez, a primeira desde 2010.",
+    "en": "Luis de la Fuente's Spain opened with a goalless draw against Cape Verde, then beat Saudi Arabia, Uruguay, Austria, Portugal, Belgium and France, conceding just one goal in the whole tournament. In the final at MetLife Stadium, Ferran Torres scored in extra time for a 1-0 win over Argentina, and Rodri took the Golden Ball. Spain were champions for the second time, their first title since 2010.",
+    "es": "La España de Luis de la Fuente debutó con un 0 a 0 ante Cabo Verde y luego venció a Arabia Saudita, Uruguay, Austria, Portugal, Bélgica y Francia, recibiendo un solo gol en todo el torneo. En la final, en el MetLife Stadium, Ferran Torres marcó en la prórroga el 1 a 0 sobre Argentina, y Rodri ganó el Balón de Oro. Fue campeona por segunda vez, la primera desde 2010."
+  },
+  "players": [
+    {
+      "name": "Unai Simón",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular campeão da Euro 2024",
+          "en": "starting goalkeeper, Euro 2024 champion",
+          "es": "portero titular campeón de la Euro 2024"
+        }
+      }
+    },
+    {
+      "name": "David Raya",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do Arsenal, opção segura no gol",
+          "en": "Arsenal goalkeeper, a safe option in goal",
+          "es": "portero del Arsenal, opción segura en la portería"
+        }
+      }
+    },
+    {
+      "name": "Joan García",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem goleiro do Barcelona, terceiro arqueiro da seleção",
+          "en": "young Barcelona goalkeeper, the national team's third keeper",
+          "es": "joven portero del Barcelona, tercer arquero de la selección"
+        }
+      }
+    },
+    {
+      "name": "Pedro Porro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito ofensivo do Tottenham, dono da ponta direita",
+          "en": "attacking Tottenham right-back, owner of the right flank",
+          "es": "lateral derecho ofensivo del Tottenham, dueño de la banda derecha"
+        }
+      }
+    },
+    {
+      "name": "Aymeric Laporte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro canhoto experiente, líder da defesa",
+          "en": "experienced left-footed centre-back, leader of the defence",
+          "es": "central zurdo experimentado, líder de la defensa"
+        }
+      }
+    },
+    {
+      "name": "Pau Cubarsí",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "jovem zagueiro do Barcelona, talento precoce",
+          "en": "young Barcelona centre-back, an early-blooming talent",
+          "es": "joven central del Barcelona, talento precoz"
+        }
+      }
+    },
+    {
+      "name": "Marcos Llorente",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "polivalente do Atlético, joga na lateral e no meio-campo",
+          "en": "versatile Atlético player, covers full-back and midfield",
+          "es": "polivalente del Atlético, juega de lateral y de centrocampista"
+        }
+      }
+    },
+    {
+      "name": "Marc Pubill",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-direito jovem do Atlético, energia e projeção ofensiva",
+          "en": "young Atlético right-back, energy and attacking runs",
+          "es": "joven lateral derecho del Atlético, energía y proyección ofensiva"
+        }
+      }
+    },
+    {
+      "name": "Eric García",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "defensor versátil do Barcelona, joga na zaga e na lateral",
+          "en": "versatile Barcelona defender, plays at centre-back and right-back",
+          "es": "defensor versátil del Barcelona, juega de central y lateral"
+        }
+      }
+    },
+    {
+      "name": "Marc Cucurella",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo do Chelsea, titular da Euro 2024",
+          "en": "Chelsea left-back, Euro 2024 starter",
+          "es": "lateral izquierdo del Chelsea, titular de la Euro 2024"
+        }
+      }
+    },
+    {
+      "name": "Alejandro Grimaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-esquerdo do Bayer Leverkusen, perigoso na bola parada",
+          "en": "Bayer Leverkusen left-back, a set-piece threat",
+          "es": "lateral izquierdo del Bayer Leverkusen, peligroso a balón parado"
+        }
+      }
+    },
+    {
+      "name": "Rodri",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Bola de Ouro de 2024, melhor volante do mundo e cérebro da seleção",
+          "en": "2024 Ballon d'Or winner, the world's best defensive midfielder and the brain of the national team",
+          "es": "Balón de Oro 2024, el mejor mediocampista defensivo del mundo y cerebro de la selección"
+        }
+      }
+    },
+    {
+      "name": "Martín Zubimendi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante do Arsenal, primeiro passe limpo na saída de bola",
+          "en": "Arsenal defensive midfielder, clean first pass to start moves",
+          "es": "mediocampista defensivo del Arsenal, primer pase limpio en la salida"
+        }
+      }
+    },
+    {
+      "name": "Pedri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia-armador do Barcelona, maestro do meio-campo espanhol",
+          "en": "Barcelona playmaker, the maestro of the Spanish midfield",
+          "es": "mediapunta del Barcelona, maestro del mediocampo español"
+        }
+      }
+    },
+    {
+      "name": "Fabián Ruiz",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista do PSG, destaque da conquista europeia",
+          "en": "PSG midfielder, a standout in the European triumph",
+          "es": "mediocampista del PSG, destacado en la conquista europea"
+        }
+      }
+    },
+    {
+      "name": "Mikel Merino",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia box-to-box do Arsenal, forte no jogo aéreo",
+          "en": "Arsenal box-to-box midfielder, strong in the air",
+          "es": "centrocampista box-to-box del Arsenal, fuerte en el juego aéreo"
+        }
+      }
+    },
+    {
+      "name": "Gavi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia intenso do Barcelona, garra e qualidade no meio-campo",
+          "en": "intense Barcelona midfielder, bite and quality in midfield",
+          "es": "centrocampista intenso del Barcelona, garra y calidad en el medio"
+        }
+      }
+    },
+    {
+      "name": "Álex Baena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia criativo do Atlético, exímio na bola parada",
+          "en": "creative Atlético midfielder, excellent at set pieces",
+          "es": "centrocampista creativo del Atlético, especialista a balón parado"
+        }
+      }
+    },
+    {
+      "name": "Lamine Yamal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "fenômeno adolescente do Barcelona, revelação da Euro 2024",
+          "en": "teenage Barcelona phenomenon, breakout star of Euro 2024",
+          "es": "fenómeno adolescente del Barcelona, revelación de la Euro 2024"
+        }
+      }
+    },
+    {
+      "name": "Nico Williams",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta-esquerda explosivo, decisivo na final da Euro 2024",
+          "en": "explosive left winger, decisive in the Euro 2024 final",
+          "es": "extremo izquierdo explosivo, decisivo en la final de la Euro 2024"
+        }
+      }
+    },
+    {
+      "name": "Dani Olmo",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia-atacante do Barcelona, faro de gol entre as linhas",
+          "en": "Barcelona attacking midfielder, a goal threat between the lines",
+          "es": "mediapunta del Barcelona, olfato de gol entre líneas"
+        }
+      }
+    },
+    {
+      "name": "Ferran Torres",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "atacante móvel do Barcelona, joga de centroavante e pela ponta",
+          "en": "mobile Barcelona forward, plays as striker and on the wing",
+          "es": "delantero móvil del Barcelona, juega de delantero centro y por la banda"
+        }
+      }
+    },
+    {
+      "name": "Mikel Oyarzabal",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "autor do gol do título da Eurocopa de 2024",
+          "en": "scorer of the winning goal in the Euro 2024 final",
+          "es": "autor del gol del título de la Eurocopa de 2024"
+        }
+      }
+    },
+    {
+      "name": "Yeremy Pino",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz do Crystal Palace, drible em velocidade",
+          "en": "fast Crystal Palace winger, dribbles at speed",
+          "es": "extremo veloz del Crystal Palace, regate en velocidad"
+        }
+      }
+    },
+    {
+      "name": "Víctor Muñoz",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem ponta do Osasuna, revelação da temporada na La Liga",
+          "en": "young Osasuna winger, a La Liga breakout of the season",
+          "es": "joven extremo del Osasuna, revelación de la temporada en La Liga"
+        }
+      }
+    },
+    {
+      "name": "Borja Iglesias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante do Celta, referência de área e faro de gol",
+          "en": "Celta centre-forward, a box presence with a nose for goal",
+          "es": "delantero centro del Celta, referencia de área y olfato de gol"
+        }
+      }
+    }
+  ]
+}

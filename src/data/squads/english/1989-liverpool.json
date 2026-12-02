@@ -1,0 +1,287 @@
+{
+  "id": "1989-liverpool",
+  "year": 1989,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "FA Cup 1989",
+    "en": "FA Cup 1989",
+    "es": "FA Cup 1989"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool venceu a FA Cup de 1989 contra o Everton na emocionante final disputada semanas após o desastre de Hillsborough, mas perdeu o título da liga para o Arsenal no mais cruel dos desfechos de última hora em Anfield.",
+    "en": "Liverpool won the 1989 FA Cup against Everton in the emotional final played weeks after the Hillsborough disaster, but lost the league title to Arsenal in the cruellest of last-gasp finishes at Anfield.",
+    "es": "El Liverpool ganó la FA Cup de 1989 contra el Everton en la emotiva final disputada semanas después del desastre de Hillsborough, pero perdió el título de la liga ante el Arsenal en el más cruel de los desenlaces de último momento en Anfield."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Eccentric, agile Zimbabwean keeper and a Liverpool institution between the posts"
+      }
+    },
+    {
+      "name": "Mike Hooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Versatile Scot named Footballer of the Year, equally brilliant at full-back or midfield"
+      }
+    },
+    {
+      "name": "Gary Ablett",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Composed home-grown defender who slotted in across the back line"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Imperious, ball-playing captain and the most elegant centre-half of his era"
+      }
+    },
+    {
+      "name": "Gary Gillespie",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Cultured Scottish centre-back, comfortable bringing the ball out"
+      }
+    },
+    {
+      "name": "David Burrows",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Tenacious young left-back pushing for a regular berth"
+      }
+    },
+    {
+      "name": "Steve Staunton",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Versatile young Irishman who could cover the left and centre of defence"
+      }
+    },
+    {
+      "name": "Ronnie Whelan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Tireless Irish midfield engine who captained in Hansen's absence"
+      }
+    },
+    {
+      "name": "Steve McMahon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Combative, driving midfielder who dictated the tempo with bite and quality"
+      }
+    },
+    {
+      "name": "Jan Molby",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dane with a sublime passing range and a thunderbolt of a shot"
+      }
+    },
+    {
+      "name": "Ray Houghton",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Busy, creative Irish wide midfielder who linked the play"
+      }
+    },
+    {
+      "name": "John Barnes",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Mesmerising winger and the star of the show, one of England's finest talents"
+      }
+    },
+    {
+      "name": "Peter Beardsley",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Imaginative, clever forward who knitted attacks together with vision and craft"
+      }
+    },
+    {
+      "name": "John Aldridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Deadly Irish poacher who scored in the FA Cup final before an emotional farewell"
+      }
+    },
+    {
+      "name": "Ian Rush",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Lethal predator back from Juventus, his two extra-time goals won the FA Cup"
+      }
+    },
+    {
+      "name": "Barry Venison",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Reliable, experienced full-back providing cover on the right"
+      }
+    },
+    {
+      "name": "Nigel Spackman",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dependable holding midfielder used to shore up the centre"
+      }
+    },
+    {
+      "name": "Jimmy Carter",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mike Marsh",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Glenn Hysen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Commanding Swedish centre-back signed late in the season"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Legendary player-manager making rare cameos in his final playing days"
+      }
+    }
+  ]
+}

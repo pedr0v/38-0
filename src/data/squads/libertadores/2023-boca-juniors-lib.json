@@ -1,0 +1,429 @@
+{
+  "id": "2023-boca-juniors-lib",
+  "year": 2023,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Libertadores 2023",
+    "en": "Libertadores 2023",
+    "es": "Libertadores 2023"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#003F87",
+    "secondary": "#FFD100"
+  },
+  "curiosity": {
+    "pt": "Boca chegou à final por pênaltis em todos os mata-matas eliminatórios e perdeu o título para o Fluminense por 2 a 1 na prorrogação, no Maracanã.",
+    "en": "Boca reached the final by winning every knockout tie on penalties, then lost the title 2-1 to Fluminense after extra time at the Maracanã.",
+    "es": "Boca llegó a la final ganando todas las eliminatorias por penales y perdió el título 2-1 ante Fluminense en la prórroga, en el Maracaná."
+  },
+  "players": [
+    {
+      "name": "Sergio Romero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Javier García",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Leandro Brey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Luis Advíncula",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcelo Weigandt",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Nicolás Figal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Nicolás Valentini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcos Rojo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Bruno Valdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Facundo Roncaglia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Frank Fabra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcelo Saracchi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Valentín Barco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ezequiel Fernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Guillermo Fernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorman Campuzano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Cristian Medina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Ramírez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Diego González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Vicente Taborda",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Exequiel Zeballos",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Lucas Janson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Norberto Briasco",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Miguel Merentiel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Darío Benedetto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Luca Langoni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

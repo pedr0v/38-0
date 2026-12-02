@@ -1,0 +1,238 @@
+{
+  "id": "2002-new-england-revolution",
+  "year": 2002,
+  "club": "New England Revolution",
+  "shortName": "NER",
+  "title": {
+    "pt": "Vice da MLS 2002",
+    "en": "MLS 2002 runners-up",
+    "es": "Subcampeón de la MLS 2002"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#0a2240",
+    "secondary": "#ce0e2d"
+  },
+  "curiosity": {
+    "pt": "Com mais derrotas que vitórias e apenas 38 pontos, o New England Revolution ainda assim terminou em primeiro no Leste, embalado pelos 23 gols de Taylor Twellman, um a menos que o artilheiro da liga, Carlos Ruiz. Nos playoffs, passou por Chicago Fire e Columbus Crew e chegou à sua primeira MLS Cup, em casa, no Gillette Stadium, diante de 61.316 pessoas. O mesmo Ruiz decidiu para o LA Galaxy com um gol de ouro aos 113 minutos: 1 a 0.",
+    "en": "With more defeats than wins and only 38 points, the New England Revolution still finished top of the East, carried by Taylor Twellman's 23 goals, one fewer than the league's top scorer, Carlos Ruiz. In the playoffs they got past the Chicago Fire and the Columbus Crew to reach their first MLS Cup, at home at Gillette Stadium in front of 61,316 people. Ruiz himself settled it for the LA Galaxy with a golden goal in the 113th minute: 1-0.",
+    "es": "Con más derrotas que victorias y apenas 38 puntos, el New England Revolution igual terminó primero del Este, impulsado por los 23 goles de Taylor Twellman, uno menos que el goleador de la liga, Carlos Ruiz. En los playoffs superó a Chicago Fire y a Columbus Crew y llegó a su primera MLS Cup, en casa, en el Gillette Stadium, ante 61.316 personas. El mismo Ruiz la definió para el LA Galaxy con un gol de oro a los 113 minutos: 1 a 0."
+  },
+  "players": [
+    {
+      "name": "Juergen Sommer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adin Brown",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leo Cullen",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rusty Pierce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Hernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joe Franchino",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daouda Kanté",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Llamosa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nick Downing",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brian Kamler",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jay Heaps",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steve Ralston",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shaker Asad",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jim Rooney",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Braeden Cloutier",
+      "pos": [
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Winston Griffiths",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ian Fuller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Serna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Álex Pineda Chacón",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wolde Harris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Taylor Twellman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

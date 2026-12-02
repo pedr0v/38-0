@@ -1,0 +1,362 @@
+{
+  "id": "1981-aston-villa",
+  "year": 1981,
+  "club": "Aston Villa",
+  "shortName": "AVL",
+  "title": {
+    "pt": "First Division 1981",
+    "en": "First Division 1981",
+    "es": "First Division 1981"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#670E36",
+    "secondary": "#95BFE5"
+  },
+  "curiosity": {
+    "pt": "O Villa de Ron Saunders venceu o título de 1980-81 usando apenas 14 jogadores em toda a temporada, com sete homens disputando todos os jogos da liga.",
+    "en": "Ron Saunders' Villa won the 1980-81 title using only 14 players all season, with seven men playing every single league game.",
+    "es": "El Villa de Ron Saunders ganó el título de 1980-81 usando solo 14 jugadores en toda la temporada, con siete hombres disputando todos los partidos de la liga."
+  },
+  "players": [
+    {
+      "name": "Jimmy Rimmer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ever-present keeper who missed not a single league minute in the title season"
+      }
+    },
+    {
+      "name": "Nigel Spink",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young understudy who would become a Rotterdam hero a year later"
+      }
+    },
+    {
+      "name": "Kenny Swain",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable right-back and converted former forward"
+      }
+    },
+    {
+      "name": "Gary Williams",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile full-back providing cover on either flank"
+      }
+    },
+    {
+      "name": "Ken McNaught",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Commanding Scottish centre-half at the heart of the defence"
+      }
+    },
+    {
+      "name": "Allan Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dominant defender and ever-present rock of the title-winning back line"
+      }
+    },
+    {
+      "name": "Colin Gibson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking left-back with a cultured left foot"
+      }
+    },
+    {
+      "name": "Des Bremner",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless midfield ball-winner who did the unglamorous work"
+      }
+    },
+    {
+      "name": "Dennis Mortimer",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Inspirational captain who led Villa to the championship"
+      }
+    },
+    {
+      "name": "Gordon Cowans",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sid, the gifted playmaker and creative heartbeat of the side"
+      }
+    },
+    {
+      "name": "Tony Morley",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Flying winger whose pace stretched the best defences"
+      }
+    },
+    {
+      "name": "Gary Shaw",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local prodigy who formed a lethal partnership up front"
+      }
+    },
+    {
+      "name": "Peter Withe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Burly target man and the team's leading scorer in the title run"
+      }
+    },
+    {
+      "name": "David Geddis",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Forward who chipped in with vital goals in the final weeks"
+      }
+    },
+    {
+      "name": "Eamonn Deacy",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Pat Heard",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Utility man used sparingly through the campaign"
+      }
+    },
+    {
+      "name": "Terry Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Forward squad option during the title push"
+      }
+    },
+    {
+      "name": "Brendan Ormsby",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young centre-back on the fringes of the first team"
+      }
+    },
+    {
+      "name": "Andy Blair",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve midfielder breaking through at Villa Park"
+      }
+    },
+    {
+      "name": "Mark Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Squad defender used in cup ties"
+      }
+    },
+    {
+      "name": "Ivor Linton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fringe midfielder during the championship year"
+      }
+    },
+    {
+      "name": "Mark Walters",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Exciting young winger emerging from the youth ranks"
+      }
+    }
+  ]
+}

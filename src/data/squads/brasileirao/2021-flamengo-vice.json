@@ -1,0 +1,391 @@
+{
+  "id": "2021-flamengo-vice",
+  "year": 2021,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Vice do Brasileirão 2021",
+    "en": "Brasileirão 2021 Runners-up",
+    "es": "Subcampeón del Brasileirão 2021"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Mesmo com elenco estrelado e Renato Gaúcho na reta final, o Flamengo somou 71 pontos e nunca alcançou o Atlético-MG de 84; semanas depois ainda perdeu a final da Libertadores.",
+    "en": "Even with a star-studded squad and Renato Gaúcho down the stretch, Flamengo tallied 71 points and never caught Atlético-MG's 84; weeks later it also lost the Libertadores final.",
+    "es": "Incluso con plantel estelar y Renato Gaúcho en la recta final, el Flamengo sumó 71 puntos y nunca alcanzó al Atlético-MG de 84; semanas después aún perdió la final de la Libertadores."
+  },
+  "players": [
+    {
+      "name": "Diego Alves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano ainda decisivo nos pênaltis"
+      }
+    },
+    {
+      "name": "Hugo Souza",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Ninho revezando a meta em ano oscilante"
+      }
+    },
+    {
+      "name": "Mauricio Isla",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "chileno experiente na direita do vice duplo de 2021"
+      }
+    },
+    {
+      "name": "Matheuzinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto do Ninho ganhando espaço na lateral"
+      }
+    },
+    {
+      "name": "Rodinei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "de volta do empréstimo ao Inter, opção na direita"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou da Premier League e assumiu a zaga na reta final"
+      }
+    },
+    {
+      "name": "Rodrigo Caio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "temporada minada por lesões no joelho"
+      }
+    },
+    {
+      "name": "Léo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhoto firme no rodízio da zaga rubro-negra"
+      }
+    },
+    {
+      "name": "Gustavo Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "altura e jogo aéreo no elenco do vice"
+      }
+    },
+    {
+      "name": "Filipe Luís",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "leitura de jogo de professor na esquerda"
+      }
+    },
+    {
+      "name": "Renê",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "último ano como opção da esquerda rubro-negra"
+      }
+    },
+    {
+      "name": "Willian Arão",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "regularidade entre a volância e a zaga improvisada"
+      }
+    },
+    {
+      "name": "João Gomes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Ninho mordendo espaço no meio-campo"
+      }
+    },
+    {
+      "name": "Thiago Maia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "retorno gradual após grave lesão no joelho"
+      }
+    },
+    {
+      "name": "Andreas Pereira",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo United, bom Brasileirão marcado pelo lance da final da Libertadores"
+      }
+    },
+    {
+      "name": "Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "seguia sendo a principal fonte de criação do elenco"
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ano de Copa América e protagonismo no vice duplo"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão veterano administrando jogos pelo banco"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e gols grandes mesmo no ano do quase"
+      }
+    },
+    {
+      "name": "Michael",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "melhor fase da carreira antes da venda ao Al-Hilal"
+      }
+    },
+    {
+      "name": "Vitinho",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "temporada participativa com gols e assistências do banco"
+      }
+    },
+    {
+      "name": "Kenedy",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo Chelsea para a reta final de 2021"
+      }
+    },
+    {
+      "name": "Gabigol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gols em série mesmo no ano em que os títulos escaparam"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aproveitava cada minuto na sombra de Gabigol"
+      }
+    }
+  ]
+}

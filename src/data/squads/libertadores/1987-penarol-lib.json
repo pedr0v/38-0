@@ -1,0 +1,294 @@
+{
+  "id": "1987-penarol-lib",
+  "year": 1987,
+  "club": "Peñarol",
+  "shortName": "PEN",
+  "title": {
+    "pt": "Libertadores 1987",
+    "en": "Libertadores 1987",
+    "es": "Libertadores 1987"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FFD200",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Após perder a primeira final por 2 a 0 para o América de Cali, o Peñarol venceu a volta por 2 a 1 e decidiu o título numa terceira partida em Santiago, onde Diego Aguirre marcou aos 120 minutos da prorrogação o gol da quinta Libertadores carbonera.",
+    "en": "After losing the first final 2-0 to América de Cali, Peñarol won the return leg 2-1 and settled the title in a third match in Santiago, where Diego Aguirre scored in the 120th minute of extra time to clinch the club's fifth Libertadores.",
+    "es": "Tras perder la primera final 2-0 ante el América de Cali, Peñarol ganó la revancha 2-1 y definió el título en un tercer partido en Santiago, donde Diego Aguirre marcó al minuto 120 del alargue el gol de la quinta Libertadores carbonera."
+  },
+  "players": [
+    {
+      "name": "Eduardo Pereira",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Óscar Ferro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "José Herrera",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcelo Rotti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Obdulio Trasante",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Alfonso Domínguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Gonçalves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Miguel Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "José Perdomo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Eduardo da Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ricardo Viera",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Daniel Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Sánchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Paz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gustavo Matosas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Diego Aguirre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Cabrera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Villar",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

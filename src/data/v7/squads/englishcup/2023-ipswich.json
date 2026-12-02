@@ -1,0 +1,239 @@
+{
+  "id": "2023-ipswich",
+  "year": 2023,
+  "club": "Ipswich Town",
+  "shortName": "IPS",
+  "title": {
+    "pt": "League One 2023 (vice)",
+    "en": "League One 2023 (vice)",
+    "es": "League One 2023 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Ipswich Town terminou como vice-campeão atrás do Plymouth em 2022-23, iniciando uma ascensão notável de acessos consecutivos da League One até a Premier League sob o comando de Kieran McKenna.",
+    "en": "Ipswich Town finished runners-up to Plymouth in 2022-23, beginning a remarkable back-to-back rise from League One to the Premier League under Kieran McKenna.",
+    "es": "El Ipswich Town terminó como subcampeón por detrás del Plymouth en 2022-23, iniciando un ascenso notable de promociones consecutivas desde la League One hasta la Premier League bajo el mando de Kieran McKenna."
+  },
+  "players": [
+    {
+      "name": "Vaclav Hladky",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Czech keeper and reliable last line of defence"
+      }
+    },
+    {
+      "name": "Janoi Donacien",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back in McKenna's system"
+      }
+    },
+    {
+      "name": "Luke Woolfenden",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy graduate and ball-playing centre-back"
+      }
+    },
+    {
+      "name": "Cameron Burgess",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed Australian defender"
+      }
+    },
+    {
+      "name": "Leif Davis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back who set a third-tier assists record"
+      }
+    },
+    {
+      "name": "Sam Morsy",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and combative midfield anchor"
+      }
+    },
+    {
+      "name": "Massimo Luongo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Australian international in midfield"
+      }
+    },
+    {
+      "name": "Conor Chaplin",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative forward and the team's top scorer"
+      }
+    },
+    {
+      "name": "Wes Burns",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rapid Welsh international winger"
+      }
+    },
+    {
+      "name": "Nathan Broadhead",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clinical attacker who joined mid-season"
+      }
+    },
+    {
+      "name": "Freddie Ladapo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful striker leading the line"
+      }
+    },
+    {
+      "name": "Marcus Harness",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker providing rotation"
+      }
+    },
+    {
+      "name": "Kayden Jackson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey forward used as an impact option"
+      }
+    },
+    {
+      "name": "George Edmundson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensive cover at centre-back"
+      }
+    }
+  ]
+}

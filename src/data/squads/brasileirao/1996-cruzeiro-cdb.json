@@ -1,0 +1,357 @@
+{
+  "id": "1996-cruzeiro-cdb",
+  "year": 1996,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Copa do Brasil 1996",
+    "en": "Copa do Brasil 1996",
+    "es": "Copa do Brasil 1996"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#003DA5",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Comandado por Levir Culpi, o Cruzeiro bateu o Palmeiras na final e levantou a Copa do Brasil de 1996, com Marcelo Ramos artilheiro presente em todos os dez jogos.",
+    "en": "Led by Levir Culpi, Cruzeiro beat Palmeiras in the final and lifted the 1996 Copa do Brasil, with top scorer Marcelo Ramos featuring in all ten matches.",
+    "es": "Dirigido por Levir Culpi, el Cruzeiro venció al Palmeiras en la final y levantó la Copa do Brasil de 1996, con Marcelo Ramos como goleador presente en los diez partidos."
+  },
+  "players": [
+    {
+      "name": "Dida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e estrela, futuro campeão do mundo e ídolo do Milan"
+      }
+    },
+    {
+      "name": "Andem",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão de 1996"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do título"
+      }
+    },
+    {
+      "name": "Marcos Teixeira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do elenco celeste de 1996"
+      }
+    },
+    {
+      "name": "Nonato",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e lateral-esquerdo titular da conquista celeste"
+      }
+    },
+    {
+      "name": "Célio Lúcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro pilar da defesa campeã de 1996"
+      }
+    },
+    {
+      "name": "Gélson Baresi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da dupla de zaga campeã"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio da defesa celeste"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação titular do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio do meio-campo celeste de 1996"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Reginaldo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do meio-campo de 1996"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia e principal nome de criação do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Uéslei",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de rodízio da campanha celeste"
+      }
+    },
+    {
+      "name": "Luís Fernando",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do elenco campeão de 1996"
+      }
+    },
+    {
+      "name": "Marcelo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante artilheiro, único a jogar todas as dez partidas e marcar na final"
+      }
+    },
+    {
+      "name": "Roberto Gaúcho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de rodízio do ataque celeste de 1996"
+      }
+    },
+    {
+      "name": "Cleisson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva remanescente do título de 1993"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do elenco campeão de 1996, homônimo do Animal"
+      }
+    },
+    {
+      "name": "Donizete",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de velocidade do grupo celeste de 1996"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do elenco da Copa do Brasil de 1996"
+      }
+    }
+  ]
+}

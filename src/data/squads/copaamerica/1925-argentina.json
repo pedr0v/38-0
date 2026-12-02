@@ -1,0 +1,192 @@
+{
+  "id": "copaamerica-1925-argentina",
+  "year": 1925,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1925",
+    "en": "1925 Copa América champions",
+    "es": "Campeón de la Copa América de 1925"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1925.",
+    "en": "This team won the 1925 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1925."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Juan Bianchi",
+      "no": null,
+      "club": "Progresista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ludovico Bidoglio",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Cerrotti",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro de los Santos",
+      "no": null,
+      "club": "El Porvenir",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Fortunato",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfredo Garasini",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Irurieta",
+      "no": null,
+      "club": "Argentino de Quilmes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Médici",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Muttis",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Sánchez",
+      "no": null,
+      "club": "Colón",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Seoane",
+      "no": null,
+      "club": "El Porvenir",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Domingo Tarasconi",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Américo Tesoriere",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Vaccaro",
+      "no": null,
+      "club": "Argentinos Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "id": "2024-flamengo-cdb",
+  "year": 2024,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Copa do Brasil 2024",
+    "en": "Copa do Brasil 2024",
+    "es": "Copa do Brasil 2024"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Já sob o comando de Filipe Luís, o Flamengo venceu o Atlético-MG nos dois jogos da final e conquistou o pentacampeonato da Copa do Brasil.",
+    "en": "Already under Filipe Luís, Flamengo beat Atlético-MG in both legs of the final and claimed its fifth Copa do Brasil title.",
+    "es": "Ya bajo el mando de Filipe Luís, el Flamengo venció al Atlético-MG en los dos partidos de la final y conquistó el pentacampeonato de la Copa do Brasil."
+  },
+  "players": [
+    {
+      "name": "Rossi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino seguro e decisivo no pentacampeonato"
+      }
+    },
+    {
+      "name": "Matheus Cunha",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito jovem e veloz, revelação do título"
+      }
+    },
+    {
+      "name": "Varela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio experiente no rodízio da direita"
+      }
+    },
+    {
+      "name": "Léo Ortiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de saída de bola, líder da defesa do penta"
+      }
+    },
+    {
+      "name": "Léo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "muralha canhota e parceria sólida na zaga"
+      }
+    },
+    {
+      "name": "Fabrício Bruno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de confiança no rodízio defensivo"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de liderança e bola parada no elenco"
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-Juventus, experiência de elite na esquerda"
+      }
+    },
+    {
+      "name": "Ayrton Lucas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral ofensivo no rodízio da faixa esquerda"
+      }
+    },
+    {
+      "name": "Erick Pulgar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chileno cérebro do meio-campo do penta"
+      }
+    },
+    {
+      "name": "Gerson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Coringa e capitão, motor do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Evertton Araújo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante cria do Ninho na campanha do título"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação e chegada no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "De la Cruz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio de passe refinado, criação do meio"
+      }
+    },
+    {
+      "name": "Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque genial, abriu o placar na final do penta"
+      }
+    },
+    {
+      "name": "Gabigol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "decisivo na final, dois gols no primeiro jogo do título"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de faro, artilheiro do elenco no ano"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e faro nos mata-matas do penta"
+      }
+    },
+    {
+      "name": "Gonzalo Plata",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equatoriano de drible, marcou o gol da decisão na MRV"
+      }
+    },
+    {
+      "name": "Michael",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Bilu de volta, velocidade e drible no ataque"
+      }
+    },
+    {
+      "name": "Luiz Araújo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de drible no rodízio ofensivo do penta"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante reserva de bom faturamento no elenco"
+      }
+    },
+    {
+      "name": "Cleiton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro jovem do plantel campeão de 2024"
+      }
+    }
+  ]
+}

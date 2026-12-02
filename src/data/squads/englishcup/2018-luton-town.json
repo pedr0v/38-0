@@ -1,0 +1,242 @@
+{
+  "id": "2018-luton-town",
+  "year": 2018,
+  "club": "Luton Town",
+  "shortName": "LUT",
+  "title": {
+    "pt": "League Two 2018 (vice)",
+    "en": "League Two 2018 (runners-up)",
+    "es": "League Two 2018 (subcampeón)"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#F78F1E",
+    "secondary": "#002D62"
+  },
+  "curiosity": {
+    "pt": "O Luton terminou como vice-campeão da League Two em 2017-18, o primeiro passo de acessos consecutivos que o levaram da quarta divisão à Championship.",
+    "en": "Luton finished League Two runners-up in 2017-18, the first step of back-to-back promotions that took them from the fourth tier to the Championship.",
+    "es": "El Luton terminó como subcampeón de la League Two en 2017-18, el primer paso de ascensos consecutivos que lo llevaron de la cuarta división a la Championship."
+  },
+  "players": [
+    {
+      "name": "Marek Stech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Czech keeper who started 38 league games in the promotion season"
+      }
+    },
+    {
+      "name": "Jack Stacey",
+      "pos": [
+        "LD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back who later reached the Premier League"
+      }
+    },
+    {
+      "name": "Alan Sheehan",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided defender and set-piece specialist"
+      }
+    },
+    {
+      "name": "Scott Cuthbert",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rugged centre-back and club captain"
+      }
+    },
+    {
+      "name": "Dan Potts",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable left-back through the campaign"
+      }
+    },
+    {
+      "name": "Pelly Ruddock Mpanzu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic midfielder who rose through every division with the club"
+      }
+    },
+    {
+      "name": "Luke Berry",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking midfielder chipping in with key goals"
+      }
+    },
+    {
+      "name": "Olly Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder known for spectacular long-range strikes"
+      }
+    },
+    {
+      "name": "Andrew Shinnie",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder adding quality off the bench"
+      }
+    },
+    {
+      "name": "James Collins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clinical striker who hit 19 league goals in the promotion side"
+      }
+    },
+    {
+      "name": "Danny Hylton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "combative fan favourite and the side's top scorer with 21 league goals"
+      }
+    },
+    {
+      "name": "Harry Cornick",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick forward providing pace in attack"
+      }
+    },
+    {
+      "name": "Glen Rea",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious holding midfielder"
+      }
+    },
+    {
+      "name": "Elliot Lee",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking option with an eye for goal"
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "ghana-2010",
+  "year": 2010,
+  "club": "Ghana",
+  "shortName": "GHA",
+  "title": {
+    "pt": "Quartas de final 2010",
+    "en": "Quarter-finalists 2010",
+    "es": "Cuartos de final 2010"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#FCD116"
+  },
+  "curiosity": {
+    "pt": "O gol de Gyan na prorrogação contra os EUA deixou Gana a uma partida de uma primeira semifinal africana — até que a defesa de mão na linha de Suárez, um pênalti nos últimos minutos no travessão e uma disputa de pênaltis perdida partiram o coração de um continente em Joanesburgo.",
+    "en": "Gyan's extra-time winner against the USA put Ghana one match from a first African semi-final — until Suárez's goal-line handball, a last-minute penalty against the crossbar and a lost shootout broke a continent's heart in Johannesburg.",
+    "es": "El gol de Gyan en la prórroga contra Estados Unidos dejó a Ghana a un partido de una primera semifinal africana — hasta que la mano en la línea de Suárez, un penal en los últimos minutos al travesaño y una tanda de penales perdida partieron el corazón de un continente en Johannesburgo."
+  },
+  "players": [
+    {
+      "name": "Asamoah Gyan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Three goals including the extra-time winner against the USA — then the last-minute penalty off the bar against Uruguay, before bravely converting in the shootout."
+      }
+    },
+    {
+      "name": "Kevin-Prince Boateng",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Drove through the USA defence to score the fifth-minute opener in the round of 16, the heartbeat of Ghana's attack."
+      }
+    },
+    {
+      "name": "Sulley Muntari",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Recalled for the quarter-final and unleashed a 35-yard thunderbolt past Muslera on the stroke of half-time against Uruguay."
+      }
+    },
+    {
+      "name": "André Ayew",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Abedi Pelé's 20-year-old son ran the left flank all tournament, then watched the quarter-final heartbreak suspended in the stands."
+      }
+    },
+    {
+      "name": "John Mensah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'Rock of Gibraltar' captained Ghana through the knockout run with imperious defending at the heart of the back four."
+      }
+    },
+    {
+      "name": "Kwadwo Asamoah",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant left-footed midfielder whose gliding carries launched Ghana's counters; a future Juventus mainstay."
+      }
+    },
+    {
+      "name": "Anthony Annan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless ball-winner who screened the defence in every match of the quarter-final run."
+      }
+    },
+    {
+      "name": "Richard Kingson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran goalkeeper whose string of saves against Serbia, the USA and Uruguay kept Ghana's dream alive to the final kick."
+      }
+    },
+    {
+      "name": "John Paintsil",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Ever-present right-back, the energetic veteran of Ghana's back-to-back World Cup knockout runs."
+      }
+    },
+    {
+      "name": "Isaac Vorsah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Hoffenheim centre-back who partnered John Mensah and headed away everything Uruguay threw into the box."
+      }
+    },
+    {
+      "name": "Stephen Appiah",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The returning former captain and talisman of 2006, used off the bench to steady Ghana's biggest nights."
+      }
+    },
+    {
+      "name": "Hans Sarpei",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "German-raised left-back whose Bundesliga know-how anchored Ghana's left side throughout the run."
+      }
+    },
+    {
+      "name": "Samuel Inkoom",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Marauding 21-year-old from the 2009 U-20 world champions, pushed up the right wing against Uruguay."
+      }
+    },
+    {
+      "name": "Jonathan Mensah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "U-20 world champion handed the injured Essien's number 8 shirt at just 19."
+      }
+    },
+    {
+      "name": "Derek Boateng",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Combative Getafe midfielder who travelled as cover for Annan but never played a minute of the quarter-final run."
+      }
+    },
+    {
+      "name": "Quincy Owusu-Abeyie",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Arsenal-schooled winger whose direct dribbling changed the tempo from the bench."
+      }
+    },
+    {
+      "name": "Prince Tagoe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hoffenheim striker who started all three group games wide of lone front man Gyan, then dropped to the bench for the knockout rounds."
+      }
+    },
+    {
+      "name": "Dominic Adiyiah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "His goal-bound header in the 120th minute was the one Suárez punched off the line; Golden Ball winner of the 2009 U-20 World Cup."
+      }
+    },
+    {
+      "name": "Matthew Amoah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced NAC Breda striker providing a veteran option behind Gyan."
+      }
+    },
+    {
+      "name": "Lee Addy",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Home-based defender who started against Australia; his World Cup form earned a move to Red Star Belgrade."
+      }
+    },
+    {
+      "name": "Rahim Ayew",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Eldest of Abedi Pelé's sons, a utility option covering full-back and midfield."
+      }
+    },
+    {
+      "name": "Daniel Agyei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Liberty Professionals goalkeeper who backed up Kingson throughout the run."
+      }
+    },
+    {
+      "name": "Stephen Ahorlu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Heart of Lions goalkeeper, third choice in the squad that nearly made history."
+      }
+    }
+  ]
+}

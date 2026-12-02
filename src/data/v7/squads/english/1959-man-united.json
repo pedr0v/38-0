@@ -1,0 +1,365 @@
+{
+  "id": "1959-man-united",
+  "year": 1959,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Vice-campeão da First Division 1959",
+    "en": "First Division Runner-Up 1959",
+    "es": "Subcampeón de la First Division 1959"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Apenas um ano após o desastre aéreo de Munique, o United reconstruído por Matt Busby terminou como vice-campeão da First Division, num notável feito de recuperação.",
+    "en": "Just a year after the Munich air disaster, Matt Busby's rebuilt United finished First Division runners-up in a remarkable feat of recovery.",
+    "es": "Apenas un año después del desastre aéreo de Múnich, el United reconstruido por Matt Busby terminó como subcampeón de la First Division, en una notable hazaña de recuperación."
+  },
+  "players": [
+    {
+      "name": "Harry Gregg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "heroic Northern Ireland goalkeeper who saved lives at Munich, voted the 1958 World Cup's best keeper"
+      }
+    },
+    {
+      "name": "David Gaskell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve keeper providing cover"
+      }
+    },
+    {
+      "name": "Bill Foulkes",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "iron-hard Munich survivor and future European Cup winner"
+      }
+    },
+    {
+      "name": "Ian Greaves",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable full-back of the rebuilt side"
+      }
+    },
+    {
+      "name": "Ronnie Cope",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half who stepped up after Munich to anchor the defence"
+      }
+    },
+    {
+      "name": "Freddie Goodwin",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall Munich-survivor wing-half and a steadying presence"
+      }
+    },
+    {
+      "name": "Wilf McGuinness",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic young wing-half who later managed the club"
+      }
+    },
+    {
+      "name": "Warren Bradley",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England amateur international winger signed amid the post-Munich rebuild"
+      }
+    },
+    {
+      "name": "Albert Scanlon",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "speedy Munich-survivor left winger who had a superb season"
+      }
+    },
+    {
+      "name": "Dennis Viollet",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "sharp Munich-survivor inside-forward and prolific scorer"
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Munich survivor blossoming into a global icon, future Ballon d'Or winner and World Cup hero"
+      }
+    },
+    {
+      "name": "Albert Quixall",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Britain's record signing, a golden-haired inside-forward brought in to rebuild"
+      }
+    },
+    {
+      "name": "Colin Webster",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh forward providing useful cover up front"
+      }
+    },
+    {
+      "name": "Joe Carolan",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Republic of Ireland full-back deputising in defence"
+      }
+    },
+    {
+      "name": "Mark Pearson",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward blooded after Munich"
+      }
+    },
+    {
+      "name": "Alex Dawson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful young centre-forward known as 'The Black Prince'"
+      }
+    },
+    {
+      "name": "Shay Brennan",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile defender, debutant after Munich and later a European Cup winner"
+      }
+    },
+    {
+      "name": "Stan Crowther",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-half signed in the immediate aftermath of Munich"
+      }
+    },
+    {
+      "name": "Bobby Harrop",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve wing-half providing cover"
+      }
+    },
+    {
+      "name": "Reg Hunter",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger on the fringe of the squad"
+      }
+    },
+    {
+      "name": "Bobby English",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-forward on the books in the rebuilding squad"
+      }
+    },
+    {
+      "name": "Nobby Lawton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward coming through the youth ranks"
+      }
+    }
+  ]
+}

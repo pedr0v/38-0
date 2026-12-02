@@ -1,0 +1,46 @@
+{
+  "$comment": "Baseline for the native release currently approved for the stores. ota:publish refuses to ship a bundle whose billing/paywall files differ from these SHAs, because those files are plain JS travelling inside the OTA zip and a bad bundle could re-expose an external payment CTA on iOS. app:submission refuses a version/build lower than nativeRelease. Update DELIBERATELY, as part of a store submission, never to make a red gate go green. A null SHA marks a pinned file the approved binary does not have: any copy of it in a bundle is drift.",
+  "nativeRelease": {
+    "name": "38-0",
+    "version": "1.0.2",
+    "build": "7",
+    "bundleId": "br.com.zero38",
+    "androidPackage": "br.com.zero38",
+    "authRedirect": "zero38://auth/callback",
+    "nativeAuth": [
+      "email",
+      "apple",
+      "google"
+    ]
+  },
+  "billingFiles": {
+    "src/billing.ts": "86dceb0561b6a7b1f4585847ea5779c8a1538b3b47d657897c119608042b427c",
+    "src/nativeBilling.ts": "cf298604c8a1d3392be299f3a682077c35477e4f48d5be239a05532ba00df2b5",
+    "src/nativeStoreProducts.json": "c77a74608bf9d5511df307f5fdd7143b9709c96a07d1fb262873fee96c3f792c",
+    "src/components/AccountModal.tsx": "1bedb373564129cc3baabcec2fd5111a83d338e3a094a9361ad4ce099ad2a28a",
+    "src/screens/Subscription.tsx": "d75d30c5e84bbcb65f4f92b0c402cdaf4ce28e3e3383277177831871c53e7d3a",
+    "src/screens/Benefits.tsx": "6f63028ec5055b42b90e1eacf4f42c10b4b8ac6d54cd8a20cdff5decf8e91a11",
+    "src/native.ts": "886ef3a7891240cb094111567be232c3cfc751db067a4a9c093a655390d68dea",
+    "src/wooviBilling.ts": "8961dfb24edef85a3aeecf70c0e379f7a8c6283014c9f80c83143afc8ca8f256",
+    "src/memberPlans.ts": "7e82b42d0f96b1a430cdd45c5472079f4c19f96f220a5ac4d3c9c511a8944f96",
+    "src/components/SubscriptionDisclosure.tsx": "1b78d058d963f33972ee478025d9fd2d1690b8d7abe780d4b63d496869fd103b",
+    "src/membershipTiers.ts": "6d85c6e26faceda5bb722dc4ff9cd3dc2b13967ebe1f8a2a65a655e98a2cf411",
+    "src/memberCallPrice.ts": null,
+    "src/memberPlanChoice.ts": null,
+    "src/useNativeMembershipPrices.ts": "6bdf42e631fe36061a5ca70e75f9494de5f554687d5b71e3cd1acca4865b36f2",
+    "src/checkoutSignIn.ts": null,
+    "src/components/CardPayerCheckout.tsx": null,
+    "src/offerErrors.ts": "55dbe6913c8cdd6cf894291df3ea99a24680152cfeeb4b7d7ca242ae7cd1d7b9",
+    "src/membershipCopy.ts": "14f85a87cbd9615ecbb52ddd92754033c8816642d75b90d5d854817b1dca3c5d",
+    "src/membershipUpgradeOffer.ts": "4494342935ae1e600a48f1ef3dfe71665a938dcf95bd9a33832de9cd892809de",
+    "src/pixAutoRenewal.ts": null,
+    "src/components/WooviPixCheckout.tsx": "d622747bebe704e01ce26fbe672e9ddd16f793efcb85daf5e028d370e2337b6a",
+    "src/components/PaperInsert.tsx": "e688312d02915294af16bc8f0a80de9419101889094c7b94490db4df6203632c",
+    "src/blackFriday.ts": "1d14dd02cf4868931e919a7ab5b8c253885fea5431563ca0f51795b71a745a85",
+    "src/components/BlackFridayNotice.tsx": "2a5ac89d608b2e76cebb7348aa64401f3f654e41e88d997ffba70960a816a6f4",
+    "src/components/LifetimePromoBand.tsx": "2bf6109d9f5ce846754d91f6f511277b0dc3162fe5d1978ca8f312ba7353aaa1",
+    "src/components/LifetimePromoNotice.tsx": "098b065e60bd0bfd70bc0caf7c40e713b56045667d6565cfeab5aa77fe683fe0",
+    "src/components/AppLaunchNotice.tsx": "bb3d6796c6d14ce50063af053d2001df023b9f5a922be4ca51eac395b62e19db",
+    "src/patronOffer.ts": null
+  }
+}

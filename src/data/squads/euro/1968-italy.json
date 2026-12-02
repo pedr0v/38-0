@@ -1,0 +1,244 @@
+{
+  "id": "1968-italy",
+  "year": 1968,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Campeão da Eurocopa de 1968",
+    "en": "1968 European champions",
+    "es": "Campeón de la Eurocopa de 1968"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#0066B2",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 1968. O elenco incluía Giacinto Facchetti, que chegou ao torneio com 34 jogos pela seleção.",
+    "en": "This team won the 1968 European Championship. The squad included Giacinto Facchetti, who entered the tournament with 34 international caps.",
+    "es": "Esta selección fue campeona de la Eurocopa de 1968. La plantilla incluía a Giacinto Facchetti, que llegó al torneo con 34 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Enrico Albertosi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pietro Anastasi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Angelo Anquilletti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giancarlo Bercellino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tarcisio Burgnich",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giacomo Bulgarelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Castano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giancarlo De Sisti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Angelo Domenghini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giacinto Facchetti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgio Ferrini",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aristide Guarneri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Juliano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giovanni Lodetti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sandro Mazzola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pierino Prati",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gigi Riva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gianni Rivera",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Rosato",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sandro Salvadore",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lido Vieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dino Zoff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

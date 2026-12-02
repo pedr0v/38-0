@@ -1,0 +1,370 @@
+{
+  "id": "2017-globo-rn-d",
+  "year": 2017,
+  "club": "Globo",
+  "shortName": "GLO",
+  "title": {
+    "pt": "Série D 2017",
+    "en": "Série D 2017",
+    "es": "Série D 2017"
+  },
+  "titleType": "seried",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#1E5BB8",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Globo FC, de Ceará-Mirim/RN, foi vice-campeão da Série D 2017, perdendo a decisão para o Operário-PR.",
+    "en": "Globo FC, from Ceará-Mirim/RN, were runners-up in the 2017 Série D, losing the final to Operário-PR.",
+    "es": "El Globo FC, de Ceará-Mirim/RN, fue subcampeón de la Série D 2017, perdiendo la final ante el Operário-PR."
+  },
+  "players": [
+    {
+      "name": "Welligton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Dasaev",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ângelo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Geovane",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Alex Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Negretti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jamerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gravatá",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Alexandre",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Renatinho Carioca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Pablo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Erick Varão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "João Victor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Bebeto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Cosme",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Bismarck",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Renatinho Potiguar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Romarinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Negueba",
+      "pos": [
+        "PE"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gláucio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "André",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Gedson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

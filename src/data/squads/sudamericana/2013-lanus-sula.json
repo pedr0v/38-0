@@ -1,0 +1,293 @@
+{
+  "id": "2013-lanus-sula",
+  "year": 2013,
+  "club": "Lanús",
+  "shortName": "LAN",
+  "title": {
+    "pt": "Sul-Americana 2013",
+    "en": "Sudamericana 2013",
+    "es": "Sudamericana 2013"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#7A1228",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com Guillermo Barros Schelotto no banco, o Lanús conquistou sua primeira Copa Sul-Americana deixando para trás Racing, Universidad de Chile (4 a 0 em casa), River Plate (3 a 1 fora) e Libertad. Na final contra a Ponte Preta, o capitão Paolo Goltz marcou no 1 a 1 do Pacaembu, e Víctor Ayala e Ismael Blanco fizeram, ainda no primeiro tempo, os gols do 2 a 0 no Estadio Ciudad de Lanús.",
+    "en": "Under Guillermo Barros Schelotto, Lanús won their first Copa Sudamericana after getting past Racing, Universidad de Chile (4-0 at home), River Plate (3-1 away) and Libertad. In the finals against Ponte Preta, captain Paolo Goltz scored in the 1-1 draw at the Pacaembu, and first-half goals from Víctor Ayala and Ismael Blanco settled the return leg 2-0 at the Estadio Ciudad de Lanús.",
+    "es": "Con Guillermo Barros Schelotto en el banco, Lanús ganó su primera Copa Sudamericana tras dejar en el camino a Racing, Universidad de Chile (4 a 0 de local), River Plate (3 a 1 de visitante) y Libertad. En la final contra Ponte Preta, el capitán Paolo Goltz anotó en el 1 a 1 del Pacaembu, y Víctor Ayala e Ismael Blanco marcaron en el primer tiempo los goles del 2 a 0 en el Estadio Ciudad de Lanús."
+  },
+  "players": [
+    {
+      "name": "Agustín Marchesín",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Esteban Andrada",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Araujo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Paolo Goltz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Izquierdoz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Matías Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Facundo Monteseirín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Maximiliano Velázquez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nicolás Pasquini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Leandro Somoza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Diego González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Víctor Ayala",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jorge Ortiz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fernando Barrientos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Óscar Benítez",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucas Melano",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Santiago Silva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ismael Blanco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jorge Pereyra Díaz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

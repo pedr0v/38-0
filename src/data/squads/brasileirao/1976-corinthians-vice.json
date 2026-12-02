@@ -1,0 +1,267 @@
+{
+  "id": "1976-corinthians-vice",
+  "year": 1976,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Vice do Brasileirão 1976",
+    "en": "Brasileirão 1976 runners-up",
+    "es": "Subcampeón del Brasileirão 1976"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A campanha da Invasão Corinthiana: 70 mil corinthianos tomaram o Maracanã na semifinal vencida nos pênaltis contra o Fluminense, mas no Beira-Rio o Internacional venceu a decisão por 2 a 0.",
+    "en": "The campaign of the Corinthian Invasion: 70,000 Corinthians fans took over the Maracanã in the semifinal won on penalties against Fluminense, but at the Beira-Rio Internacional won the final 2-0.",
+    "es": "La campaña de la Invasión Corinthiana: 70 mil corinthianos tomaron el Maracanã en la semifinal ganada en los penales contra el Fluminense, pero en el Beira-Rio el Internacional ganó la final por 2 a 0."
+  },
+  "players": [
+    {
+      "name": "Tobias",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Herói da Invasão Corinthiana: defendeu dois pênaltis na semifinal contra o Fluminense"
+      }
+    },
+    {
+      "name": "Solito",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva do elenco vice-campeão de 1976"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Terceiro goleiro do grupo de 1976"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Lateral das Copas de 70 e 74, converteu o pênalti que selou a classificação no Maracanã"
+      }
+    },
+    {
+      "name": "Cláudio Marques",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva do elenco da Invasão Corinthiana"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular nas duas batalhas da fase final de 1976"
+      }
+    },
+    {
+      "name": "Zé Eduardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Parceiro de Moisés na zaga da decisão do Beira-Rio"
+      }
+    },
+    {
+      "name": "Beline",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Defensor de reposição do elenco de 1976"
+      }
+    },
+    {
+      "name": "Wladimir",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ídolo de mais de 800 jogos pelo Timão, titular na campanha histórica"
+      }
+    },
+    {
+      "name": "Givanildo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Givanildo Oliveira, volante titular; depois técnico rodado pelo Brasil"
+      }
+    },
+    {
+      "name": "Ruço",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Marcou o gol de empate no Maracanã na tarde da Invasão Corinthiana"
+      }
+    },
+    {
+      "name": "Adãozinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meio-campista do elenco vice-campeão de 1976"
+      }
+    },
+    {
+      "name": "Neca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meia clássico do Timão; no ano seguinte seria campeão brasileiro pelo São Paulo"
+      }
+    },
+    {
+      "name": "Tião",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meia reserva da campanha de 1976"
+      }
+    },
+    {
+      "name": "Basílio",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou na semifinal histórica; um ano depois marcaria o gol do título paulista de 1977"
+      }
+    },
+    {
+      "name": "Vaguinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular na semifinal e na decisão"
+      }
+    },
+    {
+      "name": "Lance",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Atacante que entrou na tarde da Invasão Corinthiana"
+      }
+    },
+    {
+      "name": "Romeu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Romeu Cambalhota, campeão brasileiro de 1971 pelo Atlético-MG, titular do ataque"
+      }
+    },
+    {
+      "name": "Geraldão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Centroavante titular da campanha do vice de 1976"
+      }
+    },
+    {
+      "name": "Roberto Miranda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Veterano centroavante da Seleção de 1970, em fim de carreira no Parque São Jorge"
+      }
+    }
+  ]
+}

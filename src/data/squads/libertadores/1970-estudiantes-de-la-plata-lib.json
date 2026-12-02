@@ -1,0 +1,354 @@
+{
+  "id": "1970-estudiantes-de-la-plata-lib",
+  "year": 1970,
+  "club": "Estudiantes de La Plata",
+  "shortName": "EST",
+  "title": {
+    "pt": "Libertadores 1970",
+    "en": "Libertadores 1970",
+    "es": "Libertadores 1970"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Comandado por Osvaldo Zubeldía e com Bilardo, Pachamé e Juan Ramón Verón, o Estudiantes bateu o Peñarol na final (1-0 e 0-0) e se tornou o primeiro tricampeão seguido da Libertadores (1968-69-70).",
+    "en": "Coached by Osvaldo Zubeldía and led by Bilardo, Pachamé and Juan Ramón Verón, Estudiantes beat Peñarol in the final (1-0 and 0-0) to become the first team to win three straight Copa Libertadores titles (1968-69-70).",
+    "es": "Dirigido por Osvaldo Zubeldía y con Bilardo, Pachamé y Juan Ramón Verón, Estudiantes venció a Peñarol en la final (1-0 y 0-0) y se convirtió en el primer tricampeón consecutivo de la Libertadores (1968-69-70)."
+  },
+  "players": [
+    {
+      "name": "Alberto Poletti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Néstor Errea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Oscar Pezzano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Rubén Pagnanini",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Néstor Togneri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Hugo Spadaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ramón Aguirre Suárez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Oscar Malbernat",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Hugo Medina",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Eduardo Manera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Pachamé",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Bilardo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Solari",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Eduardo Flores",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Raúl Madero",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Echecopar",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Christian Rudzki",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcos Conigliaro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Ramón Verón",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Felipe Ribaudo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Daniel Romeo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Camilo Aguilar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

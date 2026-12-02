@@ -1,0 +1,290 @@
+{
+  "id": "2024-georgia",
+  "year": 2024,
+  "club": "Georgia",
+  "shortName": "GEO",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2024",
+    "en": "Historic 2024 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2024"
+  },
+  "titleType": "europarticipant",
+  "league": "euro",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#DA291C"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2024 em uma campanha histórica. O elenco tinha Georges Mikautadze, um dos artilheiros da edição.",
+    "en": "This team contested the 2024 European Championship in a historic campaign. The squad included Georges Mikautadze, one of the edition's top scorers.",
+    "es": "Esta selección disputó la Eurocopa de 2024 en una campaña histórica. La plantilla incluía a Georges Mikautadze, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Giorgi Loria",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Otar Kakabadze",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lasha Dvali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guram Kashia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Solomon Kvirkvelia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgi Kochorashvili",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Khvicha Kvaratskhelia",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Budu Zivzivadze",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zuriko Davitashvili",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgi Chakvetadze",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgi Kvilitaia",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luka Gugeshashvili",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giorgi Gocholeishvili",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luka Lochoshvili",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giorgi Gvelesiani",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nika Kvekveskiri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Otar Kiteishvili",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sandro Altunashvili",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Levan Shengelia",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Anzor Mekvabishvili",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giorgi Tsitaishvili",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Georges Mikautadze",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Saba Lobzhanidze",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jemal Tabidze",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giorgi Mamardashvili",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Sigua",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "copaamerica-1920-uruguay",
+  "year": 1920,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 1920",
+    "en": "1920 Copa América champions",
+    "es": "Campeón de la Copa América de 1920"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1920.",
+    "en": "This team won the 1920 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1920."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Manuel Beloutas",
+      "no": null,
+      "club": "Universal",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Cámpolo",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfredo Foglino",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Legnazzi",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Marroche",
+      "no": null,
+      "club": "Reformers",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Pérez",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Piendibene",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Ravera",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Angel Romano",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pascual Ruotta",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Scarone",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pascual Somma",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Domingo Tejera",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Urdinarán",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan José Villar",
+      "no": null,
+      "club": "Universal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfredo Zibechi",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Armando Zibechi",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

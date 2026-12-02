@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home (PT — 38zero.com.br) -->
+  <url>
+    <loc>https://38zero.com.br/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/" />
+  </url>
+  <!-- Home (EN — 38nil.fun) -->
+  <url>
+    <loc>https://38nil.fun/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/" />
+  </url>
+  <!-- About / Sobre -->
+  <url>
+    <loc>https://38zero.com.br/sobre</loc>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/sobre" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/about" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/about</loc>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/sobre" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/about" />
+  </url>
+  <!-- Privacy / Privacidade -->
+  <url>
+    <loc>https://38zero.com.br/privacidade</loc>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/privacidade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/privacy-policy</loc>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/privacidade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/privacy-policy" />
+  </url>
+  <!-- Terms / Termos -->
+  <url>
+    <loc>https://38zero.com.br/termos</loc>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/termos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/terms" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/terms</loc>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/termos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/terms" />
+  </url>
+  <!-- Account deletion / Apagar conta -->
+  <url>
+    <loc>https://38zero.com.br/apagar-conta</loc>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/apagar-conta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/account-deletion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/account-deletion" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/account-deletion</loc>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/apagar-conta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/account-deletion" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/account-deletion" />
+  </url>
+  <!-- Standalone World Cup property (8nil.fun). Self-canonical, its own cluster. -->
+  <url>
+    <loc>https://8nil.fun/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://8nil.fun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://8nil.fun/" />
+  </url>
+  <url>
+    <loc>https://8nil.fun/about</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://8nil.fun/privacy-policy</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://8nil.fun/terms</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://8nil.fun/account-deletion</loc>
+    <priority>0.3</priority>
+  </url>
+  <!-- ===== Mode landing pages (draft per competition, PT/EN/ES) ===== -->
+  <url>
+    <loc>https://38zero.com.br/draft-copa-do-mundo</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-copa-do-mundo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/world-cup-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-mundial" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/world-cup-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/world-cup-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-copa-do-mundo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/world-cup-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-mundial" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/world-cup-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/draft-mundial</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-copa-do-mundo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/world-cup-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-mundial" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/world-cup-draft" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/draft-brasileirao</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/brasileirao-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/brasileirao-draft" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/draft-historico-do-brasileirao</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-historico-do-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38zero.com.br/draft-historico-do-brasileirao" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/simulador-do-brasileirao</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/simulador-do-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38zero.com.br/simulador-do-brasileirao" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/brasileirao-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/brasileirao-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/brasileirao-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/draft-brasileirao</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/brasileirao-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-brasileirao" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/brasileirao-draft" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/draft-copa-do-brasil</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-copa-do-brasil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/copa-do-brasil-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-copa-de-brasil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/copa-do-brasil-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/copa-do-brasil-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-copa-do-brasil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/copa-do-brasil-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-copa-de-brasil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/copa-do-brasil-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/draft-copa-de-brasil</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-copa-do-brasil" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/copa-do-brasil-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-copa-de-brasil" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/copa-do-brasil-draft" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/draft-premier-league</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-premier-league" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/premier-league-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-premier-league" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/premier-league-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/premier-league-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-premier-league" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/premier-league-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-premier-league" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/premier-league-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/draft-premier-league</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-premier-league" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/premier-league-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-premier-league" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/premier-league-draft" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/draft-fa-cup</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-fa-cup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/fa-cup-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-fa-cup" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/fa-cup-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/fa-cup-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-fa-cup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/fa-cup-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-fa-cup" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/fa-cup-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/draft-fa-cup</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-fa-cup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/fa-cup-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-fa-cup" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/fa-cup-draft" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/jogo-de-draft-de-futebol</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/jogo-de-draft-de-futebol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/football-draft-game" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/juego-de-draft" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/football-draft-game" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/football-draft-game</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/jogo-de-draft-de-futebol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/football-draft-game" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/juego-de-draft" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/football-draft-game" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/juego-de-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/jogo-de-draft-de-futebol" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/football-draft-game" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/juego-de-draft" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/football-draft-game" />
+  </url>
+  <url>
+    <loc>https://38zero.com.br/jogo-de-futebol-online</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/jogo-de-futebol-online" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/football-draft-game" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/football-draft-game" />
+  </url>
+  <!-- Multiplayer landing pages -->
+  <url>
+    <loc>https://38zero.com.br/multiplayer</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/multiplayer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/multiplayer-draft-game" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/multijugador" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/multiplayer-draft-game" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/multiplayer-draft-game</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/multiplayer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/multiplayer-draft-game" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/multijugador" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/multiplayer-draft-game" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/multijugador</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/multiplayer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/multiplayer-draft-game" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/multijugador" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/multiplayer-draft-game" />
+  </url>
+  <!-- Short PT World Cup query landing; kept self-canonical and separate from draft-copa-do-mundo. -->
+  <url>
+    <loc>https://38zero.com.br/draft-da-copa</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-da-copa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/world-cup-draft" />
+  </url>
+  <!-- Copa Libertadores landing pages -->
+  <url>
+    <loc>https://38zero.com.br/draft-libertadores</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-libertadores" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/libertadores-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-libertadores" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/libertadores-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/libertadores-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-libertadores" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/libertadores-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-libertadores" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/libertadores-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/es/draft-libertadores</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-libertadores" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/libertadores-draft" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://38nil.fun/es/draft-libertadores" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/libertadores-draft" />
+  </url>
+  <!-- Champions League landing pages -->
+  <url>
+    <loc>https://38zero.com.br/draft-champions-league</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-champions-league" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/champions-league-draft" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/champions-league-draft" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/champions-league-draft</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/draft-champions-league" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/champions-league-draft" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/champions-league-draft" />
+  </url>
+  <!-- site-content:start (generated by scripts/site-content.mjs sync. Do not edit.) -->
+  <!-- English guides and squad pages (38nil.fun), built by vite.site-content.ts -->
+  <url>
+    <loc>https://38nil.fun/how-to-play</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/how-to-play" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/how-to-play" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/competitions</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/competitions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/competitions" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/faq</loc>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/faq" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/faq" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/contact</loc>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/contact" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/historic-squads</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/historic-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/historic-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/world-cup-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/world-cup-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/world-cup-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/world-cup-2026-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/world-cup-2026-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/world-cup-2026-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/brasileirao-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/brasileirao-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/brasileirao-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/premier-league-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/premier-league-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/premier-league-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/libertadores-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/libertadores-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/libertadores-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/euro-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/euro-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/euro-squads" />
+  </url>
+  <url>
+    <loc>https://38nil.fun/cup-underdog-squads</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://38nil.fun/cup-underdog-squads" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://38nil.fun/cup-underdog-squads" />
+  </url>
+  <!-- site-content:end -->
+</urlset>

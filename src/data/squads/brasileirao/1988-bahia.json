@@ -1,0 +1,388 @@
+{
+  "id": "1988-bahia",
+  "year": 1988,
+  "club": "Bahia",
+  "shortName": "BAH",
+  "title": {
+    "pt": "Brasileirão 1988",
+    "en": "Brasileirão 1988",
+    "es": "Brasileirão 1988"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#005CA9",
+    "secondary": "#E30613"
+  },
+  "curiosity": {
+    "pt": "Comandado por Evaristo de Macedo e pelo capitão Bobô, herói da final contra o Internacional, o Bahia segurou um 0 a 0 no Beira-Rio e conquistou seu segundo título nacional, 29 anos após a Taça Brasil de 1959.",
+    "en": "Led by Evaristo de Macedo and captain Bobô, the hero of the final against Internacional, Bahia held on to a 0-0 at the Beira-Rio and won their second national title, 29 years after the 1959 Taça Brasil.",
+    "es": "Dirigido por Evaristo de Macedo y por el capitán Bobô, héroe de la final contra el Internacional, el Bahia aguantó un 0 a 0 en el Beira-Rio y conquistó su segundo título nacional, 29 años después de la Taça Brasil de 1959."
+  },
+  "players": [
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fez defesas dificílimas na decisão contra o Inter"
+      }
+    },
+    {
+      "name": "Sidmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do esquadrão de 88"
+      }
+    },
+    {
+      "name": "Zanata",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito do time base tricolor"
+      }
+    },
+    {
+      "name": "Tarantini",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assumiu a lateral nas finais contra o Internacional"
+      }
+    },
+    {
+      "name": "João Marcelo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pilar da zaga campeã de 88"
+      }
+    },
+    {
+      "name": "Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro do time base na campanha"
+      }
+    },
+    {
+      "name": "Claudir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jogou as finais ao lado de João Marcelo"
+      }
+    },
+    {
+      "name": "Newmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição de confiança na defesa"
+      }
+    },
+    {
+      "name": "Paulo Róbson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo do time base de 88"
+      }
+    },
+    {
+      "name": "Edinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atuou na final contra o Internacional"
+      }
+    },
+    {
+      "name": "Paulo Rodrigues",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação das finais"
+      }
+    },
+    {
+      "name": "Gil",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gil Sergipano, guardião do meio-campo tricolor"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "artilheiro do time no Brasileirão com 9 gols"
+      }
+    },
+    {
+      "name": "Bobô",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão e maestro, herói da final com os gols do título"
+      }
+    },
+    {
+      "name": "Osmar",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou durante o ano e jogou as finais contra o Inter"
+      }
+    },
+    {
+      "name": "Charles",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de força do esquadrão de 88"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz do ataque campeão"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção ofensiva do elenco na campanha"
+      }
+    },
+    {
+      "name": "Sandro",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revezava no ataque com Marquinhos"
+      }
+    },
+    {
+      "name": "Sales",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do esquadrão de Evaristo"
+      }
+    },
+    {
+      "name": "Dico Maradona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "apelido ilustre e habilidade no grupo campeão"
+      }
+    },
+    {
+      "name": "Marcelino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de reposição na campanha de 88"
+      }
+    },
+    {
+      "name": "Mário César",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor do grupo tricolor de 88"
+      }
+    },
+    {
+      "name": "Gallo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que completava o rodízio ofensivo"
+      }
+    }
+  ]
+}

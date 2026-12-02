@@ -1,0 +1,29 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+// Both values are public/anon by design — Row Level Security (see supabase/migrations) is what
+// actually guards the data. When they're absent (local dev, or before the project is wired) the
+// client is null and the whole app runs exactly as before: localStorage-only, no account, no sync.
+const url = import.meta.env.VITE_SUPABASE_URL
+const anon = import.meta.env.VITE_SUPABASE_ANON_KEY
+
+export const cloudEnabled = !!(url && anon)
+
+let clientPromise: Promise<SupabaseClient | null> | null = null
+
+export async function getSupabase(): Promise<SupabaseClient | null> {
+  if (!url || !anon) return null
+  clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) =>
+    createClient(url, anon, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: 'pkce',
+      },
+    }),
+  ).catch((error) => {
+    clientPromise = null
+    throw error
+  })
+  return clientPromise
+}

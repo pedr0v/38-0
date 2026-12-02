@@ -1,0 +1,214 @@
+{
+  "id": "2023-pachuca",
+  "year": 2023,
+  "club": "Pachuca",
+  "shortName": "PAC",
+  "title": {
+    "pt": "Liga MX Apertura 2022",
+    "en": "Liga MX Apertura 2022",
+    "es": "Liga MX Apertura 2022"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0B2D5B",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Quarto colocado da fase regular do Apertura 2022 com 32 pontos, o Pachuca de Guillermo Almada passou pelo Tigres nas quartas com 2 a 2 no agregado, pela melhor campanha, e pelo Monterrey por 6 a 2. Na final contra o Toluca, goleou por 5 a 1 no Nemesio Díez, com dois gols de Romario Ibarra, e venceu por 3 a 1 no Estadio Hidalgo: 8 a 2 no agregado e o sétimo título do clube. Nicolás Ibáñez foi o artilheiro do torneio, com 11 gols.",
+    "en": "Fourth in the Apertura 2022 regular phase with 32 points, Guillermo Almada's Pachuca edged Tigres in the quarter-finals as the higher seed after a 2-2 aggregate draw and beat Monterrey 6-2. In the final against Toluca they won 5-1 at the Nemesio Díez, with two goals from Romario Ibarra, and 3-1 at the Estadio Hidalgo, an 8-2 aggregate for the club's seventh title. Nicolás Ibáñez was the tournament's top scorer with 11 goals.",
+    "es": "Cuarto de la fase regular del Apertura 2022 con 32 puntos, el Pachuca de Guillermo Almada superó a Tigres en cuartos con un 2 a 2 global, por su mejor posición en la tabla, y a Monterrey por 6 a 2. En la final ante Toluca goleó 5 a 1 en el Nemesio Díez, con dos goles de Romario Ibarra, y ganó 3 a 1 en el Estadio Hidalgo: 8 a 2 en el global y el séptimo título del club. Nicolás Ibáñez fue el campeón de goleo del torneo, con 11 goles."
+  },
+  "players": [
+    {
+      "name": "Carlos Moreno",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Ustari",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Álvarez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Cabral",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Castillo Pérez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Óscar Murillo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Tapias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Chávez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Guzmán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marino Hinestroza",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Romario Ibarra",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Eduardo López",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paulino",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto de la Rosa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bryan González",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Avilés Hurtado",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolás Ibáñez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Érick Sánchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauricio Isaís",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

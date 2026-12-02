@@ -1,0 +1,195 @@
+{
+  "id": "2010-monterrey",
+  "year": 2010,
+  "club": "Monterrey",
+  "shortName": "MTY",
+  "title": {
+    "pt": "Campeonato Mexicano Apertura 2009",
+    "en": "Mexican Primera División Apertura 2009",
+    "es": "Campeonato Mexicano Apertura 2009"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#002d62",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Quinto colocado da fase regular do Apertura 2009 com 30 pontos, o Monterrey de Víctor Manuel Vucetich eliminou o América e o líder Toluca antes de uma final de dez gols com o Cruz Azul. Na ida, no Estadio Tecnológico, perdia por 3 a 1 no intervalo e virou para 4 a 3, com dois gols de Humberto Suazo e um de Sergio Santana. Na volta, Aldo de Nigris e Suazo fizeram o 2 a 1 no Estadio Azul, 6 a 4 no agregado, para o terceiro título do clube.",
+    "en": "Fifth in the Apertura 2009 regular phase with 30 points, Víctor Manuel Vucetich's Monterrey knocked out América and leaders Toluca before a ten-goal final against Cruz Azul. In the first leg at the Estadio Tecnológico they trailed 3-1 at half-time and won 4-3, with two goals from Humberto Suazo and one from Sergio Santana. In the return Aldo de Nigris and Suazo made it 2-1 at the Estadio Azul, 6-4 on aggregate, for the club's third title.",
+    "es": "Quinto de la fase regular del Apertura 2009 con 30 puntos, el Monterrey de Víctor Manuel Vucetich eliminó a América y al líder Toluca antes de una final de diez goles ante Cruz Azul. En la ida, en el Estadio Tecnológico, perdía 3 a 1 al descanso y ganó 4 a 3, con dos goles de Humberto Suazo y uno de Sergio Santana. En la vuelta, Aldo de Nigris y Suazo hicieron el 2 a 1 en el Estadio Azul, 6 a 4 en el global, para el tercer título del club."
+  },
+  "players": [
+    {
+      "name": "Jonathan Orozco",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Severo Meza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Duilio Davino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Basanta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "William Paredes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Galindo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Carlos Medina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Pérez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Osvaldo Martínez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Ayoví",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Arellano",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Santana",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aldo de Nigris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Carreño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Zavala",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Felipe Baloy",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Humberto Suazo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

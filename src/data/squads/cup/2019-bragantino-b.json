@@ -1,0 +1,360 @@
+{
+  "id": "2019-bragantino-b",
+  "year": 2019,
+  "club": "Bragantino",
+  "shortName": "BGT",
+  "title": {
+    "pt": "Série B 2019",
+    "en": "Série B 2019",
+    "es": "Série B 2019"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#C8102E"
+  },
+  "curiosity": {
+    "pt": "Recém-reformulado com o aporte da Red Bull, o Massa Bruta dominou a Série B de 2019 e voltou à elite com a melhor campanha.",
+    "en": "Newly revamped with Red Bull's backing, the Massa Bruta dominated the 2019 Série B and returned to the top flight with the best campaign.",
+    "es": "Recién reformulado con el aporte de Red Bull, el Massa Bruta dominó la Série B de 2019 y volvió a la élite con la mejor campaña."
+  },
+  "players": [
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e seguro do título de 2019"
+      }
+    },
+    {
+      "name": "Cleiton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro jovem em ascensão no elenco campeão"
+      }
+    },
+    {
+      "name": "Aderlan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular e ofensivo do título da Série B"
+      }
+    },
+    {
+      "name": "Ligger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa campeã"
+      }
+    },
+    {
+      "name": "Haedo Valdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme do título de 2019"
+      }
+    },
+    {
+      "name": "Fabricio Bruno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro em ascensão do elenco campeão"
+      }
+    },
+    {
+      "name": "Weverson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha de 2019"
+      }
+    },
+    {
+      "name": "Edimar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo experiente do elenco campeão"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Uillian Correia",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de saída de bola do título de 2019"
+      }
+    },
+    {
+      "name": "Matheus Frizzo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante jovem de rodízio do elenco do Massa Bruta"
+      }
+    },
+    {
+      "name": "Lucas Evangelista",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador e referência criativa do título"
+      }
+    },
+    {
+      "name": "Camilo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de bola parada do elenco campeão"
+      }
+    },
+    {
+      "name": "Morato",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade pelos lados no título"
+      }
+    },
+    {
+      "name": "Ytalo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e artilheiro símbolo do título da Série B"
+      }
+    },
+    {
+      "name": "Alerrandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante jovem e finalizador do elenco campeão"
+      }
+    },
+    {
+      "name": "Claudinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante jovem de muito talento em ascensão"
+      }
+    },
+    {
+      "name": "Bruninho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda reserva da campanha campeã"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral polivalente do elenco do Massa Bruta"
+      }
+    },
+    {
+      "name": "Bruno Tubarão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do título de 2019"
+      }
+    },
+    {
+      "name": "Rafael Carioca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem do banco em 2019"
+      }
+    },
+    {
+      "name": "Wallace",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco campeão"
+      }
+    }
+  ]
+}

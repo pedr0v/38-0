@@ -1,0 +1,256 @@
+{
+  "id": "1979-vasco-vice",
+  "year": 1979,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Vice do Brasileirão 1979",
+    "en": "Brasileirão 1979 runners-up",
+    "es": "Subcampeón del Brasileirão 1979"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Puxado pela volta de Roberto Dinamite do Barcelona, o Vasco chegou à decisão, mas perdeu por 2 a 0 no Maracanã e por 2 a 1 no Beira-Rio para o Internacional, campeão invicto de 1979.",
+    "en": "Driven by the return of Roberto Dinamite from Barcelona, Vasco reached the final, but lost 2-0 at the Maracanã and 2-1 at the Beira-Rio to Internacional, the unbeaten champions of 1979.",
+    "es": "Impulsado por el regreso de Roberto Dinamite del Barcelona, Vasco llegó a la final, pero perdió 2 a 0 en el Maracaná y 2 a 1 en el Beira-Rio ante el Internacional, campeón invicto de 1979."
+  },
+  "players": [
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Goleiro da Seleção, contratado junto ao Palmeiras para a temporada de 1979"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva do elenco vice-campeão de 1979"
+      }
+    },
+    {
+      "name": "Orlando",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-direito titular nas duas finais contra o Internacional"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Lateral da Seleção na Copa de 1970, veterano do elenco cruzmaltino"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular nas duas partidas da decisão de 1979"
+      }
+    },
+    {
+      "name": "Gaúcho",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Remanescente do título de 1974, titular na defesa da decisão"
+      }
+    },
+    {
+      "name": "Abel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Abel Braga, zagueiro que viraria um dos técnicos mais rodados do país"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular nas finais contra o Inter"
+      }
+    },
+    {
+      "name": "Zé Mário",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Primeiro volante do meio-campo vascaíno na decisão"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular no jogo de ida da decisão no Maracanã"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou no time titular no jogo de volta no Beira-Rio"
+      }
+    },
+    {
+      "name": "Guina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meia armador da campanha que derrubou o Coritiba na semifinal"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Meia do rodízio nas duas finais contra o Internacional"
+      }
+    },
+    {
+      "name": "Zandonaide",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou em campo nos dois jogos da decisão"
+      }
+    },
+    {
+      "name": "Catinha",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular nas finais de 1979"
+      }
+    },
+    {
+      "name": "Xaxá",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou no jogo de volta da decisão no Beira-Rio"
+      }
+    },
+    {
+      "name": "Roberto Dinamite",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "De volta do Barcelona, carregou o Vasco até a decisão contra a máquina invicta do Inter"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante reserva do elenco vice-campeão de 1979"
+      }
+    },
+    {
+      "name": "Wilsinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta veloz, titular nas duas partidas da final"
+      }
+    }
+  ]
+}

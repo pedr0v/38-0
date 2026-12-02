@@ -1,0 +1,243 @@
+{
+  "id": "1981-sao-paulo-vice",
+  "year": 1981,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice do Brasileirão 1981",
+    "en": "Brasileirão 1981 runners-up",
+    "es": "Subcampeón del Brasileirão 1981"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E60000",
+    "secondary": "#1A1A1A"
+  },
+  "curiosity": {
+    "pt": "Com a base da Seleção de 82 — Waldir Peres, Oscar, Serginho e Zé Sérgio —, o São Paulo perdeu as duas finais por 1 a 0 para o Grêmio, incluindo o gol antológico de Baltazar no Morumbi, bola matada no peito e chute no ângulo.",
+    "en": "With the core of the 1982 national team — Waldir Peres, Oscar, Serginho and Zé Sérgio —, São Paulo lost both finals 1-0 to Grêmio, including Baltazar's legendary goal at the Morumbi, the ball controlled on his chest and a shot into the top corner.",
+    "es": "Con la base de la Selección del 82 — Waldir Peres, Oscar, Serginho y Zé Sérgio —, el São Paulo perdió las dos finales por 1 a 0 ante el Grêmio, incluido el gol antológico de Baltazar en el Morumbi, balón bajado con el pecho y disparo al ángulo."
+  },
+  "players": [
+    {
+      "name": "Waldir Peres",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Ídolo do Morumbi, seria o goleiro titular da Seleção na Copa de 1982"
+      }
+    },
+    {
+      "name": "Toinho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Reserva de Waldir Peres desde o título de 1977"
+      }
+    },
+    {
+      "name": "Getúlio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Campeão de 1977, titular nas duas finais contra o Grêmio"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Defensor de reposição do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Oscar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Zagueiro titular da Seleção na Copa de 82, líder da defesa tricolor"
+      }
+    },
+    {
+      "name": "Darío Pereyra",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Uruguaio no auge, um dos maiores zagueiros da história do clube"
+      }
+    },
+    {
+      "name": "Marinho Chagas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "O lateral loiro da Copa de 74, titular na decisão contra o Grêmio"
+      }
+    },
+    {
+      "name": "Airton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva do elenco de 1981"
+      }
+    },
+    {
+      "name": "Almir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante titular no jogo de ida da decisão"
+      }
+    },
+    {
+      "name": "Élvio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Escalado no jogo de volta da final, no Morumbi"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meia armador titular nas duas finais de 1981"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meio-campista titular na campanha do vice"
+      }
+    },
+    {
+      "name": "Heriberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meia do rodízio tricolor na temporada de 1981"
+      }
+    },
+    {
+      "name": "Assis",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou nos jogos da decisão contra o Grêmio"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular nas duas partidas da final"
+      }
+    },
+    {
+      "name": "Tatu",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Jovem atacante do elenco vice-campeão de 1981"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Serginho Chulapa, líder do ataque; seria o centroavante da Seleção na Copa de 82"
+      }
+    },
+    {
+      "name": "Zé Sérgio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Ponta-esquerda clássico da Seleção, no auge em 1981"
+      }
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "1972-west-germany",
+  "year": 1972,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Campeão da Eurocopa de 1972",
+    "en": "1972 European champions",
+    "es": "Campeón de la Eurocopa de 1972"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 1972. O elenco tinha Gerd Müller, um dos artilheiros da edição.",
+    "en": "This team won the 1972 European Championship. The squad included Gerd Müller, one of the edition's top scorers.",
+    "es": "Esta selección fue campeona de la Eurocopa de 1972. La plantilla incluía a Gerd Müller, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Sepp Maier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Horst-Dieter Höttges",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paul Breitner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hans-Georg Schwarzenbeck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franz Beckenbauer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Herbert Wimmer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jürgen Grabowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Uli Hoeneß",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jupp Heynckes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Günter Netzer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erwin Kremers",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerd Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Berti Vogts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rainer Bonhof",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michael Bella",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Johannes Löhr",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Horst Köppel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wolfgang Kleff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "id": "2015-roma",
+  "year": 2015,
+  "club": "Roma",
+  "shortName": "ROM",
+  "title": {
+    "pt": "Vice da Serie A 2015",
+    "en": "Serie A 2015 runners-up",
+    "es": "Subcampeón de la Serie A 2015"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#8e1f2f",
+    "secondary": "#f0bc42"
+  },
+  "curiosity": {
+    "pt": "Pela segunda temporada seguida, a Roma de Rudi Garcia terminou atrás da Juventus, com 70 pontos, 17 a menos, depois de uma queda de rendimento em 2015. No clássico da penúltima rodada, venceu por 2 a 1 a Lazio, que terminou um ponto atrás, com gol de Mapou Yanga-Mbiwa aos 85 minutos. Adem Ljajić e Francesco Totti foram os artilheiros do time na liga, com oito gols cada.",
+    "en": "For the second season running, Rudi Garcia's Roma finished behind Juventus, on 70 points, 17 adrift, after a poor run of form in 2015. In the derby of the penultimate round they beat Lazio, who finished one point behind them, 2-1 with an 85th-minute goal from Mapou Yanga-Mbiwa. Adem Ljajić and Francesco Totti shared the club's league scoring lead with eight goals each.",
+    "es": "Por segunda temporada seguida, la Roma de Rudi Garcia terminó detrás de la Juventus, con 70 puntos, 17 menos, después de una mala racha en 2015. En el clásico de la penúltima fecha le ganó 2 a 1 a la Lazio, que terminó a un punto, con gol de Mapou Yanga-Mbiwa a los 85 minutos. Adem Ljajić y Francesco Totti fueron los goleadores del equipo en la liga, con ocho tantos cada uno."
+  },
+  "players": [
+    {
+      "name": "Morgan De Sanctis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Łukasz Skorupski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mapou Yanga-Mbiwa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leandro Castán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Davide Astori",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Holebas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Spolli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vasilis Torosidis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Federico Balzaretti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kostas Manolas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radja Nainggolan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Strootman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miralem Pjanić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele De Rossi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Seydou Keita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alessandro Florenzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salih Uçan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lorenzo Pellegrini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Iturbe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adem Ljajić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francesco Totti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Ibarbo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gervinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele Verde",
+      "pos": [
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Seydou Doumbia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Antonio Sanabria",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mattia Destro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Michele Somma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Urby Emanuelson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

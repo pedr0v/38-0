@@ -1,0 +1,259 @@
+{
+  "id": "2008-netherlands",
+  "year": 2008,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2008",
+    "en": "Historic 2008 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2008"
+  },
+  "titleType": "europarticipant",
+  "league": "euro",
+  "colors": {
+    "primary": "#FF7F00",
+    "secondary": "#21468B"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2008 em uma campanha histórica. O elenco incluía Edwin van der Sar, que chegou ao torneio com 125 jogos pela seleção.",
+    "en": "This team contested the 2008 European Championship in a historic campaign. The squad included Edwin van der Sar, who entered the tournament with 125 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 2008 en una campaña histórica. La plantilla incluía a Edwin van der Sar, que llegó al torneo con 125 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Edwin van der Sar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André Ooijer",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John Heitinga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joris Mathijsen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni van Bronckhorst",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Demy de Zeeuw",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robin van Persie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Orlando Engelaar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ruud van Nistelrooy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wesley Sneijder",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Melchiot",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Henk Timmer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wilfred Bouma",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tim de Cler",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maarten Stekelenburg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nigel de Jong",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dirk Kuyt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Klaas-Jan Huntelaar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ibrahim Afellay",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Khalid Boulahrouz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jan Vennegoor of Hesselink",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael van der Vaart",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

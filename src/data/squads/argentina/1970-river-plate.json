@@ -1,0 +1,355 @@
+{
+  "id": "1970-river-plate",
+  "year": 1970,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Vice do Campeonato Argentino Metropolitano 1970",
+    "en": "Argentine Primera División Metropolitano 1970 runners-up",
+    "es": "Subcampeón del Campeonato Argentino Metropolitano 1970"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "O Metropolitano de 1970 escapou do River por um gol. O time terminou empatado em pontos com o Independiente, 27 para cada um, e o título foi decidido pelos gols marcados: 43 do campeão contra 42 do River. Oscar Más foi o artilheiro do torneio, com 16 gols, e o River ainda venceu o Independiente por 3 a 1 em junho e fechou a campanha com um 6 a 0 sobre o Unión. Ángel Labruna dirigiu o time na primeira metade do ano, antes do brasileiro Didi.",
+    "en": "The 1970 Metropolitano slipped away from River by a single goal. They finished level on points with Independiente, 27 each, and the title was decided on goals scored: 43 for the champions against River's 42. Oscar Más was the tournament's top scorer with 16 goals, and River also beat Independiente 3-1 in June and closed the campaign with a 6-0 win over Unión. Ángel Labruna coached the team in the first half of the year, before the Brazilian Didi.",
+    "es": "El Metropolitano de 1970 se le escapó a River por un gol. Terminó igualado en puntos con Independiente, 27 cada uno, y el título se definió por los goles a favor: 43 del campeón contra 42 de River. Oscar Más fue el goleador del torneo, con 16 goles, y River además le ganó 3 a 1 a Independiente en junio y cerró la campaña con un 6 a 0 sobre Unión. Ángel Labruna dirigió al equipo en la primera mitad del año, antes del brasileño Didi."
+  },
+  "players": [
+    {
+      "name": "Hugo Carballo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Alberto Pérez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Dominichi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Ferreiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Laraignée",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Ángel López",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubén Paira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Pellerano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Recio",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Manuel Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Sá",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Silguero",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abel Vieytez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Morcillo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Guzmán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Raúl Panizo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Anzarda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Dreyer",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enzo Gennoni",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Ghiso",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Reinaldo Merlo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Onega",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Gutiérrez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramiro Pérez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Víctor Marchetti",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Minitti",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Montivero",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Oscar Más",
+      "pos": [
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Morete",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Néstor Scotta",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Trebucq",
+      "pos": [
+        "MEI",
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joaquín Martínez",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

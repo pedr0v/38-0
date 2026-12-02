@@ -1,0 +1,406 @@
+{
+  "id": "2010-santos-cdb",
+  "year": 2010,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Copa do Brasil 2010",
+    "en": "Copa do Brasil 2010",
+    "es": "Copa do Brasil 2010"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Santástico de Dorival Júnior encantou o país: com um Neymar de 18 anos (11 gols, artilheiro) e a magia de Ganso, o Peixe atropelou e bateu o Vitória para levantar a Copa do Brasil de 2010.",
+    "en": "Dorival Júnior's 'Santástico' enchanted the country: with an 18-year-old Neymar (11 goals, top scorer) and the magic of Ganso, the Peixe steamrolled their way through and beat Vitória to lift the 2010 Copa do Brasil.",
+    "es": "El 'Santástico' de Dorival Júnior encantó al país: con un Neymar de 18 años (11 goles, goleador) y la magia de Ganso, el Peixe arrolló y venció al Vitória para levantar la Copa do Brasil de 2010."
+  },
+  "players": [
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro que se firmou titular, futuro Napoli e Cruzeiro"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou como titular antes de Rafael assumir o gol"
+      }
+    },
+    {
+      "name": "Vladimir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco do Santástico"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito veloz titular da campanha do título"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem lateral, futuro Real Madrid, City e capitão da Seleção"
+      }
+    },
+    {
+      "name": "Edu Dracena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e líder veterano da zaga do Santástico"
+      }
+    },
+    {
+      "name": "Durval",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência e firmeza na defesa do título"
+      }
+    },
+    {
+      "name": "Bruno Rodrigo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio na campanha campeã"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo veterano de volta da Europa pela esquerda"
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joven lateral, futuro craque da Juventus e da Seleção"
+      }
+    },
+    {
+      "name": "Arouca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor e equilíbrio do meio-campo do Santástico"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energia no meio, vendido ao Werder Bremen no meio do ano"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ligação no meio ao lado de Ganso no início do ano"
+      }
+    },
+    {
+      "name": "Paulo Henrique Ganso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o maestro do Santástico, craque e melhor da competição"
+      }
+    },
+    {
+      "name": "Neymar",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "joia de 18 anos, artilheiro do título com 11 gols e futuro astro mundial"
+      }
+    },
+    {
+      "name": "André",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante prolífico, peça-chave do Santástico"
+      }
+    },
+    {
+      "name": "Robinho",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou por empréstimo do City no início de 2010 e encantou a Vila"
+      }
+    },
+    {
+      "name": "Madson",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versátil do rodízio nas goleadas da campanha"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição no elenco do Santástico"
+      }
+    },
+    {
+      "name": "Marcel",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que entrou na decisão do título"
+      }
+    },
+    {
+      "name": "Maikon Leite",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pelos lados no elenco campeão"
+      }
+    },
+    {
+      "name": "Zé Eduardo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante que cresceu após a saída de André"
+      }
+    },
+    {
+      "name": "Alan Patrick",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talento da base como opção de meio no título"
+      }
+    },
+    {
+      "name": "Jonathan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito de reposição no elenco campeão"
+      }
+    },
+    {
+      "name": "Rodriguinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem que entrou na reta final do título"
+      }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "id": "1980-czechoslovakia",
+  "year": 1980,
+  "club": "Czechoslovakia",
+  "shortName": "TCH",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 1980",
+    "en": "Historic 1980 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 1980"
+  },
+  "titleType": "europarticipant",
+  "league": "euro",
+  "colors": {
+    "primary": "#D7141A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 1980 em uma campanha histórica. O elenco incluía Karol Dobiaš, que chegou ao torneio com 67 jogos pela seleção.",
+    "en": "This team contested the 1980 European Championship in a historic campaign. The squad included Karol Dobiaš, who entered the tournament with 67 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 1980 en una campaña histórica. La plantilla incluía a Karol Dobiaš, que llegó al torneo con 67 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Jaroslav Netolička",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jozef Barmoš",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ladislav Jurkemik",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anton Ondruš",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Koloman Gögh",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "František Štambachr",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ján Kozák",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonín Panenka",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miroslav Gajdůšek",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marián Masný",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zdeněk Nehoda",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rostislav Vojáček",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Werner Lička",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jan Fiala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ladislav Vízek",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oldřich Rott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaroslav Pollák",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jan Berger",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Karol Dobiaš",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Petr Němec",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stanislav Seman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dušan Kéketi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

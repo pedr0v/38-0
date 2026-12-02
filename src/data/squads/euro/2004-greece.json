@@ -1,0 +1,258 @@
+{
+  "id": "2004-greece",
+  "year": 2004,
+  "club": "Greece",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Campeão da Eurocopa de 2004",
+    "en": "2004 European champions",
+    "es": "Campeón de la Eurocopa de 2004"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#0D5EAF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 2004. Theodoros Zagorakis foi eleito o melhor jogador do torneio.",
+    "en": "This team won the 2004 European Championship. Theodoros Zagorakis was named player of the tournament.",
+    "es": "Esta selección fue campeona de la Eurocopa de 2004. Theodoros Zagorakis fue elegido mejor jugador del torneo."
+  },
+  "players": [
+    {
+      "name": "Antonios Nikopolidis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giourkas Seitaridis",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stylianos Venetidis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nikos Dabizas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Traianos Dellas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Angelos Basinas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Theodoros Zagorakis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true
+      }
+    },
+    {
+      "name": "Stelios Giannakopoulos",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Angelos Charisteas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vasilios Tsiartas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Demis Nikolaidis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kostas Chalkias",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fanis Katergiannakis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Takis Fyssas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zisis Vryzas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pantelis Kafes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Georgios Georgiadis",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giannis Goumas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michalis Kapsis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgos Karagounis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kostas Katsouranis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dimitrios Papadopoulos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vasilios Lakis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

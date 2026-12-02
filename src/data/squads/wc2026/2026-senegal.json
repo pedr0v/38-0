@@ -1,0 +1,426 @@
+{
+  "id": "2026-senegal",
+  "year": 2026,
+  "club": "Senegal",
+  "shortName": "SEN",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#00853F",
+    "secondary": "#FDEF42"
+  },
+  "curiosity": {
+    "pt": "Senegal perdeu para a França por 3 a 1 e para a Noruega por 3 a 2, com dois gols de Ismaïla Sarr, mas goleou o Iraque por 5 a 0 e avançou entre os melhores terceiros. Contra a Bélgica, abriu 2 a 0, sofreu o empate no fim e perdeu por 3 a 2 com um pênalti de Youri Tielemans aos 125 minutos, apontado como o gol mais tardio da história das Copas. Parou nos 16 avos de final.",
+    "en": "Senegal lost 3-1 to France and 3-2 to Norway, despite two goals from Ismaïla Sarr, before thrashing Iraq 5-0 to go through among the best third-placed teams. Against Belgium they led 2-0, were pegged back late and lost 3-2 to a Youri Tielemans penalty in the 125th minute, reported as the latest goal in World Cup history. They went out in the round of 32.",
+    "es": "Senegal perdió 3 a 1 con Francia y 3 a 2 con Noruega, con dos goles de Ismaïla Sarr, pero goleó 5 a 0 a Irak y avanzó entre los mejores terceros. Ante Bélgica ganaba 2 a 0, recibió el empate al final y cayó 3 a 2 con un penal de Youri Tielemans al minuto 125, señalado como el gol más tardío en la historia de los Mundiales. Quedó eliminado en dieciseisavos de final."
+  },
+  "players": [
+    {
+      "name": "Edouard Mendy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro campeao da Champions, paredao da selecao.",
+          "en": "Champions League-winning goalkeeper, the national team's last line of defence.",
+          "es": "Portero campeon de la Champions, el muro de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Mory Diaw",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva da selecao.",
+          "en": "Backup goalkeeper for the national team.",
+          "es": "Portero suplente de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Krepin Diatta",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral ofensivo e versatil do Monaco.",
+          "en": "Attacking and versatile full-back from Monaco.",
+          "es": "Lateral ofensivo y versatil del Monaco."
+        }
+      }
+    },
+    {
+      "name": "Kalidou Koulibaly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e lider da defesa, zagueiro respeitado mundialmente.",
+          "en": "Captain and leader of the defence, a centre-back respected worldwide.",
+          "es": "Capitan y lider de la defensa, central respetado mundialmente."
+        }
+      }
+    },
+    {
+      "name": "Moussa Niakhate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro canhoto forte do Lyon, peca fixa da defesa.",
+          "en": "Strong left-footed centre-back from Lyon, a defensive mainstay.",
+          "es": "Central zurdo fuerte del Lyon, pieza fija de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Ismail Jakobs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo veloz e ofensivo.",
+          "en": "Fast and attacking left-back.",
+          "es": "Lateral izquierdo veloz y ofensivo."
+        }
+      }
+    },
+    {
+      "name": "El Hadji Malick Diouf",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral jovem e veloz do West Ham, promessa da selecao.",
+          "en": "Young, fast full-back from West Ham, a national-team prospect.",
+          "es": "Lateral joven y veloz del West Ham, promesa de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Pape Matar Sarr",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista jovem do Tottenham, futuro da selecao.",
+          "en": "Young Tottenham midfielder, the future of the national team.",
+          "es": "Mediocampista joven del Tottenham, el futuro de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Idrissa Gueye",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante experiente e incansavel na marcacao.",
+          "en": "Experienced defensive midfielder, tireless in his marking.",
+          "es": "Mediocampista defensivo experimentado e incansable en la marca."
+        }
+      }
+    },
+    {
+      "name": "Pape Gueye",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista forte fisicamente.",
+          "en": "Physically strong midfielder.",
+          "es": "Mediocampista fuerte fisicamente."
+        }
+      }
+    },
+    {
+      "name": "Lamine Camara",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante jovem e talentoso do Monaco, motor do meio-campo.",
+          "en": "Young, talented defensive midfielder from Monaco, the engine of the midfield.",
+          "es": "Mediocampista defensivo joven y talentoso del Monaco, motor del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Habib Diarra",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia jovem em ascensao na Europa.",
+          "en": "Young midfielder on the rise in Europe.",
+          "es": "Mediapunta joven en ascenso en Europa."
+        }
+      }
+    },
+    {
+      "name": "Sadio Mane",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Estrela maxima, heroi do titulo africano e ex-Liverpool.",
+          "en": "The biggest star, hero of the African title and former Liverpool man.",
+          "es": "La maxima estrella, heroe del titulo africano y ex-Liverpool."
+        }
+      }
+    },
+    {
+      "name": "Ismaila Sarr",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz e decisivo do Crystal Palace.",
+          "en": "Fast and decisive winger from Crystal Palace.",
+          "es": "Extremo veloz y decisivo del Crystal Palace."
+        }
+      }
+    },
+    {
+      "name": "Nicolas Jackson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante movel e goleador do Chelsea.",
+          "en": "Mobile, goal-scoring striker from Chelsea.",
+          "es": "Delantero centro movil y goleador del Chelsea."
+        }
+      }
+    },
+    {
+      "name": "Iliman Ndiaye",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante driblador e versatil.",
+          "en": "Dribbling, versatile forward.",
+          "es": "Atacante regateador y versatil."
+        }
+      }
+    },
+    {
+      "name": "Assane Diao",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta veloz e habilidoso do Como, jovem revelacao.",
+          "en": "Fast, skilful winger from Como, a young revelation.",
+          "es": "Extremo veloz y habilidoso del Como, joven revelacion."
+        }
+      }
+    },
+    {
+      "name": "Yehvann Diouf",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Nice em ascensao na selecao.",
+          "en": "Nice goalkeeper on the rise with the national team.",
+          "es": "Portero del Nice en ascenso en la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Abdoulaye Seck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro alto e seguro, opcao confiavel na defesa.",
+          "en": "Tall, dependable centre-back, a reliable defensive option.",
+          "es": "Central alto y seguro, opcion confiable en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Mamadou Sarr",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem zagueiro do Chelsea, promessa da defesa.",
+          "en": "Young Chelsea centre-back, a defensive prospect.",
+          "es": "Joven central del Chelsea, promesa de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Antoine Mendy",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral jovem do Nice, energico nos dois lados.",
+          "en": "Young Nice full-back, energetic on both flanks.",
+          "es": "Lateral joven del Nice, energico en ambas bandas."
+        }
+      }
+    },
+    {
+      "name": "Pathe Ciss",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante combativo do Rayo Vallecano.",
+          "en": "Combative defensive midfielder from Rayo Vallecano.",
+          "es": "Mediocampista defensivo combativo del Rayo Vallecano."
+        }
+      }
+    },
+    {
+      "name": "Bara Ndiaye",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meio-campista jovem do Bayern, talento em formacao.",
+          "en": "Young Bayern midfielder, a developing talent.",
+          "es": "Mediocampista joven del Bayern, talento en formacion."
+        }
+      }
+    },
+    {
+      "name": "Bamba Dieng",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante veloz e oportunista do Lorient.",
+          "en": "Fast, opportunistic striker from Lorient.",
+          "es": "Delantero centro veloz y oportunista del Lorient."
+        }
+      }
+    },
+    {
+      "name": "Cherif Ndiaye",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante de area, faro de gol no Samsunspor.",
+          "en": "Penalty-box striker with a nose for goal at Samsunspor.",
+          "es": "Delantero centro de area, olfato de gol en el Samsunspor."
+        }
+      }
+    },
+    {
+      "name": "Ibrahim Mbaye",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta jovem do PSG, drible e velocidade.",
+          "en": "Young PSG winger with dribbling and pace.",
+          "es": "Extremo joven del PSG, regate y velocidad."
+        }
+      }
+    }
+  ]
+}

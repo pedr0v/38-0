@@ -1,0 +1,376 @@
+{
+  "id": "2013-flamengo-cdb",
+  "year": 2013,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Copa do Brasil 2013",
+    "en": "Copa do Brasil 2013",
+    "es": "Copa do Brasil 2013"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Mesmo vivendo um ano conturbado no Brasileirão, o Flamengo de Jayme de Almeida bateu o Athletico-PR na final e conquistou o tricampeonato da Copa do Brasil.",
+    "en": "Despite enduring a troubled year in the Brasileirão, Jayme de Almeida's Flamengo beat Athletico-PR in the final and claimed their third Copa do Brasil title.",
+    "es": "A pesar de vivir un año convulso en el Brasileirão, el Flamengo de Jayme de Almeida venció al Athletico-PR en la final y conquistó su tercer título de la Copa do Brasil."
+  },
+  "players": [
+    {
+      "name": "Felipe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e capitão da campanha do tri"
+      }
+    },
+    {
+      "name": "Paulo Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato no gol rubro-negro"
+      }
+    },
+    {
+      "name": "Léo Moura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo e dono da lateral direita por anos"
+      }
+    },
+    {
+      "name": "Samir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro revelado na campanha"
+      }
+    },
+    {
+      "name": "Wallace",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Ninho na zaga do título"
+      }
+    },
+    {
+      "name": "Cáceres",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor paraguaio versátil do elenco"
+      }
+    },
+    {
+      "name": "André Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-Arsenal, titular da lateral esquerda"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva da conquista"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de marcação do título"
+      }
+    },
+    {
+      "name": "Luiz Antônio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante cria do Ninho na campanha do tri"
+      }
+    },
+    {
+      "name": "Elias",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "motor do meio-campo, marcou na final do Maracanã"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio na conquista"
+      }
+    },
+    {
+      "name": "Carlos Eduardo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criação e bola parada no meio rubro-negro"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem meia do elenco campeão"
+      }
+    },
+    {
+      "name": "Renato Abreu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência e bola parada no meio-campo"
+      }
+    },
+    {
+      "name": "González",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia paraguaio do plantel rubro-negro"
+      }
+    },
+    {
+      "name": "Diego Silva",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do elenco campeão"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de movimentação no ataque do tri"
+      }
+    },
+    {
+      "name": "Hernane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "o Brocador, artilheiro da Copa do Brasil 2013 com 8 gols"
+      }
+    },
+    {
+      "name": "Marcelo Moreno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante boliviano do elenco campeão"
+      }
+    },
+    {
+      "name": "Nixon",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta jovem do plantel rubro-negro"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva da campanha do tri"
+      }
+    },
+    {
+      "name": "Anderson Pico",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo de rotação no elenco"
+      }
+    }
+  ]
+}

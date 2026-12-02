@@ -1,0 +1,254 @@
+{
+  "id": "2025-estudiantes-de-la-plata",
+  "year": 2025,
+  "club": "Estudiantes de La Plata",
+  "shortName": "EST",
+  "title": {
+    "pt": "Campeonato Argentino Clausura 2025",
+    "en": "Argentine Primera División Clausura 2025",
+    "es": "Campeonato Argentino Clausura 2025"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#E2001A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Estudiantes entrou nos mata-matas do Clausura 2025 como oitavo da sua zona, com mais derrotas que vitórias, e saiu campeão. Eliminou o Rosario Central, o Central Córdoba e o Gimnasia, no clássico de La Plata, sempre por 1 a 0 e fora de casa, e na final contra o Racing empatou com Guido Carrillo aos 90+2 e venceu por 5 a 4 nos pênaltis. Foi o sétimo título do clube, com Eduardo Domínguez, que uma semana depois ganhou o Trofeo de Campeones.",
+    "en": "Estudiantes entered the 2025 Clausura play-offs eighth in their zone, with more defeats than wins, and came out as champions. They beat Rosario Central, Central Córdoba and Gimnasia, in the La Plata derby, all 1-0 and all away, then in the final against Racing levelled through Guido Carrillo at 90+2 and won 5-4 on penalties. It was the club's seventh league title, under Eduardo Domínguez, and a week later they added the Trofeo de Campeones.",
+    "es": "Estudiantes entró a los playoffs del Clausura 2025 como octavo de su zona, con más derrotas que victorias, y salió campeón. Eliminó a Rosario Central, a Central Córdoba y a Gimnasia, en el clásico platense, siempre por 1 a 0 y de visitante, y en la final contra Racing empató con Guido Carrillo a los 90+2 y ganó 5 a 4 en los penales. Fue el séptimo título del club, con Eduardo Domínguez, que una semana después sumó también el Trofeo de Campeones."
+  },
+  "players": [
+    {
+      "name": "Fabricio Iacovich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Facundo Rodríguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Román Gómez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Ascacíbar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Núñez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Sosa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gabriel Neves",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guido Carrillo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tiago Palacios",
+      "pos": [
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Facundo Farías",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gastón Benedetti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Santiago Arzamendia",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joaquín Tobio Burgos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edwuin Cetré",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eric Meza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ezequiel Piovi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Castro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Medina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Alario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fabricio Pérez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Muslera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mikel Amondarain",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro González Pírez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

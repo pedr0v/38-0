@@ -1,0 +1,276 @@
+{
+  "id": "1974-poland",
+  "year": 1974,
+  "club": "Poland",
+  "shortName": "POL",
+  "title": {
+    "pt": "As Águias de Górski — 1974",
+    "en": "Górski's Eagles — 1974",
+    "es": "Las Águilas de Górski — 1974"
+  },
+  "titleType": "wcicon",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#DC143C"
+  },
+  "curiosity": {
+    "pt": "Eliminaram a Inglaterra nas eliminatórias, derrubaram Argentina, Itália e Brasil, e só foram detidos na 'Batalha da Água' de Frankfurt contra a Alemanha. Terceiro lugar e Lato artilheiro com 7 gols: a geração de ouro das Águias de Górski.",
+    "en": "They knocked England out in qualifying, took down Argentina, Italy and Brazil, and were only stopped in Frankfurt's 'Water Battle' against Germany. Third place and Lato top scorer with 7 goals: the golden generation of Górski's Eagles.",
+    "es": "Eliminaron a Inglaterra en las clasificatorias, derribaron a Argentina, Italia y Brasil, y solo fueron detenidos en la 'Batalla del Agua' de Frankfurt contra Alemania. Tercer lugar y Lato goleador con 7 goles: la generación de oro de las Águilas de Górski."
+  },
+  "players": [
+    {
+      "name": "Jan Tomaszewski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'clown' who stopped England at Wembley; at the '74 World Cup he saved two penalties, from Tapper and Hoeneß."
+      }
+    },
+    {
+      "name": "Andrzej Fischer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Górnik Zabrze goalkeeper, second choice between the posts."
+      }
+    },
+    {
+      "name": "Zygmunt Kalinowski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper, from Śląsk Wrocław."
+      }
+    },
+    {
+      "name": "Antoni Szymanowski",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Elite right-back from Wisła Kraków, a starter throughout the third-place campaign."
+      }
+    },
+    {
+      "name": "Jerzy Gorgoń",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Górnik Zabrze's blond tower: physical dominance, a goal against Sweden and the man who launched Poland's attacks from the back."
+      }
+    },
+    {
+      "name": "Władysław Żmuda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Named best young player of the '74 World Cup at age 20; he would go on to play in four World Cups for Poland."
+      }
+    },
+    {
+      "name": "Mirosław Bulzacki",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "ŁKS Łódź centre-back, did not feature at the World Cup."
+      }
+    },
+    {
+      "name": "Zbigniew Gut",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Odra Opole defender, a fringe squad member."
+      }
+    },
+    {
+      "name": "Adam Musiał",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Wisła Kraków left-back, a constant presence in Górski's side."
+      }
+    },
+    {
+      "name": "Henryk Wieczorek",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile Górnik Zabrze player, rarely used."
+      }
+    },
+    {
+      "name": "Henryk Kasperczak",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant box-to-box midfielder from Stal Mielec; he would become a well-travelled coach around the world."
+      }
+    },
+    {
+      "name": "Kazimierz Deyna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Maestro and captain of the Eagles: 3 goals, a place in the Team of the Tournament and third in the 1974 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Zygmunt Maszczyk",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "The lungs of the midfield, coming from Ruch Chorzów."
+      }
+    },
+    {
+      "name": "Lesław Ćmikiewicz",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Górski's twelfth man: he came on late to close out games."
+      }
+    },
+    {
+      "name": "Zdzisław Kapka",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young forward from Wisła Kraków, with only occasional minutes at the World Cup."
+      }
+    },
+    {
+      "name": "Marek Kusto",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wisła Kraków prospect, he went to the World Cup at age 20."
+      }
+    },
+    {
+      "name": "Grzegorz Lato",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "Golden Boot with 7 goals, including the one that beat Brazil and secured third place; selected for the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Andrzej Szarmach",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Five goals in the campaign: the other half of the lethal duo with Lato."
+      }
+    },
+    {
+      "name": "Robert Gadocha",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Devilish left winger from Legia Warszawa, the supply line for the Lato–Szarmach duo."
+      }
+    },
+    {
+      "name": "Jan Domarski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scorer of the Wembley goal that knocked England out in qualifying; a starter in second-round matches."
+      }
+    },
+    {
+      "name": "Kazimierz Kmiecik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Future all-time top scorer for Wisła Kraków, then 22 years old on the bench."
+      }
+    },
+    {
+      "name": "Roman Jakóbczak",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Lech Poznań forward, with no minutes at the World Cup."
+      }
+    }
+  ]
+}

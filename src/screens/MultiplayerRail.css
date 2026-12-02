@@ -1,0 +1,420 @@
+/* The multiplayer room beside the side rail of a desktop (desktop rework, D2). Every rule hangs on
+   `.app.app-shell-rail`, the shell of a desktop from 1024px: with that shell off (the site, the
+   phone shell) this file styles nothing. It is a file of its own because MultiplayerShell.css holds
+   the phone shell, whose rules hang on `.app.app-shell-on` and read no window width.
+   These rules own layout only. The seats keep their frames as GameEditorial.css and the frame
+   sheets paint them. */
+
+/* The room is two columns: the room itself on the left; the code, the one action and the chat in
+   a side column that follows the scroll. Two rules from the anchor ad: nothing is fixed in the strip
+   at the bottom of the window (--shell-anchor-zone), and the page scrolls as a document, so the only
+   box with a scroll of its own is the list of messages. */
+
+/* The ad of the waiting room is the third block of the grid: under the seats where the left column
+   holds its 728px, under the two columns in a narrower window. When the side column is the taller
+   one, the second row takes the difference, so the ad stays right under the seats.
+   In a room the rail is folded to its icons, so the left column is the window less 528px (the page
+   margins, the rail, the padding of the room and the side column) up to 752px: 728px from a window
+   of 1256px. */
+.app.app-shell-rail .room-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--shell-aside-w);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'main aside'
+    'insert aside';
+  column-gap: var(--shell-cols-gap);
+  align-items: start;
+}
+
+@media (max-width: 1255px) {
+  .app.app-shell-rail .room-cols {
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'main aside'
+      'insert insert';
+  }
+}
+
+/* A live draft takes the whole width: the room is one column around it. */
+.app.app-shell-rail .room-cols.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'main'
+    'insert';
+}
+
+/* The XI draft of a room: the side column of the room is the draft's (Draft.tsx `sideHost`), the
+   pitch card on top and its ad at the end. It starts at the top of the page, beside the head of
+   the room, so the whole pitch is above the strip of the anchor ad before any scroll; under the
+   head it started 400px down the page. The column is as tall as the room, so the card follows the
+   scroll down to the ad. */
+.app.app-shell-rail .room-draft-side {
+  display: flex;
+  flex-direction: column;
+  grid-area: aside;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.app.app-shell-rail .room-draft-side > .draft-side {
+  flex: 1 1 auto;
+}
+
+/* The head of the room is as narrow as the album there, and it holds the code, the chat and the
+   share button: the name on a line of its own when they do not fit beside it. */
+.app.app-shell-rail .room-cols.has-draft-side .room-rail-head-row {
+  flex-wrap: wrap;
+}
+
+.app.app-shell-rail .room-cols.has-draft-side .room-rail-head-side {
+  flex: 0 1 auto;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.app.app-shell-rail .room-cols-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.app.app-shell-rail .room-cols-insert {
+  grid-area: insert;
+  min-width: 0;
+}
+
+/* A member has no ad: the block leaves no gap. */
+.app.app-shell-rail .room-cols-insert:empty {
+  display: none;
+}
+
+.app.app-shell-rail .room-cols-insert .ad-multiplayer-lobby {
+  margin: 22px auto 0;
+}
+
+/* ── the head of the room ── */
+
+.app.app-shell-rail .room-rail-head {
+  min-width: 0;
+}
+
+.app.app-shell-rail .room-rail-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 10px;
+}
+
+.app.app-shell-rail .room-rail-head-name {
+  min-width: 0;
+}
+
+.app.app-shell-rail .room-rail-head .room-kicker {
+  margin: 0 0 4px;
+}
+
+.app.app-shell-rail .room-rail-head-side {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  max-width: 62%;
+}
+
+.app.app-shell-rail .room-rail-head-side .btn {
+  flex: none;
+  min-height: 36px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* The state of the room: a pill. Its text is dark on both themes (the pill keeps its colour). */
+.app.app-shell-rail .room-rail-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  border: 1.5px solid #221c13;
+  border-radius: 13px;
+  background: #f0b313;
+  padding: 0 10px;
+  color: #221c13;
+  font: 700 13px/1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.app.app-shell-rail .room-rail-status.is-ready,
+.app.app-shell-rail .room-rail-status.is-finished {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.app.app-shell-rail .room-rail-status.is-live {
+  border-color: #bd3327;
+  background: #bd3327;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .app.app-shell-rail .room-rail-status {
+  border-color: #f0b313;
+  color: #1a160e;
+}
+
+:root[data-theme='dark'] .app.app-shell-rail .room-rail-status.is-ready,
+:root[data-theme='dark'] .app.app-shell-rail .room-rail-status.is-finished {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+:root[data-theme='dark'] .app.app-shell-rail .room-rail-status.is-live {
+  border-color: #bd3327;
+  color: #fff;
+}
+
+/* The line under the name: what the room is set to, and the way to its settings. */
+.app.app-shell-rail .room-rail-edition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 18px;
+  min-height: 38px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink-soft);
+  font: 700 12px/1.4 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app.app-shell-rail .room-rail-edition-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app.app-shell-rail .room-rail-edition .club-entry-toggle {
+  margin: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.app.app-shell-rail .room-rail-settings {
+  appearance: none;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--green-dark);
+  font: 700 15px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app.app-shell-rail .room-rail-settings:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app.app-shell-rail .room-rail-settings:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* The segmented control: as wide as its labels, not as the column. */
+.app.app-shell-rail .room-segments {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0 14px;
+}
+
+.app.app-shell-rail .room-segments [role='tab'] {
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ── the seats ── */
+
+/* The page lays the waiting room out as seats + chat from 1100px. Here the chat is in the side
+   column, and the seats take the whole left column. */
+.app.app-shell-rail .room-edition.is-waiting .room-waiting-layout {
+  display: block;
+}
+
+/* Four in a row beside the side column, three in a narrower window: a seat narrower than about 165px
+   (four in the column of a window below 1240px) wraps the name of a Patrono frame under its badge.
+   The seats keep their frames. A room in a draft keeps the seats of the page ("Elencos"), as wide
+   as the page draws them. */
+.app.app-shell-rail .room-cols:not(.is-single):not(.has-draft-side) .player-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1239px) {
+  .app.app-shell-rail .room-cols:not(.is-single):not(.has-draft-side) .player-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.app.app-shell-rail .room-edition .player-list-panel .room-capacity-note {
+  margin-top: 16px;
+}
+
+/* ── the match ── */
+
+/* The page puts the panel "A seguir" beside the match. The left column is narrower than the page,
+   and the one action of the round is in the side column: the panel goes under the match. */
+.app.app-shell-rail .room-edition.is-playing .room-now-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app.app-shell-rail .room-now-panel > .room-ready-panel {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+/* ── the side column ── */
+
+/* It follows the scroll, and ends above the strip of the anchor ad: at the top of the page, where
+   the columns start (--room-cols-top, measured by the screen), and once it sticks. */
+.app.app-shell-rail .room-aside {
+  grid-area: aside;
+  position: sticky;
+  top: var(--shell-aside-top);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  max-height: calc(100vh - max(var(--room-cols-top, 22px), var(--shell-aside-top)) - var(--shell-anchor-zone));
+}
+
+.app.app-shell-rail .room-aside-card {
+  display: grid;
+  flex: none;
+  gap: 12px;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  padding: 14px;
+}
+
+.app.app-shell-rail .room-aside-invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app.app-shell-rail .room-aside-code {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+
+.app.app-shell-rail .room-aside-code .kicker {
+  margin: 0;
+}
+
+.app.app-shell-rail .room-aside-code strong {
+  font: 400 34px/1 'Anton', sans-serif;
+  letter-spacing: 0.12em;
+  user-select: all;
+}
+
+.app.app-shell-rail .room-aside-share {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Wide enough for "Copiado!", so the row does not move when the link is copied. */
+.app.app-shell-rail .room-aside-copy {
+  min-width: 104px;
+  min-height: 38px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.app.app-shell-rail .room-aside-card .room-shell-wait,
+.app.app-shell-rail .room-aside-note {
+  margin: 0;
+}
+
+.app.app-shell-rail .room-aside-note {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* The one action of the room (AppBottomBar, docked): the card is its border and its paper. */
+.app.app-shell-rail .room-aside-card .room-bottombar-slot:empty {
+  display: none;
+}
+
+.app.app-shell-rail .room-aside-card .app-bottombar.is-docked {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.app.app-shell-rail .room-aside-card .app-bottombar-inner > .btn {
+  min-height: 48px;
+  font-size: 17px;
+}
+
+/* The chat, docked: as tall as the window lets it, and no taller than 600px. The list of messages
+   scrolls inside it. */
+.app.app-shell-rail .room-aside-chat {
+  display: flex;
+  flex: 0 1 600px;
+  min-width: 0;
+  min-height: 260px;
+}
+
+.app.app-shell-rail .room-aside-chat .chat-panel {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.app.app-shell-rail .room-aside-chat .chat-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  align-content: start;
+}
+
+/* Before the player agrees to the rules of the chat, they take the place of the messages. */
+.app.app-shell-rail .room-aside-chat .chat-consent {
+  flex: 1 1 auto;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ── the notices fixed to the bottom of the window ── */
+
+/* The notice of the room and the banner of a club that enters it: beside the rail they stay above
+   the strip of the anchor ad. */
+.app.app-shell-on.app-shell-rail .room-edition .multiplayer-msg,
+.app.app-shell-on.app-shell-rail .room-edition .club-entry {
+  bottom: calc(var(--shell-anchor-zone) + 12px);
+}

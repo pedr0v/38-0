@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-2004-brazil",
+  "year": 2004,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeão da Copa América de 2004",
+    "en": "2004 Copa América champions",
+    "es": "Campeón de la Copa América de 2004"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2004.",
+    "en": "This team won the 2004 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2004."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Júlio César",
+      "no": "1",
+      "club": "Flamengo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mancini",
+      "no": "2",
+      "club": "Roma",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luisão",
+      "no": "3",
+      "club": "Benfica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan",
+      "no": "4",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato",
+      "no": "5",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Nery",
+      "no": "6",
+      "club": "São Paulo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adriano",
+      "no": "7",
+      "club": "Inter Milan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kléberson",
+      "no": "8",
+      "club": "Manchester United",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luís Fabiano",
+      "no": "9",
+      "club": "São Paulo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex",
+      "no": "10",
+      "club": "Cruzeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edu",
+      "no": "11",
+      "club": "Arsenal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fábio",
+      "no": "12",
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maicon",
+      "no": "13",
+      "club": "Mónaco",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Bordon",
+      "no": "14",
+      "club": "VfB Stuttgart",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cris",
+      "no": "15",
+      "club": "Cruzeiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dudu Cearense",
+      "no": "16",
+      "club": "Kashiwa Reysol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adriano Correia",
+      "no": "17",
+      "club": "Coritiba",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Júlio Baptista",
+      "no": "18",
+      "club": "Sevilla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego",
+      "no": "19",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Felipe",
+      "no": "20",
+      "club": "Flamengo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Oliveira",
+      "no": "21",
+      "club": "Valencia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vágner Love",
+      "no": "22",
+      "club": "Palmeiras",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

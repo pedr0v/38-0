@@ -1,0 +1,383 @@
+{
+  "id": "2026-arsenal",
+  "year": 2026,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Premier League 2026",
+    "en": "Premier League 2026",
+    "es": "Premier League 2026"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de Mikel Arteta conquistou o primeiro título inglês desde os Invencíveis de 2003-04, confirmado em 19 de maio de 2026, quando o Manchester City empatou com o Bournemouth. Fez 85 pontos, sofreu só 27 gols, David Raya passou 19 jogos da liga sem ser vazado e Viktor Gyökeres marcou 21 gols na temporada de estreia. O time ainda chegou invicto à final da Champions League e perdeu nos pênaltis para o Paris Saint-Germain, em Budapeste.",
+    "en": "Mikel Arteta's Arsenal won their first league title since the 2003-04 Invincibles, confirmed on 19 May 2026 when Manchester City drew at Bournemouth. They finished on 85 points with only 27 goals conceded, David Raya kept 19 league clean sheets and Viktor Gyökeres scored 21 goals in his first season. They also reached the Champions League final unbeaten and lost it to Paris Saint-Germain on penalties in Budapest.",
+    "es": "El Arsenal de Mikel Arteta ganó su primera liga desde los Invencibles de 2003-04, confirmada el 19 de mayo de 2026, cuando el Manchester City empató con el Bournemouth. Sumó 85 puntos, recibió solo 27 goles, David Raya dejó su arco en cero en 19 partidos de liga y Viktor Gyökeres marcó 21 goles en su primera temporada. Además llegó invicto a la final de la Champions League y la perdió por penales ante el Paris Saint-Germain, en Budapest."
+  },
+  "players": [
+    {
+      "name": "David Raya",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "19 league clean sheets, equalling the club record, and a place in the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Kepa Arrizabalaga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Chelsea for £5 million: 12 appearances, ten of them in the domestic cups"
+      }
+    },
+    {
+      "name": "Jurrien Timber",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "44 appearances, four goals and a place in the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Ben White",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "30 appearances, 12 of them in the league"
+      }
+    },
+    {
+      "name": "William Saliba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "50 appearances and a place in the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Gabriel Magalhaes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "51 appearances, four goals and a place in the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Piero Hincapié",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Joined on a season-long loan from Bayer Leverkusen: 39 appearances"
+      }
+    },
+    {
+      "name": "Cristhian Mosquera",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Valencia at 21: 35 appearances in his first season"
+      }
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "36 appearances, 26 of them in the league"
+      }
+    },
+    {
+      "name": "Myles Lewis-Skelly",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "36 appearances, 20 of them in the league"
+      }
+    },
+    {
+      "name": "Martín Zubimendi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Real Sociedad: a squad-high 57 appearances and six goals"
+      }
+    },
+    {
+      "name": "Declan Rice",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "55 appearances, five goals and a place in the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Christian Nørgaard",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Brentford for an initial £10 million: 20 appearances"
+      }
+    },
+    {
+      "name": "Martin Odegaard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Captain who lifted the Premier League trophy after the final-day win at Crystal Palace"
+      }
+    },
+    {
+      "name": "Eberechi Eze",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Crystal Palace for an initial £60 million: 52 appearances and ten goals"
+      }
+    },
+    {
+      "name": "Mikel Merino",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "34 appearances and six goals"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "11 goals in 49 appearances, one of them the winner against Atlético Madrid in the Champions League semi-final"
+      }
+    },
+    {
+      "name": "Noni Madueke",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Chelsea for an initial £48.5 million: 43 appearances and eight goals"
+      }
+    },
+    {
+      "name": "Leandro Trossard",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "50 appearances and eight goals, one of them the 83rd-minute winner at West Ham in May"
+      }
+    },
+    {
+      "name": "Gabriel Martinelli",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "53 appearances and 11 goals, six of them in the Champions League"
+      }
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Sporting: Arsenal's top scorer with 21 goals, 14 of them in the league"
+      }
+    },
+    {
+      "name": "Kai Havertz",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Headed the winner against Burnley in May and scored in the Champions League final"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "27 appearances and six goals"
+      }
+    }
+  ]
+}

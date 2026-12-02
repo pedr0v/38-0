@@ -1,0 +1,286 @@
+{
+  "id": "2025-rosario-central",
+  "year": 2025,
+  "club": "Rosario Central",
+  "shortName": "ROS",
+  "title": {
+    "pt": "Campeonato Argentino 2025 (tabela anual)",
+    "en": "Argentine Primera División 2025 (annual table)",
+    "es": "Campeonato Argentino 2025 (tabla anual)"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003da5",
+    "secondary": "#ffd100"
+  },
+  "curiosity": {
+    "pt": "Ninguém somou mais que o Rosario Central em 2025: 66 pontos nos 32 jogos da tabela anual, com só duas derrotas e 16 gols sofridos, quatro pontos à frente do Boca. Em novembro, com o Clausura em disputa, a AFA criou o título de Campeón de Liga para o líder dessa tabela e o entregou ao time de Ariel Holan, decisão polêmica por não estar no regulamento. Nos mata-matas, caiu por 1 a 0 para o Huracán no Apertura e para o Estudiantes no Clausura.",
+    "en": "No club took more points in 2025 than Rosario Central: 66 from the 32 matches of the annual table, with two defeats and 16 goals conceded, four points clear of Boca Juniors. In November, with the Clausura still on, the AFA created the Campeón de Liga title for the leader of that table and gave it to Ariel Holan's side, a disputed call as it was not in the rules. Huracán in the Apertura and Estudiantes in the Clausura knocked them out, both 1-0.",
+    "es": "Nadie sumó más que Rosario Central en 2025: 66 puntos en los 32 partidos de la tabla anual, con dos derrotas y 16 goles en contra, cuatro puntos más que Boca. En noviembre, con el Clausura en juego, la AFA creó el título de Campeón de Liga para el líder de esa tabla y se lo entregó al equipo de Ariel Holan, decisión polémica porque no estaba en el reglamento. En los playoffs cayó 1 a 0 con Huracán en el Apertura y con Estudiantes en el Clausura."
+  },
+  "players": [
+    {
+      "name": "Jorge Broun",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Quintana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Sández",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franco Ibarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Komar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maximiliano Lovera",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Gómez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enzo Copetti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Malcorra",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Ferreira",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Facundo Mallo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Giménez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Agustín Bravo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Axel Werner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santi López",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lautaro Giaccone",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Augusto Solari",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Giménez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gaspar Duarte",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tomás O'Connor",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emanuel Coronel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Elordi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Agustín Módica",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Ortiz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jaminton Campaz",
+      "pos": [
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Navarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

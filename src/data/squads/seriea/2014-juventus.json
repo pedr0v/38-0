@@ -1,0 +1,264 @@
+{
+  "id": "2014-juventus",
+  "year": 2014,
+  "club": "Juventus",
+  "shortName": "JUV",
+  "title": {
+    "pt": "Serie A 2014",
+    "en": "Serie A 2014",
+    "es": "Serie A 2014"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Com Antonio Conte, a Juventus ganhou a terceira Serie A seguida com 102 pontos e 33 vitórias, recorde do campeonato, 17 pontos à frente da Roma. Foi o 30º título da liga do clube, que lhe deu o direito a uma terceira estrela no escudo. Carlos Tevez marcou 19 gols, e na Liga Europa o time caiu na semifinal para o Benfica, depois de perder por 2 a 1 fora e empatar por 0 a 0 em casa.",
+    "en": "Under Antonio Conte, Juventus won a third Serie A title in a row with a record 102 points and 33 wins, 17 points clear of Roma. It was the club's 30th league title, earning the right to a third gold star on the crest. Carlos Tevez scored 19 goals, and in the Europa League the team went out in the semi-finals to Benfica after a 2-1 away defeat and a 0-0 draw at home.",
+    "es": "Con Antonio Conte, la Juventus ganó su tercera Serie A seguida con 102 puntos y 33 victorias, récord del campeonato, 17 puntos por encima de la Roma. Fue el título de liga número 30 del club, que le dio el derecho a una tercera estrella en el escudo. Carlos Tevez marcó 19 goles, y en la Europa League el equipo cayó en semifinales ante el Benfica, tras perder 2 a 1 de visitante y empatar 0 a 0 de local."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Storari",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubinho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Cáceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Angelo Ogbonna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Federico Peluso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Barzagli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Bonucci",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stephan Lichtsteiner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paul Pogba",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simone Pepe",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudio Marchisio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Simone Padoin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andrea Pirlo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kwadwo Asamoah",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mauricio Isla",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mirko Vučinić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastian Giovinco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fernando Llorente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dani Osvaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fabio Quagliarella",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

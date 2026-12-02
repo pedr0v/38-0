@@ -1,0 +1,297 @@
+{
+  "id": "2010-guadalajara-lib",
+  "year": 2010,
+  "club": "Guadalajara",
+  "shortName": "GDL",
+  "title": {
+    "pt": "Vice da Libertadores 2010",
+    "en": "Libertadores 2010 runners-up",
+    "es": "Subcampeón de la Libertadores 2010"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Guadalajara entrou direto nas oitavas, vaga acertada depois do surto de gripe H1N1 que marcou a edição de 2009, e passou por Vélez Sarsfield e Libertad no saldo de gols antes de bater a Universidad de Chile na semifinal. Segundo clube mexicano em uma final, o time de José Luis Real perdeu para o Internacional por 2 a 1 em casa, depois de sair na frente com Bautista, e por 3 a 2 no Beira-Rio, com gols de Fabián e Bravo.",
+    "en": "Guadalajara entered directly in the round of 16, a place agreed after the H1N1 flu outbreak that disrupted the 2009 edition, and went through against Vélez Sarsfield and Libertad on goal difference before beating Universidad de Chile in the semi-finals. The second Mexican club to reach a final, José Luis Real's side lost to Internacional 2-1 at home after Bautista had put them ahead, and 3-2 at the Beira-Rio, with goals from Fabián and Bravo.",
+    "es": "Guadalajara entró directo en octavos, un cupo acordado tras el brote de gripe H1N1 que marcó la edición de 2009, y superó a Vélez Sarsfield y Libertad por diferencia de goles antes de vencer a Universidad de Chile en semifinales. Segundo club mexicano en una final, el equipo de José Luis Real perdió ante Internacional 2 a 1 en casa, tras ponerse en ventaja con Bautista, y 3 a 2 en el Beira-Rio, con goles de Fabián y Bravo."
+  },
+  "players": [
+    {
+      "name": "Luis Michel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Sergio Arias",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jonny Magallón",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Héctor Reynoso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mario de Luna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Christian Pérez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Antonio Ocampo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Ponce",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Xavier Báez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Édgar Mejía",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Patricio Araujo",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Dionicio Escalante",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ulises Dávila",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Adolfo Bautista",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Omar Arellano",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alberto Medina",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marco Fabián",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Omar Bravo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Michel Vázquez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

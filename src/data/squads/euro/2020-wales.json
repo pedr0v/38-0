@@ -1,0 +1,289 @@
+{
+  "id": "2020-wales",
+  "year": 2020,
+  "club": "Wales",
+  "shortName": "WAL",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2020",
+    "en": "Historic 2020 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2020"
+  },
+  "titleType": "europarticipant",
+  "league": "euro",
+  "colors": {
+    "primary": "#D5001C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2020 em uma campanha histórica. O elenco incluía Chris Gunter, que chegou ao torneio com 101 jogos pela seleção.",
+    "en": "This team contested the 2020 European Championship in a historic campaign. The squad included Chris Gunter, who entered the tournament with 101 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 2020 en una campaña histórica. La plantilla incluía a Chris Gunter, que llegó al torneo con 101 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Wayne Hennessey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Gunter",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neco Williams",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ben Davies",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tom Lockyer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joe Rodon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joe Allen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harry Wilson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tyler Roberts",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aaron Ramsey",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gareth Bale",
+      "pos": [
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danny Ward",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kieffer Moore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Connor Roberts",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ethan Ampadu",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joe Morrell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rhys Norrington-Davies",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonny Williams",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Brooks",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel James",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adam Davies",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chris Mepham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dylan Levitt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ben Cabango",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubin Colwill",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matthew Smith",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

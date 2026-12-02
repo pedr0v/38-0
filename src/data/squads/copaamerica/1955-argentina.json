@@ -1,0 +1,290 @@
+{
+  "id": "copaamerica-1955-argentina",
+  "year": 1955,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1955",
+    "en": "1955 Copa América champions",
+    "es": "Campeón de la Copa América de 1955"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1955.",
+    "en": "This team won the 1955 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1955."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Luis Bagnato",
+      "no": null,
+      "club": "Banfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arnaldo Balay",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Bonelli",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Borello",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Cecconato",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Colmán",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Norberto Conde",
+      "no": null,
+      "club": "Vélez Sársfield",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Osvaldo Cruz",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Cucchiaroni",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Dellacha",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Grillo",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Gutiérrez",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Labruna",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Leguía",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Francisco Lombardo",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roqué Marrapodi",
+      "no": null,
+      "club": "Ferro Carril Oeste",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodolfo Micheli",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eliseo Mouriño",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Musimessi",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pascasio Sola",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Vairo",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santiago Vernazza",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI",
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

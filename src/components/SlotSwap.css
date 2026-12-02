@@ -1,0 +1,53 @@
+/* The states of "drag to swap" (src/slotSwap.ts), on a slot of the pitch map or on a slot row of a
+   list. A slot that cannot move gets no rule here. */
+
+.swap-slot.is-swap-movable {
+  cursor: grab;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Held by a drag: it follows the pointer (the transform is set by the gesture) and lets the pointer
+   see the slot under it. */
+.swap-slot.is-swap-dragging {
+  position: relative;
+  z-index: 30;
+  pointer-events: none;
+  cursor: grabbing;
+  transition: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+}
+
+/* Selected by a tap: waiting for its destination. */
+.swap-slot.is-swap-picked {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+  border-radius: 6px;
+  background: rgba(240, 179, 19, 0.22);
+}
+
+.swap-slot.is-swap-target {
+  outline: 2px dashed var(--green);
+  outline-offset: 1px;
+  border-radius: 6px;
+  background: rgba(25, 113, 58, 0.12);
+  cursor: pointer;
+}
+
+.swap-slot.is-swap-target.is-swap-over {
+  outline-style: solid;
+  background: rgba(25, 113, 58, 0.34);
+}
+
+.swap-slot.is-swap-refused {
+  opacity: 0.38;
+}
+
+:root[data-theme='dark'] .swap-slot.is-swap-target { outline-color: #5fc886; background: rgba(95, 200, 134, 0.14); }
+:root[data-theme='dark'] .swap-slot.is-swap-target.is-swap-over { background: rgba(95, 200, 134, 0.36); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .swap-slot.is-swap-target { transition: background-color 120ms ease-out; }
+}

@@ -1,0 +1,599 @@
+/* The multiplayer room and lobby in the app shell (mobile rework, phase 2). Every rule hangs on
+   `.app.app-shell-on` (the page) or `html.app-shell` (the header and the sheets, which are drawn
+   outside the page): with the shell off this file styles nothing.
+   These rules own layout only. The seats keep their frames as GameEditorial.css and the frame
+   sheets paint them. */
+
+/* ───────────── the app header of a room ───────────── */
+
+/* The code and the share button take a third of a phone header: with them the row is Back, the
+   title in what is left, then the actions. */
+html.app-shell .app-header:has(.room-header-code) .app-header-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+html.app-shell .app-header:has(.room-header-code) .app-header-title {
+  max-width: none;
+  padding: 0 4px;
+  text-align: center;
+}
+
+/* Wide enough for "Copiado!", so the header does not move when the link is copied. */
+html.app-shell .room-header-code {
+  justify-content: center;
+  min-width: 92px;
+  margin-right: 2px;
+  cursor: pointer;
+}
+
+html.app-shell .room-header-code:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ───────────── the room page ───────────── */
+
+/* The page reserved 100px for the floating chat button. The shell has no such button: the chat is
+   a bar on the bottom edge of a phone (below), and the bars reserve their own height. */
+.app.app-shell-on .multiplayer-screen.room-edition {
+  padding-top: 4px;
+  padding-bottom: 24px;
+}
+
+/* A segment that is not on view. Some of these panels set their own display. */
+.app.app-shell-on .room-edition [hidden] {
+  display: none;
+}
+
+.app.app-shell-on .room-shell-head {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app.app-shell-on .room-shell-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app.app-shell-on .room-shell-head .room-kicker {
+  min-width: 0;
+  margin: 0;
+}
+
+.app.app-shell-on .room-shell-head-row .btn {
+  flex: none;
+  min-height: 36px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.app.app-shell-on .room-shell-title {
+  margin: 0;
+  font: 400 clamp(24px, 6.8vw, 40px)/1.12 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.app.app-shell-on .room-shell-title > span {
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.app.app-shell-on .room-shell-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+}
+
+.app.app-shell-on .room-shell-wait .room-start-hint {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+}
+
+/* The row that opens the settings sheet. */
+.app.app-shell-on .room-shell-settings {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin: 2px 0 0;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper-card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 8px 12px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.app.app-shell-on .room-shell-settings:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.app.app-shell-on .room-shell-settings:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.app.app-shell-on .room-shell-settings-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app.app-shell-on .room-shell-settings-copy b {
+  font: 400 18px/1.2 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.app.app-shell-on .room-shell-settings-copy span {
+  color: var(--ink-soft);
+  font: 700 12px/1.4 'Courier Prime', monospace;
+}
+
+.app.app-shell-on .room-shell-settings-arrow {
+  flex: none;
+  font: 700 28px/1 'Archivo Narrow', sans-serif;
+}
+
+.app.app-shell-on .room-segments {
+  margin: 14px 0;
+}
+
+/* Four segments on a 360px phone: the labels keep one line. */
+.app.app-shell-on .room-segments [role='tab'] {
+  padding: 0 2px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.app.app-shell-on .room-seg-panel {
+  min-width: 0;
+}
+
+/* The first block of a segment starts at the segmented control. */
+.app.app-shell-on .room-seg-panel > .paper-panel:first-child,
+.app.app-shell-on .room-edition .multiplayer-room-grid {
+  margin-top: 0;
+}
+
+/* The seats under the squads: the same panel as in the waiting room. */
+.app.app-shell-on .room-seg-panel > .player-list-panel,
+.app.app-shell-on .room-championship [role='tabpanel'] > .player-list-panel {
+  margin-top: 18px;
+}
+
+/* The bar of the room. Its node sits outside the segments. */
+.app.app-shell-on .room-bottombar .room-bottombar-note {
+  flex: 1 0 100%;
+  color: var(--ink-soft);
+  font: 700 12px/1.3 'Courier Prime', monospace;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.app.app-shell-on .room-bottombar .btn {
+  font-size: 18px;
+  white-space: normal;
+}
+
+/* The notice of the room stays above the bar. */
+.app.app-shell-on:has(.room-bottombar) .multiplayer-msg {
+  bottom: calc(18px + var(--shell-bottombar-h, 76px));
+}
+
+/* ───────────── the chat bar of a room (a phone) ───────────── */
+
+/* A thin bar on the bottom edge of the room, in every state of it: the last line of the chat, the
+   count of the unread ones, and a tap that opens the chat sheet. Only the shell of a phone renders
+   it (roomChatBar). It is 44px of touch under a 2px rule, and keeps the home indicator clear. */
+.app.app-shell-on:has(.room-chatbar) {
+  --room-chatbar-h: calc(46px + env(safe-area-inset-bottom, 0px));
+}
+
+.app.app-shell-on .room-chatbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 55;
+  box-sizing: border-box;
+  height: var(--room-chatbar-h);
+  border-top: 2px solid var(--ink);
+  background: var(--paper-card);
+  padding: 0 max(6px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(6px, env(safe-area-inset-left, 0px));
+}
+
+.app.app-shell-on .room-chatbar-button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  height: 44px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 8px;
+  color: var(--ink);
+  font: 400 15px/1.2 'Archivo Narrow', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app.app-shell-on .room-chatbar-button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.app.app-shell-on .room-chatbar-icon,
+.app.app-shell-on .room-chatbar-open {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.app.app-shell-on .room-chatbar-open {
+  opacity: 0.6;
+}
+
+/* One line: a long message ends in "…", and the count and the arrow never leave the bar. */
+.app.app-shell-on .room-chatbar-text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app.app-shell-on .room-chatbar-text b,
+.app.app-shell-on .room-chatbar.has-unread .room-chatbar-text {
+  color: var(--ink);
+}
+
+/* No line to show yet: the bar says what it opens. */
+.app.app-shell-on .room-chatbar-text.is-label {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app.app-shell-on .room-chatbar-count {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--red);
+  padding: 0 6px;
+  color: #fff;
+  font: 700 13px/22px 'Archivo Narrow', sans-serif;
+  text-align: center;
+}
+
+/* The one action of the room, or the tray of its draft (AppBottomBar), sits on the chat bar, which
+   keeps the home indicator clear for both. */
+.app.app-shell-on:has(.room-chatbar) .app-bottombar {
+  bottom: var(--room-chatbar-h);
+  padding-bottom: 10px;
+}
+
+/* The page ends above the chat bar, and above the two bars when the room has its action. */
+html.app-shell .app.app-shell-on:has(.room-chatbar) {
+  padding-bottom: calc(var(--room-chatbar-h) + 24px);
+}
+
+html.app-shell .app.app-shell-on:has(.room-chatbar):has(.app-bottombar) {
+  padding-bottom: calc(var(--shell-bottombar-h, 76px) + var(--room-chatbar-h) + 24px);
+}
+
+/* The notice of the room and the entrance of a club stay above the bars. The entrance is never
+   lower than the 80px it has everywhere else. */
+.app.app-shell-on:has(.room-chatbar) .multiplayer-msg {
+  bottom: calc(18px + var(--room-chatbar-h));
+}
+
+.app.app-shell-on:has(.room-chatbar):has(.app-bottombar) .multiplayer-msg {
+  bottom: calc(18px + var(--shell-bottombar-h, 76px) + var(--room-chatbar-h));
+}
+
+.app.app-shell-on:has(.room-chatbar) .club-entry {
+  bottom: max(80px, calc(18px + var(--room-chatbar-h)));
+}
+
+.app.app-shell-on:has(.room-chatbar):has(.app-bottombar) .club-entry {
+  bottom: calc(18px + var(--shell-bottombar-h, 76px) + var(--room-chatbar-h));
+}
+
+/* ───────────── the sheets of a room ───────────── */
+
+html.app-shell .room-sheet-body {
+  display: grid;
+  gap: 16px;
+  padding: 4px 16px 20px;
+}
+
+html.app-shell .room-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html.app-shell .room-sheet-head h2 {
+  margin: 0;
+  font: 400 26px/1.1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+html.app-shell .room-sheet-close,
+html.app-shell .mpl-sheet-close {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 30px/1 'Archivo Narrow', sans-serif;
+  cursor: pointer;
+}
+
+html.app-shell .room-sheet-close:focus-visible,
+html.app-shell .mpl-sheet-close:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+html.app-shell .room-sheet-section {
+  display: grid;
+  gap: 8px;
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+
+html.app-shell .room-sheet-section h3 {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 700 12px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.app-shell .room-sheet-facts h3 {
+  color: var(--ink);
+  font: 400 26px/1.15 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+html.app-shell .room-sheet-facts h3 > span {
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+html.app-shell .room-sheet-facts p {
+  margin: 0;
+}
+
+html.app-shell .room-sheet-facts .room-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font: 700 12px/1.4 'Courier Prime', monospace;
+  text-transform: uppercase;
+}
+
+html.app-shell .room-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+html.app-shell .room-sheet-row .chip {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html.app-shell .room-sheet-toggles {
+  display: grid;
+  gap: 8px;
+}
+
+html.app-shell .room-sheet-toggles .multiplayer-auto-ready-toggle {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+html.app-shell .room-sheet-body .multiplayer-beta-note {
+  margin: 0;
+}
+
+/* The chat: the same panel, as tall as its sheet, with the messages taking what is left. */
+html.app-shell .room-chat-sheet .overlay-sheet-scroll {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html.app-shell .room-chat-sheet .chat-panel {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  border: 0;
+  box-shadow: none;
+}
+
+html.app-shell .room-chat-sheet .chat-messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  align-content: start;
+}
+
+/* The chat sheet of a room sits one layer under the older modals (240, see OverlaySheet.css). The
+   dialogs its lines open (the player actions of "⋯", then the gift checkout) are drawn in the page,
+   which comes before the sheet in the document: at the same layer the sheet covered them. */
+html.app-shell .overlay-sheet:has(> .room-chat-sheet:not(.multi-chat-sheet)) {
+  z-index: 239;
+}
+
+/* The two dialogs of the room, as the content of a sheet: the sheet is the paper and the border. */
+html.app-shell .room-choice-sheet .choice-box {
+  max-width: none;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  padding: 6px 16px 20px;
+}
+
+html.app-shell .room-choice-sheet .choice-box .slots {
+  flex-direction: column;
+}
+
+html.app-shell .room-headline-sheet .final-paper {
+  max-width: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ───────────── the lobby ───────────── */
+
+/* One column at every width: the create form, which made the first column, is a sheet. */
+.app.app-shell-on .mpl-rooms {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+/* 4px on the right and below: the room of the shadow of the buttons. */
+.app.app-shell-on .mpl-shell-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 4px 4px 0;
+}
+
+/* "Tenho um código" keeps one line on a 360px phone. */
+.app.app-shell-on .mpl-shell-actions .mpl-btn {
+  min-height: 56px;
+  padding: 8px 6px;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.app.app-shell-on .mpl-shell-actions .mpl-join-offer {
+  grid-column: 1 / -1;
+}
+
+/* The sheets of the lobby. */
+html.app-shell .mpl-sheet .mpl-create-head {
+  flex-wrap: wrap;
+  padding: 0 8px 8px 16px;
+  border-bottom-width: 2px;
+}
+
+html.app-shell .mpl-sheet .mpl-create-head h2 {
+  font-size: 26px;
+}
+
+html.app-shell .mpl-sheet .mpl-create-as {
+  flex: 1 1 100%;
+  padding-right: 8px;
+}
+
+/* The scroll area of the sheet already keeps the home indicator clear. */
+html.app-shell .mpl-sheet .mpl-cta {
+  padding-bottom: 12px;
+}
+
+html.app-shell .mpl-join-sheet .mpl-create-head {
+  min-height: 44px;
+}
+
+html.app-shell .mpl-join-sheet-body {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+html.app-shell .mpl-join-sheet .mpl-join-code {
+  border-color: var(--ink);
+}
+
+/* The message of the screen (a refused join), read in the sheet right under the code: the toast of
+   the page would sit behind the sheet, and a phone keyboard leaves this place on view. */
+html.app-shell .mpl-join-sheet .mpl-join-msg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  border: 3px solid var(--red);
+  background: var(--paper-card);
+  color: var(--ink);
+  padding: 8px 8px 8px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+html.app-shell .mpl-join-sheet .mpl-join-msg span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html.app-shell .mpl-join-sheet .mpl-join-msg button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+html.app-shell .mpl-join-sheet .mpl-join-note {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+  opacity: 1;
+}
+
+html.app-shell .mpl-join-sheet-body > .mpl-btn {
+  justify-self: start;
+  min-height: 44px;
+}

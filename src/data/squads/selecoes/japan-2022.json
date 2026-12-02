@@ -1,0 +1,287 @@
+{
+  "id": "japan-2022",
+  "year": 2022,
+  "club": "Japan",
+  "shortName": "JPN",
+  "title": {
+    "pt": "Oitavas de final 2022",
+    "en": "Round of 16 2022",
+    "es": "Octavos de final 2022"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#000555",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Japão virou tanto sobre a Alemanha quanto sobre a Espanha e liderou o 'grupo da morte', ajudado pela famosa bola da 'linha de Mitoma' por um milímetro que nunca saiu de jogo — antes de mais uma decepção nos pênaltis nas oitavas de final, desta vez contra a Croácia.",
+    "en": "Japan came from behind to beat both Germany and Spain and top the 'group of death', helped by the famous millimetre 'Mitoma line' ball that never left play — before another round-of-16 penalty heartbreak, this time against Croatia.",
+    "es": "Japón remontó tanto a Alemania como a España y lideró el 'grupo de la muerte', ayudado por el famoso balón de la 'línea de Mitoma' por un milímetro que nunca salió de juego — antes de otra decepción en los penaltis de octavos de final, esta vez ante Croacia."
+  },
+  "players": [
+    {
+      "name": "Daichi Kamada",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Eintracht Frankfurt's Europa League winner and Japan's creative hub between the lines in Qatar."
+      }
+    },
+    {
+      "name": "Kaoru Mitoma",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Kept the ball in play by millimetres on the byline against Spain — the 'Mitoma line' assist that knocked Germany out."
+      }
+    },
+    {
+      "name": "Takehiro Tomiyasu",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Arsenal's quiet wall: shut down whichever flank threatened Japan most against Spain and Croatia."
+      }
+    },
+    {
+      "name": "Wataru Endo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Stuttgart's duel monster who out-fought Germany's midfield in the famous 2-1 comeback."
+      }
+    },
+    {
+      "name": "Junya Ito",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Japan's fastest outlet on the right, a starter in the wins over Germany and Spain and the Croatia tie."
+      }
+    },
+    {
+      "name": "Ritsu Doan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Super-sub who came off the bench to score the equaliser against BOTH Germany and Spain."
+      }
+    },
+    {
+      "name": "Hidemasa Morita",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Sporting CP's metronome who set Japan's tempo alongside Endo."
+      }
+    },
+    {
+      "name": "Ko Itakura",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Defensive rock of the group stage; his suspension was sorely felt in the Croatia tie."
+      }
+    },
+    {
+      "name": "Maya Yoshida",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain at his third World Cup who marshalled the upsets of Germany and Spain, then saw his shootout penalty saved."
+      }
+    },
+    {
+      "name": "Takefusa Kubo",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Real Sociedad's starlet, a starter in the wins over Germany and Spain at just 21."
+      }
+    },
+    {
+      "name": "Takumi Minamino",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "His cut-back parried by Neuer teed up Doan's equaliser against Germany, then saw Japan's first shootout penalty saved by Livaković."
+      }
+    },
+    {
+      "name": "Shuichi Gonda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Produced a famous quadruple save against Germany to keep the comeback alive."
+      }
+    },
+    {
+      "name": "Daizen Maeda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Celtic's relentless presser who opened the scoring against Croatia in the round of 16."
+      }
+    },
+    {
+      "name": "Ao Tanaka",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Bundled in the winner against Spain from Mitoma's millimetre cut-back — the goal that topped the group."
+      }
+    },
+    {
+      "name": "Takuma Asano",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Off the bench to lash in the winner against Germany from an impossible angle."
+      }
+    },
+    {
+      "name": "Miki Yamane",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Kawasaki Frontale right-back who started the Costa Rica match in Japan's giant-killing group campaign."
+      }
+    },
+    {
+      "name": "Hiroki Sakai",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veteran of three World Cups who started the opening upset of Germany."
+      }
+    },
+    {
+      "name": "Yuto Nagatomo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "At his fourth World Cup, the 'Bravo!' man who kept the dressing room burning."
+      }
+    },
+    {
+      "name": "Hiroki Ito",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young Stuttgart left-footer who came on at half-time against Costa Rica for his only minutes in Qatar."
+      }
+    },
+    {
+      "name": "Gaku Shibasaki",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Hero of the 2018 campaign, now a veteran voice in reserve."
+      }
+    },
+    {
+      "name": "Ayase Ueda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cercle Brugge's young striker who led the line in the Costa Rica match."
+      }
+    },
+    {
+      "name": "Eiji Kawashima",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "At 39, a fourth straight World Cup as the squad's goalkeeping elder."
+      }
+    },
+    {
+      "name": "Daniel Schmidt",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sint-Truiden's towering third-choice goalkeeper of the giant-killing squad."
+      }
+    }
+  ]
+}

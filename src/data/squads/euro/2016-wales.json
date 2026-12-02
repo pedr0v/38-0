@@ -1,0 +1,259 @@
+{
+  "id": "2016-wales",
+  "year": 2016,
+  "club": "Wales",
+  "shortName": "WAL",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2016",
+    "en": "Historic 2016 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2016"
+  },
+  "titleType": "euroicon",
+  "league": "euro",
+  "colors": {
+    "primary": "#D5001C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2016 em uma campanha histórica. O elenco incluía Chris Gunter, que chegou ao torneio com 67 jogos pela seleção.",
+    "en": "This team contested the 2016 European Championship in a historic campaign. The squad included Chris Gunter, who entered the tournament with 67 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 2016 en una campaña histórica. La plantilla incluía a Chris Gunter, que llegó al torneo con 67 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Wayne Hennessey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Gunter",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neil Taylor",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ben Davies",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "James Chester",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ashley Williams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joe Allen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andy King",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hal Robson-Kanu",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aaron Ramsey",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gareth Bale",
+      "pos": [
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Owain Fôn Williams",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "George Williams",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Edwards",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jazz Richards",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joe Ledley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Cotterill",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sam Vokes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "James Collins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonny Williams",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danny Ward",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Vaughan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Simon Church",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

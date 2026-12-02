@@ -1,0 +1,255 @@
+{
+  "id": "2018-godoy-cruz",
+  "year": 2018,
+  "club": "Godoy Cruz",
+  "shortName": "GOD",
+  "title": {
+    "pt": "Vice do Campeonato Argentino 2018",
+    "en": "Argentine Primera División 2018 runners-up",
+    "es": "Subcampeón del Campeonato Argentino 2018"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003da5",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Santiago García fez 17 gols e foi o artilheiro do campeonato de 2017–18, e o Godoy Cruz terminou com 56 pontos, a dois do campeão Boca, que só garantiu o título em 9 de maio de 2018, na penúltima rodada. O time era o 12º colocado quando Mauricio Larriera saiu, em dezembro de 2017, e Diego Dabove assumiu. Fechou a campanha com 17 vitórias em 27 jogos, e o segundo lugar valeu vaga na Copa Libertadores de 2019.",
+    "en": "Santiago García scored 17 goals to finish as top scorer of the 2017–18 league, and Godoy Cruz ended on 56 points, two behind champions Boca Juniors, who only secured the title on 9 May 2018, in the penultimate round. The team were 12th when Mauricio Larriera left in December 2017 and Diego Dabove took over. They finished with 17 wins from 27 matches, and second place earned a spot in the 2019 Copa Libertadores.",
+    "es": "Santiago García hizo 17 goles y fue el goleador del campeonato 2017–18, y Godoy Cruz terminó con 56 puntos, a dos del campeón Boca, que recién aseguró el título el 9 de mayo de 2018, en la penúltima fecha. El equipo estaba 12º cuando Mauricio Larriera se fue, en diciembre de 2017, y asumió Diego Dabove. Cerró la campaña con 17 victorias en 27 partidos, y el segundo puesto le dio un lugar en la Copa Libertadores 2019."
+  },
+  "players": [
+    {
+      "name": "Leonel Galeano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Viera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Garro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javier Correa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Guillermo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Ramírez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Olivarez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Walter Serrano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luciano Pizarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santiago García",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Henríquez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Gonzalez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabrizio Angileri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Verdugo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Facundo Cobos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luciano Abecasis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Andrada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Báez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Felipe Rodríguez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Burián",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tomás Cardona",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Victorio Ramis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jalil Elías",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,869 @@
+/* The membership page (design "Direção 1A", 2D). The color roles come from memberRoles.css, so the
+   page follows the light and the dark theme through the tokens. */
+
+.benefits-page {
+  --benefits-side: 440px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 0 48px;
+}
+
+.benefits-back.link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font: 700 13px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.benefits-back.link-btn:hover {
+  text-decoration: underline;
+}
+
+:root[data-theme='dark'] .benefits-back.link-btn {
+  color: var(--ink);
+}
+
+/* ── hero: intro and perks on the left, the plan card on the right ── */
+.benefits-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--benefits-side);
+  grid-template-areas:
+    'intro checkout'
+    'perks checkout';
+  gap: 28px 48px;
+  align-items: start;
+  padding: 20px 0 44px;
+}
+
+.benefits-intro {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.benefits-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  font: 700 14px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.benefits-proof::before {
+  content: '·';
+  margin: 0 8px;
+}
+
+.benefits-title {
+  margin: 0;
+  font: 400 clamp(52px, 7.2vw, 96px)/0.9 'Anton', sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.benefits-title[data-size='l'] {
+  font-size: clamp(42px, 5.2vw, 68px);
+  line-height: 0.95;
+}
+
+.benefits-title[data-size='m'] {
+  font-size: clamp(34px, 3.8vw, 50px);
+  line-height: 1;
+}
+
+.benefits-title em {
+  font-style: normal;
+  color: var(--member-accent-text);
+}
+
+.benefits-lead {
+  max-width: 620px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.benefits-intro .lifetime-band {
+  margin: 0;
+}
+
+/* Until the profile of a signed-in account answers, the head of the page is held in its box: an
+   account that was a member reads another headline, and a painted one must not change. */
+.benefits-intro.is-pending .benefits-kicker > span:first-child,
+.benefits-intro.is-pending .benefits-title,
+.benefits-intro.is-pending .benefits-lead {
+  visibility: hidden;
+}
+
+.benefits-perks {
+  grid-area: perks;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 3px solid var(--ink);
+  background: var(--member-pitch-rule);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.benefits-perks li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 18px 20px;
+  background: var(--member-pitch);
+  color: var(--member-on-pitch);
+}
+
+.benefits-perks span {
+  font: 400 30px/1 'Anton', sans-serif;
+  color: var(--yellow);
+}
+
+.benefits-perks strong {
+  font: 400 22px/1.05 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.benefits-perks small {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--member-pitch-soft);
+}
+
+/* ── the plan card ── */
+.benefits-checkout {
+  grid-area: checkout;
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+
+.benefits-plan-card {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.benefits-plan-head {
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 3px solid var(--ink);
+  font: 400 24px/1.1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.benefits-plan-body {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.benefits-plan-cta {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.benefits-cta {
+  width: 100%;
+  min-height: 62px;
+  padding: 8px 10px;
+  border: 3px solid var(--ink);
+  background: var(--green);
+  color: var(--member-on-green);
+  box-shadow: 4px 4px 0 var(--ink);
+  /* 22px keeps "Assinar com PIX Automático · R$10 →" on one line in the plan card. */
+  font: 400 22px/1.1 'Anton', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.benefits-cta:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(3px, 3px);
+}
+
+/* Black Friday member year: the full price struck out before the offer price. */
+.benefits-cta s {
+  opacity: 0.7;
+  text-decoration-thickness: 2px;
+}
+
+.benefits-cta:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.benefits-cta:focus-visible,
+.benefits-patron-link:focus-visible,
+.benefits-plan-secondary:focus-visible,
+.benefits-patron-options button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.benefits-payment-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* The 7-day trial terms say when the card is charged and how to cancel: full ink, not a soft note. */
+.benefits-payment-note.member-trial-terms {
+  color: var(--ink);
+}
+
+.benefits-plan-empty {
+  margin: 0;
+  padding: 18px 20px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.benefits-lifetime-anchor {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.benefits-plan-body .subscription-disclosure {
+  margin: 0;
+}
+
+.benefits-patron-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.benefits-patron-link:hover b {
+  text-decoration: underline;
+}
+
+.benefits-owned {
+  gap: 12px;
+}
+
+.benefits-owned h3 {
+  margin: 0;
+  font: 400 26px/1.05 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.benefits-owned p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.benefits-plan-owned .benefits-plan-head {
+  background: var(--member-pitch);
+  color: var(--member-on-pitch);
+}
+
+.benefits-plan-secondary {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 700 16px/1.2 'Archivo Narrow', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.benefits-plan-secondary:hover {
+  background: var(--paper);
+}
+
+/* ── free × member and FAQ ── */
+.benefits-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding-bottom: 48px;
+}
+
+.benefits-compare h2,
+.benefits-faq h2,
+.benefits-honest h2 {
+  margin: 0 0 12px;
+  font: 400 30px/1.1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.benefits-compare table {
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--paper-card);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.benefits-compare thead th {
+  padding: 12px 14px;
+  background: var(--member-night);
+  color: var(--member-on-night);
+  font: 700 13px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.benefits-compare thead th:first-child {
+  width: 34%;
+}
+
+.benefits-compare thead .benefits-compare-free {
+  width: 29%;
+}
+
+.benefits-compare thead .benefits-compare-member {
+  background: var(--yellow);
+  color: var(--member-on-accent);
+}
+
+.benefits-compare-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.benefits-compare tbody tr {
+  border-top: 1px solid var(--member-rule);
+}
+
+.benefits-compare tbody th,
+.benefits-compare tbody td {
+  padding: 11px 14px;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  vertical-align: top;
+}
+
+.benefits-compare tbody th {
+  font-weight: 700;
+}
+
+.benefits-compare tbody .benefits-compare-free {
+  color: var(--ink-soft);
+}
+
+.benefits-compare tbody .benefits-compare-member {
+  background: var(--member-cell);
+  font-weight: 700;
+}
+
+.benefits-faq h2 {
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.benefits-faq dl {
+  margin: 0;
+}
+
+.benefits-faq dl > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--member-rule);
+}
+
+.benefits-faq dt {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.benefits-faq dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ── Patrono ── */
+.benefits-patron {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--benefits-side);
+  gap: 28px 48px;
+  align-items: start;
+  padding: 36px 0 12px;
+  border-top: 3px solid var(--ink);
+  scroll-margin-top: 16px;
+}
+
+.benefits-honest {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+}
+
+.benefits-honest h2 {
+  margin: 0;
+}
+
+.benefits-honest p:not(.benefits-kicker) {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.benefits-patron-options {
+  display: grid;
+  gap: 8px;
+}
+
+.benefits-patron-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.benefits-patron-options button.active {
+  border: 2px solid var(--yellow);
+  padding: 7px 11px;
+}
+
+.benefits-patron-options b {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ── the folded sections: Patrono and the gift ── */
+.benefits-fold {
+  border-top: 3px solid var(--ink);
+  scroll-margin-top: 16px;
+}
+
+.benefits-fold:last-child {
+  border-bottom: 3px solid var(--ink);
+}
+
+.benefits-fold-head {
+  margin: 0;
+}
+
+.benefits-fold-head button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.benefits-fold-head button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.benefits-fold-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-width: 0;
+}
+
+.benefits-fold-title {
+  font: 400 28px/1.1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.benefits-fold-aside {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font: 700 15px/1.3 'Courier Prime', monospace;
+  color: var(--ink-soft);
+}
+
+.benefits-fold-mark {
+  flex: none;
+  width: 28px;
+  font: 400 30px/1 'Anton', sans-serif;
+  text-align: center;
+}
+
+.benefits-fold-panel {
+  padding: 8px 0 32px;
+}
+
+.benefits-fold .benefits-patron {
+  padding: 0;
+  border-top: 0;
+}
+
+.benefits-fold .gift-form {
+  margin-top: 0;
+}
+
+.benefits-fold .gift-form-field input {
+  min-height: 44px;
+}
+
+/* ── the campaign of the picker: its name, the countdown and until when ── */
+.benefits-campaign {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  background: #0d0d0d;
+  color: #f6f1e3;
+}
+
+.benefits-campaign-clock {
+  margin: 0;
+  font: 700 13px/1.35 'Inter', sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.benefits-campaign-clock b {
+  color: #ffd23f;
+}
+
+.benefits-plan-card:focus {
+  outline: none;
+}
+
+.benefits-plan-card:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+/* The offer of a member (the year at the campaign price) inside the "you are in" card. */
+.benefits-owned .black-friday-band {
+  margin-top: 4px;
+}
+
+/* ── tablet: the plan card moves under the intro ── */
+@media (max-width: 960px) {
+  .benefits-hero,
+  .benefits-patron {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'intro'
+      'checkout'
+      'perks';
+  }
+
+  .benefits-checkout {
+    position: static;
+    max-width: 560px;
+  }
+
+  .benefits-patron > .plan-card {
+    max-width: 560px;
+  }
+}
+
+/* ── mobile (design 2D, 390px frame) ── */
+@media (max-width: 640px) {
+  .benefits-page {
+    padding-top: 0;
+  }
+
+  .benefits-hero {
+    gap: 18px;
+    padding: 4px 0 24px;
+  }
+
+  .benefits-intro {
+    gap: 14px;
+  }
+
+  .benefits-kicker {
+    font-size: 12px;
+  }
+
+  /* The welcome back does not fit beside the member count on a phone: the count takes a line of
+     its own, which no separator starts. */
+  .benefits-kicker.is-welcome-back .benefits-proof {
+    flex-basis: 100%;
+  }
+
+  .benefits-kicker.is-welcome-back .benefits-proof::before {
+    content: none;
+  }
+
+  .benefits-title {
+    font-size: clamp(40px, 13vw, 52px);
+  }
+
+  .benefits-title[data-size='l'] {
+    font-size: clamp(34px, 10.5vw, 42px);
+  }
+
+  .benefits-title[data-size='m'] {
+    font-size: clamp(28px, 8vw, 34px);
+  }
+
+  .benefits-lead {
+    font-size: 16px;
+  }
+
+  /* The table below lists every gain on mobile, so the perk grid stays on desktop. */
+  .benefits-perks {
+    display: none;
+  }
+
+  .benefits-checkout {
+    max-width: none;
+  }
+
+  .benefits-plan-card {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .benefits-plan-card:not(.benefits-plan-owned) .benefits-plan-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .benefits-plan-owned {
+    border: 3px solid var(--ink);
+    background: var(--paper-card);
+  }
+
+  .benefits-plan-card:not(.benefits-plan-owned) .benefits-plan-body {
+    padding: 0;
+  }
+
+  .benefits-patron-link {
+    margin-top: 12px;
+    border: 2px solid var(--ink);
+  }
+
+  /* The main button stays at the bottom of the screen while the player reads the page. */
+  .benefits-plan-cta {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    gap: 6px;
+    margin: 0;
+    padding: 10px max(16px, var(--safe-right)) max(14px, var(--safe-bottom)) max(16px, var(--safe-left));
+    border-top: 3px solid var(--ink);
+    background: var(--paper);
+  }
+
+  /* The longest button text ("Assinar com PIX Automático · R$10") stays on one line at 360px. */
+  .benefits-cta {
+    min-height: 56px;
+    padding: 8px;
+    font-size: clamp(17px, 5vw, 21px);
+    box-shadow: none;
+  }
+
+  .benefits-payment-note {
+    font-size: 12px;
+  }
+
+  .benefits-more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+
+  .benefits-compare > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .benefits-compare table {
+    background: var(--member-pitch);
+    color: var(--member-on-pitch);
+    box-shadow: none;
+  }
+
+  .benefits-compare .benefits-compare-free {
+    display: none;
+  }
+
+  .benefits-compare thead th {
+    padding: 8px 12px;
+    background: var(--yellow);
+    color: var(--member-on-accent);
+    font-size: 12px;
+  }
+
+  .benefits-compare thead th:first-child {
+    width: 56%;
+  }
+
+  .benefits-compare thead .benefits-compare-member {
+    text-align: right;
+  }
+
+  .benefits-compare-caption {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .benefits-compare tbody tr {
+    border-top-color: var(--member-pitch-rule);
+  }
+
+  .benefits-compare tbody th,
+  .benefits-compare tbody td {
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+
+  .benefits-compare tbody th {
+    font-weight: 400;
+  }
+
+  .benefits-compare tbody .benefits-compare-member {
+    background: transparent;
+    color: var(--yellow);
+    text-align: right;
+  }
+
+  .benefits-faq dt {
+    font-size: 15px;
+  }
+
+  .benefits-faq dd {
+    font-size: 14px;
+  }
+
+  .benefits-patron {
+    padding-top: 24px;
+  }
+
+  .benefits-honest h2,
+  .benefits-compare h2,
+  .benefits-faq h2 {
+    font-size: 26px;
+  }
+}
+
+/* The store apps: the fixed button covers the last lines of the page, so the app adds room under
+   the footer. */
+@media (max-width: 640px) {
+  .native-app .app:has(.benefits-plan-cta) {
+    padding-bottom: max(140px, calc(var(--safe-bottom) + 128px));
+  }
+}
+
+/* The website on a phone: the button belongs to the plan card. It sticks to the bottom of the
+   screen while the card is on it, so the first screen shows it, and it comes to rest under the
+   picker. It never floats over the table, the questions, the Patrono section or the gift. */
+@media (max-width: 640px) {
+  /* On a phone `.app` clips its sides with `overflow-x: hidden`, which makes it a scroll container:
+     a sticky element would stick to it and not to the screen. Here it clips without scrolling. */
+  :root:not(.native-app) .app:has(.benefits-page) {
+    overflow-x: clip;
+  }
+
+  :root:not(.native-app) .benefits-plan-cta {
+    position: sticky;
+    right: auto;
+    left: auto;
+    z-index: 5;
+    margin: 0 -12px;
+    padding: 8px max(12px, var(--safe-right)) max(8px, var(--safe-bottom)) max(12px, var(--safe-left));
+  }
+
+  :root:not(.native-app) .benefits-cta {
+    min-height: 52px;
+  }
+
+  .benefits-fold-head button {
+    min-height: 56px;
+  }
+
+  .benefits-fold-title {
+    font-size: 22px;
+  }
+
+  .benefits-fold-aside {
+    font-size: 13px;
+  }
+
+  .benefits-fold-panel {
+    padding-bottom: 24px;
+  }
+}

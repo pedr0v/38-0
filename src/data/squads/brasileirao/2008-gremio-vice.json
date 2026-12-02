@@ -1,0 +1,312 @@
+{
+  "id": "2008-gremio-vice",
+  "year": 2008,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Vice do Brasileirão 2008",
+    "en": "Brasileirão 2008 runners-up",
+    "es": "Subcampeón del Brasileirão 2008"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Grêmio de Tcheco e Souza liderou boa parte do campeonato e brigou até a reta final, mas viu o São Paulo embalar e confirmar o hexa com 75 pontos contra 72 do tricolor gaúcho.",
+    "en": "Tcheco and Souza's Grêmio led much of the championship and fought until the final stretch, but watched São Paulo surge and clinch their sixth title with 75 points to the Gaúcho tricolor's 72.",
+    "es": "El Grêmio de Tcheco y Souza lideró buena parte del campeonato y peleó hasta la recta final, pero vio al São Paulo encadenar buenos resultados y confirmar el hexacampeonato con 75 puntos contra 72 del tricolor gaúcho."
+  },
+  "players": [
+    {
+      "name": "Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Defesas que sustentaram a briga pelo título até a última semana"
+      }
+    },
+    {
+      "name": "Marcelo Grohe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Garoto da base à sombra de Victor antes de virar lenda do clube"
+      }
+    },
+    {
+      "name": "Paulo Sérgio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral direito da campanha que sonhou com o título"
+      }
+    },
+    {
+      "name": "Felipe Mattioni",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jovem da base que despertou interesse europeu"
+      }
+    },
+    {
+      "name": "Réver",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Início da carreira de elite na zaga do vice de 2008"
+      }
+    },
+    {
+      "name": "Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Segurança no miolo da defesa tricolor de Celso Roth"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Rodízio constante na zaga da campanha de 72 pontos"
+      }
+    },
+    {
+      "name": "Thiego",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reposição da base no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Martín Hidalgo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Peruano de apoio constante na lateral esquerda"
+      }
+    },
+    {
+      "name": "Anderson Pico",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jovem da base como opção da faixa esquerda"
+      }
+    },
+    {
+      "name": "Eduardo Costa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de rodagem europeia na cabeça de área tricolor"
+      }
+    },
+    {
+      "name": "Rafael Carioca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Revelação do meio-campo, vendido ao Spartak após a campanha"
+      }
+    },
+    {
+      "name": "Willian Magrão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcação de ofício no rodízio do vice de 2008"
+      }
+    },
+    {
+      "name": "Tcheco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão, bolas paradas e gols: o cérebro da campanha do vice"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Futuro Diego Souza: força e gols antes de brilhar também no Vasco"
+      }
+    },
+    {
+      "name": "Douglas Costa",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canhota elétrica revelada em 2008, futuro Bayern e Juventus"
+      }
+    },
+    {
+      "name": "Edixon Perea",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Velocidade colombiana pelas pontas do ataque tricolor"
+      }
+    },
+    {
+      "name": "Jonas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou de Santos em 2008, dois anos antes de virar artilheiro do Brasil"
+      }
+    },
+    {
+      "name": "Marcel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Centroavante de área dos gols da campanha do vice"
+      }
+    }
+  ]
+}

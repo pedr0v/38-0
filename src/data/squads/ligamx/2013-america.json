@@ -1,0 +1,245 @@
+{
+  "id": "2013-america",
+  "year": 2013,
+  "club": "América",
+  "shortName": "AME",
+  "title": {
+    "pt": "Liga MX Clausura 2013",
+    "en": "Liga MX Clausura 2013",
+    "es": "Liga MX Clausura 2013"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffe600",
+    "secondary": "#002d62"
+  },
+  "curiosity": {
+    "pt": "Segundo colocado da fase regular do Clausura 2013 com 32 pontos, o América de Miguel Herrera perdeu a ida da final para o Cruz Azul por 1 a 0 e sofreu outro gol na volta, no Estadio Azteca. Aquivaldo Mosquera empatou aos 88 minutos, o goleiro Moisés Muñoz fez 2 a 1 nos acréscimos e o título saiu nos pênaltis, por 4 a 2. Foi o 11º campeonato do clube, que igualou o Guadalajara, e Christian Benítez foi o artilheiro do torneio.",
+    "en": "Second in the Clausura 2013 regular phase with 32 points, Miguel Herrera's América lost the first leg of the final 1-0 to Cruz Azul and conceded again in the return at the Estadio Azteca. Aquivaldo Mosquera equalised in the 88th minute, goalkeeper Moisés Muñoz made it 2-1 in stoppage time and the title was won 4-2 on penalties. It was the club's 11th league title, level with Guadalajara, and Christian Benítez was the tournament's top scorer.",
+    "es": "Segundo de la fase regular del Clausura 2013 con 32 puntos, el América de Miguel Herrera perdió la ida de la final ante Cruz Azul por 1 a 0 y recibió otro gol en la vuelta, en el Estadio Azteca. Aquivaldo Mosquera empató al minuto 88, el portero Moisés Muñoz hizo el 2 a 1 en el descuento y el título llegó en los penales, por 4 a 2. Fue el título 11 del club, que igualó a Guadalajara, y Christian Benítez fue el campeón de goleo del torneo."
+  },
+  "players": [
+    {
+      "name": "Hugo González",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aquivaldo Mosquera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Efraín Juárez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Molina",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Valenzuela",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Raúl Jiménez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Benítez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Reyes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubens Sambueza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián Aldrete",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Bermúdez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Layún",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ventura Alvarado",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Aguilar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Moisés Muñoz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Alberto Urías",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Medina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Javier Rodríguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Narciso Mina",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Osvaldo Martínez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Urias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

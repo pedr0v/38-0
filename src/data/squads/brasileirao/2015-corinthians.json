@@ -1,0 +1,390 @@
+{
+  "id": "2015-corinthians",
+  "year": 2015,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Brasileirão 2015",
+    "en": "Brasileirão 2015",
+    "es": "Brasileirão 2015"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Hexacampeão brasileiro com 81 pontos, recorde do clube nos pontos corridos, com o meio-campo cerebral de Renato Augusto e Jadson.",
+    "en": "Six-time Brazilian champions with 81 points, a club record in the round-robin format, with the cerebral midfield of Renato Augusto and Jadson.",
+    "es": "Hexacampeón brasileño con 81 puntos, récord del club en el formato de todos contra todos, con el cerebral mediocampo de Renato Augusto y Jadson."
+  },
+  "players": [
+    {
+      "name": "Cássio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "segurança do hexa debaixo das traves"
+      }
+    },
+    {
+      "name": "Walter",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva confiável quando acionado"
+      }
+    },
+    {
+      "name": "Fagner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dono da lateral direita do hexa"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato da campanha de 81 pontos"
+      }
+    },
+    {
+      "name": "Gil",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro da Seleção e pilar da melhor defesa"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro artilheiro de cabeçadas certeiras"
+      }
+    },
+    {
+      "name": "Edu Dracena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência de sobra na rotação da zaga"
+      }
+    },
+    {
+      "name": "Uendel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "apoio constante pela esquerda no hexa"
+      }
+    },
+    {
+      "name": "Guilherme Arana",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base estreando entre os profissionais"
+      }
+    },
+    {
+      "name": "Ralf",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "bicampeão histórico protegendo a zaga"
+      }
+    },
+    {
+      "name": "Elias",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chegada à área e gols no segundo turno arrasador"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante moderno na rotação de Tite"
+      }
+    },
+    {
+      "name": "Renato Augusto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "craque do Brasileirão 2015, regência absoluta do meio-campo"
+      }
+    },
+    {
+      "name": "Jadson",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "garçom e artilheiro do time no hexa"
+      }
+    },
+    {
+      "name": "Rodriguinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou no meio do ano e engrenou de imediato"
+      }
+    },
+    {
+      "name": "Malcom",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia de arrancadas que depois brilhou na Europa"
+      }
+    },
+    {
+      "name": "Ángel Romero",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "paraguaio de entrega total pelos lados"
+      }
+    },
+    {
+      "name": "Vagner Love",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "referência do ataque na campanha recordista"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols decisivos na arrancada do título"
+      }
+    },
+    {
+      "name": "Cristian",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante voltou da Turquia para o elenco do hexa"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo do penta seguia como opção experiente no hexa"
+      }
+    },
+    {
+      "name": "Mendoza",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "colombiano veloz, opção nas pontas em 2015"
+      }
+    },
+    {
+      "name": "Lucca",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de beirada no elenco do hexa"
+      }
+    },
+    {
+      "name": "Yago",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro da base no elenco campeão"
+      }
+    }
+  ]
+}

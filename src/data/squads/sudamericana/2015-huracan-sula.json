@@ -1,0 +1,294 @@
+{
+  "id": "2015-huracan-sula",
+  "year": 2015,
+  "club": "Huracán",
+  "shortName": "HUR",
+  "title": {
+    "pt": "Vice da Sul-Americana 2015",
+    "en": "Sudamericana 2015 runners-up",
+    "es": "Subcampeón de la Sudamericana 2015"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#FF0000"
+  },
+  "curiosity": {
+    "pt": "O Huracán de Eduardo Domínguez fez 5 a 2 no Tigre fora de casa, goleou o Sport por 3 a 0 e derrubou na semifinal o River Plate, defensor do título. Ramón Ábila terminou como um dos artilheiros da Copa Sul-Americana, com cinco gols. A final contra o Santa Fe ficou no 0 a 0 no Tomás Adolfo Ducó e de novo no 0 a 0 em Bogotá, mesmo com prorrogação, e nos pênaltis Bogado, Nervo e Toranzo erraram: 3 a 1 para os colombianos.",
+    "en": "Eduardo Domínguez's Huracán won 5-2 away at Tigre, beat Sport Recife 3-0 at home and knocked out holders River Plate in the semi-finals, with Ramón Ábila finishing as a joint top scorer of the Copa Sudamericana on five goals. Both legs of the final against Santa Fe ended 0-0, at the Tomás Adolfo Ducó and then in Bogotá after extra time, and Bogado, Nervo and Toranzo all missed as Huracán lost the shoot-out 3-1.",
+    "es": "El Huracán de Eduardo Domínguez le ganó 5 a 2 a Tigre de visitante, goleó 3 a 0 a Sport Recife y eliminó en semifinales a River Plate, el campeón defensor. Ramón Ábila terminó como uno de los goleadores de la Copa Sudamericana, con cinco tantos. La final con Santa Fe quedó 0 a 0 en el Tomás Adolfo Ducó y otra vez 0 a 0 en Bogotá tras el alargue, y en los penales fallaron Bogado, Nervo y Toranzo: 3 a 1 para los colombianos."
+  },
+  "players": [
+    {
+      "name": "Marcos Díaz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Matías Giordano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José San Román",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Hugo Nervo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Federico Mancinelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Santiago Echeverría",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luciano Balbi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Arano",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Federico Vismara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mauro Bogado",
+      "pos": [
+        "VOL",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucas Villarruel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ivan Moreno y Fabianesi",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Daniel Montenegro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Patricio Toranzo",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "David Distéfano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Cristian Espinoza",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ramón Ábila",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ezequiel Miralles",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Agustín Torassa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

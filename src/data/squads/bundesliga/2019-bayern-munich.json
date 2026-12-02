@@ -1,0 +1,244 @@
+{
+  "id": "2019-bayern-munich",
+  "year": 2019,
+  "club": "Bayern Munich",
+  "shortName": "BAY",
+  "title": {
+    "pt": "Bundesliga 2019",
+    "en": "Bundesliga 2019",
+    "es": "Bundesliga 2019"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dc052d",
+    "secondary": "#0066b2"
+  },
+  "curiosity": {
+    "pt": "A primeira temporada de Niko Kovač em Munique terminou com a dobradinha nacional. O Bayern garantiu o sétimo título seguido da Bundesliga só na última rodada, com 78 pontos, dois a mais que o Borussia Dortmund, em quem tinha aplicado um 5 a 0 em casa, e depois venceu a final da Copa da Alemanha por 3 a 0 sobre o RB Leipzig, em 25 de maio de 2019. Robert Lewandowski foi o artilheiro da liga, com 22 gols, e chegou a 40 na temporada.",
+    "en": "Niko Kovač's first season in Munich ended with a domestic double. Bayern took a seventh consecutive Bundesliga only on the final matchday, with 78 points, two more than Borussia Dortmund, whom they had beaten 5-0 at home, and then won the DFB-Pokal final 3-0 against RB Leipzig on 25 May 2019. Robert Lewandowski was the league's top scorer with 22 goals and reached 40 in all competitions.",
+    "es": "La primera temporada de Niko Kovač en Múnich terminó con el doblete nacional. El Bayern aseguró su séptima Bundesliga seguida recién en la última jornada, con 78 puntos, dos más que el Borussia Dortmund, al que había goleado 5 a 0 en casa, y luego ganó la final de la Copa de Alemania por 3 a 0 al RB Leipzig, el 25 de mayo de 2019. Robert Lewandowski fue el goleador de la liga, con 22 tantos, y llegó a 40 en la temporada."
+  },
+  "players": [
+    {
+      "name": "Manuel Neuer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Niklas Süle",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franck Ribéry",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javi Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robert Lewandowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "James Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jérôme Boateng",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leon Goretzka",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alphonso Davies",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jeong Woo-yeong",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Serge Gnabry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Corentin Tolisso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thomas Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sven Ulreich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Alaba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kingsley Coman",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joshua Kimmich",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato Sanches",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

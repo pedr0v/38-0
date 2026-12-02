@@ -1,0 +1,361 @@
+{
+  "id": "2019-liverpool",
+  "year": 2019,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Champions League 2019",
+    "en": "Champions League 2019",
+    "es": "Champions League 2019"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "Após uma virada espetacular sobre o Barcelona, o Liverpool venceu o Tottenham na final totalmente inglesa para erguer sua sexta Taça dos Campeões, apesar de terminar como vice-campeão da liga com 97 pontos.",
+    "en": "After an astonishing comeback against Barcelona, Liverpool beat Tottenham in the all-English final to lift a sixth European Cup despite finishing runners-up with 97 league points.",
+    "es": "Tras una espectacular remontada ante el Barcelona, el Liverpool venció al Tottenham en la final totalmente inglesa para levantar su sexta Copa de Europa, a pesar de terminar como subcampeón de la liga con 97 puntos."
+  },
+  "players": [
+    {
+      "name": "Alisson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Brazilian keeper whose Golden Glove season was crowned by the European Cup"
+      }
+    },
+    {
+      "name": "Simon Mignolet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Belgian deputy in the European-winning squad"
+      }
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Right-back whose quick corner sparked the miracle comeback against Barcelona"
+      }
+    },
+    {
+      "name": "Joe Gomez",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic young defender used across the back line"
+      }
+    },
+    {
+      "name": "Virgil van Dijk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Imperious centre-back named PFA Player of the Year and runner-up for the Ballon d'Or"
+      }
+    },
+    {
+      "name": "Joel Matip",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ball-playing defender who formed a formidable partnership with Van Dijk"
+      }
+    },
+    {
+      "name": "Dejan Lovren",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Croatian centre-back rotating in central defence"
+      }
+    },
+    {
+      "name": "Andy Robertson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Relentless Scottish left-back and supplier-in-chief from the flank"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian anchor who locked down midfield through the European run"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Captain who lifted the European Cup in Madrid"
+      }
+    },
+    {
+      "name": "Georginio Wijnaldum",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Scorer of two goals in seven minutes to complete the Barcelona miracle"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile veteran whose reliability covered multiple roles"
+      }
+    },
+    {
+      "name": "Naby Keita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dynamic Guinean midfielder adding bite and drive"
+      }
+    },
+    {
+      "name": "Adam Lallana",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Technical England midfielder providing creative depth"
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Egyptian star who opened the scoring in the final from the penalty spot"
+      }
+    },
+    {
+      "name": "Sadio Mane",
+      "pos": [
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Joint Golden Boot winner whose pace terrorised European defences"
+      }
+    },
+    {
+      "name": "Roberto Firmino",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Selfless Brazilian whose link play knitted the front three together"
+      }
+    },
+    {
+      "name": "Divock Origi",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Super-sub who scored against Barcelona and sealed the final in Madrid"
+      }
+    },
+    {
+      "name": "Xherdan Shaqiri",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swiss playmaker offering an attacking spark from the bench"
+      }
+    },
+    {
+      "name": "Alberto Moreno",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish left-back providing cover behind Robertson"
+      }
+    },
+    {
+      "name": "Rhian Brewster",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young striker on the fringes of the European-winning squad"
+      }
+    },
+    {
+      "name": "Daniel Sturridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gifted England striker offering an alternative goal threat in his final season"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+/* The account ask of the guest lobby of /multi (MultiplayerSeatSheet.tsx). The site and the app
+   shell render it alike, in the light and the dark theme: the panel, the backdrop and the text
+   colour come from OverlaySheet.css and the theme tokens, and the buttons keep their .btn variants. */
+.mp-seat-sheet { --overlay-sheet-width: 420px; }
+/* Over the bottom padding OverlaySheet gives a panel without a footer (the safe area alone). */
+.overlay-sheet .overlay-sheet-panel.mp-seat-sheet .overlay-sheet-scroll { padding: 18px 20px max(20px, calc(var(--safe-bottom) + 12px)); }
+.mp-seat-sheet-body { display: grid; gap: 10px; }
+.mp-seat-sheet-body h2 {
+  margin: 0;
+  font: 400 clamp(22px, 6.2vw, 28px)/1.08 'Anton', sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.mp-seat-sheet-body p { margin: 0; font: 400 16px/1.45 'Archivo Narrow', sans-serif; }
+.mp-seat-sheet-body .mp-seat-sheet-code {
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.mp-seat-sheet-actions { display: grid; gap: 10px; margin-top: 8px; }
+.mp-seat-sheet .btn { width: 100%; min-height: 50px; white-space: normal; }
+
+@media (max-width: 640px) {
+  /* As tall as its content, at the bottom of the screen. */
+  .overlay-sheet .overlay-sheet-panel.mp-seat-sheet { flex: 0 1 auto; }
+}

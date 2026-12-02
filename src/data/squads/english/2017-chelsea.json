@@ -1,0 +1,364 @@
+{
+  "id": "2017-chelsea",
+  "year": 2017,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Premier League 2017",
+    "en": "Premier League 2017",
+    "es": "Premier League 2017"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Antonio Conte mudou para um 3-4-3 no meio da temporada e o Chelsea emendou 13 vitórias seguidas para conquistar o título com então recordes 30 vitórias.",
+    "en": "Antonio Conte switched to a 3-4-3 mid-season and Chelsea reeled off 13 straight wins to win the title with a then-record 30 victories.",
+    "es": "Antonio Conte cambió a un 3-4-3 a mitad de temporada y el Chelsea encadenó 13 victorias seguidas para ganar el título con un entonces récord de 30 victorias."
+  },
+  "players": [
+    {
+      "name": "Thibaut Courtois",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Imposing Belgian keeper whose consistency underpinned the title charge"
+      }
+    },
+    {
+      "name": "Asmir Begovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable Bosnian deputy in the championship squad"
+      }
+    },
+    {
+      "name": "Victor Moses",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reinvented as a flying right wing-back, one of the surprises of the season"
+      }
+    },
+    {
+      "name": "Cesar Azpilicueta",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mr Reliable who played every minute on the right of the back three"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Returning Brazilian who marshalled the back three as the central sweeper"
+      }
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Vice-captain and warrior on the left of the defence"
+      }
+    },
+    {
+      "name": "Kurt Zouma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic French centre-back returning from injury to add depth"
+      }
+    },
+    {
+      "name": "Marcos Alonso",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Goalscoring left wing-back whose set-piece threat was a revelation"
+      }
+    },
+    {
+      "name": "N'Golo Kante",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Won back-to-back titles and was crowned Player of the Year for his all-action displays"
+      }
+    },
+    {
+      "name": "Nemanja Matic",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering Serbian midfielder who complemented Kante in the double pivot"
+      }
+    },
+    {
+      "name": "Cesc Fabregas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish playmaker whose passing range unpicked deep defences"
+      }
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Mesmerising Belgian whose dribbling and goals lit up the title win"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish winger whose movement and finishing balanced the front three"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Hard-working Brazilian winger offering pace and craft"
+      }
+    },
+    {
+      "name": "Diego Costa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Combative Spanish striker who spearheaded the attack with bullying goals"
+      }
+    },
+    {
+      "name": "Michy Batshuayi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Belgian striker who scored the goal at West Brom that clinched the title"
+      }
+    },
+    {
+      "name": "Branislav Ivanovic",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Serbian defender providing cover before a January move"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Legendary captain in his final, trophy-laden season at the club"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile young Dutch defender on the fringes of the title squad"
+      }
+    },
+    {
+      "name": "Nathaniel Chalobah",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown midfielder offering depth in the engine room"
+      }
+    },
+    {
+      "name": "Ola Aina",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy full-back who featured in cup ties during the campaign"
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran Portuguese third-choice keeper in the squad"
+      }
+    }
+  ]
+}

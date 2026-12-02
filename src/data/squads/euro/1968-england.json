@@ -1,0 +1,247 @@
+{
+  "id": "1968-england",
+  "year": 1968,
+  "club": "England",
+  "shortName": "ENG",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 1968",
+    "en": "Historic 1968 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 1968"
+  },
+  "titleType": "euroicon",
+  "league": "euro",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#CF081F"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 1968 em uma campanha histórica. O elenco incluía Bobby Charlton, que chegou ao torneio com 85 jogos pela seleção.",
+    "en": "This team contested the 1968 European Championship in a historic campaign. The squad included Bobby Charlton, who entered the tournament with 85 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 1968 en una campaña histórica. La plantilla incluía a Bobby Charlton, que llegó al torneo con 85 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Gordon Banks",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Keith Newton",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ray Wilson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alan Mullery",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brian Labone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bobby Moore",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alan Ball Jr.",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roger Hunt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Geoff Hurst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martin Peters",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Stepney",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gordon West",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cyril Knowles",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jack Charlton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tommy Wright",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nobby Stiles",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mike Summerbee",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Norman Hunter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Colin Bell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jimmy Greaves",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peter Thompson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

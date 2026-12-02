@@ -1,0 +1,249 @@
+{
+  "id": "2000-france",
+  "year": 2000,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Campeão da Eurocopa de 2000",
+    "en": "2000 European champions",
+    "es": "Campeón de la Eurocopa de 2000"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#002395",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 2000. Zinedine Zidane foi eleito o melhor jogador do torneio.",
+    "en": "This team won the 2000 European Championship. Zinedine Zidane was named player of the tournament.",
+    "es": "Esta selección fue campeona de la Eurocopa de 2000. Zinedine Zidane fue elegido mejor jugador del torneo."
+  },
+  "players": [
+    {
+      "name": "Bernard Lama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vincent Candela",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bixente Lizarazu",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Laurent Blanc",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Youri Djorkaeff",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Didier Deschamps",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Desailly",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolas Anelka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zinedine Zidane",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true
+      }
+    },
+    {
+      "name": "Robert Pires",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sylvain Wiltord",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Johan Micoud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lilian Thuram",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabien Barthez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emmanuel Petit",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Frank Lebœuf",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Karembeu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Trezeguet",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christophe Dugarry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ulrich Ramé",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

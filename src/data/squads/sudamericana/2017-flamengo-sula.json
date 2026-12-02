@@ -1,0 +1,294 @@
+{
+  "id": "2017-flamengo-sula",
+  "year": 2017,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Vice da Sul-Americana 2017",
+    "en": "Sudamericana 2017 runners-up",
+    "es": "Subcampeón de la Sudamericana 2017"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Flamengo de Reinaldo Rueda fez 10 a 2 no Palestino no placar agregado, goleou a Chapecoense por 4 a 0 em casa, eliminou o Fluminense e passou pelo Junior até a final da Copa Sul-Americana. Felipe Vizeu terminou entre os artilheiros, com cinco gols. Réver abriu o placar em Avellaneda, mas o Independiente virou para 2 a 1. No Maracanã, Lucas Paquetá marcou, Barco empatou de pênalti e o 1 a 1 deu a taça aos argentinos.",
+    "en": "Reinaldo Rueda's Flamengo beat Palestino 10-2 on aggregate, thrashed Chapecoense 4-0 at home, knocked out Fluminense and saw off Junior on the way to the Copa Sudamericana final, with Felipe Vizeu ending as a joint top scorer on five goals. Réver gave them the lead in Avellaneda, but Independiente came back to win 2-1. At the Maracanã, Lucas Paquetá scored, Barco levelled from the spot and the 1-1 draw handed the title to Independiente.",
+    "es": "El Flamengo de Reinaldo Rueda le ganó 10 a 2 en el global a Palestino, goleó 4 a 0 a Chapecoense de local, eliminó a Fluminense y superó a Junior rumbo a la final de la Copa Sudamericana. Felipe Vizeu terminó entre los goleadores, con cinco tantos. Réver abrió el marcador en Avellaneda, pero Independiente lo dio vuelta 2 a 1. En el Maracaná, Lucas Paquetá anotó, Barco empató de penal y el 1 a 1 le dio el título a los argentinos."
+  },
+  "players": [
+    {
+      "name": "César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Thiago",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rodinei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Réver",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rhodolfo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Trauco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Willian Arão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gustavo Cuéllar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Márcio Araújo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucas Paquetá",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vinícius Júnior",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Felipe Vizeu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lincoln",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

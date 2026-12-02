@@ -1,0 +1,249 @@
+{
+  "id": "1981-cobreloa-lib",
+  "year": 1981,
+  "club": "Cobreloa",
+  "shortName": "COB",
+  "title": {
+    "pt": "Libertadores 1981",
+    "en": "Libertadores 1981",
+    "es": "Libertadores 1981"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#F60",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Cobreloa, time da cidade mineira de Calama no deserto do Atacama, foi vice-campeão da Libertadores de 1981 ao perder a final para o Flamengo de Zico em um terceiro jogo de desempate em Montevidéu (0 a 2).",
+    "en": "Cobreloa, from the mining town of Calama in the Atacama desert, finished runner-up in the 1981 Copa Libertadores, losing the final to Zico's Flamengo in a third-match playoff in Montevideo (0-2).",
+    "es": "Cobreloa, equipo de la ciudad minera de Calama en el desierto de Atacama, fue subcampeón de la Libertadores 1981 al perder la final ante el Flamengo de Zico en un tercer partido de desempate en Montevideo (0 a 2)."
+  },
+  "players": [
+    {
+      "name": "Óscar Wirth",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Eduardo Fournier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Rojas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Hugo Tabilo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Mario Soto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Juan Páez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Enzo Escobar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Eduardo Jiménez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Armando Alarcón",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Víctor Merello",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Héctor Puebla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Rubén Gómez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Luis Siviero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Washington Olivera",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Óscar Muñoz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": null,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

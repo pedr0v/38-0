@@ -1,0 +1,379 @@
+{
+  "id": "1991-criciuma",
+  "year": 1991,
+  "club": "Criciúma",
+  "shortName": "CRI",
+  "title": {
+    "pt": "Copa do Brasil 1991",
+    "en": "Copa do Brasil 1991",
+    "es": "Copa do Brasil 1991"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A maior zebra da história da Copa do Brasil: comandado por um jovem Felipão, o Criciúma passou invicto e bateu o Grêmio na final pelo gol fora de casa, com cabeçada de Vilmar no Olímpico.",
+    "en": "The biggest upset in the history of the Copa do Brasil: led by a young Felipão, Criciúma went unbeaten and beat Grêmio in the final on the away goal, with a header from Vilmar at the Olímpico.",
+    "es": "La mayor sorpresa en la historia de la Copa do Brasil: dirigido por un joven Felipão, el Criciúma pasó invicto y venció al Grêmio en la final por el gol de visitante, con cabezazo de Vilmar en el Olímpico."
+  },
+  "players": [
+    {
+      "name": "Alexandre",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular da campanha histórica do título de 1991"
+      }
+    },
+    {
+      "name": "Ado",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco da zebra de 1991"
+      }
+    },
+    {
+      "name": "Sarandí",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do título"
+      }
+    },
+    {
+      "name": "Jairo Santos",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do elenco campeão de 1991"
+      }
+    },
+    {
+      "name": "Vilmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro que marcou a cabeçada decisiva no Olímpico e garantiu o título"
+      }
+    },
+    {
+      "name": "Altair",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da defesa que passou invicta na campanha"
+      }
+    },
+    {
+      "name": "Evandro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio que se revezou na defesa campeã"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro das primeiras fases da campanha de 1991"
+      }
+    },
+    {
+      "name": "Itá",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e lateral-esquerdo titular da conquista inédita"
+      }
+    },
+    {
+      "name": "Roberto Cavalo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o craque do time, volante com gol de falta marcante na campanha"
+      }
+    },
+    {
+      "name": "Gélson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de saída de bola que ainda balançou as redes na campanha"
+      }
+    },
+    {
+      "name": "Grizzo",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criador e goleador do meio-campo da campanha histórica"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante titular do time da zebra de 1991"
+      }
+    },
+    {
+      "name": "Jairo Lenzi",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "letal pela esquerda, um dos artilheiros da campanha do título"
+      }
+    },
+    {
+      "name": "Soares",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e principal goleador da conquista inédita"
+      }
+    },
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante decisivo que entrava com gols, suspenso nas quartas"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco da zebra de 1991"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem atacante de 19 anos no grupo campeão"
+      }
+    },
+    {
+      "name": "Chico Monte Alegre",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de rodízio citado nas súmulas da campanha"
+      }
+    },
+    {
+      "name": "Naílson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do meio-campo campeão de 1991"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do elenco da conquista inédita"
+      }
+    },
+    {
+      "name": "Beto",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo da maior zebra da Copa do Brasil"
+      }
+    },
+    {
+      "name": "Márcio",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do elenco campeão de 1991"
+      }
+    }
+  ]
+}

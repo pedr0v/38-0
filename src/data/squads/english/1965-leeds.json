@@ -1,0 +1,366 @@
+{
+  "id": "1965-leeds",
+  "year": 1965,
+  "club": "Leeds United",
+  "shortName": "LEE",
+  "title": {
+    "pt": "Vice da First Division 1965",
+    "en": "First Division 1965 runners-up",
+    "es": "Subcampeón de la First Division 1965"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1D428A"
+  },
+  "curiosity": {
+    "pt": "Recém-promovido sob o comando de Don Revie, o Leeds surpreendeu a todos ao perseguir a Dobradinha, perdendo o título no saldo de gols e a final da FA Cup para o Liverpool.",
+    "en": "Newly-promoted under Don Revie, Leeds stunned everyone by chasing the Double, losing the title on goal average and the FA Cup final to Liverpool.",
+    "es": "Recién ascendido bajo el mando de Don Revie, el Leeds sorprendió a todos al perseguir el Doblete, perdiendo el título por la diferencia de goles y la final de la FA Cup ante el Liverpool."
+  },
+  "players": [
+    {
+      "name": "Gary Sprake",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "agile Welsh international goalkeeper of Revie's emerging side"
+      }
+    },
+    {
+      "name": "Tommy Younger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Scottish keeper providing experienced cover"
+      }
+    },
+    {
+      "name": "Paul Reaney",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lightning-quick right-back famed for shackling the best wingers"
+      }
+    },
+    {
+      "name": "Willie Bell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable Scottish left-back of the early Revie years"
+      }
+    },
+    {
+      "name": "Jack Charlton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the 'Giraffe', a commanding England centre-half and future World Cup winner"
+      }
+    },
+    {
+      "name": "Norman Hunter",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'Bites Yer Legs', a fearsome ball-winning defender and England squad man"
+      }
+    },
+    {
+      "name": "Billy Bremner",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the fiery, brilliant Scottish captain and driving heartbeat of Leeds"
+      }
+    },
+    {
+      "name": "Bobby Collins",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the inspirational little Scottish general voted Footballer of the Year in 1965"
+      }
+    },
+    {
+      "name": "Johnny Giles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the masterful Irish playmaker who pulled the midfield strings for a decade"
+      }
+    },
+    {
+      "name": "Alan Peacock",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "powerful England centre-forward and the focal point of the attack"
+      }
+    },
+    {
+      "name": "Jim Storrie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "willing Scottish striker who led the line in the promotion era"
+      }
+    },
+    {
+      "name": "Albert Johanneson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the pioneering South African winger, first black player in an FA Cup final"
+      }
+    },
+    {
+      "name": "Don Weston",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward who provided cover and goals up front"
+      }
+    },
+    {
+      "name": "Jim Greenhoff",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talented young forward emerging through the ranks"
+      }
+    },
+    {
+      "name": "Terry Cooper",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger being converted into the attacking England left-back he became"
+      }
+    },
+    {
+      "name": "Paul Madeley",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the supremely versatile 'Mr Versatile' who could play anywhere"
+      }
+    },
+    {
+      "name": "Rod Belfitt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "useful reserve striker and dependable squad option"
+      }
+    },
+    {
+      "name": "Mike O'Grady",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful England winger who would feature more in later seasons"
+      }
+    },
+    {
+      "name": "Terry Hibbitt",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed midfielder coming through the youth system"
+      }
+    },
+    {
+      "name": "Peter Lorimer",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage Scot with a ferocious shot, a Leeds legend in the making"
+      }
+    },
+    {
+      "name": "Barrie Wright",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Nigel Davey",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender on the books at Elland Road"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "collected_at": "2026-11-18T18:00:00.000Z",
+  "squads": {
+    "2001-fixture-united": {
+      "source": "wikipedia",
+      "lang": "en",
+      "title": "2000–01 Fixture United season",
+      "revid": 1360639091,
+      "revtime": "2026-06-22T18:42:39Z",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1360639091"
+    },
+    "2002-fixture-athletic": {
+      "source": "official-site",
+      "url": "https://example.org/fixture-athletic/2001-02/squad",
+      "retrieved_at": "2026-11-18",
+      "archived_url": "https://web.archive.org/web/2026/https://example.org/fixture-athletic/2001-02/squad"
+    }
+  }
+}

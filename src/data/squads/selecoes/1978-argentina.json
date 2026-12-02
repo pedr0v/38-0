@@ -1,0 +1,274 @@
+{
+  "id": "1978-argentina",
+  "year": 1978,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeões Mundiais de 1978",
+    "en": "1978 World Champions",
+    "es": "Campeones Mundiales de 1978"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em casa, em meio a uma chuva de papel picado no Monumental, a Argentina de Menotti e Kempes conquistou seu primeiro título mundial. Na final, venceu a Holanda por 3 a 1 na prorrogação, com dois gols do artilheiro Kempes.",
+    "en": "At home, amid a shower of ticker-tape at the Monumental, Menotti and Kempes' Argentina won their first world title. In the final, they beat the Netherlands 3–1 in extra time, with two goals from top scorer Kempes.",
+    "es": "En casa, en medio de una lluvia de papel picado en el Monumental, la Argentina de Menotti y Kempes conquistó su primer título mundial. En la final, venció a Holanda por 3 a 1 en la prórroga, con dos goles del goleador Kempes."
+  },
+  "players": [
+    {
+      "name": "Ubaldo Fillol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "El Pato: miraculous saves in the final against the Netherlands and a firmly established reputation as the greatest goalkeeper in Argentine history."
+      }
+    },
+    {
+      "name": "Jorge Olguín",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "A solid, disciplined right-back, a starter in every match of the title-winning campaign."
+      }
+    },
+    {
+      "name": "Luis Galván",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A Talleres centre-back who partnered Passarella as the world-champion central defensive pairing."
+      }
+    },
+    {
+      "name": "Daniel Passarella",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "El Gran Capitán: the first Argentine to lift the World Cup, a goal-scoring centre-back who features in Argentina's all-time XIs."
+      }
+    },
+    {
+      "name": "Alberto Tarantini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Conejo: a fierce left-back who played the World Cup without a club, after falling out with Boca, and came away a champion."
+      }
+    },
+    {
+      "name": "Osvaldo Ardiles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The brains of Menotti's midfield, he played the final through pain and soon after would charm England at Tottenham."
+      }
+    },
+    {
+      "name": "Américo Gallego",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "El Tolo: a tireless defensive midfielder who gave balance to the champion side, a starter throughout the campaign."
+      }
+    },
+    {
+      "name": "Mario Kempes",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "El Matador: 6 goals, two of them in the final, best player and top scorer of the World Cup — the '78 World Cup wears his face."
+      }
+    },
+    {
+      "name": "Leopoldo Luque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "A centre-forward with a famous moustache, 4 goals in the campaign even while shaken by his brother's death during the tournament."
+      }
+    },
+    {
+      "name": "Daniel Bertoni",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the third goal in the final against the Netherlands, sealing the title in extra time at the Monumental."
+      }
+    },
+    {
+      "name": "Oscar Ortiz",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "A quick left winger in Menotti's side, a starter in the final against the Netherlands."
+      }
+    },
+    {
+      "name": "René Houseman",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A dribbling winger raised in the slums, a Huracán idol; he came on in the final and took part in the entire campaign."
+      }
+    },
+    {
+      "name": "Omar Larrosa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A supporting midfielder who earned a role in the final stage and came on in the decider in place of Ardiles."
+      }
+    },
+    {
+      "name": "José Daniel Valencia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A skilful Talleres midfielder, a starter in the first phase of the title-winning campaign."
+      }
+    },
+    {
+      "name": "Norberto Alonso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "El Beto, a River idol who wore the number 1 shirt due to the alphabetical numbering; he came on in first-phase matches."
+      }
+    },
+    {
+      "name": "Ricardo Villa",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A strong midfielder who appeared in World Cup matches and later made history at Tottenham alongside Ardiles."
+      }
+    },
+    {
+      "name": "Héctor Baley",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Second-choice goalkeeper in the champion squad, Fillol's loyal understudy."
+      }
+    },
+    {
+      "name": "Ricardo La Volpe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper who never took the field — decades later he would become famous as a manager in Mexico."
+      }
+    },
+    {
+      "name": "Daniel Killer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Racing centre-back who rounded out the champion squad without taking the field."
+      }
+    },
+    {
+      "name": "Rubén Pagnanini",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "An Independiente defender, a reserve with no minutes in the campaign."
+      }
+    },
+    {
+      "name": "Miguel Oviedo",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Talleres player who was part of the champion squad as a reserve."
+      }
+    },
+    {
+      "name": "Rubén Galván",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "A multiple-title-winning defensive midfielder with Independiente, a reserve at the '78 World Cup."
+      }
+    }
+  ]
+}

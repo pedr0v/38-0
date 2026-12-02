@@ -1,0 +1,285 @@
+{
+  "id": "1994-arsenal",
+  "year": 1994,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Cup Winners' Cup 1994",
+    "en": "Cup Winners' Cup 1994",
+    "es": "Cup Winners' Cup 1994"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de George Graham, defensivamente avarento, venceu a Cup Winners' Cup de 1994 em Copenhague, batendo o favorito Parma por 1 a 0 com um voleio de Alan Smith apesar de desfalques de vários jogadores importantes.",
+    "en": "George Graham's defensively miserly Arsenal won the 1994 Cup Winners' Cup in Copenhagen, beating fancied Parma 1-0 with an Alan Smith volley despite missing several key players.",
+    "es": "El Arsenal de George Graham, defensivamente avaro, ganó la Cup Winners' Cup de 1994 en Copenhague, venciendo al favorito Parma por 1 a 0 con una volea de Alan Smith a pesar de las bajas de varios jugadores importantes."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Outstanding England keeper whose shut-outs were the bedrock of the European run"
+      }
+    },
+    {
+      "name": "Alan Miller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Reliable, overlapping right-back of the famous back four"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative, tireless left-back completing the legendary defence"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Mr Arsenal, the colossus captain who marshalled a near-impenetrable defence"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Dominant, towering centre-half who barely gave Parma's forwards a sniff"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tenacious, athletic marker who excelled when called upon in the final"
+      }
+    },
+    {
+      "name": "Andy Linighan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Big, dependable defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Paul Davis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cultured veteran playmaker still capable of controlling games"
+      }
+    },
+    {
+      "name": "John Jensen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Industrious Danish ball-winner who shielded the back four"
+      }
+    },
+    {
+      "name": "Ian Selley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Young midfielder who stepped up impressively in the final"
+      }
+    },
+    {
+      "name": "Stephen Morrow",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Versatile defensive player used to plug gaps in midfield and defence"
+      }
+    },
+    {
+      "name": "Paul Merson",
+      "pos": [
+        "MEI",
+        "CA",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Gifted, instinctive creator who supplied the cross for the final's winner"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Energetic young midfielder establishing himself in the side"
+      }
+    },
+    {
+      "name": "Eddie McGoldrick",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Versatile Irish wide man and full-back who featured in the run"
+      }
+    },
+    {
+      "name": "Ian Wright",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Electric goalscorer who fired the goals en route, though suspended for the final"
+      }
+    },
+    {
+      "name": "Alan Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Intelligent target man whose superb volley won the European final"
+      }
+    },
+    {
+      "name": "Kevin Campbell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Powerful, willing striker who led the line with pace and strength"
+      }
+    },
+    {
+      "name": "Paul Dickov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Hillier",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Combative holding midfielder used to break up opposition play"
+      }
+    },
+    {
+      "name": "Anders Limpar",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Tricky Swedish winger and a source of unpredictable flair"
+      }
+    },
+    {
+      "name": "Mark Flatts",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "id": "2026-south-korea",
+  "year": 2026,
+  "club": "South Korea",
+  "shortName": "KOR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#0047A0"
+  },
+  "curiosity": {
+    "pt": "A Coreia do Sul virou sobre a Tchéquia na estreia, 2 a 1 com gols de Hwang In-beom e Oh Hyeon-gyu, mas perdeu os dois jogos seguintes por 1 a 0, para o México e para a África do Sul. O terceiro lugar no grupo não bastou entre os melhores terceiros, e o técnico Hong Myung-bo pediu demissão em 28 de junho. Caiu na fase de grupos.",
+    "en": "South Korea came from behind to beat Czechia 2-1 in their opener, with goals from Hwang In-beom and Oh Hyeon-gyu, but lost their next two games 1-0, to Mexico and South Africa. Third place in the group was not enough to go through, and coach Hong Myung-bo resigned on 28 June. They went out in the group stage.",
+    "es": "Corea del Sur remontó ante Chequia en el debut, 2 a 1 con goles de Hwang In-beom y Oh Hyeon-gyu, pero perdió sus dos partidos siguientes por 1 a 0, ante México y Sudáfrica. El tercer puesto del grupo no le alcanzó para avanzar, y el técnico Hong Myung-bo renunció el 28 de junio. Quedó eliminada en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Jo Hyeon-woo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular e herói da campanha sul-coreana nos últimos ciclos",
+          "en": "starting goalkeeper and hero of South Korea's campaigns in recent cycles",
+          "es": "portero titular y héroe de la campaña surcoreana en los últimos ciclos"
+        }
+      }
+    },
+    {
+      "name": "Kim Seung-gyu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro veterano e experiente segunda opção",
+          "en": "veteran goalkeeper and experienced second option",
+          "es": "portero veterano y experimentada segunda opción"
+        }
+      }
+    },
+    {
+      "name": "Song Bum-keun",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do Jeonbuk e terceira opção sob as traves",
+          "en": "Jeonbuk goalkeeper and third option between the posts",
+          "es": "portero del Jeonbuk y tercera opción bajo los palos"
+        }
+      }
+    },
+    {
+      "name": "Kim Moon-hwan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito de pegada ofensiva titular da seleção",
+          "en": "attacking-minded right-back and starter for the national team",
+          "es": "lateral derecho de vocación ofensiva y titular de la selección"
+        }
+      }
+    },
+    {
+      "name": "Kim Min-jae",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "o Monstro, zagueiro do Bayern de Munique e líder da defesa coreana",
+          "en": "the Monster, Bayern Munich centre-back and leader of the Korean defence",
+          "es": "el Monstruo, central del Bayern de Múnich y líder de la defensa coreana"
+        }
+      }
+    },
+    {
+      "name": "Cho Yu-min",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro alto do Sharjah, parceiro de zaga de Kim Min-jae",
+          "en": "tall Sharjah centre-back, defensive partner to Kim Min-jae",
+          "es": "central alto del Sharjah, compañero de zaga de Kim Min-jae"
+        }
+      }
+    },
+    {
+      "name": "Seol Young-woo",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito do Estrela Vermelha, versátil também na zaga",
+          "en": "Red Star Belgrade right-back, versatile also at centre-back",
+          "es": "lateral derecho del Estrella Roja, versátil también en la zaga"
+        }
+      }
+    },
+    {
+      "name": "Lee Tae-seok",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo do Austria Wien de boa marcação",
+          "en": "Austria Wien left-back with solid defending",
+          "es": "lateral izquierdo del Austria Viena de buena marca"
+        }
+      }
+    },
+    {
+      "name": "Lee Han-beom",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro do Midtjylland, opção sólida no miolo de defesa",
+          "en": "Midtjylland centre-back, a solid option in central defence",
+          "es": "central del Midtjylland, opción sólida en el eje de la zaga"
+        }
+      }
+    },
+    {
+      "name": "Kim Tae-hyeon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do Kashima Antlers com boa leitura de jogo",
+          "en": "Kashima Antlers centre-back with sound reading of the game",
+          "es": "central del Kashima Antlers con buena lectura del juego"
+        }
+      }
+    },
+    {
+      "name": "Park Jin-seob",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do Zhejiang, alternativa de força física na defesa",
+          "en": "Zhejiang centre-back, a physically strong defensive alternative",
+          "es": "central del Zhejiang, alternativa de fuerza física en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Lee Gi-hyuk",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem versátil do Gangwon, atua na zaga e na lateral-esquerda",
+          "en": "versatile Gangwon youngster, plays at centre-back and left-back",
+          "es": "joven versátil del Gangwon, juega de central y lateral izquierdo"
+        }
+      }
+    },
+    {
+      "name": "Jens Castrop",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Borussia Mönchengladbach, nascido na Alemanha e novidade no meio-campo",
+          "en": "Borussia Mönchengladbach midfielder, German-born and a new addition to the engine room",
+          "es": "mediocampista del Borussia Mönchengladbach, nacido en Alemania y novedad en el medio"
+        }
+      }
+    },
+    {
+      "name": "Hwang In-beom",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "maestro do meio-campo coreano com ótima saída de bola",
+          "en": "the maestro of the Korean midfield with excellent distribution",
+          "es": "maestro del mediocampo coreano con gran salida de balón"
+        }
+      }
+    },
+    {
+      "name": "Paik Seung-ho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Birmingham City de boa recomposição defensiva",
+          "en": "Birmingham City defensive midfielder with strong work rate",
+          "es": "mediocampista defensivo del Birmingham City de buen despliegue"
+        }
+      }
+    },
+    {
+      "name": "Lee Jae-sung",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia-atacante criativo com gols e passes decisivos",
+          "en": "creative attacking midfielder with decisive goals and assists",
+          "es": "mediapunta creativo con goles y pases decisivos"
+        }
+      }
+    },
+    {
+      "name": "Lee Kang-in",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "estrela do PSG, meia-craque e cérebro criativo da seleção",
+          "en": "PSG star, gifted playmaker and creative brain of the national team",
+          "es": "estrella del PSG, mediapunta crack y cerebro creativo de la selección"
+        }
+      }
+    },
+    {
+      "name": "Kim Jin-gyu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Jeonbuk de boa intensidade e marcação",
+          "en": "Jeonbuk holding midfielder with strong intensity and tackling",
+          "es": "mediocentro del Jeonbuk de buena intensidad y marca"
+        }
+      }
+    },
+    {
+      "name": "Bae Jun-ho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meio-campista do Stoke City, jovem promessa de boa condução",
+          "en": "Stoke City midfielder, a young prospect with fine ball-carrying",
+          "es": "centrocampista del Stoke City, joven promesa de buena conducción"
+        }
+      }
+    },
+    {
+      "name": "Yang Hyun-jun",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz do Celtic, drible e profundidade pelos lados",
+          "en": "quick Celtic winger with dribbling and width down the flanks",
+          "es": "extremo veloz del Celtic, regate y profundidad por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Eom Ji-sung",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta do Swansea City, opção de velocidade no ataque",
+          "en": "Swansea City winger, a pacey option in attack",
+          "es": "extremo del Swansea City, opción de velocidad en ataque"
+        }
+      }
+    },
+    {
+      "name": "Lee Dong-gyeong",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "MVP da K League 2025, meia-atacante criativo do Ulsan",
+          "en": "2025 K League MVP, creative attacking midfielder at Ulsan",
+          "es": "MVP de la K League 2025, mediapunta creativo del Ulsan"
+        }
+      }
+    },
+    {
+      "name": "Hwang Hee-chan",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "atacante veloz do Wolverhampton, perigo nos contra-ataques",
+          "en": "quick Wolverhampton forward, a threat on the counter-attack",
+          "es": "delantero veloz del Wolverhampton, peligro en los contraataques"
+        }
+      }
+    },
+    {
+      "name": "Son Heung-min",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e maior estrela da história recente da Coreia do Sul",
+          "en": "captain and the greatest star of South Korea's recent history",
+          "es": "capitán y la mayor estrella de la historia reciente de Corea del Sur"
+        }
+      }
+    },
+    {
+      "name": "Cho Gue-sung",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante forte no jogo aéreo, referência de área do Midtjylland",
+          "en": "centre-forward strong in the air, a penalty-box reference at Midtjylland",
+          "es": "delantero centro fuerte por alto, referencia de área del Midtjylland"
+        }
+      }
+    },
+    {
+      "name": "Oh Hyeon-gyu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante jovem e opção de área para o ataque",
+          "en": "young striker and a penalty-box option for the attack",
+          "es": "delantero centro joven y opción de área para el ataque"
+        }
+      }
+    }
+  ]
+}

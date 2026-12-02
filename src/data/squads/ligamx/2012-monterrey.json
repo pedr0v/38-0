@@ -1,0 +1,227 @@
+{
+  "id": "2012-monterrey",
+  "year": 2012,
+  "club": "Monterrey",
+  "shortName": "MTY",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Clausura 2012",
+    "en": "Mexican Primera División Clausura 2012 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Clausura 2012"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#002d62",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Monterrey de Víctor Manuel Vucetich foi o segundo do Clausura 2012, com 32 pontos, eliminou o Tijuana por 4 a 3 no agregado e o América por 2 a 0 e enfrentou o líder Santos Laguna na final. Humberto Suazo salvou o 1 a 1 no Estádio Tecnológico com um pênalti aos 93 minutos, em 17 de maio de 2012, mas o Santos venceu por 2 a 1 no Estádio Corona, onde Aldo de Nigris descontou. Na mesma temporada, o clube ganhou a Liga dos Campeões da Concacaf.",
+    "en": "Víctor Manuel Vucetich's Monterrey finished second in the Clausura 2012 with 32 points, beat Tijuana 4-3 on aggregate and América 2-0, and faced the leaders Santos Laguna in the final. Humberto Suazo rescued a 1-1 draw at the Estadio Tecnológico with a 93rd-minute penalty on 17 May 2012, but Santos won 2-1 at the Estadio Corona, where Aldo de Nigris got Monterrey's goal. That season the club won the CONCACAF Champions League.",
+    "es": "El Monterrey de Víctor Manuel Vucetich fue segundo en el Clausura 2012, con 32 puntos, eliminó a Tijuana por 4 a 3 en el global y a América por 2 a 0 y enfrentó al líder Santos Laguna en la final. Humberto Suazo rescató el 1 a 1 en el Estadio Tecnológico con un penal al minuto 93 el 17 de mayo de 2012, pero Santos ganó 2 a 1 en el Estadio Corona, donde Aldo de Nigris descontó. Esa temporada el club ganó la Liga de Campeones de la Concacaf."
+  },
+  "players": [
+    {
+      "name": "Jonathan Orozco",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Severo Meza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Osorio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dárvin Chávez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Morales",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Ernesto Pérez",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aldo de Nigris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Abraham Darío Carreño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José María Basanta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Zavala",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neri Cardozo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "César Delgado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Ayoví",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hiram Mier",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Pérez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Manuel Corona",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Humberto Suazo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César de la Peña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Othoniel Arce",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ángel Reyna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

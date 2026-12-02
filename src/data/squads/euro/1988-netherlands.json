@@ -1,0 +1,227 @@
+{
+  "id": "1988-netherlands",
+  "year": 1988,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Campeão da Eurocopa de 1988",
+    "en": "1988 European champions",
+    "es": "Campeón de la Eurocopa de 1988"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#FF7F00",
+    "secondary": "#21468B"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 1988. O elenco tinha Marco van Basten, um dos artilheiros da edição.",
+    "en": "This team won the 1988 European Championship. The squad included Marco van Basten, one of the edition's top scorers.",
+    "es": "Esta selección fue campeona de la Eurocopa de 1988. La plantilla incluía a Marco van Basten, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Hans van Breukelen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adri van Tiggelen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sjaak Troost",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronald Koeman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aron Winter",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Berry van Aerle",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerald Vanenburg",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arnold Mühren",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John Bosman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ruud Gullit",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John van 't Schip",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco van Basten",
+      "pos": [
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Erwin Koeman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wim Kieft",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wim Koevermans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joop Hiele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Frank Rijkaard",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wilbert Suvrijn",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hendrie Krüzen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jan Wouters",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

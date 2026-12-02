@@ -1,0 +1,424 @@
+{
+  "id": "2026-germany",
+  "year": 2026,
+  "club": "Germany",
+  "shortName": "GER",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Tetracampea mundial, a Alemanha chega a Copa 2026 buscando reerguer-se apos eliminacoes na fase de grupos em 2018 e 2022, apostando na geracao de Wirtz e Musiala.",
+    "en": "Four-time world champions, Germany arrives at Copa 2026 looking to recover after group-stage eliminations in 2018 and 2022, betting on the generation of Wirtz and Musiala.",
+    "es": "Tetracampeona mundial, Alemania llega a la Copa 2026 buscando levantarse tras las eliminaciones en fase de grupos en 2018 y 2022, apostando por la generación de Wirtz y Musiala."
+  },
+  "players": [
+    {
+      "name": "Manuel Neuer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro lendario do Bayern e campeao mundial de 2014, voltou a selecao para sua ultima Copa como titular.",
+          "en": "Legendary Bayern Munich goalkeeper and 2014 world champion, who returned to the national team as starter for his final World Cup.",
+          "es": "Portero legendario del Bayern y campeon del mundo en 2014, regreso a la seleccion como titular para su ultima Copa."
+        }
+      }
+    },
+    {
+      "name": "Alexander Nubel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Stuttgart, opcao confiavel para o gol alemao.",
+          "en": "Stuttgart goalkeeper, a reliable option for the German goal.",
+          "es": "Portero del Stuttgart, una opcion confiable para el arco aleman."
+        }
+      }
+    },
+    {
+      "name": "Oliver Baumann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro experiente do Hoffenheim, terceira opcao confiavel sob as traves.",
+          "en": "Experienced Hoffenheim goalkeeper, a reliable third option between the posts.",
+          "es": "Portero experimentado del Hoffenheim, tercera opcion confiable bajo los palos."
+        }
+      }
+    },
+    {
+      "name": "Joshua Kimmich",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e lider tatico do Bayern, versatil entre lateral e volante.",
+          "en": "Bayern captain and tactical leader, versatile between full-back and defensive midfielder.",
+          "es": "Capitan y lider tactico del Bayern, versatil entre lateral y mediocampista defensivo."
+        }
+      }
+    },
+    {
+      "name": "Antonio Rudiger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Real Madrid, referencia defensiva pela forca e lideranca.",
+          "en": "Real Madrid centre-back, a defensive reference for his strength and leadership.",
+          "es": "Central del Real Madrid, referente defensivo por su fuerza y liderazgo."
+        }
+      }
+    },
+    {
+      "name": "Jonathan Tah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor solido formado no Leverkusen e hoje no Bayern, peca-chave na zaga alema.",
+          "en": "Solid defender developed at Leverkusen and now at Bayern, a key piece in the German backline.",
+          "es": "Defensor solido formado en el Leverkusen y ahora en el Bayern, pieza clave en la zaga alemana."
+        }
+      }
+    },
+    {
+      "name": "Nico Schlotterbeck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro canhoto do Dortmund com boa saida de bola.",
+          "en": "Left-footed Dortmund centre-back with good ball distribution.",
+          "es": "Central zurdo del Dortmund con buena salida de balon."
+        }
+      }
+    },
+    {
+      "name": "Malick Thiaw",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Newcastle, forte no jogo aereo e na marcacao.",
+          "en": "Newcastle centre-back, strong in the air and in marking.",
+          "es": "Central del Newcastle, fuerte en el juego aereo y en la marca."
+        }
+      }
+    },
+    {
+      "name": "Waldemar Anton",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Defensor versatil do Borussia Dortmund, atua na zaga e na lateral.",
+          "en": "Versatile Borussia Dortmund defender who plays centre-back and right-back.",
+          "es": "Defensor versatil del Borussia Dortmund que juega de central y lateral."
+        }
+      }
+    },
+    {
+      "name": "Nathaniel Brown",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem lateral-esquerdo do Eintracht Frankfurt, revelacao da nova geracao alema.",
+          "en": "Young Eintracht Frankfurt left-back, a breakthrough of the new German generation.",
+          "es": "Joven lateral izquierdo del Eintracht Frankfurt, revelacion de la nueva generacion."
+        }
+      }
+    },
+    {
+      "name": "David Raum",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo do Leipzig com forte poder de cruzamento.",
+          "en": "Leipzig left-back with strong crossing ability.",
+          "es": "Lateral izquierdo del Leipzig con gran capacidad de centro."
+        }
+      }
+    },
+    {
+      "name": "Aleksandar Pavlovic",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Jovem volante do Bayern, organiza o meio-campo com passes precisos.",
+          "en": "Young Bayern defensive midfielder who orchestrates midfield with accurate passing.",
+          "es": "Joven mediocentro del Bayern que organiza el mediocampo con pases precisos."
+        }
+      }
+    },
+    {
+      "name": "Assan Ouedraogo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem meio-campista do RB Leipzig, convocado de ultima hora para reforcar o meio.",
+          "en": "Young RB Leipzig midfielder, a late call-up to reinforce the midfield.",
+          "es": "Joven mediocampista del RB Leipzig, convocado de ultima hora para reforzar el medio."
+        }
+      }
+    },
+    {
+      "name": "Felix Nmecha",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Borussia Dortmund, alia fisico e tecnica na construcao do jogo.",
+          "en": "Borussia Dortmund midfielder who combines physicality and technique in build-up play.",
+          "es": "Mediocampista del Borussia Dortmund que combina fisico y tecnica en la construccion."
+        }
+      }
+    },
+    {
+      "name": "Nadiem Amiri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia criativo do Mainz, opcao de armacao e jogadas de bola parada.",
+          "en": "Creative Mainz playmaker, an option for build-up and set pieces.",
+          "es": "Mediapunta creativo del Mainz, opcion de armado y jugadas a balon parado."
+        }
+      }
+    },
+    {
+      "name": "Angelo Stiller",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Stuttgart com excelente visao de jogo e saida de bola.",
+          "en": "Stuttgart defensive midfielder with excellent vision and ball distribution.",
+          "es": "Mediocentro del Stuttgart con excelente vision de juego y salida de balon."
+        }
+      }
+    },
+    {
+      "name": "Leon Goretzka",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista box-to-box do Bayern, forte fisicamente e com chegada ao ataque.",
+          "en": "Bayern box-to-box midfielder, physically strong with attacking runs.",
+          "es": "Mediocampista box-to-box del Bayern, fuerte fisicamente y con llegada al ataque."
+        }
+      }
+    },
+    {
+      "name": "Pascal Gross",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia experiente e inteligente, da equilibrio ao meio-campo.",
+          "en": "Experienced and intelligent midfielder, brings balance to the midfield.",
+          "es": "Mediapunta experimentado e inteligente, aporta equilibrio al mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Florian Wirtz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Craque ofensivo, estrela da nova geracao alema e um dos melhores meias da Europa.",
+          "en": "Attacking star, the standout of the new German generation and one of the best midfielders in Europe.",
+          "es": "Crack ofensivo, estrella de la nueva generacion alemana y uno de los mejores mediapuntas de Europa."
+        }
+      }
+    },
+    {
+      "name": "Jamal Musiala",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Genio do drible do Bayern, principal esperanca tecnica da Alemanha.",
+          "en": "Bayern's dribbling genius, Germany's main technical hope.",
+          "es": "Genio del regate del Bayern, principal esperanza tecnica de Alemania."
+        }
+      }
+    },
+    {
+      "name": "Leroy Sane",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz com explosao e chute potente, hoje no Galatasaray.",
+          "en": "Fast winger with explosiveness and a powerful shot, now at Galatasaray.",
+          "es": "Extremo veloz con explosividad y disparo potente, ahora en el Galatasaray."
+        }
+      }
+    },
+    {
+      "name": "Maximilian Beier",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante veloz do Borussia Dortmund, opcao de velocidade pelos lados.",
+          "en": "Fast Borussia Dortmund forward, an option of pace on the flanks.",
+          "es": "Atacante veloz del Borussia Dortmund, opcion de velocidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Jamie Leweling",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta veloz do Stuttgart, opcao de drible e velocidade pelos flancos.",
+          "en": "Fast Stuttgart winger, an option for dribbling and pace on the flanks.",
+          "es": "Extremo veloz del Stuttgart, opcion de regate y velocidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Kai Havertz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante do Arsenal, versatil e referencia ofensiva da selecao.",
+          "en": "Arsenal forward, versatile and an attacking reference for the national team.",
+          "es": "Atacante del Arsenal, versatil y referente ofensivo de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Nick Woltemade",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante alto do Newcastle, surpresa da geracao com forca e tecnica.",
+          "en": "Tall Newcastle centre-forward, a surprise of the generation with strength and technique.",
+          "es": "Delantero centro alto del Newcastle, sorpresa de la generacion con fuerza y tecnica."
+        }
+      }
+    },
+    {
+      "name": "Deniz Undav",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante goleador do Stuttgart, oportunista dentro da area.",
+          "en": "Goalscoring Stuttgart centre-forward, an opportunist inside the box.",
+          "es": "Delantero centro goleador del Stuttgart, oportunista dentro del area."
+        }
+      }
+    }
+  ]
+}

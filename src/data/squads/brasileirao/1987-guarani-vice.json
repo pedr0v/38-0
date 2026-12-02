@@ -1,0 +1,300 @@
+{
+  "id": "1987-guarani-vice",
+  "year": 1987,
+  "club": "Guarani",
+  "shortName": "GUA",
+  "title": {
+    "pt": "Vice do Brasileirão 1987",
+    "en": "Brasileirão 1987 runners-up",
+    "es": "Subcampeón del Brasileirão 1987"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006B3F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na decisão do Módulo Amarelo contra o Sport, o Bugre empatou na Ilha do Retiro até um inacreditável 11 a 11 nos pênaltis; a CBF deu o título de 87 ao clube pernambucano e o Guarani ficou com o vice oficial.",
+    "en": "In the Módulo Amarelo final against Sport, the Bugre drew at the Ilha do Retiro until an unbelievable 11-11 on penalties; the CBF awarded the 1987 title to the Pernambuco club and Guarani were left as the official runners-up.",
+    "es": "En la final del Módulo Amarelo contra el Sport, el Bugre empató en la Ilha do Retiro hasta un increíble 11 a 11 en los penales; la CBF le dio el título del 87 al club pernambucano y el Guarani se quedó con el subcampeonato oficial."
+  },
+  "players": [
+    {
+      "name": "Sérgio Neri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "encarou a maratona de 22 pênaltis na decisão contra o Sport"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do Bugre nos dois vices seguidos"
+      }
+    },
+    {
+      "name": "Giba",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular nas finais contra o Sport"
+      }
+    },
+    {
+      "name": "Baiano",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na primeira final e começou a segunda na Ilha do Retiro"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular nas duas finais do Módulo Amarelo"
+      }
+    },
+    {
+      "name": "Ricardo Rocha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "última campanha pelo Bugre antes de brilhar no São Paulo e na Seleção"
+      }
+    },
+    {
+      "name": "Albéris",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo das finais contra o Sport"
+      }
+    },
+    {
+      "name": "Tosin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "remanescente do vice de 86 no meio-campo campineiro"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular nas duas finais, substituído por Carlinhos em ambas"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas duas decisões contra o Sport"
+      }
+    },
+    {
+      "name": "Boiadeiro",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cérebro do meio-campo nos dois vices seguidos do Bugre"
+      }
+    },
+    {
+      "name": "Paulo Isidoro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano da Copa de 82 dando classe ao time de Carbone"
+      }
+    },
+    {
+      "name": "Catatau",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular nas duas finais do Módulo Amarelo"
+      }
+    },
+    {
+      "name": "Chiquinho Carioca",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de criação no grupo do segundo vice seguido"
+      }
+    },
+    {
+      "name": "Vágner",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de reposição do elenco campineiro"
+      }
+    },
+    {
+      "name": "Mário",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que começou a primeira final e entrou na segunda"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque das duas finais; logo encantaria a Itália pelo Bari"
+      }
+    },
+    {
+      "name": "Evair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na final da Ilha do Retiro antes de virar pé-de-anjo do Palmeiras"
+      }
+    }
+  ]
+}

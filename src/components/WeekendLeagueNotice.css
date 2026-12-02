@@ -1,0 +1,26 @@
+/* Reuse the latest club announcement: AppLaunchNotice's masthead, hero, CTA and prize strip. */
+.weekend-notice .weekend-notice-cta { width: 100%; cursor: pointer; }
+.weekend-notice-prizes > strong { display: block; font: 400 28px/1.1 'Anton', sans-serif; text-transform: uppercase; }
+/* The two Pix of an edition by paid tier (0193): one tier per line, in a size that fits a phone. */
+.weekend-notice-prizes > .weekend-notice-tiers { font-size: clamp(18px, 5.6vw, 28px); }
+.weekend-notice-tiers > span { display: block; }
+.weekend-notice-tiers > .weekend-notice-tiers-dot { display: none; }
+.weekend-notice-prizes > p:not(.app-launch-kicker) { margin: 8px 0; font: 400 15px/1.4 'Archivo Narrow', sans-serif; }
+.weekend-notice-prizes > b { font: 700 14px/1.4 'Archivo Narrow', sans-serif; }
+.weekend-notice-multiplier { margin: 16px 0 0; border: 2px solid var(--ink); padding: 14px 16px; background: #9ff3d1; color: #14231d; box-shadow: 4px 4px 0 var(--ink); }
+.weekend-notice-multiplier > strong { display: block; margin: 3px 0 6px; font: 400 clamp(28px, 6vw, 40px)/1 'Anton', sans-serif; text-transform: uppercase; }
+.weekend-notice-multiplier > p { margin: 0; font: 500 14px/1.4 'Archivo Narrow', sans-serif; }
+.weekend-notice-multiplier > .app-launch-kicker { font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.weekend-notice-fine { margin: 12px 22px 0; font: 400 12px/1.4 'Archivo Narrow', sans-serif; color: var(--ink-soft); }
+@media (max-width: 480px) { .weekend-notice-fine { margin-inline: 16px; } .weekend-notice-multiplier { padding: 12px 14px; } }
+/* FdS edição Black (0180): the same notice in black and gold, like the edition frames. The hero, the
+   ⚡ block and the prize strip turn black in both themes; the headline is a gold band. */
+.weekend-notice.is-black .app-launch-hero,
+:root[data-theme='dark'] .weekend-notice.is-black .app-launch-hero { background: #0d0d0d; color: #f8efd6; border-bottom-color: #d4a537; }
+.weekend-notice.is-black .app-launch-hero > p { color: #f2d27a; }
+.weekend-notice.is-black .app-launch-hero > .weekend-notice-black-headline { margin: -4px 0 16px; padding: 8px 10px; border: 2px solid #d4a537; background: linear-gradient(120deg, #b88a2a, #f2d27a 30%, #fff1c2 50%, #e0b54d 75%, #b88a2a); color: #0d0d0d; font: 400 clamp(20px, 3.8vw, 26px)/1.2 'Anton', sans-serif; letter-spacing: .01em; }
+.weekend-notice.is-black .weekend-notice-multiplier { border-color: #d4a537; background: #0d0d0d; color: #f8efd6; box-shadow: 4px 4px 0 #d4a537; }
+.weekend-notice.is-black .weekend-notice-multiplier > strong { color: #f2d27a; }
+.weekend-notice.is-black .weekend-notice-prizes { border-color: #d4a537; background: #0d0d0d; color: #f8efd6; }
+.weekend-notice.is-black .weekend-notice-prizes > strong { color: #f2d27a; }
+.weekend-notice.is-black .weekend-notice-prizes > b { color: #f2d27a; }

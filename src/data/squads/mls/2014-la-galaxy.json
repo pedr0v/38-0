@@ -1,0 +1,234 @@
+{
+  "id": "2014-la-galaxy",
+  "year": 2014,
+  "club": "LA Galaxy",
+  "shortName": "LAG",
+  "title": {
+    "pt": "MLS 2014",
+    "en": "MLS 2014",
+    "es": "MLS 2014"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#00245d",
+    "secondary": "#ffd200"
+  },
+  "curiosity": {
+    "pt": "Quinto título do LA Galaxy na MLS, recorde na época, e o último jogo de Landon Donovan antes da aposentadoria, com sua sexta MLS Cup. O time de Bruce Arena foi 2º na Conferência Oeste, goleou o Real Salt Lake por 5 a 0 com três gols de Donovan e passou pelo Seattle Sounders pelo gol fora de casa. Na final em Carson, venceu o New England Revolution por 2 a 1 na prorrogação, com gols de Gyasi Zardes e Robbie Keane, MVP da liga e da decisão.",
+    "en": "The LA Galaxy's fifth MLS Cup, a record at the time, and Landon Donovan's last match before retirement, with his sixth MLS Cup. Bruce Arena's team finished second in the Western Conference, beat Real Salt Lake 5-0 with a Donovan hat-trick and edged the Seattle Sounders on away goals. In the final in Carson they beat the New England Revolution 2-1 after extra time with goals from Gyasi Zardes and Robbie Keane, the league and final MVP.",
+    "es": "Quinto título del LA Galaxy en la MLS, récord entonces, y último partido de Landon Donovan antes del retiro, con su sexta MLS Cup. El equipo de Bruce Arena fue segundo en la Conferencia Oeste, goleó 5 a 0 al Real Salt Lake con triplete de Donovan y superó al Seattle Sounders por el gol de visitante. En la final de Carson venció 2 a 1 al New England Revolution en la prórroga, con goles de Gyasi Zardes y Robbie Keane, MVP de la liga y de la final."
+  },
+  "players": [
+    {
+      "name": "Brian Perk",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Todd Dunivant",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Omar Gonzalez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Baggio Husidić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robbie Keane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Sarvas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alan Gordon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gyasi Zardes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Rowe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robbie Rogers",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rob Friend",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Penedo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juninho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "A. J. DeLaGarza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tommy Meyer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefan Ishizaki",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chandler Hoffman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dan Gargan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kenney Walker",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

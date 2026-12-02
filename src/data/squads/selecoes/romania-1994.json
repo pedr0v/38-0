@@ -1,0 +1,275 @@
+{
+  "id": "romania-1994",
+  "year": 1994,
+  "club": "Romania",
+  "shortName": "ROU",
+  "title": {
+    "pt": "Quartas de final 1994",
+    "en": "Quarter-finalists 1994",
+    "es": "Cuartos de final 1994"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#002B7F"
+  },
+  "curiosity": {
+    "pt": "A 'Geração de Ouro' de Hagi iluminou a USA '94, desmontando a Argentina por 3–2 nas oitavas de final antes de cair para a Suécia nos pênaltis a um passo das semifinais.",
+    "en": "Hagi's 'Golden Generation' lit up USA '94, taking apart Argentina 3–2 in the round of 16 before falling to Sweden on penalties one step from the semi-finals.",
+    "es": "La 'Generación Dorada' de Hagi iluminó la USA '94, desmontando a Argentina por 3–2 en los octavos de final antes de caer ante Suecia en los penaltis a un paso de las semifinales."
+  },
+  "players": [
+    {
+      "name": "Gheorghe Hagi",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The 'Maradona of the Carpathians': a 35-yard lob against Colombia and a masterclass against Argentina earned him a place in the 1994 World Cup All-Star Team."
+      }
+    },
+    {
+      "name": "Gheorghe Popescu",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "PSV's elegant libero-midfielder who ran the team from deep; Tottenham signed him straight after the tournament, and Barcelona a year later."
+      }
+    },
+    {
+      "name": "Ilie Dumitrescu",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored twice in the 3–2 round-of-16 upset of Argentina, the finest night of his career."
+      }
+    },
+    {
+      "name": "Florin Răducioiu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Four goals at USA '94, including both Romanian goals in the 2–2 quarter-final against Sweden."
+      }
+    },
+    {
+      "name": "Dan Petrescu",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless attacking wing-back who would go on to become a Premier League favorite at Chelsea."
+      }
+    },
+    {
+      "name": "Miodrag Belodedici",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "First man to win the European Cup with two different clubs; his saved penalty against Sweden ended Romania's dream."
+      }
+    },
+    {
+      "name": "Ioan Lupescu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Bayer Leverkusen's holding midfielder who screened the back line and freed Hagi to create."
+      }
+    },
+    {
+      "name": "Daniel Prodan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Steaua's commanding young centre-back, a starter throughout the run to the quarter-finals."
+      }
+    },
+    {
+      "name": "Dorinel Munteanu",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Future record holder for Romania caps, already the engine on the left of midfield in 1994."
+      }
+    },
+    {
+      "name": "Florin Prunea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Took over in goal during the group stage and backstopped the famous win over Argentina."
+      }
+    },
+    {
+      "name": "Tibor Selymes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick Cercle Brugge left wing-back who started both knockout matches of the campaign."
+      }
+    },
+    {
+      "name": "Bogdan Stelea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the opening 3–1 win over Colombia before losing the gloves after the Switzerland defeat."
+      }
+    },
+    {
+      "name": "Basarab Panduru",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Steaua playmaker who featured in the extra-time quarter-final against Sweden, booked in the 108th minute."
+      }
+    },
+    {
+      "name": "Viorel Moldovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A 21-year-old striker on the rise; four years later he opened the scoring in Romania's 2–1 win over England at France '98."
+      }
+    },
+    {
+      "name": "Gheorghe Mihali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dependable Dinamo București centre-back providing cover across the back line."
+      }
+    },
+    {
+      "name": "Constantin Gâlcă",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "A 22-year-old Steaua midfielder taken to the USA as a bet on the future."
+      }
+    },
+    {
+      "name": "Ovidiu Stîngă",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Skilful Universitatea Craiova winger who rounded out the attacking options."
+      }
+    },
+    {
+      "name": "Corneliu Papură",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young Universitatea Craiova defender who completed the defensive corps."
+      }
+    },
+    {
+      "name": "Iulian Chiriță",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rapid București midfielder who deputised in the engine room."
+      }
+    },
+    {
+      "name": "Ion Vlădoiu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sent off three minutes after coming on against Switzerland, one of the fastest red cards in World Cup history."
+      }
+    },
+    {
+      "name": "Marian Ivan",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "FC Brașov forward, the surprise pick in Iordănescu's 22."
+      }
+    },
+    {
+      "name": "Ștefan Preda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Petrolul Ploiești goalkeeper, third choice in the quarter-final squad."
+      }
+    }
+  ]
+}

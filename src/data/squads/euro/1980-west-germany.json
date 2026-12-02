@@ -1,0 +1,249 @@
+{
+  "id": "1980-west-germany",
+  "year": 1980,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Campeão da Eurocopa de 1980",
+    "en": "1980 European champions",
+    "es": "Campeón de la Eurocopa de 1980"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 1980. O elenco tinha Klaus Allofs, um dos artilheiros da edição.",
+    "en": "This team won the 1980 European Championship. The squad included Klaus Allofs, one of the edition's top scorers.",
+    "es": "Esta selección fue campeona de la Eurocopa de 1980. La plantilla incluía a Klaus Allofs, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Harald Schumacher",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hans-Peter Briegel",
+      "pos": [
+        "ZAG",
+        "LE",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bernhard Cullmann",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Karlheinz Förster",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bernard Dietz",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bernd Schuster",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bernd Förster",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Karl-Heinz Rummenigge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Horst Hrubesch",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hansi Müller",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Klaus Allofs",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Caspar Memering",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rainer Bonhof",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felix Magath",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Uli Stielike",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Herbert Zimmermann",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Karl Del'Haye",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lothar Matthäus",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miroslav Votava",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manfred Kaltz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Junghans",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eike Immel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

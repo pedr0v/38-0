@@ -1,0 +1,357 @@
+{
+  "id": "2006-flamengo-cdb",
+  "year": 2006,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Copa do Brasil 2006",
+    "en": "Copa do Brasil 2006",
+    "es": "Copa do Brasil 2006"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#C3281E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Na primeira final estadual da história da competição, o Mengão de Ney Franco bateu o rival Vasco por 3 a 0 no agregado, ambos os jogos no Maracanã, e levantou sua segunda Copa do Brasil.",
+    "en": "In the first all-state final in the competition's history, Ney Franco's Mengão beat rivals Vasco 3–0 on aggregate, both legs at the Maracanã, and lifted their second Copa do Brasil.",
+    "es": "En la primera final estadual de la historia de la competición, el Mengão de Ney Franco venció al rival Vasco por 3 a 0 en el global, ambos partidos en el Maracaná, y levantó su segunda Copa do Brasil."
+  },
+  "players": [
+    {
+      "name": "Diego",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular da campanha do bi da Copa"
+      }
+    },
+    {
+      "name": "Marcelo Lomba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro que teria longa carreira em Bahia e Inter"
+      }
+    },
+    {
+      "name": "Léo Moura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo da lateral rubro-negra por mais de uma década"
+      }
+    },
+    {
+      "name": "Renato Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular na conquista do bicampeonato"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dupla de zaga no título sobre o Vasco"
+      }
+    },
+    {
+      "name": "Ronaldo Angelim",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro que em 2009 marcaria o gol do hexa rubro-negro"
+      }
+    },
+    {
+      "name": "Juan",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque da Roma e da Seleção atuando improvisado na lateral"
+      }
+    },
+    {
+      "name": "Jônatas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelação do meio-campo com passe longo preciso"
+      }
+    },
+    {
+      "name": "Renato Augusto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base, futuro Seleção, Leverkusen e Corinthians"
+      }
+    },
+    {
+      "name": "Renato Abreu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da campanha com 6 gols e dono do meio-campo"
+      }
+    },
+    {
+      "name": "Toró",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pela direita no time do bicampeonato"
+      }
+    },
+    {
+      "name": "Obina",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de força e 4 gols na campanha do título"
+      }
+    },
+    {
+      "name": "Luizão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência e gols no ataque rubro-negro campeão"
+      }
+    },
+    {
+      "name": "Fellype Gabriel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de rodízio que viraria titular nos anos seguintes"
+      }
+    },
+    {
+      "name": "Diego Souza",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talento que se tornaria goleador andarilho do futebol nacional"
+      }
+    },
+    {
+      "name": "Rodrigo Arroz",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do elenco do bicampeonato"
+      }
+    },
+    {
+      "name": "Marcelinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição na campanha do título"
+      }
+    },
+    {
+      "name": "André",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do banco no time campeão de 2006"
+      }
+    },
+    {
+      "name": "Felipe Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição no grupo do bi"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco rubro-negro campeão"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de marcação no meio-campo do título"
+      }
+    },
+    {
+      "name": "Léo Medeiros",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo de reposição no elenco campeão"
+      }
+    }
+  ]
+}

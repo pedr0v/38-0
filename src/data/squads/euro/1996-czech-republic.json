@@ -1,0 +1,246 @@
+{
+  "id": "1996-czech-republic",
+  "year": 1996,
+  "club": "Czech Republic",
+  "shortName": "CZE",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 1996",
+    "en": "1996 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 1996"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#D7141A",
+    "secondary": "#11457E"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 1996. O elenco incluía Václav Němeček, que chegou ao torneio com 56 jogos pela seleção.",
+    "en": "This team finished as runners-up at the 1996 European Championship. The squad included Václav Němeček, who entered the tournament with 56 international caps.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 1996. La plantilla incluía a Václav Němeček, que llegó al torneo con 56 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Petr Kouba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radoslav Látal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jan Suchopárek",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pavel Nedvěd",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miroslav Kadlec",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Václav Němeček",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jiří Němec",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Karel Poborský",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pavel Kuka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radek Drulák",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martin Frýdek",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luboš Kubík",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radek Bejbl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrik Berger",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michal Horňák",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pavel Srníček",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vladimír Šmicer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martin Kotůlek",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Karel Rada",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pavel Novotný",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Milan Kerbr",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ladislav Maier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

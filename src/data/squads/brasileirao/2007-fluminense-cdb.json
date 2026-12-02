@@ -1,0 +1,371 @@
+{
+  "id": "2007-fluminense-cdb",
+  "year": 2007,
+  "club": "Fluminense",
+  "shortName": "FLU",
+  "title": {
+    "pt": "Copa do Brasil 2007",
+    "en": "Copa do Brasil 2007",
+    "es": "Copa do Brasil 2007"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#7A1F3D",
+    "secondary": "#006B3F"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Renato Gaúcho, o Tricolor das Laranjeiras bateu o Figueirense e conquistou a primeira Copa do Brasil de sua história, com gol decisivo de Roger logo aos 3 minutos do segundo jogo.",
+    "en": "Under Renato Gaúcho's command, the Tricolor das Laranjeiras beat Figueirense and won the first Copa do Brasil in its history, with a decisive goal by Roger just 3 minutes into the second leg.",
+    "es": "Bajo el mando de Renato Gaúcho, el Tricolor das Laranjeiras venció a Figueirense y conquistó la primera Copa do Brasil de su historia, con gol decisivo de Roger apenas a los 3 minutos del segundo partido."
+  },
+  "players": [
+    {
+      "name": "Fernando Henrique",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular da primeira Copa do Brasil tricolor"
+      }
+    },
+    {
+      "name": "Ricardo Berna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão de 2007"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito titular do título inédito"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "futuro capitão da Seleção e monstro de Milan, PSG e Chelsea"
+      }
+    },
+    {
+      "name": "Luiz Alberto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro experiente, líder da defesa campeã"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo titular na conquista de 2007"
+      }
+    },
+    {
+      "name": "Júnior César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de rodízio no time do título inédito"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação no meio-campo campeão"
+      }
+    },
+    {
+      "name": "Arouca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor do meio, futuro Santos, Palmeiras e Seleção"
+      }
+    },
+    {
+      "name": "Cícero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de ligação na campanha da primeira Copa"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "MEI",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "autor do gol do título e futuro treinador renomado"
+      }
+    },
+    {
+      "name": "Alex Dias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante titular na final contra o Figueirense"
+      }
+    },
+    {
+      "name": "Adriano Magrão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante que marcou o empate decisivo no primeiro jogo"
+      }
+    },
+    {
+      "name": "Thiago Neves",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "supersub no título, viraria o craque do Flu na temporada seguinte"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão da Champions pelo Porto, talento do elenco tricolor"
+      }
+    },
+    {
+      "name": "Tartá",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pela direita no elenco campeão"
+      }
+    },
+    {
+      "name": "Rafael Moura",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o He-Man como opção de área na campanha do título"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição no time da primeira Copa"
+      }
+    },
+    {
+      "name": "Romeu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de meio-campo no elenco campeão de 2007"
+      }
+    },
+    {
+      "name": "David",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem completando o grupo do título"
+      }
+    },
+    {
+      "name": "Alex Barboza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva na conquista tricolor"
+      }
+    },
+    {
+      "name": "Diego Cavalieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro do elenco que depois seria ídolo nas Laranjeiras"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição no grupo da primeira Copa"
+      }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "1995-man-united",
+  "year": 1995,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Vice da Premier League 1995",
+    "en": "Premier League 1995 runners-up",
+    "es": "Subcampeón de la Premier League 1995"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United perdeu por pouco o tricampeonato consecutivo, superado pelo Blackburn na última rodada e depois derrotado na final da FA Cup, numa temporada ofuscada pela longa suspensão de Eric Cantona por seu chute de kung-fu.",
+    "en": "United narrowly missed a third straight title, pipped by Blackburn on the final day and then losing the FA Cup final, a season overshadowed by Eric Cantona's lengthy ban for his kung-fu kick.",
+    "es": "El United se quedó por poco sin el tercer título consecutivo, superado por el Blackburn en la última jornada y luego derrotado en la final de la FA Cup, en una temporada ensombrecida por la larga suspensión de Eric Cantona por su patada de kung-fu."
+  },
+  "players": [
+    {
+      "name": "Peter Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Imperious Danish giant, still among the very best goalkeepers in the world"
+      }
+    },
+    {
+      "name": "Gary Walsh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Denis Irwin",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Faultless, two-footed full-back and a paragon of consistency"
+      }
+    },
+    {
+      "name": "Paul Parker",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Quick defender hampered increasingly by injuries"
+      }
+    },
+    {
+      "name": "Steve Bruce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Brave, goal-scoring centre-half and a stalwart leader at the back"
+      }
+    },
+    {
+      "name": "Gary Pallister",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Elegant, athletic defender at the heart of the rearguard"
+      }
+    },
+    {
+      "name": "David May",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile defender signed to deepen the back-line options"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Tenacious young academy full-back breaking into the team"
+      }
+    },
+    {
+      "name": "Paul Ince",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "The Guv'nor, a powerful and commanding force in central midfield"
+      }
+    },
+    {
+      "name": "Roy Keane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Ferociously driven midfield warrior who set the team's relentless standards"
+      }
+    },
+    {
+      "name": "Nicky Butt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Combative young academy midfielder breaking through"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Selfless, versatile Scot used in midfield and attack"
+      }
+    },
+    {
+      "name": "Andrei Kanchelskis",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Flying Ukrainian winger whose searing pace and goals lit up the right flank"
+      }
+    },
+    {
+      "name": "Lee Sharpe",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pacey, direct winger and lively attacking option"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Dazzling winger whose dribbling and directness were a constant threat"
+      }
+    },
+    {
+      "name": "Eric Cantona",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "The talismanic Frenchman whose mid-season ban for the kung-fu kick proved decisive"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Powerful, spectacular Welsh striker in his last season at the club"
+      }
+    },
+    {
+      "name": "Andy Cole",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Prolific striker signed in a record deal to spearhead the attack"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Gifted young academy midfielder with an eye for goal, just emerging"
+      }
+    },
+    {
+      "name": "David Beckham",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Talented young academy midfielder on the verge of the first team"
+      }
+    },
+    {
+      "name": "Keith Gillespie",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Quick young winger who featured before moving on in the Cole deal"
+      }
+    },
+    {
+      "name": "Simon Davies",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

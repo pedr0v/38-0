@@ -1,0 +1,366 @@
+{
+  "id": "1969-liverpool",
+  "year": 1969,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da First Division 1969",
+    "en": "First Division 1969 runners-up",
+    "es": "Subcampeón de la First Division 1969"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O time de Shankly terminou como vice-campeão atrás do Leeds enquanto ele começava a reconstruir a equipe que dominaria a década seguinte.",
+    "en": "Shankly's side finished runners-up to Leeds as he began rebuilding the team that would dominate the following decade.",
+    "es": "El equipo de Shankly terminó como subcampeón por detrás del Leeds mientras él comenzaba a reconstruir el equipo que dominaría la década siguiente."
+  },
+  "players": [
+    {
+      "name": "Tommy Lawrence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Flying Pig', a pioneering sweeper-keeper in his final great seasons"
+      }
+    },
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the young keeper waiting to take over, a future England great"
+      }
+    },
+    {
+      "name": "Chris Lawler",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Silent Knight', an attacking right-back with an uncanny knack for goals"
+      }
+    },
+    {
+      "name": "Gerry Byrne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough, dependable England full-back nearing the end of his career"
+      }
+    },
+    {
+      "name": "Ron Yeats",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the colossal Scottish captain Shankly called his 'Rolls-Royce'"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the 'Anfield Iron', a fearsome and influential defender and future captain"
+      }
+    },
+    {
+      "name": "Emlyn Hughes",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'Crazy Horse', an all-action England defender and the embodiment of Shankly's spirit"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless one-club legend and Liverpool's record appearance maker"
+      }
+    },
+    {
+      "name": "Roger Hunt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "'Sir Roger', the club's record league scorer and 1966 World Cup winner, in his final season"
+      }
+    },
+    {
+      "name": "Ian St John",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the influential Scottish forward, now a veteran of the Kop's affections"
+      }
+    },
+    {
+      "name": "Peter Thompson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dazzling England left winger and one of the era's finest dribblers"
+      }
+    },
+    {
+      "name": "Bobby Graham",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish forward who stepped up with goals during the campaign"
+      }
+    },
+    {
+      "name": "Geoff Strong",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile player who covered midfield and defence and chipped in with goals"
+      }
+    },
+    {
+      "name": "Alun Evans",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Britain's first £100,000 teenager, signed to spearhead the rebuild"
+      }
+    },
+    {
+      "name": "Ian Ross",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative utility man who could fill several roles"
+      }
+    },
+    {
+      "name": "Doug Livermore",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder pushing for first-team chances"
+      }
+    },
+    {
+      "name": "Peter Wall",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Phil Boersma",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward emerging through the ranks"
+      }
+    },
+    {
+      "name": "Roy Evans",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "local full-back who would go on to manage the club and serve the Boot Room"
+      }
+    },
+    {
+      "name": "Alec Lindsay",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured full-back signing developing into a future England international"
+      }
+    },
+    {
+      "name": "Tony Hateley",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful target man and superb header of the ball nearing the end of his Anfield spell"
+      }
+    },
+    {
+      "name": "John McLaughlin",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder breaking through into the first-team picture"
+      }
+    }
+  ]
+}

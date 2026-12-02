@@ -1,0 +1,254 @@
+{
+  "id": "1978-palmeiras-vice",
+  "year": 1978,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice do Brasileirão 1978",
+    "en": "Brasileirão 1978 runners-up",
+    "es": "Subcampeón del Brasileirão 1978"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Palmeiras de Leão e Jorge Mendonça chegou à decisão, mas perdeu os dois jogos por 1 a 0 para o Guarani de Carlos Alberto Silva, que se tornou o único campeão brasileiro do interior.",
+    "en": "The Palmeiras of Leão and Jorge Mendonça reached the final, but lost both matches 1-0 to Carlos Alberto Silva's Guarani, which became the only Brazilian champion from the interior.",
+    "es": "El Palmeiras de Leão y Jorge Mendonça llegó a la final, pero perdió los dos partidos por 1 a 0 ante el Guarani de Carlos Alberto Silva, que se convirtió en el único campeón brasileño del interior."
+  },
+  "players": [
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Goleiro da Seleção na Copa de 1978, no último ano de uma década defendendo o Palestra"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva do elenco vice-campeão de 1978"
+      }
+    },
+    {
+      "name": "Luiz Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Terceiro goleiro do grupo de 1978"
+      }
+    },
+    {
+      "name": "Rosemiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-direito titular nas duas finais contra o Guarani"
+      }
+    },
+    {
+      "name": "Jair Gonçalves",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva da campanha de 1978"
+      }
+    },
+    {
+      "name": "Beto Fuscão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Xerife da defesa alviverde na campanha do vice"
+      }
+    },
+    {
+      "name": "Alfredo Mostarda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Remanescente da Academia campeã de 72 e 73, titular na decisão"
+      }
+    },
+    {
+      "name": "Marinho Peres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Capitão da Seleção na Copa de 1974, entrou nos jogos decisivos"
+      }
+    },
+    {
+      "name": "Pedrinho Vicençote",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular nas finais contra o Guarani"
+      }
+    },
+    {
+      "name": "Pires",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Primeiro volante do meio-campo vice-campeão"
+      }
+    },
+    {
+      "name": "Zé Mário",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Volante reserva do elenco de 1978"
+      }
+    },
+    {
+      "name": "Toninho Vanusa",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meio-campista titular nas duas partidas da decisão"
+      }
+    },
+    {
+      "name": "Jorge Mendonça",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Craque do time, convocado para a Copa de 1978 no meio da campanha"
+      }
+    },
+    {
+      "name": "Ivo Wortmann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão do Brinco de Ouro; depois fez longa carreira de técnico"
+      }
+    },
+    {
+      "name": "Sílvio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular nas finais de 1978"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Veterano da Academia de 72, opção para as duas pontas"
+      }
+    },
+    {
+      "name": "Escurinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-esquerda titular da campanha do vice"
+      }
+    },
+    {
+      "name": "Toninho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Centroavante titular nas decisões contra o Guarani"
+      }
+    },
+    {
+      "name": "Osmir Baptista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante reserva do elenco vice-campeão de 1978"
+      }
+    }
+  ]
+}

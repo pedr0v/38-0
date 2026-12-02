@@ -1,0 +1,128 @@
+/* The Daily rematches: the head and the Patrono lock come from DailyArchive.css (the same family of
+   screens); below them, one section to send a rematch and the lists of the received and sent ones. */
+
+.daily-rematch-section { margin-top: 24px; }
+.daily-rematch-heading {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+  font: 400 26px/1.1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.daily-rematch-lock { margin-top: 12px; }
+
+.daily-rematch-today {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.daily-rematch-days { margin: 10px 0 0; }
+.daily-rematch-days button { min-height: 44px; }
+:root[data-theme='dark'] .daily-rematch-days button.active { color: var(--paper); }
+/* The allowance of a Daily is used up: said once, above the friends whose buttons it turned off. */
+.daily-rematch-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.daily-rematch-message {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 2px solid var(--red);
+  background: var(--paper-card);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.daily-rematch-message .link-btn { min-height: 44px; font-size: 15px; }
+.daily-rematch-empty {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.daily-rematch-empty p { margin: 0 0 10px; }
+.daily-rematch-empty .btn,
+.daily-rematch-gate .btn { min-height: 44px; }
+.daily-rematch-gate {
+  padding: 14px 16px;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+}
+.daily-rematch-gate p { margin: 0 0 12px; font-size: 16px; line-height: 1.4; }
+
+.daily-rematch-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.daily-rematch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.22);
+}
+.daily-rematch-what {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.daily-rematch-rival {
+  font-size: 18px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.daily-rematch-daily,
+.daily-rematch-result,
+.daily-rematch-state,
+.daily-rematch-sent {
+  color: var(--ink-soft);
+  font: 400 13px/1.4 'Courier Prime', monospace;
+  overflow-wrap: anywhere;
+}
+.daily-rematch-state,
+.daily-rematch-sent { font-weight: 700; }
+.daily-rematch-outcome {
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.daily-rematch-outcome.is-won { color: var(--green); }
+.daily-rematch-outcome.is-lost { color: var(--red); }
+:root[data-theme='dark'] .daily-rematch-outcome.is-won { color: var(--green-dark); }
+
+.daily-rematch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+.daily-rematch-actions:empty { display: none; }
+.daily-rematch-actions .btn { min-height: 44px; white-space: nowrap; }
+.daily-rematch-reason {
+  max-width: 240px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .daily-rematch-section { margin-top: 18px; }
+  .daily-rematch-heading { font-size: 22px; }
+  /* The actions and the reason take the row under the names instead of squeezing them. A friend
+     to challenge is a name and one button: that row stays on one line. */
+  .daily-rematch-row:not(.is-friend) { grid-template-columns: minmax(0, 1fr); }
+  .daily-rematch-row:not(.is-friend) .daily-rematch-actions { justify-content: flex-start; }
+  .daily-rematch-reason { max-width: none; text-align: left; }
+}

@@ -1,0 +1,388 @@
+/* The XI draft in the app shell (Draft.tsx, mobile rework phase 2): the squad in a dark tray fixed
+   to the bottom, the buttons of the draw at the top of the page, the position choice in a sheet.
+   Every rule hangs on `.app.app-shell-on` (the page) or `html.app-shell` (the sheet, which is
+   drawn outside the page): with the shell off this file styles nothing.
+   `.has-tray` is the XI draft only: the roster draft of the manager mode keeps its dock. */
+
+/* ───────────── the page ───────────── */
+
+/* One column at every width: the tray holds the XI, so there is no line-up at the side. The dock
+   is gone too, and with it the space the page kept for it: AppBottomBar makes the app end above
+   the tray. */
+.app.app-shell-on .draft-screen.has-tray.draft-layout,
+.app.app-shell-on .draft-screen.has-tray.is-done.draft-layout {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 0;
+}
+
+.app.app-shell-on .draft-screen.has-tray.draft-layout {
+  grid-template-areas:
+    'controls'
+    'main'
+    'lineup'
+    'ad';
+}
+
+.app.app-shell-on .draft-screen.has-tray.is-done.draft-layout {
+  grid-template-areas:
+    'controls'
+    'lineup'
+    'main'
+    'ad';
+}
+
+/* The pick count and the pot, then the buttons of the draw under them. */
+.app.app-shell-on .draft-screen.has-tray .draft-controls {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.app.app-shell-on .draft-shell-actions {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app.app-shell-on .draft-shell-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  border-width: 2px;
+  padding: 6px 10px;
+  font-size: 16px;
+  line-height: 1.05;
+  white-space: normal;
+}
+
+@media (min-width: 641px) {
+  .app.app-shell-on .draft-shell-actions {
+    flex: 0 1 auto;
+    margin-left: auto;
+  }
+
+  .app.app-shell-on .draft-shell-actions .btn { flex: 0 1 auto; }
+}
+
+/* The notice of a room stays above the tray. */
+.app.app-shell-on:has(.draft-tray) .multiplayer-msg {
+  bottom: calc(18px + var(--shell-bottombar-h, 76px));
+}
+
+/* ───────────── the tray ───────────── */
+
+/* The bar of AppBottomBar on the dark ground the pitch map is drawn for (the colours of
+   .pitch-panel in PitchMap.css). */
+.app.app-shell-on .draft-tray {
+  border-top-color: var(--ink);
+  background: var(--ink);
+  padding-top: 6px;
+  color: var(--paper);
+  box-shadow: 0 -8px 22px -10px rgba(var(--ink-rgb), 0.6);
+}
+
+:root[data-theme='dark'] .app.app-shell-on .draft-tray {
+  border-top-color: rgba(var(--ink-rgb), 0.55);
+  background: #000;
+  color: var(--ink);
+  box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.95);
+}
+
+.app.app-shell-on .draft-tray .app-bottombar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.app.app-shell-on .draft-tray-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+}
+
+.app.app-shell-on .draft-tray-count {
+  flex: none;
+  font: 400 22px/1 'Anton', sans-serif;
+}
+
+/* The name gives way first: the count, the clock and the fold button never leave the row. */
+.app.app-shell-on .draft-tray-team {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  font: 700 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.78;
+}
+
+.app.app-shell-on .draft-tray-meta {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  font: 700 12px/1 'Courier Prime', monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.app.app-shell-on .draft-tray-formation { opacity: 0.78; }
+
+.app.app-shell-on .draft-tray-clock {
+  flex: none;
+  padding: 3px 6px 2px;
+  background: var(--yellow);
+  color: #1a160e;
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  white-space: nowrap;
+}
+
+/* A 44px target that does not make the head taller. */
+.app.app-shell-on .draft-tray-toggle {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -5px -10px -5px -6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app.app-shell-on .draft-tray-toggle:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -6px;
+}
+
+.app.app-shell-on .draft-tray .pitch-map-rows { gap: 4px; }
+
+/* Five lines take the room of four with a step (PitchMap.css). */
+.app.app-shell-on .draft-tray .pitch-map-rows.is-tall { gap: 2px; }
+
+/* One line on a 360px phone, so the tray keeps its height. */
+.app.app-shell-on .draft-tray .pitch-map-hint {
+  margin-top: 4px;
+  font-size: clamp(10px, 2.9vw, 11px);
+}
+
+.app.app-shell-on .draft-tray .btn.draft-start,
+.app.app-shell-on .draft-tray .btn.draft-start:hover,
+.app.app-shell-on .draft-tray .btn.draft-start:active {
+  width: 100%;
+  min-height: 48px;
+  margin: 2px 0 0;
+  border: 2px solid var(--paper);
+  padding: 6px 10px;
+  font-size: 18px;
+  line-height: 1.05;
+  white-space: normal;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ───────────── beside the side rail of a desktop (desktop rework D2) ─────────────
+   Two columns: the album at the left, and a side column at the right (`draft-side`) with the tray
+   as a dark card that follows the scroll and, under it, the ad. Nothing is fixed to the bottom of
+   the window (the strip of the anchor ad): AppBottomBar is a card in the flow there (`is-docked`).
+   Six classes or more, so these beat the phone rules above at any order. */
+
+.app.app-shell-on.app-shell-rail .draft-screen.has-tray.draft-layout {
+  grid-template-columns: minmax(0, 1fr) var(--shell-aside-w);
+  grid-template-areas:
+    'controls controls'
+    'main side';
+  gap: 0 var(--shell-cols-gap);
+}
+
+/* A complete XI: the list of the eleven at the left, where the album was, and the tray with the
+   start button beside it. */
+.app.app-shell-on.app-shell-rail .draft-screen.has-tray.is-done.draft-layout {
+  grid-template-columns: minmax(0, 1fr) var(--shell-aside-w);
+  grid-template-areas:
+    'controls controls'
+    'lineup side';
+}
+
+/* The screen that hosts the draft drew the side column in a column of its own (a room): the draft
+   is the album alone. */
+.app.app-shell-on.app-shell-rail .draft-screen.has-tray.has-side-host.draft-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'controls'
+    'main';
+}
+
+.app.app-shell-on.app-shell-rail .draft-screen.has-tray.has-side-host.is-done.draft-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'controls'
+    'lineup';
+}
+
+.app.app-shell-on.app-shell-rail .draft-screen.has-tray.is-done .lineup-panel { width: auto; }
+
+/* The album is gone then: its empty box would open a third column. */
+.app.app-shell-on.app-shell-rail .draft-screen.has-tray.is-done .draft-main { display: none; }
+
+/* The side column is as tall as the album. The track takes what the ad leaves: the tray follows
+   the scroll inside it and stops above the ad, which is the last block of the column, level with
+   the end of the album. The ad itself never follows the scroll (the anchor ad is the one fixed ad
+   of the window), and the tray never covers it. The rectangle keeps the margins DraftAlbum.css
+   gives it. */
+.app.app-shell-on.app-shell-rail .draft-side {
+  display: flex;
+  flex-direction: column;
+  grid-area: side;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.app.app-shell-on.app-shell-rail .draft-side-track {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* `bottom: auto`: the bar of a phone is fixed to the bottom edge, and a sticky box that kept that
+   `bottom: 0` also held on to the bottom of the window, inside the strip of the anchor ad,
+   whenever its place on the page was lower than the window. */
+.app.app-shell-on.app-shell-rail .draft-side .app-bottombar.is-docked.draft-tray {
+  position: sticky;
+  top: var(--shell-aside-top);
+  right: auto;
+  bottom: auto;
+  left: auto;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 14px 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+:root[data-theme='dark'] .app.app-shell-on.app-shell-rail .draft-side .app-bottombar.is-docked.draft-tray {
+  border-color: #000;
+  background: #000;
+  color: var(--ink);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.app.app-shell-on.app-shell-rail .draft-tray .draft-tray-count { font-size: 30px; }
+
+/* The pitch: a field of stripes and a halfway line, as large as the column. */
+.app.app-shell-on.app-shell-rail .draft-tray .draft-tray-pitch {
+  position: relative;
+  margin: 10px 0 2px;
+  border: 1.5px solid rgba(250, 243, 227, 0.35);
+  border-radius: 6px;
+  background: repeating-linear-gradient(0deg, rgba(25, 113, 58, 0.42) 0 46px, rgba(25, 113, 58, 0.3) 46px 92px);
+  padding: 16px 6px 10px;
+}
+
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-map-rows { gap: 12px; }
+
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-slot-mark {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-slot-name { font-size: 11px; }
+
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-map-rows.is-tall { gap: 6px; }
+
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-map-rows.is-tall .pitch-slot-mark {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+}
+
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-map-hint {
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+/* The mouse on a sticker lights the slots that take him. */
+.app.app-shell-on.app-shell-rail .draft-tray .pitch-slot.is-lit .pitch-slot-mark {
+  border: 2px solid var(--yellow);
+  box-shadow: 0 0 0 4px rgba(240, 179, 19, 0.35);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app.app-shell-on.app-shell-rail .draft-tray .pitch-slot-mark { transition: box-shadow 120ms, border-color 120ms; }
+}
+
+.app.app-shell-on.app-shell-rail .draft-tray .btn.draft-start,
+.app.app-shell-on.app-shell-rail .draft-tray .btn.draft-start:hover,
+.app.app-shell-on.app-shell-rail .draft-tray .btn.draft-start:active { margin-top: 12px; }
+
+/* ───────────── the position sheet ───────────── */
+
+html.app-shell .draft-position-sheet { --overlay-sheet-width: 420px; }
+
+/* Over the bottom padding OverlaySheet gives a panel without a footer (the safe area alone). */
+html.app-shell .overlay-sheet .overlay-sheet-panel.draft-position-sheet .overlay-sheet-scroll {
+  display: grid;
+  gap: 14px;
+  padding: 20px 20px max(20px, calc(var(--safe-bottom) + 12px));
+}
+
+html.app-shell .draft-position-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html.app-shell .draft-position-title {
+  min-width: 0;
+  margin: 0;
+  font: 400 clamp(22px, 6.4vw, 28px)/1.08 'Anton', sans-serif;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+html.app-shell .draft-position-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -10px -12px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html.app-shell .draft-position-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+html.app-shell .draft-position-slots .btn {
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 20px;
+}
+
+@media (max-width: 640px) {
+  /* As tall as its buttons, at the bottom of the screen. */
+  html.app-shell .overlay-sheet .overlay-sheet-panel.draft-position-sheet { flex: 0 1 auto; }
+
+  html.app-shell .overlay-sheet .overlay-sheet-panel.draft-position-sheet .overlay-sheet-scroll { padding-top: 6px; }
+}

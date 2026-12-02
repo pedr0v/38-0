@@ -1,0 +1,264 @@
+{
+  "id": "2024-la-galaxy",
+  "year": 2024,
+  "club": "LA Galaxy",
+  "shortName": "LAG",
+  "title": {
+    "pt": "MLS 2024",
+    "en": "MLS 2024",
+    "es": "MLS 2024"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#00245d",
+    "secondary": "#ffd200"
+  },
+  "curiosity": {
+    "pt": "Dez anos depois do último título, o LA Galaxy de Greg Vanney conquistou a sexta MLS Cup, recorde da liga, ao vencer o New York Red Bulls por 2 a 1 em Carson, com gols de Paintsil e Joveljić nos 13 primeiros minutos. Segundo do Oeste com 64 pontos, o time fez 18 gols nos playoffs, marca inédita, e goleou Colorado e Minnesota antes de passar por Seattle. Riqui Puig rompeu o ligamento na final de conferência e Gastón Brugman foi o MVP da decisão.",
+    "en": "Ten years after their last title, Greg Vanney's LA Galaxy won a record sixth MLS Cup by beating the New York Red Bulls 2-1 in Carson, with Paintsil and Joveljić scoring inside the first 13 minutes. Second in the West with 64 points, they scored 18 goals in the playoffs, a new record, sweeping past Colorado and Minnesota before edging Seattle. Riqui Puig tore his ACL in the conference final and Gastón Brugman was named MVP of the final.",
+    "es": "Diez años después de su último título, el LA Galaxy de Greg Vanney ganó su sexta MLS Cup, récord de la liga, al vencer 2 a 1 al New York Red Bulls en Carson, con goles de Paintsil y Joveljić en los primeros 13 minutos. Segundo del Oeste con 64 puntos, marcó 18 goles en los playoffs, cifra inédita, y goleó a Colorado y Minnesota antes de superar a Seattle. Riqui Puig se rompió el ligamento en la final de conferencia y Gastón Brugman fue el MVP."
+  },
+  "players": [
+    {
+      "name": "Miki Yamane",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julián Aude",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maya Yoshida",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gastón Brugman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Fagúndez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mark Delgado",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dejan Joveljić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Riqui Puig",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Pec",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John Nelson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eriq Zavaleta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Reus",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mauricio Cuevas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edwin Cerrillo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tucker Lepley",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martín Cáceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jalen Neal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Emiro Garcés",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Berry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joseph Paintsil",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Novak Mićović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Isaiah Parente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John McCarthy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ruben Ramos Jr",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

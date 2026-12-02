@@ -1,0 +1,283 @@
+{
+  "id": "colombia-2014",
+  "year": 2014,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Quartas de final 2014",
+    "en": "Quarter-finalists 2014",
+    "es": "Cuartos de final 2014"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "curiosity": {
+    "pt": "Sem o lesionado Falcao, a Colômbia de Pékerman dançou pelo Brasil 2014: James Rodríguez iluminou o torneio com seis gols em cinco jogos, e a primeira quarta de final da história do país só terminou nas mãos dos anfitriões.",
+    "en": "Without the injured Falcao, Pékerman's Colombia danced through Brazil 2014: James Rodríguez lit up the tournament with six goals in five games, and the country's first ever quarter-final ended only at the hands of the hosts.",
+    "es": "Sin el lesionado Falcao, la Colombia de Pékerman bailó por Brasil 2014: James Rodríguez iluminó el torneo con seis goles en cinco partidos, y los primeros cuartos de final de la historia del país solo terminaron a manos de los anfitriones."
+  },
+  "players": [
+    {
+      "name": "James Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "legado": "Golden Boot with six goals in five games; his chest-and-volley against Uruguay was voted the goal of the tournament."
+      }
+    },
+    {
+      "name": "Juan Cuadrado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Top assist provider of the tournament with four, and scored a penalty in the 4–1 win over Japan."
+      }
+    },
+    {
+      "name": "David Ospina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Calm 25-year-old keeper behind Colombia's first ever quarter-final run; Arsenal signed him right after the tournament."
+      }
+    },
+    {
+      "name": "Teófilo Gutiérrez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Led the line in Falcao's absence and scored in the 3–0 opening win over Greece."
+      }
+    },
+    {
+      "name": "Jackson Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Porto's goal machine started against Japan and scored twice in the 4–1 group-stage rout, both goals set up by James."
+      }
+    },
+    {
+      "name": "Fredy Guarín",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Inter's box-to-box midfielder, Pékerman's muscular rotation piece across the historic campaign."
+      }
+    },
+    {
+      "name": "Camilo Zúñiga",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking full-back remembered worldwide for the aerial challenge that fractured Neymar's vertebra in the quarter-final."
+      }
+    },
+    {
+      "name": "Carlos Sánchez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "'The Rock' who shielded the back four so James could create freely."
+      }
+    },
+    {
+      "name": "Cristián Zapata",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Milan centre-back who anchored the defence throughout the quarter-final run."
+      }
+    },
+    {
+      "name": "Pablo Armero",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the opener against Greece and kicked off the salsa goal celebrations that charmed the world."
+      }
+    },
+    {
+      "name": "Abel Aguilar",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran organizer paired with Carlos Sánchez in Pékerman's engine room."
+      }
+    },
+    {
+      "name": "Mario Yepes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "38-year-old captain of the golden run; had a goal controversially disallowed in the quarter-final against Brazil."
+      }
+    },
+    {
+      "name": "Carlos Bacca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Fresh from winning the Europa League with Sevilla, an attacking option off the bench."
+      }
+    },
+    {
+      "name": "Víctor Ibarbo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Long-striding left winger who started the opening group games before becoming an option off the bench in the knockouts."
+      }
+    },
+    {
+      "name": "Juan Fernando Quintero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The 21-year-old left foot that scored Colombia's second goal against Ivory Coast."
+      }
+    },
+    {
+      "name": "Adrián Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bundesliga sharpshooter bound for Borussia Dortmund, a bench option in Brazil."
+      }
+    },
+    {
+      "name": "Alexander Mejía",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Atlético Nacional's ball-winner, a trusted rotation piece in midfield."
+      }
+    },
+    {
+      "name": "Santiago Arias",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "22-year-old PSV right-back taken as understudy to Zúñiga; a starter in cycles to come."
+      }
+    },
+    {
+      "name": "Carlos Valdés",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced centre-back providing cover for Yepes and Zapata."
+      }
+    },
+    {
+      "name": "Éder Álvarez Balanta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "River Plate's 21-year-old prodigy, the youthful bet at the back."
+      }
+    },
+    {
+      "name": "Carlos Carbonero",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Surprise call-up who earned his minutes off the bench in the group stage."
+      }
+    },
+    {
+      "name": "Faryd Mondragón",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "At 43, came on against Japan to become the oldest player to appear at a World Cup at the time."
+      }
+    },
+    {
+      "name": "Camilo Vargas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper of the historic quarter-final squad."
+      }
+    }
+  ]
+}

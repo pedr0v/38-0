@@ -1,0 +1,277 @@
+{
+  "id": "copaamerica-1979-chile",
+  "year": 1979,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1979",
+    "en": "1979 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1979"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1979.",
+    "en": "This team finished second in the 1979 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1979."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Mario Osbén",
+      "no": null,
+      "club": "Unión Española",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Wirth",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Bonvallet",
+      "no": null,
+      "club": "O'Higgins",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Escobar",
+      "no": null,
+      "club": "Unión Española",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elías Figueroa",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Galindo",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl González",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Quintano",
+      "no": null,
+      "club": "U. de Chile",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "René Valenzuela",
+      "no": null,
+      "club": "O'Higgins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodolfo Dubó",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Ángel Neira",
+      "no": null,
+      "club": "O'Higgins",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Rivas",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Rojas",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Soto",
+      "no": null,
+      "club": "Cobreloa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Fabbiani",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Caszely",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Estay",
+      "no": null,
+      "club": "Unión Española",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Peredo",
+      "no": null,
+      "club": "Unión Española",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Waldo Quiroz",
+      "no": null,
+      "club": "O'Higgins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Véliz",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patricio Yáñez",
+      "no": null,
+      "club": "San Luis Quillota",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

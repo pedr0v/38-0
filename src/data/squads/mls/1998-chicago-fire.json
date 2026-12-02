@@ -1,0 +1,289 @@
+{
+  "id": "1998-chicago-fire",
+  "year": 1998,
+  "club": "Chicago Fire",
+  "shortName": "CHI",
+  "title": {
+    "pt": "MLS 1998",
+    "en": "MLS 1998",
+    "es": "MLS 1998"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#af2626",
+    "secondary": "#0a174a"
+  },
+  "curiosity": {
+    "pt": "Na temporada de estreia, o Chicago Fire de Bob Bradley emendou 11 vitórias seguidas, foi segundo do Oeste com 56 pontos e tornou-se o primeiro time de expansão a ganhar a MLS Cup. Depois de eliminar Colorado Rapids e LA Galaxy, bateu o D.C. United, bicampeão, por 2 a 0 no Rose Bowl, diante de 51.350 pessoas, com gols de Jerzy Podbrożny e Diego Gutiérrez no primeiro tempo. Num intervalo de cinco dias, somou também a U.S. Open Cup.",
+    "en": "In their debut season, Bob Bradley's Chicago Fire put together 11 straight wins, finished second in the West with 56 points and became the first expansion team to win the MLS Cup. After knocking out the Colorado Rapids and the LA Galaxy, they beat two-time defending champions D.C. United 2-0 at the Rose Bowl in front of 51,350, with first-half goals from Jerzy Podbrożny and Diego Gutiérrez. Within five days they added the U.S. Open Cup.",
+    "es": "En su temporada de debut, el Chicago Fire de Bob Bradley encadenó 11 victorias seguidas, fue segundo del Oeste con 56 puntos y se convirtió en el primer equipo de expansión en ganar la MLS Cup. Tras eliminar a Colorado Rapids y LA Galaxy, venció 2 a 0 al D.C. United, bicampeón vigente, en el Rose Bowl ante 51.350 personas, con goles de Jerzy Podbrożny y Diego Gutiérrez en el primer tiempo. En cinco días sumó también la U.S. Open Cup."
+  },
+  "players": [
+    {
+      "name": "Jorge Campos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Scott Coufal",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zach Thornton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Gutiérrez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ritchie Kotschau",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luboš Kubík",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francis Okaroh",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Richardson",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tom Soehn",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brian Bates",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "C. J. Brown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrew Lewis",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Armas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zak Ibsen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josh Keller",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manny Lagos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesse Marsch",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peter Nowak",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Salcedo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Frank Klopas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Roman Kosecki",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tony Kuhn",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jerzy Podbrożny",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ante Razov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josh Wolff",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

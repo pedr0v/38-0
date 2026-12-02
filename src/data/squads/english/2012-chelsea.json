@@ -1,0 +1,365 @@
+{
+  "id": "2012-chelsea",
+  "year": 2012,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Champions League 2012",
+    "en": "Champions League 2012",
+    "es": "Champions League 2012"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Contra todas as probabilidades, o Chelsea venceu o Bayern de Munique em seu próprio estádio nos pênaltis para se tornar o primeiro clube de Londres a vencer a Champions League.",
+    "en": "Against all odds, Chelsea beat Bayern Munich in their own stadium on penalties to become the first London club to win the Champions League.",
+    "es": "Contra todo pronóstico, el Chelsea venció al Bayern de Múnich en su propio estadio en los penales para convertirse en el primer club de Londres en ganar la Champions League."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Heroic keeper whose final saves in Munich secured the European Cup"
+      }
+    },
+    {
+      "name": "Ross Turnbull",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Backup keeper who featured in earlier European rounds"
+      }
+    },
+    {
+      "name": "Branislav Ivanovic",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Powerful Serbian defender, dominant in the air and missed through suspension in the final"
+      }
+    },
+    {
+      "name": "Jose Bosingwa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Attacking Portuguese right-back who deputised in the run to Munich"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Captain and Mr Chelsea, suspended for the final but central to the campaign"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Flamboyant Brazilian defender who held firm in the Munich showdown"
+      }
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England centre-half who stepped up to partner Luiz in the final"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Arguably the finest left-back of his generation, immense throughout the run"
+      }
+    },
+    {
+      "name": "Paulo Ferreira",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Portuguese full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Goalscoring midfield great who skippered Chelsea on their greatest European night"
+      }
+    },
+    {
+      "name": "John Obi Mikel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Disciplined Nigerian anchor who shielded the defence superbly in Munich"
+      }
+    },
+    {
+      "name": "Raul Meireles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless Portuguese midfielder adding energy to the engine room"
+      }
+    },
+    {
+      "name": "Ramires",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scorer of the iconic chipped goal at Camp Nou to stun Barcelona"
+      }
+    },
+    {
+      "name": "Juan Mata",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Spanish playmaker whose creativity lit up the attacking third"
+      }
+    },
+    {
+      "name": "Florent Malouda",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "French winger offering pace and goals on the left"
+      }
+    },
+    {
+      "name": "Salomon Kalou",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Ivorian forward used across the front line"
+      }
+    },
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Talisman who equalised and converted the winning penalty in Munich"
+      }
+    },
+    {
+      "name": "Fernando Torres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Spanish striker whose late goal at Camp Nou sealed the famous semi-final"
+      }
+    },
+    {
+      "name": "Daniel Sturridge",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick young forward chipping in with goals across the campaign"
+      }
+    },
+    {
+      "name": "Michael Essien",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Ghanaian midfielder providing muscle off the bench"
+      }
+    },
+    {
+      "name": "Oriol Romeu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Spanish holder offering midfield depth"
+      }
+    },
+    {
+      "name": "Ryan Bertrand",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy left-back who made a fairytale full debut in the Champions League final"
+      }
+    }
+  ]
+}

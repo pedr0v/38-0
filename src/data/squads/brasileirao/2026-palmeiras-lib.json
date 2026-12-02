@@ -1,0 +1,429 @@
+{
+  "id": "2026-palmeiras-lib",
+  "year": 2026,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Libertadores 2026",
+    "en": "Libertadores 2026",
+    "es": "Libertadores 2026"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Tetracampeão da América: o Palmeiras de Abel Ferreira, vice em 2025, voltou à final e bateu o Estudiantes por 1 a 0 no Centenário, em Montevidéu, palco do título de 2021 e do desempate de 1968, vencido pelos argentinos. Ramón Sosa marcou aos 52 minutos, após cruzamento de Arthur e cabeçada de Jhon Arias. No caminho, o time passou por LDU e Fluminense nos pênaltis.",
+    "en": "Palmeiras won their fourth Copa Libertadores a year after losing the 2025 final. Abel Ferreira's side beat Estudiantes 1-0 at the Estadio Centenario in Montevideo, where they had lifted the 2021 trophy and where Estudiantes had beaten them in the 1968 play-off. Ramón Sosa scored in the 52nd minute after a cross from Arthur and a header by Jhon Arias. On the way, Palmeiras got past LDU Quito and Fluminense on penalties.",
+    "es": "Tetracampeón de América: el Palmeiras de Abel Ferreira, subcampeón en 2025, volvió a la final y venció 1 a 0 a Estudiantes en el Centenario de Montevideo, escenario de su título de 2021 y del desempate de 1968 que ganaron los argentinos. Ramón Sosa marcó a los 52 minutos, tras un centro de Arthur y un cabezazo de Jhon Arias. En el camino, el equipo eliminó a LDU y a Fluminense por penales."
+  },
+  "players": [
+    {
+      "name": "Carlos Miguel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "32 jogos sem sofrer gol no ano; na final, parou a bicicleta de Carrillo e a cabeçada de Cetré"
+      }
+    },
+    {
+      "name": "Marcelo Lomba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Bruno Bertinato",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou da Portuguesa em agosto, com contrato até o fim do ano"
+      }
+    },
+    {
+      "name": "Agustín Giay",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do 1 a 0 sobre a LDU no jogo de ida das quartas"
+      }
+    },
+    {
+      "name": "Khellven",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Capitão, ergueu sua terceira Libertadores e fez o gol da vitória sobre o Cerro Porteño nas oitavas"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Abriu o placar contra o Sporting Cristal na fase de grupos e foi titular na final"
+      }
+    },
+    {
+      "name": "Alexander Barboza",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou do Botafogo em maio e fechou a linha de três zagueiros na final"
+      }
+    },
+    {
+      "name": "Bruno Fuchs",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luiz Benedetti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Joaquín Piquerez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Converteu suas cobranças nas disputas de pênaltis contra LDU e Fluminense"
+      }
+    },
+    {
+      "name": "Arthur Gabriel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no intervalo da final e fez o cruzamento da jogada do gol do título"
+      }
+    },
+    {
+      "name": "Jefté",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marlon Freitas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou nas quartas e na semifinal e converteu a cobrança que fechou a disputa contra o Fluminense"
+      }
+    },
+    {
+      "name": "Emiliano Martínez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado"
+      }
+    },
+    {
+      "name": "Lucas Evangelista",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular na final, fez a jogada que terminou na trave no fim do primeiro tempo"
+      }
+    },
+    {
+      "name": "Larson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jhon Arias",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Três gols na campanha e a cabeçada que deixou a bola com Sosa no gol do título"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Vice-artilheiro do time no ano com 15 gols, converteu pênaltis contra LDU e Fluminense"
+      }
+    },
+    {
+      "name": "Andreas Pereira",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 4 a 1 sobre o Junior e entrou no fim da final"
+      }
+    },
+    {
+      "name": "Felipe Anderson",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu a quinta cobrança do Palmeiras na disputa contra a LDU, nas quartas"
+      }
+    },
+    {
+      "name": "Erick Belé",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Junior na fase de grupos e foi vendido ao Manchester City em agosto"
+      }
+    },
+    {
+      "name": "Ramón Sosa",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Gol do título aos 52 minutos e melhor em campo na final de Montevidéu"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lesionado, ficou fora da final em Montevidéu"
+      }
+    },
+    {
+      "name": "José Manuel López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Artilheiro do time no ano com 24 gols, quatro deles na Libertadores"
+      }
+    },
+    {
+      "name": "Vitor Roque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez de pênalti o segundo gol em Quito e abriu a série de cobranças contra a LDU"
+      }
+    }
+  ]
+}

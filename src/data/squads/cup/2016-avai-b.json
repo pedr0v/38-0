@@ -1,0 +1,362 @@
+{
+  "id": "2016-avai-b",
+  "year": 2016,
+  "club": "Avaí",
+  "shortName": "AVA",
+  "title": {
+    "pt": "Série B 2016",
+    "en": "Série B 2016",
+    "es": "Série B 2016"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#005BAC",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Leão da Ilha terminou a Série B de 2016 na vice-liderança e garantiu o acesso à elite nacional.",
+    "en": "The Leão da Ilha finished the 2016 Série B as runners-up and secured promotion to the national top flight.",
+    "es": "El Leão da Ilha terminó la Série B de 2016 como subcampeón y garantizó el ascenso a la élite nacional."
+  },
+  "players": [
+    {
+      "name": "Douglas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular do acesso do Leão da Ilha"
+      }
+    },
+    {
+      "name": "Kozlinski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha azurra"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Betão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro experiente do Avaí em 2016"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco azurra"
+      }
+    },
+    {
+      "name": "Capa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha de 2016"
+      }
+    },
+    {
+      "name": "Romário",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da lateral esquerda do Leão"
+      }
+    },
+    {
+      "name": "Judson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo do acesso"
+      }
+    },
+    {
+      "name": "Pablo Dyego",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de chegada do elenco azurra"
+      }
+    },
+    {
+      "name": "Simião",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio do meio-campo do Avaí"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador e referência criativa do acesso"
+      }
+    },
+    {
+      "name": "Bruno Silva",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de chegada e gols na campanha de 2016"
+      }
+    },
+    {
+      "name": "Marcos Aurélio",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia ofensivo do elenco azurra"
+      }
+    },
+    {
+      "name": "Joel",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade pelos lados no acesso"
+      }
+    },
+    {
+      "name": "Romulo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e principal artilheiro do acesso de 2016"
+      }
+    },
+    {
+      "name": "Júnior Dutra",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante móvel e parceiro de ataque na campanha"
+      }
+    },
+    {
+      "name": "Denilson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área do elenco do Leão"
+      }
+    },
+    {
+      "name": "Maurinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva da campanha azurra"
+      }
+    },
+    {
+      "name": "Marcelo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral polivalente do elenco do acesso"
+      }
+    },
+    {
+      "name": "Vinícius",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do acesso de 2016"
+      }
+    },
+    {
+      "name": "Diego Jardel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco azurra"
+      }
+    }
+  ]
+}

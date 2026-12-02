@@ -1,0 +1,345 @@
+{
+  "id": "2019-sport-b",
+  "year": 2019,
+  "club": "Sport",
+  "shortName": "SPT",
+  "title": {
+    "pt": "Série B 2019",
+    "en": "Série B 2019",
+    "es": "Série B 2019"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Leão da Ilha do Retiro terminou a Série B de 2019 na vice-liderança e garantiu o retorno imediato à elite nacional.",
+    "en": "The Leão da Ilha do Retiro finished the 2019 Série B in second place and secured an immediate return to the national top flight.",
+    "es": "El Leão da Ilha do Retiro terminó la Série B de 2019 en el segundo lugar y aseguró el regreso inmediato a la élite nacional."
+  },
+  "players": [
+    {
+      "name": "Maílson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular do acesso rubro-negro"
+      }
+    },
+    {
+      "name": "Luan Polli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Raul Prata",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do Leão"
+      }
+    },
+    {
+      "name": "Adryelson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro jovem e líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Iago Maidana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme do Sport em 2019"
+      }
+    },
+    {
+      "name": "Ewerton Páscoa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco rubro-negro"
+      }
+    },
+    {
+      "name": "Sander",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha de 2019"
+      }
+    },
+    {
+      "name": "Júnior Tavares",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da lateral esquerda do Leão"
+      }
+    },
+    {
+      "name": "Ronaldo Henrique",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo do acesso"
+      }
+    },
+    {
+      "name": "Marcão Silva",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de saída de bola da campanha rubro-negra"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio do meio-campo do Sport"
+      }
+    },
+    {
+      "name": "Thiago Neves",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente e principal craque do acesso de 2019"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia ofensivo do elenco do Leão"
+      }
+    },
+    {
+      "name": "Marcinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade pelos lados no acesso"
+      }
+    },
+    {
+      "name": "Hernane Brocador",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e principal artilheiro do acesso de 2019"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante pelos lados do título de acesso"
+      }
+    },
+    {
+      "name": "Élber",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda reserva da campanha do Sport"
+      }
+    },
+    {
+      "name": "Rafael Thyere",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Charles",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do acesso de 2019"
+      }
+    },
+    {
+      "name": "Lucas Mugni",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do grupo rubro-negro"
+      }
+    },
+    {
+      "name": "Ezequiel",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral e ponta de rodízio do elenco do Leão"
+      }
+    }
+  ]
+}

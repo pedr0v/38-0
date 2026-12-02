@@ -1,0 +1,224 @@
+{
+  "id": "2022-philadelphia-union",
+  "year": 2022,
+  "club": "Philadelphia Union",
+  "shortName": "PHI",
+  "title": {
+    "pt": "Vice da MLS 2022",
+    "en": "MLS 2022 runners-up",
+    "es": "Subcampeón de la MLS 2022"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#071b2c",
+    "secondary": "#b19b69"
+  },
+  "curiosity": {
+    "pt": "O Philadelphia Union de Jim Curtin fez 67 pontos, os mesmos do Los Angeles FC, e perdeu o Supporters' Shield no número de vitórias. Líder da Conferência Leste, sofreu só 26 gols, menor marca em uma temporada de 34 jogos da MLS, e teve Dániel Gazdag com 22 gols na liga. Na primeira MLS Cup do clube, em Los Angeles, empatou em 3 a 3 com o LAFC, com dois gols de Jack Elliott, e perdeu nos pênaltis por 3 a 0.",
+    "en": "Jim Curtin's Philadelphia Union collected 67 points, level with Los Angeles FC, and lost the Supporters' Shield on the wins tiebreaker. They topped the Eastern Conference, conceded only 26 goals, the fewest in a 34-match MLS season, and had Dániel Gazdag score 22 league goals. In the club's first MLS Cup, in Los Angeles, they drew 3-3 with LAFC, Jack Elliott scoring twice, and lost the shootout 3-0.",
+    "es": "El Philadelphia Union de Jim Curtin sumó 67 puntos, los mismos que Los Angeles FC, y perdió el Supporters' Shield por el desempate de victorias. Líder de la Conferencia Este, recibió solo 26 goles, la menor cifra en una temporada de 34 partidos de la MLS, y tuvo a Dániel Gazdag con 22 goles en la liga. En la primera MLS Cup del club, en Los Ángeles, igualó 3 a 3 con LAFC, con doblete de Jack Elliott, y cayó 3 a 0 en los penales."
+  },
+  "players": [
+    {
+      "name": "Matthew Real",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jack Elliott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jakob Glesnes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Gazdag",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mikael Uhre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Martínez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julián Carranza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Bedoya",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Olivier Mbaizo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jack McGlynn",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andre Blake",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cory Burke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Bueno",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chris Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nathan Harriel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kai Wagner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paxten Aaronson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leon Flach",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Quinn Sullivan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brandan Craig",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "id": "copaamerica-1963-bolivia",
+  "year": 1963,
+  "club": "Bolivia",
+  "shortName": "BOL",
+  "title": {
+    "pt": "Campeão da Copa América de 1963",
+    "en": "1963 Copa América champions",
+    "es": "Campeón de la Copa América de 1963"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1963.",
+    "en": "This team won the 1963 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1963."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#007A33",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Atilio Aguirre",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Máximo Alcócer",
+      "no": null,
+      "club": "Aurora",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Isaac Álvarez",
+      "no": null,
+      "club": "31 de Octubre",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abdúl Aramayo",
+      "no": null,
+      "club": "Chaco Petrolero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramiro Blacutt",
+      "no": null,
+      "club": "Ferro Carril Oeste",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Cainzo",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wilfredo Camacho",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Cárdenas",
+      "no": null,
+      "club": "The Strongest",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fortunato Castillo",
+      "no": null,
+      "club": "Chaco Petrolero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Espinoza",
+      "no": null,
+      "club": "31 de Octubre",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ausberto García",
+      "no": null,
+      "club": "Jorge Wilstermann",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Herbas",
+      "no": null,
+      "club": "Jorge Wilstermann",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Herbas",
+      "no": null,
+      "club": "Jorge Wilstermann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arturo López",
+      "no": null,
+      "club": "Chaco Petrolero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renán López",
+      "no": null,
+      "club": "Jorge Wilstermann",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Palenque",
+      "no": null,
+      "club": "31 de Octubre",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edgar Quinteros",
+      "no": null,
+      "club": "San José",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Máximo Ramírez",
+      "no": null,
+      "club": "The Strongest",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Torres",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Ugarte",
+      "no": null,
+      "club": "Bolivar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eulogio Vargas",
+      "no": null,
+      "club": "Chaco Petrolero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Villarroel",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Zabalaga",
+      "no": null,
+      "club": "Jorge Wilstermann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

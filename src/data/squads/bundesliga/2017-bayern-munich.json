@@ -1,0 +1,234 @@
+{
+  "id": "2017-bayern-munich",
+  "year": 2017,
+  "club": "Bayern Munich",
+  "shortName": "BAY",
+  "title": {
+    "pt": "Bundesliga 2017",
+    "en": "Bundesliga 2017",
+    "es": "Bundesliga 2017"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dc052d",
+    "secondary": "#0066b2"
+  },
+  "curiosity": {
+    "pt": "No primeiro ano de Carlo Ancelotti, o Bayern ganhou sua 26ª Bundesliga com três rodadas de antecedência e virou o primeiro clube a vencer cinco seguidas. Foram 82 pontos, 15 a mais que o estreante RB Leipzig, e Robert Lewandowski fez 30 gols na liga e 43 no total. A Supercopa de 2016 veio com 2 a 0 no Dortmund, que depois eliminou o Bayern na semifinal da Copa da Alemanha com 3 a 2 em Munique.",
+    "en": "Carlo Ancelotti's first season brought a 26th Bundesliga title with three games to spare, making Bayern the first club to win five in a row. They finished on 82 points, 15 ahead of newly promoted RB Leipzig, and Robert Lewandowski scored 30 league goals and 43 in all. Dortmund were beaten 2-0 in the 2016 DFL-Supercup but won 3-2 in Munich to knock Bayern out of the DFB-Pokal semi-finals.",
+    "es": "En el primer año de Carlo Ancelotti, el Bayern ganó su 26.ª Bundesliga a tres jornadas del final y fue el primer club en ganar cinco seguidas. Sumó 82 puntos, 15 más que el recién ascendido RB Leipzig, y Robert Lewandowski marcó 30 goles en la liga y 43 en total. La Supercopa de 2016 llegó con un 2 a 0 al Dortmund, que luego eliminó al Bayern en semifinales de la Copa de Alemania con un 3 a 2 en Múnich."
+  },
+  "players": [
+    {
+      "name": "Manuel Neuer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franck Ribéry",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javi Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robert Lewandowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Douglas Costa",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jérôme Boateng",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Bernat",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Philipp Lahm",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tom Starke",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sven Ulreich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Alaba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kingsley Coman",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joshua Kimmich",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Renato Sanches",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

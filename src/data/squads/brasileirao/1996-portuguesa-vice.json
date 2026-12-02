@@ -1,0 +1,345 @@
+{
+  "id": "1996-portuguesa-vice",
+  "year": 1996,
+  "club": "Portuguesa",
+  "shortName": "POR",
+  "title": {
+    "pt": "Vice do Brasileirão 1996",
+    "en": "Brasileirão 1996 runners-up",
+    "es": "Subcampeón del Brasileirão 1996"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#D40000",
+    "secondary": "#007A33"
+  },
+  "curiosity": {
+    "pt": "A Lusa de Capitão, Zé Roberto e Rodrigo Fabri eliminou Cruzeiro e Atlético-MG, venceu o Grêmio por 2 a 0 no Morumbi, mas a derrota pelo mesmo placar no Olímpico deu o título aos gaúchos pela melhor campanha.",
+    "en": "The Lusa of Capitão, Zé Roberto and Rodrigo Fabri knocked out Cruzeiro and Atlético-MG, beat Grêmio 2-0 at the Morumbi, but the defeat by the same scoreline at the Olímpico handed the title to the gaúchos on the back of the better campaign.",
+    "es": "La Lusa de Capitão, Zé Roberto y Rodrigo Fabri eliminó a Cruzeiro y Atlético-MG, venció al Grêmio por 2 a 0 en el Morumbi, pero la derrota por el mismo marcador en el Olímpico dio el título a los gaúchos por la mejor campaña."
+  },
+  "players": [
+    {
+      "name": "Clemer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro das finais de 96, depois campeão da Libertadores pelo Inter em 2006"
+      }
+    },
+    {
+      "name": "Márcio Defendi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva de Clemer na campanha histórica do Canindé"
+      }
+    },
+    {
+      "name": "Valmir",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular nas duas finais contra o Grêmio"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelado na Lusa, logo chegaria à Seleção e ao futebol italiano"
+      }
+    },
+    {
+      "name": "Émerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro da campanha de 96 que ganhou chances na Seleção"
+      }
+    },
+    {
+      "name": "César Belli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "pilar da zaga lusitana, depois rodou por Palmeiras e Japão"
+      }
+    },
+    {
+      "name": "Marcelo Miguel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na zaga nas decisões contra o Grêmio"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição da defesa no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Prata em 96 pela esquerda da Lusa, dali saiu para Real Madrid e Bayern"
+      }
+    },
+    {
+      "name": "Carlos Roberto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo de apoio na campanha de 96"
+      }
+    },
+    {
+      "name": "Capitão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maior ídolo da Lusa: quase 500 jogos e a liderança do vice de 96"
+      }
+    },
+    {
+      "name": "Gallo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "abriu o placar na final do Morumbi e comandou o meio-campo"
+      }
+    },
+    {
+      "name": "Roque",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente que começou a final decisiva no Olímpico"
+      }
+    },
+    {
+      "name": "Tininho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "curinga do meio-campo no rodízio de Candinho"
+      }
+    },
+    {
+      "name": "Rodrigo Fabri",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "craque do vice: 11 gols, Bola de Prata, gol na final e vaga na Seleção"
+      }
+    },
+    {
+      "name": "Caio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de 6 gols na campanha, depois vice de novo pelo Cruzeiro em 98"
+      }
+    },
+    {
+      "name": "Zinho Cândido",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "5 gols no Brasileirão 96 pelo meio lusitano"
+      }
+    },
+    {
+      "name": "Alex Alves",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "7 gols na campanha e velocidade que o levaria a Cruzeiro e Hertha Berlim"
+      }
+    },
+    {
+      "name": "Tico Mineiro",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas duas finais contra o Grêmio"
+      }
+    },
+    {
+      "name": "Flávio Guarujá",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante acionado nas decisões de 96"
+      }
+    },
+    {
+      "name": "Nildo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta do grupo de apoio do vice-campeonato"
+      }
+    }
+  ]
+}

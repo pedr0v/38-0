@@ -1,0 +1,349 @@
+{
+  "id": "1973-arsenal",
+  "year": 1973,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice-campeão da First Division 1973",
+    "en": "First Division runners-up 1973",
+    "es": "Subcampeón de la First Division 1973"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Um ano após sua dobradinha de 1971, o Arsenal pressionou o Liverpool até o fim e terminou como vice-campeão da First Division em 1972-73, com grande parte do famoso time da dobradinha ainda intacto.",
+    "en": "A year after their 1971 Double, Arsenal pushed Liverpool all the way and finished First Division runners-up in 1972-73 with much of the famous Double-winning side still intact.",
+    "es": "Un año después de su doblete de 1971, el Arsenal presionó al Liverpool hasta el final y terminó como subcampeón de la First Division en 1972-73, con gran parte del famoso equipo del doblete aún intacto."
+  },
+  "players": [
+    {
+      "name": "Bob Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "brave, agile Scotland goalkeeper and hero of the Double season"
+      }
+    },
+    {
+      "name": "Geoff Barnett",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable reserve goalkeeper deputising when needed"
+      }
+    },
+    {
+      "name": "Pat Rice",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "loyal Northern Ireland right-back and future club captain"
+      }
+    },
+    {
+      "name": "Bob McNab",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "overlapping England left-back of the Double-winning team"
+      }
+    },
+    {
+      "name": "Frank McLintock",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "inspirational Scottish captain and Footballer of the Year in 1971"
+      }
+    },
+    {
+      "name": "Peter Simpson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cool, classy centre-half nicknamed 'Stan', superb in possession"
+      }
+    },
+    {
+      "name": "Jeff Blockley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "centre-half signed to strengthen the defence"
+      }
+    },
+    {
+      "name": "Sammy Nelson",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland full-back providing cover down both flanks"
+      }
+    },
+    {
+      "name": "Alan Ball",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World Cup winner and the energetic, fiery brain of the midfield"
+      }
+    },
+    {
+      "name": "George Graham",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant Scottish midfielder 'Stroller', later a title-winning manager"
+      }
+    },
+    {
+      "name": "Peter Storey",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-as-nails England midfield enforcer and ball-winner"
+      }
+    },
+    {
+      "name": "Eddie Kelly",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish midfielder who scored in the Double-winning cup final"
+      }
+    },
+    {
+      "name": "George Armstrong",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless two-footed winger and the team's crossing machine"
+      }
+    },
+    {
+      "name": "Charlie George",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "charismatic Highbury idol who scored the 1971 cup final winner"
+      }
+    },
+    {
+      "name": "John Radford",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "strong, brave England centre-forward and prolific scorer"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful striker, later reinvented as a midfielder at Liverpool"
+      }
+    },
+    {
+      "name": "Jimmy Robertson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish winger offering width from the bench"
+      }
+    },
+    {
+      "name": "John Roberts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international centre-half providing depth"
+      }
+    },
+    {
+      "name": "Brendon Batson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pioneering young full-back on the books"
+      }
+    },
+    {
+      "name": "Brian Hornsby",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker pushing for first-team chances"
+      }
+    },
+    {
+      "name": "Peter Marinello",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful Scottish winger touted as 'the new George Best'"
+      }
+    }
+  ]
+}

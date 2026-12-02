@@ -1,0 +1,222 @@
+{
+  "id": "1996-america-de-cali-lib",
+  "year": 1996,
+  "club": "América de Cali",
+  "shortName": "AME",
+  "title": {
+    "pt": "Vice da Libertadores 1996",
+    "en": "Libertadores 1996 runners-up",
+    "es": "Subcampeón de la Libertadores 1996"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na quarta final do clube, depois de três derrotas seguidas entre 1985 e 1987, o América de Diego Umaña tirou o campeão Grêmio na semifinal: perdeu por 1 a 0 em Porto Alegre, saiu atrás em Cali e virou com dois gols de Jorge Bermúdez e um de Álex Escobar. Anthony de Ávila, artilheiro do torneio com 11 gols, decidiu a ida contra o River Plate no Pascual Guerrero, mas Crespo marcou duas vezes no Monumental e fez 2 a 0.",
+    "en": "In their fourth final, after three straight defeats from 1985 to 1987, Diego Umaña's América knocked out holders Grêmio in the semi-finals: beaten 1-0 in Porto Alegre and behind again in Cali, they won with two goals from Jorge Bermúdez and one from Álex Escobar. Anthony de Ávila, the tournament's top scorer with 11 goals, won the first leg against River Plate at the Pascual Guerrero, but Crespo scored twice at the Monumental for a 2-0 win.",
+    "es": "En la cuarta final del club, tras tres derrotas seguidas entre 1985 y 1987, el América de Diego Umaña eliminó al campeón Grêmio en semifinales: perdió 1 a 0 en Porto Alegre, empezó abajo en Cali y lo dio vuelta con dos goles de Jorge Bermúdez y uno de Álex Escobar. Anthony de Ávila, goleador del torneo con 11 tantos, definió la ida ante River Plate en el Pascual Guerrero, pero Crespo marcó dos veces en el Monumental para el 2 a 0."
+  },
+  "players": [
+    {
+      "name": "Óscar Córdoba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Wílmer Cabrera",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jorge Bermúdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Asprilla",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "James Cardona Bravo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Arley Dinas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Foad Maziri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alfredo Berti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Frankie Oviedo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Álex Escobar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Giovanni Hernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Henry Zambrano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Anthony de Ávila",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ricardo Pérez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

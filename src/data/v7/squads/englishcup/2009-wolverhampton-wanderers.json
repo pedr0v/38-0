@@ -1,0 +1,239 @@
+{
+  "id": "2009-wolverhampton-wanderers",
+  "year": 2009,
+  "club": "Wolverhampton Wanderers",
+  "shortName": "WOL",
+  "title": {
+    "pt": "Championship 2009",
+    "en": "Championship 2009",
+    "es": "Championship 2009"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FDB913",
+    "secondary": "#231F20"
+  },
+  "curiosity": {
+    "pt": "O Wolves avançou de forma arrasadora para o título da Championship de 2008-09 sob o comando de Mick McCarthy para retornar à elite.",
+    "en": "Wolves stormed to the 2008-09 Championship title under Mick McCarthy to return to the top flight.",
+    "es": "El Wolves avanzó de forma arrolladora hacia el título de la Championship de 2008-09 bajo el mando de Mick McCarthy para regresar a la primera división."
+  },
+  "players": [
+    {
+      "name": "Wayne Hennessey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh international keeper and a key figure in the title win"
+      }
+    },
+    {
+      "name": "Richard Stearman",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender filling in across the back line"
+      }
+    },
+    {
+      "name": "Christophe Berra",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish centre-back who solidified the defence after January"
+      }
+    },
+    {
+      "name": "Jody Craddock",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-half and steady leader at the back"
+      }
+    },
+    {
+      "name": "George Elokobi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful and popular left-back"
+      }
+    },
+    {
+      "name": "Karl Henry",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and tough-tackling holding midfielder"
+      }
+    },
+    {
+      "name": "David Jones",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder with a fine range of passing and set pieces"
+      }
+    },
+    {
+      "name": "Michael Kightly",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger who terrorised full-backs down the right"
+      }
+    },
+    {
+      "name": "Matt Jarvis",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick left winger who later earned an England cap"
+      }
+    },
+    {
+      "name": "Sylvan Ebanks-Blake",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "top scorer and golden-boot winner in the title season"
+      }
+    },
+    {
+      "name": "Chris Iwelumo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall target man and strike partner up front"
+      }
+    },
+    {
+      "name": "Kevin Foley",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right-back and reliable performer"
+      }
+    },
+    {
+      "name": "Andy Keogh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish forward providing running and depth up front"
+      }
+    },
+    {
+      "name": "Dave Edwards",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh midfielder with a knack for arriving in the box"
+      }
+    }
+  ]
+}

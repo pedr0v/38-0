@@ -1,0 +1,244 @@
+{
+  "id": "2010-marseille",
+  "year": 2010,
+  "club": "Marseille",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Ligue 1 2010",
+    "en": "Ligue 1 2010",
+    "es": "Ligue 1 2010"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#2faee0",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira temporada como técnico do Marseille, Didier Deschamps levou o clube ao primeiro título francês desde 1991–92, confirmado com um 3 a 1 sobre o Rennes em 5 de maio de 2010. O time somou 78 pontos, seis a mais que o Lyon, e também ganhou a Coupe de la Ligue ao bater o Bordeaux por 3 a 1 na final. Mamadou Niang foi o artilheiro da Ligue 1 com 18 gols.",
+    "en": "In Didier Deschamps' first season in charge, Marseille won their first French title since 1991–92, sealed with a 3-1 win over Rennes on 5 May 2010. They finished on 78 points, six ahead of Lyon, and also lifted the Coupe de la Ligue by beating Bordeaux 3-1 in the final. Mamadou Niang was Ligue 1's top scorer with 18 goals.",
+    "es": "En la primera temporada de Didier Deschamps como entrenador, el Olympique de Marsella ganó su primer título francés desde 1991–92, asegurado con un 3 a 1 sobre el Rennes el 5 de mayo de 2010. Sumó 78 puntos, seis más que el Lyon, y también ganó la Copa de la Liga francesa al vencer 3 a 1 al Burdeos en la final. Mamadou Niang fue el goleador de la Ligue 1 con 18 tantos."
+  },
+  "players": [
+    {
+      "name": "Taye Taiwo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hilton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Édouard Cissé",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benoît Cheyrou",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucho González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brandão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hatem Ben Arfa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mamadou Niang",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Charles Kaboré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bakari Koné",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordan Ayew",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stéphane Mbia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fabrice Abriel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gabriel Heinze",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Souleymane Diawara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cyril Rool",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Morientes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Laurent Bonnart",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pape M'Bow",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathieu Valbuena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elinton Andrade",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

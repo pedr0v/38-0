@@ -1,0 +1,262 @@
+{
+  "id": "2012-greece",
+  "year": 2012,
+  "club": "Greece",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2012",
+    "en": "Historic 2012 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2012"
+  },
+  "titleType": "europarticipant",
+  "league": "euro",
+  "colors": {
+    "primary": "#0D5EAF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2012 em uma campanha histórica. O elenco incluía Giorgos Karagounis, que chegou ao torneio com 120 jogos pela seleção.",
+    "en": "This team contested the 2012 European Championship in a historic campaign. The squad included Giorgos Karagounis, who entered the tournament with 120 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 2012 en una campaña histórica. La plantilla incluía a Giorgos Karagounis, que llegó al torneo con 120 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Kostas Chalkias",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giannis Maniatis",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Georgios Tzavellas",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stelios Malezas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kyriakos Papadopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Grigoris Makos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Georgios Samaras",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Avraam Papadopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nikos Liberopoulos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgos Karagounis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kostas Mitroglou",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexandros Tzorvas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michalis Sifakis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dimitris Salpingidis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vasilis Torosidis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Georgios Fotakis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Theofanis Gekas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sotiris Ninis",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sokratis Papastathopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Holebas",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kostas Katsouranis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kostas Fortounis",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giannis Fetfatzidis",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

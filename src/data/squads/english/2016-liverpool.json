@@ -1,0 +1,364 @@
+{
+  "id": "2016-liverpool",
+  "year": 2016,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da UEFA Europa League 2016",
+    "en": "UEFA Europa League 2016 runners-up",
+    "es": "Subcampeón de la UEFA Europa League 2016"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Jurgen Klopp, o Liverpool chegou à final da Europa League em Basileia, mas perdeu por 3 a 1 para o Sevilla após estar à frente no intervalo.",
+    "en": "In Jurgen Klopp's first season, Liverpool reached the Europa League final in Basel only to lose 3-1 to Sevilla after leading at half-time.",
+    "es": "En la primera temporada de Jurgen Klopp, el Liverpool llegó a la final de la Europa League en Basilea, pero perdió 3-1 ante el Sevilla tras ir ganando al descanso."
+  },
+  "players": [
+    {
+      "name": "Simon Mignolet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Belgian keeper who shared the gloves through a transitional campaign"
+      }
+    },
+    {
+      "name": "Loris Karius",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German keeper signed late in the season as a future option"
+      }
+    },
+    {
+      "name": "Nathaniel Clyne",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic England right-back who rarely missed a minute"
+      }
+    },
+    {
+      "name": "Dejan Lovren",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Croatian defender who scored a famous late winner against Dortmund"
+      }
+    },
+    {
+      "name": "Mamadou Sakho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative French centre-half and a fan favourite at the back"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Ivorian providing calm cover in defence"
+      }
+    },
+    {
+      "name": "Alberto Moreno",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking Spanish left-back whose error proved costly in the final"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile England professional used across midfield and full-back"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Driving captain whose season was disrupted by recurring injury"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful German midfielder anchoring the engine room"
+      }
+    },
+    {
+      "name": "Lucas Leiva",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable Brazilian filling in across the defensive midfield and back line"
+      }
+    },
+    {
+      "name": "Adam Lallana",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tidy creator who thrived in Klopp's pressing system"
+      }
+    },
+    {
+      "name": "Philippe Coutinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian magician whose long-range strikes lit up the season"
+      }
+    },
+    {
+      "name": "Roberto Firmino",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Selfless Brazilian whose pressing and link play defined the front line"
+      }
+    },
+    {
+      "name": "Daniel Sturridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Gifted England striker who scored in the final when his body allowed"
+      }
+    },
+    {
+      "name": "Divock Origi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Belgian forward whose goals helped fire the European run"
+      }
+    },
+    {
+      "name": "Christian Benteke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Belgian target man who never quite fit the system"
+      }
+    },
+    {
+      "name": "Joe Allen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Neat Welsh midfielder providing energy off the bench"
+      }
+    },
+    {
+      "name": "Sheyi Ojo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young winger given chances in the cup runs"
+      }
+    },
+    {
+      "name": "Jordon Ibe",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young winger offering pace from the bench"
+      }
+    },
+    {
+      "name": "Connor Randall",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy defender providing emergency right-sided cover"
+      }
+    },
+    {
+      "name": "Ragnar Klavan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Estonian defender who joined to add depth at the back"
+      }
+    }
+  ]
+}

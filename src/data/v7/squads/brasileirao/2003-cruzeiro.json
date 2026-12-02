@@ -1,0 +1,389 @@
+{
+  "id": "2003-cruzeiro",
+  "year": 2003,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Brasileirão 2003",
+    "en": "Brasileirão 2003",
+    "es": "Brasileirão 2003"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "100 pontos, 102 gols e a primeira tríplice coroa do futebol brasileiro: o Cruzeiro de Alex e Luxemburgo levou Brasileirão, Copa do Brasil e Mineiro no mesmo ano.",
+    "en": "100 points, 102 goals and the first triple crown of Brazilian football: the Cruzeiro of Alex and Luxemburgo won the Brasileirão, the Copa do Brasil and the Mineiro in the same year.",
+    "es": "100 puntos, 102 goles y la primera triple corona del fútbol brasileño: el Cruzeiro de Alex y Luxemburgo ganó el Brasileirão, la Copa do Brasil y el Mineiro en el mismo año."
+  },
+  "players": [
+    {
+      "name": "Gomes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro dos 100 pontos, futuro PSV, Tottenham e Seleção"
+      }
+    },
+    {
+      "name": "Artur",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva de Gomes que depois rodaria a Europa"
+      }
+    },
+    {
+      "name": "Maurinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala-direito do time-base da tríplice coroa"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Jovem lateral que estreou na Seleção em 2003 e viraria ídolo da Inter de Milão"
+      }
+    },
+    {
+      "name": "Cris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "O Policial, líder da defesa celeste e futuro pilar do Lyon"
+      }
+    },
+    {
+      "name": "Luisão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Zagueiro de Seleção que faria história no Benfica"
+      }
+    },
+    {
+      "name": "Edu Dracena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Titular na arrancada antes de se transferir para o Olympiacos"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dono da lateral esquerda no time dos 100 pontos"
+      }
+    },
+    {
+      "name": "Maldonado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Volante chileno elegante, equilíbrio do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Augusto Recife",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Marcação e saída de bola ao lado de Maldonado"
+      }
+    },
+    {
+      "name": "Felipe Melo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem de fúria e chegada que rodaria Juventus e Seleção"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Maestro absoluto da tríplice coroa, 23 gols e a Bola de Ouro de 2003"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Tetracampeão de 94 distribuindo experiência no ano histórico"
+      }
+    },
+    {
+      "name": "Wendell",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Canhoto do time-base que abria o campo pela esquerda"
+      }
+    },
+    {
+      "name": "Aristizábal",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Colombiano matador, 21 gols na campanha dos 100 pontos"
+      }
+    },
+    {
+      "name": "Mota",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Parceiro de Aristizábal no ataque mais goleador do país"
+      }
+    },
+    {
+      "name": "Deivid",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Velocidade no rodízio do ataque centenário"
+      }
+    },
+    {
+      "name": "Márcio Nobre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva de luxo nos 102 gols da campanha"
+      }
+    },
+    {
+      "name": "André Doring",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Terceiro goleiro no ano da tríplice coroa"
+      }
+    },
+    {
+      "name": "Marcelo Batatais",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Veterano identificado com o clube no ano histórico"
+      }
+    },
+    {
+      "name": "Gladstone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem zagueiro da Toca da Raposa no grupo campeão"
+      }
+    },
+    {
+      "name": "Itaparica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia habilidoso do banco celeste em 2003"
+      }
+    },
+    {
+      "name": "Jussiê",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem do ataque que despontaria rumo ao Bordeaux"
+      }
+    },
+    {
+      "name": "Marcelo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ídolo da torcida de volta para somar no ataque mais goleador"
+      }
+    }
+  ]
+}

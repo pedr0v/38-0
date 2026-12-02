@@ -1,0 +1,363 @@
+{
+  "id": "1981-ipswich",
+  "year": 1981,
+  "club": "Ipswich Town",
+  "shortName": "IPS",
+  "title": {
+    "pt": "UEFA Cup 1981",
+    "en": "UEFA Cup 1981",
+    "es": "UEFA Cup 1981"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Ipswich de Bobby Robson venceu a UEFA Cup e levou o Aston Villa até o limite na liga, com dois mestres holandeses no meio-campo eleitos os dois melhores jogadores da Inglaterra naquela temporada.",
+    "en": "Bobby Robson's Ipswich won the UEFA Cup and pushed Aston Villa to the wire in the league, with two Dutch masters in midfield voted England's two best players that season.",
+    "es": "El Ipswich de Bobby Robson ganó la UEFA Cup y llevó al Aston Villa hasta el límite en la liga, con dos maestros neerlandeses en el mediocampo elegidos los dos mejores jugadores de Inglaterra esa temporada."
+  },
+  "players": [
+    {
+      "name": "Paul Cooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Penalty-saving specialist who anchored the European-winning side"
+      }
+    },
+    {
+      "name": "Laurie Sivell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Long-serving reserve keeper at Portman Road"
+      }
+    },
+    {
+      "name": "Mick Mills",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England right-back and inspirational captain who lifted the UEFA Cup"
+      }
+    },
+    {
+      "name": "George Burley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Classy Scottish right-back and home-grown stalwart"
+      }
+    },
+    {
+      "name": "Terry Butcher",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering young centre-half who became an England warrior"
+      }
+    },
+    {
+      "name": "Russell Osman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed central defender and Butcher's reliable partner"
+      }
+    },
+    {
+      "name": "Steve McCall",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local left-sided player breaking into the side"
+      }
+    },
+    {
+      "name": "Mick Lambert",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile squad man in the European campaign"
+      }
+    },
+    {
+      "name": "Frans Thijssen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dutch playmaker voted FWA Footballer of the Year in 1981"
+      }
+    },
+    {
+      "name": "Arnold Muhren",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant Dutch left-footer whose passing orchestrated the team"
+      }
+    },
+    {
+      "name": "John Wark",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Goalscoring midfielder who plundered a record 14 goals in Europe and was PFA Player of the Year"
+      }
+    },
+    {
+      "name": "Eric Gates",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Clever deep-lying forward who linked midfield and attack"
+      }
+    },
+    {
+      "name": "Paul Mariner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "England centre-forward and the spearhead of Robson's attack"
+      }
+    },
+    {
+      "name": "Alan Brazil",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Prolific Scottish striker who terrorised defences in the title chase"
+      }
+    },
+    {
+      "name": "Kevin Beattie",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Once-brilliant defender battling injuries in his final seasons"
+      }
+    },
+    {
+      "name": "Kevin O'Callaghan",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish winger adding pace from the bench"
+      }
+    },
+    {
+      "name": "Robin Turner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Forward squad option during the gruelling double campaign"
+      }
+    },
+    {
+      "name": "John McAlle",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced defender providing cover"
+      }
+    },
+    {
+      "name": "Tommy Parkin",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder on the fringe of the squad"
+      }
+    },
+    {
+      "name": "Frank Yallop",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canadian full-back emerging from the youth ranks"
+      }
+    },
+    {
+      "name": "Russell Lewis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve defender at Portman Road"
+      }
+    },
+    {
+      "name": "Dale Roberts",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder learning his trade in the reserves"
+      }
+    }
+  ]
+}

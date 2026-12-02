@@ -1,0 +1,366 @@
+{
+  "id": "1966-everton",
+  "year": 1966,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "FA Cup 1966",
+    "en": "FA Cup 1966",
+    "es": "FA Cup 1966"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Everton se recuperou de uma desvantagem de 2 a 0 para vencer o Sheffield Wednesday por 3 a 2 na final da FA Cup, com Mike Trebilcock marcando duas vezes e Derek Temple fazendo o gol da vitória.",
+    "en": "Everton recovered from 2-0 down to beat Sheffield Wednesday 3-2 in the FA Cup final, Mike Trebilcock scoring twice and Derek Temple grabbing the winner.",
+    "es": "El Everton se recuperó de una desventaja de 2 a 0 para vencer al Sheffield Wednesday por 3 a 2 en la final de la FA Cup, con Mike Trebilcock marcando dos veces y Derek Temple anotando el gol de la victoria."
+  },
+  "players": [
+    {
+      "name": "Gordon West",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding England goalkeeper and a Goodison favourite"
+      }
+    },
+    {
+      "name": "Andy Rankin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper deputising when needed"
+      }
+    },
+    {
+      "name": "Tommy Wright",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England right-back of the cup-winning side"
+      }
+    },
+    {
+      "name": "Ray Wilson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the polished England left-back who would win the World Cup weeks later"
+      }
+    },
+    {
+      "name": "Brian Labone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant England centre-half and one-club captain, the 'Last of the Great Corinthians'"
+      }
+    },
+    {
+      "name": "Brian Harris",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile half-back and dependable cup-final performer"
+      }
+    },
+    {
+      "name": "Jimmy Gabriel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic Scottish wing-half and driving force in midfield"
+      }
+    },
+    {
+      "name": "Colin Harvey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "graceful midfielder and member of the famed Everton 'Holy Trinity' to come"
+      }
+    },
+    {
+      "name": "Alex Young",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the 'Golden Vision', a graceful Scottish forward adored by the Goodison faithful"
+      }
+    },
+    {
+      "name": "Fred Pickering",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "prolific England centre-forward, controversially dropped for the final"
+      }
+    },
+    {
+      "name": "Derek Temple",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "local forward who raced clear to score the winning goal in the 1966 final"
+      }
+    },
+    {
+      "name": "Johnny Morrissey",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough, tricky left winger who tormented full-backs"
+      }
+    },
+    {
+      "name": "Mike Trebilcock",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the surprise inclusion who scored twice to spark the famous final comeback"
+      }
+    },
+    {
+      "name": "Sandy Brown",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "adaptable Scottish full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Alex Scott",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland right winger whose pace and crossing supplied chances"
+      }
+    },
+    {
+      "name": "Dennis Stevens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working inside-forward who knitted the team together"
+      }
+    },
+    {
+      "name": "Jimmy Husband",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "nimble young forward emerging through the ranks"
+      }
+    },
+    {
+      "name": "Gerry Glover",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger on the fringes of the squad"
+      }
+    },
+    {
+      "name": "John Hurst",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young defender breaking into the first team"
+      }
+    },
+    {
+      "name": "Tommy Jackson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Northern Ireland midfielder providing depth"
+      }
+    },
+    {
+      "name": "Barry Rees",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh forward on the books at Goodison"
+      }
+    },
+    {
+      "name": "Gerry Humphreys",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh wide player on the fringes of the squad"
+      }
+    }
+  ]
+}

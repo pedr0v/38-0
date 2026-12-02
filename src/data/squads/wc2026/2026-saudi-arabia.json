@@ -1,0 +1,424 @@
+{
+  "id": "2026-saudi-arabia",
+  "year": 2026,
+  "club": "Saudi Arabia",
+  "shortName": "KSA",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#006C35",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Arábia Saudita abriu com um empate por 1 a 1 diante do Uruguai, gol de Abdulelah Al-Amri, mas levou 4 a 0 da Espanha, sua pior derrota em Copas desde 2018. O 0 a 0 com Cabo Verde na última rodada não bastou, e os sauditas terminaram em último no grupo pela segunda Copa seguida. Caiu na fase de grupos.",
+    "en": "Saudi Arabia opened with a 1-1 draw against Uruguay, Abdulelah Al-Amri scoring, but then lost 4-0 to Spain, their heaviest World Cup defeat since 2018. A goalless draw with Cape Verde in the last round was not enough, and they finished bottom of their group for the second World Cup in a row. They went out in the group stage.",
+    "es": "Arabia Saudita debutó con un empate 1 a 1 ante Uruguay, con gol de Abdulelah Al-Amri, pero luego perdió 4 a 0 con España, su peor derrota mundialista desde 2018. El 0 a 0 con Cabo Verde en la última fecha no alcanzó y terminó último de su grupo por segundo Mundial consecutivo. Quedó eliminada en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Nawaf Al-Aqidi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro do Al-Nassr que assumiu a meta da selecao apos a era Al-Owais.",
+          "en": "Al-Nassr goalkeeper who took over the national team's goal after the Al-Owais era.",
+          "es": "Portero del Al-Nassr que asumio la porteria de la seleccion tras la era Al-Owais."
+        }
+      }
+    },
+    {
+      "name": "Mohammed Al-Owais",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro veterano, heroi do Catar 2022 agora como opcao no banco.",
+          "en": "Veteran goalkeeper, hero of Qatar 2022, now an option on the bench.",
+          "es": "Portero veterano, heroe de Catar 2022, ahora como opcion en el banco."
+        }
+      }
+    },
+    {
+      "name": "Saud Abdulhamid",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito que atua no RC Lens da Franca, simbolo da nova geracao saudita.",
+          "en": "Right-back playing for RC Lens in France, a symbol of the new Saudi generation.",
+          "es": "Lateral derecho que juega en el RC Lens de Francia, simbolo de la nueva generacion saudi."
+        }
+      }
+    },
+    {
+      "name": "Hassan Tambakti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Al-Hilal, peca-chave da defesa verde.",
+          "en": "Al-Hilal centre-back, a key piece of the Green defence.",
+          "es": "Central del Al-Hilal, pieza clave de la defensa verde."
+        }
+      }
+    },
+    {
+      "name": "Abdulelah Al-Amri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Al-Nassr, lider da defesa saudita ao lado de Tambakti.",
+          "en": "Al-Nassr centre-back, leader of the Saudi defence alongside Tambakti.",
+          "es": "Central del Al-Nassr, lider de la defensa saudi junto a Tambakti."
+        }
+      }
+    },
+    {
+      "name": "Ali Lajami",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Al-Hilal, opcao solida no rodizio defensivo.",
+          "en": "Al-Hilal centre-back, a solid option in the defensive rotation.",
+          "es": "Central del Al-Hilal, opcion solida en la rotacion defensiva."
+        }
+      }
+    },
+    {
+      "name": "Hassan Kadesh",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do Al-Ittihad, atua na lateral-esquerda e na zaga.",
+          "en": "Al-Ittihad defender who plays at left-back and centre-back.",
+          "es": "Defensor del Al-Ittihad que juega de lateral izquierdo y central."
+        }
+      }
+    },
+    {
+      "name": "Mohamed Kanno",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante do Al-Hilal, motor do meio-campo saudita.",
+          "en": "Al-Hilal defensive midfielder, the engine of the Saudi midfield.",
+          "es": "Mediocampista defensivo del Al-Hilal, motor del mediocampo saudi."
+        }
+      }
+    },
+    {
+      "name": "Nasser Al-Dawsari",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista box-to-box, autor de gols importantes nas Eliminatorias.",
+          "en": "Box-to-box midfielder, scorer of important goals in the qualifiers.",
+          "es": "Mediocampista box-to-box, autor de goles importantes en las Eliminatorias."
+        }
+      }
+    },
+    {
+      "name": "Abdullah Al-Khaibari",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Al-Nassr, peca de equilibrio e marcacao no meio-campo.",
+          "en": "Al-Nassr midfielder, a piece of balance and ball-winning in midfield.",
+          "es": "Mediocampista del Al-Nassr, pieza de equilibrio y recuperacion en el mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Musab Al-Juwayr",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Jovem meia do Al-Qadsiah, talento promissor da armacao saudita.",
+          "en": "Young Al-Qadsiah playmaker, a promising talent in the Saudi buildup.",
+          "es": "Joven mediapunta del Al-Qadsiah, talento prometedor en la creacion saudi."
+        }
+      }
+    },
+    {
+      "name": "Salem Al-Dawsari",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e estrela do Al-Hilal, autor do gol da vitoria sobre a Argentina em 2022.",
+          "en": "Captain and Al-Hilal star, scorer of the winning goal against Argentina in 2022.",
+          "es": "Capitan y estrella del Al-Hilal, autor del gol de la victoria sobre Argentina en 2022."
+        }
+      }
+    },
+    {
+      "name": "Sultan Mandash",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Al-Hilal, opcao de velocidade e drible pelas beiradas.",
+          "en": "Al-Hilal winger, an option for pace and dribbling out wide.",
+          "es": "Extremo del Al-Hilal, opcion de velocidad y regate por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Firas Al-Buraikan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante artilheiro do Al-Ahli, referencia ofensiva da nova Arabia Saudita.",
+          "en": "Goalscoring Al-Ahli striker, the attacking reference of the new Saudi Arabia.",
+          "es": "Delantero centro goleador del Al-Ahli, referencia ofensiva de la nueva Arabia Saudi."
+        }
+      }
+    },
+    {
+      "name": "Saleh Al-Shehri",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante versatil que marcou contra a Argentina na Copa de 2022.",
+          "en": "Versatile forward who scored against Argentina at the 2022 World Cup.",
+          "es": "Atacante versatil que marco contra Argentina en el Mundial de 2022."
+        }
+      }
+    },
+    {
+      "name": "Abdullah Al-Hamdan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante do Al-Nassr, opcao de gol no ataque saudita.",
+          "en": "Al-Nassr striker, a scoring option in the Saudi attack.",
+          "es": "Delantero centro del Al-Nassr, opcion de gol en el ataque saudi."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Al-Kassar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Al-Qadsiah, terceira opcao de meta da selecao verde.",
+          "en": "Al-Qadsiah goalkeeper, the Green Falcons' third choice in goal.",
+          "es": "Portero del Al-Qadsiah, tercera opcion de porteria de la seleccion verde."
+        }
+      }
+    },
+    {
+      "name": "Jehad Thikri",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral e zagueiro do Al-Qadsiah, alternativa versatil na defesa.",
+          "en": "Al-Qadsiah full-back and centre-back, a versatile defensive alternative.",
+          "es": "Lateral y central del Al-Qadsiah, alternativa versatil en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Ali Majrashi",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do Al-Ahli, campeao da Champions asiatica em 2025.",
+          "en": "Al-Ahli defender, winner of the 2025 Asian Champions League.",
+          "es": "Defensor del Al-Ahli, campeon de la Champions asiatica en 2025."
+        }
+      }
+    },
+    {
+      "name": "Nawaf Boushal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo do Al-Nassr, opcao de profundidade pela esquerda.",
+          "en": "Al-Nassr left-back, an option providing depth down the left flank.",
+          "es": "Lateral izquierdo del Al-Nassr, opcion de profundidad por la izquierda."
+        }
+      }
+    },
+    {
+      "name": "Ayman Yahya",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Al-Nassr, jovem de boa saida de bola e marcacao.",
+          "en": "Al-Nassr midfielder, a young player with good distribution and pressing.",
+          "es": "Mediocampista del Al-Nassr, joven con buena salida de balon y presion."
+        }
+      }
+    },
+    {
+      "name": "Ziyad Al-Johani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia do Al-Ahli, opcao criativa para o meio-campo saudita.",
+          "en": "Al-Ahli playmaker, a creative option for the Saudi midfield.",
+          "es": "Mediapunta del Al-Ahli, opcion creativa para el mediocampo saudi."
+        }
+      }
+    },
+    {
+      "name": "Khalid Al-Ghannam",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-atacante do Al-Ettifaq, drible e velocidade pelo corredor.",
+          "en": "Al-Ettifaq attacking midfielder with dribbling and pace down the channel.",
+          "es": "Mediapunta del Al-Ettifaq, con regate y velocidad por el carril."
+        }
+      }
+    },
+    {
+      "name": "Saleh Abu Al-Shamat",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Al-Ahli, opcao de velocidade e dribles pelas pontas.",
+          "en": "Al-Ahli winger, an option for pace and dribbling on the flanks.",
+          "es": "Extremo del Al-Ahli, opcion de velocidad y regate por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Abdullah Al-Salem",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante do Al-Qadsiah, opcao de area no ataque saudita.",
+          "en": "Al-Qadsiah striker, a box presence option in the Saudi attack.",
+          "es": "Delantero centro del Al-Qadsiah, opcion de area en el ataque saudi."
+        }
+      }
+    },
+    {
+      "name": "Moteb Al-Harbi",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral do Al-Hilal, opcao de apoio ofensivo pelos dois lados.",
+          "en": "Al-Hilal full-back, an attacking support option on either flank.",
+          "es": "Lateral del Al-Hilal, opcion de apoyo ofensivo por ambas bandas."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "id": "2009-bordeaux",
+  "year": 2009,
+  "club": "Bordeaux",
+  "shortName": "BOR",
+  "title": {
+    "pt": "Ligue 1 2009",
+    "en": "Ligue 1 2009",
+    "es": "Ligue 1 2009"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#001b50",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Bordeaux de Laurent Blanc venceu as 11 últimas rodadas da Ligue 1 e garantiu o título no último dia, 30 de maio de 2009, com um 1 a 0 sobre o Caen, fora de casa. Terminou com 80 pontos, três à frente do Marseille, e encerrou a série de sete títulos seguidos do Lyon. Foi o sexto título do clube, o primeiro desde 1998–99, e veio junto com a Coupe de la Ligue (4 a 0 no Vannes).",
+    "en": "Laurent Blanc's Bordeaux won their last 11 league games and clinched the title on the final day, 30 May 2009, with a 1-0 win at Caen. They finished on 80 points, three ahead of Marseille, and ended Lyon's run of seven straight titles. It was the club's sixth championship and the first since 1998–99, and it came alongside the Coupe de la Ligue, won 4-0 against Vannes in the final.",
+    "es": "El Burdeos de Laurent Blanc ganó sus últimos 11 partidos de liga y aseguró el título en la última fecha, el 30 de mayo de 2009, con un 1 a 0 de visitante ante el Caen. Terminó con 80 puntos, tres más que el Olympique de Marsella, y cortó la racha de siete títulos seguidos del Lyon. Fue el sexto título del club, el primero desde 1998–99, y llegó junto con la Copa de la Liga francesa (4 a 0 al Vannes)."
+  },
+  "players": [
+    {
+      "name": "Kévin Olimpa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alou Diarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Menegazzo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franck Jurietti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yoan Gouffran",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yoann Gourcuff",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Cavenaghi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jussiê",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Bellion",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Placente",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Souleymane Diawara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ulrich Ramé",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pierre Ducasse",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mathieu Chalmé",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Abdou Traoré",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Henri Saivet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marc Planus",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benoît Trémoulinas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marouane Chamakh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathieu Valverde",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Grégory Sertic",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "bulgaria-1994",
+  "year": 1994,
+  "club": "Bulgaria",
+  "shortName": "BUL",
+  "title": {
+    "pt": "Quarto lugar 1994",
+    "en": "Fourth Place 1994",
+    "es": "Cuarto lugar 1994"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#00966E"
+  },
+  "curiosity": {
+    "pt": "A Bulgária chegou aos EUA 94 sem nunca ter vencido uma partida de Copa do Mundo em cinco torneios anteriores — então venceu a Argentina de Maradona, eliminou a campeã em exercício Alemanha com um cabeceio de peixinho de Letchkov e terminou em quarto lugar.",
+    "en": "Bulgaria arrived at USA 94 having never won a World Cup match in five previous tournaments — then they beat Maradona's Argentina, knocked out reigning champions Germany with Letchkov's diving header, and finished fourth.",
+    "es": "Bulgaria llegó a USA 94 sin haber ganado nunca un partido de Copa del Mundo en cinco torneos anteriores — entonces venció a la Argentina de Maradona, eliminó a la campeona vigente Alemania con un cabezazo en plancha de Letchkov y terminó en cuarto lugar."
+  },
+  "players": [
+    {
+      "name": "Hristo Stoichkov",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "1994 Ballon d'Or winner and joint Golden Boot with 6 goals: the fury that dragged Bulgaria to fourth place."
+      }
+    },
+    {
+      "name": "Krasimir Balakov",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The left-footed brain of the golden generation, named in the World Cup All-Star Team alongside Stoichkov."
+      }
+    },
+    {
+      "name": "Yordan Letchkov",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "His diving header against Germany in the quarter-final remains the most famous goal in Bulgarian football history."
+      }
+    },
+    {
+      "name": "Emil Kostadinov",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "His two goals in Paris in November 1993 eliminated France and sent Bulgaria to USA 94."
+      }
+    },
+    {
+      "name": "Borislav Mihaylov",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and shootout hero against Mexico in the round of 16, he started every match of the fourth-place run."
+      }
+    },
+    {
+      "name": "Trifon Ivanov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "The wild-eyed 'Bulgarian Wolf', a cult-hero centre-back with a ferocious long-range shot."
+      }
+    },
+    {
+      "name": "Petar Hubchev",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Hamburg's disciplined sweeper who marshalled the back line throughout the campaign."
+      }
+    },
+    {
+      "name": "Nasko Sirakov",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran forward who scored the stoppage-time second goal in the 2-0 win over Maradona's Argentina."
+      }
+    },
+    {
+      "name": "Zlatko Yankov",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless ball-winner who did the dirty work behind Letchkov and Balakov."
+      }
+    },
+    {
+      "name": "Tsanko Tsvetanov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Levski Sofia left-back who started throughout the historic American summer."
+      }
+    },
+    {
+      "name": "Emil Kremenliev",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice right-back, sent off in the round-of-16 thriller against Mexico."
+      }
+    },
+    {
+      "name": "Iliyan Kiryakov",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile full-back who played six of the seven matches, starting the semi-final against Italy."
+      }
+    },
+    {
+      "name": "Boncho Genchev",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Ipswich Town playmaker and a reliable option off the bench during the knockout run."
+      }
+    },
+    {
+      "name": "Daniel Borimirov",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young Levski midfielder who scored in the 4-0 demolition of Greece."
+      }
+    },
+    {
+      "name": "Ivaylo Yordanov",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Sporting Lisbon utility man covering midfield and attack for Dimitar Penev."
+      }
+    },
+    {
+      "name": "Petar Aleksandrov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup striker at Levski Sofia after a prolific spell in Switzerland with Aarau."
+      }
+    },
+    {
+      "name": "Ivaylo Andonov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "CSKA Sofia striker who rounded out the attacking options."
+      }
+    },
+    {
+      "name": "Plamen Nikolov",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "The only backup keeper: Bulgaria famously took just two goalkeepers to USA 94."
+      }
+    },
+    {
+      "name": "Nikolay Iliev",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rennes defender providing depth at the heart of the defence."
+      }
+    },
+    {
+      "name": "Georgi Georgiev",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Mulhouse midfielder who completed the squad's engine room."
+      }
+    },
+    {
+      "name": "Velko Yotov",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young Espanyol forward taken along as a bet on the future."
+      }
+    },
+    {
+      "name": "Petar Mihtarski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve forward from Pirin Blagoevgrad in the fourth-place squad."
+      }
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "id": "2026-argentina-wc",
+  "year": 2026,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 2026",
+    "en": "2026 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 2026"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A campeã de 2022 chegou à segunda final seguida pelo caminho mais difícil: prorrogação contra Cabo Verde e Suíça, virada de 0 a 2 para 3 a 2 sobre o Egito e um gol de cabeça de Lautaro Martínez nos acréscimos para virar a semifinal contra a Inglaterra. Lionel Messi marcou oito gols e ficou com a Bola de Prata, mas o time de Lionel Scaloni perdeu a final para a Espanha por 1 a 0, na prorrogação, no MetLife Stadium.",
+    "en": "The defending champions reached a second straight final the hard way: extra time against Cape Verde and Switzerland, a comeback from 2-0 down to beat Egypt 3-2 and a stoppage-time Lautaro Martínez header to turn the semi-final against England around. Lionel Messi scored eight goals and took the Silver Ball, but Lionel Scaloni's side lost the final 1-0 to Spain in extra time at MetLife Stadium.",
+    "es": "El campeón de 2022 llegó a su segunda final seguida por el camino más difícil: tiempo extra ante Cabo Verde y Suiza, una remontada de 0 a 2 a 3 a 2 frente a Egipto y un cabezazo de Lautaro Martínez en el descuento para dar vuelta la semifinal contra Inglaterra. Lionel Messi marcó ocho goles y se quedó con el Balón de Plata, pero el equipo de Lionel Scaloni perdió la final 1 a 0 ante España, en el tiempo extra, en el MetLife Stadium."
+  },
+  "players": [
+    {
+      "name": "Lionel Messi",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "legado": "Silver Ball and Silver Boot: eight goals and four assists, with a hat-trick against Algeria"
+      }
+    },
+    {
+      "name": "Emiliano Martínez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Played all eight matches and kept Spain out for 105 minutes of the final"
+      }
+    },
+    {
+      "name": "Cristian Romero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Headed the first goal of the comeback from 2-0 down against Egypt in the round of 16"
+      }
+    },
+    {
+      "name": "Lisandro Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Voted into the fans' Dream XI, scored in extra time against Cape Verde, went off injured in the final"
+      }
+    },
+    {
+      "name": "Enzo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Late winner against Egypt and the equaliser against England, then a second yellow card in the final"
+      }
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Headed the opening goal of the quarter-final against Switzerland, one of his seven starts"
+      }
+    },
+    {
+      "name": "Julián Álvarez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "His long-range strike in extra time put Argentina ahead of Switzerland in the quarter-final"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Three goals, the last a stoppage-time header that beat England in the semi-final"
+      }
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Started six matches, the final among them"
+      }
+    },
+    {
+      "name": "Nahuel Molina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started five matches at right-back and came on in the second half of the final"
+      }
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the final at left-back, one of his five starts"
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started four matches and came on at half-time of the final"
+      }
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Replaced the injured Lisandro Martínez in the first half of the final"
+      }
+    },
+    {
+      "name": "Nicolás González",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the final on the left after six substitute appearances"
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the final at right-back after four straight substitute appearances in the knockout rounds"
+      }
+    },
+    {
+      "name": "Thiago Almada",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started three matches, the round of 32 against Cape Verde among them"
+      }
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored from a free kick against Jordan in his only appearance"
+      }
+    },
+    {
+      "name": "Gerónimo Rulli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": "Marseille goalkeeper, did not play at the tournament"
+      }
+    },
+    {
+      "name": "Facundo Medina",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started three matches at left-back and came on in the final"
+      }
+    },
+    {
+      "name": "Giuliano Simeone",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the semi-final against England and came on in the final"
+      }
+    },
+    {
+      "name": "Nico Paz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started against Jordan and came off the bench against Algeria"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lined up at right-back against Jordan, his only appearance"
+      }
+    },
+    {
+      "name": "Marcos Senesi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started against Jordan and came on in extra time of the final"
+      }
+    },
+    {
+      "name": "Juan Musso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Atlético Madrid goalkeeper, did not play at the tournament"
+      }
+    },
+    {
+      "name": "José Manuel López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench against Jordan and Switzerland"
+      }
+    },
+    {
+      "name": "Valentín Barco",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench against Jordan, his only appearance"
+      }
+    }
+  ]
+}

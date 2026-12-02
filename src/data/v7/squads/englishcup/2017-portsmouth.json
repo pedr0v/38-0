@@ -1,0 +1,242 @@
+{
+  "id": "2017-portsmouth",
+  "year": 2017,
+  "club": "Portsmouth",
+  "shortName": "POR",
+  "title": {
+    "pt": "League Two 2017",
+    "en": "League Two 2017",
+    "es": "League Two 2017"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#001489",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Portsmouth venceu o título da League Two 2016-17 na rodada final, encerrando uma longa queda que havia levado o ex-campeão da Premier League e da FA Cup à quarta divisão.",
+    "en": "Portsmouth won the 2016-17 League Two title on the final day, ending a long slide that had dropped the former Premier League and FA Cup winners into the fourth tier.",
+    "es": "El Portsmouth ganó el título de la League Two 2016-17 en la última jornada, poniendo fin a una larga caída que había llevado al excampeón de la Premier League y de la FA Cup a la cuarta división."
+  },
+  "players": [
+    {
+      "name": "David Forde",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced goalkeeper steadying the title run-in"
+      }
+    },
+    {
+      "name": "Christian Burgess",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall, dependable centre-back and fan favourite"
+      }
+    },
+    {
+      "name": "Matt Clarke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back who later moved up the leagues"
+      }
+    },
+    {
+      "name": "Drew Talbot",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced right-back providing cover"
+      }
+    },
+    {
+      "name": "Enda Stevens",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back who became a Premier League full-back"
+      }
+    },
+    {
+      "name": "Gareth Evans",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile player covering right flank and attack"
+      }
+    },
+    {
+      "name": "Michael Doyle",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and leader anchoring midfield"
+      }
+    },
+    {
+      "name": "Danny Rose",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder adding bite"
+      }
+    },
+    {
+      "name": "Kyle Bennett",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky wide attacker creating chances"
+      }
+    },
+    {
+      "name": "Gary Roberts",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative left-sided player with set-piece quality"
+      }
+    },
+    {
+      "name": "Kal Naismith",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided attacker chipping in with goals"
+      }
+    },
+    {
+      "name": "Conor Chaplin",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy forward who became a club cult hero"
+      }
+    },
+    {
+      "name": "Curtis Main",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working striker leading the line"
+      }
+    },
+    {
+      "name": "Michael Smith",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical forward adding height and goals"
+      }
+    }
+  ]
+}

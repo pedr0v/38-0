@@ -1,0 +1,202 @@
+/* The Multi tab beside the side rail of a desktop (desktop rework, D3): the lobby of the phone
+   (MultiplayerLobbyPhone.css) in two columns, as the desktop prototype draws it. Every rule hangs on
+   `.app.app-shell-rail`, or on `html.app-shell-rail` for the sheet of a new room, which is portaled
+   out of `.app`: with `desktop_shell` off, and in the shell of a phone, none matches. */
+
+.app.app-shell-rail .multi-desk { padding-bottom: 8px; }
+
+/* ───────────── the head: the segments and the chat ───────────── */
+
+.app.app-shell-rail .multi-desk-seg {
+  grid-auto-columns: minmax(92px, auto);
+  margin: 0;
+}
+
+.app.app-shell-rail .multi-desk-seg [role='tab'] {
+  min-height: 40px;
+  padding: 0 18px;
+  cursor: pointer;
+}
+
+.app.app-shell-rail .multi-desk-seg [role='tab'][aria-selected='false']:hover {
+  background: rgba(var(--ink-rgb), 0.07);
+  color: var(--ink);
+}
+
+/* The chat of the friends opens the drawer at the right. It is a button of the head, never a box
+   fixed to the bottom of the window: that strip is the anchor ad's. */
+.app.app-shell-rail .multi-desk-chat {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  padding: 0 16px;
+  color: var(--ink);
+  font: 700 15px/1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.app.app-shell-rail .multi-desk-chat svg { width: 20px; height: 20px; }
+
+.app.app-shell-rail .multi-desk-chat:hover { background: rgba(var(--ink-rgb), 0.07); }
+
+.app.app-shell-rail .multi-desk-chat:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.app.app-shell-rail .multi-desk-chat .app-shell-badge {
+  top: -8px;
+  right: -8px;
+}
+
+/* The drawer it opens ends above the strip of the anchor ad, as the popover of Avisos does: the
+   message box and the tabs of the chat are at its bottom. A member has no anchor and no strip. */
+html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--drawer > .multi-chat-sheet {
+  height: calc(100% - var(--shell-anchor-zone));
+  border-bottom-width: 4px;
+}
+
+/* ───────────── the left column: the segment ───────────── */
+
+.app.app-shell-rail .multi-desk-main { min-width: 0; }
+
+/* Create and join: two buttons at the left, as wide as their names. */
+.app.app-shell-rail .multi-desk .multi-actions.mpl-shell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0;
+  gap: 12px;
+}
+
+.app.app-shell-rail .multi-desk .multi-actions > .app-btn {
+  width: auto;
+  min-height: 52px;
+  padding: 10px 24px;
+}
+
+.app.app-shell-rail .multi-desk .multi-actions > .mpl-join-offer { flex-basis: 100%; }
+
+.app.app-shell-rail .multi-desk .multi-gate .app-btn { width: auto; }
+
+.app.app-shell-rail .multi-desk .multi-panel > .multi-arena,
+.app.app-shell-rail .multi-desk .multi-panel > .weekend-league { margin-top: 0; }
+
+/* ───────────── the right column: the Arena, the Liga FdS and the 300×250 ───────────── */
+
+.app.app-shell-rail .multi-desk-aside {
+  display: grid;
+  gap: 14px;
+}
+
+.app.app-shell-rail .multi-desk-card {
+  padding: 16px 18px 18px;
+  box-shadow: var(--app-press);
+}
+
+.app.app-shell-rail .multi-desk-kicker {
+  margin: 0;
+  color: var(--app-muted);
+  font: 400 11px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.app.app-shell-rail .multi-desk-card-title {
+  margin: 6px 0 4px;
+  font: 400 28px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.app.app-shell-rail .multi-desk-card-sub {
+  margin: 0;
+  color: var(--app-muted);
+  font: 400 14px/1.3 'Archivo Narrow', sans-serif;
+}
+
+.app.app-shell-rail .multi-desk-card > .app-btn { margin-top: 12px; }
+
+/* The Liga FdS keeps the blue of its card on the site, and the edição Black its black and gold,
+   in both themes. */
+.app.app-shell-rail .multi-desk-card.is-weekend {
+  border-color: var(--ink);
+  background: #245bb5;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .app.app-shell-rail .multi-desk-card.is-weekend { background: #234f91; }
+
+.app.app-shell-rail .multi-desk-card.is-weekend .multi-desk-kicker { color: #d5e5ff; }
+
+.app.app-shell-rail .multi-desk-card.is-weekend .multi-desk-card-sub { color: rgba(255, 255, 255, 0.86); }
+
+.app.app-shell-rail .multi-desk-card.is-weekend.is-black,
+:root[data-theme='dark'] .app.app-shell-rail .multi-desk-card.is-weekend.is-black {
+  border-color: #000;
+  background: #1a160e;
+  color: #eadfc6;
+}
+
+.app.app-shell-rail .multi-desk-card.is-weekend.is-black .multi-desk-kicker { color: #d4a537; }
+
+.app.app-shell-rail .multi-desk-card.is-weekend.is-black .multi-desk-card-sub { color: rgba(234, 223, 198, 0.82); }
+
+.app.app-shell-rail .multi-desk-insert { margin: 6px 0 0; }
+
+/* ───────────── the band at the end of the page ───────────── */
+
+.app.app-shell-rail .multi-desk-end { margin-top: 36px; }
+
+.app.app-shell-rail .multi-desk-end > .ad-slot { margin-inline: auto; }
+
+/* ───────────── a new room: the competitions as a grid of cards ───────────── */
+
+/* The sheet is portaled out of `.app`, so these rules hang on the class of <html>. Three cards a
+   row in the modal of 620px, with the name and the seats under it (the cards of Jogar). */
+html.app-shell-rail .mpl-comps.is-desk-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp {
+  justify-content: flex-start;
+  min-height: 68px;
+  border-radius: 6px;
+  background: var(--paper-card);
+  padding: 10px 12px 11px;
+  transition: transform 80ms, box-shadow 80ms;
+}
+
+html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp:hover {
+  box-shadow: var(--app-press);
+  transform: translate(-1px, -1px);
+}
+
+html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp.active {
+  background: var(--ink);
+  box-shadow: 3px 3px 0 var(--yellow);
+  color: var(--paper);
+}
+
+html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp-name { font-size: 18px; }
+
+html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp-seats {
+  font: 400 13.5px/1.2 'Archivo Narrow', sans-serif;
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp { transition: none; }
+}

@@ -1,0 +1,284 @@
+{
+  "id": "1993-man-united",
+  "year": 1993,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 1993",
+    "en": "Premier League 1993",
+    "es": "Premier League 1993"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United venceu a Premier League inaugural e encerrou uma espera de 26 anos pelo título inglês, transformado pela contratação de Eric Cantona no meio da temporada.",
+    "en": "United won the inaugural Premier League and ended a 26-year wait for the English title, transformed by the mid-season signing of Eric Cantona.",
+    "es": "El United ganó la Premier League inaugural y puso fin a una espera de 26 años por el título inglés, transformado por la contratación de Eric Cantona a mitad de temporada."
+  },
+  "players": [
+    {
+      "name": "Peter Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Towering Danish giant, arguably the world's best keeper and the team's foundation"
+      }
+    },
+    {
+      "name": "Les Sealey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Denis Irwin",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Immaculate, two-footed full-back and a paragon of consistency"
+      }
+    },
+    {
+      "name": "Paul Parker",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Quick, combative defender excellent at snuffing out wingers"
+      }
+    },
+    {
+      "name": "Steve Bruce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Inspirational, goal-scoring centre-half and on-field leader"
+      }
+    },
+    {
+      "name": "Gary Pallister",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Elegant, dominant defender voted into the team of the year"
+      }
+    },
+    {
+      "name": "Clayton Blackmore",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Welsh utility man offering cover across the back and midfield"
+      }
+    },
+    {
+      "name": "Lee Martin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Ince",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "The Guv'nor, a powerful and dominant force in central midfield"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Veteran captain whose leadership remained priceless in his final great season"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Selfless, versatile Scot who excelled in a deeper midfield role"
+      }
+    },
+    {
+      "name": "Mike Phelan",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrei Kanchelskis",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Flying Ukrainian winger whose searing pace tore defences apart"
+      }
+    },
+    {
+      "name": "Lee Sharpe",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pacey, direct winger and a lively attacking outlet"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Mercurial young winger, again PFA Young Player of the Year and a crowd favourite"
+      }
+    },
+    {
+      "name": "Eric Cantona",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "The mercurial Frenchman whose arrival was the catalyst, the talisman with the upturned collar"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Ferocious Welsh striker who held up play and scored thunderous goals"
+      }
+    },
+    {
+      "name": "Dion Dublin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Strong target man who scored on his debut before injury intervened"
+      }
+    },
+    {
+      "name": "Darren Ferguson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Tidy midfielder, son of the manager, who featured in the title run"
+      }
+    },
+    {
+      "name": "Gary Walsh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicky Butt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Promising academy midfielder on the fringe of the first team"
+      }
+    },
+    {
+      "name": "Russell Beardsmore",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

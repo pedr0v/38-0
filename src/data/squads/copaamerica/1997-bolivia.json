@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1997-bolivia",
+  "year": 1997,
+  "club": "Bolivia",
+  "shortName": "BOL",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1997",
+    "en": "1997 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1997"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1997.",
+    "en": "This team finished second in the 1997 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1997."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#007A33",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Carlos Trucco",
+      "no": "1",
+      "club": "Cruz Azul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Manuel Peña",
+      "no": "2",
+      "club": "Real Valladolid",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Sandy",
+      "no": "3",
+      "club": "Bolívar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Rimba",
+      "no": "4",
+      "club": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Sánchez",
+      "no": "5",
+      "club": "The Strongest",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vladimir Soria",
+      "no": "6",
+      "club": "Bolívar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Castillo",
+      "no": "7",
+      "club": "The Strongest",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Milton Melgar",
+      "no": "8",
+      "club": "Blooming",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Moreno",
+      "no": "9",
+      "club": "D.C. United",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Etcheverry",
+      "no": "10",
+      "club": "D.C. United",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Limberg Gutiérrez",
+      "no": "11",
+      "club": "Blooming",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauricio Soria",
+      "no": "12",
+      "club": "Jorge Wilstermann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Jiguchi",
+      "no": "13",
+      "club": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubén Tufiño",
+      "no": "14",
+      "club": "Blooming",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauro Blanco",
+      "no": "15",
+      "club": "The Strongest",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Cristaldo",
+      "no": "16",
+      "club": "Bolívar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Limberg Méndez",
+      "no": "17",
+      "club": "Guabirá",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milton Coimbra",
+      "no": "18",
+      "club": "Lanús",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iván Castillo",
+      "no": "19",
+      "club": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramiro Castillo",
+      "no": "20",
+      "club": "Bolívar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Erwin Sánchez",
+      "no": "21",
+      "club": "Boavista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio César Baldivieso",
+      "no": "22",
+      "club": "Yokohama Marinos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

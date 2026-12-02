@@ -1,0 +1,364 @@
+{
+  "id": "2009-guarani-b",
+  "year": 2009,
+  "club": "Guarani",
+  "shortName": "GUA",
+  "title": {
+    "pt": "Série B 2009",
+    "en": "Série B 2009",
+    "es": "Série B 2009"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob o comando do lendário Vadão, o Bugre fez sua maior campanha recente e garantiu o acesso à elite como vice-campeão, com Ricardo Xavier brilhando como artilheiro.",
+    "en": "Under the command of the legendary Vadão, Bugre put together its best recent campaign and secured promotion to the top flight as runners-up, with Ricardo Xavier shining as top scorer.",
+    "es": "Bajo el mando del legendario Vadão, el Bugre hizo su mejor campaña reciente y aseguró el ascenso a la élite como subcampeón, con Ricardo Xavier brillando como goleador."
+  },
+  "players": [
+    {
+      "name": "Douglas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro seguro e estável, pilar do acesso de 2009"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Maranhão",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do vice-campeonato"
+      }
+    },
+    {
+      "name": "Bruno Aguiar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da zaga do Bugre na campanha do acesso"
+      }
+    },
+    {
+      "name": "Dão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme do vice de 2009"
+      }
+    },
+    {
+      "name": "Márcio Alemão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do grupo do acesso"
+      }
+    },
+    {
+      "name": "Andrezinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha do Bugre"
+      }
+    },
+    {
+      "name": "Valdir",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de cobertura do elenco de 2009"
+      }
+    },
+    {
+      "name": "Nunes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que segurou o meio-campo"
+      }
+    },
+    {
+      "name": "Cléber Goiano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio do grupo do acesso"
+      }
+    },
+    {
+      "name": "Gláuber",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de chegada na campanha do vice"
+      }
+    },
+    {
+      "name": "Luciano Santos",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do Bugre de 2009"
+      }
+    },
+    {
+      "name": "Rodriguinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador da campanha do acesso"
+      }
+    },
+    {
+      "name": "Valter Minhoca",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de drible, contratação de impacto"
+      }
+    },
+    {
+      "name": "Adriano Gabiru",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano herói do Mundial de 2006 pelo Inter, faro de gol"
+      }
+    },
+    {
+      "name": "Léo Mineiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de variação do elenco do acesso"
+      }
+    },
+    {
+      "name": "Caíque",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem atacante que marcou belos gols na campanha"
+      }
+    },
+    {
+      "name": "Ricardo Xavier",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante artilheiro do acesso com 14 gols"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que começou reserva e virou peça importante"
+      }
+    },
+    {
+      "name": "Nei Paraíba",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade do grupo do vice"
+      }
+    },
+    {
+      "name": "Dário",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área de reposição do elenco"
+      }
+    },
+    {
+      "name": "Carlos César",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do Bugre do acesso de 2009"
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "id": "2009-bayern-munich",
+  "year": 2009,
+  "club": "Bayern Munich",
+  "shortName": "BAY",
+  "title": {
+    "pt": "Vice da Bundesliga 2009",
+    "en": "Bundesliga 2009 runners-up",
+    "es": "Subcampeón de la Bundesliga 2009"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dc052d",
+    "secondary": "#0066b2"
+  },
+  "curiosity": {
+    "pt": "Abril de 2009 desmontou o Bayern de Jürgen Klinsmann: 5 a 1 para o Wolfsburg, 4 a 0 para o Barcelona e, após uma derrota em casa para o Schalke, a demissão do técnico. Jupp Heynckes assumiu como interino e venceu o Stuttgart na última rodada para fechar em segundo, com 67 pontos, dois atrás do Wolfsburg. Luca Toni fez 14 gols na liga e Miroslav Klose foi o artilheiro da temporada, com 20.",
+    "en": "April 2009 undid Jürgen Klinsmann's Bayern: a 5-1 defeat at Wolfsburg, a 4-0 loss at Barcelona and, after a home defeat to Schalke, the coach's dismissal. Caretaker Jupp Heynckes beat Stuttgart on the final day to secure second place on 67 points, two behind champions Wolfsburg. Luca Toni scored 14 league goals and Miroslav Klose led the club with 20 in all competitions.",
+    "es": "Abril de 2009 desarmó al Bayern de Jürgen Klinsmann: 5 a 1 ante el Wolfsburg, 4 a 0 ante el Barcelona y, tras una derrota en casa con el Schalke, el despido del técnico. Jupp Heynckes asumió como interino y venció al Stuttgart en la última jornada para cerrar segundo con 67 puntos, dos menos que el Wolfsburg. Luca Toni marcó 14 goles en la liga y Miroslav Klose fue el goleador de la temporada, con 20."
+  },
+  "players": [
+    {
+      "name": "Michael Rensing",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hans-Jörg Butt",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lúcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Van Buyten",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martín Demichelis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Philipp Lahm",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Massimo Oddo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Lell",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Breno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Franck Ribéry",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hamit Altıntop",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andreas Ottl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mark van Bommel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Sosa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tim Borowski",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bastian Schweinsteiger",
+      "pos": [
+        "PD",
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luca Toni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lukas Podolski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miroslav Klose",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Toni Kroos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

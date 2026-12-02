@@ -1,0 +1,264 @@
+{
+  "id": "2017-seattle-sounders-fc",
+  "year": 2017,
+  "club": "Seattle Sounders FC",
+  "shortName": "SEA",
+  "title": {
+    "pt": "Vice da MLS 2017",
+    "en": "MLS 2017 runners-up",
+    "es": "Subcampeón de la MLS 2017"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#5d9741",
+    "secondary": "#005595"
+  },
+  "curiosity": {
+    "pt": "Campeão no ano anterior, o Seattle Sounders terminou em 2º na Conferência Oeste na primeira temporada completa de Brian Schmetzer. Sem sofrer gols, passou pelo Vancouver Whitecaps com dois gols de Clint Dempsey e pelo Houston Dynamo por 5 a 0 no placar agregado. Na reedição da final de 2016, em Toronto, perdeu por 2 a 0 para o Toronto FC. Dempsey foi o artilheiro do time na liga, com 12 gols.",
+    "en": "Defending champions Seattle Sounders finished second in the Western Conference in Brian Schmetzer's first full season. Without conceding a goal, they got past the Vancouver Whitecaps with two Clint Dempsey goals and the Houston Dynamo 5-0 on aggregate. In a rematch of the 2016 final, in Toronto, they lost 2-0 to Toronto FC. Dempsey was the team's top league scorer with 12 goals.",
+    "es": "Campeón el año anterior, el Seattle Sounders terminó segundo en la Conferencia Oeste en la primera temporada completa de Brian Schmetzer. Sin recibir goles, superó a Vancouver Whitecaps con doblete de Clint Dempsey y al Houston Dynamo por 5 a 0 en el global. En la reedición de la final de 2016, en Toronto, perdió 2 a 0 ante el Toronto FC. Dempsey fue el goleador del equipo en la liga, con 12 tantos."
+  },
+  "players": [
+    {
+      "name": "Tyler Miller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clint Dempsey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brad Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gustav Svensson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nouhou",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Osvaldo Alonso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Roldan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aaron Kovar",
+      "pos": [
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Seyi Adekoya",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jordan Morris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chad Marshall",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tony Alfaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Will Bruin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kelvin Leerdam",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harry Shipp",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordy Delem",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Henry Wingo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefan Frei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lamar Neagle",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Román Torres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joevin Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oniel Fisher",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

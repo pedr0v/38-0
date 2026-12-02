@@ -1,0 +1,216 @@
+{
+  "id": "2013-toluca",
+  "year": 2013,
+  "club": "Toluca",
+  "shortName": "TOL",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2012",
+    "en": "Liga MX Apertura 2012 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2012"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#d50032",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Toluca de Enrique Meza liderou o Apertura 2012 com 34 pontos, os mesmos do Tijuana, e depois eliminou o Guadalajara por 5 a 2 no agregado e o América por 3 a 2. A final ficou com o Tijuana: o Toluca perdeu por 2 a 1 no Estádio Caliente, com gol de Édgar Benítez, e por 2 a 0 no Estádio Nemesio Díez, em 2 de dezembro de 2012, com gols sofridos aos 69 e aos 70 minutos. O Tijuana foi campeão apenas 18 meses depois de subir.",
+    "en": "Enrique Meza's Toluca topped the Apertura 2012 table with 34 points, the same as Tijuana, then knocked out Guadalajara 5-2 on aggregate and América 3-2. The final went Tijuana's way: Toluca lost 2-1 at the Estadio Caliente, where Édgar Benítez scored, and 2-0 at the Estadio Nemesio Díez on 2 December 2012, conceding in the 69th and 70th minutes. Tijuana took the title only 18 months after winning promotion.",
+    "es": "El Toluca de Enrique Meza fue líder del Apertura 2012 con 34 puntos, los mismos que Tijuana, y luego eliminó a Guadalajara por 5 a 2 en el global y a América por 3 a 2. La final fue para Tijuana: Toluca perdió 2 a 1 en el Estadio Caliente, con gol de Édgar Benítez, y 2 a 0 en el Estadio Nemesio Díez el 2 de diciembre de 2012, con goles recibidos a los minutos 69 y 70. Tijuana fue campeón apenas 18 meses después de ascender."
+  },
+  "players": [
+    {
+      "name": "Alfredo Talavera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Novaretti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marvin Cabrera",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Gamboa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wilson Mathías",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Gerardo Rodríguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Édgar Benítez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Cacho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Esquivel",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Acosta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édgar Dueñas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Ríos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Tapia",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Isaác Brizuela",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edy Germán Brambila",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Arturo Paganoni",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Tejada",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "id": "2006-internacional-lib",
+  "year": 2006,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Libertadores 2006",
+    "en": "Libertadores 2006",
+    "es": "Libertadores 2006"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O time de Abel Braga bateu o então campeão mundial São Paulo na decisão e conquistou sua primeira Libertadores, embalando para o Mundial sobre o Barcelona.",
+    "en": "Abel Braga's side beat the then World Champions São Paulo in the decider and won its first Libertadores, building momentum for the World Cup triumph over Barcelona.",
+    "es": "El equipo de Abel Braga venció al entonces Campeón Mundial São Paulo en la definición y conquistó su primera Libertadores, tomando impulso hacia el Mundial sobre el Barcelona."
+  },
+  "players": [
+    {
+      "name": "Clemer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro seguro e líder da campanha da primeira Libertadores colorada"
+      }
+    },
+    {
+      "name": "Renan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem reserva que viraria titular e seleção olímpica em 2008"
+      }
+    },
+    {
+      "name": "Ceará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral incansável, depois campeão na Europa pelo PSG"
+      }
+    },
+    {
+      "name": "Wellington Monteiro",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "soldado tático que entrou nas duas finais"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro raçudo, símbolo de entrega do Beira-Rio"
+      }
+    },
+    {
+      "name": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na final de 2006 e capitão do bi em 2010"
+      }
+    },
+    {
+      "name": "Fabiano Eller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro experiente e firme nas duas decisões contra o São Paulo"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ala-volante de confiança de Abel Braga nas finais"
+      }
+    },
+    {
+      "name": "Rubens Cardoso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de lateral esquerda no elenco campeão"
+      }
+    },
+    {
+      "name": "Edinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante da conquista inédita"
+      }
+    },
+    {
+      "name": "Perdigão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do elenco campeão"
+      }
+    },
+    {
+      "name": "Tinga",
+      "pos": [
+        "MEI",
+        "VOL",
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fez o gol do título no Beira-Rio e virou ídolo colorado"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação titular nas duas finais"
+      }
+    },
+    {
+      "name": "Jorge Wagner",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota poderosa nas bolas paradas da campanha"
+      }
+    },
+    {
+      "name": "Iarley",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "driblador decisivo, ex-herói de Mundial pelo Boca"
+      }
+    },
+    {
+      "name": "Adriano Gabiru",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meses depois faria o gol do Mundial sobre o Barcelona"
+      }
+    },
+    {
+      "name": "Wason Rentería",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante colombiano do banco nas finais"
+      }
+    },
+    {
+      "name": "Fernandão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão eterno, gol e título de melhor jogador da final"
+      }
+    },
+    {
+      "name": "Rafael Sóbis",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dois gols no Morumbi na ida da final, vendido ao Betis em seguida"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição no grupo campeão da América"
+      }
+    },
+    {
+      "name": "Fabián Vargas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "colombiano de chegada no rodízio do meio-campo colorado"
+      }
+    },
+    {
+      "name": "Michel",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nos dois jogos da final contra o São Paulo"
+      }
+    },
+    {
+      "name": "Ediglê",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "saiu do banco na decisão do Beira-Rio"
+      }
+    },
+    {
+      "name": "Luiz Adriano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto da base que meses depois jogaria o Mundial contra o Barcelona"
+      }
+    }
+  ]
+}

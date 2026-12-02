@@ -1,0 +1,264 @@
+{
+  "id": "2017-paris-saint-germain",
+  "year": 2017,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Vice da Ligue 1 2017",
+    "en": "Ligue 1 2017 runners-up",
+    "es": "Subcampeón de la Ligue 1 2017"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Unai Emery, o Paris Saint-Germain terminou a Ligue 1 2016–17 em segundo, com 87 pontos, oito atrás do campeão Monaco. Em compensação, levou as três taças nacionais: Trophée des Champions (4 a 1 no Lyon), Coupe de la Ligue (4 a 1 no Monaco) e Coupe de France (1 a 0 no Angers). Edinson Cavani foi o artilheiro da liga com 35 gols, 49 na temporada.",
+    "en": "Under Unai Emery, Paris Saint-Germain finished the 2016–17 Ligue 1 in second place with 87 points, eight behind champions Monaco. They still swept the domestic cups: the Trophée des Champions (4-1 against Lyon), the Coupe de la Ligue (4-1 against Monaco) and the Coupe de France (1-0 against Angers). Edinson Cavani topped the league scoring chart with 35 goals and scored 49 in all competitions.",
+    "es": "Con Unai Emery en el banco, el Paris Saint-Germain terminó segundo en la Ligue 1 2016–17 con 87 puntos, ocho menos que el campeón Mónaco. Aun así ganó las tres copas nacionales: Trophée des Champions (4 a 1 al Lyon), Coupe de la Ligue (4 a 1 al Mónaco) y Coupe de France (1 a 0 al Angers). Edinson Cavani fue el goleador de la liga con 35 tantos, 49 en la temporada."
+  },
+  "players": [
+    {
+      "name": "Kevin Trapp",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Presnel Kimpembe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Grzegorz Krychowiak",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Verratti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Moura",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Pastore",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonçalo Guedes",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alphonse Areola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Serge Aurier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Layvin Kurzawa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hatem Ben Arfa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julian Draxler",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christopher Nkunku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adrien Rabiot",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jean-Kévin Augustin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

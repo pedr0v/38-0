@@ -1,0 +1,425 @@
+{
+  "id": "2026-qatar",
+  "year": 2026,
+  "club": "Qatar",
+  "shortName": "QAT",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#8A1538",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Catar de Julen Lopetegui somou o primeiro ponto de sua história em Copas no 1 a 1 com a Suíça, empate que veio aos 94 minutos com um gol contra de Miro Muheim. Depois perdeu por 6 a 0 para o Canadá e por 3 a 1 para a Bósnia e Herzegovina, com gol de Hassan Al-Haydos. Terminou em último no grupo e caiu na fase de grupos.",
+    "en": "Julen Lopetegui's Qatar earned the first World Cup point in their history with a 1-1 draw against Switzerland, the equaliser coming in the 94th minute from a Miro Muheim own goal. They then lost 6-0 to Canada and 3-1 to Bosnia and Herzegovina, Hassan Al-Haydos scoring. Qatar finished bottom of the group and went out in the group stage.",
+    "es": "El Catar de Julen Lopetegui sumó el primer punto de su historia en Mundiales con el 1 a 1 ante Suiza, empate que llegó al minuto 94 con un autogol de Miro Muheim. Luego cayó 6 a 0 con Canadá y 3 a 1 con Bosnia y Herzegovina, con gol de Hassan Al-Haydos. Terminó último del grupo y quedó eliminado en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Meshaal Barsham",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro do Al-Sadd, titular nas conquistas asiaticas de 2023.",
+          "en": "Al-Sadd goalkeeper, a starter in the 2023 Asian triumph.",
+          "es": "Portero del Al-Sadd, titular en las conquistas asiáticas de 2023."
+        }
+      }
+    },
+    {
+      "name": "Mahmoud Abunada",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Goleiro do Al-Rayyan, segunda opcao no gol catariano.",
+          "en": "Al-Rayyan goalkeeper, the second option in the Qatari goal.",
+          "es": "Portero del Al-Rayyan, segunda opción en la portería catarí."
+        }
+      }
+    },
+    {
+      "name": "Salah Zakaria",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva, jovem promessa entre as traves.",
+          "en": "Backup goalkeeper, a young prospect between the posts.",
+          "es": "Portero suplente, joven promesa bajo los palos."
+        }
+      }
+    },
+    {
+      "name": "Pedro Miguel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito naturalizado, peca fixa da defesa catariana.",
+          "en": "Naturalised right-back, a fixture in the Qatari defence.",
+          "es": "Lateral derecho naturalizado, pieza fija de la defensa catarí."
+        }
+      }
+    },
+    {
+      "name": "Boualem Khoukhi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro veterano e capitao auxiliar, presente desde a era de ouro.",
+          "en": "Veteran centre-back and vice-captain, present since the golden era.",
+          "es": "Central veterano y capitán auxiliar, presente desde la era dorada."
+        }
+      }
+    },
+    {
+      "name": "Lucas Mendes",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro brasileiro naturalizado do Al-Wakrah, versatil tambem na lateral-esquerda.",
+          "en": "Brazilian-born naturalised centre-back for Al-Wakrah, also versatile at left-back.",
+          "es": "Central brasileño naturalizado del Al-Wakrah, versátil también como lateral izquierdo."
+        }
+      }
+    },
+    {
+      "name": "Issa Laye",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Al-Arabi, opcao fisica para o miolo de defesa.",
+          "en": "Al-Arabi centre-back, a physical option in the heart of defence.",
+          "es": "Central del Al-Arabi, opción física para el eje de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Homam Ahmed",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo de boa subida ao ataque, unico atleta na Europa.",
+          "en": "Left-back with good attacking runs, the squad's only Europe-based player.",
+          "es": "Lateral izquierdo de buena proyección ofensiva, único jugador en Europa."
+        }
+      }
+    },
+    {
+      "name": "Sultan Al-Brake",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral do Al-Duhail, opcao dos dois lados da defesa.",
+          "en": "Al-Duhail full-back, an option on either flank of the defence.",
+          "es": "Lateral del Al-Duhail, opción en ambos costados de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Ayoub Al-Aloui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Al-Gharafa, opcao de reposicao no miolo de defesa.",
+          "en": "Al-Gharafa centre-back, a rotation option in central defence.",
+          "es": "Central del Al-Gharafa, opción de recambio en el eje defensivo."
+        }
+      }
+    },
+    {
+      "name": "Al-Hashmi Al-Hussein",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Defensor do Al-Arabi, versatil entre zaga e meio-campo.",
+          "en": "Al-Arabi defender, versatile between centre-back and midfield.",
+          "es": "Defensor del Al-Arabi, versátil entre central y mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Fathy",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito do Al-Arabi com pegada de marcacao.",
+          "en": "Al-Arabi right-back with a ball-winning edge.",
+          "es": "Lateral derecho del Al-Arabi con mordiente de marca."
+        }
+      }
+    },
+    {
+      "name": "Karim Boudiaf",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de contencao, alicerce do meio-campo catariano.",
+          "en": "Holding defensive midfielder, the bedrock of the Qatari midfield.",
+          "es": "Mediocampista defensivo de contención, cimiento del mediocampo catarí."
+        }
+      }
+    },
+    {
+      "name": "Assim Madibo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de origem sudanesa, motor de recuperacao no meio-campo.",
+          "en": "Defensive midfielder of Sudanese descent, the ball-winning engine in midfield.",
+          "es": "Mediocampista de origen sudanés, motor de recuperación en el medio campo."
+        }
+      }
+    },
+    {
+      "name": "Abdulaziz Hatem",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista de marcacao e saida de bola.",
+          "en": "Midfielder who breaks up play and starts the build-up.",
+          "es": "Mediocampista de marca y salida de balón."
+        }
+      }
+    },
+    {
+      "name": "Jassem Gaber",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Al-Rayyan, dinamico na transicao.",
+          "en": "Al-Rayyan midfielder, dynamic in transition.",
+          "es": "Mediocampista del Al-Rayyan, dinámico en la transición."
+        }
+      }
+    },
+    {
+      "name": "Mohammed Al-Mannai",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia do Al-Shamal, opcao criativa no banco.",
+          "en": "Al-Shamal playmaker, a creative option off the bench.",
+          "es": "Mediapunta del Al-Shamal, opción creativa en el banco."
+        }
+      }
+    },
+    {
+      "name": "Hassan Al-Haydos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e maior idolo recente, lider da campanha asiatica.",
+          "en": "Captain and biggest recent idol, leader of the Asian campaign.",
+          "es": "Capitán y mayor ídolo reciente, líder de la campaña asiática."
+        }
+      }
+    },
+    {
+      "name": "Akram Afif",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Craque do Al-Sadd, artilheiro e MVP da Copa da Asia de 2023.",
+          "en": "Al-Sadd star, top scorer and MVP of the 2023 Asian Cup.",
+          "es": "Estrella del Al-Sadd, goleador y MVP de la Copa Asiática de 2023."
+        }
+      }
+    },
+    {
+      "name": "Edmilson Junior",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta-direita do Al-Duhail, nascido na Belgica e naturalizado catariano.",
+          "en": "Al-Duhail right winger, Belgian-born and naturalised Qatari.",
+          "es": "Extremo derecho del Al-Duhail, nacido en Bélgica y nacionalizado catarí."
+        }
+      }
+    },
+    {
+      "name": "Yusuf Abdurisag",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz que ganhou espaco no setor ofensivo.",
+          "en": "Quick winger who has earned a place in the attack.",
+          "es": "Extremo veloz que se ganó un lugar en el ataque."
+        }
+      }
+    },
+    {
+      "name": "Tahseen Mohammed",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz do Al-Duhail, drible em velocidade pelos lados.",
+          "en": "Quick Al-Duhail winger, beating defenders at pace down the flanks.",
+          "es": "Extremo veloz del Al-Duhail, regate en velocidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Al-Ganehi",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Al-Gharafa, opcao de movimentacao no ataque.",
+          "en": "Al-Gharafa forward, an option for movement up front.",
+          "es": "Atacante del Al-Gharafa, opción de movilidad en ataque."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Alaa",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Al-Rayyan, jovem opcao ofensiva pela esquerda.",
+          "en": "Al-Rayyan forward, a young attacking option down the left.",
+          "es": "Atacante del Al-Rayyan, joven opción ofensiva por la izquierda."
+        }
+      }
+    },
+    {
+      "name": "Almoez Ali",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante recordista de gols pela selecao e artilheiro das eliminatorias.",
+          "en": "Striker who is the national team's record goalscorer and qualifying top scorer.",
+          "es": "Delantero centro máximo goleador de la selección y goleador de la eliminatoria."
+        }
+      }
+    },
+    {
+      "name": "Mohammed Muntari",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante que marcou o primeiro gol do Catar em Copas, em 2022.",
+          "en": "Striker who scored Qatar's first-ever World Cup goal, in 2022.",
+          "es": "Delantero que marcó el primer gol de Catar en Mundiales, en 2022."
+        }
+      }
+    }
+  ]
+}

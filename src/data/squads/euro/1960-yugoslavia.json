@@ -1,0 +1,197 @@
+{
+  "id": "1960-yugoslavia",
+  "year": 1960,
+  "club": "Yugoslavia",
+  "shortName": "YUG",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 1960",
+    "en": "1960 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 1960"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#003893",
+    "secondary": "#C8102E"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 1960. O elenco tinha Milan Galić, um dos artilheiros da edição.",
+    "en": "This team finished as runners-up at the 1960 European Championship. The squad included Milan Galić, one of the edition's top scorers.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 1960. La plantilla incluía a Milan Galić, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Milutin Šoškić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Blagoje Vidinić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tomislav Crnković",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vladimir Durković",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fahrudin Jusufi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Žarko Nikolić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jovan Miladinović",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Željko Perušić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ante Žanetić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Branko Zebec",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milan Galić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Dražan Jerković",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tomislav Knez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bora Kostić",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Željko Matuš",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Muhamed Mujić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dragoslav Šekularac",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

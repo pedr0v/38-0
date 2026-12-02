@@ -1,0 +1,244 @@
+{
+  "id": "2019-lille",
+  "year": 2019,
+  "club": "Lille",
+  "shortName": "LOS",
+  "title": {
+    "pt": "Vice da Ligue 1 2019",
+    "en": "Ligue 1 2019 runners-up",
+    "es": "Subcampeón de la Ligue 1 2019"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#e01e13",
+    "secondary": "#20325f"
+  },
+  "curiosity": {
+    "pt": "Um ano depois de terminar em 17º, o Lille de Christophe Galtier foi o segundo colocado com 75 pontos, 16 atrás do Paris Saint-Germain e três à frente do Lyon. O time sofreu 33 gols, a melhor defesa da liga, e goleou o campeão por 5 a 1 em casa em 14 de abril de 2019. Nicolas Pépé marcou 22 gols no campeonato, marca superada apenas pelos 33 de Kylian Mbappé.",
+    "en": "A year after finishing 17th, Christophe Galtier's Lille came second on 75 points, 16 behind Paris Saint-Germain and three ahead of Lyon. They conceded 33 goals, the fewest in the league, and beat the champions 5-1 at home on 14 April 2019. Nicolas Pépé scored 22 league goals, a total bettered only by Kylian Mbappé's 33.",
+    "es": "Un año después de terminar en el puesto 17, el Lille de Christophe Galtier fue segundo con 75 puntos, 16 menos que el Paris Saint-Germain y tres más que el Lyon. Recibió 33 goles, la cifra más baja de la liga, y goleó 5 a 1 al campeón en casa el 14 de abril de 2019. Nicolas Pépé marcó 22 goles en el campeonato, una marca que solo superó Kylian Mbappé, con 33."
+  },
+  "players": [
+    {
+      "name": "Youssouf Koné",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adama Soumaoro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Fonte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Leão",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Xeka",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Loïc Rémy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rui Fonte",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luiz Araújo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Ikoné",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Bamba",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Maignan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zeki Çelik",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolas Pépé",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Maia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Arton Zekaj",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yves Dabila",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thiago Mendes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Boubakary Soumaré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jérémy Pied",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Reinildo Mandava",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fodé Ballo-Touré",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+/* The label row of a slot with a "remove ads" link: the label on the left, the link on the right.
+   20px below the row keeps the 45px tap area of the link clear of the creative (16px overflow below). */
+.ad-slot .ad-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font: 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ad-slot .ad-slot-head .ad-tag {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
+.ad-remove-link {
+  flex: 0 0 auto;
+  padding: 16px 0;
+  margin: -16px 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.ad-remove-link:hover { color: var(--green-dark); }
+.ad-remove-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+:root[data-theme='dark'] .ad-remove-link { color: var(--green-dark); }

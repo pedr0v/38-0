@@ -1,0 +1,314 @@
+{
+  "id": "2023-borussia-dortmund",
+  "year": 2023,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Vice da Bundesliga 2023",
+    "en": "Bundesliga 2023 runners-up",
+    "es": "Subcampeón de la Bundesliga 2023"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Uma vitória em casa sobre o Mainz, em 27 de maio de 2023, faria do Dortmund de Edin Terzić o campeão, qualquer que fosse o resultado do Bayern. O Mainz abriu 2 a 0, Sébastien Haller perdeu um pênalti e o jogo terminou 2 a 2. Com os dois times em 71 pontos, o título ficou com o Bayern pelo saldo de gols. O Dortmund venceu 22 partidas na liga, uma a mais que o campeão, e Jude Bellingham foi o artilheiro do time na temporada, com 14 gols.",
+    "en": "A home win over Mainz on 27 May 2023 would have made Edin Terzić's Dortmund champions whatever Bayern did. Mainz went 2-0 up, Sébastien Haller missed a penalty and the match ended 2-2. With both teams on 71 points, the title went to Bayern on goal difference. Dortmund won 22 league matches, one more than the champions, and Jude Bellingham was the club's top scorer of the season with 14 goals in all competitions.",
+    "es": "Una victoria en casa sobre el Mainz, el 27 de mayo de 2023, habría hecho campeón al Dortmund de Edin Terzić sin importar el resultado del Bayern. El Mainz se puso 2 a 0, Sébastien Haller falló un penal y el partido terminó 2 a 2. Con los dos equipos en 71 puntos, el título fue para el Bayern por diferencia de goles. El Dortmund ganó 22 partidos de liga, uno más que el campeón, y Jude Bellingham fue su goleador de la temporada, con 14."
+  },
+  "players": [
+    {
+      "name": "Gregor Kobel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nico Schlotterbeck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Salih Özcan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Giovanni Reyna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mahmoud Dahoud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sébastien Haller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Reus",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raphaël Guerreiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julien Duranville",
+      "pos": [
+        "PE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marius Wolf",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Youssoufa Moukoko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julian Brandt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anthony Modeste",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Donyell Malen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jude Bellingham",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Niklas Süle",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julian Ryerson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Karim Adeyemi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felix Passlack",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexander Meyer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tom Rothe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jamie Bynoe-Gittens",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Soumaila Coulibaly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Pašalić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonios Papadopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Justin Njinmah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

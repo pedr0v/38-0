@@ -1,0 +1,360 @@
+{
+  "id": "2010-coritiba-b",
+  "year": 2010,
+  "club": "Coritiba",
+  "shortName": "CFC",
+  "title": {
+    "pt": "Série B 2010",
+    "en": "Série B 2010",
+    "es": "Série B 2010"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0A5F38",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com o melhor ataque da competição (69 gols), o Coxa foi o primeiro a garantir o acesso e levou o título da Série B faltando uma rodada para o fim.",
+    "en": "With the best attack in the competition (69 goals), Coxa was the first to secure promotion and won the Série B title with one matchday to spare.",
+    "es": "Con el mejor ataque de la competición (69 goles), el Coxa fue el primero en asegurar el ascenso y se llevó el título de la Série B a falta de una fecha para el final."
+  },
+  "players": [
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e seguro do título da Série B"
+      }
+    },
+    {
+      "name": "Édson Bastos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro experiente de reserva no elenco campeão"
+      }
+    },
+    {
+      "name": "Fabinho Capixaba",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do acesso"
+      }
+    },
+    {
+      "name": "Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da zaga do Coxa campeão de 2010"
+      }
+    },
+    {
+      "name": "Jeci",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da defesa do título"
+      }
+    },
+    {
+      "name": "Demerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco campeão"
+      }
+    },
+    {
+      "name": "Triguinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular do acesso de 2010"
+      }
+    },
+    {
+      "name": "Luciano Amaral",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de cobertura do grupo campeão"
+      }
+    },
+    {
+      "name": "Jaílton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que blindou o meio-campo"
+      }
+    },
+    {
+      "name": "Leandro Donizete",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de raça, motor do meio-campo do título"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio do elenco campeão"
+      }
+    },
+    {
+      "name": "Pedro Ken",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador e cérebro criativo do título de 2010"
+      }
+    },
+    {
+      "name": "Tcheco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente, regente das jogadas do Coxa"
+      }
+    },
+    {
+      "name": "Marcelinho Paraíba",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de bolas paradas, qualidade no último passe"
+      }
+    },
+    {
+      "name": "Tiago Real",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de variação do elenco campeão"
+      }
+    },
+    {
+      "name": "Geraldo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita revelado na base no ano do acesso"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda de velocidade do grupo campeão"
+      }
+    },
+    {
+      "name": "Marcos Aurélio",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de muita movimentação no ataque do título"
+      }
+    },
+    {
+      "name": "Bill",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante artilheiro do Coxa na campanha do título"
+      }
+    },
+    {
+      "name": "Sandro Mendonça",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área que rodou pelo time campeão"
+      }
+    },
+    {
+      "name": "Thiago Gentil",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do elenco do acesso"
+      }
+    },
+    {
+      "name": "Renatinho",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta jovem do grupo campeão da Série B"
+      }
+    }
+  ]
+}

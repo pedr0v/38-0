@@ -1,0 +1,391 @@
+{
+  "id": "2022-palmeiras",
+  "year": 2022,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Brasileirão 2022",
+    "en": "Brasileirão 2022",
+    "es": "Brasileirão 2022"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Palmeiras de Abel Ferreira foi campeão com folga e antecedência, embalado pela melhor campanha do ano e pela explosão de Endrick aos 16 anos.",
+    "en": "Abel Ferreira's Palmeiras was crowned champion comfortably and ahead of time, driven by the best campaign of the year and the breakout of 16-year-old Endrick.",
+    "es": "El Palmeiras de Abel Ferreira fue campeón con holgura y anticipación, impulsado por la mejor campaña del año y la explosión de Endrick a los 16 años."
+  },
+  "players": [
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro mais confiável do país, foi à Copa do Mundo"
+      }
+    },
+    {
+      "name": "Marcelo Lomba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva experiente do elenco campeão"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano sólido em mais um título da era Abel"
+      }
+    },
+    {
+      "name": "Mayke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio de confiança pela direita"
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão da defesa menos vazada do campeonato"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "formou com Gómez a dupla de zaga mais segura do país"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão de tudo pelo Verdão, peça do rodízio"
+      }
+    },
+    {
+      "name": "Joaquín Piquerez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "uruguaio completo, dono absoluto da lateral esquerda"
+      }
+    },
+    {
+      "name": "Jorge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção do elenco campeão pela esquerda"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "volante completo, vendido ao futebol inglês após o título"
+      }
+    },
+    {
+      "name": "Zé Rafael",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor silencioso do tricampeonato da era Abel"
+      }
+    },
+    {
+      "name": "Gabriel Menino",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatilidade no rodízio do meio campeão"
+      }
+    },
+    {
+      "name": "Raphael Veiga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols e pênaltis na medida em mais um ano decisivo"
+      }
+    },
+    {
+      "name": "Gustavo Scarpa",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 2022, líder de assistências do campeonato"
+      }
+    },
+    {
+      "name": "Bruno Tabata",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço técnico para o segundo semestre do título"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo em mais uma campanha de título nacional"
+      }
+    },
+    {
+      "name": "Rony",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "artilheiro do time no ano e chamado à Seleção"
+      }
+    },
+    {
+      "name": "Endrick",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "estreou aos 16 e decidiu jogos da reta final do título"
+      }
+    },
+    {
+      "name": "José Manuel López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Flaco chegou da Argentina e somou gols na campanha"
+      }
+    },
+    {
+      "name": "Breno Lopes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói de 2020 seguia útil no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Atuesta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante colombiano chegou da MLS para compor o meio"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem com minutos na campanha do título"
+      }
+    },
+    {
+      "name": "Kuscevic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro chileno, opção na defesa do campeão"
+      }
+    },
+    {
+      "name": "Vanderlan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral da base, reserva de Piquerez"
+      }
+    }
+  ]
+}

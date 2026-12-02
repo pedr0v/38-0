@@ -1,0 +1,432 @@
+/* The Multiplayer lobby frame (Direção 1A): the back bar, the four tabs and the card language that
+   the lobby and the league list share. Every colour comes from a theme token. */
+.mpl-frame {
+  --mpl-rule: rgba(var(--ink-rgb), 0.22);
+  --mpl-pitch: var(--green-dark);
+  --mpl-on-pitch: var(--paper);
+  --mpl-on-green: var(--paper);
+  --mpl-on-yellow: var(--ink);
+  --mpl-live: var(--green);
+  --mpl-lock: color-mix(in srgb, var(--yellow) 40%, var(--paper-card));
+  --mpl-promo: var(--yellow);
+  color: var(--ink);
+}
+
+/* In the night edition --ink is cream, so every fill keeps a dark or a cream text on purpose. */
+:root[data-theme='dark'] .mpl-frame {
+  --mpl-pitch: color-mix(in srgb, var(--green) 38%, var(--paper-card));
+  --mpl-on-pitch: var(--ink);
+  --mpl-on-green: var(--ink);
+  --mpl-on-yellow: var(--paper);
+  --mpl-live: var(--green-dark);
+  --mpl-lock: color-mix(in srgb, var(--yellow) 18%, var(--paper-card));
+  --mpl-promo: color-mix(in srgb, var(--yellow) 16%, var(--paper-card));
+}
+
+.mpl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── back bar ── */
+
+.mpl-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 700 13px/1 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px 0 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.mpl-back:hover .mpl-back-word { text-decoration: underline; }
+
+.mpl-crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink-soft);
+}
+
+.mpl-crumb-leaf {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.mpl-bar-note {
+  display: none;
+  margin-left: auto;
+}
+
+/* ── tabs ── */
+
+.mpl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.mpl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 20px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mpl-tab:not(.is-active):hover { background: rgba(var(--ink-rgb), 0.08); }
+
+.mpl-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  cursor: default;
+}
+
+.mpl-tab-short { display: none; }
+
+.mpl-tab-new {
+  padding: 2px 6px;
+  background: var(--red);
+  color: var(--paper-card);
+  font: 700 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── the head of a section ── */
+
+.mpl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 22px 0 20px;
+}
+
+.mpl-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mpl-kicker,
+.mpl-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 14px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-kicker { color: var(--red); }
+.mpl-live { color: var(--mpl-live); }
+
+.mpl-live::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mpl-title {
+  margin: 0;
+  font: 400 72px/0.9 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.mpl-lede {
+  max-width: 400px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* ── shared pieces ── */
+
+.mpl-card {
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.mpl-step {
+  margin: 0;
+  font: 700 13px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 22px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: 400 20px/1.05 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.mpl-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.mpl-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.mpl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mpl-btn.is-green { background: var(--green); color: var(--mpl-on-green); }
+.mpl-btn.is-yellow { background: var(--yellow); color: var(--mpl-on-yellow); }
+.mpl-btn.is-ink { background: var(--ink); color: var(--paper); }
+
+.mpl-btn.is-flat {
+  box-shadow: none;
+  border-width: 2px;
+  background: transparent;
+  font-size: 15px;
+  padding: 6px 12px;
+}
+
+.mpl-btn.is-flat:hover:not(:disabled),
+.mpl-btn.is-flat:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  background: rgba(var(--ink-rgb), 0.08);
+}
+
+.mpl-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 18px/1.1 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mpl-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+:root[data-theme='dark'] .mpl-inline-link { color: var(--green-dark); }
+
+/* One row: a code input and its button. The lobby and the league list both use it. */
+.mpl-code {
+  display: flex;
+  min-width: 0;
+  height: 56px;
+  border: 3px solid var(--ink);
+}
+
+.mpl-code input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 22px/1 'Courier Prime', monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mpl-code input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+
+.mpl-code:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.mpl-code button {
+  flex: none;
+  min-width: 88px;
+  padding: 0 18px;
+  border: 0;
+  font: 400 18px/1 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mpl-code button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* The in-page message line of both screens. */
+.mpl-alert {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 3px solid var(--red);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Below 900px the title and the lede stack, so the title keeps its full width. */
+@media (max-width: 900px) {
+  .mpl-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mpl-lede {
+    max-width: 60ch;
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .mpl-bar { min-height: 48px; }
+
+  .mpl-back {
+    min-width: 44px;
+    font: 400 24px/1 'Anton', sans-serif;
+  }
+
+  .mpl-back-word,
+  .mpl-crumb-sep,
+  .mpl-crumb-leaf { display: none; }
+
+  .mpl-crumbs {
+    color: var(--ink);
+    font: 400 26px/1 'Anton', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  .mpl-bar-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mpl-live);
+    font-size: 12px;
+  }
+
+  .mpl-bar-note::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Keep the ranking directly reachable on phones; the player page is also in the Arena tab. */
+  .mpl-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 4px;
+    border-top: 3px solid var(--ink);
+    border-bottom-width: 3px;
+  }
+
+  .mpl-tab {
+    justify-content: center;
+    gap: 5px;
+    padding: 0 4px;
+    font-size: 16px;
+  }
+
+  .mpl-tab-full { display: none; }
+  .mpl-tab-short { display: inline; }
+  .mpl-tab-profile { display: none; }
+
+  /* The NEW label turns into a red dot, like the mobile design. */
+  .mpl-tab-new {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+  }
+
+  .mpl-head {
+    gap: 8px;
+    padding: 16px 0 14px;
+  }
+
+  .mpl-title { font-size: 44px; }
+
+  .mpl-lede {
+    max-width: none;
+    font-size: 15px;
+  }
+
+  .mpl-card { box-shadow: 4px 4px 0 var(--ink); }
+  .mpl-code { height: 54px; }
+  .mpl-code input { font-size: 18px; letter-spacing: 0.1em; }
+}

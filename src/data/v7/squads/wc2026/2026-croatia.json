@@ -1,0 +1,424 @@
+{
+  "id": "2026-croatia",
+  "year": 2026,
+  "club": "Croatia",
+  "shortName": "CRO",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Vice-campea em 2018 e terceira em 2022, a Croacia chega a Copa 2026 ainda guiada pelo eterno Modric, em busca de mais uma campanha historica.",
+    "en": "Runners-up in 2018 and third in 2022, Croatia arrives at Copa 2026 still led by the eternal Modric, chasing another historic campaign.",
+    "es": "Subcampeona en 2018 y tercera en 2022, Croacia llega a la Copa 2026 aún guiada por el eterno Modric, en busca de otra campaña histórica."
+  },
+  "players": [
+    {
+      "name": "Dominik Livakovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Heroi das disputas de penaltis na Copa de 2022, goleiro confiavel.",
+          "en": "Hero of the penalty shootouts at the 2022 World Cup, a reliable goalkeeper.",
+          "es": "Héroe de las tandas de penaltis en el Mundial de 2022, portero confiable."
+        }
+      }
+    },
+    {
+      "name": "Dominik Kotarski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Copenhague, reserva seguro e em ascensao na selecao croata.",
+          "en": "FC Copenhagen goalkeeper, a steady backup on the rise with Croatia.",
+          "es": "Portero del Copenhague, suplente seguro y en ascenso en la selección croata."
+        }
+      }
+    },
+    {
+      "name": "Josip Stanisic",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral versatil do Bayern, solido na marcacao e no apoio.",
+          "en": "Versatile Bayern full-back, solid in marking and in support.",
+          "es": "Lateral versátil del Bayern, sólido en la marca y en el apoyo."
+        }
+      }
+    },
+    {
+      "name": "Josko Gvardiol",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro moderno do Manchester City, rapido e tecnico, estrela da defesa.",
+          "en": "Modern Manchester City centre-back, fast and technical, the star of the defence.",
+          "es": "Central moderno del Manchester City, rápido y técnico, estrella de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Josip Sutalo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro jovem do Ajax, peca do futuro defensivo croata.",
+          "en": "Young Ajax centre-back, a piece of Croatia's defensive future.",
+          "es": "Central joven del Ajax, pieza del futuro defensivo croata."
+        }
+      }
+    },
+    {
+      "name": "Duje Ćaleta-Car",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro forte e experiente da Real Sociedad, dominante no jogo aereo.",
+          "en": "Strong, experienced Real Sociedad centre-back, dominant in the air.",
+          "es": "Central fuerte y experimentado de la Real Sociedad, dominante en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Marin Pongračić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro alto da Fiorentina, imponente fisicamente na defesa croata.",
+          "en": "Tall Fiorentina centre-back, physically imposing in Croatia's defence.",
+          "es": "Central alto de la Fiorentina, físicamente imponente en la defensa croata."
+        }
+      }
+    },
+    {
+      "name": "Luka Modric",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Bola de Ouro 2018 e maior idolo da Croacia, ainda regendo o meio-campo.",
+          "en": "2018 Ballon d'Or winner and Croatia's greatest idol, still conducting the midfield.",
+          "es": "Balón de Oro 2018 y máximo ídolo de Croacia, aún dirigiendo el mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Mateo Kovacic",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia tecnico do Manchester City, conducao e passe de alto nivel.",
+          "en": "Technical Manchester City midfielder, top-level ball-carrying and passing.",
+          "es": "Centrocampista técnico del Manchester City, conducción y pase de alto nivel."
+        }
+      }
+    },
+    {
+      "name": "Luka Sučić",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista da Real Sociedad, tecnico e com boa chegada ao ataque.",
+          "en": "Real Sociedad midfielder, technical with a good late arrival into attack.",
+          "es": "Mediocampista de la Real Sociedad, técnico y con buena llegada al ataque."
+        }
+      }
+    },
+    {
+      "name": "Petar Sučić",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem volante da Inter de Milao, promessa de equilibrio no meio croata.",
+          "en": "Young Inter Milan defensive midfielder, a promise of balance in Croatia's midfield.",
+          "es": "Joven mediocampista defensivo del Inter de Milán, promesa de equilibrio en el medio croata."
+        }
+      }
+    },
+    {
+      "name": "Mario Pasalic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia chegador da Atalanta, perigoso na area adversaria.",
+          "en": "Late-arriving Atalanta midfielder, dangerous in the opponent's box.",
+          "es": "Centrocampista llegador de la Atalanta, peligroso en el área rival."
+        }
+      }
+    },
+    {
+      "name": "Martin Baturina",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem talento ofensivo, promessa para renovar a meia croata.",
+          "en": "Young attacking talent, a promise to renew Croatia's midfield.",
+          "es": "Joven talento ofensivo, promesa para renovar el mediocampo croata."
+        }
+      }
+    },
+    {
+      "name": "Nikola Vlašić",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-atacante do Torino, criativo e versatil na frente croata.",
+          "en": "Torino attacking midfielder, creative and versatile in Croatia's front line.",
+          "es": "Mediapunta del Torino, creativo y versátil en el frente croata."
+        }
+      }
+    },
+    {
+      "name": "Ivan Perisic",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Veterano decisivo em Copas, forte fisicamente e no jogo aereo.",
+          "en": "Decisive veteran in World Cups, physically strong and in the air.",
+          "es": "Veterano decisivo en Mundiales, fuerte físicamente y en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Andrej Kramaric",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante de movimentacao e faro de gol, referencia ofensiva.",
+          "en": "Forward with movement and a nose for goal, an attacking reference.",
+          "es": "Delantero de movimiento y olfato de gol, referencia ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Ante Budimir",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante goleador do Osasuna, forte de cabeca e oportunista na area.",
+          "en": "Goal-scoring Osasuna striker, strong in the air and an opportunist in the box.",
+          "es": "Delantero centro goleador del Osasuna, fuerte de cabeza y oportunista en el área."
+        }
+      }
+    },
+    {
+      "name": "Petar Musa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante alto do FC Dallas, potente e em boa fase goleadora.",
+          "en": "Tall FC Dallas striker, powerful and in a strong scoring run.",
+          "es": "Delantero centro alto del FC Dallas, potente y en buena racha goleadora."
+        }
+      }
+    },
+    {
+      "name": "Ivor Pandur",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Terceiro goleiro croata, jovem e atento quando chamado.",
+          "en": "Croatia's third-choice keeper, young and alert when called upon.",
+          "es": "Tercer portero croata, joven y atento cuando es requerido."
+        }
+      }
+    },
+    {
+      "name": "Martin Erlić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro experiente do Midtjylland, solido e disciplinado na marcacao.",
+          "en": "Experienced Midtjylland centre-back, solid and disciplined in marking.",
+          "es": "Central experimentado del Midtjylland, sólido y disciplinado en la marca."
+        }
+      }
+    },
+    {
+      "name": "Luka Vušković",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro jovem do Hamburgo, grande promessa da defesa croata.",
+          "en": "Young Hamburg centre-back, a big promise for Croatia's defence.",
+          "es": "Central joven del Hamburgo, gran promesa de la defensa croata."
+        }
+      }
+    },
+    {
+      "name": "Kristijan Jakić",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante versatil do Augsburg, util na contencao e como zagueiro.",
+          "en": "Versatile Augsburg holding player, useful in cover and as a centre-back.",
+          "es": "Mediocampista versátil del Augsburg, útil en la contención y como central."
+        }
+      }
+    },
+    {
+      "name": "Nikola Moro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante do Bologna, marcador combativo e de boa saida de bola.",
+          "en": "Bologna defensive midfielder, a combative marker with good distribution.",
+          "es": "Mediocampista defensivo del Bologna, marcador combativo y de buena salida."
+        }
+      }
+    },
+    {
+      "name": "Toni Fruk",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia ofensivo do Rijeka, criativo e em ascensao na selecao.",
+          "en": "Rijeka attacking midfielder, creative and on the rise with Croatia.",
+          "es": "Mediapunta del Rijeka, creativo y en ascenso en la selección."
+        }
+      }
+    },
+    {
+      "name": "Marco Pašalić",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta veloz do Orlando City, drible e profundidade pelos lados.",
+          "en": "Fast Orlando City winger, dribbling and depth out wide.",
+          "es": "Extremo veloz del Orlando City, regate y profundidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Igor Matanović",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante jovem do Freiburg, movel e perigoso na area adversaria.",
+          "en": "Young Freiburg forward, mobile and dangerous in the opponent's box.",
+          "es": "Delantero joven del Freiburg, móvil y peligroso en el área rival."
+        }
+      }
+    }
+  ]
+}

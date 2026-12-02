@@ -1,0 +1,285 @@
+{
+  "id": "2015-boca-juniors",
+  "year": 2015,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Campeonato Argentino 2015",
+    "en": "Argentine Primera División 2015",
+    "es": "Campeonato Argentino 2015"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003F87",
+    "secondary": "#FFD100"
+  },
+  "curiosity": {
+    "pt": "Em quatro dias de novembro de 2015 o Boca de Rodolfo Arruabarrena ganhou dois títulos: no dia 1º, o 1 a 0 sobre o Tigre garantiu o campeonato com uma rodada de antecedência, e no dia 4 veio a Copa Argentina, com 2 a 0 sobre o Rosario Central. Fechou o torneio de 30 clubes com 64 pontos, três a mais que o San Lorenzo. Carlos Tevez voltou da Juventus em julho, e Jonathan Calleri foi o artilheiro do time no campeonato, com dez gols.",
+    "en": "In four days of November 2015, Rodolfo Arruabarrena's Boca won two trophies: on the 1st a 1-0 win over Tigre secured the league with a round to spare, and on the 4th came the Copa Argentina, 2-0 against Rosario Central. They finished the 30-club tournament on 64 points, three more than San Lorenzo. Carlos Tevez returned from Juventus in July, and Jonathan Calleri was the team's top league scorer with ten goals.",
+    "es": "En cuatro días de noviembre de 2015 el Boca de Rodolfo Arruabarrena ganó dos títulos: el 1º, el 1 a 0 sobre Tigre le dio el campeonato con una fecha de anticipación, y el 4 llegó la Copa Argentina, con un 2 a 0 a Rosario Central. Cerró el torneo de 30 equipos con 64 puntos, tres más que San Lorenzo. Carlos Tevez volvió de la Juventus en julio, y Jonathan Calleri fue el goleador del equipo en el campeonato, con diez goles."
+  },
+  "players": [
+    {
+      "name": "Agustín Orión",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Sara",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Díaz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luciano Fabián Monzón",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gino Peruzzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Tobio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Rolín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leandro Marín",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lisandro Magallán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Gago",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pablo Pérez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Meli",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Colazo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Bravo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrián Cubas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Erbes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Pedro Fuenzalida",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tomás Pochettino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Franco Cristaldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Pavón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Chávez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Calleri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Palacios",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

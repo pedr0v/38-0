@@ -1,0 +1,293 @@
+{
+  "id": "copaamerica-1995-brazil",
+  "year": 1995,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1995",
+    "en": "1995 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1995"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1995.",
+    "en": "This team finished second in the 1995 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1995."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Cláudio Taffarel",
+      "no": "1",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "no": "2",
+      "club": "Kashima Antlers",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aldair",
+      "no": "3",
+      "club": "Roma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "no": "4",
+      "club": "Shimizu S-Pulse",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Sampaio",
+      "no": "5",
+      "club": "Yokohama Flügels",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Carlos",
+      "no": "6",
+      "club": "Palmeiras",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "no": "7",
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dunga",
+      "no": "8",
+      "club": "Júbilo Iwata",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Túlio",
+      "no": "9",
+      "club": "Botafogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juninho Paulista",
+      "no": "10",
+      "club": "São Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zinho",
+      "no": "11",
+      "club": "Yokohama Flügels",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danrlei",
+      "no": "12",
+      "club": "Grêmio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodrigo Chagas",
+      "no": "13",
+      "club": "Vitória",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "André Cruz",
+      "no": "14",
+      "club": "Napoli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Narciso",
+      "no": "15",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro Ávila",
+      "no": "16",
+      "club": "Vasco da Gama",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Beto",
+      "no": "17",
+      "club": "Botafogo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "no": "18",
+      "club": "Kashima Antlers",
+      "pos": [
+        "LE",
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Souza",
+      "no": "19",
+      "club": "Corinthians",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "no": "20",
+      "club": "PSV Eindhoven",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sávio",
+      "no": "21",
+      "club": "Flamengo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dida",
+      "no": "22",
+      "club": "Cruzeiro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

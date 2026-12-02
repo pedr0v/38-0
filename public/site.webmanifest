@@ -1,0 +1,15 @@
+{
+  "name": "38-0 — A Campanha Perfeita do Brasileirão",
+  "short_name": "38-0",
+  "description": "Faça o draft, escale craques de elencos históricos e tente vencer TODAS.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1e7d3",
+  "theme_color": "#19713a",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/favicon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

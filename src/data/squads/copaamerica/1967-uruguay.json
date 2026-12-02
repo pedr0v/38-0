@@ -1,0 +1,276 @@
+{
+  "id": "copaamerica-1967-uruguay",
+  "year": 1967,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 1967",
+    "en": "1967 Copa América champions",
+    "es": "Campeón de la Copa América de 1967"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1967.",
+    "en": "This team won the 1967 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1967."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Jorge Acuña",
+      "no": null,
+      "club": "Sud América",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elgar Baeza",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Ángel Bazzano",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Omar Caetano",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jacinto Callero",
+      "no": null,
+      "club": "Rampla Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Cincunegui",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Forlán",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Abayubá Ibáñez",
+      "no": null,
+      "club": "Defensor Sporting",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Martínez",
+      "no": null,
+      "club": "Fénix",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ladislao Mazurkiewicz",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Montero",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Mugica",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Oyarbide",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Paz",
+      "no": null,
+      "club": "Racing de Montevideo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Domingo Pérez",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Salvá",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubén Techera",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Urrusmendi",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Varela",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Alberto Vera",
+      "no": null,
+      "club": "Fénix",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

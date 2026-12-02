@@ -1,0 +1,390 @@
+{
+  "id": "2009-flamengo",
+  "year": 2009,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Brasileirão 2009",
+    "en": "Brasileirão 2009",
+    "es": "Brasileirão 2009"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#C3281E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Arrancada histórica no returno comandada por Adriano e Petković, com o gol do hexa marcado por Ronaldo Angelim sobre o Grêmio num Maracanã com quase 85 mil pessoas.",
+    "en": "A historic second-half surge led by Adriano and Petković, with the sixth-title goal scored by Ronaldo Angelim against Grêmio at a Maracanã packed with nearly 85,000 people.",
+    "es": "Arrancada histórica en la segunda vuelta comandada por Adriano y Petković, con el gol del hexacampeonato marcado por Ronaldo Angelim ante el Grêmio en un Maracaná con casi 85 mil personas."
+  },
+  "players": [
+    {
+      "name": "Bruno",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "capitão e goleiro titular da campanha do hexa"
+      }
+    },
+    {
+      "name": "Marcelo Lomba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem goleiro do elenco campeão"
+      }
+    },
+    {
+      "name": "Léo Moura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ídolo da lateral rubro-negra por mais de uma década"
+      }
+    },
+    {
+      "name": "Gonzalo Fierro",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "chileno versátil do elenco do hexa"
+      }
+    },
+    {
+      "name": "Ronaldo Angelim",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "autor do gol do hexa contra o Grêmio, eterno na Gávea"
+      }
+    },
+    {
+      "name": "David Braz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro jovem titular na reta final do título"
+      }
+    },
+    {
+      "name": "Álvaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "experiência no rodízio defensivo do hexa"
+      }
+    },
+    {
+      "name": "Juan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral esquerdo da campanha, ex-campeão da América pelo Inter"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "defensor jovem do elenco campeão"
+      }
+    },
+    {
+      "name": "Willians",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cão de guarda do meio-campo na arrancada do hexa"
+      }
+    },
+    {
+      "name": "Airton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de mordida forte do time de Andrade"
+      }
+    },
+    {
+      "name": "Claudio Maldonado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "chileno experiente no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "Kléberson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "renasceu no hexa e voltou à Seleção rumo à Copa de 2010"
+      }
+    },
+    {
+      "name": "Ibson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "voltou do Porto no meio do ano para reforçar a arrancada"
+      }
+    },
+    {
+      "name": "Petković",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "maestro do hexa aos 37 anos, dono das bolas paradas da Gávea"
+      }
+    },
+    {
+      "name": "Toró",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "velocidade pelos lados na campanha do título"
+      }
+    },
+    {
+      "name": "Maxi Biancucchi",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "primo de Messi, útil pelos dois lados do ataque"
+      }
+    },
+    {
+      "name": "Adriano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "o Imperador, artilheiro do hexa com 19 gols na volta por cima da carreira"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante emprestado pelo Schalke, útil na reta final"
+      }
+    },
+    {
+      "name": "Welinton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem zagueiro com muitos jogos na campanha do hexa"
+      }
+    },
+    {
+      "name": "Fábio Luciano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano campeão mundial em 2000 encerrando a carreira na Gávea"
+      }
+    },
+    {
+      "name": "Everton Silva",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "opção da lateral direita no elenco campeão"
+      }
+    },
+    {
+      "name": "Egídio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem lateral antes de brilhar por Cruzeiro e Palmeiras"
+      }
+    },
+    {
+      "name": "Emerson Sheik",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "gols importantes no ano do hexa; em 2010 decidiria o título pelo Flu"
+      }
+    }
+  ]
+}

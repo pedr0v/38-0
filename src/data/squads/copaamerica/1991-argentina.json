@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-1991-argentina",
+  "year": 1991,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1991",
+    "en": "1991 Copa América champions",
+    "es": "Campeón de la Copa América de 1991"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1991.",
+    "en": "This team won the 1991 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1991."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Sergio Goycochea",
+      "no": "1",
+      "club": "Racing Club",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Vázquez",
+      "no": "2",
+      "club": "Ferro Carril Oeste",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Enrique",
+      "no": "3",
+      "club": "River Plate",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Basualdo",
+      "no": "4",
+      "club": "River Plate",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Astrada",
+      "no": "5",
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Ruggeri",
+      "no": "6",
+      "club": "Vélez Sársfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Caniggia",
+      "no": "7",
+      "club": "Atalanta",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dario Franco",
+      "no": "8",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Batistuta",
+      "no": "9",
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Simeone",
+      "no": "10",
+      "club": "Pisa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Latorre",
+      "no": "11",
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Lanari",
+      "no": "12",
+      "club": "Rosario Central",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Gamboa",
+      "no": "13",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Néstor Craviotto",
+      "no": "14",
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Altamirano",
+      "no": "15",
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudio García",
+      "no": "16",
+      "club": "Racing Club",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustavo Zapata",
+      "no": "17",
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramón Medina Bello",
+      "no": "18",
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Mohamed",
+      "no": "19",
+      "club": "Huracán",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Rodríguez",
+      "no": "20",
+      "club": "San Lorenzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Blas Giunta",
+      "no": "21",
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fabián Cancelarich",
+      "no": "22",
+      "club": "Ferro Carril Oeste",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

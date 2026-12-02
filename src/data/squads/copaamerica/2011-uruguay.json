@@ -1,0 +1,302 @@
+{
+  "id": "copaamerica-2011-uruguay",
+  "year": 2011,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 2011",
+    "en": "2011 Copa América champions",
+    "es": "Campeón de la Copa América de 2011"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2011.",
+    "en": "This team won the 2011 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2011."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Fernando Muslera",
+      "no": "1",
+      "club": "Lazio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Lugano",
+      "no": "2",
+      "club": "Fenerbahçe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Godín",
+      "no": "3",
+      "club": "Atlético Madrid",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Coates",
+      "no": "4",
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Walter Gargano",
+      "no": "5",
+      "club": "Napoli",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauricio Victorino",
+      "no": "6",
+      "club": "Cruzeiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Rodríguez",
+      "no": "7",
+      "club": "Porto",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Eguren",
+      "no": "8",
+      "club": "Sporting Gijón",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Suárez",
+      "no": "9",
+      "club": "Liverpool",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Forlán",
+      "no": "10",
+      "club": "Atlético Madrid",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álvaro Pereira",
+      "no": "11",
+      "club": "Porto",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Castillo",
+      "no": "12",
+      "club": "Colo-Colo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Abreu",
+      "no": "13",
+      "club": "Botafogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "no": "14",
+      "club": "Ajax",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Pérez",
+      "no": "15",
+      "club": "Bologna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxi Pereira",
+      "no": "16",
+      "club": "Benfica",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Egidio Arévalo",
+      "no": "17",
+      "club": "Botafogo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abel Hernández",
+      "no": "18",
+      "club": "Palermo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés Scotti",
+      "no": "19",
+      "club": "Colo-Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Álvaro González",
+      "no": "20",
+      "club": "Lazio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "no": "21",
+      "club": "Napoli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martín Cáceres",
+      "no": "22",
+      "club": "Sevilla",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martín Silva",
+      "no": "23",
+      "club": "Defensor Sporting",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

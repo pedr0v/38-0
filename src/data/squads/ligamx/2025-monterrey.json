@@ -1,0 +1,234 @@
+{
+  "id": "2025-monterrey",
+  "year": 2025,
+  "club": "Monterrey",
+  "shortName": "MTY",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2024",
+    "en": "Liga MX Apertura 2024 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2024"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#002d62",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Martín Demichelis assumiu o Monterrey em agosto de 2024, no lugar de Fernando Ortiz, e levou o quinto colocado da fase regular do Apertura 2024, com 31 pontos, até a final. No caminho, o time eliminou o Pumas e o Atlético San Luis, os dois por 6 a 3 no agregado. Na decisão, perdeu a ida para o América por 2 a 1 em Puebla, empatou em 1 a 1 no Estadio BBVA com gol de Johan Rojas aos 85 minutos e viu o rival ganhar o terceiro título seguido.",
+    "en": "Martín Demichelis took over Monterrey in August 2024, replacing Fernando Ortiz, and led the side that finished fifth in the Apertura 2024 regular phase with 31 points to the final. They knocked out Pumas and Atlético San Luis on the way, both 6-3 on aggregate. In the final they lost the first leg 2-1 to América in Puebla, drew 1-1 at the Estadio BBVA with an 85th-minute goal from Johan Rojas and saw them claim a third straight title.",
+    "es": "Martín Demichelis asumió en Monterrey en agosto de 2024, en lugar de Fernando Ortiz, y llevó al quinto de la fase regular del Apertura 2024, con 31 puntos, hasta la final. En el camino el equipo eliminó a Pumas y a Atlético San Luis, ambos por 6 a 3 en el global. En la definición perdió la ida ante América por 2 a 1 en Puebla, empató 1 a 1 en el Estadio BBVA con gol de Johan Rojas al minuto 85 y vio a su rival lograr su tercer título seguido."
+  },
+  "players": [
+    {
+      "name": "Esteban Andrada",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Arteaga",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Guzmán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fidel Ambríz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edson Gutiérrez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Germán Berterame",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óliver Torres",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brandon Vázquez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sergio Canales",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Érick Aguirre",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Héctor Moreno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Johan Rojas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Corona",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordi Cortizo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Vegas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Cárdenas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lucas Ocampos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Rodríguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto de la Rosa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefan Medina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iker Fimbres",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

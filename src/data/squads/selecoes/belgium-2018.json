@@ -1,0 +1,293 @@
+{
+  "id": "belgium-2018",
+  "year": 2018,
+  "club": "Belgium",
+  "shortName": "BEL",
+  "title": {
+    "pt": "Terceiro lugar 2018",
+    "en": "Third Place 2018",
+    "es": "Tercer lugar 2018"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#ED2939",
+    "secondary": "#FDDA24"
+  },
+  "curiosity": {
+    "pt": "O auge da geração dourada: a Bélgica reagiu de uma desvantagem de 2 a 0 contra o Japão com um contra-ataque aos 94 minutos, eliminou o Brasil de Neymar em Kazan e venceu a Inglaterra pelo terceiro lugar — a melhor campanha em Copas do Mundo da história da nação.",
+    "en": "The golden generation's peak: Belgium came from 2-0 down against Japan with a 94th-minute counter, knocked Neymar's Brazil out in Kazan and beat England for third place — the best World Cup finish in the nation's history.",
+    "es": "El punto culminante de la generación dorada: Bélgica remontó un 2-0 en contra ante Japón con un contraataque al minuto 94, eliminó al Brasil de Neymar en Kazán y venció a Inglaterra por el tercer lugar — la mejor campaña en Copas del Mundo de la historia de la nación."
+  },
+  "players": [
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Silver Ball as the tournament's second-best player, captaining Belgium to their best ever World Cup finish."
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Rifled in the finish to Lukaku's length-of-the-field counter, the strike that put Brazil out in Kazan."
+      }
+    },
+    {
+      "name": "Thibaut Courtois",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Golden Glove of the 2018 World Cup: the wall that held off Neymar's Brazil in Kazan."
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Four goals in Russia plus the dummy of the tournament, letting Chadli's 94th-minute winner roll past Japan."
+      }
+    },
+    {
+      "name": "Jan Vertonghen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Headed the improbable looping goal that started the comeback from 2-0 down against Japan."
+      }
+    },
+    {
+      "name": "Toby Alderweireld",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Right-sided pillar of Martínez's back three through every round of the historic campaign."
+      }
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Raced back from injury to anchor the defence in the knockout wins over Brazil and the bronze-medal match."
+      }
+    },
+    {
+      "name": "Axel Witsel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The metronome at the base of midfield, starting every knockout game of the run to third place."
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Marauding wing-back who scored in the third-place win over England; suspension cost him the semi-final against France."
+      }
+    },
+    {
+      "name": "Dries Mertens",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Opened Belgium's tournament with a spectacular dipping volley against Panama."
+      }
+    },
+    {
+      "name": "Marouane Fellaini",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench to head the equaliser against Japan in the great Rostov comeback."
+      }
+    },
+    {
+      "name": "Mousa Dembélé",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Elegant Tottenham midfielder trusted to control the tempo in the rotated group win over England."
+      }
+    },
+    {
+      "name": "Nacer Chadli",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored the 94th-minute winner against Japan, capping one of the great World Cup knockout comebacks."
+      }
+    },
+    {
+      "name": "Yannick Carrasco",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the opening group wins over Panama and Tunisia at left wing-back in Martínez's 3-4-3."
+      }
+    },
+    {
+      "name": "Thomas Vermaelen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veteran Barcelona defender who started the heavily rotated group decider against England."
+      }
+    },
+    {
+      "name": "Michy Batshuayi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Scored in the 5-2 rout of Tunisia as the supersub behind Lukaku."
+      }
+    },
+    {
+      "name": "Dedryck Boyata",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Deputised for the injured Kompany through the group stage and the Japan thriller."
+      }
+    },
+    {
+      "name": "Youri Tielemans",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A 21-year-old prodigy who got his World Cup minutes in the rotated England group game."
+      }
+    },
+    {
+      "name": "Simon Mignolet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Liverpool goalkeeper serving as Courtois's understudy throughout the campaign."
+      }
+    },
+    {
+      "name": "Adnan Januzaj",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Curled in the only goal of the group decider against England to seal a perfect group stage."
+      }
+    },
+    {
+      "name": "Thorgan Hazard",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Eden's younger brother, the Bundesliga winger who rounded out Belgium's attacking options."
+      }
+    },
+    {
+      "name": "Leander Dendoncker",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young Anderlecht utility man who started the rotated England group match."
+      }
+    },
+    {
+      "name": "Koen Casteels",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wolfsburg goalkeeper, third choice behind Courtois and Mignolet."
+      }
+    }
+  ]
+}

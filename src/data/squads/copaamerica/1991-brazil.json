@@ -1,0 +1,292 @@
+{
+  "id": "copaamerica-1991-brazil",
+  "year": 1991,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1991",
+    "en": "1991 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1991"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1991.",
+    "en": "This team finished second in the 1991 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1991."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Cláudio Taffarel",
+      "no": "1",
+      "club": "Parma",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mazinho",
+      "no": "2",
+      "club": "Lecce",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cléber",
+      "no": "3",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Rocha",
+      "no": "4",
+      "club": "São Paulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauro Silva",
+      "no": "5",
+      "club": "Bragantino",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Branco",
+      "no": "6",
+      "club": "Genoa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "no": "7",
+      "club": "Botafogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Valdir",
+      "no": "8",
+      "club": "Atlético Paranaense",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Alberto Bianchezi",
+      "no": "9",
+      "club": "Palmeiras",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neto",
+      "no": "10",
+      "club": "Corinthians",
+      "pos": [
+        "MEI",
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "no": "11",
+      "club": "Bari",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "no": "12",
+      "club": "Santos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cafu",
+      "no": "13",
+      "club": "São Paulo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wilson Gottardo",
+      "no": "14",
+      "club": "Flamengo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Márcio Santos",
+      "no": "15",
+      "club": "Internacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lira",
+      "no": "16",
+      "club": "Goiás",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Márcio",
+      "no": "17",
+      "club": "Corinthians",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raí",
+      "no": "18",
+      "club": "São Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luís Henrique",
+      "no": "19",
+      "club": "Bahia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mazinho Oliveira",
+      "no": "20",
+      "club": "Bragantino",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sílvio",
+      "no": "21",
+      "club": "Bragantino",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "no": "22",
+      "club": "Corinthians",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "id": "2004-arsenal",
+  "year": 2004,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Os Invencíveis 2004",
+    "en": "The Invincibles 2004",
+    "es": "Los Invencibles 2004"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de Arsene Wenger passou toda a temporada de 38 jogos da Premier League invicto, o único time a fazê-lo na era moderna, e esticou a sequência para 49 jogos de liga.",
+    "en": "Arsene Wenger's Arsenal went the entire 38-game Premier League season unbeaten, the only side to do so in the modern era, and stretched the run to 49 league games.",
+    "es": "El Arsenal de Arsene Wenger pasó toda la temporada de 38 partidos de la Premier League invicto, el único equipo en lograrlo en la era moderna, y extendió la racha a 49 partidos de liga."
+  },
+  "players": [
+    {
+      "name": "Jens Lehmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Germany goalkeeper who was the only ever-present, playing all 38 league games unbeaten"
+      }
+    },
+    {
+      "name": "Stuart Taylor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown deputy goalkeeper backing up Jens Lehmann"
+      }
+    },
+    {
+      "name": "Lauren",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "converted Cameroon midfielder who became a rock-solid attacking right-back"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England left-back regarded as one of the finest of his generation"
+      }
+    },
+    {
+      "name": "Sol Campbell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding England centre-half who anchored the unbeaten defence"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "athletic Ivorian converted to centre-back to partner Sol Campbell"
+      }
+    },
+    {
+      "name": "Pascal Cygan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French centre-back providing dependable cover in the back line"
+      }
+    },
+    {
+      "name": "Gael Clichy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage left-back who deputised for Ashley Cole during the season"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering France captain and the driving heartbeat of the Invincibles midfield"
+      }
+    },
+    {
+      "name": "Gilberto Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Brazil World Cup winner known as 'the Invisible Wall' shielding the defence"
+      }
+    },
+    {
+      "name": "Edu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed Brazilian midfielder offering quality depth in the engine room"
+      }
+    },
+    {
+      "name": "Robert Pires",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "France winger whose goals and guile made him one of the league's best"
+      }
+    },
+    {
+      "name": "Freddie Ljungberg",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sweden winger famed for his late runs and decisive goals from the right"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless 'Romford Pele' and the last Englishman of the Wenger revolution"
+      }
+    },
+    {
+      "name": "Jose Antonio Reyes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted Spanish forward who arrived in January and added unpredictability"
+      }
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "sublime Dutch playmaker whose touch and vision orchestrated the attack"
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "France talisman, Premier League top scorer and the unstoppable face of the Invincibles"
+      }
+    },
+    {
+      "name": "Robert van Persie",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Dutch signing learning the trade behind the established stars"
+      }
+    },
+    {
+      "name": "Sylvain Wiltord",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France forward offering pace and finishing off the bench"
+      }
+    },
+    {
+      "name": "Jeremie Aliadiere",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French striker who provided forward cover during the campaign"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced England defender whose ten games kept his unbeaten medal"
+      }
+    },
+    {
+      "name": "Justin Hoyte",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy full-back who featured on the fringes of the unbeaten squad"
+      }
+    }
+  ]
+}

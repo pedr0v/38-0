@@ -1,0 +1,299 @@
+{
+  "id": "2020-england",
+  "year": 2020,
+  "club": "England",
+  "shortName": "ENG",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 2020",
+    "en": "2020 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 2020"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#CF081F"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 2020. O elenco incluía Raheem Sterling, que chegou ao torneio com 61 jogos pela seleção.",
+    "en": "This team finished as runners-up at the 2020 European Championship. The squad included Raheem Sterling, who entered the tournament with 61 international caps.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 2020. La plantilla incluía a Raheem Sterling, que llegó al torneo con 61 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Jordan Pickford",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luke Shaw",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Declan Rice",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harry Maguire",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jack Grealish",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harry Kane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcus Rashford",
+      "pos": [
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kieran Trippier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dean Henderson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aaron Ramsdale",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kalvin Phillips",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tyrone Mings",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Conor Coady",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jadon Sancho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dominic Calvert-Lewin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mason Mount",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Phil Foden",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ben Chilwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ben White",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sam Johnstone",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Reece James",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jude Bellingham",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

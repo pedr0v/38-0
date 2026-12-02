@@ -1,0 +1,224 @@
+{
+  "id": "2005-pumas-unam-sula",
+  "year": 2005,
+  "club": "Pumas UNAM",
+  "shortName": "PUM",
+  "title": {
+    "pt": "Vice da Sul-Americana 2005",
+    "en": "Sudamericana 2005 runners-up",
+    "es": "Subcampeón de la Sudamericana 2005"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#172442",
+    "secondary": "#E9A916"
+  },
+  "curiosity": {
+    "pt": "Miguel España assumiu como interino em novembro de 2005, após a saída de Hugo Sánchez, e levou o Pumas à final da Copa Sul-Americana depois de eliminar The Strongest, Corinthians e Vélez Sarsfield. Foram dois empates por 1 a 1 com o Boca Juniors, com gols de Botero na Cidade do México e de Marioni, artilheiro do torneio com 7 gols, na Bombonera. Nos pênaltis, o goleiro Abbondanzieri converteu a sexta cobrança e o Boca venceu por 4 a 3.",
+    "en": "Miguel España took over as interim coach in November 2005, after Hugo Sánchez stepped down, and led Pumas to the Copa Sudamericana final past The Strongest, Corinthians and Vélez Sarsfield. Both legs against Boca Juniors ended 1-1, with Botero scoring in Mexico City and Marioni, the tournament's top scorer with 7 goals, at La Bombonera. In the shoot-out, goalkeeper Abbondanzieri converted Boca's sixth kick for a 4-3 win.",
+    "es": "Miguel España asumió como interino en noviembre de 2005, tras la salida de Hugo Sánchez, y llevó a Pumas a la final de la Copa Sudamericana después de eliminar a The Strongest, Corinthians y Vélez Sarsfield. Fueron dos empates 1 a 1 con Boca Juniors, con goles de Botero en la Ciudad de México y de Marioni, goleador del torneo con 7 tantos, en la Bombonera. En los penales, el arquero Abbondanzieri convirtió el sexto tiro y Boca ganó 4 a 3."
+  },
+  "players": [
+    {
+      "name": "Sergio Bernal",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Israel Castro",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Joaquín Beltrán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Darío Verón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marco Antonio Palacios",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gonzalo Pineda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gerardo Galindo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Leandro Augusto",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Aílton",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ismael Íñiguez",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Bruno Marioni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Joaquín Botero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Antonio de Nigris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Martín Cardetti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

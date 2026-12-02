@@ -1,0 +1,199 @@
+{
+  "id": "1965-penarol-lib",
+  "year": 1965,
+  "club": "Peñarol",
+  "shortName": "PEN",
+  "title": {
+    "pt": "Vice da Libertadores 1965",
+    "en": "Libertadores 1965 runners-up",
+    "es": "Subcampeón de la Libertadores 1965"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FFD700",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Dirigido por Roque Máspoli, o Peñarol tirou o Santos de Pelé na semifinal: perdeu por 5 a 4 em Santos, venceu por 3 a 2 em Montevidéu e ganhou o desempate em Buenos Aires por 2 a 1. Na final contra o Independiente, caiu por 1 a 0 em Avellaneda, respondeu com um 3 a 1 no Centenario, gols de Gonçalves, Reznik e Rocha, e perdeu o jogo extra em Santiago por 4 a 1.",
+    "en": "Roque Máspoli's Peñarol knocked out Pelé's Santos in the semi-finals: a 5-4 defeat in Santos, a 3-2 win in Montevideo and a 2-1 victory in the play-off in Buenos Aires. In the final against Independiente they lost 1-0 in Avellaneda, hit back with a 3-1 win at the Centenario through Gonçalves, Reznik and Rocha, then went down 4-1 in the deciding match in Santiago.",
+    "es": "Dirigido por Roque Máspoli, Peñarol eliminó al Santos de Pelé en semifinales: cayó 5 a 4 en Santos, ganó 3 a 2 en Montevideo y se llevó el desempate en Buenos Aires por 2 a 1. En la final ante Independiente perdió 1 a 0 en Avellaneda, respondió con un 3 a 1 en el Centenario, con goles de Gonçalves, Reznik y Rocha, y cayó 4 a 1 en el partido definitorio en Santiago."
+  },
+  "players": [
+    {
+      "name": "Ladislao Mazurkiewicz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Pérez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Varela",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pablo Forlán",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Omar Caetano",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Néstor Gonçalves",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ernesto Ledesma",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Joya",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Héctor Silva",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José Sasía",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Reznik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

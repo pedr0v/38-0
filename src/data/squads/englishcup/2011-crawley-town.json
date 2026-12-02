@@ -1,0 +1,240 @@
+{
+  "id": "2011-crawley-town",
+  "year": 2011,
+  "club": "Crawley Town",
+  "shortName": "CRA",
+  "title": {
+    "pt": "Conference Premier 2011",
+    "en": "Conference Premier 2011",
+    "es": "Conference Premier 2011"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E2231A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Crawley quebrou recordes com 105 pontos sob o comando de Steve Evans e chegou à quinta rodada da FA Cup, perdendo por pouco por 1 a 0 no Manchester United.",
+    "en": "Crawley smashed records with 105 points under Steve Evans and reached the FA Cup fifth round, narrowly losing 1-0 at Manchester United.",
+    "es": "El Crawley batió récords con 105 puntos bajo el mando de Steve Evans y alcanzó la quinta ronda de la FA Cup, perdiendo por poco por 1 a 0 ante el Manchester United."
+  },
+  "players": [
+    {
+      "name": "Michel Kuipers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Dutch goalkeeper anchoring the defence"
+      }
+    },
+    {
+      "name": "Kyle McFadzean",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing centre-back who later played in the Championship"
+      }
+    },
+    {
+      "name": "Pablo Mills",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and organiser at the back"
+      }
+    },
+    {
+      "name": "Glenn Wilson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back through the record-breaking run"
+      }
+    },
+    {
+      "name": "Dean Howell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back providing balance"
+      }
+    },
+    {
+      "name": "Sergio Torres",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine midfielder driving the side forward"
+      }
+    },
+    {
+      "name": "Dannie Bulman",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless engine in central midfield"
+      }
+    },
+    {
+      "name": "Matt Tubbs",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "lethal striker and the league's standout marksman"
+      }
+    },
+    {
+      "name": "Richard Brodie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful forward leading the line"
+      }
+    },
+    {
+      "name": "Sam Rents",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile full-back covering both flanks"
+      }
+    },
+    {
+      "name": "Ben Smith",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder adding guile"
+      }
+    },
+    {
+      "name": "Craig McAllister",
+      "pos": [
+        "CA"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "target man and useful rotation option up front"
+      }
+    },
+    {
+      "name": "Scott Neilson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker offering pace off the bench"
+      }
+    },
+    {
+      "name": "Charlie Wassmer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 55,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder backing up the engine room"
+      }
+    }
+  ]
+}

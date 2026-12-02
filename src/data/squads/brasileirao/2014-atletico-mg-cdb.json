@@ -1,0 +1,374 @@
+{
+  "id": "2014-atletico-mg-cdb",
+  "year": 2014,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Copa do Brasil 2014",
+    "en": "Copa do Brasil 2014",
+    "es": "Copa do Brasil 2014"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na primeira final nacional decidida entre dois times da mesma cidade, o Galo bateu o Cruzeiro com gol de Diego Tardelli e levantou a inédita Copa do Brasil.",
+    "en": "In the first national final contested between two teams from the same city, Galo beat Cruzeiro with a goal from Diego Tardelli and lifted their first-ever Copa do Brasil.",
+    "es": "En la primera final nacional disputada entre dos equipos de la misma ciudad, el Galo venció al Cruzeiro con gol de Diego Tardelli y levantó su primera Copa do Brasil."
+  },
+  "players": [
+    {
+      "name": "Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "eleito melhor goleiro da competição, ídolo do Galo"
+      }
+    },
+    {
+      "name": "Giovanni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral direito veloz e seleção brasileira"
+      }
+    },
+    {
+      "name": "Patric",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de rodízio na lateral direita"
+      }
+    },
+    {
+      "name": "Réver",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão e líder da zaga campeã"
+      }
+    },
+    {
+      "name": "Leonardo Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "parceria sólida de zaga, fez gols importantes"
+      }
+    },
+    {
+      "name": "Edcarlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de confiança no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Júnior César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo titular da conquista"
+      }
+    },
+    {
+      "name": "Josué",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência de seleção no meio de marcação"
+      }
+    },
+    {
+      "name": "Leandro Donizete",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante raçudo do título"
+      }
+    },
+    {
+      "name": "Pierre",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação e equilíbrio no rodízio do meio"
+      }
+    },
+    {
+      "name": "Datolo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia argentino de bom passe no elenco"
+      }
+    },
+    {
+      "name": "Ronaldinho Gaúcho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque maior do elenco, mesmo no fim da carreira"
+      }
+    },
+    {
+      "name": "Maicosuel",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criatividade e dribles vindos do banco do Galo"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de infiltração e gols"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de chegada no elenco campeão"
+      }
+    },
+    {
+      "name": "Diego Tardelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "marcou o gol do título e foi o melhor da final"
+      }
+    },
+    {
+      "name": "Jô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "centroavante de referência e goleador da campanha"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Carlos",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta jovem do plantel alvinegro"
+      }
+    },
+    {
+      "name": "Lucas Cândido",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante revelado na base do Galo"
+      }
+    },
+    {
+      "name": "Emerson Conceição",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva da conquista"
+      }
+    },
+    {
+      "name": "Michel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de bom chute no elenco campeão"
+      }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "id": "2014-man-city",
+  "year": 2014,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Premier League 2014",
+    "en": "Premier League 2014",
+    "es": "Premier League 2014"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Manchester City de Manuel Pellegrini conquistou o título de 2014 em sua primeira temporada, marcando 102 gols e superando o Liverpool numa reta final emocionante.",
+    "en": "Manuel Pellegrini's Manchester City won the 2014 title in his first season, scoring 102 goals and edging out Liverpool in a thrilling run-in.",
+    "es": "El Manchester City de Manuel Pellegrini ganó el título de 2014 en su primera temporada, marcando 102 goles y superando al Liverpool en una emocionante recta final."
+  },
+  "players": [
+    {
+      "name": "Joe Hart",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England goalkeeper who recovered his number-one spot after a mid-season dip"
+      }
+    },
+    {
+      "name": "Costel Pantilimon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "towering Romanian goalkeeper who deputised during Hart's difficult spell"
+      }
+    },
+    {
+      "name": "Pablo Zabaleta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fiercely committed Argentine full-back and a fan favourite for his grit"
+      }
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Belgian captain who lifted the title as the defensive leader"
+      }
+    },
+    {
+      "name": "Matija Nastasic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed young Serbian centre-back partnering Kompany at the back"
+      }
+    },
+    {
+      "name": "Martin Demichelis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Argentine defender who provided dependable cover"
+      }
+    },
+    {
+      "name": "Joleon Lescott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable England centre-back in his final season at the club"
+      }
+    },
+    {
+      "name": "Gael Clichy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced France left-back bringing pace and consistency"
+      }
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Serbian left-back with a powerful set-piece delivery"
+      }
+    },
+    {
+      "name": "Micah Richards",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful English defender struggling for minutes amid injuries"
+      }
+    },
+    {
+      "name": "Yaya Toure",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dominant Ivorian who plundered 20 league goals from midfield in a colossal season"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless Brazilian anchor whose energy transformed the midfield balance"
+      }
+    },
+    {
+      "name": "Javi Garcia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish holding midfielder providing depth in the centre"
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "sublime Spanish playmaker pulling the strings as City's creative fulcrum"
+      }
+    },
+    {
+      "name": "Samir Nasri",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted France playmaker enjoying the finest season of his career"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England midfielder providing energy and reliability"
+      }
+    },
+    {
+      "name": "Jesus Navas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lightning-quick Spanish winger stretching defences with his pace"
+      }
+    },
+    {
+      "name": "Sergio Aguero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "lethal Argentine striker whose goals were decisive despite injury setbacks"
+      }
+    },
+    {
+      "name": "Edin Dzeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful Bosnian striker whose crucial late-season goals won the title"
+      }
+    },
+    {
+      "name": "Alvaro Negredo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish target man who started prolifically before fading after the new year"
+      }
+    },
+    {
+      "name": "Stevan Jovetic",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talented Montenegrin forward whose first season was wrecked by injuries"
+      }
+    },
+    {
+      "name": "Jack Rodwell",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English midfielder providing depth in the engine room"
+      }
+    }
+  ]
+}

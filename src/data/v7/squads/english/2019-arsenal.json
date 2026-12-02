@@ -1,0 +1,363 @@
+{
+  "id": "2019-arsenal",
+  "year": 2019,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "UEFA Europa League 2019",
+    "en": "UEFA Europa League 2019",
+    "es": "UEFA Europa League 2019"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Unai Emery, o Arsenal chegou à final da Europa League em Baku, mas foi atropelado por 4 a 1 pelo Chelsea, perdendo a chance de voltar à Champions League.",
+    "en": "In Unai Emery's first season, Arsenal reached the Europa League final in Baku but were swept aside 4-1 by Chelsea, missing out on a Champions League return.",
+    "es": "En la primera temporada de Unai Emery, el Arsenal llegó a la final de la Europa League en Bakú, pero fue arrollado por 4-1 por el Chelsea, perdiendo la oportunidad de volver a la Champions League."
+  },
+  "players": [
+    {
+      "name": "Bernd Leno",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German keeper signed in summer who took the number one shirt"
+      }
+    },
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Legendary keeper who played the European matches in his farewell season"
+      }
+    },
+    {
+      "name": "Hector Bellerin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Quick Spanish right-back whose season was ended by a cruciate injury"
+      }
+    },
+    {
+      "name": "Sokratis Papastathopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rugged Greek defender signed to add steel at the back"
+      }
+    },
+    {
+      "name": "Laurent Koscielny",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran captain returning from injury to lead the defence"
+      }
+    },
+    {
+      "name": "Shkodran Mustafi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Error-prone German defender sharing centre-back duties"
+      }
+    },
+    {
+      "name": "Nacho Monreal",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable Spaniard used at left-back and in a back three"
+      }
+    },
+    {
+      "name": "Sead Kolasinac",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Bosnian wing-back whose runs provided width"
+      }
+    },
+    {
+      "name": "Stephan Lichtsteiner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Swiss full-back providing cover on the right"
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swiss midfielder dictating play with his left-footed range"
+      }
+    },
+    {
+      "name": "Lucas Torreira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Uruguayan whose tackling added bite in his debut season"
+      }
+    },
+    {
+      "name": "Matteo Guendouzi",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Energetic young Frenchman who impressed in his first season"
+      }
+    },
+    {
+      "name": "Mesut Ozil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Creative playmaker whose role diminished under Emery"
+      }
+    },
+    {
+      "name": "Aaron Ramsey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welshman in his final season before a free transfer to Juventus"
+      }
+    },
+    {
+      "name": "Henrikh Mkhitaryan",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Armenian creator who controversially missed the Baku final"
+      }
+    },
+    {
+      "name": "Alex Iwobi",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tricky Nigerian offering dribbling from wide areas"
+      }
+    },
+    {
+      "name": "Pierre-Emerick Aubameyang",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Gabonese marksman who shared the Golden Boot in a prolific season"
+      }
+    },
+    {
+      "name": "Alexandre Lacazette",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Clever French striker forming a potent partnership with Aubameyang"
+      }
+    },
+    {
+      "name": "Mohamed Elneny",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tidy Egyptian providing depth in central midfield"
+      }
+    },
+    {
+      "name": "Ainsley Maitland-Niles",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile academy product covering full-back and midfield"
+      }
+    },
+    {
+      "name": "Carl Jenkinson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Squad full-back providing emergency cover on the right"
+      }
+    },
+    {
+      "name": "Eddie Nketiah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young academy striker handed cup minutes"
+      }
+    }
+  ]
+}

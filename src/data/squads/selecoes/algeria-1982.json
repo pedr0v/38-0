@@ -1,0 +1,185 @@
+{
+  "id": "algeria-1982",
+  "year": 1982,
+  "club": "Algeria",
+  "shortName": "ALG",
+  "title": {
+    "pt": "Venceu a Alemanha Ocidental em 1982",
+    "en": "Beat West Germany 1982",
+    "es": "Venció a Alemania Occidental en 1982"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#006233",
+    "secondary": "#D21034"
+  },
+  "curiosity": {
+    "pt": "Na sua estreia em Copa do Mundo, a Argélia surpreendeu a campeã europeia em exercício, a Alemanha Ocidental, por 2 a 1, mas acabou eliminada quando Alemanha Ocidental e Áustria fizeram o infame 1 a 0 da 'Vergonha de Gijón', que convinha às duas seleções e eliminou os africanos no saldo de gols.",
+    "en": "On their World Cup debut Algeria stunned reigning European champions West Germany 2-1, but were then dumped out when West Germany and Austria played out the infamous 1-0 'Disgrace of Gijon' that suited both teams and eliminated the Africans on goal difference.",
+    "es": "En su debut en la Copa del Mundo, Argelia sorprendió a la vigente campeona europea, Alemania Occidental, por 2-1, pero fue eliminada cuando Alemania Occidental y Austria disputaron el infame 1-0 de la 'Vergüenza de Gijón', que convenía a ambos equipos y eliminó a los africanos por diferencia de goles."
+  },
+  "players": [
+    {
+      "name": "Rabah Madjer",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Opened the scoring in the historic 2-1 win over West Germany, announcing himself five years before his famous backheel for Porto."
+      }
+    },
+    {
+      "name": "Lakhdar Belloumi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Algeria's playmaker who scored the winning goal against West Germany; later named African Footballer of the Year."
+      }
+    },
+    {
+      "name": "Salah Assad",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Dazzling winger who scored twice against Chile and tormented every defence Algeria faced in Spain."
+      }
+    },
+    {
+      "name": "Mehdi Cerbah",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper who kept Algeria in the game against West Germany and stood firm through the controversial group stage."
+      }
+    },
+    {
+      "name": "Ali Fergani",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and cultured midfielder who orchestrated Algeria's play in their landmark first World Cup."
+      }
+    },
+    {
+      "name": "Djamel Zidane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless midfield runner who scored against Chile and held the engine room together against the Europeans."
+      }
+    },
+    {
+      "name": "Tedj Bensaoula",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Centre-forward who netted against Chile and led the line in the famous upset of West Germany."
+      }
+    },
+    {
+      "name": "Chaabane Merzekane",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Marauding right-back whose overlapping runs against West Germany became an iconic image of the upset."
+      }
+    },
+    {
+      "name": "Mahmoud Guendouz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Commanding central defender who organised the back line in the win over the world's best."
+      }
+    },
+    {
+      "name": "Faouzi Mansouri",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Solid full-back who locked down the left flank throughout Algeria's debut campaign."
+      }
+    },
+    {
+      "name": "Nordine Kourichi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "France-based central defender who partnered Guendouz to shackle West Germany's attack."
+      }
+    },
+    {
+      "name": "Abdelmadjid Bourebbou",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile midfielder who provided cover and fresh legs in the Spanish heat."
+      }
+    },
+    {
+      "name": "Ali Bencheikh",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Skilful attacking midfielder used off the bench to add creativity in tight games."
+      }
+    },
+    {
+      "name": "Nasreddine Drid",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Back-up goalkeeper to Cerbah during Algeria's first appearance on football's biggest stage."
+      }
+    }
+  ]
+}

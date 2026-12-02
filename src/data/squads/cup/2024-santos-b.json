@@ -1,0 +1,362 @@
+{
+  "id": "2024-santos-b",
+  "year": 2024,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Série B 2024",
+    "en": "Série B 2024",
+    "es": "Série B 2024"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira temporada na Série B, o Peixe sofreu mais do que esperava, mas com Fábio Carille no comando garantiu o acesso e o retorno imediato à elite no ano mais difícil de sua história.",
+    "en": "In their first season in Série B, the Fish struggled more than expected, but with Fábio Carille in charge they secured promotion and an immediate return to the top flight in the most difficult year of their history.",
+    "es": "En su primera temporada en la Série B, el Peixe sufrió más de lo esperado, pero con Fábio Carille al mando aseguró el ascenso y el regreso inmediato a la élite en el año más difícil de su historia."
+  },
+  "players": [
+    {
+      "name": "Gabriel Brazão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e uma das boas surpresas do acesso"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro experiente, voltou de lesão na campanha do acesso"
+      }
+    },
+    {
+      "name": "JP Chermont",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral cria da Vila que despontou na Série B"
+      }
+    },
+    {
+      "name": "Aderlan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular e experiente do acesso"
+      }
+    },
+    {
+      "name": "Gil",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro veterano e líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Joaquim",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da dupla de defesa na Série B"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil de rodízio na campanha"
+      }
+    },
+    {
+      "name": "Escobar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular do acesso de 2024"
+      }
+    },
+    {
+      "name": "Kevyson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral cria da base, reserva na campanha do acesso"
+      }
+    },
+    {
+      "name": "Diego Pituca",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de qualidade, cérebro do meio-campo do acesso"
+      }
+    },
+    {
+      "name": "João Schmidt",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de marcação do meio-campo santista"
+      }
+    },
+    {
+      "name": "Tomás Rincón",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante venezuelano experiente de rodízio no acesso"
+      }
+    },
+    {
+      "name": "Sandry",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante cria da Vila no grupo do acesso"
+      }
+    },
+    {
+      "name": "Giuliano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente, líder técnico e referência do acesso de 2024"
+      }
+    },
+    {
+      "name": "Otero",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia venezuelano de bola parada na campanha do acesso"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de rodízio no meio-campo santista"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro do acesso e melhor jogador do Santos na Série B"
+      }
+    },
+    {
+      "name": "Willian Bigode",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante experiente de rodízio no acesso"
+      }
+    },
+    {
+      "name": "Julio Furch",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante argentino de área na campanha do acesso"
+      }
+    },
+    {
+      "name": "Wendel Silva",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Hayner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito reserva na campanha do acesso"
+      }
+    },
+    {
+      "name": "Vinícius Balieiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva cria da base santista"
+      }
+    }
+  ]
+}

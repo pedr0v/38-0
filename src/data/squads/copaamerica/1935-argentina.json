@@ -1,0 +1,264 @@
+{
+  "id": "copaamerica-1935-argentina",
+  "year": 1935,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1935",
+    "en": "1935 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1935"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1935.",
+    "en": "This team finished second in the 1935 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1935."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Jorge Alberti",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Arrieta",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Barraza",
+      "no": null,
+      "club": "Chacarita Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Bello",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Campilongo",
+      "no": null,
+      "club": "Platense",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Agustín Cosso",
+      "no": null,
+      "club": "Vélez Sarsfield",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodolfo De Jonge",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio De Mare",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego García",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lorenzo Gilli",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Gualco",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Ángel Lauri",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Herminio Masantonio",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José María Minella",
+      "no": null,
+      "club": "Gimnasia y Esgrima (LP)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Pajoni",
+      "no": null,
+      "club": "Platense",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Sastre",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Sbarra",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arturo Scarcella",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Wilson",
+      "no": null,
+      "club": "Talleres (RE)",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vicente Zito",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

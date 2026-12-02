@@ -1,0 +1,407 @@
+{
+  "id": "2013-cruzeiro",
+  "year": 2013,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Brasileirão 2013",
+    "en": "Brasileirão 2013",
+    "es": "Brasileirão 2013"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#003DA5",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeão com 76 pontos e futebol envolvente comandado por Everton Ribeiro e Ricardo Goulart, garantindo o título com três rodadas de antecedência.",
+    "en": "Champions with 76 points and captivating football led by Everton Ribeiro and Ricardo Goulart, securing the title with three rounds to spare.",
+    "es": "Campeón con 76 puntos y un fútbol envolvente comandado por Everton Ribeiro y Ricardo Goulart, asegurando el título con tres fechas de antelación."
+  },
+  "players": [
+    {
+      "name": "Fábio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo eterno da Toca, segurança da campanha"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato de confiança"
+      }
+    },
+    {
+      "name": "Ceará",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência de PSG nas duas laterais"
+      }
+    },
+    {
+      "name": "Mayke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem da base que ganhou espaço no título"
+      }
+    },
+    {
+      "name": "Dedé",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "contratação galática, muralha e gols de cabeça"
+      }
+    },
+    {
+      "name": "Bruno Rodrigo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro sóbrio de Dedé na melhor defesa"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro raçudo de gols importantes"
+      }
+    },
+    {
+      "name": "Egídio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral ofensivo dono da faixa esquerda"
+      }
+    },
+    {
+      "name": "Nilton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de chegada forte e desarme"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equilíbrio silencioso do meio-campo celeste"
+      }
+    },
+    {
+      "name": "Lucas Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelação de passe limpo, depois vendido ao Real Madrid"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "peça de rotação no setor de marcação"
+      }
+    },
+    {
+      "name": "Tinga",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano líder do vestiário campeão"
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "craque do Brasileirão 2013, dribles curtos que definiram o título"
+      }
+    },
+    {
+      "name": "Ricardo Goulart",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de infiltração e gols decisivos"
+      }
+    },
+    {
+      "name": "Dagoberto",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e experiência pelos lados do ataque"
+      }
+    },
+    {
+      "name": "Élber",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz para mudar o ritmo dos jogos"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante versátil do elenco campeão"
+      }
+    },
+    {
+      "name": "Borges",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área que referenciou o ataque"
+      }
+    },
+    {
+      "name": "Vinícius Araújo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promessa da base com gols no fim dos jogos"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bigode chegou no meio do ano e estreou logo marcando"
+      }
+    },
+    {
+      "name": "Júlio Baptista",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "a Fera chegou no segundo semestre do tricampeonato"
+      }
+    },
+    {
+      "name": "Paulão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva da defesa celeste em 2013"
+      }
+    },
+    {
+      "name": "Leandro Guerreiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano e líder do banco celeste no tri"
+      }
+    },
+    {
+      "name": "Martinuccio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante argentino, opção ofensiva do elenco"
+      }
+    }
+  ]
+}

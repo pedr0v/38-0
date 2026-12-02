@@ -1,0 +1,279 @@
+{
+  "id": "1985-everton",
+  "year": 1985,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "First Division 1985",
+    "en": "First Division 1985",
+    "es": "First Division 1985"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O brilhante Everton de Howard Kendall em 1984-85 disparou na liga e venceu o Rapid Viena para conquistar a Recopa Europeia, o único troféu europeu do clube, em sua melhor temporada de todos os tempos.",
+    "en": "Howard Kendall's brilliant 1984-85 Everton ran away with the league and beat Rapid Vienna to win the European Cup Winners' Cup, the club's only European trophy, in their greatest-ever season.",
+    "es": "El brillante Everton de Howard Kendall en 1984-85 se escapó en la liga y venció al Rapid Viena para conquistar la Recopa de Europa, el único trofeo europeo del club, en su mejor temporada de la historia."
+  },
+  "players": [
+    {
+      "name": "Neville Southall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Footballer of the Year and arguably the best goalkeeper in the world at his peak"
+      }
+    },
+    {
+      "name": "Jim Arnold",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gary Stevens",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Rampaging England right-back, attacking outlet down the flank"
+      }
+    },
+    {
+      "name": "Ian Marshall",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Derek Mountfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalscoring centre-half who weighed in with crucial strikes"
+      }
+    },
+    {
+      "name": "Kevin Ratcliffe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Lightning-quick captain who lifted both major trophies as skipper"
+      }
+    },
+    {
+      "name": "Pat Van Den Hauwe",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tough, uncompromising full-back nicknamed Psycho Pat"
+      }
+    },
+    {
+      "name": "John Bailey",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Peter Reid",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "PFA Player of the Year, the tenacious midfield brain of the side"
+      }
+    },
+    {
+      "name": "Paul Bracewell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Elegant midfield partner to Reid in a near-perfect engine room"
+      }
+    },
+    {
+      "name": "Trevor Steven",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Skilful, intelligent wide man and goal-creator down the right"
+      }
+    },
+    {
+      "name": "Kevin Sheedy",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Cultured left foot with a wand of a free-kick"
+      }
+    },
+    {
+      "name": "Andy Gray",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Fearless, all-action striker who gave the team its cutting edge and spirit"
+      }
+    },
+    {
+      "name": "Graeme Sharp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Powerful target man and the club's leading scorer that season"
+      }
+    },
+    {
+      "name": "Adrian Heath",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Clever support striker whose goals had earlier sparked the revival"
+      }
+    },
+    {
+      "name": "Alan Harper",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Reliable utility man who slotted in seamlessly anywhere needed"
+      }
+    },
+    {
+      "name": "Kevin Richardson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile midfielder who later won the title again with Arsenal"
+      }
+    },
+    {
+      "name": "Terry Curran",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Wilkinson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darren Oldroyd",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Neil Pointon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rob Wakenshaw",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "id": "2022-gremio-b",
+  "year": 2022,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Série B 2022",
+    "en": "Série B 2022",
+    "es": "Série B 2022"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Após o rebaixamento, o Tricolor montou um elenco enxuto e conquistou o vice-campeonato da Série B com 65 pontos, garantindo o retorno imediato à elite em 2023.",
+    "en": "After being relegated, the Tricolor assembled a lean squad and claimed the Série B runners-up spot with 65 points, securing an immediate return to the top flight in 2023.",
+    "es": "Tras el descenso, el Tricolor armó un plantel reducido y conquistó el subcampeonato de la Série B con 65 puntos, asegurando el regreso inmediato a la élite en 2023."
+  },
+  "players": [
+    {
+      "name": "Brenno",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular cria da base no acesso de 2022"
+      }
+    },
+    {
+      "name": "Gabriel Grando",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva também formado em Porto Alegre"
+      }
+    },
+    {
+      "name": "Rodrigo Ferreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do acesso"
+      }
+    },
+    {
+      "name": "Orejuela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral colombiano de rodízio no Tricolor"
+      }
+    },
+    {
+      "name": "Pedro Geromel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e líder da defesa do vice-campeonato"
+      }
+    },
+    {
+      "name": "Kannemann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro argentino, dupla titular no acesso"
+      }
+    },
+    {
+      "name": "Bruno Alves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio na defesa tricolor"
+      }
+    },
+    {
+      "name": "Diogo Barbosa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha do acesso"
+      }
+    },
+    {
+      "name": "Nicolas",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de rodízio com boas assistências na Série B"
+      }
+    },
+    {
+      "name": "Villasanti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante paraguaio, motor do meio-campo do acesso"
+      }
+    },
+    {
+      "name": "Lucas Silva",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de saída de bola no meio-campo tricolor"
+      }
+    },
+    {
+      "name": "Thiago Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva de marcação no acesso"
+      }
+    },
+    {
+      "name": "Bitello",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia cria da base que despontou na Série B"
+      }
+    },
+    {
+      "name": "Lucas Leiva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante experiente que reforçou o acesso tricolor"
+      }
+    },
+    {
+      "name": "Ferreira",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda titular e desequilibrante do acesso"
+      }
+    },
+    {
+      "name": "Campaz",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta colombiano de rodízio no Tricolor"
+      }
+    },
+    {
+      "name": "Biel",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta jovem com cinco assistências na Série B"
+      }
+    },
+    {
+      "name": "Elkeson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante experiente que reforçou o ataque do acesso"
+      }
+    },
+    {
+      "name": "Diego Souza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro e principal referência do ataque do vice-campeonato"
+      }
+    },
+    {
+      "name": "Janderson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva da campanha do acesso"
+      }
+    },
+    {
+      "name": "Léo Chú",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva de velocidade no grupo tricolor"
+      }
+    },
+    {
+      "name": "Gustavo Martins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva cria da base no acesso"
+      }
+    }
+  ]
+}

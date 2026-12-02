@@ -1,0 +1,364 @@
+{
+  "id": "2016-leicester",
+  "year": 2016,
+  "club": "Leicester City",
+  "shortName": "LEI",
+  "title": {
+    "pt": "Premier League 2016",
+    "en": "Premier League 2016",
+    "es": "Premier League 2016"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#003090",
+    "secondary": "#FDBE11"
+  },
+  "curiosity": {
+    "pt": "Cotado como azarão a 5000 por 1 no início da temporada, o Leicester de Claudio Ranieri protagonizou a maior história de zebra da história do esporte ao vencer a Premier League.",
+    "en": "Rated 5000-1 outsiders at the start of the season, Claudio Ranieri's Leicester pulled off the greatest underdog story in sporting history to win the Premier League.",
+    "es": "Considerado un outsider a 5000-1 al inicio de la temporada, el Leicester de Claudio Ranieri protagonizó la mayor historia de cenicienta en la historia del deporte al ganar la Premier League."
+  },
+  "players": [
+    {
+      "name": "Kasper Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Inspirational Danish keeper who made the saves that underpinned the miracle title"
+      }
+    },
+    {
+      "name": "Mark Schwarzer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran Australian keeper and dressing-room presence in the title squad"
+      }
+    },
+    {
+      "name": "Danny Simpson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "No-nonsense right-back who played nearly every minute of the title run"
+      }
+    },
+    {
+      "name": "Robert Huth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Rugged German centre-half whose physicality anchored the back line"
+      }
+    },
+    {
+      "name": "Wes Morgan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Captain who lifted the trophy after marshalling the meanest defence on a budget"
+      }
+    },
+    {
+      "name": "Christian Fuchs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable Austrian left-back and constant outlet down the flank"
+      }
+    },
+    {
+      "name": "Marcin Wasilewski",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tough Polish defender providing experienced cover at the back"
+      }
+    },
+    {
+      "name": "Ritchie De Laet",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Belgian full-back used in defensive rotation"
+      }
+    },
+    {
+      "name": "N'Golo Kante",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless ball-winner who seemed to cover every blade of grass in the title run"
+      }
+    },
+    {
+      "name": "Danny Drinkwater",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured midfielder whose passing range balanced Kante's energy"
+      }
+    },
+    {
+      "name": "Riyad Mahrez",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial Algerian who was crowned PFA Player of the Year for his magical season"
+      }
+    },
+    {
+      "name": "Marc Albrighton",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hard-working winger whose deliveries and stamina were vital on the flank"
+      }
+    },
+    {
+      "name": "Shinji Okazaki",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Selfless Japanese forward whose pressing made Vardy's runs possible"
+      }
+    },
+    {
+      "name": "Jamie Vardy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Non-league reject turned record-breaker who scored in 11 straight games"
+      }
+    },
+    {
+      "name": "Andy King",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Club stalwart who won titles in all three divisions with Leicester"
+      }
+    },
+    {
+      "name": "Daniel Amartey",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "January signing offering midfield and defensive cover"
+      }
+    },
+    {
+      "name": "Gokhan Inler",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Swiss captain who provided depth in midfield"
+      }
+    },
+    {
+      "name": "Demarai Gray",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Exciting young winger signed in January to add pace from the bench"
+      }
+    },
+    {
+      "name": "Jeffrey Schlupp",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Quick, versatile player covering the left side defensively and offensively"
+      }
+    },
+    {
+      "name": "Leonardo Ulloa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine striker whose goals off the bench earned priceless points"
+      }
+    },
+    {
+      "name": "Nathan Dyer",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Loanee winger who scored a memorable winner during the run-in"
+      }
+    },
+    {
+      "name": "Ben Chilwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy left-back on the fringes of the title-winning squad"
+      }
+    }
+  ]
+}

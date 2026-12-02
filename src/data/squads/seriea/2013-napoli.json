@@ -1,0 +1,254 @@
+{
+  "id": "2013-napoli",
+  "year": 2013,
+  "club": "Napoli",
+  "shortName": "NAP",
+  "title": {
+    "pt": "Vice da Serie A 2013",
+    "en": "Serie A 2013 runners-up",
+    "es": "Subcampeón de la Serie A 2013"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#12a0d7",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Edinson Cavani foi o artilheiro da Serie A com 29 gols e chegou a 38 na temporada. O Napoli de Walter Mazzarri terminou em segundo com 78 pontos, nove atrás da Juventus, depois de ter dois pontos descontados em dezembro de 2012, punição anulada em recurso cerca de um mês depois. Nas copas, o time perdeu a Supercopa para a Juventus por 4 a 2 e caiu para o Viktoria Plzeň na Liga Europa.",
+    "en": "Edinson Cavani was Serie A's top scorer with 29 goals and reached 38 in all competitions. Walter Mazzarri's Napoli finished second on 78 points, nine behind Juventus, after a two-point deduction in December 2012 that was overturned on appeal about a month later. In the cups, the team lost the Supercoppa 4-2 to Juventus and went out of the Europa League to Viktoria Plzeň.",
+    "es": "Edinson Cavani fue el goleador de la Serie A con 29 tantos y llegó a 38 en la temporada. El Napoli de Walter Mazzarri terminó segundo con 78 puntos, nueve menos que la Juventus, después de una quita de dos puntos en diciembre de 2012 que fue anulada en apelación cerca de un mes más tarde. En las copas, perdió la Supercopa ante la Juventus por 4 a 2 y quedó fuera de la Europa League ante el Viktoria Plzeň."
+  },
+  "players": [
+    {
+      "name": "Morgan De Sanctis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gianluca Grava",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Donadel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Britos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Salvatore Aronica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrea Dossena",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eduardo Vargas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Maggio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Omar El Kaddouri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hugo Campagnaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giandomenico Mesto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marek Hamšík",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Camilo Zúñiga",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Goran Pandev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Blerim Džemaili",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Federico Fernández",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Rosati",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lorenzo Insigne",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paolo Cannavaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Gamberini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Valon Behrami",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gökhan Inler",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

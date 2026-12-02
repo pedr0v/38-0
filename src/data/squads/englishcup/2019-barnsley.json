@@ -1,0 +1,242 @@
+{
+  "id": "2019-barnsley",
+  "year": 2019,
+  "club": "Barnsley",
+  "shortName": "BAR",
+  "title": {
+    "pt": "League One 2019 (vice)",
+    "en": "League One 2019 (runners-up)",
+    "es": "League One 2019 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E1141B",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Barnsley terminou como vice-campeão atrás do Luton em 2018-19, superando o Sunderland no acesso direto na rodada final da temporada.",
+    "en": "Barnsley finished runners-up to Luton in 2018-19, pipping Sunderland to automatic promotion on the final day of the season.",
+    "es": "El Barnsley terminó como subcampeón por detrás del Luton en 2018-19, superando al Sunderland en el ascenso directo en la última jornada de la temporada."
+  },
+  "players": [
+    {
+      "name": "Adam Davies",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh international keeper and player of the season"
+      }
+    },
+    {
+      "name": "Dimitri Cavare",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic French right-back"
+      }
+    },
+    {
+      "name": "Liam Lindsay",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-half in a mean defence"
+      }
+    },
+    {
+      "name": "Ethan Pinnock",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed defender who later reached the Premier League"
+      }
+    },
+    {
+      "name": "Daniel Pinillos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish left-back providing width"
+      }
+    },
+    {
+      "name": "Alex Mowatt",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed midfielder with an eye for goal"
+      }
+    },
+    {
+      "name": "Kenny Dougall",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious holding midfielder"
+      }
+    },
+    {
+      "name": "Cameron McGeehan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder adding goals"
+      }
+    },
+    {
+      "name": "Mamadou Thiam",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful wide attacker"
+      }
+    },
+    {
+      "name": "Cauley Woodrow",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loan signing whose goals fired the promotion push"
+      }
+    },
+    {
+      "name": "Kieffer Moore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "towering striker and aerial threat"
+      }
+    },
+    {
+      "name": "Jacob Brown",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young forward with pace"
+      }
+    },
+    {
+      "name": "Mike-Steven Bahre",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German attacking midfielder providing flair"
+      }
+    },
+    {
+      "name": "Zeki Fryers",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced full-back cover"
+      }
+    }
+  ]
+}

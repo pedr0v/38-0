@@ -1,0 +1,358 @@
+{
+  "id": "2023-amazonas-c",
+  "year": 2023,
+  "club": "Amazonas",
+  "shortName": "AMA",
+  "title": {
+    "pt": "Série C 2023",
+    "en": "Série C 2023",
+    "es": "Série C 2023"
+  },
+  "titleType": "seriec",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0A3D91",
+    "secondary": "#FFD400"
+  },
+  "curiosity": {
+    "pt": "Fundado em 2019, o Amazonas teve ascensão meteórica e conquistou o acesso à Série B logo em sua estreia na Série C.",
+    "en": "Founded in 2019, Amazonas enjoyed a meteoric rise and earned promotion to the Série B in its very first Série C appearance.",
+    "es": "Fundado en 2019, el Amazonas tuvo un ascenso meteórico y consiguió el ascenso a la Série B en su debut en la Série C."
+  },
+  "players": [
+    {
+      "name": "Edson Mardden",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e segurança da campanha do acesso"
+      }
+    },
+    {
+      "name": "Marcão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco da Onça"
+      }
+    },
+    {
+      "name": "Patric",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha de 2023"
+      }
+    },
+    {
+      "name": "Bruno Mota",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito reserva do acesso"
+      }
+    },
+    {
+      "name": "Maycon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Jackson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da dupla titular em 2023"
+      }
+    },
+    {
+      "name": "Rafael Pernão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco amazonense"
+      }
+    },
+    {
+      "name": "Renan Castro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha do acesso"
+      }
+    },
+    {
+      "name": "Gabriel Lima",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da lateral esquerda da Onça"
+      }
+    },
+    {
+      "name": "PH",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação e equilíbrio do meio-campo"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio do elenco do acesso"
+      }
+    },
+    {
+      "name": "Ítalo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador e cérebro do meio-campo amazonense"
+      }
+    },
+    {
+      "name": "Diego Torres",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia criativo e bola parada da campanha de 2023"
+      }
+    },
+    {
+      "name": "Erick Varão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista reserva do elenco da Onça"
+      }
+    },
+    {
+      "name": "Rafael Tavares",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda de velocidade do acesso"
+      }
+    },
+    {
+      "name": "Erick Souza",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita de rodízio da campanha"
+      }
+    },
+    {
+      "name": "Sassá",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e artilheiro da Série C 2023 com 17 gols"
+      }
+    },
+    {
+      "name": "Igor Bolt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de velocidade e referência ofensiva"
+      }
+    },
+    {
+      "name": "Luan Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área do elenco do acesso"
+      }
+    },
+    {
+      "name": "Kevin",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva da campanha amazonense"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco da Onça-Pintada"
+      }
+    },
+    {
+      "name": "João Pedro",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do banco em 2023"
+      }
+    }
+  ]
+}

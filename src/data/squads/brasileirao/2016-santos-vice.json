@@ -1,0 +1,328 @@
+{
+  "id": "2016-santos-vice",
+  "year": 2016,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Brasileirão 2016",
+    "en": "Brasileirão 2016 Runners-up",
+    "es": "Subcampeón del Brasileirão 2016"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Peixe de Dorival Júnior encantou com Lucas Lima e Gabigol e somou 71 pontos, mas o Palmeiras de Cuca fechou o campeonato com 80 e levou o caneco.",
+    "en": "Dorival Júnior's Peixe dazzled with Lucas Lima and Gabigol and tallied 71 points, but Cuca's Palmeiras finished the championship with 80 and took the trophy.",
+    "es": "El Peixe de Dorival Júnior encantó con Lucas Lima y Gabigol y sumó 71 puntos, pero el Palmeiras de Cuca cerró el campeonato con 80 y se llevó el trofeo."
+  },
+  "players": [
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "São Vanderlei, muralha da Vila na campanha do vice"
+      }
+    },
+    {
+      "name": "Vladimir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva de confiança e cria da Vila Belmiro"
+      }
+    },
+    {
+      "name": "Victor Ferraz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral construtor e capitão da direita santista"
+      }
+    },
+    {
+      "name": "Zeca",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cria da Vila que dominou as duas laterais em 2016"
+      }
+    },
+    {
+      "name": "Gustavo Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "torre da defesa santista no vice de 2016"
+      }
+    },
+    {
+      "name": "Lucas Veríssimo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro raçudo despontando no profissional"
+      }
+    },
+    {
+      "name": "David Braz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência e gols de cabeça na zaga do Peixe"
+      }
+    },
+    {
+      "name": "Fabián Noguera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino do banco na campanha do vice"
+      }
+    },
+    {
+      "name": "Caju",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem lateral da base no elenco de 2016"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão cerebral, recordista de jogos pelo Peixe na era moderna"
+      }
+    },
+    {
+      "name": "Thiago Maia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante moderno que chamou a atenção da Europa em 2016"
+      }
+    },
+    {
+      "name": "Alison",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Coringa da Vila no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "Lucas Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "camisa 10 da Seleção e maestro do vice santista"
+      }
+    },
+    {
+      "name": "Vitor Bueno",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelação de 2016 com gols decisivos na Vila"
+      }
+    },
+    {
+      "name": "Jean Mota",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente útil no elenco de Dorival"
+      }
+    },
+    {
+      "name": "Copete",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "colombiano que chegou no meio do ano e virou xodó com gols"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade no banco santista"
+      }
+    },
+    {
+      "name": "Gabigol",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "artilheiro do Peixe no vice antes da venda à Inter de Milão"
+      }
+    },
+    {
+      "name": "Ricardo Oliveira",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "referência e gols de cabeça na campanha do vice"
+      }
+    },
+    {
+      "name": "Rodrigão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área com gols pontuais em 2016"
+      }
+    }
+  ]
+}

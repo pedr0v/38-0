@@ -1,0 +1,319 @@
+{
+  "id": "2017-monaco",
+  "year": 2017,
+  "club": "Monaco",
+  "shortName": "ASM",
+  "title": {
+    "pt": "Ligue 1 2017",
+    "en": "Ligue 1 2017",
+    "es": "Ligue 1 2017"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#e30613"
+  },
+  "curiosity": {
+    "pt": "O Monaco de Leonardo Jardim fechou a liga com 12 vitórias seguidas, 95 pontos e 107 gols, garantiu o título em 17 de maio de 2017, na 37ª rodada, e impediu o quinto título seguido do Paris Saint-Germain. Foi o oitavo título francês do clube e o primeiro desde 1999–2000. Radamel Falcao marcou 21 gols na liga e 30 na temporada, e o time chegou às semifinais da Champions League, onde foi eliminado pela Juventus.",
+    "en": "Leonardo Jardim's Monaco closed the league with a 12-match winning run, 95 points and 107 goals, clinching the title on 17 May 2017 after 37 matches and denying Paris Saint-Germain a fifth straight crown. It was the club's eighth French title and the first since 1999–2000. Radamel Falcao scored 21 league goals and 30 in all competitions, and Monaco reached the Champions League semi-finals, where Juventus knocked them out.",
+    "es": "El Mónaco de Leonardo Jardim cerró la liga con 12 victorias seguidas, 95 puntos y 107 goles, aseguró el título el 17 de mayo de 2017, en la fecha 37, y le impidió al Paris Saint-Germain ganar su quinto título seguido. Fue el octavo título francés del club y el primero desde 1999–2000. Radamel Falcao marcó 21 goles en la liga y 30 en la temporada, y el equipo llegó a las semifinales de la Champions League, donde lo eliminó la Juventus."
+  },
+  "players": [
+    {
+      "name": "Danijel Subašić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jemerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nabil Dirar",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "João Moutinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Radamel Falcao",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guido Carrillo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tiémoué Bakayoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Morgan De Sanctis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Valère Germain",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Djibril Sidibé",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benjamin Mendy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andrea Raggi",
+      "pos": [
+        "LD",
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kamil Glik",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Boschilia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thomas Lemar",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Seydou Sy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abdou Diallo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kévin N'Doram",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Irvin Cardona",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Almamy Touré",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Loïc Badiashile",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Corentin Jean",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcel Tisserand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ivan Cavaleiro",
+      "pos": [
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adama Traoré",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

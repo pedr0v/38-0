@@ -1,0 +1,362 @@
+{
+  "id": "2025-athletico-pr-b",
+  "year": 2025,
+  "club": "Athletico-PR",
+  "shortName": "CAP",
+  "title": {
+    "pt": "Série B 2025",
+    "en": "Série B 2025",
+    "es": "Série B 2025"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com o melhor ataque da competição, o Furacão passou boa parte da Série B fora do G4, mas reagiu no returno e garantiu o vice-campeonato com 65 pontos e o retorno à elite em 2026.",
+    "en": "With the best attack in the competition, the Hurricane spent much of the Série B outside the top four, but rallied in the second half of the season to secure the runners-up spot with 65 points and a return to the top flight in 2026.",
+    "es": "Con el mejor ataque de la competición, el Huracán pasó buena parte de la Série B fuera del G4, pero reaccionó en la segunda vuelta y aseguró el subcampeonato con 65 puntos y el regreso a la élite en 2026."
+  },
+  "players": [
+    {
+      "name": "Mycael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular cria da base no acesso de 2025"
+      }
+    },
+    {
+      "name": "Santos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro experiente de rodízio na campanha do acesso"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular e apoiador do acesso"
+      }
+    },
+    {
+      "name": "Léo Godoy",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de rodízio na campanha do vice-campeonato"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa do acesso de 2025"
+      }
+    },
+    {
+      "name": "Carlos Terán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro colombiano titular da dupla de defesa"
+      }
+    },
+    {
+      "name": "Belezi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do grupo do acesso"
+      }
+    },
+    {
+      "name": "Esquivel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha do vice"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva no elenco do acesso"
+      }
+    },
+    {
+      "name": "Felipe Borges",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de marcação do meio-campo"
+      }
+    },
+    {
+      "name": "Patrick",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio na campanha do acesso"
+      }
+    },
+    {
+      "name": "Zapelli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia argentino criativo, motor do ataque do acesso"
+      }
+    },
+    {
+      "name": "Falcão",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio no vice-campeonato"
+      }
+    },
+    {
+      "name": "Luiz Fernando",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita titular e desequilibrante do acesso"
+      }
+    },
+    {
+      "name": "Giuliano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente de apoio no grupo do acesso"
+      }
+    },
+    {
+      "name": "Leozinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade de rodízio no Furacão"
+      }
+    },
+    {
+      "name": "Kevin Viveros",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro do clube e principal referência do ataque do acesso"
+      }
+    },
+    {
+      "name": "Alan Kardec",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante experiente de rodízio na Série B"
+      }
+    },
+    {
+      "name": "Isaac",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem de rodízio no melhor ataque da Série B"
+      }
+    },
+    {
+      "name": "Mendoza",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta colombiano de rodízio no ataque do Furacão"
+      }
+    },
+    {
+      "name": "Raul",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva cria da base no acesso"
+      }
+    },
+    {
+      "name": "Léo Pelé",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva da campanha do vice-campeonato"
+      }
+    }
+  ]
+}

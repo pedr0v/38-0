@@ -1,0 +1,332 @@
+{
+  "id": "2019-juventus",
+  "year": 2019,
+  "club": "Juventus",
+  "shortName": "JUV",
+  "title": {
+    "pt": "Serie A 2019",
+    "en": "Serie A 2019",
+    "es": "Serie A 2019"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Cristiano Ronaldo chegou do Real Madrid em julho de 2018 por 100 milhões de euros, a maior contratação de um clube italiano, e fez 21 gols na liga. O time de Massimiliano Allegri garantiu o oitavo título seguido em 20 de abril de 2019, com 2 a 1 sobre a Fiorentina, e somou 90 pontos, 11 a mais que o Napoli. Ronaldo ainda fez o gol da Supercopa contra o Milan, mas o Ajax eliminou o time nas quartas da Champions.",
+    "en": "Cristiano Ronaldo arrived from Real Madrid in July 2018 for €100 million, the highest transfer ever for an Italian club, and scored 21 league goals. Massimiliano Allegri's team sealed an eighth straight title on 20 April 2019 with a 2-1 win over Fiorentina and finished on 90 points, 11 ahead of Napoli. Ronaldo also won the Supercoppa against Milan with the only goal, but Ajax knocked Juventus out in the Champions League quarter-finals.",
+    "es": "Cristiano Ronaldo llegó del Real Madrid en julio de 2018 por 100 millones de euros, el fichaje más caro de un club italiano, e hizo 21 goles en la liga. El equipo de Massimiliano Allegri aseguró el octavo título seguido el 20 de abril de 2019, con un 2 a 1 sobre la Fiorentina, y sumó 90 puntos, 11 más que el Napoli. Ronaldo también hizo el gol de la Supercopa ante el Milan, pero el Ajax eliminó al equipo en cuartos de la Champions."
+  },
+  "players": [
+    {
+      "name": "Wojciech Szczęsny",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlo Pinsoglio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mattia Perin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mattia De Sciglio",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Cáceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrea Barzagli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Bonucci",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "João Cancelo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele Rugani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leonardo Spinazzola",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paolo Gozzi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miralem Pjanić",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sami Khedira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "VOL",
+        "MEI",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manolo Portanova",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matheus Pereira da Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Grigoris Kastanos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hans Nicolussi Caviglia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo Dybala",
+      "pos": [
+        "CA",
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Douglas Costa",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Cuadrado",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mario Mandžukić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Moise Kean",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Federico Bernardeschi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stephy Mavididi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

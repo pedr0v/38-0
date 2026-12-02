@@ -1,0 +1,392 @@
+{
+  "id": "2016-palmeiras",
+  "year": 2016,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Brasileirão 2016",
+    "en": "Brasileirão 2016",
+    "es": "Brasileirão 2016"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Eneacampeonato que encerrou um jejum de 22 anos sem Brasileirão, com Gabriel Jesus brilhando antes de partir para o Manchester City.",
+    "en": "Ninth title that ended a 22-year drought without a Brasileirão, with Gabriel Jesus shining before leaving for Manchester City.",
+    "es": "Noveno título que puso fin a una sequía de 22 años sin Brasileirão, con Gabriel Jesus brillando antes de partir al Manchester City."
+  },
+  "players": [
+    {
+      "name": "Fernando Prass",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo e líder, titular até a lesão no fim do ano"
+      }
+    },
+    {
+      "name": "Jailson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assumiu a meta na reta final e não tomou conhecimento"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante improvisado que virou lateral do título"
+      }
+    },
+    {
+      "name": "Fabiano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva aplicado da lateral direita"
+      }
+    },
+    {
+      "name": "Yerry Mina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "colombiano de impacto imediato e gols de bola parada"
+      }
+    },
+    {
+      "name": "Vitor Hugo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro artilheiro da campanha do ene"
+      }
+    },
+    {
+      "name": "Edu Dracena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gol no jogo do título contra a Chapecoense"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "incansável aos 42 anos, símbolo do eneacampeonato"
+      }
+    },
+    {
+      "name": "Egídio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção experiente para a faixa esquerda"
+      }
+    },
+    {
+      "name": "Tchê Tchê",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelação do ano, motorzinho do meio-campo"
+      }
+    },
+    {
+      "name": "Thiago Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação dura na rotação de Cuca"
+      }
+    },
+    {
+      "name": "Matheus Sales",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base na rotação do meio"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegada, passe e gols na engrenagem do ene"
+      }
+    },
+    {
+      "name": "Cleiton Xavier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo de volta ao clube no ano do título"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão do eneacampeonato, decisivo nas jogadas de velocidade"
+      }
+    },
+    {
+      "name": "Róger Guedes",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem de gols bonitos na campanha"
+      }
+    },
+    {
+      "name": "Erik",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pelos lados na rotação ofensiva"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "craque do Brasileirão 2016, vendido ao City como fenômeno"
+      }
+    },
+    {
+      "name": "Alecsandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de área para os jogos truncados"
+      }
+    },
+    {
+      "name": "Rafael Marques",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols importantes no primeiro semestre do ene"
+      }
+    },
+    {
+      "name": "Arouca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante campeão da América chegou em 2016, freado por lesões"
+      }
+    },
+    {
+      "name": "Lucas Barrios",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante paraguaio chegou no meio do ano do eneacampeonato"
+      }
+    },
+    {
+      "name": "Thiago Martins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro da base, opção na defesa do eneacampeão"
+      }
+    },
+    {
+      "name": "Allione",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia argentino do elenco campeão de 2016"
+      }
+    }
+  ]
+}

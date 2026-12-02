@@ -1,0 +1,222 @@
+{
+  "id": "1971-sao-paulo-vice",
+  "year": 1971,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice do Brasileirão 1971",
+    "en": "Brasileirão 1971 runners-up",
+    "es": "Subcampeón del Brasileirão 1971"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E60000",
+    "secondary": "#1A1A1A"
+  },
+  "curiosity": {
+    "pt": "Comandado por José Poy e com Gérson de maestro, o São Paulo chegou ao quadrangular final do primeiro Brasileirão, mas viu o Atlético-MG de Dadá Maravilha ficar com a taça e ganhou o primeiro vice da história da competição.",
+    "en": "Led by José Poy and with Gérson as the playmaker, São Paulo reached the final group stage of the first Brasileirão, but watched Dadá Maravilha's Atlético-MG lift the trophy and earned the first runners-up spot in the competition's history.",
+    "es": "Dirigido por José Poy y con Gérson como maestro, el São Paulo llegó al cuadrangular final del primer Brasileirão, pero vio al Atlético-MG de Dadá Maravilha quedarse con la copa y obtuvo el primer subcampeonato de la historia de la competición."
+  },
+  "players": [
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Sérgio Valentim, dono do gol tricolor no primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Picasso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Ídolo dos anos 60 no Morumbi, em fim de ciclo no clube"
+      }
+    },
+    {
+      "name": "Waldir Peres",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Jovem recém-chegado que viraria ídolo e goleiro da Seleção na Copa de 1982"
+      }
+    },
+    {
+      "name": "Forlán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Pablo Forlán, lateral da seleção uruguaia e pai de Diego Forlán"
+      }
+    },
+    {
+      "name": "Jurandir",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Samuel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arlindo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Dias",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Zagueiro-craque e ídolo de uma década no Morumbi, nos últimos anos de clube"
+      }
+    },
+    {
+      "name": "Gilberto Sorriso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Lateral que doze anos depois ainda disputaria outra final nacional, pelo Santos"
+      }
+    },
+    {
+      "name": "Teodoro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Jovem do meio-campo que seguiria no clube até o título de 1977"
+      }
+    },
+    {
+      "name": "Paulo Nani",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gérson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "O Canhotinha de Ouro, cérebro do tri de 1970, maestro do tricolor no primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Craque uruguaio, um dos maiores estrangeiros da história do clube"
+      }
+    },
+    {
+      "name": "Terto",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Fez dois gols na goleada sobre o Botafogo na fase final"
+      }
+    },
+    {
+      "name": "Édson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paraná",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Everaldo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Toninho Guerreiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Centroavante artilheiro, ex-Santos de Pelé, referência do ataque de 1971"
+      }
+    }
+  ]
+}

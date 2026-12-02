@@ -1,0 +1,274 @@
+{
+  "id": "2018-monaco",
+  "year": 2018,
+  "club": "Monaco",
+  "shortName": "ASM",
+  "title": {
+    "pt": "Vice da Ligue 1 2018",
+    "en": "Ligue 1 2018 runners-up",
+    "es": "Subcampeón de la Ligue 1 2018"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#e30613"
+  },
+  "curiosity": {
+    "pt": "O campeão de 2016–17, comandado por Leonardo Jardim, terminou em segundo com 80 pontos, 13 atrás do Paris Saint-Germain e dois à frente do Lyon. O título do PSG saiu em 15 de abril de 2018, com uma goleada de 7 a 1 sobre o próprio Monaco, que também perdeu para o rival a final da Copa da Liga, por 3 a 0, e o Trophée des Champions, por 2 a 1. Radamel Falcao marcou 18 gols na liga e 24 na temporada.",
+    "en": "Leonardo Jardim's defending champions finished second on 80 points, 13 behind Paris Saint-Germain and two ahead of Lyon. PSG sealed the title on 15 April 2018 by thrashing Monaco 7-1, having already beaten them 2-1 in the Trophée des Champions and 3-0 in the Coupe de la Ligue final. Radamel Falcao scored 18 league goals and 24 in all competitions, and Monaco went out of the Champions League in the group stage.",
+    "es": "El campeón de 2016–17, dirigido por Leonardo Jardim, terminó segundo con 80 puntos, 13 menos que el Paris Saint-Germain y dos más que el Lyon. El PSG selló el título el 15 de abril de 2018 con una goleada de 7 a 1 al propio Mónaco, al que ya había vencido 2 a 1 en el Trophée des Champions y 3 a 0 en la final de la Copa de la Liga. Radamel Falcao marcó 18 goles en la liga y 24 en la temporada."
+  },
+  "players": [
+    {
+      "name": "Danijel Subašić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jemerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rachid Ghezzal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "João Moutinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radamel Falcao",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stevan Jovetić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Keita Baldé",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adama Diakhaby",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Benaglio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Youri Tielemans",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Djibril Sidibé",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rony Lopes",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julien Serrano",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jordi Mboula",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pietro Pellegri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Raggi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kamil Glik",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Boschilia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thomas Lemar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adama Traoré",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Seydou Sy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kévin N'Doram",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Almamy Touré",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

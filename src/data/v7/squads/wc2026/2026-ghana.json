@@ -1,0 +1,424 @@
+{
+  "id": "2026-ghana",
+  "year": 2026,
+  "club": "Ghana",
+  "shortName": "GHA",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#006B3F",
+    "secondary": "#FCD116"
+  },
+  "curiosity": {
+    "pt": "As Estrelas Negras voltam ao Mundial buscando redenção, lideradas por Mohammed Kudus e uma geração ofensiva criada na Europa.",
+    "en": "The Black Stars return to the World Cup seeking redemption, led by Mohammed Kudus and an attacking generation raised in Europe.",
+    "es": "Las Estrellas Negras vuelven al Mundial buscando redención, lideradas por Mohammed Kudus y una generación ofensiva formada en Europa."
+  },
+  "players": [
+    {
+      "name": "Lawrence Ati-Zigi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular do St. Gallen, reflexos confiáveis.",
+          "en": "Starting goalkeeper for St. Gallen, reliable reflexes.",
+          "es": "Portero titular del St. Gallen, reflejos confiables."
+        }
+      }
+    },
+    {
+      "name": "Benjamin Asare",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Accra Hearts of Oak, revelacao da liga ganesa convocado para o Mundial.",
+          "en": "Accra Hearts of Oak goalkeeper, a domestic-league surprise called up for the World Cup.",
+          "es": "Portero del Accra Hearts of Oak, sorpresa de la liga ghanesa convocado para el Mundial."
+        }
+      }
+    },
+    {
+      "name": "Alidu Seidu",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito versatil do Rennes, marcacao agressiva pelo corredor.",
+          "en": "Versatile right-back from Rennes, aggressive marking down the flank.",
+          "es": "Lateral derecho versatil del Rennes, marca agresiva por el carril."
+        }
+      }
+    },
+    {
+      "name": "Abdul Mumin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro forte do Rayo Vallecano, lideranca na defesa das Estrelas Negras.",
+          "en": "Strong centre-back from Rayo Vallecano, a leader in the Black Stars' defence.",
+          "es": "Central fuerte del Rayo Vallecano, liderazgo en la defensa de las Estrellas Negras."
+        }
+      }
+    },
+    {
+      "name": "Jerome Opoku",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Istanbul Basaksehir, fazendo sua estreia em Copa do Mundo.",
+          "en": "Istanbul Basaksehir centre-back making his World Cup debut.",
+          "es": "Central del Istanbul Basaksehir que debuta en un Mundial."
+        }
+      }
+    },
+    {
+      "name": "Baba Abdul Rahman",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo veterano do PAOK, experiencia em grandes torneios.",
+          "en": "Veteran left-back from PAOK, experienced in major tournaments.",
+          "es": "Lateral izquierdo veterano del PAOK, con experiencia en grandes torneos."
+        }
+      }
+    },
+    {
+      "name": "Gideon Mensah",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo de apoio do Auxerre, titular pelas Estrelas Negras.",
+          "en": "Attacking left-back at Auxerre, a starter for the Black Stars.",
+          "es": "Lateral izquierdo de apoyo del Auxerre, titular con las Estrellas Negras."
+        }
+      }
+    },
+    {
+      "name": "Thomas Partey",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de forca e qualidade, lider do meio-campo ganes.",
+          "en": "A powerful, quality defensive midfielder, leader of the Ghanaian midfield.",
+          "es": "Mediocampista defensivo de fuerza y calidad, lider del mediocampo ghanes."
+        }
+      }
+    },
+    {
+      "name": "Elisha Owusu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante do Auxerre, equilibrio e protecao a defesa ao lado de Partey.",
+          "en": "Auxerre defensive midfielder, balance and defensive cover alongside Partey.",
+          "es": "Mediocampista defensivo del Auxerre, equilibrio y proteccion junto a Partey."
+        }
+      }
+    },
+    {
+      "name": "Caleb Yirenkyi",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Jovem volante do Nordsjaelland, energia e futuro do meio-campo ganes.",
+          "en": "Young midfielder from Nordsjaelland, energy and the future of Ghana's midfield.",
+          "es": "Joven mediocampista del Nordsjaelland, energia y futuro del mediocampo ghanes."
+        }
+      }
+    },
+    {
+      "name": "Augustine Boakye",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia ofensivo do Saint-Etienne, criatividade vinda do banco.",
+          "en": "Attacking midfielder from Saint-Etienne, creativity off the bench.",
+          "es": "Mediapunta del Saint-Etienne, creatividad desde el banco."
+        }
+      }
+    },
+    {
+      "name": "Abdul Fatawu Issahaku",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta-direita driblador do Leicester, um dos talentos ofensivos de Gana.",
+          "en": "Dribbling right winger at Leicester, one of Ghana's attacking talents.",
+          "es": "Extremo derecho regateador del Leicester, uno de los talentos ofensivos de Ghana."
+        }
+      }
+    },
+    {
+      "name": "Antoine Semenyo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta potente do Bournemouth, em grande fase na Premier League.",
+          "en": "Powerful winger from Bournemouth, in great form in the Premier League.",
+          "es": "Extremo potente del Bournemouth, en gran momento en la Premier League."
+        }
+      }
+    },
+    {
+      "name": "Kamaldeen Sulemana",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta canhota explosiva do Atalanta, velocidade pura.",
+          "en": "Explosive left winger from Atalanta, pure speed.",
+          "es": "Extremo zurdo explosivo del Atalanta, velocidad pura."
+        }
+      }
+    },
+    {
+      "name": "Ernest Nuamah",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta jovem do Lyon, opcao de drible e velocidade.",
+          "en": "Young winger from Lyon, a dribbling and pace option.",
+          "es": "Extremo joven del Lyon, opcion de regate y velocidad."
+        }
+      }
+    },
+    {
+      "name": "Iñaki Williams",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante veloz do Athletic Bilbao, optou por representar Gana.",
+          "en": "Fast striker from Athletic Bilbao, chose to represent Ghana.",
+          "es": "Delantero veloz del Athletic Bilbao, opto por representar a Ghana."
+        }
+      }
+    },
+    {
+      "name": "Jordan Ayew",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e veterano artilheiro, experiencia da Premier League.",
+          "en": "Captain and veteran goalscorer, Premier League experience.",
+          "es": "Capitan y veterano goleador, experiencia de la Premier League."
+        }
+      }
+    },
+    {
+      "name": "Joseph Anang",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do St Patrick's Athletic, terceira opcao das Estrelas Negras.",
+          "en": "St Patrick's Athletic goalkeeper, the Black Stars' third choice.",
+          "es": "Portero del St Patrick's Athletic, tercera opcion de las Estrellas Negras."
+        }
+      }
+    },
+    {
+      "name": "Jonas Adjetey",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro jovem do Wolfsburg, forca fisica e bom no jogo aereo.",
+          "en": "Young Wolfsburg centre-back, physically strong and good in the air.",
+          "es": "Central joven del Wolfsburg, fuerte fisicamente y bueno por alto."
+        }
+      }
+    },
+    {
+      "name": "Derrick Luckassen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro experiente do Pafos, campeao cipriota com passagem pela Europa.",
+          "en": "Experienced Pafos centre-back, Cypriot champion with European pedigree.",
+          "es": "Central experimentado del Pafos, campeon chipriota con paso por Europa."
+        }
+      }
+    },
+    {
+      "name": "Kojo Peprah Oppong",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro jovem do Nice, estreante na selecao principal de Gana.",
+          "en": "Young Nice centre-back, a newcomer to the senior Ghana side.",
+          "es": "Central joven del Nice, debutante en la seleccion absoluta de Ghana."
+        }
+      }
+    },
+    {
+      "name": "Marvin Senaya",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-direito do Auxerre, versatilidade defensiva pela direita.",
+          "en": "Auxerre right-back, defensive versatility down the right.",
+          "es": "Lateral derecho del Auxerre, versatilidad defensiva por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Kwasi Sibo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Real Oviedo, recuperacao de bola e marcacao no meio.",
+          "en": "Real Oviedo defensive midfielder, ball-winning and midfield cover.",
+          "es": "Mediocampista defensivo del Real Oviedo, recuperacion y marca en el medio."
+        }
+      }
+    },
+    {
+      "name": "Christopher Bonsu Baah",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz do Al Qadsiah, drible e profundidade pelos lados.",
+          "en": "Fast Al Qadsiah winger, dribbling and depth on the flanks.",
+          "es": "Extremo veloz del Al Qadsiah, regate y profundidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Brandon Thomas-Asante",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante do Coventry City, presenca de area e poder fisico.",
+          "en": "Coventry City centre-forward, box presence and physical power.",
+          "es": "Delantero centro del Coventry City, presencia en area y poder fisico."
+        }
+      }
+    },
+    {
+      "name": "Prince Kwabena Adu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Viktoria Plzen, faro de gol como opcao no banco.",
+          "en": "Viktoria Plzen striker, a goal poacher option off the bench.",
+          "es": "Delantero del Viktoria Plzen, olfato de gol como opcion del banco."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "2020-seattle-sounders-fc",
+  "year": 2020,
+  "club": "Seattle Sounders FC",
+  "shortName": "SEA",
+  "title": {
+    "pt": "Vice da MLS 2020",
+    "en": "MLS 2020 runners-up",
+    "es": "Subcampeón de la MLS 2020"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#5d9741",
+    "secondary": "#005595"
+  },
+  "curiosity": {
+    "pt": "Campeão em 2019, o Seattle Sounders de Brian Schmetzer foi segundo do Oeste com 39 pontos na temporada encurtada pela pandemia e voltou à final depois de bater Los Angeles FC por 3 a 1, FC Dallas por 1 a 0 e Minnesota United por 3 a 2, sempre em casa. A decisão, diante de apenas 1.500 pessoas no Mapfre Stadium, foi do Columbus Crew: 3 a 0, com dois gols de Lucas Zelarayán e um de Etienne. Raúl Ruidíaz foi o artilheiro do time com 12 na liga.",
+    "en": "Champions in 2019, Brian Schmetzer's Seattle Sounders finished second in the West with 39 points in the pandemic-shortened season and returned to the final by beating Los Angeles FC 3-1, FC Dallas 1-0 and Minnesota United 3-2, all at home. The final, played before just 1,500 people at Mapfre Stadium, went to the Columbus Crew: 3-0, with two goals from Lucas Zelarayán and one from Etienne. Raúl Ruidíaz led the team with 12 league goals.",
+    "es": "Campeón en 2019, el Seattle Sounders de Brian Schmetzer fue segundo del Oeste con 39 puntos en la temporada recortada por la pandemia y volvió a la final tras vencer 3 a 1 a Los Angeles FC, 1 a 0 al FC Dallas y 3 a 2 al Minnesota United, siempre en casa. La final, ante apenas 1.500 personas en el Mapfre Stadium, fue del Columbus Crew: 3 a 0, con dos goles de Lucas Zelarayán y uno de Etienne. Raúl Ruidíaz fue el goleador del equipo con 12."
+  },
+  "players": [
+    {
+      "name": "Brad Smith",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Xavier Arreaga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gustav Svensson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nouhou Tolo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Roldan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordy Delem",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Raúl Ruidíaz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Ibarra",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordan Morris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Roldán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Will Bruin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kelvin Leerdam",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harry Shipp",
+      "pos": [
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefan Frei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shane O'Neill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yeimar Gómez Andrade",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Román Torres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joevin Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Shandon Hopeau",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ethan Dobbelaere",
+      "pos": [
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Handwalla Bwana",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danny Leyva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josh Atencio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jimmy Medranda",
+      "pos": [
+        "LE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Justin Dhillon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+/* The app header (Direção 1A): logo, tagline or breadcrumb, member offer, account and menu. */
+.site-header {
+  --site-shadow: var(--ink);
+  --site-on-yellow: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 6px 0 12px;
+  border-bottom: 4px solid var(--ink);
+}
+
+:root[data-theme='dark'] .site-header {
+  --site-shadow: rgba(var(--ink-rgb), 0.45);
+  --site-on-yellow: #1a160e;
+}
+
+.site-header.is-inner {
+  padding: 2px 0 10px;
+}
+
+.site-header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  min-width: 0;
+}
+
+.site-header-logo {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.site-header.is-inner .site-header-logo {
+  font-size: 40px;
+}
+
+.site-header-logo:focus-visible,
+.site-header-crumb button:focus-visible,
+.site-header-actions button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.site-logo-38 { color: var(--green-dark); }
+.site-logo-0 { color: var(--red); }
+
+.site-header-tagline {
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-style: italic;
+}
+
+.site-header-crumb {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.site-header-crumb button {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.site-header-crumb button:hover { color: var(--green); }
+
+.site-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header .site-header-member {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--site-shadow);
+  padding: 6px 16px;
+  color: var(--site-on-yellow);
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-header-member:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--site-shadow); }
+.site-header-member:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--site-shadow); }
+
+.site-header-member-short { display: none; }
+
+.site-header-signin {
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  padding: 8px 16px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.site-header-signin:hover { background: var(--paper-card); }
+
+.site-header-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 240px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  padding: 3px 14px 3px 3px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.site-header-avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: var(--paper-card);
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  line-height: 1;
+}
+
+:root[data-theme='dark'] .site-header-avatar {
+  background: var(--green);
+  color: var(--ink);
+}
+
+/* A member wears the gold ring. */
+.site-header-account.is-member .site-header-avatar {
+  border-color: var(--yellow);
+}
+
+.site-header-account-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.site-header-account-text b {
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header-account-text .site-header-tier {
+  color: var(--green-dark);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.site-header-account-text .member-badge.site-header-tier {
+  align-self: flex-start;
+  margin: 2px 0 0;
+  font-size: 9px;
+}
+
+/* A Patrono wears the pink ring of the patron palette. */
+.site-header-account.is-patron .site-header-avatar {
+  border-color: #d42fa2;
+}
+
+.site-header-menu-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.site-header-menu-button:hover,
+.site-header-menu-button[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Tablet: the tagline gives way before the buttons wrap, and the member button drops its price.
+   From here down the buttons give way step by step, so the breadcrumb of an inner page is never
+   the text that gets cut. The store apps take the same steps on a tablet: their button has no
+   price, so their row is never wider than the row of the website. */
+@media (max-width: 900px) {
+  .site-header-tagline,
+  .site-header-member-price { display: none; }
+  .site-header-logo { font-size: 44px; }
+}
+
+/* The name beside the member button gives way before the breadcrumb does. 595px is what the rest
+   of the row takes with the longest breadcrumb and button of a language ("← Inicio / Multijugador"
+   and "★ Hazte miembro"), plus the 17px of a classic scrollbar: 20 + 73 + 18 + 190 + 20 + 167 +
+   12 + 12 + 46 + 20 + 17. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-header-member ~ .site-header-account {
+    max-width: min(240px, calc(100vw - 595px));
+  }
+}
+
+/* Narrower, no name fits beside the member button: the account is its avatar, as on a phone. */
+@media (min-width: 641px) and (max-width: 760px) {
+  .site-header-member ~ .site-header-account {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .site-header-member ~ .site-header-account .site-header-account-text { display: none; }
+
+  .site-header-member ~ .site-header-account .site-header-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+}
+
+/* Narrower still, "Entrar" and the full button leave no room for "← Inicio / Multijugador": the
+   button says "★ Membro", as on a phone. */
+@media (min-width: 641px) and (max-width: 680px) {
+  .site-header-member-long { display: none; }
+  .site-header-member-short { display: inline; }
+}
+
+/* Phone: logo, "Entrar" (signed out) or the member button and the avatar (signed in), and the
+   menu. Everything else lives in the menu. */
+@media (max-width: 640px) {
+  .site-header,
+  .site-header.is-inner {
+    gap: 10px;
+    padding: 4px 0 8px;
+    border-bottom-width: 3px;
+  }
+
+  .site-header-logo,
+  .site-header.is-inner .site-header-logo {
+    font-size: 36px;
+  }
+
+  .site-header-crumb,
+  .site-header-member-long,
+  .site-header-account-text {
+    display: none;
+  }
+
+  .site-header-actions { gap: 8px; }
+
+  .site-header .site-header-member {
+    border-width: 2px;
+    box-shadow: none;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .site-header-member-short { display: inline; }
+
+  .site-header-signin {
+    padding: 0 14px;
+    font-size: 15px;
+  }
+
+  /* The store apps keep "Entrar" in the menu, as before. */
+  :root.native-app .site-header-signin { display: none; }
+
+  .site-header-account {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .site-header-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+
+  .site-header-menu-button {
+    width: 44px;
+    font-size: 22px;
+  }
+}

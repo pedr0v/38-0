@@ -1,0 +1,426 @@
+{
+  "id": "2026-sweden",
+  "year": 2026,
+  "club": "Sweden",
+  "shortName": "SWE",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#006AA7",
+    "secondary": "#FECC00"
+  },
+  "curiosity": {
+    "pt": "A Suécia retorna a uma Copa do Mundo apoiada no ataque de elite formado por Alexander Isak e Viktor Gyökeres, a dupla mais cara do torneio.",
+    "en": "Sweden return to a World Cup relying on an elite attack formed by Alexander Isak and Viktor Gyökeres, the most expensive pairing in the tournament.",
+    "es": "Suecia regresa a una Copa del Mundo apoyada en el ataque de élite formado por Alexander Isak y Viktor Gyökeres, la dupla más cara del torneo."
+  },
+  "players": [
+    {
+      "name": "Viktor Johansson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular formado no Stoke City, dono da meta sueca",
+          "en": "first-choice goalkeeper from Stoke City, holder of the Sweden net",
+          "es": "portero titular del Stoke City, dueño de la meta sueca"
+        }
+      }
+    },
+    {
+      "name": "Kristoffer Nordfeldt",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva veterano da seleção",
+          "en": "veteran backup goalkeeper for the national team",
+          "es": "portero suplente veterano de la selección"
+        }
+      }
+    },
+    {
+      "name": "Jacob Widell Zetterström",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro alto do Derby County, terceira opção na meta sueca",
+          "en": "tall goalkeeper at Derby County, third choice in the Sweden net",
+          "es": "portero alto del Derby County, tercera opción en la meta sueca"
+        }
+      }
+    },
+    {
+      "name": "Victor Lindelöf",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro veterano e líder formado no Manchester United",
+          "en": "veteran centre-back and leader developed at Manchester United",
+          "es": "central veterano y líder formado en el Manchester United"
+        }
+      }
+    },
+    {
+      "name": "Isak Hien",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro forte e veloz da Atalanta",
+          "en": "strong and fast centre-back from Atalanta",
+          "es": "central fuerte y veloz del Atalanta"
+        }
+      }
+    },
+    {
+      "name": "Carl Starfelt",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro de marcação com passagens por Celtic e Celta",
+          "en": "no-nonsense centre-back with spells at Celtic and Celta Vigo",
+          "es": "central marcador con pasos por Celtic y Celta de Vigo"
+        }
+      }
+    },
+    {
+      "name": "Gabriel Gudmundsson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo ofensivo do futebol francês",
+          "en": "attacking left-back from French football",
+          "es": "lateral izquierdo ofensivo del fútbol francés"
+        }
+      }
+    },
+    {
+      "name": "Daniel Svensson",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral veloz do Borussia Dortmund que cobre as duas faixas",
+          "en": "quick full-back from Borussia Dortmund who covers both flanks",
+          "es": "lateral veloz del Borussia Dortmund que cubre ambas bandas"
+        }
+      }
+    },
+    {
+      "name": "Hjalmar Ekdal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro de reposição da defesa sueca",
+          "en": "backup centre-back in the Swedish defence",
+          "es": "central de recambio de la defensa sueca"
+        }
+      }
+    },
+    {
+      "name": "Gustaf Lagerbielke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro do Braga, sólido na saída de bola",
+          "en": "centre-back at Braga, composed in possession",
+          "es": "central del Braga, sólido en la salida de balón"
+        }
+      }
+    },
+    {
+      "name": "Emil Holm",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito ofensivo da Juventus, forte na subida",
+          "en": "attacking right-back at Juventus, strong going forward",
+          "es": "lateral derecho ofensivo de la Juventus, fuerte al ataque"
+        }
+      }
+    },
+    {
+      "name": "Eric Smith",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "defensor versátil do St. Pauli que cobre zaga e meio",
+          "en": "versatile defender at St. Pauli who covers defence and midfield",
+          "es": "defensor versátil del St. Pauli que cubre zaga y mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Elliot Stroud",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem lateral revelado no Mjällby, opção de profundidade",
+          "en": "young full-back from Mjällby, a depth option",
+          "es": "joven lateral surgido del Mjällby, opción de profundidad"
+        }
+      }
+    },
+    {
+      "name": "Lucas Bergvall",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia jovem talentoso do Tottenham, joia da nova geração sueca",
+          "en": "talented young midfielder at Tottenham, jewel of Sweden's new generation",
+          "es": "joven mediocampista talentoso del Tottenham, joya de la nueva generación sueca"
+        }
+      }
+    },
+    {
+      "name": "Mattias Svanberg",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante box-to-box do Wolfsburg que sustenta o meio-campo",
+          "en": "box-to-box defensive midfielder at Wolfsburg who anchors the midfield",
+          "es": "mediocampista box-to-box del Wolfsburg que sostiene el mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Jesper Karlström",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante de contenção da Udinese, primeiro homem na proteção da defesa",
+          "en": "holding midfielder at Udinese, the first line of protection for the defence",
+          "es": "mediocampista de contención del Udinese, primer escudo de la defensa"
+        }
+      }
+    },
+    {
+      "name": "Yasin Ayari",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia jovem com futuro no Brighton",
+          "en": "young midfielder with a future at Brighton",
+          "es": "centrocampista joven con futuro en el Brighton"
+        }
+      }
+    },
+    {
+      "name": "Besfort Zeneli",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia driblador do Union Saint-Gilloise, revelação recente",
+          "en": "dribbling midfielder at Union Saint-Gilloise, a recent breakout",
+          "es": "mediapunta gambeteador del Union Saint-Gilloise, revelación reciente"
+        }
+      }
+    },
+    {
+      "name": "Ken Sema",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ala esquerdo veterano que percorre a faixa inteira",
+          "en": "veteran left-sided wide man who runs the whole flank",
+          "es": "carrilero izquierdo veterano que recorre toda la banda"
+        }
+      }
+    },
+    {
+      "name": "Benjamin Nygren",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia-atacante criativo do Celtic, com chegada à area",
+          "en": "creative attacking midfielder at Celtic with a knack for arriving in the box",
+          "es": "mediapunta creativo del Celtic con llegada al área"
+        }
+      }
+    },
+    {
+      "name": "Anthony Elanga",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta veloz revelado no Manchester United",
+          "en": "fast winger developed at Manchester United",
+          "es": "extremo veloz formado en el Manchester United"
+        }
+      }
+    },
+    {
+      "name": "Alexander Isak",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante artilheiro e maior estrela sueca",
+          "en": "goalscoring striker and Sweden's biggest star",
+          "es": "delantero centro goleador y la mayor estrella sueca"
+        }
+      }
+    },
+    {
+      "name": "Viktor Gyökeres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante goleador fenômeno do Sporting",
+          "en": "goalscoring striker and phenomenon from Sporting",
+          "es": "delantero centro goleador, fenómeno del Sporting"
+        }
+      }
+    },
+    {
+      "name": "Gustaf Nilsson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante de área alto e forte, opção de potência no ataque",
+          "en": "tall, powerful target-man striker, a physical option up front",
+          "es": "delantero centro alto y fuerte, opción de potencia en el ataque"
+        }
+      }
+    },
+    {
+      "name": "Taha Ali",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta veloz do Malmö, opção de velocidade pelos lados",
+          "en": "fast winger at Malmö, a pace option out wide",
+          "es": "extremo veloz del Malmö, opción de velocidad por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Alexander Bernhardsson",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta do Holstein Kiel, perigoso em transições",
+          "en": "winger at Holstein Kiel, dangerous in transitions",
+          "es": "extremo del Holstein Kiel, peligroso en transiciones"
+        }
+      }
+    }
+  ]
+}

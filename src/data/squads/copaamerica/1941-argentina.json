@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-1941-argentina",
+  "year": 1941,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1941",
+    "en": "1941 Copa América champions",
+    "es": "Campeón de la Copa América de 1941"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1941.",
+    "en": "This team won the 1941 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1941."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Ricardo Alarcón",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Alberti",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabino Arregui",
+      "no": null,
+      "club": "Gimnasia y Esgrima (LP)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Arrieta",
+      "no": null,
+      "club": "Lanús",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Batagliero",
+      "no": null,
+      "club": "Atlanta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Belén",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sabino Coletta",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bartolomé Colombo",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gregorio Esperón",
+      "no": null,
+      "club": "Platense",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Estrada",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique García",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Gayol",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lorenzo Gilli",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Gualco",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Marvezzi",
+      "no": null,
+      "club": "Tigre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José María Minella",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Manuel Moreno",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adolfo Pedernera",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Salomón",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Sastre",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Sbarra",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eusebio Videla",
+      "no": null,
+      "club": "Tigre",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

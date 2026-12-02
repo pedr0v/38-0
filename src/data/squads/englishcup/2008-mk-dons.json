@@ -1,0 +1,226 @@
+{
+  "id": "2008-mk-dons",
+  "year": 2008,
+  "club": "MK Dons",
+  "shortName": "MKD",
+  "title": {
+    "pt": "League Two 2008",
+    "en": "League Two 2008",
+    "es": "League Two 2008"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Paul Ince, o MK Dons venceu o título da League Two e o Football League Trophy na mesma temporada 2007-08.",
+    "en": "Under Paul Ince, MK Dons won the League Two title and the Football League Trophy in the same 2007-08 season.",
+    "es": "Bajo el mando de Paul Ince, el MK Dons ganó el título de la League Two y el Football League Trophy en la misma temporada 2007-08."
+  },
+  "players": [
+    {
+      "name": "Willy Gueret",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present goalkeeper of the title-winning side"
+      }
+    },
+    {
+      "name": "Sean O'Hanlon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back and defensive leader"
+      }
+    },
+    {
+      "name": "Dean Lewington",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club-legend left-back and long-serving captain"
+      }
+    },
+    {
+      "name": "Gareth Edds",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back in the promotion campaign"
+      }
+    },
+    {
+      "name": "Drissa Diallo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced defender adding cover at the back"
+      }
+    },
+    {
+      "name": "Keith Andrews",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield engine and standout player of the season"
+      }
+    },
+    {
+      "name": "Lloyd Dyer",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacy winger stretching defences down the flank"
+      }
+    },
+    {
+      "name": "Alan Navarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-winning midfielder in rotation"
+      }
+    },
+    {
+      "name": "Jude Stirling",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender and squad option"
+      }
+    },
+    {
+      "name": "Mark Wright",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "wide attacker contributing chances"
+      }
+    },
+    {
+      "name": "Kevin Gallen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced striker leading the line"
+      }
+    },
+    {
+      "name": "Aaron Wilbraham",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall target man offering an aerial threat"
+      }
+    },
+    {
+      "name": "Jemal Johnson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick forward sharing minutes up top"
+      }
+    }
+  ]
+}

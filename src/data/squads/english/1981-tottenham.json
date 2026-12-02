@@ -1,0 +1,360 @@
+{
+  "id": "1981-tottenham",
+  "year": 1981,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "FA Cup 1981",
+    "en": "FA Cup 1981",
+    "es": "FA Cup 1981"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs venceu o Manchester City numa partida de desempate em Wembley decidida pela jogada individual sinuosa de Ricky Villa, eleita o maior gol já marcado numa final da FA Cup.",
+    "en": "Spurs beat Manchester City in a Wembley replay decided by Ricky Villa's mazy solo run, voted the greatest FA Cup final goal ever scored.",
+    "es": "El Spurs venció al Manchester City en un partido de desempate en Wembley decidido por la sinuosa jugada individual de Ricky Villa, elegida el mejor gol jamás marcado en una final de la FA Cup."
+  },
+  "players": [
+    {
+      "name": "Milija Aleksic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Keeper who started the final before Barron deputised in the replay"
+      }
+    },
+    {
+      "name": "Barry Daines",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Long-serving reserve goalkeeper at White Hart Lane"
+      }
+    },
+    {
+      "name": "Chris Hughton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured Irish left-back and Tottenham mainstay"
+      }
+    },
+    {
+      "name": "Steve Perryman",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Record-appearance captain who marshalled the side from the back"
+      }
+    },
+    {
+      "name": "Paul Miller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative home-grown centre-half"
+      }
+    },
+    {
+      "name": "Graham Roberts",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Rugged defender plucked from non-league who became an England man"
+      }
+    },
+    {
+      "name": "Don McAllister",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Glenn Hoddle",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sublime playmaker whose vision and passing defined the team"
+      }
+    },
+    {
+      "name": "Ossie Ardiles",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "World Cup-winning Argentine schemer who dazzled in midfield"
+      }
+    },
+    {
+      "name": "Ricky Villa",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scorer of the greatest FA Cup final goal of all time in the replay"
+      }
+    },
+    {
+      "name": "Tony Galvin",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless left-sided winger and graduate-turned-pro"
+      }
+    },
+    {
+      "name": "Steve Archibald",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Sharp Scottish striker and the team's top scorer"
+      }
+    },
+    {
+      "name": "Garth Crooks",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Pacy forward who scored in both the final and the replay"
+      }
+    },
+    {
+      "name": "Glenn Smith",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young full-back on the fringes"
+      }
+    },
+    {
+      "name": "Terry Yorath",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Welsh midfielder adding steel"
+      }
+    },
+    {
+      "name": "Mark Falco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young striker pushing for a starting role"
+      }
+    },
+    {
+      "name": "Gary Brooke",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lively attacking option from the bench"
+      }
+    },
+    {
+      "name": "Micky Hazard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gifted young playmaker emerging in Hoddle's shadow"
+      }
+    },
+    {
+      "name": "Ian Crook",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Youth-team midfielder breaking through"
+      }
+    },
+    {
+      "name": "Peter Southey",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve full-back at the club"
+      }
+    },
+    {
+      "name": "John Lacy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tall centre-back providing squad depth"
+      }
+    },
+    {
+      "name": "Simon Webster",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender in the reserves"
+      }
+    }
+  ]
+}

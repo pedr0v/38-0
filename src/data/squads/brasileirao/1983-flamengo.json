@@ -1,0 +1,290 @@
+{
+  "id": "1983-flamengo",
+  "year": 1983,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Brasileirão 1983",
+    "en": "Brasileirão 1983",
+    "es": "Brasileirão 1983"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Tricampeonato diante de 155.253 pessoas no Maracanã, recorde do Brasileirão: 3 a 0 no Santos, gols de Zico, Leandro e Adílio, na despedida de Zico antes da Udinese.",
+    "en": "A third title in front of 155,253 people at the Maracanã, a Brasileirão record: 3-0 over Santos, goals from Zico, Leandro and Adílio, in Zico's farewell before joining Udinese.",
+    "es": "Tricampeonato ante 155.253 personas en el Maracaná, récord del Brasileirão: 3 a 0 al Santos, goles de Zico, Leandro y Adílio, en la despedida de Zico antes del Udinese."
+  },
+  "players": [
+    {
+      "name": "Raul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Último título nacional da geração de ouro com Raul no gol"
+      }
+    },
+    {
+      "name": "Cantarele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Fez o segundo gol da final do tri contra o Santos"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Figueiredo",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mozer",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Eleito para a seleção do campeonato antes de brilhar no futebol italiano"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veterano do meio-campo campeão de tudo"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Titular na final do tri contra o Santos"
+      }
+    },
+    {
+      "name": "Élder",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adílio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Fechou o placar da final do tri no Maracanã"
+      }
+    },
+    {
+      "name": "Zico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 96,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "17 gols na campanha e gol na final em sua despedida rumo à Udinese"
+      }
+    },
+    {
+      "name": "Baltazar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "O Artilheiro de Deus marcou 13 gols na campanha do tri"
+      }
+    },
+    {
+      "name": "Júlio César Barbosa",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robertinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Entrou na final contra o Santos"
+      }
+    },
+    {
+      "name": "Ademar",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Entrou na final contra o Santos"
+      }
+    },
+    {
+      "name": "Luiz Alberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Goleiro experiente do banco na campanha do tri"
+      }
+    },
+    {
+      "name": "Adalberto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Jovem zagueiro que também seria campeão brasileiro em 1987"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gilmar Popoca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Cria da Gávea que despontava no meio-campo"
+      }
+    },
+    {
+      "name": "Peu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cláudio Adão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veterano de volta ao clube que o revelou"
+      }
+    },
+    {
+      "name": "Vinícius",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edmar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Jovem atacante que ainda teria boas passagens pelo clube"
+      }
+    }
+  ]
+}

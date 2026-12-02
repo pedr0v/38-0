@@ -1,0 +1,278 @@
+{
+  "id": "copaamerica-1937-argentina",
+  "year": 1937,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1937",
+    "en": "1937 Copa América champions",
+    "es": "Campeón de la Copa América de 1937"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1937.",
+    "en": "This team won the 1937 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1937."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Fernando Bello",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Estrada",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bartolomé Colombo",
+      "no": null,
+      "club": "Argentinos Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto Cuello",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Fazio",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Iribarren",
+      "no": null,
+      "club": "Chacarita Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Celestino Martínez",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Tarrío",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Lazzatti",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Sastre",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Scopelli",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Cherro",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vicente de la Mata",
+      "no": null,
+      "club": "Central Córdoba (R)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bernabé Ferreyra",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique García",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrico Guaita",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Minella",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Peucelle",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Varallo",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto Zozaya",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Emeal",
+      "no": null,
+      "club": "Ferro Carril Oeste",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

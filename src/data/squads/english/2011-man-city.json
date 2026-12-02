@@ -1,0 +1,362 @@
+{
+  "id": "2011-man-city",
+  "year": 2011,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "FA Cup 2011",
+    "en": "FA Cup 2011",
+    "es": "FA Cup 2011"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Manchester City encerrou um jejum de títulos de 35 anos ao vencer a FA Cup de 2011, com o gol de Yaya Toure batendo o Stoke City para anunciar o início de sua era financiada por Abu Dhabi.",
+    "en": "Manchester City ended a 35-year trophy drought by winning the 2011 FA Cup, Yaya Toure's goal beating Stoke City to herald the dawn of their Abu Dhabi-funded era.",
+    "es": "El Manchester City puso fin a una sequía de títulos de 35 años al ganar la FA Cup de 2011, con el gol de Yaya Toure venciendo al Stoke City para anunciar el inicio de su era financiada por Abu Dabi."
+  },
+  "players": [
+    {
+      "name": "Joe Hart",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding England goalkeeper enjoying a breakthrough season as number one"
+      }
+    },
+    {
+      "name": "Shay Given",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Irish goalkeeper providing strong cover"
+      }
+    },
+    {
+      "name": "Pablo Zabaleta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fiercely committed Argentine full-back adored for his all-action style"
+      }
+    },
+    {
+      "name": "Micah Richards",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful young English defender bursting forward from right-back"
+      }
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Belgian centre-back emerging as the leader of the new City"
+      }
+    },
+    {
+      "name": "Joleon Lescott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "reliable England defender partnering Kompany at the back"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Ivorian centre-back providing leadership and cover"
+      }
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Serbian left-back with a thunderous left foot from set pieces"
+      }
+    },
+    {
+      "name": "Wayne Bridge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "England full-back providing depth on the left"
+      }
+    },
+    {
+      "name": "Yaya Toure",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "imposing Ivorian who scored in the semi-final and the FA Cup final"
+      }
+    },
+    {
+      "name": "Nigel de Jong",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "uncompromising Dutch destroyer shielding the back four"
+      }
+    },
+    {
+      "name": "Gareth Barry",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable England midfielder bringing balance and experience"
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "sublime Spanish playmaker whose vision orchestrated the attack in his debut season"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England midfielder valued for his tireless reliability"
+      }
+    },
+    {
+      "name": "Adam Johnson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tricky English winger offering pace and trickery off the bench"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "decorated French veteran lending experience in his final season"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "relentless Argentine captain who led the line and the dressing room"
+      }
+    },
+    {
+      "name": "Mario Balotelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "mercurial Italian striker whose talent was matched by his unpredictability"
+      }
+    },
+    {
+      "name": "Edin Dzeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "towering Bosnian striker signed in January to add firepower"
+      }
+    },
+    {
+      "name": "Jo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian striker on the fringes providing depth in attack"
+      }
+    },
+    {
+      "name": "Stefan Savic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Montenegrin defender providing depth at the back"
+      }
+    },
+    {
+      "name": "Dedryck Boyata",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Belgian defender emerging from the academy ranks"
+      }
+    }
+  ]
+}

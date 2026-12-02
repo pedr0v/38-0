@@ -1,0 +1,363 @@
+{
+  "id": "2008-portsmouth",
+  "year": 2008,
+  "club": "Portsmouth",
+  "shortName": "POR",
+  "title": {
+    "pt": "FA Cup 2008",
+    "en": "FA Cup 2008",
+    "es": "FA Cup 2008"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#001489",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Portsmouth de Harry Redknapp venceu o Cardiff City por 1 a 0 em Wembley para erguer a FA Cup, o primeiro grande título do clube do litoral sul em 58 anos.",
+    "en": "Harry Redknapp's Portsmouth beat Cardiff City 1-0 at Wembley to lift the FA Cup, the south-coast club's first major trophy in 58 years.",
+    "es": "El Portsmouth de Harry Redknapp venció al Cardiff City por 1-0 en Wembley para levantar la FA Cup, el primer gran título del club de la costa sur en 58 años."
+  },
+  "players": [
+    {
+      "name": "David James",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England goalkeeper whose experience and clean sheets underpinned the cup run"
+      }
+    },
+    {
+      "name": "Jamie Ashdown",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable back-up goalkeeper to David James"
+      }
+    },
+    {
+      "name": "Glen Johnson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England right-back who rebuilt his career on the south coast"
+      }
+    },
+    {
+      "name": "Sol Campbell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced England centre-back and captain who lifted the FA Cup"
+      }
+    },
+    {
+      "name": "Sylvain Distin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding French centre-half who anchored the back line"
+      }
+    },
+    {
+      "name": "Hermann Hreidarsson",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "wholehearted Iceland defender versatile across the back line"
+      }
+    },
+    {
+      "name": "Noe Pamarot",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French defender providing dependable cover in the cup run"
+      }
+    },
+    {
+      "name": "Lauren",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "former Invincible and Cameroon full-back adding pedigree to the squad"
+      }
+    },
+    {
+      "name": "Sean Davis",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative midfielder who broke up play in the engine room"
+      }
+    },
+    {
+      "name": "Pedro Mendes",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Portuguese midfielder with an eye for the spectacular"
+      }
+    },
+    {
+      "name": "Lassana Diarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France anchorman whose January arrival lifted the midfield's quality"
+      }
+    },
+    {
+      "name": "Sulley Muntari",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful Ghana midfielder with a thunderous shot from distance"
+      }
+    },
+    {
+      "name": "Niko Kranjcar",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "creative Croatian playmaker who supplied the cup-run creativity"
+      }
+    },
+    {
+      "name": "John Utaka",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Nigeria winger who whipped in the cross for the Wembley winner"
+      }
+    },
+    {
+      "name": "Kanu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Nigerian great whose scrappy goal won the FA Cup final at Wembley"
+      }
+    },
+    {
+      "name": "Jermain Defoe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "sharp England striker who added cutting edge after a January move"
+      }
+    },
+    {
+      "name": "Benjani Mwaruwari",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Zimbabwe striker whose goals fired Portsmouth before a winter move"
+      }
+    },
+    {
+      "name": "David Nugent",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England-capped forward offering pace and energy off the bench"
+      }
+    },
+    {
+      "name": "Papa Bouba Diop",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "towering Senegal midfielder adding power to the middle of the park"
+      }
+    },
+    {
+      "name": "Richard Hughes",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland midfielder providing versatile cover during the cup run"
+      }
+    },
+    {
+      "name": "Arnold Mvuemba",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French midfielder on the fringes of the cup-winning squad"
+      }
+    },
+    {
+      "name": "Milan Baros",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech striker who joined on loan to bolster the forward line"
+      }
+    }
+  ]
+}

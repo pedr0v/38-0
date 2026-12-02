@@ -1,0 +1,361 @@
+{
+  "id": "2015-botafogo-b",
+  "year": 2015,
+  "club": "Botafogo",
+  "shortName": "BOT",
+  "title": {
+    "pt": "Série B 2015",
+    "en": "Série B 2015",
+    "es": "Série B 2015"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Glorioso foi o primeiro a garantir o acesso e fechou a Série B como campeão com 72 pontos, liderado pelo goleiro Jefferson e pela joia Willian Arão no meio-campo.",
+    "en": "The Glorioso were the first to secure promotion and finished the Série B as champions with 72 points, led by goalkeeper Jefferson and the gem Willian Arão in midfield.",
+    "es": "El Glorioso fue el primero en garantizar el ascenso y cerró la Série B como campeón con 72 puntos, liderado por el portero Jefferson y la joya Willian Arão en el mediocampo."
+  },
+  "players": [
+    {
+      "name": "Jefferson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo e capitão, melhor goleiro da Série B"
+      }
+    },
+    {
+      "name": "Helton Leite",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do título"
+      }
+    },
+    {
+      "name": "Roger Carvalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da defesa campeã"
+      }
+    },
+    {
+      "name": "Emerson Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro cria da base alvinegra"
+      }
+    },
+    {
+      "name": "Diego Giaretta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco"
+      }
+    },
+    {
+      "name": "Igor Rabello",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base que ganhou espaço no título"
+      }
+    },
+    {
+      "name": "Luís Ricardo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha"
+      }
+    },
+    {
+      "name": "Renan Fonseca",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral selecionado entre os melhores da Série B"
+      }
+    },
+    {
+      "name": "Thiago Carleto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo de bom pé no acesso"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do título"
+      }
+    },
+    {
+      "name": "Willian Arão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "destaque do meio-campo eleito na seleção da Série B"
+      }
+    },
+    {
+      "name": "Rodrigo Lindoso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio do acesso"
+      }
+    },
+    {
+      "name": "Camacho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio do elenco campeão"
+      }
+    },
+    {
+      "name": "Gonzalo Bazalo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia argentino de criação do título"
+      }
+    },
+    {
+      "name": "Daniel Carvalho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia destaque e armador da campanha"
+      }
+    },
+    {
+      "name": "Lulinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Élvis",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista reserva do título"
+      }
+    },
+    {
+      "name": "Neilton",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante veloz e decisivo no acesso"
+      }
+    },
+    {
+      "name": "Sassá",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante revelado no título da Série B"
+      }
+    },
+    {
+      "name": "Vinícius Tanque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro do Glorioso no acesso à Série A"
+      }
+    },
+    {
+      "name": "Luis Henrique",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do elenco campeão"
+      }
+    },
+    {
+      "name": "Octávio",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do título da Série B"
+      }
+    }
+  ]
+}

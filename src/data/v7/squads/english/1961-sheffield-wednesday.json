@@ -1,0 +1,363 @@
+{
+  "id": "1961-sheffield-wednesday",
+  "year": 1961,
+  "club": "Sheffield Wednesday",
+  "shortName": "SHW",
+  "title": {
+    "pt": "Vice-campeão da First Division 1961",
+    "en": "First Division Runner-Up 1961",
+    "es": "Subcampeón de la First Division 1961"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#0066B3",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Wednesday de Harry Catterick terminou como vice-campeão atrás do Spurs, vencedor da Dobradinha, vencendo o Manchester United por 7 a 2 pelo caminho numa bela campanha.",
+    "en": "Harry Catterick's Wednesday finished runners-up to the Double-winning Spurs, beating Manchester United 7-2 along the way in a fine campaign.",
+    "es": "El Wednesday de Harry Catterick terminó como subcampeón por detrás del Spurs, ganador del Doblete, venciendo al Manchester United por 7 a 2 por el camino en una gran campaña."
+  },
+  "players": [
+    {
+      "name": "Ron Springett",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England's first-choice goalkeeper and the outstanding keeper of the side"
+      }
+    },
+    {
+      "name": "Roy McLaren",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover at Hillsborough"
+      }
+    },
+    {
+      "name": "Peter Johnson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back of the runners-up team"
+      }
+    },
+    {
+      "name": "Don Megson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough, reliable left-back and long-serving club captain"
+      }
+    },
+    {
+      "name": "Peter Swan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding England centre-half, one of the best of his generation"
+      }
+    },
+    {
+      "name": "Tony Kay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dynamic, ball-winning wing-half and the driving force of the team"
+      }
+    },
+    {
+      "name": "Tom McAnearney",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable right-half and penalty taker"
+      }
+    },
+    {
+      "name": "Alan Finney",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "speedy right winger and long-serving Owls servant"
+      }
+    },
+    {
+      "name": "Colin Dobson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left winger and creator of chances"
+      }
+    },
+    {
+      "name": "Keith Ellis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centre-forward and one of the team's leading scorers"
+      }
+    },
+    {
+      "name": "John Fantham",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "prolific inside-forward and England international, top scorer of the side"
+      }
+    },
+    {
+      "name": "Bobby Craig",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful Scottish inside-forward and schemer"
+      }
+    },
+    {
+      "name": "Gerry Young",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile half-back providing midfield cover"
+      }
+    },
+    {
+      "name": "Billy Griffin",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger deputising on the flanks"
+      }
+    },
+    {
+      "name": "Derek Wilkinson",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger and squad regular"
+      }
+    },
+    {
+      "name": "Norman Curtis",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile full-back providing cover"
+      }
+    },
+    {
+      "name": "Brian Hill",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender breaking into the squad"
+      }
+    },
+    {
+      "name": "Don Layne",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward known as 'Bronco', providing cover up front"
+      }
+    },
+    {
+      "name": "Keith Williams",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward at Hillsborough"
+      }
+    },
+    {
+      "name": "John Hickton",
+      "pos": [
+        "ZAG",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender-forward later prolific at Middlesbrough"
+      }
+    },
+    {
+      "name": "Vic Mobley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-half coming through the ranks"
+      }
+    },
+    {
+      "name": "Eddie Holliday",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England winger providing wide attacking cover"
+      }
+    }
+  ]
+}

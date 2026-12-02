@@ -1,0 +1,403 @@
+{
+  "id": "1999-corinthians",
+  "year": 1999,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Brasileirão 1999",
+    "en": "Brasileirão 1999",
+    "es": "Brasileirão 1999"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bicampeão nacional em sequência (1998-99), o time de Oswaldo de Oliveira bateu o Atlético-MG na final e abriu caminho para o título mundial de 2000.",
+    "en": "Back-to-back national champion (1998-99), Oswaldo de Oliveira's side beat Atlético-MG in the final and paved the way for the 2000 world title.",
+    "es": "Bicampeón nacional consecutivo (1998-99), el equipo de Oswaldo de Oliveira venció al Atlético-MG en la final y abrió el camino para el título mundial de 2000."
+  },
+  "players": [
+    {
+      "name": "Dida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Paredão do bi nacional e do Mundial 2000, futuro bicampeão da Champions com o Milan"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro reserva de confiança no elenco bicampeão"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Lateral-direito de ofício do time-base do bi de 98-99"
+      }
+    },
+    {
+      "name": "César Prates",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Opção pela direita no elenco campeão"
+      }
+    },
+    {
+      "name": "Gamarra",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Muralha paraguaia, famoso por atravessar a Copa de 98 sem cometer falta"
+      }
+    },
+    {
+      "name": "Fábio Luciano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro do time-base que seria campeão mundial em 2000"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Capitão do título de 1998, liderança da defesa alvinegra"
+      }
+    },
+    {
+      "name": "Márcio Costa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrou na reta final e jogou a decisão de 1999"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dono da lateral esquerda no bi e no Mundial 2000"
+      }
+    },
+    {
+      "name": "Sylvinho",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cria do Parque São Jorge vendida ao Arsenal no meio de 1999"
+      }
+    },
+    {
+      "name": "Vampeta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Motor do meio-campo, futuro pentacampeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Rincón",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Capitão colombiano, cérebro e liderança do bicampeonato"
+      }
+    },
+    {
+      "name": "Marcos Senna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem volante que viraria campeão da Eurocopa 2008 pela Espanha"
+      }
+    },
+    {
+      "name": "Gilmar Fubá",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante versátil que esteve em campo na decisão de 1999"
+      }
+    },
+    {
+      "name": "Marcelinho Carioca",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pé-de-Anjo, rei das faltas e maior ídolo da geração alvinegra"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia cerebral que chegaria à Copa de 2002 como capitão em campo"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Capetinha, campeão da Copa América 99 e craque do Mundial 2000"
+      }
+    },
+    {
+      "name": "Luizão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Centroavante artilheiro do bi, futuro campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Dinei",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante de área querido pela Fiel no elenco campeão"
+      }
+    },
+    {
+      "name": "Ewerthon",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Joia da base que despontaria rumo ao Borussia Dortmund"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro reserva que seguiria no grupo do Mundial 2000"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cabeção, volante de confiança no rodízio do bicampeonato"
+      }
+    },
+    {
+      "name": "Edu Gaspar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem da base que despontaria rumo ao Arsenal e à Seleção"
+      }
+    },
+    {
+      "name": "Fernando Baiano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante de rodízio no elenco bicampeão"
+      }
+    },
+    {
+      "name": "Mirandinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Veterano remanescente da campanha de 98"
+      }
+    }
+  ]
+}

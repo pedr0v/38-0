@@ -1,0 +1,239 @@
+{
+  "id": "2020-leeds",
+  "year": 2020,
+  "club": "Leeds United",
+  "shortName": "LEE",
+  "title": {
+    "pt": "Championship 2020",
+    "en": "Championship 2020",
+    "es": "Championship 2020"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1D428A"
+  },
+  "curiosity": {
+    "pt": "Marcelo Bielsa encerrou o exílio de 16 anos do Leeds longe da elite ao vencer o Championship 2019-20 com seu futebol implacável de pressão alta.",
+    "en": "Marcelo Bielsa ended Leeds' 16-year exile from the top flight by winning the 2019-20 Championship with his relentless high-pressing football.",
+    "es": "Marcelo Bielsa puso fin al exilio de 16 años del Leeds fuera de la élite al ganar el Championship 2019-20 con su fútbol implacable de presión alta."
+  },
+  "players": [
+    {
+      "name": "Illan Meslier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French keeper who took over in goal during the run-in"
+      }
+    },
+    {
+      "name": "Luke Ayling",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "vice-captain and overlapping right-back"
+      }
+    },
+    {
+      "name": "Liam Cooper",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain who lifted the title at the heart of defence"
+      }
+    },
+    {
+      "name": "Ben White",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing centre-back on loan from Brighton, ever-present all season"
+      }
+    },
+    {
+      "name": "Stuart Dallas",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile workhorse who played across the back and midfield"
+      }
+    },
+    {
+      "name": "Kalvin Phillips",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown holding midfielder who anchored Bielsa's system"
+      }
+    },
+    {
+      "name": "Mateusz Klich",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless central midfielder and an ever-present"
+      }
+    },
+    {
+      "name": "Pablo Hernandez",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish creator whose late goals proved decisive"
+      }
+    },
+    {
+      "name": "Jack Harrison",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker on loan from Manchester City"
+      }
+    },
+    {
+      "name": "Helder Costa",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct winger adding width on the right"
+      }
+    },
+    {
+      "name": "Patrick Bamford",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-running centre-forward who led the press and the line"
+      }
+    },
+    {
+      "name": "Tyler Roberts",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh forward providing depth in attack"
+      }
+    },
+    {
+      "name": "Gjanni Alioski",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic North Macedonia international full-back"
+      }
+    },
+    {
+      "name": "Kiko Casilla",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "former Real Madrid keeper who started the campaign as number one"
+      }
+    }
+  ]
+}

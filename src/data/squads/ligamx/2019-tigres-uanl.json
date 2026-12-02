@@ -1,0 +1,205 @@
+{
+  "id": "2019-tigres-uanl",
+  "year": 2019,
+  "club": "Tigres UANL",
+  "shortName": "TIG",
+  "title": {
+    "pt": "Liga MX Clausura 2019",
+    "en": "Liga MX Clausura 2019",
+    "es": "Liga MX Clausura 2019"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#F4C300",
+    "secondary": "#003B70"
+  },
+  "curiosity": {
+    "pt": "O Tigres foi o segundo do Clausura 2019, com 37 pontos, quatro atrás de um León que venceu doze jogos seguidos no campeonato. O time de Ricardo Ferretti passou por Pachuca e Monterrey pela melhor campanha, depois de dois empates no agregado, e a final teve um único gol: André-Pierre Gignac marcou aos 20 minutos no Estádio Universitário, em 23 de maio de 2019, e o 0 a 0 no Estádio León, três dias depois, deu o título ao Tigres.",
+    "en": "Tigres finished second in the Clausura 2019 with 37 points, four behind a León side that won twelve league matches in a row. Ricardo Ferretti's team went through against Pachuca and Monterrey on seeding, after two ties that ended level on aggregate, and a single goal settled the final: André-Pierre Gignac scored after 20 minutes at the Estadio Universitario on 23 May 2019, and a 0-0 draw at the Estadio León three days later gave Tigres the title.",
+    "es": "Tigres fue segundo en el Clausura 2019, con 37 puntos, cuatro menos que un León que ganó doce partidos seguidos en el torneo. El equipo de Ricardo Ferretti superó a Pachuca y a Monterrey por su mejor posición en la tabla, tras dos empates globales, y la final tuvo un solo gol: André-Pierre Gignac anotó al minuto 20 en el Estadio Universitario el 23 de mayo de 2019, y el 0 a 0 en el Estadio León, tres días después, le dio el título a Tigres."
+  },
+  "players": [
+    {
+      "name": "Nahuel Guzmán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Israel Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hugo Ayala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Torres Nilo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Meza",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Carioca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Zelarayán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Guido Pizarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Aquino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jürgen Damm",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Rodríguez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Dueñas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eduardo Vargas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André-Pierre Gignac",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enner Valencia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julián Quiñones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Quiñones",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Salcedo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

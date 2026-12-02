@@ -1,0 +1,365 @@
+{
+  "id": "1956-man-city",
+  "year": 1956,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "FA Cup 1956",
+    "en": "FA Cup 1956",
+    "es": "FA Cup 1956"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O City venceu o Birmingham City por 3 a 1 para conquistar a FA Cup, com o goleiro Bert Trautmann disputando os últimos 15 minutos com o pescoço quebrado sem saber.",
+    "en": "City beat Birmingham City 3-1 to win the FA Cup with goalkeeper Bert Trautmann playing the final 15 minutes with an unknowingly broken neck.",
+    "es": "El City venció al Birmingham City por 3 a 1 para conquistar la FA Cup, con el portero Bert Trautmann disputando los últimos 15 minutos con el cuello roto sin saberlo."
+  },
+  "players": [
+    {
+      "name": "Bert Trautmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German former POW and Footballer of the Year who finished the 1956 final with a broken neck"
+      }
+    },
+    {
+      "name": "John Savage",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper deputising for Trautmann"
+      }
+    },
+    {
+      "name": "Bill Leivers",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable right-back of the Cup-winning side"
+      }
+    },
+    {
+      "name": "Roy Little",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady left-back and ever-present in the Cup run"
+      }
+    },
+    {
+      "name": "Dave Ewing",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough Scottish centre-half anchoring the defence"
+      }
+    },
+    {
+      "name": "Ken Barnes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-half central to City's 'Revie Plan' tactics"
+      }
+    },
+    {
+      "name": "Roy Paul",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "inspirational Welsh captain who lifted the FA Cup after vowing to return"
+      }
+    },
+    {
+      "name": "Roy Clarke",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "speedy Wales left winger and creator of chances"
+      }
+    },
+    {
+      "name": "Joe Hayes",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "sharp inside-forward who opened the scoring in the 1956 final"
+      }
+    },
+    {
+      "name": "Don Revie",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "deep-lying centre-forward whose 'Revie Plan' transformed City, later a legendary manager"
+      }
+    },
+    {
+      "name": "Bobby Johnstone",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted Scottish inside-forward who scored in successive Cup finals"
+      }
+    },
+    {
+      "name": "Jack Dyson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward who scored in the final, also a Lancashire cricketer"
+      }
+    },
+    {
+      "name": "Bobby Cunliffe",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "local forward who deputised in the attack"
+      }
+    },
+    {
+      "name": "Fionan Fagan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Republic of Ireland winger providing wide cover"
+      }
+    },
+    {
+      "name": "John McTavish",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender who covered across the back"
+      }
+    },
+    {
+      "name": "Jimmy Meadows",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England full-back whose career was cut short by injury in the prior final"
+      }
+    },
+    {
+      "name": "Bill Spurdle",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "utility forward who featured in the Cup run before falling ill"
+      }
+    },
+    {
+      "name": "Ron Phoenix",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young wing-half on the fringe of the squad"
+      }
+    },
+    {
+      "name": "Paddy Fagan",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve winger providing cover"
+      }
+    },
+    {
+      "name": "Ken Branagan",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the Cup-winning squad"
+      }
+    },
+    {
+      "name": "George Hannah",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward squad option at Maine Road"
+      }
+    },
+    {
+      "name": "Colin Barlow",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward developing into the side"
+      }
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "id": "2023-gremio-vice",
+  "year": 2023,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Vice do Brasileirão 2023",
+    "en": "Brasileirão 2023 Runners-up",
+    "es": "Subcampeón del Brasileirão 2023"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Recém-subido da Série B, o Grêmio de Renato e Luis Suárez surpreendeu o país: venceu o Fluminense no Maracanã na última rodada e fechou com 68 pontos, a dois do campeão Palmeiras.",
+    "en": "Freshly promoted from the Série B, the Grêmio of Renato and Luis Suárez surprised the country: it beat Fluminense at the Maracanã on the final matchday and finished with 68 points, two behind champions Palmeiras.",
+    "es": "Recién ascendido de la Série B, el Grêmio de Renato y Luis Suárez sorprendió al país: venció al Fluminense en el Maracaná en la última jornada y cerró con 68 puntos, a dos del campeón Palmeiras."
+  },
+  "players": [
+    {
+      "name": "Gabriel Grando",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base que segurou a meta em boa parte do ano"
+      }
+    },
+    {
+      "name": "Caíque",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assumiu o gol na reta final, inclusive na vitória do vice no Maracanã"
+      }
+    },
+    {
+      "name": "João Pedro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de subida constante, autor de gols decisivos em 2023"
+      }
+    },
+    {
+      "name": "Fábio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa experiente na direita tricolor"
+      }
+    },
+    {
+      "name": "Bruno Alves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "regularidade rara na zaga da campanha do vice"
+      }
+    },
+    {
+      "name": "Kannemann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "a alma caudilla da defesa gremista de volta à elite"
+      }
+    },
+    {
+      "name": "Pedro Geromel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão histórico no penúltimo ano de carreira"
+      }
+    },
+    {
+      "name": "Rodrigo Ely",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro rodado na Europa de volta ao Sul"
+      }
+    },
+    {
+      "name": "Gustavo Martins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem da base no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pênaltis convertidos e ofensividade na esquerda do vice"
+      }
+    },
+    {
+      "name": "Cuiabano",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "juventude e chegada ao ataque pela esquerda"
+      }
+    },
+    {
+      "name": "Villasanti",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio completo, o motor do meio-campo do vice"
+      }
+    },
+    {
+      "name": "Pepê",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equilíbrio silencioso ao lado de Villasanti"
+      }
+    },
+    {
+      "name": "Felipe Carballo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio de bom passe no rodízio do meio"
+      }
+    },
+    {
+      "name": "Franco Cristaldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols e ligação direta com Suárez na campanha do vice"
+      }
+    },
+    {
+      "name": "Nathan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação como opção do banco"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o herói de 2017 de volta à Arena em fim de ciclo"
+      }
+    },
+    {
+      "name": "Ferreira",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "drible desconcertante quando o joelho deixou"
+      }
+    },
+    {
+      "name": "Everton Galdino",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pelos lados na campanha do vice"
+      }
+    },
+    {
+      "name": "Luis Suárez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "el Pistolero: 29 gols na temporada e despedida com show no Maracanã"
+      }
+    },
+    {
+      "name": "João Pedro Galvão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa de área ao uruguaio na reta final"
+      }
+    },
+    {
+      "name": "André Henrique",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto da base com minutos no ano do vice"
+      }
+    }
+  ]
+}

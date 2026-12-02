@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1995-uruguay",
+  "year": 1995,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 1995",
+    "en": "1995 Copa América champions",
+    "es": "Campeón de la Copa América de 1995"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1995.",
+    "en": "This team won the 1995 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1995."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Fernando Álvez",
+      "no": "1",
+      "club": "CA River Plate",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Aguirregaray",
+      "no": "2",
+      "club": "Peñarol",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eber Moas",
+      "no": "3",
+      "club": "América de Cali",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Herrera",
+      "no": "4",
+      "club": "Cagliari",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álvaro Gutiérrez",
+      "no": "5",
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edgardo Adinolfi",
+      "no": "6",
+      "club": "CA River Plate",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Otero",
+      "no": "7",
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Bengoechea",
+      "no": "8",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Fonseca",
+      "no": "9",
+      "club": "Roma",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Francescoli",
+      "no": "10",
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Poyet",
+      "no": "11",
+      "club": "Real Zaragoza",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Arbiza",
+      "no": "12",
+      "club": "Olimpia Asunción",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubén da Silva",
+      "no": "13",
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustavo Méndez",
+      "no": "14",
+      "club": "Nacional",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Saralegui",
+      "no": "15",
+      "club": "Racing Club",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego López",
+      "no": "16",
+      "club": "CA River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Martínez",
+      "no": "17",
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tabaré Silva",
+      "no": "18",
+      "club": "Defensor Sporting",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nelson Abeijón",
+      "no": "19",
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubén Sosa",
+      "no": "20",
+      "club": "Internazionale",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Dorta",
+      "no": "21",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Ferro",
+      "no": "22",
+      "club": "Peñarol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

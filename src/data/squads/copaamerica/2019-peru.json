@@ -1,0 +1,312 @@
+{
+  "id": "copaamerica-2019-peru",
+  "year": 2019,
+  "club": "Peru",
+  "shortName": "PER",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2019",
+    "en": "2019 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2019"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2019.",
+    "en": "This team finished second in the 2019 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2019."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D91023"
+  },
+  "players": [
+    {
+      "name": "Pedro Gallese",
+      "no": "1",
+      "club": "Alianza Lima",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Abram",
+      "no": "2",
+      "club": "Vélez Sarsfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aldo Corzo",
+      "no": "3",
+      "club": "Universitario",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anderson Santamaría",
+      "no": "4",
+      "club": "Atlas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Araujo",
+      "no": "5",
+      "club": "Talleres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Trauco",
+      "no": "6",
+      "club": "Flamengo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josepmir Ballón",
+      "no": "7",
+      "club": "Universidad de Concepción",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Cueva",
+      "no": "8",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paolo Guerrero",
+      "no": "9",
+      "club": "Internacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jefferson Farfán",
+      "no": "10",
+      "club": "Lokomotiv Moscow",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Ruidíaz",
+      "no": "11",
+      "club": "Seattle Sounders FC",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Cáceda",
+      "no": "12",
+      "club": "Melgar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renato Tapia",
+      "no": "13",
+      "club": "Willem II",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andy Polo",
+      "no": "14",
+      "club": "Portland Timbers",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Zambrano",
+      "no": "15",
+      "club": "Basel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Pretell",
+      "no": "16",
+      "club": "Sporting Cristal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Advíncula",
+      "no": "17",
+      "club": "Rayo Vallecano",
+      "pos": [
+        "LD",
+        "LE",
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André Carrillo",
+      "no": "18",
+      "club": "Al-Hilal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yoshimar Yotún",
+      "no": "19",
+      "club": "Cruz Azul",
+      "pos": [
+        "LE",
+        "VOL",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edison Flores",
+      "no": "20",
+      "club": "Morelia",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patricio Álvarez",
+      "no": "21",
+      "club": "Sporting Cristal",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexander Callens",
+      "no": "22",
+      "club": "New York City FC",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christofer Gonzáles",
+      "no": "23",
+      "club": "Sporting Cristal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

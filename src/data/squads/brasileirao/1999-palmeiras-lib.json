@@ -1,0 +1,407 @@
+{
+  "id": "1999-palmeiras-lib",
+  "year": 1999,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Libertadores 1999",
+    "en": "Libertadores 1999",
+    "es": "Libertadores 1999"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Marcos assumiu o gol após lesão de Velloso, virou 'São Marcos' contra o Corinthians nas quartas, e o título veio nos pênaltis contra o Deportivo Cali, no Palestra Itália, sob o comando de Felipão.",
+    "en": "Marcos took over in goal after Velloso's injury, became 'São Marcos' against Corinthians in the quarter-finals, and the title came on penalties against Deportivo Cali at the Palestra Itália under Felipão.",
+    "es": "Marcos asumió el arco tras la lesión de Velloso, se convirtió en 'São Marcos' ante Corinthians en cuartos, y el título llegó en los penales contra el Deportivo Cali en el Palestra Itália bajo el mando de Felipão."
+  },
+  "players": [
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "São Marcos, herói das quartas contra o Corinthians e futuro campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Velloso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ídolo e titular até a lesão que abriu espaço para Marcos"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veterano identificado com o clube no banco da campanha"
+      }
+    },
+    {
+      "name": "Arce",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Lateral paraguaio considerado o melhor da América na época, cobrador de faltas mortal"
+      }
+    },
+    {
+      "name": "Galeano",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Paraguaio polivalente, soldado de Felipão na campanha continental"
+      }
+    },
+    {
+      "name": "Roque Júnior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro técnico, futuro campeão do mundo e da Champions com o Milan"
+      }
+    },
+    {
+      "name": "Júnior Baiano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Xerife vice-campeão do mundo em 98, imposição física na zaga alviverde"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro experiente, peça de confiança no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral ofensivo que brilharia no Parma e voltaria à Seleção"
+      }
+    },
+    {
+      "name": "Rubens Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Substituiu Júnior suspenso e foi elogiado na semifinal contra o River Plate"
+      }
+    },
+    {
+      "name": "César Sampaio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Capitão-símbolo, volante de Copa do Mundo e dono do meio-campo"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Primeiro combate ao lado de Sampaio na cabeça de área"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Jovem maestro da conquista, camisa 10 que viraria lenda também no Cruzeiro e na Turquia"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tetracampeão do mundo em 94, experiência e cadência no meio alviverde"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Meia habilidoso da base que depois brilharia no Vasco"
+      }
+    },
+    {
+      "name": "Paulo Nunes",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Atacante provocador e decisivo, dupla de fogo com Oséas"
+      }
+    },
+    {
+      "name": "Oséas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Artilheiro da campanha, fez o gol da virada na final contra o Cali"
+      }
+    },
+    {
+      "name": "Evair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ídolo que voltou em 99 e converteu o pênalti da final com frieza"
+      }
+    },
+    {
+      "name": "Euller",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Filho do Vento, velocidade que mudava os jogos no segundo tempo"
+      }
+    },
+    {
+      "name": "Agnaldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro experiente no rodízio defensivo de Felipão"
+      }
+    },
+    {
+      "name": "Rivarola",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Paraguaio de raça à disposição na campanha continental"
+      }
+    },
+    {
+      "name": "Jackson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de passada longa útil no rodízio alviverde"
+      }
+    },
+    {
+      "name": "Juliano Vicentini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Garoto da base com minutos na temporada da América"
+      }
+    },
+    {
+      "name": "Edmílson Matias",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Atacante de velocidade do elenco campeão de 99"
+      }
+    },
+    {
+      "name": "Pena",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção de área no ataque do elenco alviverde"
+      }
+    }
+  ]
+}

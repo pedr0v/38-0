@@ -1,0 +1,274 @@
+{
+  "id": "2016-seattle-sounders-fc",
+  "year": 2016,
+  "club": "Seattle Sounders FC",
+  "shortName": "SEA",
+  "title": {
+    "pt": "MLS 2016",
+    "en": "MLS 2016",
+    "es": "MLS 2016"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#5d9741",
+    "secondary": "#005595"
+  },
+  "curiosity": {
+    "pt": "O Seattle Sounders demitiu Sigi Schmid no fim de julho, saiu da penúltima posição do Oeste com o interino Brian Schmetzer, terminou em quarto com 48 pontos e ganhou sua primeira MLS Cup. A final contra o Toronto FC, no BMO Field, foi a primeira da história a acabar 0 a 0 e foi decidida por 5 a 4 nos pênaltis, com o goleiro Stefan Frei eleito o MVP. Jordan Morris, artilheiro do time com 12 gols na liga, foi o Estreante do Ano.",
+    "en": "The Seattle Sounders fired Sigi Schmid in late July, climbed from second-to-last in the West under interim coach Brian Schmetzer, finished fourth with 48 points and won their first MLS Cup. The final against Toronto FC at BMO Field was the first ever to end 0-0 and was settled 5-4 on penalties, with goalkeeper Stefan Frei named MVP. Jordan Morris, the team's top scorer with 12 league goals, was Rookie of the Year.",
+    "es": "El Seattle Sounders despidió a Sigi Schmid a fines de julio, salió del penúltimo puesto del Oeste con el interino Brian Schmetzer, terminó cuarto con 48 puntos y ganó su primera MLS Cup. La final ante el Toronto FC, en el BMO Field, fue la primera de la historia en terminar 0 a 0 y se definió 5 a 4 en los penales, con el arquero Stefan Frei elegido MVP. Jordan Morris, goleador del equipo con 12 tantos en la liga, fue el Novato del Año."
+  },
+  "players": [
+    {
+      "name": "Tyler Miller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clint Dempsey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brad Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tyrone Mears",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Osvaldo Alonso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Roldan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erik Friberg",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Herculez Gomez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aaron Kovar",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Michael Farfan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jordan Morris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chad Marshall",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dylan Remick",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nelson Valdez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darwin Jones",
+      "pos": [
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zach Scott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Álvaro Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andreas Ivanschitz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefan Frei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tony Alfaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Román Torres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joevin Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oalex Anderson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Oniel Fisher",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

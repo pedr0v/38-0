@@ -1,0 +1,367 @@
+{
+  "id": "1970-leeds",
+  "year": 1970,
+  "club": "Leeds United",
+  "shortName": "LEE",
+  "title": {
+    "pt": "First Division 1970",
+    "en": "First Division 1970",
+    "es": "First Division 1970"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1D428A"
+  },
+  "curiosity": {
+    "pt": "Em busca de uma tríplice coroa inédita, um exausto Leeds terminou como vice-campeão da liga e perdeu tanto o jogo de desempate da final da FA Cup quanto uma semifinal da Copa dos Campeões da Europa.",
+    "en": "Chasing an unprecedented treble, an exhausted Leeds finished runners-up in the league and lost both the FA Cup final replay and a European Cup semi-final.",
+    "es": "En busca de un triplete sin precedentes, un exhausto Leeds terminó como subcampeón de la liga y perdió tanto el partido de desempate de la final de la FA Cup como una semifinal de la Copa de Campeones de Europa."
+  },
+  "players": [
+    {
+      "name": "Gary Sprake",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "agile but error-prone Welsh international goalkeeper"
+      }
+    },
+    {
+      "name": "David Harvey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable Scotland keeper increasingly challenging for the number one shirt"
+      }
+    },
+    {
+      "name": "Paul Reaney",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lightning-quick England right-back who marked the best wingers out of games"
+      }
+    },
+    {
+      "name": "Terry Cooper",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the overlapping attacking England left-back, one of the best in the world"
+      }
+    },
+    {
+      "name": "Jack Charlton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the towering England centre-half and World Cup winner, still imperious"
+      }
+    },
+    {
+      "name": "Norman Hunter",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'Bites Yer Legs', a feared ball-winning defender and England regular"
+      }
+    },
+    {
+      "name": "Billy Bremner",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the fiery, inspirational Scottish captain and beating heart of Leeds"
+      }
+    },
+    {
+      "name": "Johnny Giles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the masterful Irish playmaker who controlled the rhythm of every game"
+      }
+    },
+    {
+      "name": "Paul Madeley",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the supremely versatile 'Mr Versatile' who could fill any role flawlessly"
+      }
+    },
+    {
+      "name": "Mick Jones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the selfless, hard-running England centre-forward who led the line"
+      }
+    },
+    {
+      "name": "Allan Clarke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "'Sniffer' Clarke, a cool, predatory England striker and clinical finisher"
+      }
+    },
+    {
+      "name": "Eddie Gray",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the gloriously gifted Scottish winger and a wonderful, balanced dribbler"
+      }
+    },
+    {
+      "name": "Peter Lorimer",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'hotshot' Lorimer, possessor of one of the hardest shots in football"
+      }
+    },
+    {
+      "name": "Mick Bates",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable squad midfielder who deputised seamlessly for the stars"
+      }
+    },
+    {
+      "name": "Terry Yorath",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative young Welsh midfielder breaking into the squad"
+      }
+    },
+    {
+      "name": "Nigel Davey",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Rod Belfitt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "useful squad striker and dependable deputy up front"
+      }
+    },
+    {
+      "name": "Chris Galvin",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker emerging through the ranks"
+      }
+    },
+    {
+      "name": "Jimmy Lumsden",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "youth-team defender coming through at Elland Road"
+      }
+    },
+    {
+      "name": "Paul Peterson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fringe attacker on the books at Leeds"
+      }
+    },
+    {
+      "name": "Terry Hibbitt",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured left-footed midfielder seeking more first-team opportunities"
+      }
+    },
+    {
+      "name": "Albert Johanneson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the pioneering South African winger in his final season at Elland Road"
+      }
+    }
+  ]
+}

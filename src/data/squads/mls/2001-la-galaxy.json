@@ -1,0 +1,231 @@
+{
+  "id": "2001-la-galaxy",
+  "year": 2001,
+  "club": "Los Angeles Galaxy",
+  "shortName": "LAG",
+  "title": {
+    "pt": "Vice da MLS 2001",
+    "en": "MLS 2001 runners-up",
+    "es": "Subcampeón de la MLS 2001"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#00245d",
+    "secondary": "#ffd200"
+  },
+  "curiosity": {
+    "pt": "Primeiro do Oeste com 47 pontos numa temporada regular encurtada pelos atentados de 11 de setembro, o Los Angeles Galaxy de Sigi Schmid eliminou MetroStars e Chicago Fire com gols de ouro no terceiro jogo. Na final em Columbus, Luis Hernández abriu o placar, mas Landon Donovan empatou e Dwayne De Rosario deu o título ao San Jose Earthquakes com um gol de ouro aos 96 minutos: 2 a 1. O Galaxy ainda ganhou sua primeira U.S. Open Cup.",
+    "en": "Top of the West with 47 points in a regular season cut short by the September 11 attacks, Sigi Schmid's Los Angeles Galaxy knocked out the MetroStars and the Chicago Fire with golden goals in the third game. In the final in Columbus, Luis Hernández scored first, but Landon Donovan equalised and Dwayne De Rosario won it 2-1 for the San Jose Earthquakes with a golden goal in the 96th minute. The Galaxy also won their first U.S. Open Cup.",
+    "es": "Primero del Oeste con 47 puntos en una temporada regular recortada por los atentados del 11 de septiembre, el Los Angeles Galaxy de Sigi Schmid eliminó a MetroStars y Chicago Fire con goles de oro en el tercer partido. En la final en Columbus, Luis Hernández abrió el marcador, pero Landon Donovan empató y Dwayne De Rosario le dio el 2 a 1 al San Jose Earthquakes con un gol de oro a los 96 minutos. El Galaxy ganó además su primera U.S. Open Cup."
+  },
+  "players": [
+    {
+      "name": "Matt Reis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Greg Vanney",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Craig Waibel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Isaias Bardales Jr.",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Peter Vagenas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Ching",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mauricio Cienfuegos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sasha Victorine",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simon Elliott",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cobi Jones",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ezra Hendrickson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adam Frye",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Mullan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paul Caligiuri",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Hartman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danny Califf",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marvin Quijano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexi Lalas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danny Pena",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

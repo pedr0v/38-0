@@ -1,0 +1,286 @@
+{
+  "id": "cameroon-2002",
+  "year": 2002,
+  "club": "Cameroon",
+  "shortName": "CMR",
+  "title": {
+    "pt": "Fase de grupos 2002",
+    "en": "Group Stage 2002",
+    "es": "Fase de grupos 2002"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#007A5E",
+    "secondary": "#CE1126"
+  },
+  "curiosity": {
+    "pt": "Bicampeões africanos em exercício, os Leões Indomáveis chegaram com camisas sem mangas que a FIFA logo proibiu, e então caíram no grupo da Alemanha e da Irlanda por um único ponto. Foi a última Copa do Mundo de Marc-Vivien Foé, um ano antes de sua trágica morte na Copa das Confederações de 2003.",
+    "en": "Reigning back-to-back African champions, the Indomitable Lions arrived in sleeveless shirts that FIFA promptly banned, then exited Germany and Ireland's group by a single point. It was Marc-Vivien Foé's final World Cup, a year before his tragic death at the 2003 Confederations Cup.",
+    "es": "Bicampeones africanos vigentes, los Leones Indomables llegaron con camisetas sin mangas que la FIFA prohibió de inmediato, y luego cayeron en el grupo de Alemania e Irlanda por un solo punto. Fue la última Copa del Mundo de Marc-Vivien Foé, un año antes de su trágica muerte en la Copa Confederaciones de 2003."
+  },
+  "players": [
+    {
+      "name": "Samuel Eto'o",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "A 21-year-old at Mallorca who scored the winner against Saudi Arabia, already on the road to becoming Africa's greatest ever striker."
+      }
+    },
+    {
+      "name": "Patrick Mboma",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "2000 African Footballer of the Year whose strike rescued a point against Ireland — his last World Cup goal."
+      }
+    },
+    {
+      "name": "Marc-Vivien Foé",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Lyon's elegant midfield engine in his final World Cup, a year before collapsing on the pitch at the 2003 Confederations Cup."
+      }
+    },
+    {
+      "name": "Rigobert Song",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain at his third World Cup, the granite heart of the back-to-back African title-winning defence."
+      }
+    },
+    {
+      "name": "Geremi",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Real Madrid's two-time Champions League winner who patrolled the entire right flank in Korea and Japan."
+      }
+    },
+    {
+      "name": "Lauren Etame Mayer",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Arsenal's 2000 Olympic gold medallist, the quiet steel alongside Foé in midfield."
+      }
+    },
+    {
+      "name": "Pierre Womé",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Olympic gold-winning wing-back whose ferocious left foot launched Cameroon's attacks from deep."
+      }
+    },
+    {
+      "name": "Salomon Olembé",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Marseille's quick left-sider, a starter in the group stage at just 21."
+      }
+    },
+    {
+      "name": "Alioum Boukar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice goalkeeper who kept a clean sheet in the win over Saudi Arabia."
+      }
+    },
+    {
+      "name": "Carlos Kameni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Teenage prodigy who had backstopped Cameroon to Olympic gold in 2000, waiting in reserve."
+      }
+    },
+    {
+      "name": "Bill Tchato",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Montpellier's dependable right-back in the group-stage back line."
+      }
+    },
+    {
+      "name": "Raymond Kalla",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "No-frills centre-back who partnered Song through the African Cup of Nations triumphs."
+      }
+    },
+    {
+      "name": "Pierre Njanka",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scorer of the legendary slalom goal against Austria in 1998, now a veteran defensive option."
+      }
+    },
+    {
+      "name": "Lucien Mettomo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Manchester City defender providing cover across the African champions' back line."
+      }
+    },
+    {
+      "name": "Joseph-Désiré Job",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile forward of the 2000 and 2002 African Cup-winning squads, used across the front line."
+      }
+    },
+    {
+      "name": "Eric Djemba-Djemba",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Combative young Nantes midfielder a year away from his Manchester United move."
+      }
+    },
+    {
+      "name": "Pius N'Diefi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Sedan's target man offering a different look behind Eto'o and Mboma."
+      }
+    },
+    {
+      "name": "Jacques Songo'o",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran of Italia 90 mentoring the goalkeepers at his fourth World Cup."
+      }
+    },
+    {
+      "name": "Joël Epalle",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile midfielder from Greek football who would later star for Bochum in the Bundesliga."
+      }
+    },
+    {
+      "name": "Patrick Suffo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Sheffield United striker on the fringe of the attacking rotation."
+      }
+    },
+    {
+      "name": "Daniel N'Gom Kome",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Quick Numancia winger offering width off the bench in the group stage."
+      }
+    },
+    {
+      "name": "Joseph N'Do",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Crafty playmaker rewarded for his part in the back-to-back African Cup of Nations titles."
+      }
+    },
+    {
+      "name": "Nicolas Alnoudji",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young holding midfielder who earned his place with the 2002 African Cup of Nations triumph."
+      }
+    }
+  ]
+}

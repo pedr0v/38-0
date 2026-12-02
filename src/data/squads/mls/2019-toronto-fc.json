@@ -1,0 +1,284 @@
+{
+  "id": "2019-toronto-fc",
+  "year": 2019,
+  "club": "Toronto FC",
+  "shortName": "TOR",
+  "title": {
+    "pt": "Vice da MLS 2019",
+    "en": "MLS 2019 runners-up",
+    "es": "Subcampeón de la MLS 2019"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#b81137",
+    "secondary": "#455560"
+  },
+  "curiosity": {
+    "pt": "Quarto do Leste com 50 pontos, o Toronto FC de Greg Vanney chegou à terceira final em quatro anos, todas contra o Seattle Sounders, depois de golear o D.C. United por 5 a 1 na prorrogação e vencer New York City FC e Atlanta United por 2 a 1 fora de casa. Diante de 69.274 pessoas no CenturyLink Field, perdeu por 3 a 1, com o gol de honra de Jozy Altidore nos acréscimos. Alejandro Pozuelo foi o artilheiro do time na liga, com 12 gols.",
+    "en": "Fourth in the East with 50 points, Greg Vanney's Toronto FC reached a third final in four years, all against the Seattle Sounders, after thrashing D.C. United 5-1 in extra time and winning 2-1 away at both New York City FC and Atlanta United. In front of 69,274 at CenturyLink Field they lost 3-1, Jozy Altidore scoring a consolation goal in stoppage time. Alejandro Pozuelo was the team's top league scorer with 12 goals.",
+    "es": "Cuarto del Este con 50 puntos, el Toronto FC de Greg Vanney llegó a su tercera final en cuatro años, todas ante el Seattle Sounders, tras golear 5 a 1 al D.C. United en tiempo extra y ganar 2 a 1 de visita al New York City FC y al Atlanta United. Ante 69.274 personas en el CenturyLink Field perdió 3 a 1, con el gol del honor de Jozy Altidore en el descuento. Alejandro Pozuelo fue el goleador del equipo en la liga, con 12 tantos."
+  },
+  "players": [
+    {
+      "name": "Quentin Westberg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Bono",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Justin Morrow",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Drew Moor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ashtone Morgan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eriq Zavaleta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Richie Laryea",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Mavinga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Laurent Ciman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Omar Gonzalez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Auro Jr.",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Bradley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolas Benezet",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marky Delgado",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Pozuelo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jay Chapman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nick DeLeon",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Osorio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Liam Fraser",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tsubasa Endoh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Erickson Gallardo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrick Mullins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jozy Altidore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Griffin Dorsey",
+      "pos": [
+        "LD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ayo Akinola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jacob Shaffelburg",
+      "pos": [
+        "PE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

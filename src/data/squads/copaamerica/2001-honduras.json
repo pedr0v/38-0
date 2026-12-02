@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-2001-honduras",
+  "year": 2001,
+  "club": "Honduras",
+  "shortName": "HON",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 2001",
+    "en": "Historic 2001 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 2001"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 2001.",
+    "en": "This team competed in the 2001 Copa América.",
+    "es": "Esta selección disputó la Copa América de 2001."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#0073CF",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Henry Enamorado",
+      "no": "1",
+      "club": "Pumas UNAH",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hesler Phillips",
+      "no": "2",
+      "club": "Pumas UNAH",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Cárcamo",
+      "no": "3",
+      "club": "Victoria",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Samuel Caballero",
+      "no": "4",
+      "club": "Olimpia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milton Reyes",
+      "no": "5",
+      "club": "Motagua",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Lagos",
+      "no": "6",
+      "club": "Motagua",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Suazo",
+      "no": "7",
+      "club": "Cagliari",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marvin Brown",
+      "no": "8",
+      "club": "Vida",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio César de León",
+      "no": "10",
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robel Bernárdez",
+      "no": "13",
+      "club": "Motagua",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario César Rodríguez",
+      "no": "14",
+      "club": "Victoria",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricky García",
+      "no": "15",
+      "club": "Victoria",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Reynaldo Pineda",
+      "no": "16",
+      "club": "Savio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Güity",
+      "no": "17",
+      "club": "Vida",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Saúl Martínez",
+      "no": "18",
+      "club": "Motagua",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danilo Turcios",
+      "no": "19",
+      "club": "Deportivo Maldonado",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amado Guevara",
+      "no": "20",
+      "club": "Toros Neza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Limber Pérez",
+      "no": "21",
+      "club": "Pumas UNAH",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Noel Valladares",
+      "no": "22",
+      "club": "Motagua",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Júnior Izaguirre",
+      "no": "23",
+      "club": "Motagua",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ninrrol Medina",
+      "no": "24",
+      "club": "Tigrillos Saltillo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Morales",
+      "no": "26",
+      "club": "Vida",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

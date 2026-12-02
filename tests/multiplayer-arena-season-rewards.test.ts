@@ -1,0 +1,97 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8')
+
+describe('cumulative Arena season rewards', () => {
+  it('uses one ranking source for the live table and immutable season snapshot', () => {
+    const sql = read('supabase/migrations/0097_multiplayer_arena_season_rewards.sql')
+    const helperStart = sql.indexOf('create or replace function public.multiplayer_arena_ranking_rows_for_window(')
+    const liveStart = sql.indexOf('create or replace function public.multiplayer_daily_ranking(')
+    const helperSql = sql.slice(helperStart, liveStart)
+
+    expect(helperStart).toBeGreaterThan(-1)
+    expect(helperSql).toContain('coalesce(results.season_started_at, results.created_at) >= params.season_start')
+    expect(helperSql).toContain('coalesce(results.season_started_at, results.created_at) < params.season_end')
+    expect(helperSql).toContain('results.daily_challenge_key is not null')
+    expect(helperSql).toContain('results.daily_attempt between 1 and 3')
+    expect(helperSql).toContain('results.server_verified is true')
+    expect(helperSql.indexOf('rank() over (')).toBeLessThan(helperSql.indexOf('daily_best as ('))
+    expect(helperSql).toContain('select distinct on (scored.user_id, scored.daily_challenge_key)')
+    expect(helperSql).toContain('order by totals.total_points desc, totals.stars desc')
+    expect(helperSql).toContain('coalesce(attempts.attempts_used, 0) asc')
+
+    const liveSql = sql.slice(liveStart, sql.indexOf('create table if not exists public.multiplayer_arena_season_closures'))
+    expect(liveSql).toContain('public.multiplayer_arena_ranking_rows_for_window(')
+    expect(liveSql).not.toContain('public.multiplayer_v4_result_score(')
+    expect(sql).toContain('create table if not exists public.multiplayer_arena_season_closures')
+    expect(sql).toContain('create table if not exists public.multiplayer_arena_season_ranking_snapshots')
+    expect(sql).toContain('primary key (season_key, user_id)')
+    expect(sql).toContain('unique (season_key, rank)')
+  })
+
+  it('settles S01 and future seasons once, awarding ranks 1-5 and the remaining Top 10', () => {
+    const sql = read('supabase/migrations/0097_multiplayer_arena_season_rewards.sql')
+
+    expect(sql).toContain("current_start timestamptz := '2026-08-06T18:29:39Z'::timestamptz")
+    expect(sql).toContain("current_end timestamptz := '2026-08-22T03:00:00Z'::timestamptz")
+    expect(sql).toContain("settlement_cutoff timestamptz := now() - interval '1 hour'")
+    expect(sql).toContain("current_key := 'arena-season-' || current_number::text")
+    expect(sql).toContain("hashtextextended('award_multiplayer_arena_season_rewards', 0)")
+    expect(sql).toContain('from public.multiplayer_season_closures passport_closures')
+    expect(sql).toContain('or not public.multiplayer_has_unsettled_rooms(')
+    expect(sql).toContain("when $2 = 1 then 'champion'")
+    expect(sql).toContain("when $2 = 2 then 'runner_up'")
+    expect(sql).toContain("when $2 = 3 then 'third_place'")
+    expect(sql).toContain("when $2 = 4 then 'fourth_place'")
+    expect(sql).toContain("when $2 = 5 then 'fifth_place'")
+    expect(sql).toContain("else 'top_10'")
+    expect(sql).toContain('and snapshots.rank <= 10')
+    expect(sql).toContain('create unique index if not exists multiplayer_arena_season_one_rank_idx')
+    expect(sql).toContain('on conflict do nothing')
+    expect(sql).toContain("'award-multiplayer-arena-season-rewards'")
+    expect(sql).toContain("'15 * * * *'")
+    expect(sql).toContain('select public.award_multiplayer_arena_season_rewards();')
+    expect(sql).not.toMatch(/\bdelete\s+from\b/i)
+  })
+
+  it('keeps settlement fail-open at request time and visible in every medal path', () => {
+    const sql = read('supabase/migrations/0097_multiplayer_arena_season_rewards.sql')
+    const server = read('supabase/functions/multiplayer-room/index.ts')
+    const profileStart = server.indexOf('async function multiplayerPlayerProfile')
+    const profileAward = server.indexOf('awardClosedArenaSeasons(admin)', profileStart)
+    const profileRead = server.indexOf("admin.rpc('multiplayer_room_player_medals'", profileStart)
+    const enterStart = server.indexOf('async function enterDailyRoom')
+    const enterAward = server.indexOf('awardClosedArenaSeasons(admin)', enterStart)
+
+    expect(sql).toContain('perform public.award_multiplayer_arena_season_rewards();')
+    expect(server).toContain('award_multiplayer_arena_season_rewards: {')
+    expect(server).toContain("admin.rpc('award_multiplayer_arena_season_rewards', {})")
+    expect(server).toContain("console.error('multiplayer-arena-season-reward-failed', error)")
+    expect(profileAward).toBeGreaterThan(profileStart)
+    expect(profileAward).toBeLessThan(profileRead)
+    expect(enterAward).toBeGreaterThan(enterStart)
+  })
+
+  it('keeps free orbital frames static and enables their animation only for members', () => {
+    const css = read('src/index.css')
+    const freeStart = css.indexOf('.multiplayer-medal.is-arena-season-frame,')
+    const freeEnd = css.indexOf('.multiplayer-medal.is-arena-season-champion-frame,', freeStart)
+    const freeFrame = css.slice(freeStart, freeEnd)
+    const tunedStart = css.indexOf('.multiplayer-medal.is-member-tuned.is-arena-season-frame,')
+    const tunedEnd = css.indexOf('/* Patrono frames.', tunedStart)
+    const tunedFrame = css.slice(tunedStart, tunedEnd)
+
+    expect(freeStart).toBeGreaterThan(-1)
+    expect(freeFrame).toContain('conic-gradient(')
+    expect(freeFrame).toContain('box-shadow: none')
+    expect(freeFrame).not.toContain('animation:')
+    expect(css).toContain('.multiplayer-medal.is-arena-season-top-10-frame,')
+    expect(css).toContain('.multiplayer-medal.is-arena-season-frame .multiplayer-medal-icon')
+    expect(tunedStart).toBeGreaterThan(-1)
+    expect(tunedFrame).toContain('animation: var(--season-motion-keyframes, arena-season-orbit) var(--season-frame-duration, 6.2s) var(--season-frame-easing, ease-in-out) infinite')
+    expect(tunedFrame).toContain('box-shadow:')
+    expect(css).toContain('@keyframes arena-season-orbit')
+  })
+})

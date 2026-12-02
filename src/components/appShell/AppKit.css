@@ -1,0 +1,494 @@
+/* The building blocks of the four tabs in the app shell of a phone (mobile rework, phase 4).
+   Only the components of AppKit.tsx carry these classes, and only a screen inside the shell
+   renders them: with the flags off the tokens below are the only thing this file sets. */
+
+:root {
+  --app-hair: rgba(var(--ink-rgb), 0.16);
+  --app-muted: rgba(var(--ink-rgb), 0.68);
+  --app-skeleton: rgba(var(--ink-rgb), 0.09);
+  --app-press: 3px 3px 0 var(--ink);
+  --app-press-in: 1px 1px 0 var(--ink);
+  --app-on-fill: #faf3e3;
+}
+
+:root[data-theme='dark'] {
+  --app-press: 3px 3px 0 #000;
+  --app-press-in: 1px 1px 0 #000;
+}
+
+/* ───────────── the page of a tab ───────────── */
+
+/* The root of a tab in the new design. The page keeps 16px at each side, whatever the site or the
+   store app gives `.app`, and what runs edge to edge (the chips, the sticky segments) reads it. */
+.app.app-shell-on:has(.app-page),
+.native-app .app.app-shell-on:has(.app-page) {
+  --app-page-pad: 16px;
+  padding-right: max(var(--app-page-pad), var(--safe-right));
+  padding-left: max(var(--app-page-pad), var(--safe-left));
+}
+
+.app-page {
+  color: var(--ink);
+  font-family: 'Archivo Narrow', system-ui, sans-serif;
+}
+
+/* What a screen reader reads and the screen does not show. */
+.app-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ───────────── sticky segments ───────────── */
+
+/* The segments of a tab stay under the header while their list scrolls. `.app` is a scroll
+   container on a phone (overflow-x: hidden), and a sticky node sticks to the nearest one. */
+.app-seg-sticky {
+  position: sticky;
+  top: var(--shell-top);
+  z-index: 3;
+  margin: 0 calc(-1 * var(--app-page-pad, 16px));
+  background: var(--paper);
+  padding: 6px var(--app-page-pad, 16px) 10px;
+}
+
+.app-seg-sticky > .app-seg { margin: 0; }
+
+@supports (overflow: clip) {
+  .app.app-shell-on:has(.app-seg-sticky) { overflow-x: clip; }
+}
+
+/* ───────────── sections ───────────── */
+
+.app-section { margin-top: 26px; }
+.app-section:first-child { margin-top: 0; }
+.app-section.is-minor { margin-top: 16px; }
+
+.app-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.app-section-head h2,
+.app-section-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.app-section.is-minor > .app-section-head h3 { font-size: 18px; }
+
+.app-section.is-kicker > .app-section-head { margin: 0 0 6px 4px; }
+
+.app-section.is-kicker > .app-section-head h2,
+.app-section.is-kicker > .app-section-head h3,
+.app-section-note {
+  color: var(--app-muted);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.app-section-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--green-dark);
+  font: 700 15px/1 'Archivo Narrow', sans-serif;
+  white-space: nowrap;
+}
+
+/* ───────────── buttons ───────────── */
+
+.app-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--yellow);
+  box-shadow: var(--app-press);
+  padding: 10px 18px;
+  color: #221c13;
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 70ms, box-shadow 70ms;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app-btn:active {
+  box-shadow: var(--app-press-in);
+  transform: translate(2px, 2px);
+}
+
+/* The green of the day theme in both themes: the night green is too light for cream text. */
+.app-btn.is-green { background: #19713a; color: var(--app-on-fill); }
+.app-btn.is-ink { background: var(--ink); color: var(--paper); }
+.app-btn.is-ghost { background: var(--paper-card); color: var(--ink); }
+
+.app-btn.is-small {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 16px;
+}
+
+.app-btn.is-auto { width: auto; }
+
+/* A text button: "Sair da conta", "Agora não". */
+.app-btn.is-plain {
+  min-height: 44px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-soft);
+  font: 700 17px/1.1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.app-btn.is-plain:active { opacity: 0.6; transform: none; box-shadow: none; }
+.app-btn.is-plain.is-danger { color: var(--red); }
+
+.app-btn:disabled,
+.app-btn[aria-disabled='true'] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.app-btn:focus-visible,
+.app-row.is-link:focus-visible,
+.app-chip:focus-visible,
+.app-section-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.app-btn-arrow { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; }
+
+/* Two buttons side by side: "Criar sala" and "Tenho um código". */
+.app-btn-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* ───────────── groups and rows ───────────── */
+
+.app-group,
+.app-card {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+}
+
+.app-group { overflow: hidden; }
+.app-card { padding: 14px; }
+
+.app-row {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--app-hair);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 12px 8px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.app-group > .app-row:first-child { border-top: 0; }
+
+.app-row.is-link {
+  min-height: 56px;
+  padding: 10px 12px 10px 14px;
+  cursor: pointer;
+}
+
+.app-row.is-link:active { background: rgba(var(--ink-rgb), 0.06); }
+.app-row.is-link:focus-visible { outline-offset: -3px; }
+.app-row.is-highlight { background: rgba(240, 179, 19, 0.2); }
+
+.app-row-main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-row-title {
+  color: var(--ink);
+  font: 700 17px/1.15 'Archivo Narrow', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.app-row-sub {
+  margin-top: 2px;
+  color: var(--app-muted);
+  font: 400 14px/1.25 'Archivo Narrow', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.app-row-chevron {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--app-muted);
+}
+
+/* ───────────── pills, avatars, marks ───────────── */
+
+.app-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0 8px;
+  color: var(--ink);
+  font: 700 12px/1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.app-pill.is-live { border-color: #bd3327; background: #bd3327; color: #fff; }
+
+.app-pill.is-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #fff;
+  animation: app-pill-blink 1.2s infinite;
+}
+
+@keyframes app-pill-blink { 50% { opacity: 0.2; } }
+
+.app-pill.is-wait { border-color: #221c13; background: var(--yellow); color: #221c13; }
+.app-pill.is-soft { border-color: var(--app-hair); color: var(--ink-soft); }
+.app-pill.is-member { border-color: #221c13; background: #221c13; color: var(--yellow); }
+.app-pill.is-outline { border-color: currentColor; color: inherit; }
+
+.app-avatars { display: flex; flex: none; }
+
+.app-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: -8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: #19713a;
+  color: #faf3e3;
+  font: 400 10px/1 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.app-avatar:first-child { margin-left: 0; }
+.app-avatar[data-tone='blue'] { background: #1f4e9c; }
+.app-avatar[data-tone='red'] { background: #bd3327; }
+.app-avatar[data-tone='brown'] { background: #7a4f1d; }
+.app-avatar[data-tone='navy'] { background: #253d66; }
+.app-avatar[data-tone='purple'] { background: #5b3a8c; }
+
+.app-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #19713a;
+  color: #faf3e3;
+  font: 400 14px/1 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.app-mark[data-tone='blue'] { background: #1f4e9c; }
+.app-mark[data-tone='red'] { background: #bd3327; }
+.app-mark[data-tone='gold'] { background: #b8860b; }
+.app-mark[data-tone='ink'] { background: #221c13; color: var(--yellow); }
+
+/* ───────────── chips ───────────── */
+
+/* The row runs to both edges of the screen: the page keeps 16px at each side. */
+.app-chips {
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--app-page-pad, 16px));
+  padding: 2px var(--app-page-pad, 16px) 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.app-chips::-webkit-scrollbar { display: none; }
+
+.app-chip {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: var(--paper-card);
+  padding: 0 14px;
+  color: var(--ink);
+  font: 700 15px/1 'Archivo Narrow', sans-serif;
+  scroll-snap-align: start;
+  white-space: nowrap;
+}
+
+.app-chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+/* ───────────── loading, empty, error ───────────── */
+
+.app-sk {
+  display: block;
+  position: relative;
+  border-radius: 6px;
+  background: var(--app-skeleton);
+  overflow: hidden;
+}
+
+.app-sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  animation: app-sk-shimmer 1.2s infinite;
+}
+
+:root[data-theme='dark'] .app-sk::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+@keyframes app-sk-shimmer { to { transform: translateX(100%); } }
+
+.app-sk-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--app-hair);
+  padding: 12px 14px;
+}
+
+.app-sk-row:first-child { border-top: 0; }
+.app-sk-dot { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.app-sk-lines { display: grid; flex: 1 1 0; gap: 7px; min-width: 0; }
+.app-sk-line { width: 60%; height: 14px; }
+.app-sk-line.is-short { width: 40%; height: 11px; }
+
+.app-empty {
+  border: 2px dashed rgba(var(--ink-rgb), 0.35);
+  border-radius: 8px;
+  padding: 26px 18px 22px;
+  text-align: center;
+}
+
+.app-empty.is-note { padding: 18px; }
+
+.app-empty-glyph {
+  color: rgba(var(--ink-rgb), 0.3);
+  font: 400 40px/1 'Anton', sans-serif;
+}
+
+.app-empty h3 {
+  margin: 8px 0 6px;
+  color: var(--ink);
+  font: 400 22px/1.05 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.app-empty p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font: 400 15px/1.35 'Archivo Narrow', sans-serif;
+}
+
+.app-empty p:last-child { margin-bottom: 0; }
+
+.app-error { display: grid; gap: 10px; }
+
+.app-error-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  background: rgba(189, 51, 39, 0.07);
+  padding: 12px 14px;
+}
+
+/* A red dark enough to read on the red wash of the card by day (4.7:1). */
+.app-error-card .app-row-title { color: #b02e23; }
+:root[data-theme='dark'] .app-error-card .app-row-title { color: var(--red); }
+
+/* Offline in the shell the bar under the header speaks: the card is a quiet line. */
+.app-error.is-offline {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font: 400 14px/1.35 'Archivo Narrow', sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sk::after,
+  .app-pill.is-live::before { animation: none; }
+  .app-btn { transition: none; }
+}

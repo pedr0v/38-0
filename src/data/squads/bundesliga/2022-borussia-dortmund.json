@@ -1,0 +1,264 @@
+{
+  "id": "2022-borussia-dortmund",
+  "year": 2022,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Vice da Bundesliga 2022",
+    "en": "Bundesliga 2022 runners-up",
+    "es": "Subcampeón de la Bundesliga 2022"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Dortmund de Marco Rose marcou 85 gols na liga e terminou em segundo, com 69 pontos, oito atrás do Bayern de Munique, que garantiu o título ao vencer o confronto direto por 3 a 1, em Munique, em 23 de abril de 2022. Erling Haaland fez 22 gols na Bundesliga e 29 na temporada. Fora da liga, perdeu a Supercopa para o Bayern, caiu na Copa da Alemanha diante do St. Pauli e parou no Rangers nos playoffs da Liga Europa.",
+    "en": "Marco Rose's Dortmund scored 85 league goals and finished second with 69 points, eight behind Bayern Munich, who clinched the title by beating them 3-1 in Munich on 23 April 2022. Erling Haaland scored 22 league goals and 29 in all competitions. Outside the league, Dortmund lost the DFL-Supercup to Bayern, went out of the DFB-Pokal at St. Pauli and were beaten by Rangers in the Europa League play-offs.",
+    "es": "El Dortmund de Marco Rose marcó 85 goles en la liga y terminó segundo, con 69 puntos, a ocho del Bayern Múnich, que aseguró el título al ganarle 3 a 1 en Múnich el 23 de abril de 2022. Erling Haaland anotó 22 goles en la Bundesliga y 29 en la temporada. Fuera de la liga, perdió la Supercopa ante el Bayern, quedó eliminado de la Copa de Alemania por el St. Pauli y cayó ante el Rangers en los playoffs de la Europa League."
+  },
+  "players": [
+    {
+      "name": "Gregor Kobel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni Reyna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mahmoud Dahoud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Erling Haaland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thorgan Hazard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Reus",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raphaël Guerreiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nico Schulz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Youssoufa Moukoko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julian Brandt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Reinier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Donyell Malen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jude Bellingham",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Steffen Tigges",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Axel Witsel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felix Passlack",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marin Pongračić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marwin Hitz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roman Bürki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marius Wolf",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

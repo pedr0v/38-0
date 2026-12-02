@@ -1,0 +1,377 @@
+{
+  "id": "2006-middlesbrough",
+  "year": 2006,
+  "club": "Middlesbrough",
+  "shortName": "MID",
+  "title": {
+    "pt": "Vice da Copa da UEFA 2006",
+    "en": "UEFA Cup 2006 runners-up",
+    "es": "Subcampeón de la Copa de la UEFA 2006"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#D9232C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Middlesbrough chegou à final da Copa da UEFA de 2006 após duas viradas impressionantes de três gols de desvantagem em rodadas anteriores, apenas para perder por 4 a 0 para o Sevilla na maior partida da história do clube.",
+    "en": "Middlesbrough reached the 2006 UEFA Cup final after two astonishing comebacks from three goals down in earlier rounds, only to lose 4-0 to Sevilla in the club's biggest-ever match.",
+    "es": "El Middlesbrough alcanzó la final de la Copa de la UEFA de 2006 tras dos asombrosas remontadas de tres goles de desventaja en rondas anteriores, solo para perder 4-0 ante el Sevilla en el partido más grande de la historia del club."
+  },
+  "players": [
+    {
+      "name": "Mark Schwarzer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dependable Australian goalkeeper and the long-serving spine of the side"
+      }
+    },
+    {
+      "name": "Brad Jones",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Australian back-up goalkeeper covering through the campaign"
+      }
+    },
+    {
+      "name": "Stuart Parnaby",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown right-back who started the UEFA Cup final"
+      }
+    },
+    {
+      "name": "Chris Riggott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English centre-back who scored crucial goals during the European run"
+      }
+    },
+    {
+      "name": "Gareth Southgate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club captain and former England defender leading from the back"
+      }
+    },
+    {
+      "name": "Ugo Ehiogu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced English centre-half providing aerial strength"
+      }
+    },
+    {
+      "name": "Franck Queudrue",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative French left-back with a fierce left foot"
+      }
+    },
+    {
+      "name": "Andrew Davies",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English defender offering cover at the back"
+      }
+    },
+    {
+      "name": "George Boateng",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic Dutch midfielder who anchored the engine room"
+      }
+    },
+    {
+      "name": "Fabio Rochemback",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian midfielder with a thunderous shot from distance"
+      }
+    },
+    {
+      "name": "Doriva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy Brazilian holding midfielder adding balance"
+      }
+    },
+    {
+      "name": "Stewart Downing",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England winger and the academy graduate who shone on the left"
+      }
+    },
+    {
+      "name": "Gaizka Mendieta",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "former Spain star bringing experience and class to the midfield"
+      }
+    },
+    {
+      "name": "Lee Cattermole",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage English midfielder breaking into the first team"
+      }
+    },
+    {
+      "name": "James Morrison",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder emerging from the academy ranks"
+      }
+    },
+    {
+      "name": "Adam Johnson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising winger learning his trade on the fringes"
+      }
+    },
+    {
+      "name": "Mark Viduka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "powerful Australian striker who led the line and scored key European goals"
+      }
+    },
+    {
+      "name": "Jimmy Floyd Hasselbaink",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fearsome Dutch finisher whose goals fired the run to the final"
+      }
+    },
+    {
+      "name": "Yakubu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "strong Nigerian striker and a consistent source of goals"
+      }
+    },
+    {
+      "name": "Massimo Maccarone",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian striker whose late headers completed two miracle comebacks"
+      }
+    },
+    {
+      "name": "Malcolm Christie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English striker providing depth in attack when fit"
+      }
+    },
+    {
+      "name": "Tony McMahon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy full-back providing cover on the right"
+      }
+    },
+    {
+      "name": "Matthew Bates",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young defender on the edges of the squad"
+      }
+    }
+  ]
+}

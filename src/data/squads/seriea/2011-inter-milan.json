@@ -1,0 +1,254 @@
+{
+  "id": "2011-inter-milan",
+  "year": 2011,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice da Serie A 2011",
+    "en": "Serie A 2011 runners-up",
+    "es": "Subcampeón de la Serie A 2011"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A Inter de Rafael Benítez ganhou a Supercopa da Itália e o Mundial de Clubes, com 3 a 0 sobre o TP Mazembe, mas ele saiu em 23 de dezembro de 2010, 13 pontos atrás do líder Milan. Leonardo fez 33 pontos em 13 jogos, recorde da Serie A, e o time terminou em segundo com 76, seis atrás do Milan. Samuel Eto'o marcou 21 gols na liga e dois no 3 a 1 sobre o Palermo na final da Copa da Itália.",
+    "en": "Rafael Benítez's Inter won the Supercoppa Italiana and the Club World Cup, beating TP Mazembe 3-0, but he left on 23 December 2010 with the team 13 points behind leaders Milan. Leonardo then set a league record of 33 points in 13 games, and Inter finished second on 76, six behind Milan. Samuel Eto'o scored 21 league goals and two in the 3-1 Coppa Italia final win over Palermo.",
+    "es": "El Inter de Rafael Benítez ganó la Supercopa de Italia y el Mundial de Clubes, con un 3 a 0 sobre el TP Mazembe, pero él se fue el 23 de diciembre de 2010, con el equipo a 13 puntos del líder Milan. Leonardo sumó 33 puntos en 13 partidos, récord de la Serie A, y el Inter terminó segundo con 76, seis menos que el Milan. Samuel Eto'o marcó 21 goles en la liga y dos en el 3 a 1 sobre el Palermo en la final de la Copa Italia."
+  },
+  "players": [
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luca Castellazzi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Iván Córdoba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Zanetti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lúcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrea Ranocchia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Materazzi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Walter Samuel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Chivu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yuto Nagatomo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dejan Stanković",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wesley Sneijder",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Houssine Kharja",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "McDonald Mariga",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Esteban Cambiasso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Philippe Coutinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nwankwo Obiora",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giampaolo Pazzini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Samuel Eto'o",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Milito",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Goran Pandev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

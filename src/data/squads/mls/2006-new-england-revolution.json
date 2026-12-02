@@ -1,0 +1,258 @@
+{
+  "id": "2006-new-england-revolution",
+  "year": 2006,
+  "club": "New England Revolution",
+  "shortName": "NER",
+  "title": {
+    "pt": "Vice da MLS 2006",
+    "en": "MLS 2006 runners-up",
+    "es": "Subcampeón de la MLS 2006"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#0a2240",
+    "secondary": "#ce0e2d"
+  },
+  "curiosity": {
+    "pt": "O New England Revolution de Steve Nicol foi 2º na Conferência Leste e chegou à segunda final seguida da MLS Cup. Eliminou o Chicago Fire nos pênaltis, com duas defesas e um gol do goleiro Matt Reis, e bateu o D.C. United por 1 a 0 com gol de Taylor Twellman. Em Frisco, Twellman marcou na prorrogação, Brian Ching empatou 71 segundos depois e o Houston Dynamo venceu por 4 a 3 a primeira disputa de pênaltis da história da MLS Cup.",
+    "en": "Steve Nicol's New England Revolution finished second in the Eastern Conference and reached a second straight MLS Cup final. They eliminated the Chicago Fire on penalties, goalkeeper Matt Reis saving two kicks and scoring one, and beat D.C. United 1-0 with a Taylor Twellman goal. In Frisco, Twellman scored in extra time, Brian Ching equalised 71 seconds later and the Houston Dynamo won 4-3 in the first penalty shootout in MLS Cup history.",
+    "es": "El New England Revolution de Steve Nicol fue segundo en la Conferencia Este y llegó a su segunda final consecutiva de la MLS Cup. Eliminó al Chicago Fire por penales, con dos atajadas y un gol del arquero Matt Reis, y venció 1 a 0 al D.C. United con gol de Taylor Twellman. En Frisco, Twellman marcó en la prórroga, Brian Ching empató 71 segundos después y el Houston Dynamo ganó 4 a 3 la primera tanda de penales de la historia de la MLS Cup."
+  },
+  "players": [
+    {
+      "name": "Matt Reis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Taylor Twellman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andy Dorman",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jay Heaps",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Parkhurst",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steve Ralston",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shalrie Joseph",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clint Dempsey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "James Riley",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeff Larentowicz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joe Franchino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Cancela",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pat Noonan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Avery John",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tony Lochhead",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Hernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Khano Smith",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kyle Brown",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Willie Sims",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Manuel Abundis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jani Galik",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marshall Leonard",
+      "pos": [
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danny Wynn",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

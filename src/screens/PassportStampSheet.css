@@ -1,0 +1,114 @@
+/* The detail of a Passport page in the app shell (Passport.tsx): the sheet with its three stamps,
+   opened from a card of the Passaporte tab. Only the shell renders these classes. */
+
+.passport-stamp-sheet {
+  --overlay-sheet-width: 460px;
+  --stamp-sheet-empty: rgba(var(--ink-rgb), 0.32);
+}
+/* Over the bottom padding OverlaySheet gives a panel without a footer (the safe area alone). */
+.overlay-sheet .overlay-sheet-panel.passport-stamp-sheet .overlay-sheet-scroll {
+  display: grid;
+  gap: 14px;
+  padding: 12px 20px max(20px, calc(var(--safe-bottom) + 12px));
+}
+.stamp-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px dashed var(--ink);
+  padding-bottom: 12px;
+}
+.stamp-sheet-head > div { min-width: 0; }
+.stamp-sheet-kicker {
+  margin: 0 0 4px;
+  color: var(--ink-soft);
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.stamp-sheet-head h2 {
+  margin: 0;
+  font: 400 clamp(24px, 7vw, 30px)/1.04 'Anton', sans-serif;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.stamp-sheet-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -8px -10px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.stamp-sheet-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 0;
+}
+.stamp-sheet-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+.stamp-sheet-seal {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 2px dashed var(--stamp-sheet-empty);
+  border-radius: 50%;
+  color: var(--stamp-sheet-empty);
+  font: 400 24px/1 'Anton', sans-serif;
+}
+.stamp-sheet-stamp.is-stamped .stamp-sheet-seal {
+  border: 3px double var(--red);
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+  color: var(--red);
+}
+.stamp-sheet-stamp.is-normal.is-stamped .stamp-sheet-seal { transform: rotate(-8deg); }
+.stamp-sheet-stamp.is-encyclopedia.is-stamped .stamp-sheet-seal { transform: rotate(6deg); }
+.stamp-sheet-stamp.is-stars.is-stamped .stamp-sheet-seal { transform: rotate(-4deg); }
+.stamp-sheet-name {
+  max-width: 100%;
+  font: 700 14px/1.2 'Archivo Narrow', sans-serif;
+  overflow-wrap: anywhere;
+}
+.stamp-sheet-state {
+  color: var(--ink-soft);
+  font: 700 10px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stamp-sheet-stamp.is-stamped .stamp-sheet-state { color: var(--red); }
+.stamp-sheet-lead {
+  margin: 0;
+  font: 700 17px/1.35 'Archivo Narrow', sans-serif;
+}
+.stamp-sheet-facts,
+.stamp-sheet-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 14px/1.4 'Archivo Narrow', sans-serif;
+}
+.stamp-sheet-play {
+  width: 100%;
+  min-height: 52px;
+  white-space: normal;
+}
+/* A page a free player cannot open alone keeps the yellow of .btn; an open one is green. */
+
+@media (max-width: 640px) {
+  /* As tall as the page detail, at the bottom of the screen. */
+  .overlay-sheet .overlay-sheet-panel.passport-stamp-sheet { flex: 0 1 auto; }
+}

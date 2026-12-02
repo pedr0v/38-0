@@ -1,0 +1,282 @@
+{
+  "id": "1981-gremio",
+  "year": 1981,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Brasileirão 1981",
+    "en": "Brasileirão 1981",
+    "es": "Brasileirão 1981"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeiro Brasileirão do Grêmio, comandado por Ênio Andrade: vitórias sobre o São Paulo na ida e na volta, com gol antológico de Baltazar no Morumbi, bola matada no peito e chute no ângulo.",
+    "en": "Grêmio's first Brasileirão, led by Ênio Andrade: wins over São Paulo in both legs, with a legendary goal by Baltazar at the Morumbi, the ball controlled on his chest and a shot into the top corner.",
+    "es": "Primer Brasileirão del Grêmio, dirigido por Ênio Andrade: victorias sobre el São Paulo en la ida y en la vuelta, con un gol antológico de Baltazar en el Morumbi, balón bajado con el pecho y disparo al ángulo."
+  },
+  "players": [
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Capitão na melhor fase da carreira, fechou o gol nos momentos decisivos do título"
+      }
+    },
+    {
+      "name": "Remi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Uchôa",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Titular no jogo de ida da final"
+      }
+    },
+    {
+      "name": "Newmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "De León",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Caudilho uruguaio, líder absoluto da defesa tricolor"
+      }
+    },
+    {
+      "name": "Baidek",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vilson Tadei",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jurandir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo Isidoro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 1981, motor do primeiro Brasileirão gremista"
+      }
+    },
+    {
+      "name": "Tarciso",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Ídolo de uma década no ataque tricolor"
+      }
+    },
+    {
+      "name": "Odair",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Baltazar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "O Artilheiro de Deus, autor do gol do título no Morumbi"
+      }
+    },
+    {
+      "name": "Renato Sá",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Beto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Jovem goleiro que seguiria no grupo campeão da América em 1983"
+      }
+    },
+    {
+      "name": "Vantuir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veterano campeão brasileiro de 1971 pelo Atlético-MG"
+      }
+    },
+    {
+      "name": "Vicente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Silmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Plein",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Leandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tonho Gil",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Garoto recém-chegado do interior; explodiria como herói mundial em 1983"
+      }
+    }
+  ]
+}

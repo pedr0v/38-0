@@ -1,0 +1,392 @@
+{
+  "id": "2000-vasco",
+  "year": 2000,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Brasileirão 2000",
+    "en": "Brasileirão 2000",
+    "es": "Brasileirão 2000"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Romário marcou 20 gols na campanha da Copa João Havelange e a final contra o São Caetano, remarcada após o desabamento da grade em São Januário, só terminou em 18 de janeiro de 2001.",
+    "en": "Romário scored 20 goals in the Copa João Havelange campaign and the final against São Caetano, rescheduled after the railing collapsed at São Januário, only ended on 18 January 2001.",
+    "es": "Romário marcó 20 goles en la campaña de la Copa João Havelange y la final contra São Caetano, reprogramada tras el derrumbe de la valla en São Januário, solo terminó el 18 de enero de 2001."
+  },
+  "players": [
+    {
+      "name": "Helton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jovem goleiro do tetra que faria história no Porto"
+      }
+    },
+    {
+      "name": "Fábio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva em 2000, viraria recordista de jogos e ídolo eterno do futebol brasileiro"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tetracampeão do mundo em 94, fechou a carreira com mais um título nacional"
+      }
+    },
+    {
+      "name": "Clébson",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Defensor versátil, titular na decisão contra o São Caetano"
+      }
+    },
+    {
+      "name": "Odvan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro revelado em São Januário, pilar da defesa cruz-maltina"
+      }
+    },
+    {
+      "name": "Júnior Baiano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Xerife da Copa de 98, imposição e raça na zaga do tetra"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro de três Copas, elegância e leitura de jogo no fim da carreira"
+      }
+    },
+    {
+      "name": "Paulo Miranda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão e ajudou a segurar o título"
+      }
+    },
+    {
+      "name": "Gilberto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral que despontaria para a Seleção e o futebol alemão"
+      }
+    },
+    {
+      "name": "Jorginho Paulista",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez um dos gols da final contra o São Caetano"
+      }
+    },
+    {
+      "name": "Nasa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de marcação implacável, escudo da defesa no tetra"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção de meio-campo que entrou no jogo do título"
+      }
+    },
+    {
+      "name": "Juninho Pernambucano",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Maestro do tetra antes de virar o rei das faltas no Lyon"
+      }
+    },
+    {
+      "name": "Juninho Paulista",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Abriu o placar na decisão e seria campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canhota mágica da geração de São Januário, futuro ídolo da torcida"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dribles curtos e ousadia, entrou em campo na decisão do tetra"
+      }
+    },
+    {
+      "name": "Euller",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Filho do Vento, parceiro de ataque ideal para Romário"
+      }
+    },
+    {
+      "name": "Romário",
+      "pos": [
+        "CA"
+      ],
+      "overall": 95,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Baixinho genial, melhor do mundo em 94 e decisivo com 20 gols na campanha do tetra"
+      }
+    },
+    {
+      "name": "Márcio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva remanescente da Libertadores de 98"
+      }
+    },
+    {
+      "name": "Geder",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro formado na Colina no elenco do tetra"
+      }
+    },
+    {
+      "name": "Fabiano Eller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro que anos depois venceria a América pelo Internacional"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canhota refinada como opção no meio-campo cruz-maltino"
+      }
+    },
+    {
+      "name": "Viola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "De volta à Colina, decisivo também na Mercosul daquele ano"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "O Animal voltou ao Vasco em 2000 para reforçar o ano vitorioso"
+      }
+    }
+  ]
+}

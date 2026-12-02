@@ -1,0 +1,362 @@
+{
+  "id": "1959-nottm-forest",
+  "year": 1959,
+  "club": "Nottingham Forest",
+  "shortName": "NFO",
+  "title": {
+    "pt": "FA Cup 1959",
+    "en": "FA Cup 1959",
+    "es": "FA Cup 1959"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DD0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Forest venceu o Luton Town por 2 a 0 para conquistar a FA Cup apesar de jogar o segundo tempo com dez homens após Roy Dwight quebrar a perna, tendo já marcado.",
+    "en": "Forest beat Luton Town 2-0 to win the FA Cup despite playing the second half with ten men after Roy Dwight broke his leg, having already scored.",
+    "es": "El Forest venció al Luton Town por 2 a 0 para conquistar la FA Cup a pesar de jugar la segunda mitad con diez hombres tras la fractura de pierna de Roy Dwight, que ya había marcado."
+  },
+  "players": [
+    {
+      "name": "Chic Thomson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish goalkeeper and last line of the Cup-winning side"
+      }
+    },
+    {
+      "name": "Harold Gordon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover at the City Ground"
+      }
+    },
+    {
+      "name": "Bill Whare",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Channel Islander right-back of the Cup-winning team"
+      }
+    },
+    {
+      "name": "Joe McDonald",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland left-back and steady defender"
+      }
+    },
+    {
+      "name": "Bob McKinlay",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rock-solid centre-half and Forest's record appearance holder"
+      }
+    },
+    {
+      "name": "Jeff Whitefoot",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed wing-half and former Busby Babe"
+      }
+    },
+    {
+      "name": "Jack Burkitt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inspirational captain who lifted the FA Cup at Wembley"
+      }
+    },
+    {
+      "name": "Roy Dwight",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "right winger who scored then broke his leg in the final, cousin of Elton John"
+      }
+    },
+    {
+      "name": "Stewart Imlach",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland left winger and World Cup player, a creative spark"
+      }
+    },
+    {
+      "name": "Tommy Wilson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward who headed Forest's second goal in the final"
+      }
+    },
+    {
+      "name": "Johnny Quigley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful inside-forward of the Cup-winning team"
+      }
+    },
+    {
+      "name": "Billy Gray",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced inside-forward who set up the winning goal"
+      }
+    },
+    {
+      "name": "Geoff Vowden",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward providing cover up front"
+      }
+    },
+    {
+      "name": "Chris Joyce",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-half deputising in midfield"
+      }
+    },
+    {
+      "name": "Jim Iley",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative wing-half providing cover"
+      }
+    },
+    {
+      "name": "John Cobb",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward squad option"
+      }
+    },
+    {
+      "name": "Bobby McKinlay",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensive cover at the back"
+      }
+    },
+    {
+      "name": "Jim Barrett",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve forward at the City Ground"
+      }
+    },
+    {
+      "name": "Doug Lishman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran forward and former Arsenal star in the squad"
+      }
+    },
+    {
+      "name": "Geoff Thomas",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing cover"
+      }
+    },
+    {
+      "name": "Peter Watson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender in the wider squad"
+      }
+    },
+    {
+      "name": "Calvin Palmer",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young half-back coming through at Forest"
+      }
+    }
+  ]
+}

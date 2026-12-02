@@ -1,0 +1,273 @@
+{
+  "id": "nigeria-1994",
+  "year": 1994,
+  "club": "Nigeria",
+  "shortName": "NGA",
+  "title": {
+    "pt": "Oitavas de final 1994",
+    "en": "Round of 16 1994",
+    "es": "Octavos de final 1994"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#008751",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Estreantes em Copas do Mundo que lideraram um grupo com Argentina, Bulgária e Grécia com o futebol mais alegre da USA 94, as Super Águias estavam a dois minutos das quartas de final antes de o empate tardio de Roberto Baggio e o pênalti na prorrogação partirem o coração nigeriano.",
+    "en": "World Cup debutants who topped a group containing Argentina, Bulgaria and Greece with the most joyful football of USA 94, the Super Eagles stood two minutes from the quarter-finals before Roberto Baggio's late equaliser and extra-time penalty broke Nigerian hearts.",
+    "es": "Debutantes en Copas del Mundo que lideraron un grupo con Argentina, Bulgaria y Grecia con el fútbol más alegre de USA 94, las Súper Águilas estaban a dos minutos de los cuartos de final antes de que el empate tardío de Roberto Baggio y el penalti en la prórroga rompieran el corazón nigeriano."
+  },
+  "players": [
+    {
+      "name": "Rashidi Yekini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored Nigeria's first ever World Cup goal against Bulgaria and shook the net in one of the tournament's most iconic celebrations; 1993 African Footballer of the Year."
+      }
+    },
+    {
+      "name": "Jay-Jay Okocha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A 20-year-old showman whose stepovers and audacity lit up USA 94 — so good they named him twice."
+      }
+    },
+    {
+      "name": "Finidi George",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Ajax's flying winger curled in a beauty against Greece and crawled to the corner flag for the unforgettable dog celebration."
+      }
+    },
+    {
+      "name": "Daniel Amokachi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The Bull: scored against Bulgaria and added a thunderous long-range strike against Greece."
+      }
+    },
+    {
+      "name": "Emmanuel Amunike",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored against Bulgaria and put Nigeria ahead of Italy in the round of 16; named 1994 African Footballer of the Year."
+      }
+    },
+    {
+      "name": "Peter Rufai",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Dodo Mayana: a Nigerian prince in goal for the country's World Cup debut and the 1994 AFCON triumph."
+      }
+    },
+    {
+      "name": "Uche Okechukwu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "The Gentle Giant: Fenerbahçe's commanding centre-back anchored the Super Eagles' defence."
+      }
+    },
+    {
+      "name": "Sunday Oliseh",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Only 19 at USA 94, the midfield anchor who would later score the legendary volley against Spain in 1998."
+      }
+    },
+    {
+      "name": "Augustine Eguavoen",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Dependable right-back who started three of Nigeria's four matches at USA 94 and later coached the Super Eagles."
+      }
+    },
+    {
+      "name": "Samson Siasia",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lobbed the Argentina goalkeeper to put debutants Nigeria ahead against Maradona's side."
+      }
+    },
+    {
+      "name": "Chidi Nwanu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Anderlecht centre-back who partnered Okechukwu at the heart of the debut defence."
+      }
+    },
+    {
+      "name": "Thompson Oliha",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Tireless midfield workhorse of the 1994 AFCON champions, gone far too soon at 44."
+      }
+    },
+    {
+      "name": "Mutiu Adepoju",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "El Profesor: the Racing Santander midfielder famed for his bullet headers across three World Cups."
+      }
+    },
+    {
+      "name": "Stephen Keshi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The Big Boss: veteran captain of the debutants who later won the AFCON as both player and coach."
+      }
+    },
+    {
+      "name": "Victor Ikpeba",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "The Prince of Monaco: a 21-year-old forward who would be crowned African Footballer of the Year in 1997."
+      }
+    },
+    {
+      "name": "Michael Emenalo",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Started at left-back in three of Nigeria's four matches at USA 94 and later became Chelsea's technical director."
+      }
+    },
+    {
+      "name": "Ben Iroha",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Attacking left-back from the 1994 AFCON-winning side who battled Emenalo for the flank."
+      }
+    },
+    {
+      "name": "Uche Okafor",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile defender who provided cover across the back line without featuring in the debut campaign."
+      }
+    },
+    {
+      "name": "Efan Ekoku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Norwich City striker fresh from scoring four in one Premier League game at Everton."
+      }
+    },
+    {
+      "name": "Emeka Ezeugo",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Combative utility man who came off the bench in the opening win over Bulgaria."
+      }
+    },
+    {
+      "name": "Alloysius Agu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Loyal backup to Rufai who later became the Super Eagles' goalkeeping coach."
+      }
+    },
+    {
+      "name": "Wilfred Agbonavbare",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rayo Vallecano cult hero who completed the goalkeeping trio of the debut squad."
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "id": "copaamerica-2016-chile",
+  "year": 2016,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Campeão da Copa América de 2016",
+    "en": "2016 Copa América champions",
+    "es": "Campeón de la Copa América de 2016"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2016.",
+    "en": "This team won the 2016 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2016."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Claudio Bravo",
+      "no": "1",
+      "club": "Barcelona",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eugenio Mena",
+      "no": "2",
+      "club": "São Paulo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enzo Roco",
+      "no": "3",
+      "club": "Espanyol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauricio Isla",
+      "no": "4",
+      "club": "Marseille",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Silva",
+      "no": "5",
+      "club": "Chiapas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Pedro Fuenzalida",
+      "no": "6",
+      "club": "Universidad Católica",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "no": "7",
+      "club": "Arsenal",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "no": "8",
+      "club": "Bayern Munich",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauricio Pinilla",
+      "no": "9",
+      "club": "Atalanta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Hernández",
+      "no": "10",
+      "club": "Celta Vigo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Vargas",
+      "no": "11",
+      "club": "1899 Hoffenheim",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristopher Toselli",
+      "no": "12",
+      "club": "Universidad Católica",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Erick Pulgar",
+      "no": "13",
+      "club": "Bologna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mark González",
+      "no": "14",
+      "club": "Sport Recife",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jean Beausejour",
+      "no": "15",
+      "club": "Colo-Colo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Castillo",
+      "no": "16",
+      "club": "Universidad Católica",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gary Medel",
+      "no": "17",
+      "club": "Inter Milan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Jara",
+      "no": "18",
+      "club": "Universidad de Chile",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Orellana",
+      "no": "19",
+      "club": "Celta Vigo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Charles Aránguiz",
+      "no": "20",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Díaz",
+      "no": "21",
+      "club": "Celta Vigo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edson Puch",
+      "no": "22",
+      "club": "LDU Quito",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Johnny Herrera",
+      "no": "23",
+      "club": "Universidad de Chile",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

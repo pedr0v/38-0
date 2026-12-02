@@ -1,0 +1,276 @@
+{
+  "id": "1990-west-germany",
+  "year": 1990,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Campeões Mundiais de 1990",
+    "en": "1990 World Champions",
+    "es": "Campeones Mundiales de 1990"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Na Itália, a Alemanha Ocidental de Beckenbauer conquistou seu terceiro título na sua última Copa antes da reunificação, vingando a derrota de 1986 com o pênalti de Brehme aos 85 minutos da final contra a Argentina.",
+    "en": "In Italy, Beckenbauer's West Germany won their third title in their last World Cup before reunification, avenging the 1986 defeat with Brehme's penalty in the 85th minute of the final against Argentina.",
+    "es": "En Italia, la Alemania Occidental de Beckenbauer conquistó su tercer título en su última Copa antes de la reunificación, vengando la derrota de 1986 con el penalti de Brehme al minuto 85 de la final contra Argentina."
+  },
+  "players": [
+    {
+      "name": "Bodo Illgner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved Stuart Pearce's penalty in the semi-final against England and did not concede a goal in the entire knockout stage."
+      }
+    },
+    {
+      "name": "Raimond Aumann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bayern goalkeeper brought along as Illgner's immediate backup."
+      }
+    },
+    {
+      "name": "Andreas Köpke",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefan Reuter",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A speedster at right-back, he rotated with Berthold throughout the campaign."
+      }
+    },
+    {
+      "name": "Andreas Brehme",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Converted the penalty that decided the final against Argentina and was named in the Team of the Tournament; he finished 3rd in the 1990 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Jürgen Kohler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "A relentless marker, regarded as one of the best man-to-man centre-backs of his generation."
+      }
+    },
+    {
+      "name": "Klaus Augenthaler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The sweeper of the third-title campaign, bringing the ball out of defence with Beckenbauer-style elegance."
+      }
+    },
+    {
+      "name": "Guido Buchwald",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Shut down Maradona in the final and earned the nickname 'Diego' for his performance."
+      }
+    },
+    {
+      "name": "Thomas Berthold",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Right wing-back in Beckenbauer's 3-5-2, a starter in the final in Rome."
+      }
+    },
+    {
+      "name": "Paul Steiner",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hans Pflügler",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Bayern full-back who covered the left flank for part of the campaign."
+      }
+    },
+    {
+      "name": "Pierre Littbarski",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A bow-legged dribbler, a starter in the final in his third consecutive World Cup."
+      }
+    },
+    {
+      "name": "Thomas Häßler",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A diminutive, creative force in the German midfield, the engine of the team's play down the flanks."
+      }
+    },
+    {
+      "name": "Lothar Matthäus",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Captain and master of the midfield, he scored 4 goals during the campaign and won the 1990 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Uwe Bein",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A playmaker known for his vertical passing, a starter in the opening rout of Yugoslavia."
+      }
+    },
+    {
+      "name": "Andreas Möller",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A young attacking midfielder used as a pace option over the course of the campaign."
+      }
+    },
+    {
+      "name": "Olaf Thon",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Coolly converted the decisive penalty in the semi-final against England."
+      }
+    },
+    {
+      "name": "Günther Hermann",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rudi Völler",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored 3 goals during the campaign and won the foul that led to the title-winning penalty in the final."
+      }
+    },
+    {
+      "name": "Frank Mill",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Karl-Heinz Riedle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Came on in the semi-final and converted his kick in the penalty shootout against England."
+      }
+    },
+    {
+      "name": "Jürgen Klinsmann",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored 3 goals on the way to the title, with a monumental performance against the Netherlands in the round of 16, remembered as one of the best of the tournament; years later he would finish 3rd in the 1995 Ballon d'Or."
+      }
+    }
+  ]
+}

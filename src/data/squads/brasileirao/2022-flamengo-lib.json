@@ -1,0 +1,387 @@
+{
+  "id": "2022-flamengo-lib",
+  "year": 2022,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Libertadores 2022",
+    "en": "Libertadores 2022",
+    "es": "Libertadores 2022"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Tricampeonato da América em Guayaquil: gol de Gabigol na final contra o Athletico-PR, com Pedro artilheiro da campanha e Dorival Júnior recuperando o time.",
+    "en": "Third continental title in Guayaquil: a Gabigol goal in the final against Athletico-PR, with Pedro as the campaign's top scorer and Dorival Júnior turning the team around.",
+    "es": "Tricampeonato de América en Guayaquil: gol de Gabigol en la final contra el Athletico-PR, con Pedro goleador de la campaña y Dorival Júnior recuperando al equipo."
+  },
+  "players": [
+    {
+      "name": "Santos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assumiu a meta no mata-mata e foi seguro até a taça"
+      }
+    },
+    {
+      "name": "Diego Alves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano da era de ouro em seu último ano no clube"
+      }
+    },
+    {
+      "name": "Rodinei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "redenção completa: titular e decisivo no tri da América"
+      }
+    },
+    {
+      "name": "Guillermo Varela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uruguaio que chegou no meio do ano para reforçar a campanha"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "liderança mundial e saída de bola no tri continental"
+      }
+    },
+    {
+      "name": "Léo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cresceu no mata-mata e se firmou na zaga campeã"
+      }
+    },
+    {
+      "name": "Fabrício Bruno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço de 2022 que brigou de igual pela titularidade"
+      }
+    },
+    {
+      "name": "Filipe Luís",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inteligência tática de sobra rumo ao tri da América"
+      }
+    },
+    {
+      "name": "Ayrton Lucas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 2022 trazendo velocidade pela esquerda"
+      }
+    },
+    {
+      "name": "João Gomes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do ninho, intensidade que dominou o mata-mata"
+      }
+    },
+    {
+      "name": "Thiago Maia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "guerreiro da campanha, titular na final de Guayaquil"
+      }
+    },
+    {
+      "name": "Erick Pulgar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chileno contratado no meio do ano para a reta final"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "o Rei chegou para realizar o sonho de ser campeão da América"
+      }
+    },
+    {
+      "name": "Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "genialidade uruguaia em mais uma conquista continental"
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão tricampeão da América com a camisa rubro-negra"
+      }
+    },
+    {
+      "name": "Everton Cebolinha",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço do meio do ano com gols na reta final da Liberta"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência ofensiva no elenco tricampeão"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fez parte da campanha até sofrer grave lesão no joelho"
+      }
+    },
+    {
+      "name": "Gabigol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "de novo ele: o gol do título na final de Guayaquil"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "artilheiro da Libertadores 2022 e foi à Copa do Mundo"
+      }
+    },
+    {
+      "name": "Matheuzinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral da base no rodízio da campanha do tri"
+      }
+    },
+    {
+      "name": "Rodrigo Caio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro do bi de 2019, limitado pelas lesões em 2022"
+      }
+    },
+    {
+      "name": "Lázaro",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Ninho, opção ofensiva na campanha do tri"
+      }
+    },
+    {
+      "name": "Victor Hugo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia da base acionado na campanha continental"
+      }
+    }
+  ]
+}

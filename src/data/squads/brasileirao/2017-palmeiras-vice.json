@@ -1,0 +1,378 @@
+{
+  "id": "2017-palmeiras-vice",
+  "year": 2017,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice do Brasileirão 2017",
+    "en": "Brasileirão 2017 Runners-up",
+    "es": "Subcampeón del Brasileirão 2017"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Ano turbulento após o título de 2016: o Palmeiras trocou de técnico, arrancou na reta final com Dudu inspirado e ficou com o vice, longe dos 72 pontos do Corinthians.",
+    "en": "A turbulent year after the 2016 title: Palmeiras changed coaches, surged in the home stretch with an inspired Dudu and finished as runners-up, well short of Corinthians' 72 points.",
+    "es": "Año turbulento tras el título de 2016: el Palmeiras cambió de técnico, arrancó en la recta final con un Dudu inspirado y quedó subcampeón, lejos de los 72 puntos del Corinthians."
+  },
+  "players": [
+    {
+      "name": "Jailson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "seguiu como dono da meta alviverde após o título de 2016"
+      }
+    },
+    {
+      "name": "Fernando Prass",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo dividindo a meta no ano do vice"
+      }
+    },
+    {
+      "name": "Mayke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou do Cruzeiro e iniciou uma década de clube"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente da direita remanescente do título de 2016"
+      }
+    },
+    {
+      "name": "Yerry Mina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro-artilheiro vendido ao Barcelona após a temporada"
+      }
+    },
+    {
+      "name": "Edu Dracena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "liderança e experiência na zaga do vice"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro ano de uma longa história no Palestra"
+      }
+    },
+    {
+      "name": "Juninho",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhoto útil na defesa alviverde"
+      }
+    },
+    {
+      "name": "Egídio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de ofício na esquerda do vice"
+      }
+    },
+    {
+      "name": "Michel Bastos",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota experiente improvisada na lateral alviverde"
+      }
+    },
+    {
+      "name": "Felipe Melo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Pitbull chegou da Inter de Milão impondo respeito"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegada de área e gols importantes no meio-campo"
+      }
+    },
+    {
+      "name": "Tchê Tchê",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói de 2016 em temporada de oscilação"
+      }
+    },
+    {
+      "name": "Thiago Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação dura no rodízio do meio alviverde"
+      }
+    },
+    {
+      "name": "Alejandro Guerra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "o Lobo venezuelano, melhor da América em 2016, deu classe ao meio"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou de grave lesão para ajudar na arrancada do vice"
+      }
+    },
+    {
+      "name": "Raphael Veiga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "recém-chegado do Coritiba, ainda longe do protagonismo futuro"
+      }
+    },
+    {
+      "name": "Keno",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e gols na melhor fase da dupla com Dudu"
+      }
+    },
+    {
+      "name": "Róger Guedes",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante versátil no rodízio ofensivo do vice"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e melhor jogador do time na arrancada rumo ao vice"
+      }
+    },
+    {
+      "name": "Miguel Borja",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "contratação badalada com gols em conta-gotas"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bigode decisivo saindo do banco na campanha do vice"
+      }
+    },
+    {
+      "name": "Deyverson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 2017 com gols e polêmicas na bagagem"
+      }
+    }
+  ]
+}

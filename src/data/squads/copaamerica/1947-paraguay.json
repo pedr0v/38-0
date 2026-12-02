@@ -1,0 +1,240 @@
+{
+  "id": "copaamerica-1947-paraguay",
+  "year": 1947,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1947",
+    "en": "1947 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1947"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1947.",
+    "en": "This team finished second in the 1947 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1947."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Enrique Avalos",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Bobadilla",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Castor Cantero",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Casiano Céspedes",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Fernández",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sinforiano García",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Gavilán",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandrino Genés",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique Hugo",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César López Fretes",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leocadio Marín",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vicente Miño",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ranulfo Miranda",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Ocampos",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Rivas",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vicente Sánchez",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Bautista Villalba",
+      "no": null,
+      "club": "Sportivo Luqueño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roque Zarza",
+      "no": null,
+      "club": null,
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

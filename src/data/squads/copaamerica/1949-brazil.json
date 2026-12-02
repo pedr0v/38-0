@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-1949-brazil",
+  "year": 1949,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeão da Copa América de 1949",
+    "en": "1949 Copa América champions",
+    "es": "Campeón de la Copa América de 1949"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1949.",
+    "en": "This team won the 1949 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1949."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Ademir",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Augusto",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Barbosa",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Carlos Bauer",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bigode",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Canhotinho",
+      "no": null,
+      "club": "Palmeiras",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cláudio Pinho",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danilo",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ely",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jair",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauro Ramos",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nílton Santos",
+      "no": null,
+      "club": "Botafogo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nininho",
+      "no": null,
+      "club": "Portuguesa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Noronha",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Octávio Moraes",
+      "no": null,
+      "club": "Botafogo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Orlando",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oswaldo Baliza",
+      "no": null,
+      "club": "Botafogo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rui Campos",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simão",
+      "no": null,
+      "club": "Portuguesa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tesourinha",
+      "no": null,
+      "club": "Internacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wilson",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zizinho",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "id": "1974-liverpool",
+  "year": 1974,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "FA Cup 1974",
+    "en": "FA Cup 1974",
+    "es": "FA Cup 1974"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool esmagou o Newcastle por 3-0 na final da FA Cup de 1974, com Kevin Keegan marcando duas vezes, na última partida de Bill Shankly antes de sua surpreendente aposentadoria.",
+    "en": "Liverpool crushed Newcastle 3-0 in the 1974 FA Cup final, Kevin Keegan scoring twice, in Bill Shankly's last match before his shock retirement.",
+    "es": "El Liverpool aplastó al Newcastle por 3-0 en la final de la FA Cup de 1974, con Kevin Keegan marcando dos veces, en el último partido de Bill Shankly antes de su sorprendente retiro."
+  },
+  "players": [
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "outstanding England goalkeeper and the bedrock of Liverpool's defence"
+      }
+    },
+    {
+      "name": "Frankie Lane",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper understudying Clemence"
+      }
+    },
+    {
+      "name": "Chris Lawler",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking right-back famed for his uncanny knack of scoring goals"
+      }
+    },
+    {
+      "name": "Alec Lindsay",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured left-back with a fine left foot and excellent distribution"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy, slim centre-half who became a future club captain"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'the Anfield Iron', the fearsome and uncompromising captain"
+      }
+    },
+    {
+      "name": "Emlyn Hughes",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Crazy Horse', an energetic, inspirational England defender and leader"
+      }
+    },
+    {
+      "name": "Larry Lloyd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful centre-half competing for a starting berth"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless, ever-loyal midfielder and the club's record appearance holder"
+      }
+    },
+    {
+      "name": "Peter Cormack",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "clever Scottish midfielder who added craft and goals"
+      }
+    },
+    {
+      "name": "Brian Hall",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "studious, hard-working midfielder nicknamed 'Little Bamber'"
+      }
+    },
+    {
+      "name": "John Toshack",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering Welsh target man whose partnership with Keegan was telepathic"
+      }
+    },
+    {
+      "name": "Kevin Keegan",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "electric forward who scored twice in the 1974 cup final rout"
+      }
+    },
+    {
+      "name": "Steve Heighway",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "pacy, university-educated Irish winger with dazzling dribbling"
+      }
+    },
+    {
+      "name": "Phil Boersma",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "useful forward providing attacking cover across the front line"
+      }
+    },
+    {
+      "name": "Alec Waddle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall young reserve striker on the books"
+      }
+    },
+    {
+      "name": "Trevor Storton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve central defender offering depth"
+      }
+    },
+    {
+      "name": "Roy Evans",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back who would later manage the club"
+      }
+    },
+    {
+      "name": "Hughie McAuley",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder coming through the ranks"
+      }
+    },
+    {
+      "name": "Derek Brownbill",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder in the cup-winning squad"
+      }
+    },
+    {
+      "name": "Phil Boyce",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfield prospect on the books"
+      }
+    }
+  ]
+}

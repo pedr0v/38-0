@@ -1,0 +1,398 @@
+{
+  "id": "1962-santos-lib",
+  "year": 1962,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Libertadores 1962",
+    "en": "Libertadores 1962",
+    "es": "Libertadores 1962"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Sem Pelé, lesionado, nos dois primeiros jogos da final contra o Peñarol, o Santos venceu o desempate por 3 a 0 em Buenos Aires com dois gols do Rei em seu retorno.",
+    "en": "Without an injured Pelé in the first two final matches against Peñarol, Santos won the playoff 3-0 in Buenos Aires with two goals from the King on his return.",
+    "es": "Sin Pelé, lesionado, en los dos primeros partidos de la final contra el Peñarol, el Santos ganó el desempate por 3 a 0 en Buenos Aires con dos goles del Rey en su regreso."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "goleiro bicampeão mundial com a Seleção em 1958 e 1962, considerado o melhor do mundo na posição"
+      }
+    },
+    {
+      "name": "Laércio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva fiel de Gilmar, chegou a iniciar jogos da campanha continental"
+      }
+    },
+    {
+      "name": "Lima",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente da defesa santista, jogava em qualquer setor com a mesma seguranca"
+      }
+    },
+    {
+      "name": "Getúlio",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva que atuou na campanha da Libertadores de 1962"
+      }
+    },
+    {
+      "name": "Ismael",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil, quebrava o galho em toda a linha de fundo"
+      }
+    },
+    {
+      "name": "Mauro Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão que ergueu a Copa do Mundo de 1962 pela Seleção, zagueiro elegante e impecável"
+      }
+    },
+    {
+      "name": "Calvet",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da era de ouro santista"
+      }
+    },
+    {
+      "name": "Olavo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano experiente, atuou nas fases iniciais da campanha"
+      }
+    },
+    {
+      "name": "Dalmo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular de todas as grandes conquistas do Santos de Pelé"
+      }
+    },
+    {
+      "name": "Zito",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "bicampeão mundial pela Seleção, o cérebro e capitão do meio-campo santista"
+      }
+    },
+    {
+      "name": "Mengálvio",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia de marcação e saída de bola, campeão mundial de 1962 com a Seleção"
+      }
+    },
+    {
+      "name": "Dorval",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta-direita driblador do ataque mais famoso da história do clube"
+      }
+    },
+    {
+      "name": "Pagão",
+      "pos": [
+        "CA",
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante que substituiu Pelé nos dois primeiros jogos da final"
+      }
+    },
+    {
+      "name": "Coutinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "artilheiro da Libertadores de 1962 com 6 gols, parceiro perfeito de Pelé nas tabelas"
+      }
+    },
+    {
+      "name": "Pelé",
+      "pos": [
+        "CA",
+        "MEI",
+        "PE"
+      ],
+      "overall": 99,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "o Rei, melhor jogador de todos os tempos no auge"
+      }
+    },
+    {
+      "name": "Pepe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Canhão da Vila, segundo maior artilheiro da história do Santos"
+      }
+    },
+    {
+      "name": "Rosan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro do elenco de 1962, à sombra de Gilmar na era de ouro"
+      }
+    },
+    {
+      "name": "Formiga",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chico Formiga, veterano de marcação que cobria o meio-campo quando preciso"
+      }
+    },
+    {
+      "name": "Décio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro do grupo campeão da América de 1962"
+      }
+    },
+    {
+      "name": "Tite",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco santástico da Vila"
+      }
+    },
+    {
+      "name": "Nenê",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do grupo que conquistou a América em 1962"
+      }
+    },
+    {
+      "name": "Zoca",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "irmão mais novo de Pelé, cria da base santista"
+      }
+    },
+    {
+      "name": "Cabralzinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco campeão de 1962"
+      }
+    },
+    {
+      "name": "Bé",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do elenco da era de ouro"
+      }
+    }
+  ]
+}

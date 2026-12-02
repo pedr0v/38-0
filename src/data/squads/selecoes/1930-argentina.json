@@ -1,0 +1,278 @@
+{
+  "id": "1930-argentina",
+  "year": 1930,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 1930",
+    "en": "1930 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 1930"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#74ACDF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Argentina cruzou o Río de la Plata como favorita e vencia a final por 2–1 no intervalo, apenas para ver o Uruguai virar e ganhar por 4–2 no Centenario. Guillermo Stábile, artilheiro do torneio com 8 gols, só estreou na segunda partida.",
+    "en": "Argentina crossed the Río de la Plata as favourites and led the final 2–1 at half-time, only to watch Uruguay come back to win 4–2 at the Centenario. Guillermo Stábile, the tournament's top scorer with 8 goals, did not make his debut until the second match.",
+    "es": "Argentina cruzó el Río de la Plata como favorita y ganaba la final 2–1 al descanso, solo para ver a Uruguay remontar y ganar 4–2 en el Centenario. Guillermo Stábile, máximo goleador del torneo con 8 goles, no debutó hasta el segundo partido."
+  },
+  "players": [
+    {
+      "name": "Ángel Bossio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "'The Elastic Marvel', a spectacular goalkeeper who guarded the Argentine goal in the first three matches."
+      }
+    },
+    {
+      "name": "Juan Botasso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Took over in goal for the semi-final and guarded the Argentine net in the Centenario final."
+      }
+    },
+    {
+      "name": "José Della Torre",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting full-back of the runners-up campaign, present in almost every match."
+      }
+    },
+    {
+      "name": "Fernando Paternoster",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "'The Marquis', an elegant and technical centre-back, a starter throughout the campaign and later a pioneer of football in Colombia."
+      }
+    },
+    {
+      "name": "Ramón Muttis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Boca Juniors centre-back, a starter in the opening match against France."
+      }
+    },
+    {
+      "name": "Alberto Chividini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edmundo Piaggio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Monti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The fearsome 'Doble Ancho': scored in the opening match against France and played in the final — four years later he would become world champion with Italy."
+      }
+    },
+    {
+      "name": "Juan Evaristo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting right-half in the final: alongside his brother Mario, he formed the first pair of brothers in a World Cup final."
+      }
+    },
+    {
+      "name": "Arico Suárez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Boca Juniors left-half, a starter in the Centenario final."
+      }
+    },
+    {
+      "name": "Rodolfo Orlandini",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adolfo Zumelzú",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored twice in the 6–3 win over Mexico."
+      }
+    },
+    {
+      "name": "Carlos Peucelle",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored in the Centenario final and twice in the semi-final against the USA; later became a River Plate idol."
+      }
+    },
+    {
+      "name": "Natalio Perinetti",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Racing winger, a starter in the opening match against France."
+      }
+    },
+    {
+      "name": "Manuel Ferreira",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and brains of the attack: he left the team camp to sit a law exam and returned to lead the runners-up campaign."
+      }
+    },
+    {
+      "name": "Guillermo Stábile",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "'El Filtrador' debuted with a hat-trick against Mexico and was the top scorer of the first World Cup, with 8 goals in four games."
+      }
+    },
+    {
+      "name": "Francisco Varallo",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "'Cañoncito', the youngest player in the 1930 final, played the second half injured and was the last surviving player of that match."
+      }
+    },
+    {
+      "name": "Roberto Cherro",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "An idol and all-time top scorer for Boca Juniors, he had a modest role at the World Cup."
+      }
+    },
+    {
+      "name": "Alejandro Scopelli",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "'Conejo' scored in the semi-final rout of the United States."
+      }
+    },
+    {
+      "name": "Attilio Demaría",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "An oriundo who four years later would play for the 1934 world champions Italy."
+      }
+    },
+    {
+      "name": "Carlos Spadaro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Evaristo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left winger in the final; scored against Chile and made history alongside his brother Juan."
+      }
+    }
+  ]
+}

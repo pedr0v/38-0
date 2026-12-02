@@ -1,0 +1,423 @@
+{
+  "id": "2026-south-africa",
+  "year": 2026,
+  "club": "South Africa",
+  "shortName": "RSA",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#007749",
+    "secondary": "#FFB81C"
+  },
+  "curiosity": {
+    "pt": "A África do Sul de Hugo Broos perdeu a estreia para o México por 2 a 0, empatou com a Tchéquia por 1 a 1, gol de pênalti de Teboho Mokoena, e venceu a Coreia do Sul por 1 a 0 com gol de Thapelo Maseko, passando de fase numa Copa pela primeira vez. Parou nos 16 avos de final, derrotada pelo Canadá por 1 a 0 com gol de Stephen Eustáquio nos acréscimos.",
+    "en": "Hugo Broos's South Africa lost their opener 2-0 to Mexico, drew 1-1 with Czechia through a Teboho Mokoena penalty and beat South Korea 1-0 with a Thapelo Maseko goal, reaching the knockout stage of a World Cup for the first time. They went out in the round of 32, beaten 1-0 by Canada through a stoppage-time strike from Stephen Eustáquio.",
+    "es": "La Sudáfrica de Hugo Broos perdió el debut 2 a 0 con México, empató 1 a 1 con Chequia con un penal de Teboho Mokoena y venció 1 a 0 a Corea del Sur con gol de Thapelo Maseko, superando por primera vez la fase de grupos de un Mundial. Quedó eliminada en dieciseisavos de final, 1 a 0 ante Canadá con gol de Stephen Eustáquio en el tiempo añadido."
+  },
+  "players": [
+    {
+      "name": "Ronwen Williams",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e heroi nos penaltis da CAN 2023, melhor goleiro do continente.",
+          "en": "Captain and penalty-shootout hero of the 2023 AFCON, the continent's best goalkeeper.",
+          "es": "Capitan y heroe en los penales de la CAN 2023, el mejor portero del continente."
+        }
+      }
+    },
+    {
+      "name": "Sipho Chaine",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro dos Orlando Pirates, reserva de confianca dos Bafana.",
+          "en": "Orlando Pirates goalkeeper, a trusted backup for Bafana.",
+          "es": "Portero del Orlando Pirates, suplente de confianza de los Bafana."
+        }
+      }
+    },
+    {
+      "name": "Ricardo Goss",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro emprestado ao Siwelele, terceira opcao dos Bafana.",
+          "en": "Goalkeeper on loan at Siwelele, Bafana's third-choice keeper.",
+          "es": "Portero cedido al Siwelele, tercera opcion de los Bafana."
+        }
+      }
+    },
+    {
+      "name": "Khuliso Mudau",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito dos Mamelodi Sundowns, forte nas subidas.",
+          "en": "Mamelodi Sundowns right-back, strong on the overlap.",
+          "es": "Lateral derecho del Mamelodi Sundowns, fuerte en las subidas."
+        }
+      }
+    },
+    {
+      "name": "Nkosinathi Sibisi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro dos Orlando Pirates, solido e bom no jogo aereo.",
+          "en": "Orlando Pirates centre-back, solid and strong in the air.",
+          "es": "Central del Orlando Pirates, solido y bueno en el juego aereo."
+        }
+      }
+    },
+    {
+      "name": "Khulumani Ndamane",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro jovem dos Sundowns, leitura de jogo e saida de bola.",
+          "en": "Young Sundowns centre-back, reads the game and plays out from the back.",
+          "es": "Joven central del Sundowns, lectura de juego y salida de balon."
+        }
+      }
+    },
+    {
+      "name": "Ime Okon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro no Hannover 96, defensor com futuro na Europa.",
+          "en": "Centre-back at Hannover 96, a defender with a future in Europe.",
+          "es": "Central en el Hannover 96, defensor con futuro en Europa."
+        }
+      }
+    },
+    {
+      "name": "Olwethu Makhanya",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Philadelphia Union, campeao da Supporters' Shield 2025.",
+          "en": "Philadelphia Union centre-back, 2025 Supporters' Shield winner.",
+          "es": "Central del Philadelphia Union, campeon de la Supporters' Shield 2025."
+        }
+      }
+    },
+    {
+      "name": "Mbekezeli Mbokazi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Chicago Fire apelidado de TLB, revelacao defensiva.",
+          "en": "Chicago Fire centre-back nicknamed TLB, a defensive revelation.",
+          "es": "Central del Chicago Fire apodado TLB, revelacion defensiva."
+        }
+      }
+    },
+    {
+      "name": "Thabang Matuludi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito do Polokwane City, opcao de profundidade na defesa.",
+          "en": "Polokwane City right-back, a depth option in defence.",
+          "es": "Lateral derecho del Polokwane City, opcion de profundidad en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Kamogelo Sebelebele",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral e ponta dos Orlando Pirates, versatil pela direita.",
+          "en": "Orlando Pirates full-back and winger, versatile down the right.",
+          "es": "Lateral y extremo del Orlando Pirates, versatil por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Aubrey Modiba",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo ofensivo dos Sundowns, bom no apoio.",
+          "en": "Attacking left-back for Sundowns, good at supporting the attack.",
+          "es": "Lateral izquierdo ofensivo del Sundowns, bueno en el apoyo."
+        }
+      }
+    },
+    {
+      "name": "Bradley Cross",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo dos Kaizer Chiefs, opcao jovem na defesa.",
+          "en": "Kaizer Chiefs left-back, a young option in defence.",
+          "es": "Lateral izquierdo de los Kaizer Chiefs, opcion joven en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Samukele Kabini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo no Molde FK da Noruega, opcao europeia.",
+          "en": "Left-back at Norway's Molde FK, a European option.",
+          "es": "Lateral izquierdo en el Molde FK de Noruega, opcion europea."
+        }
+      }
+    },
+    {
+      "name": "Teboho Mokoena",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista completo, motor e finalizador de longa distancia.",
+          "en": "Complete midfielder, an engine and a long-range finisher.",
+          "es": "Mediocampista completo, motor y finalizador de larga distancia."
+        }
+      }
+    },
+    {
+      "name": "Sphephelo Sithole",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante atuando em Portugal, marcacao e recuperacao.",
+          "en": "Defensive midfielder playing in Portugal, marking and ball recovery.",
+          "es": "Mediocampista defensivo que juega en Portugal, marcaje y recuperacion."
+        }
+      }
+    },
+    {
+      "name": "Thalente Mbatha",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante box-to-box dos Orlando Pirates, energia no meio.",
+          "en": "Box-to-box midfielder for Orlando Pirates, energy in the middle.",
+          "es": "Mediocampista box-to-box del Orlando Pirates, energia en el medio."
+        }
+      }
+    },
+    {
+      "name": "Jayden Adams",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista dos Mamelodi Sundowns, posse de bola e ritmo.",
+          "en": "Mamelodi Sundowns midfielder, ball retention and tempo.",
+          "es": "Mediocampista del Mamelodi Sundowns, posesion y ritmo."
+        }
+      }
+    },
+    {
+      "name": "Themba Zwane",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Maestro veterano, cerebro criativo dos Bafana Bafana.",
+          "en": "Veteran maestro, the creative brain of Bafana Bafana.",
+          "es": "Maestro veterano, el cerebro creativo de los Bafana Bafana."
+        }
+      }
+    },
+    {
+      "name": "Lyle Foster",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante do Burnley, esperanca de gols na Premier League.",
+          "en": "Burnley striker, the goalscoring hope in the Premier League.",
+          "es": "Delantero centro del Burnley, esperanza de goles en la Premier League."
+        }
+      }
+    },
+    {
+      "name": "Relebohile Mofokeng",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Jovem joia dos Orlando Pirates, talento da nova geracao.",
+          "en": "Young gem from Orlando Pirates, talent of the new generation.",
+          "es": "Joven joya de los Orlando Pirates, talento de la nueva generacion."
+        }
+      }
+    },
+    {
+      "name": "Oswin Appollis",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta habilidoso dos Orlando Pirates, drible e velocidade.",
+          "en": "Skilful winger for Orlando Pirates, dribbling and pace.",
+          "es": "Extremo habilidoso del Orlando Pirates, regate y velocidad."
+        }
+      }
+    },
+    {
+      "name": "Iqraam Rayners",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante dos Mamelodi Sundowns, faro de gol e mobilidade.",
+          "en": "Mamelodi Sundowns striker, sharp instinct and mobility.",
+          "es": "Delantero centro del Mamelodi Sundowns, olfato de gol y movilidad."
+        }
+      }
+    },
+    {
+      "name": "Tshepang Moremi",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta dos Orlando Pirates, drible e profundidade pelos lados.",
+          "en": "Orlando Pirates winger, dribbling and depth out wide.",
+          "es": "Extremo del Orlando Pirates, regate y profundidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Thapelo Maseko",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz no AEL Limassol, cedido pelos Sundowns ao Chipre.",
+          "en": "Fast winger at AEL Limassol, on loan from Sundowns in Cyprus.",
+          "es": "Extremo veloz en el AEL Limassol, cedido por el Sundowns a Chipre."
+        }
+      }
+    },
+    {
+      "name": "Evidence Makgopa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante alternativo, presenca de area no banco.",
+          "en": "Alternative striker, a box presence off the bench.",
+          "es": "Delantero centro alternativo, presencia de area en el banco."
+        }
+      }
+    }
+  ]
+}

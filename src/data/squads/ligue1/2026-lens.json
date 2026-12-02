@@ -1,0 +1,284 @@
+{
+  "id": "2026-lens",
+  "year": 2026,
+  "club": "Lens",
+  "shortName": "RCL",
+  "title": {
+    "pt": "Vice da Ligue 1 2026",
+    "en": "Ligue 1 2026 runners-up",
+    "es": "Subcampeón de la Ligue 1 2026"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffd700",
+    "secondary": "#e2001a"
+  },
+  "curiosity": {
+    "pt": "O Paris Saint-Germain só garantiu o título com uma partida de antecedência, em 13 de maio de 2026, ao vencer o Lens por 2 a 0 no Stade Bollaert-Delelis. O time de Pierre Sage terminou em segundo com 70 pontos, seis atrás do campeão, com Odsonne Édouard e Wesley Saïd marcando 12 gols cada na liga. Nove dias depois, bateu o Nice por 3 a 1 na final e conquistou a Copa da França pela primeira vez na história do clube.",
+    "en": "Paris Saint-Germain only secured the title with one match to spare, on 13 May 2026, by winning 2-0 at Lens's Stade Bollaert-Delelis. Pierre Sage's side finished second on 70 points, six behind the champions, with Odsonne Édouard and Wesley Saïd on 12 league goals each. Nine days later Lens beat Nice 3-1 in the final to win the Coupe de France for the first time in the club's history.",
+    "es": "El Paris Saint-Germain solo aseguró el título con un partido de anticipación, el 13 de mayo de 2026, al ganar 2 a 0 en el Stade Bollaert-Delelis de Lens. El equipo de Pierre Sage terminó segundo con 70 puntos, seis menos que el campeón, con Odsonne Édouard y Wesley Saïd como sus goleadores en la liga, con 12 tantos cada uno. Nueve días después venció 3 a 1 al Niza en la final y ganó la Copa de Francia por primera vez en su historia."
+  },
+  "players": [
+    {
+      "name": "Ruben Aguilar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nidal Čelik",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrija Bulatović",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Samson Baidoo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Florian Sotoca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mamadou Sangaré",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Allan Saint-Maximin",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Florian Thauvin",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Odsonne Édouard",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matthieu Udol",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathieu Gorgelin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fodé Sylla",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abdallah Sima",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Malang Sarr",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amadou Haidara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wesley Saïd",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Saud Abdulhamid",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Gradit",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ismaëlo Ganiou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anthony Bermont",
+      "pos": [
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arthur Masuaku",
+      "pos": [
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrien Thomasson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kyllian Antonio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erawan Garnier",
+      "pos": [
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rayan Fofana",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robin Risser",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

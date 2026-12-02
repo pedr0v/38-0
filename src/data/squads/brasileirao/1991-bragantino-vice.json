@@ -1,0 +1,358 @@
+{
+  "id": "1991-bragantino-vice",
+  "year": 1991,
+  "club": "Bragantino",
+  "shortName": "BGT",
+  "title": {
+    "pt": "Vice do Brasileirão 1991",
+    "en": "Brasileirão 1991 runners-up",
+    "es": "Subcampeón del Brasileirão 1991"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O modesto Bragantino de Parreira foi o time que menos perdeu e tinha o melhor ataque de 91, mas caiu na final para o São Paulo (1 a 0 no Morumbi e 0 a 0 em Bragança) e ainda emplacou quatro na seleção do campeonato.",
+    "en": "Parreira's modest Bragantino lost the fewest games and had the best attack of 91, but fell in the final to São Paulo (1-0 at the Morumbi and 0-0 in Bragança) and still placed four players in the team of the tournament.",
+    "es": "El modesto Bragantino de Parreira fue el equipo que menos perdió y tenía el mejor ataque del 91, pero cayó en la final ante el São Paulo (1 a 0 en el Morumbi y 0 a 0 en Bragança) y aun así colocó cuatro en el once ideal del campeonato."
+  },
+  "players": [
+    {
+      "name": "Marcelo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro da seleção do Brasileirão 91 pelo time do interior"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva da campanha histórica do Massa Bruta"
+      }
+    },
+    {
+      "name": "Gil Baiano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral da seleção do campeonato; dali sairia para o hepta do Palmeiras"
+      }
+    },
+    {
+      "name": "Ayupe",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição das laterais no elenco de Parreira"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pilar da defesa menos vazada da campanha de 91"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular nas duas finais contra o São Paulo"
+      }
+    },
+    {
+      "name": "Carlos Augusto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revezava com Nei na zaga do Massa Bruta"
+      }
+    },
+    {
+      "name": "Biro-Biro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular do vice de 91"
+      }
+    },
+    {
+      "name": "Mauro Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 91 em Bragança: dali foi direto para o Deportivo e o tetra de 94"
+      }
+    },
+    {
+      "name": "Pintado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação dura no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "Ivair",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista titular nas finais contra o São Paulo"
+      }
+    },
+    {
+      "name": "Mazinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "na seleção do Brasileirão 91 antes de Palmeiras e do tetra mundial"
+      }
+    },
+    {
+      "name": "Alberto",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "falso atacante pela direita no esquema de Parreira"
+      }
+    },
+    {
+      "name": "Luís Müller",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas duas finais do Brasileirão 91"
+      }
+    },
+    {
+      "name": "Vágner Mancini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia do grupo, décadas depois técnico rodado da Série A"
+      }
+    },
+    {
+      "name": "Zé Rubens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de criação do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Tiba",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta do time-base da era Luxemburgo-Parreira"
+      }
+    },
+    {
+      "name": "João Santos",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a segunda final em Bragança Paulista"
+      }
+    },
+    {
+      "name": "Sílvio",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante titular nas duas decisões contra o São Paulo"
+      }
+    },
+    {
+      "name": "Mário",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "referência do melhor ataque do Brasileirão 91"
+      }
+    },
+    {
+      "name": "Ronaldo Alfredo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a primeira final no Morumbi"
+      }
+    },
+    {
+      "name": "Franklin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas finais pelo ataque do Massa Bruta"
+      }
+    }
+  ]
+}

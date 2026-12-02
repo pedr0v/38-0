@@ -1,0 +1,396 @@
+{
+  "id": "2011-man-united",
+  "year": 2011,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 2011",
+    "en": "Premier League 2011",
+    "es": "Premier League 2011"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFE500"
+  },
+  "curiosity": {
+    "pt": "O United conquistou um recorde de 19º título de liga inglesa em 2011, ultrapassando o Liverpool, mas foi superado por 3 a 1 pelo Barcelona na final da Champions League em Wembley.",
+    "en": "United claimed a record 19th English league title in 2011, overtaking Liverpool, but were outclassed 3-1 by Barcelona in the Champions League final at Wembley.",
+    "es": "El United conquistó un récord de 19º título de liga inglesa en 2011, superando al Liverpool, pero fue ampliamente superado por 3-1 por el Barcelona en la final de la Champions League en Wembley."
+  },
+  "players": [
+    {
+      "name": "Edwin van der Sar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch goalkeeper bowing out as a champion in his final season"
+      }
+    },
+    {
+      "name": "Tomasz Kuszczak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Polish deputy goalkeeper covering across the campaign"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking Brazilian full-back bringing energy to the right"
+      }
+    },
+    {
+      "name": "John O'Shea",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Irish defender in his final season at the club"
+      }
+    },
+    {
+      "name": "Rio Ferdinand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant England centre-back still imperious despite recurring injuries"
+      }
+    },
+    {
+      "name": "Nemanja Vidic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fearless Serbian captain and the league's outstanding defender"
+      }
+    },
+    {
+      "name": "Patrice Evra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dynamic France left-back overlapping relentlessly down the flank"
+      }
+    },
+    {
+      "name": "Chris Smalling",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young English defender breaking into the side"
+      }
+    },
+    {
+      "name": "Jonny Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed Northern Irish centre-back deputising at the back"
+      }
+    },
+    {
+      "name": "Fabio",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Brazilian full-back providing cover on either side"
+      }
+    },
+    {
+      "name": "Michael Carrick",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed England passer dictating play from deep midfield"
+      }
+    },
+    {
+      "name": "Darren Fletcher",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "industrious Scotland midfielder before illness curtailed his season"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran England maestro in what was first announced as his final season"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "evergreen Welsh great still influential in central midfield at 37"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic Brazilian midfielder adding bursts of drive"
+      }
+    },
+    {
+      "name": "Park Ji-sung",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless South Korea winger saved for the marquee fixtures"
+      }
+    },
+    {
+      "name": "Nani",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Portuguese winger enjoying his finest season as a creative force"
+      }
+    },
+    {
+      "name": "Antonio Valencia",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Ecuadorian winger returning from a serious injury"
+      }
+    },
+    {
+      "name": "Wayne Rooney",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England talisman whose spectacular derby overhead kick became iconic"
+      }
+    },
+    {
+      "name": "Dimitar Berbatov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "languid Bulgarian who shared the Golden Boot with 20 league goals"
+      }
+    },
+    {
+      "name": "Javier Hernandez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Mexican 'Chicharito' whose lightning instincts made him a clinical finisher"
+      }
+    },
+    {
+      "name": "Michael Owen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "former England striker offering experienced cover off the bench"
+      }
+    },
+    {
+      "name": "Darron Gibson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish midfielder with a powerful shot used in rotation"
+      }
+    },
+    {
+      "name": "Wes Brown",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable England defender in his final season at the club"
+      }
+    }
+  ]
+}

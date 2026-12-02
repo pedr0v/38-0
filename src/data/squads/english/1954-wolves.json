@@ -1,0 +1,380 @@
+{
+  "id": "1954-wolves",
+  "year": 1954,
+  "club": "Wolverhampton Wanderers",
+  "shortName": "WOL",
+  "title": {
+    "pt": "First Division 1954",
+    "en": "First Division 1954",
+    "es": "First Division 1954"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FDB913",
+    "secondary": "#231F20"
+  },
+  "curiosity": {
+    "pt": "O Wolves de Stan Cullis conquistou seu primeiro título da liga e depois venceu o Honved e o Spartak Moscou sob os holofotes de Molineux, dando origem à própria ideia de uma Copa dos Campeões Europeus.",
+    "en": "Stan Cullis's Wolves won their first league title and then beat Honved and Spartak Moscow under the Molineux floodlights, prompting the very idea of a European Cup.",
+    "es": "El Wolves de Stan Cullis conquistó su primer título de liga y luego venció al Honved y al Spartak de Moscú bajo los focos de Molineux, originando la propia idea de una Copa de Campeones de Europa."
+  },
+  "players": [
+    {
+      "name": "Bert Williams",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England goalkeeper nicknamed 'The Cat', one of the finest keepers of the post-war era"
+      }
+    },
+    {
+      "name": "Nigel Sims",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper who later won the FA Cup at Aston Villa"
+      }
+    },
+    {
+      "name": "Eddie Stuart",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough South African-born full-back and long-serving Wolves defender"
+      }
+    },
+    {
+      "name": "Roy Pritchard",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back of the championship side"
+      }
+    },
+    {
+      "name": "Bill Shorthouse",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rugged, dependable centre-half known as 'The Baron'"
+      }
+    },
+    {
+      "name": "Billy Wright",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England captain and the first man in the world to win 100 caps, the heart of Wolves"
+      }
+    },
+    {
+      "name": "Bill Slater",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured wing-half and England international, later Footballer of the Year"
+      }
+    },
+    {
+      "name": "Ron Flowers",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful England half-back who was part of the 1966 World Cup squad"
+      }
+    },
+    {
+      "name": "Johnny Hancocks",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tiny right winger with a thunderous shot and pinpoint crossing"
+      }
+    },
+    {
+      "name": "Jimmy Mullen",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "flying England left winger and goalscorer of the championship team"
+      }
+    },
+    {
+      "name": "Peter Broadbent",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant inside-forward and creative brain of Cullis's great Wolves side"
+      }
+    },
+    {
+      "name": "Roy Swinbourne",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "spearhead centre-forward and top scorer of the title-winning season"
+      }
+    },
+    {
+      "name": "Dennis Wilshaw",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England forward who once scored four goals in a match at Wembley"
+      }
+    },
+    {
+      "name": "Les Smith",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile winger who deputised on either flank"
+      }
+    },
+    {
+      "name": "Bill Guttridge",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the championship squad"
+      }
+    },
+    {
+      "name": "Jimmy Dunn",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady full-back who featured in the title campaign"
+      }
+    },
+    {
+      "name": "Norman Deeley",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "small, busy winger who later scored twice in the 1960 FA Cup final"
+      }
+    },
+    {
+      "name": "Johnny Walker",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward squad option of the championship year"
+      }
+    },
+    {
+      "name": "Gerry Harris",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back coming through into the first-team squad"
+      }
+    },
+    {
+      "name": "Roy Clarke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Bobby Mason",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward prospect who later became a regular"
+      }
+    },
+    {
+      "name": "Harry Hooper",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Cliff Durandt",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker in the wider championship squad"
+      }
+    }
+  ]
+}

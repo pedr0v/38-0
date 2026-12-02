@@ -1,0 +1,346 @@
+{
+  "id": "2019-tottenham",
+  "year": 2019,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "Champions League 2019",
+    "en": "Champions League 2019",
+    "es": "Champions League 2019"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs de Mauricio Pochettino chegou à sua primeira final de Champions League depois que o impressionante hat-trick de Lucas Moura completou uma virada sobre o Ajax, antes de cair diante do Liverpool em Madri.",
+    "en": "Mauricio Pochettino's Spurs reached their first-ever Champions League final after Lucas Moura's stunning hat-trick completed an Ajax comeback, before falling to Liverpool in Madrid.",
+    "es": "El Spurs de Mauricio Pochettino alcanzó su primera final de Champions League después de que el impresionante hat-trick de Lucas Moura completara una remontada ante el Ajax, antes de caer frente al Liverpool en Madrid."
+  },
+  "players": [
+    {
+      "name": "Hugo Lloris",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World Cup-winning captain and goalkeeper who led Spurs to the final"
+      }
+    },
+    {
+      "name": "Paulo Gazzaniga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine deputy keeper in the European run"
+      }
+    },
+    {
+      "name": "Kieran Trippier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England right-back famed for his crossing and set-piece delivery"
+      }
+    },
+    {
+      "name": "Serge Aurier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Ivorian full-back rotating on the right"
+      }
+    },
+    {
+      "name": "Toby Alderweireld",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Composed Belgian defender and the rock of the back line"
+      }
+    },
+    {
+      "name": "Jan Vertonghen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Reliable Belgian centre-half who formed a superb partnership at the back"
+      }
+    },
+    {
+      "name": "Davinson Sanchez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick, powerful Colombian defender providing depth and pace"
+      }
+    },
+    {
+      "name": "Danny Rose",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic England left-back who attacked relentlessly down the flank"
+      }
+    },
+    {
+      "name": "Ben Davies",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable Welsh full-back covering the left side"
+      }
+    },
+    {
+      "name": "Moussa Sissoko",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful French midfielder transformed into a driving engine in midfield"
+      }
+    },
+    {
+      "name": "Harry Winks",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Neat passing English midfielder who dictated tempo from deep"
+      }
+    },
+    {
+      "name": "Christian Eriksen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Danish maestro whose passing and goals were the creative heartbeat of Spurs"
+      }
+    },
+    {
+      "name": "Dele Alli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Goalscoring midfielder whose late runs into the box added a cutting edge"
+      }
+    },
+    {
+      "name": "Victor Wanyama",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Kenyan holder providing defensive muscle"
+      }
+    },
+    {
+      "name": "Son Heung-min",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Lightning-quick South Korean whose goals fired Spurs through the knockouts"
+      }
+    },
+    {
+      "name": "Lucas Moura",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian who scored the unforgettable semi-final hat-trick in Amsterdam"
+      }
+    },
+    {
+      "name": "Harry Kane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Talismanic England captain and one of the world's deadliest strikers"
+      }
+    },
+    {
+      "name": "Fernando Llorente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish target man whose goal knocked out Manchester City in the quarter-final"
+      }
+    },
+    {
+      "name": "Erik Lamela",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tricky Argentine creator offering flair off the bench"
+      }
+    },
+    {
+      "name": "Juan Foyth",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Argentine defender providing back-line depth"
+      }
+    },
+    {
+      "name": "Oliver Skipp",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy midfielder breaking into the first-team squad"
+      }
+    }
+  ]
+}

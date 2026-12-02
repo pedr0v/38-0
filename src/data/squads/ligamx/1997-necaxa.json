@@ -1,0 +1,211 @@
+{
+  "id": "1997-necaxa",
+  "year": 1997,
+  "club": "Necaxa",
+  "shortName": "NEC",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Invierno 1996",
+    "en": "Mexican Primera División Invierno 1996 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Invierno 1996"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#e30613",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Invierno 1996 foi o primeiro torneio curto do campeonato mexicano, e o Necaxa de Manuel Lapuente, sexto com 29 pontos, chegou à final depois de eliminar o Guadalajara por 3 a 2 no agregado e o Puebla por 7 a 3. Venceu a ida contra o Santos Laguna por 1 a 0 no Estádio Azteca, gol contra de Benjamín Galindo, mas perdeu por 4 a 2 no Estádio Corona, em 22 de dezembro de 1996, com o gol decisivo de Jared Borgetti aos 82 minutos.",
+    "en": "The Invierno 1996 was the first short tournament of the Mexican league, and Manuel Lapuente's Necaxa, sixth with 29 points, reached the final by beating Guadalajara 3-2 on aggregate and Puebla 7-3. They won the first leg against Santos Laguna 1-0 at the Estadio Azteca through a Benjamín Galindo own goal, but lost 4-2 at the Estadio Corona on 22 December 1996, where Jared Borgetti scored the decisive goal in the 82nd minute.",
+    "es": "El Invierno 1996 fue el primer torneo corto del campeonato mexicano, y el Necaxa de Manuel Lapuente, sexto con 29 puntos, llegó a la final tras eliminar a Guadalajara por 3 a 2 en el global y a Puebla por 7 a 3. Ganó la ida contra Santos Laguna 1 a 0 en el Estadio Azteca, con autogol de Benjamín Galindo, pero perdió 4 a 2 en el Estadio Corona el 22 de diciembre de 1996, con el gol decisivo de Jared Borgetti al minuto 82."
+  },
+  "players": [
+    {
+      "name": "Nicolás Navarro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Orvañanos Jr.",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Vilches",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Ruiz Esparza",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Octavio Becerril",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Higareda",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Hernández",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Castro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto García Aspe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Eduardo Córdova",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Ordiales",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Peláez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edson Alvarado",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Zárate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álex Aguinaga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Ramón Jara",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Esquivel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

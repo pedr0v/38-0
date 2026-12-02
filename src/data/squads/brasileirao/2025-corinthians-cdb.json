@@ -1,0 +1,416 @@
+{
+  "id": "2025-corinthians-cdb",
+  "year": 2025,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Copa do Brasil 2025",
+    "en": "Copa do Brasil 2025",
+    "es": "Copa do Brasil 2025"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Dorival Júnior assumiu no fim de abril e levou o Corinthians ao quarto título da Copa do Brasil com apenas três gols sofridos em dez jogos. O time eliminou o Palmeiras com duas vitórias, passou pelo Cruzeiro nos pênaltis na semifinal e decidiu contra o Vasco: 0 a 0 na Neo Química Arena e 2 a 1 no Maracanã, com gols de Yuri Alberto e Memphis Depay diante de mais de 67 mil pessoas.",
+    "en": "Dorival Júnior took over at the end of April and led Corinthians to their fourth Copa do Brasil, conceding only three goals in ten matches. They beat Palmeiras home and away, got past Cruzeiro on penalties in the semi-final and settled the final against Vasco da Gama with a 0-0 draw at the Neo Química Arena and a 2-1 win at the Maracanã, Yuri Alberto and Memphis Depay scoring in front of more than 67,000.",
+    "es": "Dorival Júnior asumió a fines de abril y llevó a Corinthians a su cuarto título de la Copa do Brasil con apenas tres goles recibidos en diez partidos. El equipo eliminó a Palmeiras con dos victorias, superó a Cruzeiro por penales en la semifinal y definió ante Vasco da Gama: 0 a 0 en el Neo Química Arena y 2 a 1 en el Maracaná, con goles de Yuri Alberto y Memphis Depay ante más de 67 mil personas."
+  },
+  "players": [
+    {
+      "name": "Hugo Souza",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular em 56 jogos na temporada e nos dois jogos da final contra o Vasco"
+      }
+    },
+    {
+      "name": "Matheus Donelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva de Hugo Souza, foi titular em 11 jogos na temporada"
+      }
+    },
+    {
+      "name": "Matheuzinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ao lado de Yuri Alberto, foi quem mais jogou no ano: 58 partidas"
+      }
+    },
+    {
+      "name": "André Ramalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular da zaga nos dois jogos da final contra o Vasco"
+      }
+    },
+    {
+      "name": "Gustavo Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 0 sobre o Palmeiras no Allianz Parque e converteu seu pênalti contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Félix Torres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Cacá",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez 31 jogos na temporada e ficou no banco nos dois jogos da final"
+      }
+    },
+    {
+      "name": "João Pedro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no fim do jogo do título, no Maracanã"
+      }
+    },
+    {
+      "name": "Matheus Bidu",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Palmeiras nas oitavas e contra o Cruzeiro na semifinal"
+      }
+    },
+    {
+      "name": "Fabrizio Angileri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco aos 38 do segundo tempo no jogo do título"
+      }
+    },
+    {
+      "name": "Hugo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Raniele",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante titular nos dois jogos da final"
+      }
+    },
+    {
+      "name": "José Martínez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Venezuelano, foi titular nos dois jogos da final contra o Vasco"
+      }
+    },
+    {
+      "name": "Maycon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão no jogo do título, no Maracanã"
+      }
+    },
+    {
+      "name": "Charles",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ryan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Breno Bidon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu a sexta cobrança do Corinthians na disputa de pênaltis contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "André Carrillo",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final contra o Vasco"
+      }
+    },
+    {
+      "name": "Rodrigo Garro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão na ida da final, marcou contra o Athletico nas quartas"
+      }
+    },
+    {
+      "name": "Ángel Romero",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez 53 jogos no ano e quatro de seus cinco gols no Campeonato Paulista"
+      }
+    },
+    {
+      "name": "Talles Magno",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez seis gols no ano, cinco deles no Campeonato Paulista"
+      }
+    },
+    {
+      "name": "Vitinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu sua cobrança na disputa de pênaltis contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Memphis Depay",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do título no Maracanã e marcou três vezes na campanha"
+      }
+    },
+    {
+      "name": "Yuri Alberto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Artilheiro do time no ano com 19 gols, abriu o placar e foi o melhor em campo no Maracanã"
+      }
+    },
+    {
+      "name": "Gui Negão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou nos dois jogos das quartas de final contra o Athletico"
+      }
+    },
+    {
+      "name": "Héctor Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do 1 a 0 sobre o Novorizontino, na estreia do time na Copa do Brasil"
+      }
+    }
+  ]
+}

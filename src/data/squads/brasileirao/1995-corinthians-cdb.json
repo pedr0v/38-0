@@ -1,0 +1,361 @@
+{
+  "id": "1995-corinthians-cdb",
+  "year": 1995,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Copa do Brasil 1995",
+    "en": "Copa do Brasil 1995",
+    "es": "Copa do Brasil 1995"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Corinthians conquistou a Copa do Brasil de 1995 batendo o Grêmio por 1 a 0 em Porto Alegre, com o trio Marcelinho, Viola e Marques somando seis gols cada na campanha.",
+    "en": "Corinthians won the 1995 Copa do Brasil by beating Grêmio 1-0 in Porto Alegre, with the trio of Marcelinho, Viola and Marques each scoring six goals during the campaign.",
+    "es": "El Corinthians conquistó la Copa do Brasil de 1995 venciendo al Grêmio por 1 a 0 en Porto Alegre, con el trío Marcelinho, Viola y Marques sumando seis goles cada uno en la campaña."
+  },
+  "players": [
+    {
+      "name": "Ronaldo Giovanelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e ídolo da conquista de 1995"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "André Santos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do título"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor que entrou na final de 1995"
+      }
+    },
+    {
+      "name": "Célio Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da defesa campeã"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da dupla de zaga de 1995"
+      }
+    },
+    {
+      "name": "Sylvinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joven revelação da base, futuro lateral de Arsenal e Barcelona"
+      }
+    },
+    {
+      "name": "Zé Elias",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação aguerrido do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cabeça de área titular da campanha de 1995"
+      }
+    },
+    {
+      "name": "Marcelinho Paulista",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do meio-campo corintiano"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia versátil e trabalhador da campanha do título"
+      }
+    },
+    {
+      "name": "Marcelinho Carioca",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "o Pé-de-Anjo, craque e cobrador de faltas, um dos artilheiros com 6 gols"
+      }
+    },
+    {
+      "name": "Viola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante carismático, um dos artilheiros da campanha com 6 gols"
+      }
+    },
+    {
+      "name": "Marques",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "atacante que dividiu a artilharia da campanha com 6 gols"
+      }
+    },
+    {
+      "name": "Tupãzinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva que entrou na final do título de 1995"
+      }
+    },
+    {
+      "name": "Elivélton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de rodízio do elenco campeão"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do grupo corintiano de 1995"
+      }
+    },
+    {
+      "name": "Marcos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva da defesa campeã"
+      }
+    },
+    {
+      "name": "Edu Marangon",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente de apoio do elenco de 1995"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do elenco campeão corintiano"
+      }
+    },
+    {
+      "name": "Almir",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do grupo campeão de 1995"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco da Copa do Brasil de 1995"
+      }
+    }
+  ]
+}

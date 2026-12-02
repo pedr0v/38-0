@@ -1,0 +1,407 @@
+{
+  "id": "1974-vasco",
+  "year": 1974,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Brasileirão 1974",
+    "en": "Brasileirão 1974",
+    "es": "Brasileirão 1974"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Puxado pelos 16 gols do jovem Roberto Dinamite, o Vasco bateu o Cruzeiro na decisão no Maracanã, com gols de Ademir e Jorginho Carvoeiro, e conquistou seu primeiro Brasileirão.",
+    "en": "Driven by the 16 goals of the young Roberto Dinamite, Vasco beat Cruzeiro in the final at the Maracanã, with goals from Ademir and Jorginho Carvoeiro, and won its first Brasileirão.",
+    "es": "Impulsado por los 16 goles del joven Roberto Dinamite, el Vasco venció al Cruzeiro en la final en el Maracanã, con goles de Ademir y Jorginho Carvoeiro, y conquistó su primer Brasileirão."
+  },
+  "players": [
+    {
+      "name": "Andrada",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro argentino seguro, muito mais que o homem que sofreu o milésimo gol de Pelé"
+      }
+    },
+    {
+      "name": "Mazaropi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem reserva de Andrada que depois viraria recordista de invencibilidade"
+      }
+    },
+    {
+      "name": "Fidélis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano experiente que esteve na Seleção da Copa de 1966"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva utilizado na campanha do título de 1974"
+      }
+    },
+    {
+      "name": "Miguel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da defesa campeã de 1974"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor canhoto que se tornaria um dos grandes laterais da história vascaína"
+      }
+    },
+    {
+      "name": "Joel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Marcelo",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva utilizado na campanha de 1974"
+      }
+    },
+    {
+      "name": "Alfinete",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular da linha defensiva na decisão contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Alcir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Alcir Portela, dono da marcação no meio-campo campeão"
+      }
+    },
+    {
+      "name": "Zanata",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de chegada, titular na campanha do primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Fernando Peres",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente do rodízio do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Ademir",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante que abriu o placar na decisão contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Jorginho Carvoeiro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita que marcou o gol do título no Maracanã"
+      }
+    },
+    {
+      "name": "Jaílson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva utilizado na campanha do título"
+      }
+    },
+    {
+      "name": "Cláudio",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco campeão de 1974"
+      }
+    },
+    {
+      "name": "Roberto Dinamite",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "aos 20 anos, artilheiro do campeonato com 16 gols e início da lenda do maior ídolo vascaíno"
+      }
+    },
+    {
+      "name": "Luís Carlos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Luís Carlos Tatu, ponta-esquerda titular da campanha histórica"
+      }
+    },
+    {
+      "name": "Gilson Paulino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor do elenco do primeiro Brasileirão vascaíno"
+      }
+    },
+    {
+      "name": "Jair Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de ofício que depois faria carreira vitoriosa como treinador"
+      }
+    },
+    {
+      "name": "Gaúcho",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo campeão de 1974"
+      }
+    },
+    {
+      "name": "Buglê",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia do elenco cruzmaltino campeão brasileiro"
+      }
+    },
+    {
+      "name": "Paulinho Jaú",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista reserva da campanha de 1974"
+      }
+    },
+    {
+      "name": "Silva Batuta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano centroavante, ex-Seleção nos anos 60, no fim da carreira"
+      }
+    },
+    {
+      "name": "Galdino",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco campeão de 1974"
+      }
+    }
+  ]
+}

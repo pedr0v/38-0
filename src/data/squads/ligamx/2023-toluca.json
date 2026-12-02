@@ -1,0 +1,234 @@
+{
+  "id": "2023-toluca",
+  "year": 2023,
+  "club": "Toluca",
+  "shortName": "TOL",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2022",
+    "en": "Liga MX Apertura 2022 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2022"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#d50032",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Toluca de Ignacio Ambriz terminou o Apertura 2022 em sexto, com 27 pontos, e precisou da repescagem, em que bateu o Juárez por 3 a 0. Depois eliminou o Santos Laguna por 6 a 4 no agregado e o líder América por 3 a 2 para chegar à final. O Pachuca resolveu cedo: 5 a 1 no Estádio Nemesio Díez e 3 a 1 no Estádio Hidalgo. O 8 a 2 no agregado igualou a maior diferença em uma final, a do próprio Toluca sobre o Santos Laguna no Verano 2000.",
+    "en": "Ignacio Ambriz's Toluca finished sixth in the Apertura 2022 with 27 points and needed the reclassification round, where they beat Juárez 3-0. They then knocked out Santos Laguna 6-4 on aggregate and the leaders América 3-2 to reach the final. Pachuca won 5-1 at the Estadio Nemesio Díez and 3-1 at the Estadio Hidalgo. The 8-2 aggregate equalled the widest margin in a final, Toluca's own win over Santos Laguna in the Verano 2000.",
+    "es": "El Toluca de Ignacio Ambriz terminó sexto en el Apertura 2022, con 27 puntos, y necesitó la reclasificación, donde venció 3 a 0 a Juárez. Luego eliminó a Santos Laguna por 6 a 4 en el global y al líder América por 3 a 2 para llegar a la final. Pachuca ganó 5 a 1 en el Estadio Nemesio Díez y 3 a 1 en el Estadio Hidalgo. El 8 a 2 global igualó la mayor diferencia en una final, la del propio Toluca sobre Santos Laguna en el Verano 2000."
+  },
+  "players": [
+    {
+      "name": "Tiago Volpi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl López",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Valber Huerta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Guzmán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Torres Nilo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Camilo Sanvezzo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastian Saucedo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leonardo Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Álvarez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gustavo Gutiérrez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcel Ruiz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordan Sierra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jean Meneses",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Navarro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Rodríguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brayan Angulo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Baeza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Haret Ortega",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Mosquera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alan Rodríguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos González",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

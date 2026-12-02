@@ -1,0 +1,228 @@
+{
+  "id": "1984-france",
+  "year": 1984,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Campeão da Eurocopa de 1984",
+    "en": "1984 European champions",
+    "es": "Campeón de la Eurocopa de 1984"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#002395",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 1984. O elenco tinha Michel Platini, um dos artilheiros da edição.",
+    "en": "This team won the 1984 European Championship. The squad included Michel Platini, one of the edition's top scorers.",
+    "es": "Esta selección fue campeona de la Eurocopa de 1984. La plantilla incluía a Michel Platini, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Joël Bats",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Amoros",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean-François Domergue",
+      "pos": [
+        "LE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxime Bossis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patrick Battiston",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Fernandez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jean-Marc Ferreri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Bravo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bernard Genghini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michel Platini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Bruno Bellone",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alain Giresse",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Didier Six",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean Tigana",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yvon Le Roux",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dominique Rocheteau",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bernard Lacombe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thierry Tusseau",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Philippe Bergeroo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Albert Rust",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

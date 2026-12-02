@@ -1,0 +1,360 @@
+{
+  "id": "1955-newcastle",
+  "year": 1955,
+  "club": "Newcastle United",
+  "shortName": "NEW",
+  "title": {
+    "pt": "FA Cup 1955",
+    "en": "FA Cup 1955",
+    "es": "FA Cup 1955"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#241F20",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Newcastle conquistou sua terceira FA Cup em cinco anos, batendo o Manchester City por 3 a 1 com Jackie Milburn marcando de cabeça já no primeiro minuto em Wembley.",
+    "en": "Newcastle won their third FA Cup in five years, beating Manchester City 3-1 with Jackie Milburn heading home inside the first minute at Wembley.",
+    "es": "El Newcastle conquistó su tercera FA Cup en cinco años, venciendo al Manchester City por 3 a 1 con Jackie Milburn marcando de cabeza ya en el primer minuto en Wembley."
+  },
+  "players": [
+    {
+      "name": "Ronnie Simpson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "agile Scottish goalkeeper who much later won the European Cup with Celtic"
+      }
+    },
+    {
+      "name": "Stan Hollis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover at St James' Park"
+      }
+    },
+    {
+      "name": "Bobby Cowell",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable right-back and three-time FA Cup winner for Newcastle"
+      }
+    },
+    {
+      "name": "Ron Batty",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady left-back of the Cup-winning side"
+      }
+    },
+    {
+      "name": "Bob Stokoe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-half who later managed Sunderland to FA Cup glory"
+      }
+    },
+    {
+      "name": "Jimmy Scoular",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ferociously competitive Scotland captain and inspirational wing-half"
+      }
+    },
+    {
+      "name": "Tommy Casey",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tenacious Northern Ireland left-half"
+      }
+    },
+    {
+      "name": "Len White",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful winger-forward who became a Newcastle goalscoring great"
+      }
+    },
+    {
+      "name": "Bobby Mitchell",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "magical Scottish left winger and creator of the Wembley goals"
+      }
+    },
+    {
+      "name": "Jackie Milburn",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "'Wor Jackie', Newcastle's idol who headed an opening-minute goal in the 1955 final"
+      }
+    },
+    {
+      "name": "Vic Keeble",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall, strong centre-forward and reliable target man"
+      }
+    },
+    {
+      "name": "George Hannah",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative inside-forward who scored in the Cup final"
+      }
+    },
+    {
+      "name": "Jackie Stewart",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward who deputised through the season"
+      }
+    },
+    {
+      "name": "Reg Davies",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Wales inside-forward forced out of the final by illness"
+      }
+    },
+    {
+      "name": "Charlie Crowe",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loyal local wing-half providing midfield cover"
+      }
+    },
+    {
+      "name": "Tom Casey",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the Cup-winning squad"
+      }
+    },
+    {
+      "name": "Alf McMichael",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "long-serving Northern Ireland left-back"
+      }
+    },
+    {
+      "name": "Bill Paterson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half providing cover at the back"
+      }
+    },
+    {
+      "name": "Bobby Crowther",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender in the wider squad"
+      }
+    },
+    {
+      "name": "Jackie Bell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward at St James' Park"
+      }
+    },
+    {
+      "name": "Dick Keith",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Northern Ireland right-back emerging into the side"
+      }
+    },
+    {
+      "name": "Bill Curry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young centre-forward in the squad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-1975-peru",
+  "year": 1975,
+  "club": "Peru",
+  "shortName": "PER",
+  "title": {
+    "pt": "Campeão da Copa América de 1975",
+    "en": "1975 Copa América champions",
+    "es": "Campeón de la Copa América de 1975"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1975.",
+    "en": "This team won the 1975 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1975."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D91023"
+  },
+  "players": [
+    {
+      "name": "Eusebio Acasuzo",
+      "no": "12",
+      "club": "Unión Huaral",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ottorino Sartor",
+      "no": "1",
+      "club": "Universitario",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José González Ganoza",
+      "no": "21",
+      "club": "Alianza Lima",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eleazar Soria",
+      "no": "2",
+      "club": "Independiente",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Chumpitaz",
+      "no": "4",
+      "club": "Universitario",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubén Toribio Díaz",
+      "no": "5",
+      "club": "Sporting Cristal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Meléndez",
+      "no": "3",
+      "club": "Juan Aurich",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Navarro",
+      "no": "13",
+      "club": "Sporting Cristal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santiago Ojeda",
+      "no": "8",
+      "club": "Alianza Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Cueto",
+      "no": "14",
+      "club": "Alianza Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Velásquez",
+      "no": "16",
+      "club": "Alianza Lima",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Párraga",
+      "no": "19",
+      "club": "Sporting Cristal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Ruiz",
+      "no": "17",
+      "club": "Unión Huaral",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfredo Quesada",
+      "no": "7",
+      "club": "Sporting Cristal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oswaldo Ramírez",
+      "no": "20",
+      "club": "Universitario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Percy Rojas",
+      "no": "6",
+      "club": "Universitario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Oblitas",
+      "no": "11",
+      "club": "Universitario",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Aparicio",
+      "no": "22",
+      "club": "Universitario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerónimo Barbadillo",
+      "no": "15",
+      "club": "Defensor Lima",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Casaretto",
+      "no": "18",
+      "club": "Universitario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Teófilo Cubillas",
+      "no": "9",
+      "club": "Porto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Sotil",
+      "no": "10",
+      "club": "Barcelona",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

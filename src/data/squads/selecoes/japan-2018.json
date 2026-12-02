@@ -1,0 +1,181 @@
+{
+  "id": "japan-2018",
+  "year": 2018,
+  "club": "Japan",
+  "shortName": "JPN",
+  "title": {
+    "pt": "Oitavas de final 2018",
+    "en": "Round of 16 2018",
+    "es": "Octavos de final 2018"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Japão vencia a geração de ouro da Bélgica por 2-0 nas oitavas de final antes de sofrer três gols no final, o último em um contra-ataque aos 94 minutos — um dos colapsos mais cruéis da história das Copas, mas uma campanha que conquistou a admiração do mundo.",
+    "en": "Japan led Belgium's golden generation 2-0 in the round of 16 before conceding three times late, the last from a 94th-minute counter-attack — one of the cruellest collapses in World Cup history, but a campaign that won the world's admiration.",
+    "es": "Japón ganaba a la generación dorada de Bélgica por 2-0 en los octavos de final antes de recibir tres goles al final, el último en un contraataque al minuto 94 — uno de los colapsos más crueles de la historia de los Mundiales, pero una campaña que conquistó la admiración del mundo."
+  },
+  "players": [
+    {
+      "name": "Shinji Kagawa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Former Borussia Dortmund star and creative leader, scoring the opening penalty in the win over Colombia."
+      }
+    },
+    {
+      "name": "Keisuke Honda",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Talisman who set up and scored against Senegal; became the first Japanese player to score at three World Cups."
+      }
+    },
+    {
+      "name": "Maya Yoshida",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Southampton centre-back and defensive leader who marshalled the back line against Belgium."
+      }
+    },
+    {
+      "name": "Eiji Kawashima",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran goalkeeper who started all four matches of the campaign in Russia."
+      }
+    },
+    {
+      "name": "Genki Haraguchi",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the opener that put Japan 1-0 up against Belgium in the round of 16."
+      }
+    },
+    {
+      "name": "Takashi Inui",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Doubled Japan's lead with a stunning long-range strike against Belgium before the late collapse."
+      }
+    },
+    {
+      "name": "Yuto Nagatomo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Energetic Inter Milan left-back, a constant attacking outlet down the flank."
+      }
+    },
+    {
+      "name": "Hotaru Yamaguchi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Defensive midfielder who anchored the engine room and featured across the campaign."
+      }
+    },
+    {
+      "name": "Makoto Hasebe",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and midfield organiser, the calm leader of Japan's spirited run to the last sixteen."
+      }
+    },
+    {
+      "name": "Gen Shoji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Central defensive partner to Yoshida in the back line that almost held off Belgium."
+      }
+    },
+    {
+      "name": "Hiroki Sakai",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Marseille right-back and dependable defender throughout the four-game run."
+      }
+    },
+    {
+      "name": "Yuya Osako",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Headed the winning goal in Japan's opening upset of ten-man Colombia."
+      }
+    },
+    {
+      "name": "Shinji Okazaki",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Leicester City's Premier League winner, an experienced striker used from the bench in Russia."
+      }
+    },
+    {
+      "name": "Gotoku Sakai",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile full-back providing defensive cover on both flanks during the campaign."
+      }
+    }
+  ]
+}

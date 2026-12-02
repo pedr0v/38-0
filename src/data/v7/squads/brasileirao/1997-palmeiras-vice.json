@@ -1,0 +1,374 @@
+{
+  "id": "1997-palmeiras-vice",
+  "year": 1997,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice do Brasileirão 1997",
+    "en": "Brasileirão 1997 runners-up",
+    "es": "Subcampeón del Brasileirão 1997"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Palmeiras recém-reformulado por Felipão empatou as duas finais em 0 a 0 com o Vasco e perdeu o título pelo critério de pontos — a base ali montada conquistaria Copa do Brasil, Mercosul e Libertadores nos dois anos seguintes.",
+    "en": "The Palmeiras freshly rebuilt by Felipão drew both finals 0-0 with Vasco and lost the title on points criteria — the core assembled there would go on to win the Copa do Brasil, Mercosul and Libertadores over the next two years.",
+    "es": "El Palmeiras recién reformulado por Felipão empató las dos finales 0 a 0 con el Vasco y perdió el título por el criterio de puntos — la base allí armada conquistaría la Copa do Brasil, la Mercosul y la Libertadores en los dos años siguientes."
+  },
+  "players": [
+    {
+      "name": "Velloso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ídolo da meta alviverde, titular nas duas finais contra o Vasco"
+      }
+    },
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem reserva que viraria São Marcos na Libertadores de 99"
+      }
+    },
+    {
+      "name": "Pimentel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral-direito das duas decisões contra o Vasco"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "46 jogos na temporada pelo flanco direito alviverde"
+      }
+    },
+    {
+      "name": "Neném",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "contratado na chegada de Felipão para a reformulação de 97"
+      }
+    },
+    {
+      "name": "Roque Júnior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro técnico do vice de 97, futuro campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "dupla de zaga com Roque Júnior nas finais contra o Vasco"
+      }
+    },
+    {
+      "name": "Sandro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reposição da zaga na campanha do vice"
+      }
+    },
+    {
+      "name": "Júnior Tuchê",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro trazido por Felipão no projeto Parmalat"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "dono da esquerda com 76 jogos e 6 gols no ano, futuro campeão mundial pelo Parma"
+      }
+    },
+    {
+      "name": "Dedimar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral de apoio na temporada do vice-campeonato"
+      }
+    },
+    {
+      "name": "Galeano",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio polivalente, titular nas duas finais de 97"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cão de guarda do meio-campo nas decisões contra o Vasco"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante contratado por Felipão que depois vestiria a camisa da Seleção"
+      }
+    },
+    {
+      "name": "Leandro Ávila",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "marcação de ofício no rodízio do meio alviverde"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "camisa 10 de 19 anos recém-chegado do Coritiba: 8 gols e o início da lenda"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "tetracampeão de 94 de volta ao Palestra, 9 gols na temporada"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "18 gols em 70 jogos no ano, titular na final do Maracanã"
+      }
+    },
+    {
+      "name": "Viola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "31 gols na temporada de 97, referência do ataque nas finais"
+      }
+    },
+    {
+      "name": "Oséas",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "12 gols em 29 jogos após chegar com Felipão, entrou na final do Morumbi"
+      }
+    },
+    {
+      "name": "Euller",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o Filho do Vento chegou em 97 e levou velocidade às duas decisões"
+      }
+    },
+    {
+      "name": "Edmílson Matias",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante que ficou no banco da final do Morumbi"
+      }
+    },
+    {
+      "name": "Cris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "entrou no lugar de Viola na decisão contra o Vasco"
+      }
+    }
+  ]
+}

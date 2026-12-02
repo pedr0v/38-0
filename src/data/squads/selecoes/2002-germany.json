@@ -1,0 +1,291 @@
+{
+  "id": "2002-germany",
+  "year": 2002,
+  "club": "Germany",
+  "shortName": "GER",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 2002",
+    "en": "2002 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 2002"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Uma Alemanha pragmática chegou à final de Yokohama nas costas de Oliver Kahn, eleito o melhor jogador do torneio apesar de terminar como vice — um feito único para um goleiro. A muralha só ruiu diante de Ronaldo na final.",
+    "en": "A pragmatic Germany reached the Yokohama final on the back of Oliver Kahn, named the tournament's best player despite finishing as runners-up — a unique feat for a goalkeeper. The wall only crumbled against Ronaldo in the final.",
+    "es": "Una Alemania pragmática llegó a la final de Yokohama a espaldas de Oliver Kahn, elegido el mejor jugador del torneo a pesar de terminar como subcampeón — una hazaña única para un portero. La muralla solo se derrumbó ante Ronaldo en la final."
+  },
+  "players": [
+    {
+      "name": "Oliver Kahn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The only goalkeeper to win a World Cup Golden Ball: historic saves all the way to the final, where the fatal rebound fell to Ronaldo's feet."
+      }
+    },
+    {
+      "name": "Thomas Linke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "An automatic starter in the back three throughout the runners-up campaign."
+      }
+    },
+    {
+      "name": "Marko Rehmer",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A versatile defender used during the group stage."
+      }
+    },
+    {
+      "name": "Frank Baumann",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Werder Bremen captain, a holding option off the German bench."
+      }
+    },
+    {
+      "name": "Carsten Ramelow",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Dropped from midfield into defence, he gave solidity to Völler's system all the way to the final."
+      }
+    },
+    {
+      "name": "Christian Ziege",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "An experienced left wing-back, a starter for most of the runners-up campaign."
+      }
+    },
+    {
+      "name": "Oliver Neuville",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the winning goal against Paraguay in the round of 16; his venomous free kick in the final was tipped onto the post by Marcos's fingertips."
+      }
+    },
+    {
+      "name": "Dietmar Hamann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The German midfield's guard dog throughout the run to Yokohama."
+      }
+    },
+    {
+      "name": "Carsten Jancker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A powerful centre-forward, he scored in the historic 8–0 win over Saudi Arabia."
+      }
+    },
+    {
+      "name": "Lars Ricken",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Borussia's 1997 Champions League hero, called up at the last minute in place of the injured Deisler."
+      }
+    },
+    {
+      "name": "Miroslav Klose",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Five goals — all headers — and a place in the Team of the Tournament; he would go on to become the all-time leading scorer in World Cup history."
+      }
+    },
+    {
+      "name": "Jens Lehmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Kahn's eternal rival, he watched his competitor's World Cup from the bench."
+      }
+    },
+    {
+      "name": "Michael Ballack",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "He carried Germany to the final with decisive goals against the USA and South Korea, but picked up the yellow card that ruled him out of the showpiece. 2002 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Gerald Asamoah",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Pace off the bench during the runners-up campaign."
+      }
+    },
+    {
+      "name": "Sebastian Kehl",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A young Borussia Dortmund player in the runners-up squad."
+      }
+    },
+    {
+      "name": "Jens Jeremies",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A midfield warrior, he started the final covering for the suspended Ballack."
+      }
+    },
+    {
+      "name": "Marco Bode",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A starter on the left in the semi-final and the final, in the last World Cup of his career."
+      }
+    },
+    {
+      "name": "Jörg Böhme",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "A left-footed Schalke player, a creative option down the left."
+      }
+    },
+    {
+      "name": "Bernd Schneider",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'white Brazilian': the rare dose of creativity in Völler's pragmatic side, a starter throughout the campaign."
+      }
+    },
+    {
+      "name": "Oliver Bierhoff",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "The Euro 96 hero at the end of his career, he came on in the Yokohama final."
+      }
+    },
+    {
+      "name": "Christoph Metzelder",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A starter in the back three at just 21 during the runners-up campaign."
+      }
+    },
+    {
+      "name": "Torsten Frings",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "A tireless right wing-back in all seven games of the 2002 campaign."
+      }
+    },
+    {
+      "name": "Hans-Jörg Butt",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper and Leverkusen's famous penalty taker."
+      }
+    }
+  ]
+}

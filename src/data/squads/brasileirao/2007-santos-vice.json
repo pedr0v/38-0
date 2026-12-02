@@ -1,0 +1,343 @@
+{
+  "id": "2007-santos-vice",
+  "year": 2007,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Brasileirão 2007",
+    "en": "Brasileirão 2007 runners-up",
+    "es": "Subcampeón del Brasileirão 2007"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Campeão paulista no primeiro semestre, o Santos de Luxemburgo perseguiu o São Paulo o ano inteiro, mas a defesa recordista tricolor garantiu o título ao rival com rodadas de antecedência.",
+    "en": "Campeonato Paulista champion in the first half of the year, Luxemburgo's Santos chased São Paulo all season long, but the tricolor's record-breaking defense secured the title for their rival with several rounds to spare.",
+    "es": "Campeón paulista en el primer semestre, el Santos de Luxemburgo persiguió al São Paulo todo el año, pero la defensa récord del tricolor le aseguró el título al rival con varias fechas de antelación."
+  },
+  "players": [
+    {
+      "name": "Fábio Costa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Eleito melhor goleiro do Paulistão, sustentou o vice no Brasileirão"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva imediato no elenco vice-campeão de 2007"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ex-capitão do Furacão, regularidade na lateral antes de liderar o Corinthians"
+      }
+    },
+    {
+      "name": "Baiano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção da lateral direita na campanha do vice"
+      }
+    },
+    {
+      "name": "Ávalos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Paraguaio de imposição no miolo da zaga santista"
+      }
+    },
+    {
+      "name": "Domingos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro técnico da campanha que brigou com o São Paulo até o fim"
+      }
+    },
+    {
+      "name": "Adaílton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular no Paulistão e peça do rodízio no Brasileirão"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veterano de reposição na defesa da Vila"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Convocado para a Copa América de 2007 em plena campanha do vice"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Segurou a lateral esquerda nas ausências de Kléber"
+      }
+    },
+    {
+      "name": "Maldonado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chileno cerebral, dono da primeira função do meio-campo"
+      }
+    },
+    {
+      "name": "Rodrigo Souto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combatividade na dupla de contenção de Luxemburgo"
+      }
+    },
+    {
+      "name": "Dionísio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de rodízio na campanha do vice de 2007"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Classe de Bayern na Vila no início do ano antes de voltar à Alemanha"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dribles curtos e criação na campanha do vice santista"
+      }
+    },
+    {
+      "name": "Rodrigo Tabata",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Contratado do Paulista, virou peça ofensiva constante do time de Luxa"
+      }
+    },
+    {
+      "name": "Petkovic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou no segundo semestre para dar bola parada e experiência"
+      }
+    },
+    {
+      "name": "Marcos Aurélio",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Eleito destaque do Paulistão, seguiu decisivo no Brasileirão"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Garoto veloz da Vila antes de explodir rumo ao Werder Bremen"
+      }
+    },
+    {
+      "name": "Jonas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Atacante de mobilidade no último ano antes do Grêmio"
+      }
+    },
+    {
+      "name": "Kléber Pereira",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou no meio do ano e virou o homem-gol da reta final"
+      }
+    }
+  ]
+}

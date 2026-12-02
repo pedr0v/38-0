@@ -1,0 +1,242 @@
+/* The picker of a practice run (src/screens/FreeDraft.tsx). The layout, the header row, the dock and
+   the line-up panel are the draft album's (.draft-screen, DraftAlbum.css); these rules draw only
+   what the album does not have: the slot strip and the player list. */
+
+.free-draft .fd-notice {
+  margin: 0 0 14px;
+  padding: 6px 10px;
+  border: 2px dashed var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.free-draft .fd-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.free-draft .fd-slot {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.free-draft .fd-slot.is-filled { box-shadow: inset 5px 0 0 var(--green); }
+
+.free-draft .fd-slot.is-active {
+  background: var(--yellow);
+  color: #1a160e;
+}
+
+.free-draft .fd-slot-pos {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.free-draft .fd-slot-name {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.free-draft .fd-slot:not(.is-filled) .fd-slot-name { opacity: 0.55; }
+
+.free-draft .fd-picker {
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  padding: 14px 16px 16px;
+}
+
+.free-draft .fd-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.free-draft .fd-picker-head h2 {
+  margin: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.free-draft .fd-clear {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.free-draft .fd-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.free-draft .fd-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.free-draft .fd-field input,
+.free-draft .fd-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  /* 16px keeps iOS Safari from zooming the page when the field takes the focus. */
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.free-draft .fd-count {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.free-draft .fd-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free-draft .fd-list li + li { border-top: 1px solid rgba(var(--ink-rgb), 0.22); }
+
+.free-draft .fd-player {
+  display: grid;
+  width: 100%;
+  min-height: 48px;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'rating name pos'
+    'rating from pos';
+  align-items: center;
+  gap: 0 10px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.free-draft .fd-player:hover,
+.free-draft .fd-player:focus-visible { background: rgba(var(--ink-rgb), 0.08); }
+
+.free-draft .fd-rating {
+  grid-area: rating;
+  justify-self: start;
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+/* The OVR colors of the album sticker and of the line-up. */
+.free-draft .fd-rating.star,
+.free-draft .fd-rating.legend {
+  padding: 1px 5px 0;
+  color: var(--paper-card);
+}
+
+.free-draft .fd-rating.star { background: var(--green); }
+.free-draft .fd-rating.legend { background: var(--red); }
+
+:root[data-theme='dark'] .free-draft .fd-rating.star,
+:root[data-theme='dark'] .free-draft .fd-rating.legend { color: var(--ink); }
+
+.free-draft .fd-player-name {
+  grid-area: name;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.free-draft .fd-player-from {
+  grid-area: from;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.free-draft .fd-player-pos {
+  grid-area: pos;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.free-draft .fd-empty {
+  margin: 14px 0 4px;
+  color: var(--ink-soft);
+}
+
+.free-draft .fd-more {
+  display: block;
+  margin: 12px auto 0;
+}
+
+.free-draft .fd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .free-draft .fd-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .free-draft .fd-slot { padding: 5px 8px; }
+  .free-draft .fd-picker { padding: 12px 12px 14px; }
+  .free-draft .fd-picker-head h2 { font-size: 20px; }
+  .free-draft .fd-filters { grid-template-columns: minmax(0, 1fr); }
+}

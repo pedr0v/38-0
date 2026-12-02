@@ -1,0 +1,526 @@
+/* The season and its matches in the app shell (mobile rework, phase 2). Every rule hangs on
+   `.app.app-shell-on` (the page) or `html.app-shell` (the sheets, which are drawn outside the
+   page): with the shell off this file styles nothing. */
+
+/* ───────────── a match: scoreboard, segments, bottom bar ───────────── */
+
+/* One column while a match is on: the tables of the side column are the Tabela segment. */
+.app.app-shell-on .season-layout:has(.match-shell) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "main" "history";
+}
+
+/* The strip of the campaign (team, competition, formation) leaves during a match: the app header
+   names the competition and the scoreboard the team. */
+.app.app-shell-on:has(.match-shell) .edition-strip { display: none; }
+
+/* The match fills the screen between the app header and the bottom bar: the commentary takes what
+   the scoreboard and the segments leave, and scrolls inside. The table and the line-up may be
+   longer; then the page scrolls under the scoreboard. 30px: the paddings of the page. */
+.app.app-shell-on .match-shell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100vh - var(--shell-top) - var(--shell-bottombar-h, 76px) - 30px);
+  min-height: calc(100dvh - var(--shell-top) - var(--shell-bottombar-h, 76px) - 30px);
+}
+
+/* The scoreboard and the segments: always in view, under the app header. On a phone `.app` clips
+   its sides with `overflow-x: hidden`, which makes it a scroll container: they would stick to it
+   and not to the screen. `clip` cuts the same overflow without a scroll container. A browser
+   without `clip` keeps them in the flow of the page. */
+@supports (overflow: clip) {
+  .app.app-shell-on:has(.match-shell) { overflow-x: clip; }
+
+  .app.app-shell-on .match-top {
+    position: sticky;
+    top: var(--shell-top);
+    z-index: 20;
+  }
+}
+
+/* The page scrolls under them: they carry the paper of the page, down to the gap under the segments. */
+.app.app-shell-on .match-top {
+  flex: none;
+  padding-bottom: 10px;
+  background: var(--paper);
+}
+
+.app.app-shell-on .match-board {
+  border: 2px solid var(--ink);
+  background: #204b2d;
+  overflow: hidden;
+}
+
+.app.app-shell-on .match-board .round-label {
+  padding: 6px 10px 0;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.app.app-shell-on .match-board .match-board-alert { color: #ffd76a; }
+
+.app.app-shell-on .match-board .scoreline {
+  min-height: 0;
+  padding: 4px 10px 8px;
+  gap: 8px;
+  font-size: clamp(15px, 4.6vw, 20px);
+  line-height: 1.08;
+  text-align: center;
+}
+
+.app.app-shell-on .match-board .scoreline .score {
+  font-size: clamp(34px, 11vw, 46px);
+}
+
+.app.app-shell-on .match-board .scoreline .venue {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.app.app-shell-on .match-segments { margin: 10px 0 0; }
+
+.app.app-shell-on .match-segments [role='tab'] { cursor: pointer; }
+
+.app.app-shell-on .match-seg-panel { min-width: 0; }
+
+/* A segment that is not on view. The commentary sets its own display. */
+.app.app-shell-on .match-seg-panel[hidden] { display: none; }
+
+/* Lances: the commentary (and a penalty shootout above it) in the room that is left. */
+.app.app-shell-on .match-feed {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 220px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  overflow: hidden;
+}
+
+.app.app-shell-on .match-feed .shootout {
+  flex: none;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-width: 0 0 2px;
+  padding: 10px 12px;
+}
+
+.app.app-shell-on .match-feed .commentary {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+.app.app-shell-on .match-feed .commentary-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 10px;
+  background: var(--paper-card);
+}
+
+.app.app-shell-on .match-feed .commentary-heading h3 { font-size: 18px; }
+
+/* Tabela: the cards of the side column, one under the other, as long as they are. */
+.app.app-shell-on .match-table {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.app.app-shell-on .match-table .table-box {
+  max-height: none;
+  overflow: visible;
+}
+
+.app.app-shell-on .match-table .bracket { margin: 0; }
+
+/* Escalação: the pitch map on its dark ground, then the list with energy and rating. */
+.app.app-shell-on .match-lineup {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding-bottom: 8px;
+}
+
+.app.app-shell-on .match-lineup .match-pitch { padding: 14px 8px 10px; }
+
+.app.app-shell-on .match-lineup .pitch-map-rows { gap: 10px; }
+
+.app.app-shell-on .match-lineup .pitch-slot { min-height: 48px; }
+
+.app.app-shell-on .match-lineup .pitch-slot-mark {
+  width: 32px;
+  height: 32px;
+}
+
+/* Five lines take the room of four with a step (PitchMap.css). */
+.app.app-shell-on .match-lineup .pitch-map-rows.is-tall { gap: 5px; }
+
+.app.app-shell-on .match-lineup .pitch-map-rows.is-tall .pitch-slot { min-height: 44px; }
+
+.app.app-shell-on .match-lineup .pitch-map-rows.is-tall .pitch-slot-mark {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+/* A long name takes a second line before it is cut. */
+.app.app-shell-on .match-lineup .pitch-slot-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.app.app-shell-on .match-pause-panel {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+/* The heading of the pause takes two lines on a phone: they need room between them. */
+.app.app-shell-on .match-pause-panel > .display { line-height: 1.15; }
+
+.app.app-shell-on .match-pause-panel > .display,
+.app.app-shell-on .match-pause-panel > .lineup-warning,
+.app.app-shell-on .match-pause-panel > .speed-row {
+  margin: 0;
+}
+
+/* The formations in one row that scrolls sideways: the pitch stays on the first screen. */
+.app.app-shell-on .match-pause-panel > .speed-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.app.app-shell-on .match-pause-panel > .speed-row .chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+.app.app-shell-on .match-substitute {
+  justify-self: stretch;
+  min-height: 44px;
+  margin: 0;
+}
+
+.app.app-shell-on .match-lineup .locker-grid { grid-template-columns: minmax(0, 1fr); }
+
+/* The bar of the match: the speed and the sound in one row, the actions in the next. */
+.app.app-shell-on .match-bottombar .speed-row {
+  order: -1;
+  flex: 1 0 100%;
+  justify-content: center;
+  gap: 8px;
+}
+
+.app.app-shell-on .match-bottombar .speed-row .chip {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 40px;
+}
+
+.app.app-shell-on .match-bottombar .btn {
+  min-width: 0;
+  padding-right: 8px;
+  padding-left: 8px;
+  font-size: 16px;
+  white-space: normal;
+}
+
+/* ───────────── the season between rounds ───────────── */
+
+/* The dressing room: one row per slot at the width of a phone. */
+.app.app-shell-on .locker-room .locker-grid { grid-template-columns: minmax(0, 1fr); }
+
+/* ───────────── the dialogs of the season, as sheets ───────────── */
+
+/* A sheet as tall as its content, on the bottom edge. */
+@media (max-width: 640px) {
+  html.app-shell .overlay-sheet .overlay-sheet-panel.season-sheet { flex: 0 1 auto; }
+  html.app-shell .overlay-sheet.overlay-sheet--full .overlay-sheet-panel.season-sheet { flex: 1 1 auto; }
+}
+
+/* A question that only its own buttons answer has nothing to drag away. */
+html.app-shell .season-sheet.is-required .overlay-sheet-handle { visibility: hidden; }
+
+/* The sheet is the paper and the border: the box inside it keeps its content only. */
+html.app-shell .season-sheet .choice-box,
+html.app-shell .season-sheet .nag-box,
+html.app-shell .season-sheet .final-paper {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+}
+
+html.app-shell .season-sheet .choice-box { padding: 4px 16px 18px; }
+
+html.app-shell .season-sheet .nag-box { padding: 6px 18px 20px; }
+
+/* The list scrolls with its sheet, not inside it. */
+html.app-shell .season-sheet .choice-list {
+  max-height: none;
+  overflow: visible;
+}
+
+html.app-shell .season-sheet .nag-actions .btn { min-height: 46px; }
+
+html.app-shell .season-sheet-final-paper { --overlay-sheet-width: 940px; }
+
+/* ───────────── beside the side rail of a desktop (desktop rework, D2) ─────────────
+   Every rule below hangs on `.app.app-shell-rail`: the phone shell and the site read none of them.
+   Two rules come from AdSense: nothing of the screen is fixed in the strip at the bottom of the
+   window (the anchor ad shows there), and the page scrolls as a document, with no panel that
+   scrolls by itself. */
+
+/* A match in two columns: the scoreboard, the controls and the plays; beside them the table and the
+   line-up. The measures are the ones of the shell (AppShell.css). The screen is as tall as its
+   panels, not as the window. */
+.app.app-shell-rail .match-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--shell-aside-w);
+  gap: var(--shell-cols-gap);
+  align-items: start;
+  min-height: 0;
+}
+
+/* The left column is as tall as the longer of the two, so the scoreboard has the whole match to
+   stick to. */
+.app.app-shell-rail .match-cols-main {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.app.app-shell-rail .match-cols-aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  min-width: 0;
+}
+
+/* The scoreboard stays in view while the page scrolls under it. */
+.app.app-shell-rail .match-board {
+  position: sticky;
+  top: calc(var(--shell-top) + 8px);
+  z-index: 20;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.app.app-shell-rail .match-board .round-label {
+  padding: 8px 14px 0;
+  font-size: 12px;
+}
+
+.app.app-shell-rail .match-board .scoreline {
+  padding: 8px 18px 14px;
+  gap: 14px;
+  font-size: clamp(20px, 1.9vw, 27px);
+}
+
+.app.app-shell-rail .match-board .scoreline .score { font-size: clamp(46px, 4.4vw, 62px); }
+
+.app.app-shell-rail .match-board .scoreline .venue { font-size: 11px; }
+
+/* The controls of the match: the bottom bar of a phone, here a card right under the scoreboard.
+   The actions at the left, the speed and the sound at the right; in a narrow column the speed
+   takes a second row. */
+.app.app-shell-rail .match-bottombar { margin-top: 14px; }
+
+.app.app-shell-rail .match-bottombar .app-bottombar-inner {
+  justify-content: flex-start;
+  gap: 8px 10px;
+}
+
+.app.app-shell-rail .match-bottombar .app-bottombar-inner > .btn {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding-right: 14px;
+  padding-left: 14px;
+}
+
+/* One way on (the end of a match): the whole bar. */
+.app.app-shell-rail .match-bottombar .app-bottombar-inner > .btn:only-child { flex: 1 1 auto; }
+
+.app.app-shell-rail .match-bottombar .speed-row {
+  order: 0;
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+.app.app-shell-rail .match-bottombar .speed-row .chip { flex: 0 0 auto; }
+
+/* The three segments of a phone, as three panels on view at once. */
+.app.app-shell-rail .match-panel { min-width: 0; }
+
+.app.app-shell-rail .match-plays { margin-top: 24px; }
+
+.app.app-shell-rail .match-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app.app-shell-rail .match-plays > .match-panel-head { margin-bottom: 10px; }
+
+.app.app-shell-rail .match-panel-head h2 {
+  margin: 0;
+  font: 400 24px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.app.app-shell-rail .match-panel-head span {
+  color: var(--ink-soft);
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Lances grows with the page: the box is as tall as its plays and nothing scrolls inside it. The
+   title of the panel names it, in place of the heading of the commentary. */
+.app.app-shell-rail .match-feed {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+}
+
+.app.app-shell-rail .match-feed .commentary {
+  height: auto;
+  overflow: visible;
+}
+
+.app.app-shell-rail .match-feed .commentary-heading { display: none; }
+
+.app.app-shell-rail .match-feed .commentary .event:last-child { border-bottom: 0; }
+
+.app.app-shell-rail .match-table,
+.app.app-shell-rail .match-lineup { padding-bottom: 0; }
+
+/* The formations of the pause panel take a second row instead of scrolling sideways. */
+.app.app-shell-rail .match-pause-panel > .speed-row {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  padding-bottom: 0;
+}
+
+/* ───────────── the season between rounds, beside the side rail ───────────── */
+
+/* The same two columns as a match, so the side column does not move when the ball rolls. The first
+   row is as tall as the page of the round: the list of results starts right under it, however long
+   the side column is. */
+.app.app-shell-rail .season-layout {
+  grid-template-columns: minmax(0, 1fr) var(--shell-aside-w);
+  grid-template-rows: auto 1fr;
+  gap: var(--shell-cols-gap);
+}
+
+/* The result of the last match (or "all set" before the first one) in a lower card: in the column
+   beside the rail of a 1024px window (536px) the type of the site wraps the scoreline into four
+   lines and pushes the play button below the first screen. */
+.app.app-shell-rail .season-main > .match-card { padding: 14px 18px 12px; }
+
+.app.app-shell-rail .season-main > .match-card .result-word {
+  margin: 2px 0 0;
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1.05;
+}
+
+.app.app-shell-rail .season-main > .match-card .scoreline {
+  margin: 6px 0 2px;
+  font-size: clamp(18px, 1.9vw, 26px);
+}
+
+.app.app-shell-rail .season-main > .match-card .record-strip {
+  margin-top: 10px;
+  padding-top: 8px;
+  font-size: 14px;
+}
+
+/* The next match and the way into it, in one bar under the result: the fixture and the odds at the
+   left, the play button at the right, the shortcuts and the speed in a second row. */
+.app.app-shell-rail .season-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  padding: 14px 16px;
+}
+
+.app.app-shell-rail .season-next:first-child { margin-top: 0; }
+
+.app.app-shell-rail .season-next > .match-card {
+  grid-column: 1;
+  min-width: 0;
+  outline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  text-align: left;
+}
+
+.app.app-shell-rail .season-next > .match-card .record-strip,
+.app.app-shell-rail .season-next > .match-card .form-strip { justify-content: flex-start; }
+
+.app.app-shell-rail .season-next > .match-card .record-strip {
+  gap: 4px 16px;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+/* The play button and what follows it are cells of the bar. */
+.app.app-shell-rail .season-next > .play-stack { display: contents; }
+
+.app.app-shell-rail .season-next .play-primary {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 300px;
+  padding: 13px 22px;
+  font-size: 20px;
+}
+
+/* No fixture to name (a draft is due): the button takes the bar. */
+.app.app-shell-rail .season-next > .play-stack:first-child .play-primary {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.app.app-shell-rail .season-next .lineup-warning {
+  grid-column: 1 / -1;
+  align-self: auto;
+}
+
+.app.app-shell-rail .season-next .play-secondary {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.22);
+  padding-top: 12px;
+}
+
+.app.app-shell-rail .season-next .play-secondary .speed-row { margin-left: auto; }
+
+/* The XI of a chairman before the kick-off: the panel of a match, under the bar of the next match. */
+.app.app-shell-rail .season-lineup { margin-top: 24px; }
+
+.app.app-shell-rail .season-lineup > .match-panel-head { margin-bottom: 10px; }
+
+.app.app-shell-rail .season-lineup .pitch-panel { padding: 16px 12px 12px; }

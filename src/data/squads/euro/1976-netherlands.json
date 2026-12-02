@@ -1,0 +1,228 @@
+{
+  "id": "1976-netherlands",
+  "year": 1976,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 1976",
+    "en": "Historic 1976 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 1976"
+  },
+  "titleType": "euroicon",
+  "league": "euro",
+  "colors": {
+    "primary": "#FF7F00",
+    "secondary": "#21468B"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 1976 em uma campanha histórica. O elenco incluía Wim Suurbier, que chegou ao torneio com 45 jogos pela seleção.",
+    "en": "This team contested the 1976 European Championship in a historic campaign. The squad included Wim Suurbier, who entered the tournament with 45 international caps.",
+    "es": "Esta selección disputó la Eurocopa de 1976 en una campaña histórica. La plantilla incluía a Wim Suurbier, que llegó al torneo con 45 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Piet Schrijvers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wim Suurbier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wim Rijsbergen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrie van Kraay",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ruud Krol",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Johan Neeskens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wim Jansen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Johnny Rep",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Johan Cruyff",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Willy van de Kerkhof",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rob Rensenbrink",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wim van Hanegem",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ruud Geels",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jan Peters",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "René van de Kerkhof",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Peter Arntz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jan Ruiter",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jan Jongbloed",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kees Kist",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wim Meutstege",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

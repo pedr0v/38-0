@@ -1,0 +1,93 @@
+{
+  "$comment": "Patrono season frames: one entry per multiplayer season that has a set. Every account that is an active Patrono at any moment of that season earns every frame of the set, once, for good (migration 0218). The award key is patron_s<season>_<slug>. Adding a season: read docs/patron-season-frames.md.",
+  "seasons": [
+    {
+      "season": 7,
+      "concept": {
+        "pt": "Uniformes da Temporada 7",
+        "en": "Season 7 kits",
+        "es": "Uniformes de la Temporada 7"
+      },
+      "frames": [
+        {
+          "slug": "listrada",
+          "glyph": "7",
+          "pattern": "stripes",
+          "name": { "pt": "Listrada Grená", "en": "Garnet Stripes", "es": "Rayada Granate" },
+          "description": {
+            "pt": "Camisa 1 da Temporada 7: listras grená e marinho com gola creme. De quem foi Patrono na temporada, para sempre.",
+            "en": "Season 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.",
+            "es": "Camiseta 1 de la Temporada 7: rayas granate y marino con cuello crema. De quien fue Patrono en la temporada, para siempre."
+          },
+          "colors": {
+            "cloth": "#5c1828",
+            "cloth2": "#1e2946",
+            "piping": "#e9d7a8",
+            "trim": "#ecdcae",
+            "trim2": "#9c7a34",
+            "ink": "#f8eedb",
+            "soft": "#e6d6b9",
+            "name": "#ffd98c",
+            "ok": "#9fe6b4",
+            "seal": "#f3e5c3",
+            "sealInk": "#5c1828",
+            "inkLight": "#7a2236",
+            "inkDark": "#f2b9c4"
+          }
+        },
+        {
+          "slug": "faixa",
+          "glyph": "7",
+          "pattern": "sash",
+          "name": { "pt": "Faixa Água-Marinha", "en": "Aquamarine Sash", "es": "Banda Aguamarina" },
+          "description": {
+            "pt": "Camisa 2 da Temporada 7: tecido creme cruzado por uma faixa água-marinha. De quem foi Patrono na temporada, para sempre.",
+            "en": "Season 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.",
+            "es": "Camiseta 2 de la Temporada 7: tela crema cruzada por una banda aguamarina. De quien fue Patrono en la temporada, para siempre."
+          },
+          "colors": {
+            "cloth": "#f3ecdb",
+            "cloth2": "#a9d9cf",
+            "piping": "#ffffff",
+            "trim": "#2c8178",
+            "trim2": "#174f4a",
+            "ink": "#1b2326",
+            "soft": "#38474a",
+            "name": "#0f5650",
+            "ok": "#16653a",
+            "seal": "#1d6c66",
+            "sealInk": "#f6efde",
+            "inkLight": "#1b6a63",
+            "inkDark": "#90d6ca"
+          }
+        },
+        {
+          "slug": "aros",
+          "glyph": "7",
+          "pattern": "hoops",
+          "name": { "pt": "Aros Coral", "en": "Coral Hoops", "es": "Aros Coral" },
+          "description": {
+            "pt": "Camisa 3 da Temporada 7: grafite com aros coral de ponta a ponta. De quem foi Patrono na temporada, para sempre.",
+            "en": "Season 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.",
+            "es": "Camiseta 3 de la Temporada 7: grafito con aros coral de lado a lado. De quien fue Patrono en la temporada, para siempre."
+          },
+          "colors": {
+            "cloth": "#24262b",
+            "cloth2": "#8e3f31",
+            "piping": "#ff8466",
+            "trim": "#ff8466",
+            "trim2": "#b44530",
+            "ink": "#fbf4ef",
+            "soft": "#e7dbd4",
+            "name": "#ffc6b5",
+            "ok": "#93e6b0",
+            "seal": "#ff8a6c",
+            "sealInk": "#24262b",
+            "inkLight": "#a8402c",
+            "inkDark": "#ffa48d"
+          }
+        }
+      ]
+    }
+  ]
+}

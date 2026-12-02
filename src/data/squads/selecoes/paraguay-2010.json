@@ -1,0 +1,285 @@
+{
+  "id": "paraguay-2010",
+  "year": 2010,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Quartas de final 2010",
+    "en": "Quarterfinals 2010",
+    "es": "Cuartos de final 2010"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0038A8"
+  },
+  "curiosity": {
+    "pt": "O Paraguai de Gerardo Martino liderou um grupo que continha a campeã Itália e chegou às suas primeiras quartas de final por meio de uma disputa de pênaltis contra o Japão. Contra a futura campeã Espanha, estiveram a um pênalti da história — Casillas defendeu a cobrança de Cardozo, Villar defendeu a recobrança de Xabi Alonso do outro lado, e o gol tardio de Villa nas duas traves encerrou o sonho por 1-0.",
+    "en": "Gerardo Martino's Paraguay topped a group containing holders Italy and reached their first ever quarterfinal via a shootout against Japan. Against eventual champions Spain they were a penalty away from history — Casillas saved Cardozo's spot kick, Villar saved Xabi Alonso's retake at the other end, and Villa's late strike off both posts ended the dream 1-0.",
+    "es": "El Paraguay de Gerardo Martino lideró un grupo que contenía a la campeona Italia y llegó a sus primeros cuartos de final mediante una tanda de penaltis contra Japón. Contra la futura campeona España estuvieron a un penalti de la historia — Casillas atajó el disparo de Cardozo, Villar atajó el rechute de Xabi Alonso en el otro lado, y el gol tardío de Villa en ambos palos terminó el sueño por 1-0."
+  },
+  "players": [
+    {
+      "name": "Justo Villar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper who wore the armband in four of five games, conceded just twice and saved Xabi Alonso's retaken penalty to keep the Spain quarterfinal alive."
+      }
+    },
+    {
+      "name": "Roque Santa Cruz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Manchester City striker and face of Paraguay's golden generation, leading the line at his third World Cup."
+      }
+    },
+    {
+      "name": "Lucas Barrios",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Borussia Dortmund's lethal Argentine-born finisher who started the opener against Italy and buried his penalty in the shootout against Japan."
+      }
+    },
+    {
+      "name": "Cristian Riveros",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Box-to-box engine of the run who sealed the 2-0 win over Slovakia and converted in the shootout against Japan."
+      }
+    },
+    {
+      "name": "Óscar Cardozo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Benfica's towering scorer who struck the winning shootout penalty against Japan — then saw Casillas save his quarterfinal spot kick against Spain."
+      }
+    },
+    {
+      "name": "Paulo da Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Sunderland's unflappable centre-back, the cornerstone of a defence that shut out Japan and New Zealand."
+      }
+    },
+    {
+      "name": "Nelson Haedo Valdez",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Borussia Dortmund's tireless presser who ran the channels in all five matches and scored in the shootout against Japan."
+      }
+    },
+    {
+      "name": "Antolín Alcaraz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Headed Paraguay in front against holders Italy in the opener and anchored the back line all the way to the quarterfinal."
+      }
+    },
+    {
+      "name": "Claudio Morel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Boca Juniors' Libertadores-winning left-back who locked down his flank throughout the campaign."
+      }
+    },
+    {
+      "name": "Julio César Cáceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Atlético Mineiro's veteran centre-back, the seasoned cover behind da Silva and Alcaraz at his third World Cup."
+      }
+    },
+    {
+      "name": "Enrique Vera",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "LDU Quito's Libertadores winner whose late run and finish opened the decisive 2-0 victory over Slovakia."
+      }
+    },
+    {
+      "name": "Carlos Bonet",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Olimpia's dependable right-back who started against Italy, Slovakia and in the round-of-16 victory over Japan."
+      }
+    },
+    {
+      "name": "Édgar Barreto",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Atalanta's tidy midfielder who slotted into multiple roles and converted his penalty in the shootout against Japan."
+      }
+    },
+    {
+      "name": "Néstor Ortigoza",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Argentinos Juniors' left-footed metronome who started the goalless round-of-16 battle against Japan and never lost the ball."
+      }
+    },
+    {
+      "name": "Jonathan Santana",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Wolfsburg's Bundesliga-winning midfielder who came off the bench against Italy and started the quarterfinal against Spain."
+      }
+    },
+    {
+      "name": "Édgar Benítez",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pachuca's direct winger, 'El Pájaro', who started the round-of-16 against Japan and stretched defences off the bench against New Zealand."
+      }
+    },
+    {
+      "name": "Víctor Cáceres",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Libertad's holding midfielder, trusted with a start in the quarterfinal against Spain's golden midfield."
+      }
+    },
+    {
+      "name": "Aureliano Torres",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "San Lorenzo's energetic left-sided option who started the opener against Italy ahead of Morel on the left flank."
+      }
+    },
+    {
+      "name": "Denis Caniza",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Squad captain voted in by his teammates and the first Paraguayan to appear at four World Cups, wearing the armband against New Zealand."
+      }
+    },
+    {
+      "name": "Darío Verón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pumas UNAM's combative centre-back who stepped into the side to start the quarterfinal against Spain."
+      }
+    },
+    {
+      "name": "Diego Barreto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Cerro Porteño's agile number two, ready behind first-choice Villar throughout the historic run."
+      }
+    },
+    {
+      "name": "Rodolfo Gamarra",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Libertad's 21-year-old winger, the baby of the squad soaking up Paraguay's greatest campaign."
+      }
+    },
+    {
+      "name": "Aldo Bobadilla",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Independiente Medellín's veteran third goalkeeper and a steadying elder in the dressing room."
+      }
+    }
+  ]
+}

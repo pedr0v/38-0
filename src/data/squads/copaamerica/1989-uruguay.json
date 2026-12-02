@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1989-uruguay",
+  "year": 1989,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1989",
+    "en": "1989 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1989"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1989.",
+    "en": "This team finished second in the 1989 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1989."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Javier Zeoli",
+      "no": "1",
+      "club": "Danubio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelson Gutiérrez",
+      "no": "2",
+      "club": "Lazio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo De León",
+      "no": "3",
+      "club": "Nacional",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Herrera",
+      "no": "4",
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Perdomo",
+      "no": "5",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfonso Domínguez",
+      "no": "6",
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Alzamendi",
+      "no": "7",
+      "club": "Logroñés",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Correa",
+      "no": "8",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Francéscoli",
+      "no": "9",
+      "club": "Racing Club Paris",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ruben Paz",
+      "no": "10",
+      "club": "Racing Club",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ruben Sosa",
+      "no": "11",
+      "club": "Lazio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Seré",
+      "no": "12",
+      "club": "Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Revelez",
+      "no": "13",
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Pintos Saldanha",
+      "no": "14",
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santiago Ostolaza",
+      "no": "15",
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Martínez",
+      "no": "16",
+      "club": "Defensor Sporting",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Aguilera",
+      "no": "17",
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ruben Pereira",
+      "no": "18",
+      "club": "Danubio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ruben da Silva",
+      "no": "19",
+      "club": "Danubio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Bengoechea",
+      "no": "20",
+      "club": "Sevilla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Ferro",
+      "no": "21",
+      "club": "Peñarol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edison Suarez",
+      "no": "22",
+      "club": "Danubio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

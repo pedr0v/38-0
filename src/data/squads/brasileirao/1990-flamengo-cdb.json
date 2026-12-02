@@ -1,0 +1,363 @@
+{
+  "id": "1990-flamengo-cdb",
+  "year": 1990,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Copa do Brasil 1990",
+    "en": "Copa do Brasil 1990",
+    "es": "Copa do Brasil 1990"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Campeão invicto da Copa do Brasil de 1990, o Flamengo bateu o Goiás na final com gol de Fernando e teve Zé Carlos como herói no gol.",
+    "en": "Unbeaten champion of the 1990 Copa do Brasil, Flamengo beat Goiás in the final with a goal from Fernando and had Zé Carlos as the hero in goal.",
+    "es": "Campeón invicto de la Copa do Brasil de 1990, el Flamengo venció al Goiás en la final con gol de Fernando y tuvo a Zé Carlos como héroe en la portería."
+  },
+  "players": [
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e um dos heróis da conquista de 1990"
+      }
+    },
+    {
+      "name": "Cantarele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Aílton",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral e defensor versátil da campanha de 1990"
+      }
+    },
+    {
+      "name": "Vítor Hugo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da defesa campeã"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro que marcou o gol decisivo da final de 1990"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio na zaga campeã"
+      }
+    },
+    {
+      "name": "Piá",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da conquista"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo rubro-negro"
+      }
+    },
+    {
+      "name": "Zanata",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cabeça de área titular da campanha de 1990"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro veterano e ídolo eterno, ainda decisivo no meio-campo aos 36 anos"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "armador da campanha, futuro campeão do mundo em 1994"
+      }
+    },
+    {
+      "name": "Djalminha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia revelada na base, talento em ascensão no elenco campeão"
+      }
+    },
+    {
+      "name": "Uidemar",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio da conquista de 1990"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "estrela maior do ataque, ídolo carismático e decisivo"
+      }
+    },
+    {
+      "name": "Gaúcho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da campanha de 1990 com 4 gols"
+      }
+    },
+    {
+      "name": "Bobô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de rodízio do ataque campeão"
+      }
+    },
+    {
+      "name": "Charles",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco de 1990"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de marcação remanescente da geração de ouro"
+      }
+    },
+    {
+      "name": "Wilsinho",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo campeão"
+      }
+    },
+    {
+      "name": "Júnior Baiano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro em formação no elenco de 1990"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva da campanha rubro-negra"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do grupo campeão de 1990"
+      }
+    }
+  ]
+}

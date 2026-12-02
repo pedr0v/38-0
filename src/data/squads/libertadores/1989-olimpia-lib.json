@@ -1,0 +1,211 @@
+{
+  "id": "1989-olimpia-lib",
+  "year": 1989,
+  "club": "Olimpia",
+  "shortName": "OLI",
+  "title": {
+    "pt": "Vice da Libertadores 1989",
+    "en": "Libertadores 1989 runners-up",
+    "es": "Subcampeón de la Libertadores 1989"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Olimpia de Luis Cubilla avançou como terceiro do grupo e depois derrubou o Boca Juniors nos pênaltis, o Sol de América e o Internacional, outra vez nos pênaltis. Na final, fez 2 a 0 no Atlético Nacional em Assunção, gols de Bobadilla e Sanabria, levou 2 a 0 em Bogotá e perdeu por 5 a 4 uma disputa de 18 cobranças, em que errou as quatro últimas. Raúl Amarilla foi um dos artilheiros do torneio, com 10 gols.",
+    "en": "Luis Cubilla's Olimpia scraped through their group in third place, then knocked out Boca Juniors on penalties, Sol de América and Internacional, again on penalties. In the final they beat Atlético Nacional 2-0 in Asunción with goals from Bobadilla and Sanabria, lost 2-0 in Bogotá and went down 5-4 in an 18-kick shootout, missing their last four. Raúl Amarilla was the tournament's joint top scorer with 10 goals.",
+    "es": "El Olimpia de Luis Cubilla avanzó como tercero de su grupo y luego eliminó a Boca Juniors por penales, a Sol de América y a Internacional, otra vez por penales. En la final le ganó 2 a 0 a Atlético Nacional en Asunción, con goles de Bobadilla y Sanabria, cayó 2 a 0 en Bogotá y perdió 5 a 4 una definición de 18 penales en la que falló los últimos cuatro. Raúl Amarilla fue uno de los goleadores del torneo, con 10 tantos."
+  },
+  "players": [
+    {
+      "name": "Éver Hugo Almeida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fidel Miño",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gustavo Benítez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Herib Chamas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Roberto Krausemann",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jorge Guasch",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fermín Balbuena",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vidal Sanabria",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rafael Bobadilla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gabriel González",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gustavo Neffa",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Raúl Vicente Amarilla",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alfredo Mendoza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

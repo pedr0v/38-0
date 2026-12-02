@@ -1,0 +1,242 @@
+{
+  "id": "2024-chesterfield",
+  "year": 2024,
+  "club": "Chesterfield",
+  "shortName": "CHE",
+  "title": {
+    "pt": "National League 2024",
+    "en": "National League 2024",
+    "es": "National League 2024"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chesterfield de Paul Cook venceu a National League com 98 pontos e 106 gols, garantindo o retorno do clube à EFL após seis temporadas de ausência.",
+    "en": "Paul Cook's Chesterfield won the National League with 98 points and 106 goals, securing the club's return to the EFL after six seasons away.",
+    "es": "El Chesterfield de Paul Cook ganó la National League con 98 puntos y 106 goles, asegurando el regreso del club a la EFL tras seis temporadas de ausencia."
+  },
+  "players": [
+    {
+      "name": "Harry Tyrer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Everton loanee who started 42 league games in goal"
+      }
+    },
+    {
+      "name": "Jamie Grimes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and commanding centre-back"
+      }
+    },
+    {
+      "name": "Mike Jones",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran midfielder bringing experience to the middle of the park"
+      }
+    },
+    {
+      "name": "Ryheem Sheckleford",
+      "pos": [
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic right-back getting up the flank"
+      }
+    },
+    {
+      "name": "Branden Horton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back with quality delivery"
+      }
+    },
+    {
+      "name": "Liam Mandeville",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative force and key goal contributor"
+      }
+    },
+    {
+      "name": "Darren Oldaker",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy central midfielder dictating play"
+      }
+    },
+    {
+      "name": "Jeff King",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder chipping in with goals"
+      }
+    },
+    {
+      "name": "Will Grigg",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "experienced striker and the side's main marksman"
+      }
+    },
+    {
+      "name": "Armando Dobra",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful winger unlocking defences"
+      }
+    },
+    {
+      "name": "Tom Naylor",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile EFL-experienced anchor"
+      }
+    },
+    {
+      "name": "Ryan Colclough",
+      "pos": [
+        "PD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct winger who weighed in with seven league goals"
+      }
+    },
+    {
+      "name": "Ollie Banks",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goalscoring midfielder who struck nine times in the league"
+      }
+    },
+    {
+      "name": "Ash Palmer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable defensive cover"
+      }
+    }
+  ]
+}

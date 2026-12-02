@@ -1,0 +1,498 @@
+/* Direção 1A · 3C / 3E / 3F. These rules own layout, never frame paint or motion.
+   Seats continue to use --frame-paint, --seat-fill and the original per-frame cuts. */
+.multiplayer-screen.room-edition {
+  max-width: none;
+  padding-bottom: 100px;
+}
+.room-edition .paper-panel {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.room-edition .room-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  padding: 0 0 24px;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+.room-edition .room-panel h2 {
+  max-width: 850px;
+  margin: 8px 0 12px;
+  font: 400 clamp(32px, 4.5vw, 64px)/1 'Anton', sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.room-edition .room-panel h2 > span { font-size: 14px; vertical-align: middle; }
+.room-edition .room-kicker { font: 700 12px/1.5 'Courier Prime', monospace; letter-spacing: .08em; }
+.room-edition .room-invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 230px;
+  padding: 18px;
+  border: 3px solid var(--ink);
+  background: #204b2d;
+  color: #faf3e3;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.room-code-label { color: #f0b313; font: 700 11px/1.3 'Courier Prime', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.room-code { font: 700 clamp(32px, 4vw, 52px)/1.15 'Courier Prime', monospace; letter-spacing: .13em; }
+.room-invitation .room-actions { justify-content: center; max-width: 290px; }
+.room-edition .room-invitation .room-actions .btn { background: #f0b313; color: #221c13; border: 2px solid #faf3e3; box-shadow: none; }
+.room-invitation .room-start-hint { color: #faf3e3; }
+.room-edition .panel-title-row h2,
+.room-edition .room-start-panel h2 { font: 400 28px/1.15 'Anton', sans-serif; text-transform: uppercase; }
+.room-edition .player-list-panel { padding: 22px; }
+.room-edition.is-waiting .player-list-panel { border: 0; padding: 8px 0 0; background: transparent; box-shadow: none; }
+.room-edition .player-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+.room-edition .player-seat {
+  min-width: 0;
+  min-height: 126px;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px 12px 12px;
+}
+/* Do not reset background, border color, radius, animation or pseudo elements here:
+   every member / Patrono / earned medal must retain its own identity. */
+.room-edition .player-seat .seat-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #faf3e3;
+  background: #204b2d;
+  font: 400 21px/1 'Anton', sans-serif;
+}
+.room-edition .player-seat .seat-player-name { min-width: 0; font-size: 17px; }
+/* The seal of a framed seat (right: 7px, 24px wide) reaches 31px in from the edge, and the room
+   padding above (30px on the right, 22px up to 700px) beats the 38px that index.css keeps for it.
+   So the name of a framed seat stops 4px before the seal: 30 + 5 = 22 + 13 = 31 + 4, and no letter
+   of a long name runs under it. :where() keeps the margin of a frame that sets its own on top, and
+   Prisma and Eclipse already keep 40px on the right.
+   The badge row (MEMBRO, ADMIN, HOST) sits below the seal, so it takes the margin back and wraps as
+   before. The frames that hang a plaque under the seal (division T5 and T6, Arena T5, Black 26, FdS Black)
+   keep the margin on it too. */
+.room-edition .player-seat:where(.has-equipped-frame:not(.is-patron-frame-prisma, .is-patron-frame-eclipse)) .seat-player-name { margin-right: 5px; }
+.room-edition .player-seat:where(.has-equipped-frame:not(.is-patron-frame-prisma, .is-patron-frame-eclipse, .is-series-s5-frame, .is-series-s6-frame, .is-arena-season-5-frame, .is-black-2026-frame, .is-weekend-black-frame)) .seat-badge-row { margin-right: -5px; }
+/* A word wider than the name column (Fluminense, Associação at 360px) breaks with a hyphen, not
+   anywhere: "Flumi-/nense", not "Fluminens/e". Multiplayer.tsx marks the name and the club name
+   lang="pt-BR" in every UI language: in English Chrome hyphenates no word that starts with a capital,
+   and Safari lets a long word with few English break points run past the seal. Only words of 10 or more
+   letters hyphenate, with 4 or more on each side, so a shorter word goes down whole instead of being
+   split to fill the line above. Safari before 27.3 has no hyphenate-limit-chars and reads only the
+   -webkit- limits.
+   overflow-wrap stays anywhere (index.css) for a word with no hyphenation point (32 "W"):
+   break-word would size the name to the whole word and push it past the seal. */
+.room-edition .player-seat .seat-player-name {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+  hyphenate-limit-chars: 10 4 4;
+}
+.room-edition .player-seat .seat-owner-name { font: 12px/1.35 'Archivo Narrow', sans-serif; }
+.room-edition .player-seat .seat-status {
+  grid-column: 1 / -1;
+  padding-top: 9px;
+  border-top: 1px solid rgba(var(--ink-rgb), .25);
+  color: var(--ink-soft);
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  text-transform: uppercase;
+}
+.room-edition .player-seat .club-featured-medal { grid-column: 1 / -1; min-width: 0; color: inherit; }
+.room-edition .player-seat.is-patron-frame .club-player-title { color: inherit; opacity: .85; }
+.room-edition .player-seat.confirmed .seat-status { color: var(--green-dark); }
+.room-edition .player-seat-frame-change { grid-column: 1 / -1; justify-self: start; }
+.room-edition .player-list-panel .room-capacity-note { margin: 28px 0 0; padding: 12px; border: 1px dashed var(--ink); font: 700 12px/1.4 'Courier Prime', monospace; }
+.room-edition .room-start-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 24px;
+}
+.room-start-panel .btn { grid-column: 2; grid-row: 1 / 3; align-self: center; min-height: 52px; }
+.room-start-panel p { grid-column: 1; margin: 0; color: inherit; }
+.room-edition .multiplayer-room-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.room-edition .multiplayer-room-main,
+.room-edition .multiplayer-room-side { min-width: 0; }
+.room-edition .live-panel { padding: 18px; }
+.room-broadcast-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 235px; gap: 18px; align-items: start; }
+.room-other-matches { min-width: 0; border: 2px solid var(--ink); }
+.room-other-matches h3 { padding: 12px; background: var(--ink); color: var(--paper); font: 400 20px/1.2 'Anton', sans-serif; text-transform: uppercase; }
+.room-other-matches .live-ticker { margin: 0; border: 0; }
+.room-other-matches .live-ticker-row { padding: 12px 8px; border-bottom: 1px solid rgba(var(--ink-rgb), .25); }
+
+/* Shared single-player and multiplayer broadcast. Scores retain their real clock and
+   penalty handling; only the print hierarchy changes. */
+.match-card.broadcast-edition {
+  min-width: 0;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+}
+.broadcast-edition .round-label {
+  padding: 10px 14px;
+  margin: 0;
+  color: #faf3e3;
+  background: #204b2d;
+  font: 700 12px/1.5 'Courier Prime', monospace;
+}
+.broadcast-edition .scoreline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  min-height: 150px;
+  padding: 16px;
+  border-bottom: 0;
+  color: #faf3e3;
+  background: #204b2d;
+  font: 400 clamp(20px, 2.4vw, 34px)/1.1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.broadcast-edition .scoreline > span { min-width: 0; overflow-wrap: anywhere; }
+.broadcast-edition .scoreline .score {
+  padding: 0;
+  color: #faf3e3;
+  background: transparent;
+  white-space: nowrap;
+  font: 400 clamp(44px, 5.7vw, 84px)/1 'Anton', sans-serif;
+}
+:root[data-theme='dark'] .broadcast-edition .scoreline .score { background: transparent; }
+.broadcast-edition .scoreline .venue { color: #e0dbc8; font-size: 11px; margin-top: 6px; }
+.broadcast-edition .broadcast-team-label,
+.broadcast-edition .broadcast-team-text { font-size: inherit; color: inherit; }
+.broadcast-edition .commentary {
+  width: 100%;
+  max-width: none;
+  height: min(480px, calc(var(--broadcast-commentary-rows, 6) * 48px + 62px));
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  text-align: left;
+}
+.commentary-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px; border-bottom: 2px solid var(--ink); color: var(--ink); }
+.commentary-heading h3 { font: 400 24px/1.1 'Anton', sans-serif; text-transform: uppercase; }
+.commentary-heading > span { font: 700 10px/1.3 'Courier Prime', monospace; text-transform: uppercase; }
+.broadcast-edition .commentary .event { display: flex; gap: 12px; padding: 13px 14px; border-bottom: 1px solid rgba(var(--ink-rgb), .2); font-size: 14px; line-height: 1.5; }
+.broadcast-edition .event-minute { flex: 0 0 34px; font: 700 12px/1.6 'Courier Prime', monospace; }
+.broadcast-edition .event-copy { min-width: 0; overflow-wrap: anywhere; }
+.broadcast-edition .event.ours { background: rgba(25, 113, 58, .09); }
+.broadcast-edition .event.theirs { background: rgba(189, 51, 39, .07); }
+.broadcast-edition .shootout { padding: 14px; }
+
+/* The extra edition is also used by the multiplayer result dialog. */
+.final-paper.campaign-edition {
+  max-width: 940px;
+  padding: 30px 36px;
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--ink);
+  background-image: radial-gradient(rgba(var(--ink-rgb), .05) .7px, transparent .7px);
+  background-size: 5px 5px;
+}
+.campaign-edition .mini-header { font-weight: 700; padding-bottom: 14px; border-bottom: 4px solid var(--ink); }
+.campaign-edition .final-headline { font-size: clamp(42px, 7vw, 88px); line-height: 1.02; margin: 24px 0 14px; text-wrap: balance; }
+.campaign-edition .perfect-stamp { transform: none; color: var(--green-dark); border: 0; letter-spacing: .12em; margin-top: 22px; }
+.campaign-edition .subtitle { max-width: 680px; margin: 0 auto 24px; font-size: 18px; line-height: 1.5; }
+.campaign-edition .daily-result { border: 0; border-block: 3px solid var(--ink); box-shadow: none; background: transparent; }
+.campaign-edition .dr-stats { background: transparent; }
+.campaign-edition .dr-v { font: 400 38px/1.1 'Anton', sans-serif; }
+.campaign-edition .dr-k { font: 700 11px/1.4 'Courier Prime', monospace; text-transform: uppercase; }
+.campaign-edition .final-actions { margin: 24px 0; }
+.campaign-edition .btn { min-height: 44px; }
+.campaign-edition .title-win-upsell { max-width: none; margin: 28px 0; padding: 22px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--yellow); color: #221c13; }
+.campaign-edition .title-win-upsell strong { font-size: clamp(24px, 3vw, 34px); }
+.campaign-edition .title-win-upsell p,
+.campaign-edition .title-win-upsell-kicker { color: #221c13; }
+.campaign-edition .title-win-upsell .btn { white-space: normal; }
+.campaign-squad { margin-top: 24px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.campaign-squad summary { cursor: pointer; font: 400 22px/1.4 'Anton', sans-serif; text-transform: uppercase; }
+.campaign-squad summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+@media (max-width: 1200px) {
+  .room-edition .multiplayer-room-grid { grid-template-columns: minmax(0, 1fr); }
+  .room-edition .multiplayer-room-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (max-width: 700px) {
+  .room-edition .room-panel { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .room-edition.is-waiting .room-invitation { grid-row: 1; }
+  .room-edition .room-invitation { min-width: 0; padding: 12px; }
+  .room-edition .room-panel h2 { font-size: 34px; }
+  .room-edition .player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .room-edition .player-seat { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 12px 22px 10px 8px; }
+  .room-edition .player-seat .seat-num { width: 26px; height: 26px; font-size: 17px; }
+  .room-edition .player-seat .seat-player-name { font-size: 14px; }
+  .room-edition .player-seat:where(.has-equipped-frame:not(.is-patron-frame-prisma, .is-patron-frame-eclipse)) .seat-player-name { margin-right: 13px; }
+  .room-edition .player-seat:where(.has-equipped-frame:not(.is-patron-frame-prisma, .is-patron-frame-eclipse, .is-series-s5-frame, .is-series-s6-frame, .is-arena-season-5-frame, .is-black-2026-frame, .is-weekend-black-frame)) .seat-badge-row { margin-right: -13px; }
+  /* After the waiting room (draft, ready, live, finished) the seats keep the waiting room's width.
+     The panel used to keep its box (12px padding, 2px border), and up to 640px index.css takes 24px
+     off the right of the room's panels, so at 360px a seat was 124px against 150px in the waiting
+     room. With the 13px margin above, the name had 35-43px and words that fit before broke without
+     a hyphen ("Craque1/0", "Footbal/l"). */
+  .room-edition:not(.is-waiting) .player-list-panel { max-width: none; border: 0; padding: 8px 0 0; background: transparent; box-shadow: none; }
+  .room-edition .room-start-panel { display: flex; flex-direction: column; padding: 16px; }
+  .room-start-panel .btn { order: 2; width: 100%; white-space: normal; }
+  .room-edition .live-panel { padding: 10px; }
+  .room-broadcast-grid,
+  .room-edition .multiplayer-room-side { grid-template-columns: minmax(0, 1fr); }
+  .broadcast-edition .scoreline { min-height: 120px; padding: 12px 8px; gap: 8px; font-size: 19px; }
+  .broadcast-edition .scoreline .score { font-size: 46px; }
+  .broadcast-edition .commentary { height: min(420px, calc(var(--broadcast-commentary-rows, 6) * 48px + 62px)); }
+  .commentary-heading { padding: 12px 10px; }
+  .commentary-heading h3 { font-size: 21px; }
+  .commentary-heading > span { font-size: 9px; }
+  .broadcast-edition .commentary .event { padding: 12px 10px; gap: 8px; font-size: 13px; }
+  .final-paper.campaign-edition { padding: 18px 14px; border-width: 3px; }
+  .campaign-edition .mini-header { gap: 12px; align-items: flex-start; }
+  .campaign-edition .final-headline { font-size: 44px; }
+  .campaign-edition .subtitle { font-size: 15px; }
+  .campaign-edition .dr-v { font-size: 30px; }
+  .campaign-edition .title-win-upsell { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .broadcast-edition .live-dot { animation: none; }
+}
+
+/* Give the broadcast the full newspaper width: the parallel scores form its rail;
+   standings and squad details continue below, instead of squeezing the match twice. */
+.room-edition .multiplayer-room-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.room-edition .multiplayer-room-main > .live-panel { grid-column: 1 / -1; }
+.room-edition .multiplayer-room-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: start; }
+.room-edition:not(.is-waiting) .room-panel h2 { font-size: clamp(28px, 3vw, 40px); }
+.room-edition:not(.is-waiting) .room-code { font-size: 30px; }
+.room-edition:not(.is-waiting) .room-invitation { padding: 10px 16px; }
+.broadcast-edition .large-display-name-line { flex-wrap: wrap; }
+.room-edition .player-seat.is-patron-frame .seat-status { color: #faf3e3; }
+/* A tuned FDS seat has the same art in both themes. The status takes the art text, not the theme green. */
+.room-edition .player-seat.is-weekend-edition-frame.is-member-tuned .seat-status { color: inherit; }
+@media (max-width: 700px) {
+  .room-edition .multiplayer-room-main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .room-edition .multiplayer-room-side { grid-template-columns: minmax(0, 1fr); }
+}
+.room-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.room-specs span { padding: 4px 8px; border: 2px solid var(--ink); font: 700 11px/1.2 'Courier Prime', monospace; text-transform: uppercase; }
+.room-rotation-rules { margin: -4px 0 12px; font-size: 13px; line-height: 1.4; }
+.room-waiting-main { min-width: 0; display: grid; gap: 24px; align-content: start; }
+@media (min-width: 1100px) {
+  .room-edition.is-waiting .room-waiting-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+  .room-edition.is-waiting .room-waiting-layout > .multiplayer-chat {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    z-index: auto;
+  }
+  .room-edition.is-waiting .chat-panel { width: 100%; max-width: none; height: 520px; max-height: 70vh; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .room-edition.is-waiting .chat-collapse { display: none; }
+}
+
+.broadcast-edition .broadcast-team-text { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.broadcast-edition .broadcast-team-label.is-member { color: #f0b313; }
+.campaign-team { margin-top: 20px; text-align: center; text-transform: uppercase; font: 400 clamp(24px, 4vw, 42px)/1.1 'Anton', sans-serif; overflow-wrap: anywhere; }
+.campaign-edition .campaign-team + .final-headline { margin-top: 8px; }
+.campaign-edition .daily-result { max-width: none; }
+.campaign-edition .final-actions .btn { padding: 10px 16px; font-size: 18px; }
+
+.room-broadcast-grid:not(:has(.room-other-matches)) { grid-template-columns: minmax(0, 1fr); }
+
+.room-edition .multiplayer-beta-note a { color: var(--blue); }
+
+/* Accents need room above the capitals at every headline size. */
+.room-edition .room-panel h2 { line-height: 1.2; padding-block: .12em .04em; margin-top: 12px; }
+.room-edition.is-playing .multiplayer-head { align-items: center; margin-bottom: 16px; }
+.room-edition.is-playing .multiplayer-head .kicker { display: none; }
+.room-edition.is-playing .multiplayer-head h1 { font: 400 24px/1.3 'Anton', sans-serif; }
+.room-edition.is-playing .room-panel { padding-bottom: 16px; }
+.room-edition.is-playing .room-specs, .room-edition.is-playing .room-rotation-rules { display: none; }
+.room-round-navigation { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; border: 2px solid var(--ink); background: var(--paper-card); }
+.room-round-navigation > button { border: 0; background: var(--ink); color: var(--paper); cursor: pointer; font-size: 22px; }
+.room-round-rail { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; list-style: none; margin: 0; padding: 0; scrollbar-width: thin; }
+.room-round-rail li { flex: 1 0 calc(100% / 7); min-width: 0; box-sizing: border-box; border-right: 1px solid var(--ink); padding: 12px 10px; scroll-snap-align: end; }
+.room-round-rail span { display: block; font: 700 10px/1.5 'Courier Prime', monospace; text-transform: uppercase; }
+.room-round-rail strong { display: block; margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13px/1.5 'Courier Prime', monospace; }
+.room-round-rail .is-past { color: var(--ink-soft); }
+.room-round-rail .is-current { background: #204b2d; color: #faf3e3; }
+.room-round-rail .is-next { background: #f0b313; color: #221c13; }
+.room-edition.is-playing .multiplayer-room-main { grid-template-columns: minmax(0, 1fr); }
+.room-edition.is-playing .room-now-panel { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 18px 24px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.room-now-panel > .panel-title-row { grid-column: 1 / -1; width: 100%; margin: 0; }
+.room-now-panel > .room-broadcast-grid { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
+.room-now-panel > .room-ready-panel { grid-column: 2; grid-row: 2 / span 2; }
+.room-now-panel > .multiplayer-elimination-note { grid-column: 1; }
+.room-now-panel .room-other-matches .live-ticker { max-height: 200px; overflow-y: auto; }
+.room-now-panel .room-other-matches h3 { margin: 0; font-size: 18px; padding: 8px 12px; }
+.room-ready-panel { min-width: 0; padding: 22px; color: #faf3e3; background: #24241e; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.room-ready-panel h2 { font: 400 32px/1.25 'Anton', sans-serif; margin: 8px 0 18px; text-transform: uppercase; }
+.room-ready-panel .kicker, .room-ready-panel .muted { color: #d9d6c9; }
+.room-ready-panel .next-opponent-chip { width: 100%; padding: 12px; border: 1px solid #faf3e355; color: #faf3e3; background: transparent; text-align: left; }
+.room-ready-panel .next-opponent-chip strong { color: #f0b313; }
+.room-ready-panel .next-opponent-chip span { color: #faf3e3; }
+.room-ready-meter { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0 12px; border-bottom: 1px solid #faf3e355; font: 700 14px/1.5 'Courier Prime', monospace; }
+.room-ready-meter > span { font-size: 24px; color: #f0b313; }
+.room-ready-list { padding: 0; margin: 8px 0 20px; list-style: none; max-height: 200px; overflow-y: auto; }
+.room-ready-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font: 12px/1.4 'Courier Prime', monospace; }
+.room-ready-list li > span { overflow-wrap: anywhere; min-width: 0; }
+.room-ready-list strong { color: #d9d6c9; flex-shrink: 0; }
+.room-ready-panel .multiplayer-ready-actions { display: grid; gap: 12px; }
+.room-ready-submit .btn { width: 100%; min-height: 52px; white-space: normal; }
+.room-ready-panel .chat-filter-toggle { color: #faf3e3; background: transparent; border-color: #faf3e355; text-align: left; }
+.room-ready-panel .chat-filter-toggle[aria-pressed='true'] { color: #f0b313; border-color: #f0b313; }
+.room-ready-panel .muted { font-size: 12px; line-height: 1.6; margin-top: 16px; }
+.room-mobile-ready-summary { display: none; }
+.room-championship { min-width: 0; scroll-margin-top: 20px; }
+.room-championship-tabs { display: flex; gap: 0; overflow-x: auto; border-bottom: 3px solid var(--ink); margin-bottom: 20px; }
+.room-championship-tabs button { flex: 1; padding: 16px 12px; border: 0; color: var(--ink); background: transparent; font: 400 21px/1.25 'Anton', sans-serif; text-transform: uppercase; cursor: pointer; }
+.room-championship-tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+.room-championship [role='tabpanel'][hidden] { display: none; }
+.room-championship [role='tabpanel'] > .paper-panel { margin: 0; }
+.room-championship .multiplayer-room-side { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.room-round-navigation button:focus-visible, .room-round-rail:focus-visible, .room-championship-tabs button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+@media (max-width: 1000px) {
+  .room-round-rail li { flex-basis: 20%; }
+  .room-edition.is-playing .room-now-panel { grid-template-columns: minmax(0, 1fr) 275px; gap: 16px; }
+  .room-ready-panel { padding: 16px; }
+}
+@media (max-width: 700px) {
+  .room-edition.is-playing { padding-bottom: 160px; }
+  .room-edition.is-playing .room-panel { gap: 12px; }
+  .room-edition.is-playing .room-invitation { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; border-width: 2px; box-shadow: none; }
+  .room-edition.is-playing .room-code { font-size: 24px; }
+  .room-edition.is-playing .room-invitation .room-actions { max-width: none; }
+  .room-round-navigation { grid-template-columns: 30px minmax(0, 1fr) 30px; }
+  .room-round-rail li { flex-basis: calc(100% / 3); padding: 10px 8px; }
+  .room-round-rail strong { font-size: 11px; }
+  .room-edition.is-playing .room-now-panel { grid-template-columns: minmax(0, 1fr); }
+  .room-now-panel > .room-ready-panel { grid-column: 1; grid-row: auto; }
+  .room-ready-panel h2 { font-size: 26px; }
+  .room-ready-list { max-height: 130px; }
+  .room-ready-submit { position: fixed; z-index: 55; inset: auto 0 0; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: #24241e; border-top: 3px solid #f0b313; box-shadow: 0 -4px 20px #0003; }
+  .room-mobile-ready-summary { display: block; margin-bottom: 7px; color: #faf3e3; font: 700 11px/1.3 'Courier Prime', monospace; text-align: center; }
+  .room-ready-submit .btn { min-height: 44px; font-size: 17px; }
+  .room-championship-tabs button { padding: 12px 8px; font-size: 16px; }
+  .room-championship .multiplayer-room-side { grid-template-columns: minmax(0, 1fr); }
+  .room-edition.is-playing:has(.room-ready-submit) .multiplayer-chat { bottom: calc(110px + env(safe-area-inset-bottom)); }
+}
+.room-ready-panel .chat-filter-toggle { min-height: 36px; padding: 8px; font: 700 11px/1.5 'Courier Prime', monospace; }
+.room-ready-submit .btn.green { background: #f0b313; color: #221c13; border-color: #faf3e3; }
+@media (max-width: 700px) {
+  .room-edition.is-playing .multiplayer-head { flex-direction: row; align-items: center; gap: 12px; }
+  .room-edition.is-playing .multiplayer-head h1 { font-size: 20px; }
+  .room-edition.is-playing .room-invitation .room-actions { display: flex; flex-wrap: nowrap; gap: 8px; width: 100%; }
+  .room-edition.is-playing .room-invitation .room-actions .btn { width: auto; flex: 1; padding: 8px 6px; }
+}
+
+/* Countdown and actions share one baseline and touch-target size. */
+.room-edition .room-invitation .room-actions { align-items: stretch; gap: 8px; min-width: 0; width: 100%; max-width: 330px; }
+.room-edition .room-invitation .room-actions > .btn { flex: 1 1 auto; padding-inline: 10px; }
+.room-edition .room-invitation .room-actions > .ready-timer { flex: 0 0 auto; }
+.room-edition .room-invitation .room-actions > .btn,
+.room-edition .room-invitation .room-actions > .ready-timer { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; box-sizing: border-box; }
+.room-edition .room-invitation .ready-timer { padding: 8px 10px; font: 700 16px/1.2 'Courier Prime', monospace; }
+.room-edition .multiplayer-head { margin-bottom: 16px; }
+.broadcast-progress { height: 6px; overflow: hidden; background: #221c13; }
+.broadcast-progress > span { display: block; height: 100%; background: #f0b313; transform-origin: left; transition: transform 300ms linear; }
+@media (prefers-reduced-motion: reduce) { .broadcast-progress > span { transition: none; } }
+
+/* The live room is a workspace: keep the match and next action inside a desktop viewport. */
+.room-edition .room-panel { gap: 12px 20px; padding-bottom: 14px; }
+.room-edition .room-panel h2 { font-size: clamp(28px, 3vw, 42px); margin-bottom: 6px; }
+.room-edition .room-panel p { margin-bottom: 5px; }
+.room-edition .room-invitation { padding: 12px; }
+.room-edition .room-code { font-size: 30px; }
+.room-edition .multiplayer-beta-note { padding: 7px 10px; margin: 0 0 12px; font-size: 12px; line-height: 1.4; }
+.room-edition.is-playing .multiplayer-head { margin-bottom: 12px; }
+.room-edition.is-playing .room-panel h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.room-edition.is-playing .room-panel .room-owner { font-size: 12px; }
+.room-edition.is-playing .room-invitation { padding: 8px 12px; gap: 4px; }
+.room-edition.is-playing .room-code { font-size: 23px; }
+.room-edition.is-playing .room-now-panel { gap: 10px 18px; }
+.room-edition .panel-title-row h2 { font-size: 22px; }
+.room-round-rail li { padding: 7px 9px; }
+.room-round-rail strong { margin-top: 2px; }
+.room-edition .multiplayer-room-grid { margin-top: 12px; gap: 16px; }
+.room-edition .multiplayer-room-main { gap: 16px; }
+.room-edition .room-broadcast-grid { gap: 12px; }
+.room-edition .broadcast-edition .round-label { padding: 6px 10px; font-size: 11px; }
+.room-edition .broadcast-edition .scoreline { min-height: 88px; padding: 10px 12px; gap: 10px; font-size: clamp(18px, 2vw, 27px); }
+.room-edition .broadcast-edition .scoreline .score { font-size: clamp(40px, 4vw, 58px); }
+.room-edition .broadcast-edition .commentary { height: clamp(150px, 23vh, 220px); }
+.room-edition .commentary-heading { padding: 8px 10px; }
+.room-edition .commentary-heading h3 { font-size: 19px; }
+.room-edition .broadcast-edition .commentary .event { padding: 8px 10px; gap: 8px; font-size: 13px; }
+.room-edition .room-ready-panel { padding: 14px; }
+.room-ready-panel h2 { margin: 4px 0 10px; font-size: 25px; }
+.room-ready-panel .next-opponent-chip { padding: 8px; }
+.room-ready-meter { padding: 10px 0 6px; font-size: 12px; }
+.room-ready-meter > span { font-size: 20px; }
+.room-ready-list { max-height: 100px; margin: 4px 0 10px; }
+.room-ready-list li { padding: 5px 0; }
+.room-ready-panel .multiplayer-ready-actions { gap: 8px; }
+.room-ready-submit .btn { min-height: 44px; padding: 8px; font-size: 18px; }
+.room-ready-panel .muted { margin-top: 10px; font-size: 11px; line-height: 1.4; }
+.room-championship-tabs { margin-bottom: 12px; }
+.room-championship-tabs button { padding: 10px; font-size: 18px; }
+.room-edition .room-other-matches h3 { font-size: 16px; padding: 6px 10px; }
+.room-edition .room-other-matches .live-ticker { max-height: 100px; }
+.room-edition .player-seat { min-height: 108px; padding-top: 12px; padding-bottom: 10px; }
+@media (min-width: 1100px) { .room-edition.is-waiting { gap: 16px; } }
+@media (max-width: 700px) {
+  .room-edition.is-playing .room-panel { gap: 10px; }
+  .room-edition.is-playing .room-invitation { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+  .room-edition.is-playing .room-code-label { grid-column: 1; }
+  .room-edition.is-playing .room-code { grid-column: 1; font-size: 20px; }
+  .room-edition.is-playing .room-invitation .room-actions { grid-column: 2; grid-row: 1 / 3; }
+  .room-edition .room-panel h2 { font-size: 28px; }
+  .room-round-rail li { padding: 6px 8px; }
+  .room-edition .broadcast-edition .scoreline { min-height: 76px; font-size: 18px; padding: 8px; }
+  .room-edition .broadcast-edition .scoreline .score { font-size: 42px; }
+  .room-edition .broadcast-edition .commentary { height: 180px; }
+  .room-championship-tabs button { font-size: 15px; padding: 10px 6px; }
+}
+
+.room-edition .room-ready-panel h2 { font-size: 23px; margin: 4px 0 8px; }
+.room-edition .room-ready-panel .room-ready-list { max-height: 76px; }
+.room-edition .room-ready-panel .next-opponent-chip { font-size: 11px; }
+.room-edition .room-ready-panel p { margin-bottom: 6px; }
+.room-edition .room-ready-panel .kicker { font-size: 10px; }
+.room-edition .room-ready-panel .room-ready-meter { padding-top: 8px; }
+.room-edition .room-now-panel > .panel-title-row { min-height: 44px; }
+
+.room-round-opponent { display: block; font: 11px/1.3 'Courier Prime', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (min-width: 701px) and (max-height: 800px) {
+  .room-edition.is-playing .room-panel h2 { font-size: 28px; margin-bottom: 3px; }
+  .room-edition.is-playing .room-panel { padding-bottom: 8px; margin-bottom: 10px; }
+  .room-edition.is-playing .room-invitation { padding: 6px 10px; }
+  .room-edition.is-playing .room-invitation .room-code { font-size: 20px; }
+  .room-edition .broadcast-edition .commentary { height: 150px; }
+  .room-edition .room-ready-panel .room-ready-list { max-height: 48px; }
+  .room-edition .room-ready-panel { padding: 10px; }
+  .room-edition .room-ready-panel h2 { font-size: 21px; }
+}
+
+@media (min-width: 701px) and (max-height: 800px) {
+  .room-edition.is-playing .room-invitation { display: grid; grid-template-columns: auto auto; column-gap: 12px; }
+  .room-edition.is-playing .room-invitation .room-code-label,
+  .room-edition.is-playing .room-invitation .room-code { grid-column: 1; }
+  .room-edition.is-playing .room-invitation .room-actions { grid-column: 2; grid-row: 1 / 3; flex-wrap: nowrap; }
+  .room-edition.is-playing .room-panel { margin-bottom: 0; }
+}
+/* Keep the next action ahead of the optional participant list on short screens. */
+.room-edition .room-ready-panel { display: flex; flex-direction: column; }
+.room-ready-panel .multiplayer-ready-actions { order: 1; }
+.room-ready-panel .room-ready-list { order: 2; margin-top: 12px; }
+.room-ready-panel > .muted { order: 3; }

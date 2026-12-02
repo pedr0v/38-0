@@ -1,0 +1,242 @@
+{
+  "id": "2001-san-jose-earthquakes",
+  "year": 2001,
+  "club": "San Jose Earthquakes",
+  "shortName": "SJE",
+  "title": {
+    "pt": "MLS 2001",
+    "en": "MLS 2001",
+    "es": "MLS 2001"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#0067b1",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeiro título da MLS do San Jose Earthquakes, na estreia de Frank Yallop, eleito o Técnico do Ano. Em uma temporada regular encurtada pelos atentados de 11 de setembro, o time foi 2º na Divisão Oeste com 45 pontos. Passou pelo Columbus Crew e pelo Miami Fusion, com gol de ouro de Troy Dayak. Na final em Columbus, Landon Donovan empatou e Dwayne De Rosario fez o gol de ouro dos 2 a 1 sobre o Los Angeles Galaxy.",
+    "en": "The San Jose Earthquakes' first MLS Cup, in the first season of Frank Yallop, voted Coach of the Year. In a regular season cut short by the September 11 attacks, they finished second in the Western Division with 45 points. They beat the Columbus Crew and then the Miami Fusion on a Troy Dayak golden goal. In the final in Columbus, Landon Donovan equalised and Dwayne De Rosario's golden goal sealed a 2-1 win over the Los Angeles Galaxy.",
+    "es": "Primer título de la MLS para el San Jose Earthquakes, en el debut de Frank Yallop, elegido Entrenador del Año. En una temporada regular acortada por los atentados del 11 de septiembre, fue segundo en la División Oeste con 45 puntos. Superó al Columbus Crew y al Miami Fusion, con gol de oro de Troy Dayak. En la final de Columbus, Landon Donovan empató y Dwayne De Rosario hizo el gol de oro del 2 a 1 sobre el Los Angeles Galaxy."
+  },
+  "players": [
+    {
+      "name": "Jon Conway",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joe Cannon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eddie Robinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramiro Corrales",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ronnie Ekelund",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ian Russell",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richard Mulrooney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Scott Bower",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manny Lagos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeff Agoos",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Carrieri",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dwayne De Rosario",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Junior Agogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jimmy Conrad",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wojtek Krakowiak",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Troy Dayak",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ronald Cerritos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zak Ibsen",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wade Barrett",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dario Brose",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

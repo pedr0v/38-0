@@ -1,0 +1,12 @@
+{
+  "apple": {
+    "monthly": "ios_member_monthly",
+    "annual": "ios_member_annual",
+    "patronMonthly": "ios_patron_monthly",
+    "patronAnnual": "ios_patron_annual"
+  },
+  "google": {
+    "monthly": "play_member_monthly",
+    "annual": "play_member_annual"
+  }
+}

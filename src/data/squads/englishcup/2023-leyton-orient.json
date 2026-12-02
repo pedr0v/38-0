@@ -1,0 +1,241 @@
+{
+  "id": "2023-leyton-orient",
+  "year": 2023,
+  "club": "Leyton Orient",
+  "shortName": "LEY",
+  "title": {
+    "pt": "League Two 2023",
+    "en": "League Two 2023",
+    "es": "League Two 2023"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D4002A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Leyton Orient conquistou o título da League Two 2022-23 com a melhor defesa da divisão, selando o acesso de volta à League One sob o comando de Richie Wellens.",
+    "en": "Leyton Orient won the 2022-23 League Two title with the division's best defence, sealing promotion back to League One under Richie Wellens.",
+    "es": "El Leyton Orient conquistó el título de la League Two 2022-23 con la mejor defensa de la división, sellando el ascenso de vuelta a la League One bajo el mando de Richie Wellens."
+  },
+  "players": [
+    {
+      "name": "Lawrence Vigouroux",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "standout goalkeeper behind the league's meanest defence"
+      }
+    },
+    {
+      "name": "Omar Beckles",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back and captain"
+      }
+    },
+    {
+      "name": "Dan Happe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy-produced defender and ball-player at the back"
+      }
+    },
+    {
+      "name": "Shadrach Ogie",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Tom James",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right wing-back with a fine set-piece"
+      }
+    },
+    {
+      "name": "Theo Archibald",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative left-sided player and key chance-maker"
+      }
+    },
+    {
+      "name": "Darren Pratley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "vastly experienced midfielder bringing calm and leadership"
+      }
+    },
+    {
+      "name": "Charlie Kelman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "QPR loanee forward who chipped in with seven league goals"
+      }
+    },
+    {
+      "name": "Idris El Mizouni",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder providing legs in the centre"
+      }
+    },
+    {
+      "name": "Paul Smyth",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "lively wide attacker chipping in with goals"
+      }
+    },
+    {
+      "name": "Aaron Drinan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-running striker leading the line"
+      }
+    },
+    {
+      "name": "Ruel Sotiriou",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward adding a goal threat off the bench"
+      }
+    },
+    {
+      "name": "Jordan Brown",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield squad option offering depth"
+      }
+    },
+    {
+      "name": "Jayden Sweeney",
+      "pos": [
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy left-back who provided cover on the flank"
+      }
+    }
+  ]
+}

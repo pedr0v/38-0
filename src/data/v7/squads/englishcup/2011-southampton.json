@@ -1,0 +1,241 @@
+{
+  "id": "2011-southampton",
+  "year": 2011,
+  "club": "Southampton",
+  "shortName": "SOU",
+  "title": {
+    "pt": "League One 2011 (vice)",
+    "en": "League One 2011 (vice)",
+    "es": "League One 2011 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D71920",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Southampton terminou como vice-campeão atrás do Brighton em 2010-11, o primeiro de acessos consecutivos que o levaram da League One à Premier League.",
+    "en": "Southampton finished runners-up to Brighton in 2010-11, the first of back-to-back promotions that took them from League One to the Premier League.",
+    "es": "El Southampton terminó como subcampeón por detrás del Brighton en 2010-11, el primero de los ascensos consecutivos que lo llevaron de la League One a la Premier League."
+  },
+  "players": [
+    {
+      "name": "Kelvin Davis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran goalkeeper and club captain"
+      }
+    },
+    {
+      "name": "Jason Puncheon",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger who provided goals and assists"
+      }
+    },
+    {
+      "name": "Jose Fonte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back who later won Euro 2016 with Portugal"
+      }
+    },
+    {
+      "name": "Dan Harding",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady left-back through the campaign"
+      }
+    },
+    {
+      "name": "Jos Hooiveld",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch defender adding aerial strength"
+      }
+    },
+    {
+      "name": "Frazer Richardson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable right-back in the back four"
+      }
+    },
+    {
+      "name": "Morgan Schneiderlin",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant French midfielder anchoring the team"
+      }
+    },
+    {
+      "name": "Dean Hammond",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder and dressing-room leader"
+      }
+    },
+    {
+      "name": "Adam Lallana",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy gem and future England international"
+      }
+    },
+    {
+      "name": "Rickie Lambert",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific target man and the division's standout striker"
+      }
+    },
+    {
+      "name": "David Connolly",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced striker offering goals from the bench"
+      }
+    },
+    {
+      "name": "Lee Holmes",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide rotation option in attack"
+      }
+    },
+    {
+      "name": "Guly do Prado",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian attacker adding creativity"
+      }
+    },
+    {
+      "name": "Aaron Martin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back covering at the back"
+      }
+    }
+  ]
+}

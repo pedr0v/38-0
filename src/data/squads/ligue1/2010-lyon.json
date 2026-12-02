@@ -1,0 +1,264 @@
+{
+  "id": "2010-lyon",
+  "year": 2010,
+  "club": "Lyon",
+  "shortName": "OL",
+  "title": {
+    "pt": "Vice da Ligue 1 2010",
+    "en": "Ligue 1 2010 runners-up",
+    "es": "Subcampeón de la Ligue 1 2010"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#1d3a8f"
+  },
+  "curiosity": {
+    "pt": "Sem Karim Benzema, vendido ao Real Madrid por 35 milhões de euros, o Lyon de Claude Puel terminou a Ligue 1 em segundo com 72 pontos, seis atrás do Marseille. Na Champions League, eliminou o próprio Real Madrid e o Bordeaux e chegou pela primeira vez às semifinais, onde caiu para o Bayern de Munique. Lisandro López foi o artilheiro do time na liga, com 15 gols, e marcou 24 na temporada.",
+    "en": "Without Karim Benzema, sold to Real Madrid for €35 million, Claude Puel's Lyon finished the league second on 72 points, six behind Marseille. In the Champions League they knocked out Real Madrid and Bordeaux to reach the semi-finals for the first time, where Bayern Munich beat them. Lisandro López was the team's top league scorer with 15 goals and scored 24 in all competitions.",
+    "es": "Sin Karim Benzema, vendido al Real Madrid por 35 millones de euros, el Lyon de Claude Puel terminó segundo en la Ligue 1 con 72 puntos, seis menos que el Olympique de Marsella. En la Champions League eliminó al propio Real Madrid y al Burdeos y llegó por primera vez a semifinales, donde cayó ante el Bayern Múnich. Lisandro López fue su goleador en la liga con 15 tantos, 24 en la temporada."
+  },
+  "players": [
+    {
+      "name": "Hugo Lloris",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "François Clerc",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean-Alain Boumsong",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathieu Bodmer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kim Källström",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michel Bastos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miralem Pjanić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lisandro López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ederson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Timothée Kolodziejczak",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Anthony Réveillère",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sidney Govou",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jean Makoun",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bafétimbi Gomis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Delgado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aly Cissokho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxime Gonalons",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Clément Grenier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dejan Lovren",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jérémy Toulalan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yannis Tafer",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rémy Vercoutre",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lamine Gassama",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

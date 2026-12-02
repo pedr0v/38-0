@@ -1,0 +1,279 @@
+{
+  "id": "italy-1990",
+  "year": 1990,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Terceiro Lugar 1990",
+    "en": "Third Place 1990",
+    "es": "Tercer Lugar 1990"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0066BF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A anfitriã das 'notti magiche' ficou invicta e sofreu apenas dois gols, mas a Argentina silenciou Nápoles na disputa de pênaltis da semifinal. Salvatore Schillaci, um reserva quase desconhecido, surgiu do nada para conquistar a Bola de Ouro e a Chuteira de Ouro.",
+    "en": "The hosts of the 'notti magiche' went unbeaten and conceded only twice, yet Argentina silenced Naples in the semifinal shootout. Salvatore Schillaci, a barely-known substitute, came from nowhere to win both the Golden Ball and the Golden Boot.",
+    "es": "La anfitriona de las 'notti magiche' quedó invicta y solo recibió dos goles, pero Argentina silenció Nápoles en la tanda de penaltis de la semifinal. Salvatore Schillaci, un suplente casi desconocido, surgió de la nada para conquistar el Balón de Oro y la Bota de Oro."
+  },
+  "players": [
+    {
+      "name": "Franco Baresi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Consensus pick for football's all-time XI: the libero who organised a home defence that went five matches without conceding."
+      }
+    },
+    {
+      "name": "Salvatore Schillaci",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "An unheralded Juventus substitute whose wide-eyed celebrations and six goals lit up the magic nights, taking both the Golden Ball and the Golden Boot."
+      }
+    },
+    {
+      "name": "Roberto Baggio",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Slalomed through Czechoslovakia for the goal of the tournament, weeks after his world-record move to Juventus sparked riots in Florence."
+      }
+    },
+    {
+      "name": "Walter Zenga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Set the World Cup record of 517 minutes without conceding before Caniggia's header finally ended it in the semifinal."
+      }
+    },
+    {
+      "name": "Giuseppe Bergomi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'Uncle' captained the hosts through every minute, a world champion as a teenager back in 1982."
+      }
+    },
+    {
+      "name": "Paolo Maldini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "At 21 the elegant left flank of the tournament's meanest defence, named to the All-Star Team at his first World Cup."
+      }
+    },
+    {
+      "name": "Roberto Donadoni",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Milan's tireless two-footed winger on either flank; his penalty was saved by Goycochea in the Naples shootout."
+      }
+    },
+    {
+      "name": "Giuseppe Giannini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Roma's 'Prince' pulled the strings in his home Stadio Olimpico and scored the winner against the United States."
+      }
+    },
+    {
+      "name": "Gianluca Vialli",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the campaign up front, but a penalty against the post versus the USA opened the door to Schillaci's fairytale."
+      }
+    },
+    {
+      "name": "Riccardo Ferri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Inter's stopper who started every match beside Baresi in a defence breached only twice all tournament."
+      }
+    },
+    {
+      "name": "Carlo Ancelotti",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Milan's cultured deep midfielder who set the tempo of the group-stage wins in Rome."
+      }
+    },
+    {
+      "name": "Pietro Vierchowod",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": "The 'Tsar', a 1982 world champion held in reserve until the third-place win over England in Bari."
+      }
+    },
+    {
+      "name": "Fernando De Napoli",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Napoli's tireless ball-winner who started six of Italy's seven matches."
+      }
+    },
+    {
+      "name": "Ciro Ferrara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Maradona's Napoli team-mate who slotted in across the back line during the group stage."
+      }
+    },
+    {
+      "name": "Roberto Mancini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sampdoria's golden boy never got off the bench during the magic nights — his only World Cup squad."
+      }
+    },
+    {
+      "name": "Luigi De Agostini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Juventus's left-sided regular who started six matches as the attacking outlet of the back line."
+      }
+    },
+    {
+      "name": "Nicola Berti",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Inter's lanky box-to-box runner used off the bench as fresh legs in the knockout rounds."
+      }
+    },
+    {
+      "name": "Aldo Serena",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored against Uruguay, then saw Goycochea save the decisive penalty in the Naples semifinal."
+      }
+    },
+    {
+      "name": "Andrea Carnevale",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the first two matches but was twice pulled for Schillaci as the fairytale gathered pace."
+      }
+    },
+    {
+      "name": "Stefano Tacconi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Juventus's number one was Italy's number two, backing up an untouchable Zenga without playing a minute."
+      }
+    },
+    {
+      "name": "Gianluca Pagliuca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "A 23-year-old third choice in 1990; four years later he would be Italy's number one in a World Cup final."
+      }
+    },
+    {
+      "name": "Giancarlo Marocchi",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Juventus midfielder who watched the magic nights entirely from the bench."
+      }
+    }
+  ]
+}

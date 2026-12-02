@@ -1,0 +1,286 @@
+{
+  "id": "costa-rica-2014",
+  "year": 2014,
+  "club": "Costa Rica",
+  "shortName": "CRC",
+  "title": {
+    "pt": "Quartas de final 2014",
+    "en": "Quarter-finalists 2014",
+    "es": "Cuartos de final 2014"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#002B7F"
+  },
+  "curiosity": {
+    "pt": "A Costa Rica de Jorge Luis Pinto terminou invicta na liderança de um 'grupo da morte' com Uruguai, Itália e Inglaterra, e então Keylor Navas a carregou diante da Grécia nos pênaltis antes de caírem para a Holanda numa disputa de pênaltis nas quartas de final que ninguém viu chegando.",
+    "en": "Jorge Luis Pinto's Costa Rica topped a 'group of death' of Uruguay, Italy and England unbeaten, then Keylor Navas carried them past Greece on penalties before they fell to the Netherlands in a quarter-final shootout nobody saw coming.",
+    "es": "La Costa Rica de Jorge Luis Pinto terminó invicta en lo más alto de un 'grupo de la muerte' con Uruguay, Italia e Inglaterra, y luego Keylor Navas los llevó más allá de Grecia en los penales antes de caer ante los Países Bajos en una tanda de penales en cuartos de final que nadie vio venir."
+  },
+  "players": [
+    {
+      "name": "Keylor Navas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Man of the Match again and again, with a shootout save from Gekas against Greece: the wall that carried Costa Rica to a historic quarter-final and earned a move to Real Madrid."
+      }
+    },
+    {
+      "name": "Bryan Ruiz",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "The captain headed the winner that beat Italy and opened the scoring against Greece in the round of 16."
+      }
+    },
+    {
+      "name": "Joel Campbell",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Man of the Match against Uruguay: he scored the equaliser in the 3–1 upset and celebrated with the ball under his shirt."
+      }
+    },
+    {
+      "name": "Christian Bolaños",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "His set pieces were a weapon: a Bolaños free kick set up Duarte's diving header in the famous win over Uruguay."
+      }
+    },
+    {
+      "name": "Celso Borges",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Midfield brain of the run who calmly buried the first penalty in the shootout win over Greece."
+      }
+    },
+    {
+      "name": "Giancarlo González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Colossus at the heart of Pinto's back five; his displays in Brazil earned him a move to Serie A with Palermo."
+      }
+    },
+    {
+      "name": "Óscar Duarte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "His diving header sank Uruguay and made him the first Nicaraguan-born player to score at a World Cup."
+      }
+    },
+    {
+      "name": "Cristian Gamboa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless right wing-back of the back five, signed by West Bromwich Albion straight after the tournament."
+      }
+    },
+    {
+      "name": "Yeltsin Tejeda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "The 22-year-old destroyer named after a Russian president, screening the back five all tournament long."
+      }
+    },
+    {
+      "name": "Michael Umaña",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the winning fifth penalty against Greece before Krul denied him in the quarter-final shootout."
+      }
+    },
+    {
+      "name": "Júnior Díaz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Left wing-back whose cross found Bryan Ruiz's head for the 1–0 win over Italy."
+      }
+    },
+    {
+      "name": "Marco Ureña",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Fired the third goal in the 3–1 win over Uruguay that announced the tournament's great surprise."
+      }
+    },
+    {
+      "name": "Jhonny Acosta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Stepped into the back line when called upon, including the quarter-final against the Netherlands with Duarte suspended."
+      }
+    },
+    {
+      "name": "Randall Brenes",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cartaginés idol rewarded for years of loyalty with a start against England and substitute outings against Italy and Greece."
+      }
+    },
+    {
+      "name": "Michael Barrantes",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Norway-based midfielder Pinto trusted off the bench during the historic run."
+      }
+    },
+    {
+      "name": "José Miguel Cubero",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Herediano workhorse sent on to lock down midfield in the knockout-round battles."
+      }
+    },
+    {
+      "name": "Waylon Francis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Columbus Crew left-back providing cover for Júnior Díaz on the flank."
+      }
+    },
+    {
+      "name": "Roy Miller",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "New York Red Bulls defender who offered experienced cover across the left side of the defence."
+      }
+    },
+    {
+      "name": "Patrick Pemberton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Alajuelense goalkeeper, the trusted backup behind Keylor Navas."
+      }
+    },
+    {
+      "name": "Diego Calvo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Vålerenga winger taken to Brazil as a pace option on either flank."
+      }
+    },
+    {
+      "name": "David Myrie",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Herediano right-back rounding out Pinto's defensive options."
+      }
+    },
+    {
+      "name": "Óscar Granados",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Herediano midfielder who completed the squad of the great surprise of Brazil 2014."
+      }
+    },
+    {
+      "name": "Daniel Cambronero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper of the squad that stunned the group of death."
+      }
+    }
+  ]
+}

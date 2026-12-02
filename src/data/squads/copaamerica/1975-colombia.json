@@ -1,0 +1,300 @@
+{
+  "id": "copaamerica-1975-colombia",
+  "year": 1975,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1975",
+    "en": "1975 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1975"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1975.",
+    "en": "This team finished second in the 1975 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1975."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "players": [
+    {
+      "name": "Jaime De Luque",
+      "no": null,
+      "club": "Junior",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Zape",
+      "no": "1",
+      "club": "Deportivo Cali",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edgar Angulo",
+      "no": null,
+      "club": "Atlético Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Escobar",
+      "no": "4",
+      "club": "Deportivo Cali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Euclides González",
+      "no": null,
+      "club": "Millonarios",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alonso López",
+      "no": null,
+      "club": "Millonarios",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Henry Caicedo",
+      "no": null,
+      "club": "Deportivo Cali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arturo Segovia",
+      "no": "2",
+      "club": "Millonarios",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Soto",
+      "no": null,
+      "club": "Millonarios",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oswaldo Calero",
+      "no": "8",
+      "club": "Deportivo Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Willington Ortiz",
+      "no": "7",
+      "club": "Millonarios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ponciano Castro",
+      "no": "11",
+      "club": "Independiente Medellín",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jairo Arboleda",
+      "no": "10",
+      "club": "Deportivo Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Bolaño",
+      "no": "5",
+      "club": "Independiente Santa Fe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Rubio",
+      "no": null,
+      "club": "Millonarios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Umaña",
+      "no": "6",
+      "club": "Deportivo Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Zárate",
+      "no": "3",
+      "club": "Junior",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Rendón",
+      "no": null,
+      "club": "Millonarios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nelson Silva Pacheco",
+      "no": null,
+      "club": "Junior",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eduardo Retat",
+      "no": "17",
+      "club": "Atlético Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Campaz",
+      "no": "9",
+      "club": "Atlético Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Díaz",
+      "no": "16",
+      "club": "Independiente Santa Fe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hugo Lóndero",
+      "no": "18",
+      "club": "Atlético Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

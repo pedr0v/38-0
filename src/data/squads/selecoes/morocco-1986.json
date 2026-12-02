@@ -1,0 +1,183 @@
+{
+  "id": "morocco-1986",
+  "year": 1986,
+  "club": "Morocco",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Oitavas de final 1986",
+    "en": "Round of 16 1986",
+    "es": "Octavos de final 1986"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#C1272D",
+    "secondary": "#006233"
+  },
+  "curiosity": {
+    "pt": "Marrocos tornou-se a primeira nação africana (e a primeira árabe) a liderar um grupo de Copa do Mundo, segurando empates sem gols contra a Inglaterra e a Polônia e vencendo Portugal por 3-1 no México, antes de cair por 1-0 para a Alemanha Ocidental em uma falta tardia de Lothar Matthäus nas oitavas de final.",
+    "en": "Morocco became the first African (and first Arab) nation to top a World Cup group, holding England and Poland scoreless and beating Portugal 3-1 in Mexico, before falling 1-0 to West Germany on a late Lothar Matthäus free-kick in the round of 16.",
+    "es": "Marruecos se convirtió en la primera nación africana (y la primera árabe) en liderar un grupo de Copa del Mundo, manteniendo empates sin goles ante Inglaterra y Polonia y venciendo a Portugal por 3-1 en México, antes de caer por 1-0 ante Alemania Occidental con un tiro libre tardío de Lothar Matthäus en los octavos de final."
+  },
+  "players": [
+    {
+      "name": "Ezzaki Badou",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "'Zaki', the commanding goalkeeper who kept clean sheets against England and Poland and anchored Morocco's group-topping defence."
+      }
+    },
+    {
+      "name": "Abdelmajid Lamriss",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Right-back who held the flank as Morocco frustrated England and Poland in scoreless draws."
+      }
+    },
+    {
+      "name": "Noureddine Bouyahyaoui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Central defender in the miserly back line that conceded just once in the group stage."
+      }
+    },
+    {
+      "name": "Abdelkrim Merry",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "'Krimau', the experienced sweeper-captain who marshalled the defence and led the historic round-of-16 run."
+      }
+    },
+    {
+      "name": "Lahcen Khalifi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Left-back who patrolled his side through the unbeaten group campaign in Mexico."
+      }
+    },
+    {
+      "name": "Mohamed Timoumi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "African Footballer of the Year 1985, the creative heartbeat of Morocco and one of the stars of the tournament."
+      }
+    },
+    {
+      "name": "Mustapha El Biaz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless midfield enforcer who broke up play in the goalless draws with the European giants."
+      }
+    },
+    {
+      "name": "Abdellah Tibari",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Midfielder who linked defence and attack across the group-topping run."
+      }
+    },
+    {
+      "name": "Mohamed Dolmy",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Composed midfield organiser who helped Morocco hold their shape against England and Poland."
+      }
+    },
+    {
+      "name": "Aziz Bouderbala",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Skilful winger whose dribbling lit up the 3-1 win over Portugal and the round-of-16 campaign."
+      }
+    },
+    {
+      "name": "Abderrazak Khairi",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored twice in the famous 3-1 victory over Portugal that sealed top spot in the group."
+      }
+    },
+    {
+      "name": "Mustapha Merry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Striker who led the line and netted the third goal in the rout of Portugal."
+      }
+    },
+    {
+      "name": "Abdelfettah Rhiati",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Forward option from the bench during the historic Mexican campaign."
+      }
+    },
+    {
+      "name": "Hassan Nader",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young attacker in the squad that made history as the first African side to reach the knockout rounds."
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "id": "2002-arsenal",
+  "year": 2002,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Dobradinha 2002",
+    "en": "Double 2002",
+    "es": "Doblete 2002"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O time de Arsene Wenger conquistou a dobradinha de Liga e FA Cup, garantindo o título em Old Trafford e marcando em todos os jogos do campeonato na temporada.",
+    "en": "Arsene Wenger's side won the League and FA Cup Double, clinching the title at Old Trafford and scoring in every league game of the season.",
+    "es": "El equipo de Arsene Wenger conquistó el doblete de Liga y FA Cup, asegurando el título en Old Trafford y marcando en todos los partidos de liga de la temporada."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Veteran England keeper still commanding his area in his final great season"
+      }
+    },
+    {
+      "name": "Richard Wright",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England goalkeeper who deputised in cup competitions"
+      }
+    },
+    {
+      "name": "Lauren",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cameroon right-back, reliable and combative on the flank"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Dynamic England left-back, a rising star of the Double-winning side"
+      }
+    },
+    {
+      "name": "Sol Campbell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Commanding England centre-half who anchored the title-winning defence"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Legendary captain who lifted the Double in his final season"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive centre-half marshalling a miserly defence"
+      }
+    },
+    {
+      "name": "Gilles Grimandi",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Frenchman covering defence and midfield"
+      }
+    },
+    {
+      "name": "Oleg Luzhny",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Ukrainian defender offering versatile cover"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Dominant French captain-in-waiting and heartbeat of the midfield"
+      }
+    },
+    {
+      "name": "Matthew Upson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young centre-half providing defensive depth"
+      }
+    },
+    {
+      "name": "Robert Pires",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "France winger whose brilliant form earned Footballer of the Year before injury"
+      }
+    },
+    {
+      "name": "Freddie Ljungberg",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Swedish winger whose late-season goal surge powered the title charge"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless midfielder who scored a stunning goal in the FA Cup final"
+      }
+    },
+    {
+      "name": "Edu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Left-footed Brazilian midfielder providing quality depth"
+      }
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sublime Dutch artist whose magical goals defined the season"
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Unstoppable France talisman and the league's top scorer"
+      }
+    },
+    {
+      "name": "Sylvain Wiltord",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France forward who scored the title-clinching goal at Old Trafford"
+      }
+    },
+    {
+      "name": "Kanu",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Inventive Nigerian forward with extraordinary close control"
+      }
+    },
+    {
+      "name": "Francis Jeffers",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young English striker signed as a fox in the box"
+      }
+    },
+    {
+      "name": "Stuart Taylor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown third-choice keeper who earned a title medal"
+      }
+    },
+    {
+      "name": "Giovanni van Bronckhorst",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutch international covering left-back and midfield"
+      }
+    }
+  ]
+}

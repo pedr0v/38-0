@@ -1,0 +1,366 @@
+{
+  "id": "1960-wolves",
+  "year": 1960,
+  "club": "Wolverhampton Wanderers",
+  "shortName": "WOL",
+  "title": {
+    "pt": "FA Cup 1960",
+    "en": "FA Cup 1960",
+    "es": "FA Cup 1960"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#FDB913",
+    "secondary": "#231F20"
+  },
+  "curiosity": {
+    "pt": "O Wolves conquistou a FA Cup ao vencer o Blackburn por 3 a 0 e terminou como vice-campeão da First Division por um único ponto, perdendo a Dobradinha de forma agonizante.",
+    "en": "Wolves won the FA Cup beating Blackburn 3-0 and finished First Division runners-up by a single point, agonisingly missing the Double.",
+    "es": "El Wolves conquistó la FA Cup al vencer al Blackburn por 3 a 0 y terminó como subcampeón de la First Division por un solo punto, perdiendo el Doblete de forma agónica."
+  },
+  "players": [
+    {
+      "name": "Malcolm Finlayson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "brave Scottish goalkeeper and a three-time honour winner at Molineux"
+      }
+    },
+    {
+      "name": "Geoff Sidebottom",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover"
+      }
+    },
+    {
+      "name": "George Showell",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender deployed at full-back and centre-half"
+      }
+    },
+    {
+      "name": "Gerry Harris",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistent left-back of the Cup-winning team"
+      }
+    },
+    {
+      "name": "Bill Slater",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Footballer of the Year and captain who lifted the FA Cup, an inspirational centre-half"
+      }
+    },
+    {
+      "name": "Eddie Clamp",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative England right-half of the side"
+      }
+    },
+    {
+      "name": "Ron Flowers",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful England half-back and the dynamo of the team"
+      }
+    },
+    {
+      "name": "Norman Deeley",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "small, busy right winger who scored twice in the 1960 FA Cup final"
+      }
+    },
+    {
+      "name": "Des Horne",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fast left winger and provider in the Cup run"
+      }
+    },
+    {
+      "name": "Jimmy Murray",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centre-forward and prolific scorer who topped the charts again"
+      }
+    },
+    {
+      "name": "Peter Broadbent",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant England inside-forward and the creative heart of Wolves"
+      }
+    },
+    {
+      "name": "Barry Stobart",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward surprisingly drafted in for the FA Cup final"
+      }
+    },
+    {
+      "name": "Bobby Mason",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever inside-forward who scored Wolves' third in the final"
+      }
+    },
+    {
+      "name": "Bobby Thomson",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back establishing himself in the side"
+      }
+    },
+    {
+      "name": "Eddie Stuart",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced former captain providing defensive cover"
+      }
+    },
+    {
+      "name": "Colin Booth",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward who deputised and chipped in with goals"
+      }
+    },
+    {
+      "name": "Cliff Durandt",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "South African attacker deputising on the wing"
+      }
+    },
+    {
+      "name": "Chris Crowe",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising inside-forward on the fringe of the team"
+      }
+    },
+    {
+      "name": "Gwyn Jones",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing cover"
+      }
+    },
+    {
+      "name": "Bill Shorthouse",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran centre-half in the closing stage of his career"
+      }
+    },
+    {
+      "name": "Jackie Henderson",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish forward providing cover up front"
+      }
+    },
+    {
+      "name": "Fred Kemp",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward in the wider squad"
+      }
+    }
+  ]
+}

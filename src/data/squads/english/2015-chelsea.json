@@ -1,0 +1,364 @@
+{
+  "id": "2015-chelsea",
+  "year": 2015,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Premier League 2015",
+    "en": "Premier League 2015",
+    "es": "Premier League 2015"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O segundo título de Jose Mourinho em Stamford Bridge teve o Chelsea no topo da tabela do primeiro ao último fim de semana, impulsionado pelas estrelas de estreia Diego Costa e Cesc Fabregas.",
+    "en": "Jose Mourinho's second title at Stamford Bridge saw Chelsea top the table from the opening weekend to the last, powered by debut-season stars Diego Costa and Cesc Fabregas.",
+    "es": "El segundo título de Jose Mourinho en Stamford Bridge vio al Chelsea encabezar la tabla desde la primera hasta la última jornada, impulsado por las estrellas debutantes Diego Costa y Cesc Fabregas."
+  },
+  "players": [
+    {
+      "name": "Thibaut Courtois",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Returning Belgian giant who claimed the number one shirt and the Golden Glove"
+      }
+    },
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Legendary keeper in his farewell season, reduced to a dignified backup role"
+      }
+    },
+    {
+      "name": "Branislav Ivanovic",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Relentless Serbian full-back who chipped in with crucial goals all season"
+      }
+    },
+    {
+      "name": "Cesar Azpilicueta",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Tireless two-footed defender nicknamed Dave who never gave the wing away"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Captain, leader, legend who played every single league minute of the title run"
+      }
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable England centre-half forming a commanding partnership with Terry"
+      }
+    },
+    {
+      "name": "Kurt Zouma",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful young French defender breaking through as defensive cover"
+      }
+    },
+    {
+      "name": "Filipe Luis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian left-back signed to rotate with Azpilicueta on the flank"
+      }
+    },
+    {
+      "name": "Nemanja Matic",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering midfield shield whose return transformed the spine of the team"
+      }
+    },
+    {
+      "name": "Cesc Fabregas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Master playmaker whose assists made him the league's chief creator"
+      }
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "PFA Player of the Year whose dribbling lit up the title-winning campaign"
+      }
+    },
+    {
+      "name": "Ramires",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Box-to-box Brazilian whose lungs and timing covered every blade of grass"
+      }
+    },
+    {
+      "name": "Oscar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Inventive Brazilian number ten linking midfield to attack"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Industrious winger whose work rate balanced Hazard on the opposite flank"
+      }
+    },
+    {
+      "name": "Diego Costa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Snarling spearhead who scored a goal a game in his explosive debut season"
+      }
+    },
+    {
+      "name": "Loic Remy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Sharp French striker whose goals off the bench eased Costa's load"
+      }
+    },
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Returning club icon whose presence and goals capped a fairytale homecoming"
+      }
+    },
+    {
+      "name": "Andre Schurrle",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German World Cup winner providing pace before a January exit"
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Egyptian winger on the fringes before later blooming elsewhere"
+      }
+    },
+    {
+      "name": "Juan Cuadrado",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Colombian winger signed in January who struggled to settle"
+      }
+    },
+    {
+      "name": "Mikel John Obi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Disciplined Nigerian anchor offering steel in midfield rotation"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile young Dutch defender on the fringes of the title squad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+/* The Jogar tab of the app shell (mobile rework, phase 4). Every rule hangs on a class that only
+   HomeJogar renders (`jogar-`), or on the app shell: with the flags off no node has them. Beside the
+   side rail of a desktop HomeJogarDesk.css lays the same blocks out in two columns. */
+
+.jogar-page { padding-bottom: 24px; }
+
+/* The menu and the deep links scroll to these two: they stop under the app header. */
+.jogar-hero,
+.jogar-anchor { scroll-margin-top: calc(var(--shell-top, 0px) + 12px); }
+
+.jogar-anchor:focus,
+.jogar-hero:focus { outline: none; }
+
+/* The section inside the anchor is its first child, so the anchor carries the gap of a section. */
+.jogar-anchor { margin-top: 26px; }
+.jogar-anchor.is-minor { margin-top: 16px; }
+
+/* ───────────── the Daily Challenge: the hero card ───────────── */
+
+/* The green of the day theme in both themes, as the green button of the kit: the night green is
+   too light for the cream text. */
+.jogar-hero {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background-color: #19713a;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 7px 7px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 14px;
+  color: var(--app-on-fill);
+  overflow: hidden;
+}
+
+:root[data-theme='dark'] .jogar-hero { box-shadow: 4px 4px 0 #000; }
+
+.jogar-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jogar-hero-kicker {
+  min-width: 0;
+  color: rgba(250, 243, 227, 0.86);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.jogar-hero-timer {
+  flex: none;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 3px 7px;
+  color: var(--app-on-fill);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.jogar-hero-timer b { font-variant-numeric: tabular-nums; }
+
+.jogar-hero-duel {
+  min-height: 30px;
+  margin: 6px 0 4px;
+  color: var(--app-on-fill);
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.jogar-hero-duel em,
+.jogar-hero-pending em { color: var(--yellow); font-style: normal; }
+
+/* Two bars hold the place of the names of a duel while the squad pool loads. */
+.jogar-hero-pending { display: flex; align-items: center; gap: 10px; height: 30px; }
+
+.jogar-hero-pending i {
+  flex: 0 1 96px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(250, 243, 227, 0.22);
+}
+
+.jogar-hero-meta {
+  display: flex;
+  gap: 12px;
+  min-height: 20px;
+  margin: 0 0 12px;
+  color: rgba(250, 243, 227, 0.94);
+  font: 400 15px/20px 'Archivo Narrow', sans-serif;
+  white-space: nowrap;
+}
+
+.jogar-hero-meta > span { flex: none; }
+
+.jogar-hero-meta > .jogar-hero-leader {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jogar-streak {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 12px;
+}
+
+.jogar-streak-days { display: flex; gap: 4px; }
+
+.jogar-streak-days > span {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 26px;
+  border: 1.5px solid rgba(250, 243, 227, 0.55);
+  border-radius: 4px;
+  color: var(--app-on-fill);
+  font: 700 11px/1 'Courier Prime', monospace;
+}
+
+.jogar-streak-days > span[data-state='on'] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: #221c13;
+}
+
+.jogar-streak-days > span[data-state='today'] {
+  border-style: dashed;
+  border-color: var(--yellow);
+}
+
+.jogar-streak b {
+  color: var(--app-on-fill);
+  font: 400 18px/1 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.jogar-hero-action { display: grid; gap: 8px; }
+
+/* The shadow of a button on the green card is ink in both themes. */
+.jogar-hero .app-btn { border-color: #221c13; box-shadow: 3px 3px 0 #221c13; }
+.jogar-hero .app-btn:active { box-shadow: 1px 1px 0 #221c13; }
+
+/* A challenge that cannot be played now: the place of the button, without one. */
+.jogar-hero-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 52px;
+  margin: 0;
+  border: 2px dashed rgba(250, 243, 227, 0.6);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--app-on-fill);
+  font: 400 17px/1.1 'Anton', sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.jogar-hero-note {
+  min-height: 18px;
+  margin: 0;
+  color: rgba(250, 243, 227, 0.94);
+  font: 400 14px/18px 'Archivo Narrow', sans-serif;
+  text-align: center;
+}
+
+.jogar-hero-retry {
+  appearance: none;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border: 1.5px solid var(--yellow);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 8px 12px;
+  color: var(--app-on-fill);
+  text-align: left;
+}
+
+.jogar-hero-retry:active { opacity: 0.7; }
+
+.jogar-hero-retry:focus-visible,
+.jogar-more-toggle:focus-visible,
+.jogar-code-form input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.jogar-hero-retry-title { color: var(--yellow); font: 700 16px/1.15 'Archivo Narrow', sans-serif; }
+.jogar-hero-retry-sub { font: 400 14px/1.25 'Archivo Narrow', sans-serif; }
+
+/* ───────────── under the hero: the other challenge, the ranking ───────────── */
+
+.jogar-daily-rows { margin-top: 12px; }
+
+/* The archive of past Dailies, the last row of "Hoje": a group of its own under the rows of the Daily. */
+.jogar-daily-archive { margin-top: 12px; }
+
+.jogar-more-toggle > .app-row-chevron { transition: transform 160ms; }
+.jogar-more-toggle.is-open > .app-row-chevron { transform: rotate(90deg); }
+
+.jogar-daily-more {
+  border-top: 1px solid var(--app-hair);
+  padding: 12px 14px 14px;
+}
+
+.jogar-daily-more[hidden] { display: none; }
+
+/* ───────────── rooms ───────────── */
+
+.jogar-friends-actions {
+  border-top: 1px solid var(--app-hair);
+  padding: 10px 12px;
+}
+
+/* "Tenho um código": a bottom sheet as tall as its form. */
+.overlay-sheet .overlay-sheet-panel.jogar-code-sheet { flex: 0 1 auto; }
+
+.overlay-sheet .overlay-sheet-panel.jogar-code-sheet .overlay-sheet-scroll {
+  padding: 8px 16px calc(16px + var(--safe-bottom));
+}
+
+.jogar-code-form { display: grid; gap: 10px; }
+
+.jogar-code-form h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 26px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.jogar-code-form p {
+  margin: 0 0 4px;
+  color: var(--ink-soft);
+  font: 400 16px/1.3 'Archivo Narrow', sans-serif;
+}
+
+.jogar-code-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-card);
+  padding: 8px 14px;
+  color: var(--ink);
+  font: 700 24px/1 'Courier Prime', monospace;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.jogar-code-form input::placeholder { color: rgba(var(--ink-rgb), 0.4); }
+
+/* ───────────── a new campaign ───────────── */
+
+/* The row of chips of the kit, in this tab: a chip is 44px tall, and one that snaps to the start
+   keeps the 16px of the page. */
+.jogar-page .app-chips { scroll-padding-inline: var(--app-page-pad, 16px); }
+
+/* Keep the absolute screen-reader label inside the scrollport's clipping in WebKit. */
+.app-chip .jogar-chip-star { position: relative; }
+
+.jogar-chip-star { color: #8a6100; }
+:root[data-theme='dark'] .jogar-chip-star,
+.app-chip[aria-pressed='true'] .jogar-chip-star { color: var(--yellow); }
+:root[data-theme='dark'] .app-chip[aria-pressed='true'] .jogar-chip-star { color: #8a6100; }
+
+/* The red of the day theme in both themes: white on the night red reads 3.7:1. */
+.jogar-chip-new {
+  border-radius: 3px;
+  background: #bd3327;
+  padding: 2px 5px;
+  color: #fff;
+  font: 700 10px/1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jogar-campaign-options { margin-top: 6px; }
+
+.jogar-campaign-edit {
+  flex: none;
+  color: var(--green-dark);
+  font: 700 14px/1 'Archivo Narrow', sans-serif;
+}
+
+.jogar-campaign-start { margin-top: 12px; }
+
+/* The practice run of the Patrono, under the button: the last row of the section. */
+.jogar-free-draft { margin-top: 12px; }
+
+/* ───────────── the end of the tab: guides, the notice of a member, the ad ───────────── */
+
+.jogar-tail { margin-top: 26px; }
+.jogar-tail:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jogar-more-toggle > .app-row-chevron { transition: none; }
+}

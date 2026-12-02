@@ -1,0 +1,242 @@
+{
+  "id": "2018-blackburn-rovers",
+  "year": 2018,
+  "club": "Blackburn Rovers",
+  "shortName": "BLB",
+  "title": {
+    "pt": "League One 2018 (vice)",
+    "en": "League One 2018 (runners-up)",
+    "es": "League One 2018 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#009BDB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Blackburn de Tony Mowbray conquistou o acesso direto como vice-campeão da League One na primeira tentativa, após cair da Championship.",
+    "en": "Tony Mowbray's Blackburn won automatic promotion as League One runners-up at the first attempt after dropping out of the Championship.",
+    "es": "El Blackburn de Tony Mowbray consiguió el ascenso directo como subcampeón de la League One en el primer intento, tras caer de la Championship."
+  },
+  "players": [
+    {
+      "name": "David Raya",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing keeper who later reached the Premier League"
+      }
+    },
+    {
+      "name": "Darragh Lenihan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back and leader"
+      }
+    },
+    {
+      "name": "Charlie Mulgrew",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and a set-piece and penalty threat from defence"
+      }
+    },
+    {
+      "name": "Derrick Williams",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile left-sided defender"
+      }
+    },
+    {
+      "name": "Ryan Nyambe",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic right-back"
+      }
+    },
+    {
+      "name": "Richie Smallwood",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working holding midfielder"
+      }
+    },
+    {
+      "name": "Corry Evans",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy central midfielder and Northern Ireland international"
+      }
+    },
+    {
+      "name": "Bradley Dack",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "outstanding attacking midfielder and the season's standout performer"
+      }
+    },
+    {
+      "name": "Elliott Bennett",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide man who could cover right-back"
+      }
+    },
+    {
+      "name": "Danny Graham",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced striker leading the line"
+      }
+    },
+    {
+      "name": "Peter Whittingham",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced ex-Cardiff midfielder used in rotation"
+      }
+    },
+    {
+      "name": "Marcus Antonsson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Swedish forward providing depth up front"
+      }
+    },
+    {
+      "name": "Joe Nuttall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker used as a rotation option"
+      }
+    },
+    {
+      "name": "Paul Caddis",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced full-back who deputised when needed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "id": "2023-west-ham",
+  "year": 2023,
+  "club": "West Ham United",
+  "shortName": "WHU",
+  "title": {
+    "pt": "UEFA Europa Conference League 2023",
+    "en": "UEFA Europa Conference League 2023",
+    "es": "UEFA Europa Conference League 2023"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#7A263A",
+    "secondary": "#1BB1E7"
+  },
+  "curiosity": {
+    "pt": "O West Ham encerrou uma espera de 43 anos por uma taça importante quando o gol nos minutos finais de Jarrod Bowen bateu a Fiorentina por 2 a 1 em Praga para conquistar a Europa Conference League.",
+    "en": "West Ham ended a 43-year wait for major silverware as Jarrod Bowen's last-minute goal beat Fiorentina 2-1 in Prague to win the Europa Conference League.",
+    "es": "El West Ham terminó una espera de 43 años por un título importante cuando el gol en los minutos finales de Jarrod Bowen venció a la Fiorentina por 2 a 1 en Praga para conquistar la Europa Conference League."
+  },
+  "players": [
+    {
+      "name": "Alphonse Areola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French keeper who started the European matches and kept clean sheets"
+      }
+    },
+    {
+      "name": "Lukasz Fabianski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran Polish keeper who shared the gloves across competitions"
+      }
+    },
+    {
+      "name": "Vladimir Coufal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Czech right-back providing energy and crossing"
+      }
+    },
+    {
+      "name": "Kurt Zouma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful French defender anchoring the centre of the back line"
+      }
+    },
+    {
+      "name": "Nayef Aguerd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Moroccan defender fresh from a strong World Cup"
+      }
+    },
+    {
+      "name": "Angelo Ogbonna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Italian defender providing leadership at the back"
+      }
+    },
+    {
+      "name": "Thilo Kehrer",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile German defender covering across the back line"
+      }
+    },
+    {
+      "name": "Aaron Cresswell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable left-back whose set-piece delivery remained a weapon"
+      }
+    },
+    {
+      "name": "Emerson Palmieri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Italian-Brazilian full-back adding attacking thrust on the left"
+      }
+    },
+    {
+      "name": "Declan Rice",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Outstanding England captain who lifted the trophy in his final season"
+      }
+    },
+    {
+      "name": "Tomas Soucek",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering Czech midfielder whose box presence brought goals"
+      }
+    },
+    {
+      "name": "Lucas Paqueta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Skilful Brazilian playmaker who added creativity in his debut season"
+      }
+    },
+    {
+      "name": "Pablo Fornals",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Industrious Spaniard who scored crucial goals in the European run"
+      }
+    },
+    {
+      "name": "Said Benrahma",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tricky Algerian whose penalty levelled the Conference League final"
+      }
+    },
+    {
+      "name": "Jarrod Bowen",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Talisman who scored the last-minute winner in Prague to make history"
+      }
+    },
+    {
+      "name": "Michail Antonio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful focal point whose hold-up play led the line"
+      }
+    },
+    {
+      "name": "Gianluca Scamacca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tall Italian striker offering an aerial threat in rotation"
+      }
+    },
+    {
+      "name": "Manuel Lanzini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine creator providing guile from the bench"
+      }
+    },
+    {
+      "name": "Maxwel Cornet",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ivorian forward offering pace and an attacking option wide"
+      }
+    },
+    {
+      "name": "Flynn Downes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young English midfielder providing depth at the base"
+      }
+    },
+    {
+      "name": "Ben Johnson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile academy full-back covering both flanks"
+      }
+    },
+    {
+      "name": "Nikola Vlasic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Croatian midfielder offering creativity in squad rotation"
+      }
+    }
+  ]
+}

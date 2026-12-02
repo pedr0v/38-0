@@ -1,0 +1,241 @@
+{
+  "id": "2014-wolverhampton",
+  "year": 2014,
+  "club": "Wolverhampton Wanderers",
+  "shortName": "WOL",
+  "title": {
+    "pt": "League One 2014",
+    "en": "League One 2014",
+    "es": "League One 2014"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FDB913",
+    "secondary": "#231F20"
+  },
+  "curiosity": {
+    "pt": "O Wolves de Kenny Jackett quebrou recordes com 103 pontos, a maior pontuação já registrada na League One.",
+    "en": "Kenny Jackett's Wolves smashed records with 103 points, the highest tally ever recorded in League One.",
+    "es": "El Wolves de Kenny Jackett rompió récords con 103 puntos, la mayor puntuación jamás registrada en la League One."
+  },
+  "players": [
+    {
+      "name": "Carl Ikeme",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present goalkeeper and a key figure in the record season"
+      }
+    },
+    {
+      "name": "Danny Batth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and commanding centre-back"
+      }
+    },
+    {
+      "name": "Richard Stearman",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender alongside Batth"
+      }
+    },
+    {
+      "name": "Scott Golbourne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back"
+      }
+    },
+    {
+      "name": "Sam Ricketts",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced full-back and Wales international"
+      }
+    },
+    {
+      "name": "Kevin McDonald",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield metronome controlling games"
+      }
+    },
+    {
+      "name": "David Edwards",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder with an eye for goal"
+      }
+    },
+    {
+      "name": "Bakary Sako",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful winger and the star attacking threat"
+      }
+    },
+    {
+      "name": "Lee Evans",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Welsh midfielder in the rotation"
+      }
+    },
+    {
+      "name": "Nouha Dicko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "sharp striker who arrived mid-season and scored freely"
+      }
+    },
+    {
+      "name": "Leigh Griffiths",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lively forward and the team's top scorer"
+      }
+    },
+    {
+      "name": "James Henry",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing width and crosses"
+      }
+    },
+    {
+      "name": "Michael Jacobs",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative option in the wide and central areas"
+      }
+    },
+    {
+      "name": "Dave Davis",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder used in rotation"
+      }
+    }
+  ]
+}

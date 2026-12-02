@@ -1,0 +1,363 @@
+{
+  "id": "2021-chelsea",
+  "year": 2021,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "UEFA Champions League 2021",
+    "en": "UEFA Champions League 2021",
+    "es": "UEFA Champions League 2021"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Thomas Tuchel transformou a temporada do Chelsea após uma chegada no meio do ano, batendo o Manchester City por 1 a 0 no Porto para conquistar a segunda Champions League do clube.",
+    "en": "Thomas Tuchel transformed Chelsea's season after a mid-year arrival, beating Manchester City 1-0 in Porto to win the club's second Champions League.",
+    "es": "Thomas Tuchel transformó la temporada del Chelsea tras una llegada a mitad de año, venciendo al Manchester City por 1 a 0 en Oporto para conquistar la segunda Champions League del club."
+  },
+  "players": [
+    {
+      "name": "Edouard Mendy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Commanding Senegalese keeper whose clean sheets defined the European run"
+      }
+    },
+    {
+      "name": "Kepa Arrizabalaga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish keeper relegated to a cup and backup role"
+      }
+    },
+    {
+      "name": "Cesar Azpilicueta",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Captain who lifted the European Cup from the right of a back three"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran Brazilian whose class and reading anchored the defence"
+      }
+    },
+    {
+      "name": "Antonio Rudiger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive German reborn under Tuchel as a defensive leader"
+      }
+    },
+    {
+      "name": "Kurt Zouma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Frenchman providing aerial strength in rotation"
+      }
+    },
+    {
+      "name": "Andreas Christensen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Dane who thrived in the back three"
+      }
+    },
+    {
+      "name": "Reece James",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful young wing-back whose crossing was a constant weapon"
+      }
+    },
+    {
+      "name": "Ben Chilwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Attacking England wing-back providing thrust on the left"
+      }
+    },
+    {
+      "name": "Marcos Alonso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish wing-back offering set-piece threat in rotation"
+      }
+    },
+    {
+      "name": "N'Golo Kante",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Tireless midfielder who was man of the match in the Champions League final"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Metronomic Italian whose calm passing controlled big matches"
+      }
+    },
+    {
+      "name": "Mateo Kovacic",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Croatian carrier who glided through midfield with the ball"
+      }
+    },
+    {
+      "name": "Mason Mount",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Industrious academy creator who assisted the winning goal in Porto"
+      }
+    },
+    {
+      "name": "Kai Havertz",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Gifted German who scored the only goal of the Champions League final"
+      }
+    },
+    {
+      "name": "Christian Pulisic",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Direct American winger whose pace stretched defences"
+      }
+    },
+    {
+      "name": "Hakim Ziyech",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Crafty Moroccan whose left foot delivered crucial cup goals"
+      }
+    },
+    {
+      "name": "Timo Werner",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick German forward whose running stretched defences despite missed chances"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "French target man whose acrobatic goals lit up the European run"
+      }
+    },
+    {
+      "name": "Tammy Abraham",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown striker whose minutes faded after the managerial change"
+      }
+    },
+    {
+      "name": "Callum Hudson-Odoi",
+      "pos": [
+        "PE",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tricky young winger used across the front and at wing-back"
+      }
+    },
+    {
+      "name": "Billy Gilmour",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed Scottish youngster handed bright cameos in midfield"
+      }
+    }
+  ]
+}

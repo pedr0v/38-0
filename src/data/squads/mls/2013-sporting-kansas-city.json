@@ -1,0 +1,244 @@
+{
+  "id": "2013-sporting-kansas-city",
+  "year": 2013,
+  "club": "Sporting Kansas City",
+  "shortName": "SKC",
+  "title": {
+    "pt": "MLS 2013",
+    "en": "MLS 2013",
+    "es": "MLS 2013"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#93b1d7",
+    "secondary": "#002f65"
+  },
+  "curiosity": {
+    "pt": "Segundo do Leste com 58 pontos, o Sporting Kansas City de Peter Vermes virou o confronto com o New England na prorrogação, passou pelo Houston Dynamo e decidiu em casa, no Sporting Park, no jogo mais frio da história da liga. O Real Salt Lake saiu na frente com Saborío, o zagueiro Aurélien Collin empatou aos 76 minutos e, após o 1 a 1, o título veio por 7 a 6 na disputa de pênaltis mais longa de uma MLS Cup, com dez rodadas. Collin foi o MVP.",
+    "en": "Second in the East with 58 points, Peter Vermes's Sporting Kansas City turned their tie with New England around in extra time, got past the Houston Dynamo and played the final at home at Sporting Park in the coldest match in league history. Real Salt Lake led through Saborío, centre-back Aurélien Collin equalised in the 76th minute and, after a 1-1 draw, the title came 7-6 in the longest shootout in MLS Cup history, ten rounds. Collin was MVP.",
+    "es": "Segundo del Este con 58 puntos, el Sporting Kansas City de Peter Vermes dio vuelta su llave con New England en tiempo extra, superó al Houston Dynamo y definió en casa, en el Sporting Park, en el partido más frío de la historia de la liga. Real Salt Lake se adelantó con Saborío, el defensor Aurélien Collin empató a los 76 minutos y, tras el 1 a 1, el título llegó por 7 a 6 en la tanda de penales más larga de una MLS Cup. Collin fue el MVP."
+  },
+  "players": [
+    {
+      "name": "Jimmy Nielsen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ike Opara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Ellis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matt Besler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo Nagamura",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chance Myers",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Graham Zusi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Teal Bunbury",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benny Feilhaber",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lawrence Olum",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dom Dwyer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Seth Sinovic",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Bieler",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "C. J. Sapong",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peterson Joseph",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oriol Rosell",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Soony Saad",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mechack Jérôme",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josh Gardner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jacob Peterson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aurélien Collin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jimmy Medranda",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

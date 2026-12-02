@@ -1,0 +1,313 @@
+{
+  "id": "2002-corinthians-vice",
+  "year": 2002,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Vice do Brasileirão 2002",
+    "en": "Brasileirão 2002 runners-up",
+    "es": "Subcampeón del Brasileirão 2002"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeão do Rio-São Paulo e da Copa do Brasil em 2002, o Corinthians de Parreira chegou à final do Brasileirão como favorito, mas foi atropelado pelos meninos da Vila e pelas pedaladas de Robinho.",
+    "en": "Champion of the Rio-São Paulo tournament and the Copa do Brasil in 2002, Parreira's Corinthians reached the Brasileirão final as favorites, but were run over by the Vila boys and Robinho's stepovers.",
+    "es": "Campeón del Rio-São Paulo y de la Copa do Brasil en 2002, el Corinthians de Parreira llegó a la final del Brasileirão como favorito, pero fue arrollado por los chicos de la Vila y las bicicletas de Robinho."
+  },
+  "players": [
+    {
+      "name": "Doni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular nas finais contra o Santos, futuro goleiro da Roma e da Seleção"
+      }
+    },
+    {
+      "name": "Rubinho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Perdeu a posição para Doni e depois fez longa carreira na Itália"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral direito titular nas duas finais contra o Santos"
+      }
+    },
+    {
+      "name": "Ângelo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção da lateral direita no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Fábio Luciano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro canhoto e líder da defesa alvinegra de 2002"
+      }
+    },
+    {
+      "name": "Scheidt",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular na ida da final contra os meninos da Vila"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ganhou a vaga na zaga no jogo da volta da decisão"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral de apoio constante, titular nas duas finais de 2002"
+      }
+    },
+    {
+      "name": "Edson Canhão",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva da lateral esquerda no elenco de Parreira"
+      }
+    },
+    {
+      "name": "Vampeta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Voltou campeão do mundo pela Seleção e comandou o meio-campo na final"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de marcação que começou o jogo da volta da decisão"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Revezou na contenção nas duas partidas da final"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Capitão e maestro do ano de três finais, campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Renato Abreu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canhota forte no meio-campo titular da decisão"
+      }
+    },
+    {
+      "name": "Marcinho",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou nas duas finais buscando o empate impossível"
+      }
+    },
+    {
+      "name": "Gil",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Driblador decisivo do ataque alvinegro, futuro convocado de Parreira"
+      }
+    },
+    {
+      "name": "Deivid",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Atacante de velocidade titular nas finais contra o Santos"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ex-artilheiro do Galo, referência de área no vice de 2002"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nas duas partidas da decisão"
+      }
+    }
+  ]
+}

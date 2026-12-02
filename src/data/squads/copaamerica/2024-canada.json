@@ -1,0 +1,342 @@
+{
+  "id": "copaamerica-2024-canada",
+  "year": 2024,
+  "club": "Canada",
+  "shortName": "CAN",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 2024",
+    "en": "Historic 2024 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 2024"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 2024.",
+    "en": "This team competed in the 2024 Copa América.",
+    "es": "Esta selección disputó la Copa América de 2024."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Dayne St. Clair",
+      "no": "1",
+      "club": "Minnesota United FC",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alistair Johnston",
+      "no": "2",
+      "club": "Celtic",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luc de Fougerolles",
+      "no": "3",
+      "club": "Fulham",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kamal Miller",
+      "no": "4",
+      "club": "Portland Timbers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joel Waterman",
+      "no": "5",
+      "club": "CF Montréal",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Samuel Piette",
+      "no": "6",
+      "club": "CF Montréal",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stephen Eustáquio",
+      "no": "7",
+      "club": "Porto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ismaël Koné",
+      "no": "8",
+      "club": "Watford",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cyle Larin",
+      "no": "9",
+      "club": "Mallorca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan David",
+      "no": "10",
+      "club": "Lille",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Theo Bair",
+      "no": "11",
+      "club": "Motherwell",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jacen Russell-Rowe",
+      "no": "12",
+      "club": "Columbus Crew",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Derek Cornelius",
+      "no": "13",
+      "club": "Malmö FF",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jacob Shaffelburg",
+      "no": "14",
+      "club": "Nashville SC",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Moïse Bombito",
+      "no": "15",
+      "club": "Colorado Rapids",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maxime Crépeau",
+      "no": "16",
+      "club": "Portland Timbers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tajon Buchanan",
+      "no": "17",
+      "club": "Inter Milan",
+      "pos": [
+        "LD",
+        "LE",
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tom McGill",
+      "no": "18",
+      "club": "Brighton & Hove Albion",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alphonso Davies",
+      "no": "19",
+      "club": "Bayern Munich",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ali Ahmed",
+      "no": "20",
+      "club": "Vancouver Whitecaps FC",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonathan Osorio",
+      "no": "21",
+      "club": "Toronto FC",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richie Laryea",
+      "no": "22",
+      "club": "Toronto FC",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Liam Millar",
+      "no": "23",
+      "club": "Preston North End",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathieu Choinière",
+      "no": "24",
+      "club": "CF Montréal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tani Oluwaseyi",
+      "no": "25",
+      "club": "Minnesota United FC",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kyle Hiebert",
+      "no": "26",
+      "club": "St. Louis City SC",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

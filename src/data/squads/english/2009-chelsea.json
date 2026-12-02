@@ -1,0 +1,361 @@
+{
+  "id": "2009-chelsea",
+  "year": 2009,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "FA Cup 2009",
+    "en": "FA Cup 2009",
+    "es": "FA Cup 2009"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob o comando interino de Guus Hiddink, o Chelsea venceu a FA Cup de 2009 ao bater o Everton por 2 a 1, recuperando-se do gol de Louis Saha aos 25 segundos, o mais rápido em uma final em Wembley.",
+    "en": "Under caretaker Guus Hiddink, Chelsea won the 2009 FA Cup by beating Everton 2-1, recovering from Louis Saha's goal inside 25 seconds, the fastest in a Wembley final.",
+    "es": "Bajo la dirección interina de Guus Hiddink, el Chelsea ganó la FA Cup de 2009 al vencer al Everton por 2-1, recuperándose del gol de Louis Saha a los 25 segundos, el más rápido en una final en Wembley."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elite Czech goalkeeper and a reassuring last line throughout the cup run"
+      }
+    },
+    {
+      "name": "Henrique Hilario",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Portuguese reserve goalkeeper covering in cup ties"
+      }
+    },
+    {
+      "name": "Jose Bosingwa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "marauding Portuguese right-back whose pace fuelled the attack"
+      }
+    },
+    {
+      "name": "Branislav Ivanovic",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Serbian defender whose two goals knocked Liverpool out in Europe"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England captain and the defensive cornerstone of the side"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "muscular Brazilian centre-back with a fearsome long-range shot"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England left-back still rated the best in the world in his position"
+      }
+    },
+    {
+      "name": "Ricardo Carvalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "cultured Portuguese defender offering class and experience at the back"
+      }
+    },
+    {
+      "name": "Paulo Ferreira",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable Portuguese full-back covering both flanks"
+      }
+    },
+    {
+      "name": "Michael Essien",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful Ghanaian 'Bison' whose stunning volley nearly sank Barcelona"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "England midfielder who scored the FA Cup-winning goal against Everton"
+      }
+    },
+    {
+      "name": "Michael Ballack",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Germany captain providing leadership and goals from midfield"
+      }
+    },
+    {
+      "name": "Mikel John Obi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Nigerian holding midfielder offering protection in front of the defence"
+      }
+    },
+    {
+      "name": "Deco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "decorated Portuguese playmaker adding craft and vision"
+      }
+    },
+    {
+      "name": "Florent Malouda",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France winger growing into a key creative force on the left"
+      }
+    },
+    {
+      "name": "Joe Cole",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "creative England playmaker returning from a serious knee injury"
+      }
+    },
+    {
+      "name": "Salomon Kalou",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Ivorian forward providing pace across the front line"
+      }
+    },
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "imperious Ivorian striker who equalised in the FA Cup final"
+      }
+    },
+    {
+      "name": "Nicolas Anelka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France striker who finished the campaign as the Premier League's top scorer"
+      }
+    },
+    {
+      "name": "Juliano Belletti",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Brazilian offering cover at right-back and in midfield"
+      }
+    },
+    {
+      "name": "Franco Di Santo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Argentine striker on the fringes of the first team"
+      }
+    },
+    {
+      "name": "Sam Hutchinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy defender providing youthful depth in the squad"
+      }
+    }
+  ]
+}

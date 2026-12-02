@@ -1,0 +1,387 @@
+{
+  "id": "2014-sao-paulo-vice",
+  "year": 2014,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice do Brasileirão 2014",
+    "en": "Brasileirão 2014 Runners-up",
+    "es": "Subcampeón del Brasileirão 2014"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com Muricy Ramalho no comando e o retorno de Kaká no segundo turno, o São Paulo fez 70 pontos, mas não alcançou o Cruzeiro, campeão com 80.",
+    "en": "With Muricy Ramalho in charge and Kaká's return in the second half of the season, São Paulo earned 70 points but could not catch Cruzeiro, champions with 80.",
+    "es": "Con Muricy Ramalho al mando y el regreso de Kaká en la segunda rueda, el São Paulo hizo 70 puntos, pero no alcanzó al Cruzeiro, campeón con 80."
+  },
+  "players": [
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aos 41 anos, ainda era o líder, capitão e cobrador oficial do Tricolor"
+      }
+    },
+    {
+      "name": "Denis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva paciente à sombra do maior ídolo do clube"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral ofensivo e dono da direita no vice de 2014"
+      }
+    },
+    {
+      "name": "Auro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem de Cotia no banco da campanha de 2014"
+      }
+    },
+    {
+      "name": "Rafael Toloi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de saída limpa que logo seria vendido à Atalanta"
+      }
+    },
+    {
+      "name": "Paulo Miranda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Toloi na defesa do vice"
+      }
+    },
+    {
+      "name": "Edson Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio na campanha de 70 pontos"
+      }
+    },
+    {
+      "name": "Lucão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promessa da base na zaga tricolor"
+      }
+    },
+    {
+      "name": "Álvaro Pereira",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uruguaio de Copa do Mundo na lateral esquerda do vice"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "antes de virar ídolo, brigava por espaço na esquerda"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "melhor temporada da carreira protegendo a zaga tricolor"
+      }
+    },
+    {
+      "name": "Wellington",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante combativo do elenco de Muricy"
+      }
+    },
+    {
+      "name": "Hudson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "soldado de confiança no meio-campo do vice"
+      }
+    },
+    {
+      "name": "Denilson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-Arsenal em fim de ciclo no Morumbi"
+      }
+    },
+    {
+      "name": "Paulo Henrique Ganso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro do time, melhor fase com a camisa tricolor"
+      }
+    },
+    {
+      "name": "Kaká",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "voltou ao Morumbi no segundo turno e elevou o nível do vice"
+      }
+    },
+    {
+      "name": "Michel Bastos",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota forte que chegou no meio do ano e virou peça-chave"
+      }
+    },
+    {
+      "name": "Boschilia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia de Cotia no elenco do vice de 2014"
+      }
+    },
+    {
+      "name": "Osvaldo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pelos lados no ataque tricolor"
+      }
+    },
+    {
+      "name": "Ademilson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante da base usado como arma de banco"
+      }
+    },
+    {
+      "name": "Alexandre Pato",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo Corinthians, foi o artilheiro tricolor do Brasileirão"
+      }
+    },
+    {
+      "name": "Luís Fabiano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Fabuloso ainda decidia jogos na reta final de Morumbi"
+      }
+    },
+    {
+      "name": "Alan Kardec",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou do rival e correspondeu com gols importantes"
+      }
+    },
+    {
+      "name": "Ewandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto de Cotia com minutos na campanha do vice"
+      }
+    }
+  ]
+}

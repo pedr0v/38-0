@@ -1,0 +1,279 @@
+{
+  "id": "1986-argentina",
+  "year": 1986,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeões Mundiais de 1986",
+    "en": "1986 World Champions",
+    "es": "Campeones Mundiales de 1986"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Uma Copa de um homem só: Maradona marcou a 'Mão de Deus' e o Gol do Século na mesma partida contra a Inglaterra e levou a Argentina ao seu segundo título. Na final, diante de um Azteca lotado, vitória por 3–2 sobre a Alemanha Ocidental com gol de Burruchaga aos 84 minutos.",
+    "en": "A one-man World Cup: Maradona scored the 'Hand of God' and the Goal of the Century in the same match against England and carried Argentina to its second title. In the final, before a packed Azteca, a 3–2 win over West Germany with Burruchaga's goal in the 84th minute.",
+    "es": "Una Copa de un solo hombre: Maradona marcó la 'Mano de Dios' y el Gol del Siglo en el mismo partido contra Inglaterra y llevó a Argentina a su segundo título. En la final, ante un Azteca repleto, victoria por 3–2 sobre Alemania Occidental con gol de Burruchaga al minuto 84."
+  },
+  "players": [
+    {
+      "name": "Nery Pumpido",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "River's goalkeeper, he held off the German pressure in the Azteca final and walked away a world champion."
+      }
+    },
+    {
+      "name": "Luis Islas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A young backup goalkeeper in '86, he would go on to be the starter at the 1994 World Cup."
+      }
+    },
+    {
+      "name": "Héctor Zelada",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper and an idol at Club América of Mexico, he became a champion without playing at his own Azteca."
+      }
+    },
+    {
+      "name": "Néstor Clausen",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Independiente's full-back, he started the opener before Bilardo settled on a back three."
+      }
+    },
+    {
+      "name": "José Luis Cuciuffo",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "El Cuchu: he won a place in Bilardo's back three and started all the way through to the final."
+      }
+    },
+    {
+      "name": "José Luis Brown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Tata: the sweeper who opened the scoring in the final and played the rest of the match with a dislocated shoulder, refusing to come off."
+      }
+    },
+    {
+      "name": "Oscar Ruggeri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "El Cabezón: a pillar of the champion defence at 24, he would become Argentina's emblematic centre-back for a decade."
+      }
+    },
+    {
+      "name": "Daniel Passarella",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": "The captain of '78 travelled to Mexico, but enterocolitis ruled him out of the World Cup without playing a single minute — and the armband passed to Maradona."
+      }
+    },
+    {
+      "name": "Oscar Garré",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Ferro's left-back, a starter in the group stage of the second-title campaign."
+      }
+    },
+    {
+      "name": "Julio Olarticoechea",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "El Vasco: the left wing-back of the knockout rounds, he headed an English goal off the line and played the whole final."
+      }
+    },
+    {
+      "name": "Sergio Batista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "El Checho, the bearded defensive midfielder from Argentinos Juniors, gave the tactical foundation for Maradona to shine."
+      }
+    },
+    {
+      "name": "Ricardo Giusti",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Independiente's defensive midfielder, a starter in every match of the second-title campaign."
+      }
+    },
+    {
+      "name": "Héctor Enrique",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "He provided the pass before the Goal of the Century and immortalised the joke: 'with a pass like the one I gave him, all he had to do was not miss'."
+      }
+    },
+    {
+      "name": "Jorge Burruchaga",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "He received the ball from Maradona and scored the title-winning goal in the 84th minute of the final against Germany."
+      }
+    },
+    {
+      "name": "Diego Maradona",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 98,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The greatest individual performance in World Cup history: 5 goals, 5 assists, the Hand of God and the Goal of the Century — the Ballon d'Or of the era was restricted to Europeans, but the world knew who was the best."
+      }
+    },
+    {
+      "name": "Ricardo Bochini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Maradona's ultimate idol came on in the semi-final and heard the number 10 tell him: 'Maestro, we were waiting for you'."
+      }
+    },
+    {
+      "name": "Claudio Borghi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "El Bichi, tipped as the 'new Maradona', played in the group stage of the second-title run."
+      }
+    },
+    {
+      "name": "Carlos Tapia",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "He came on against England and nearly extended the lead, hitting the English post."
+      }
+    },
+    {
+      "name": "Marcelo Trobbiani",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "He played only the closing minutes of the final and his single touch was a backheel — the shortest and most stylish cameo of any final."
+      }
+    },
+    {
+      "name": "Jorge Valdano",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "4 goals in the campaign, including the second in the final — the intellectual of the champion attack at the Azteca."
+      }
+    },
+    {
+      "name": "Pedro Pasculli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He scored the winning goal against Uruguay in the round of 16 and yet lost his place to a tactical decision by Bilardo."
+      }
+    },
+    {
+      "name": "Sergio Almirón",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Newell's forward, a world champion without setting foot on the pitch."
+      }
+    }
+  ]
+}

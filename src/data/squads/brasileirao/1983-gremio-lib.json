@@ -1,0 +1,282 @@
+{
+  "id": "1983-gremio-lib",
+  "year": 1983,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Libertadores 1983",
+    "en": "Libertadores 1983",
+    "es": "Libertadores 1983"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeira Libertadores do Grêmio, com Valdir Espinosa no comando: empate com o Peñarol em Montevidéu e vitória por 2 a 1 no Olímpico, prelúdio do título mundial sobre o Hamburgo.",
+    "en": "Grêmio's first Libertadores, with Valdir Espinosa in charge: a draw with Peñarol in Montevideo and a 2-1 win at the Olímpico, a prelude to the world title over Hamburg.",
+    "es": "Primera Libertadores del Grêmio, con Valdir Espinosa al mando: empate con el Peñarol en Montevideo y victoria por 2 a 1 en el Olímpico, preludio del título mundial sobre el Hamburgo."
+  },
+  "players": [
+    {
+      "name": "Mazarópi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Segurança da campanha continental e do Mundial de Tóquio"
+      }
+    },
+    {
+      "name": "Beto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Baidek",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "De León",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Capitão caudilho, ergueu a taça da primeira Libertadores gremista"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo César Magalhães",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bonamigo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Artilheiro do time na campanha continental com 6 gols"
+      }
+    },
+    {
+      "name": "Tita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Reforço vindo do Flamengo, cérebro do meio-campo campeão da América"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Meses depois faria os dois gols do título mundial sobre o Hamburgo em Tóquio"
+      }
+    },
+    {
+      "name": "Tarciso",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Ídolo de uma década, campeão brasileiro e da América pelo Grêmio"
+      }
+    },
+    {
+      "name": "Caio",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Saiu do banco nas duas finais contra o Peñarol"
+      }
+    },
+    {
+      "name": "Paulo César Caju",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Campeão do mundo em 1970, no fim da carreira"
+      }
+    },
+    {
+      "name": "Claudinho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Newmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Titular do Brasileirão de 1981, rodava com a zaga campeã da América"
+      }
+    },
+    {
+      "name": "Silmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ademir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mário Sérgio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Reforço de personalidade em 1983, campeão do mundo em Tóquio meses depois"
+      }
+    },
+    {
+      "name": "Tonho Gil",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giba",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lambari",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "id": "1985-bangu-vice",
+  "year": 1985,
+  "club": "Bangu",
+  "shortName": "BAN",
+  "title": {
+    "pt": "Vice do Brasileirão 1985",
+    "en": "Brasileirão 1985 runners-up",
+    "es": "Subcampeón del Brasileirão 1985"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Dono da melhor campanha de 85, o Bangu de Moisés levou a decisão contra o Coritiba para os pênaltis num Maracanã com mais de 91 mil pagantes, mas Ado chutou por cima e o título escapou.",
+    "en": "Owners of the best campaign of 1985, Moisés's Bangu took the final against Coritiba to penalties at a Maracanã with more than 91,000 paying fans, but Ado shot over the bar and the title slipped away.",
+    "es": "Dueño de la mejor campaña del 85, el Bangu de Moisés llevó la final contra el Coritiba a los penales en un Maracaná con más de 91 mil espectadores, pero Ado disparó por encima y el título se escapó."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "destaque na campanha histórica, inclusive na vitória sobre o Inter em Porto Alegre"
+      }
+    },
+    {
+      "name": "Jair Neves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro suplente do grupo vice-campeão de 85"
+      }
+    },
+    {
+      "name": "Márcio Nunes",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular na final do Maracanã"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de confiança do time de Moisés"
+      }
+    },
+    {
+      "name": "Oliveira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da campanha do vice de 85"
+      }
+    },
+    {
+      "name": "Baby",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo do time alvirrubro na decisão"
+      }
+    },
+    {
+      "name": "Israel",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cão de guarda do meio-campo banguense"
+      }
+    },
+    {
+      "name": "Mário Marques",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de 1982 a 1986 em Moça Bonita, titular na final"
+      }
+    },
+    {
+      "name": "Gílson",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão contra o Coritiba no lugar de Lulinha"
+      }
+    },
+    {
+      "name": "Lulinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia do gol de empate banguense na final de 85"
+      }
+    },
+    {
+      "name": "Arturzinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação que era ídolo em Moça Bonita desde 1982"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-ponta da Seleção em seu auge técnico, o craque do vice de 85"
+      }
+    },
+    {
+      "name": "Ado",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "principal ameaça ao Coritiba, carregou a vida inteira o pênalti perdido na decisão"
+      }
+    },
+    {
+      "name": "João Cláudio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante titular na final do Maracanã"
+      }
+    },
+    {
+      "name": "Pingo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão no lugar de João Cláudio"
+      }
+    },
+    {
+      "name": "Cláudio Adão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante rodado contratado em 84, gols importantes na era de ouro do Bangu"
+      }
+    },
+    {
+      "name": "Luisão",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do grupo maravilhoso do vice de 85"
+      }
+    },
+    {
+      "name": "Carlos Kaiser",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o maior 171 do futebol: assinava contratos sem nunca entrar em campo de verdade"
+      }
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "id": "copaamerica-1993-argentina",
+  "year": 1993,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1993",
+    "en": "1993 Copa América champions",
+    "es": "Campeón de la Copa América de 1993"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1993.",
+    "en": "This team won the 1993 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1993."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Sergio Goycochea",
+      "no": "1",
+      "club": "Olimpia Asunción",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Vázquez",
+      "no": "2",
+      "club": "Universidad Católica",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Altamirano",
+      "no": "3",
+      "club": "River Plate",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Basualdo",
+      "no": "4",
+      "club": "River Plate",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Redondo",
+      "no": "5",
+      "club": "Tenerife",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Ruggeri",
+      "no": "6",
+      "club": "América",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Medina Bello",
+      "no": "7",
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Franco",
+      "no": "8",
+      "club": "Real Zaragoza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jose Basualdo",
+      "no": "23",
+      "club": "Velez Sarsfield",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Batistuta",
+      "no": "9",
+      "club": "Fiorentina",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Simeone",
+      "no": "10",
+      "club": "Sevilla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Néstor Gorosito",
+      "no": "11",
+      "club": "San Lorenzo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Islas",
+      "no": "12",
+      "club": "Independiente",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Cáceres",
+      "no": "13",
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Néstor Craviotto",
+      "no": "14",
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Borelli",
+      "no": "15",
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudio García",
+      "no": "16",
+      "club": "Racing Club",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustavo Zapata",
+      "no": "17",
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Acosta",
+      "no": "18",
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Alberto Zamora",
+      "no": "19",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Rodríguez",
+      "no": "20",
+      "club": "Atalanta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Norberto Scoponi",
+      "no": "21",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Mancuso",
+      "no": "22",
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "2010-cruzeiro-vice",
+  "year": 2010,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Vice do Brasileirão 2010",
+    "en": "Brasileirão 2010 runners-up",
+    "es": "Subcampeón del Brasileirão 2010"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Cruzeiro de Fábio e Montillo fez longa perseguição na reta final, venceu na última rodada e ainda assim viu o Fluminense confirmar o título com apenas dois pontos de vantagem.",
+    "en": "Fábio and Montillo's Cruzeiro mounted a long chase in the final stretch, won on the last round, and still watched Fluminense clinch the title by just two points.",
+    "es": "El Cruzeiro de Fábio y Montillo hizo una larga persecución en la recta final, ganó en la última fecha y aun así vio al Fluminense confirmar el título con apenas dos puntos de ventaja."
+  },
+  "players": [
+    {
+      "name": "Fábio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Pênaltis defendidos e liderança eterna no gol celeste"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem reserva que depois seria titular por anos na Toca"
+      }
+    },
+    {
+      "name": "Jonathan",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Lateral-avião do vice, vendido em seguida ao futebol europeu"
+      }
+    },
+    {
+      "name": "Marquinhos Paraná",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Polivalência e entrega no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Gil",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro de regularidade na campanha de 69 pontos"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Defensor de confiança na briga com o Fluminense"
+      }
+    },
+    {
+      "name": "Leonardo Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Firmeza celeste antes de virar herói do rival Galo"
+      }
+    },
+    {
+      "name": "Thiago Heleno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem de reposição na zaga vice-campeã"
+      }
+    },
+    {
+      "name": "Diego Renan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dono da lateral esquerda na campanha de 2010"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Revezou na faixa esquerda do time de Cuca"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Primeiro volante e futuro multicampeão pelo clube"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Chegada surpresa e gols de fora da área na campanha"
+      }
+    },
+    {
+      "name": "Elicarlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Marcação de rodízio no meio-campo celeste"
+      }
+    },
+    {
+      "name": "Montillo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Mago argentino que chegou no meio do ano e quase virou o campeonato"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Armador experiente da arrancada rumo ao vice"
+      }
+    },
+    {
+      "name": "Gilberto",
+      "pos": [
+        "MEI",
+        "PE",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Coringa de três posições no time de Cuca"
+      }
+    },
+    {
+      "name": "Thiago Ribeiro",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Velocidade e gols na dupla com Kléber"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "O Gladiador: artilheiro da campanha antes da venda ao Palmeiras"
+      }
+    },
+    {
+      "name": "Wellington Paulista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Faro de área no rodízio ofensivo celeste"
+      }
+    },
+    {
+      "name": "Wallyson",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Velocista que saía do banco na campanha do vice"
+      }
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "2019-napoli",
+  "year": 2019,
+  "club": "Napoli",
+  "shortName": "NAP",
+  "title": {
+    "pt": "Vice da Serie A 2019",
+    "en": "Serie A 2019 runners-up",
+    "es": "Subcampeón de la Serie A 2019"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#12a0d7",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Carlo Ancelotti substituiu Maurizio Sarri depois de três temporadas e levou o Napoli ao segundo lugar com 79 pontos, 11 atrás de uma Juventus que venceu os dois confrontos diretos na liga. Arkadiusz Milik foi o artilheiro com 17 gols no campeonato. Na Europa, o time bateu o Liverpool por 1 a 0 com gol de Lorenzo Insigne aos 90 minutos, mas caiu na fase de grupos da Champions e depois para o Arsenal nas quartas da Liga Europa.",
+    "en": "Carlo Ancelotti replaced Maurizio Sarri after three seasons and took Napoli to second place with 79 points, 11 behind a Juventus side that won both league meetings. Arkadiusz Milik was the top scorer with 17 league goals. In Europe, Napoli beat Liverpool 1-0 with a 90th-minute goal from Lorenzo Insigne but went out in the Champions League group stage, and then lost to Arsenal in the Europa League quarter-finals.",
+    "es": "Carlo Ancelotti reemplazó a Maurizio Sarri después de tres temporadas y llevó al Napoli al segundo puesto con 79 puntos, 11 menos que una Juventus que ganó los dos cruces de la liga. Arkadiusz Milik fue el goleador con 17 goles en el campeonato. En Europa, le ganó 1 a 0 al Liverpool con gol de Lorenzo Insigne a los 90 minutos, pero quedó fuera en la fase de grupos de la Champions y luego cayó ante el Arsenal en cuartos de la Europa League."
+  },
+  "players": [
+    {
+      "name": "Alex Meret",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Ospina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Orestis Karnezis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kévin Malcuit",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mário Rui",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastiano Luperto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nikola Maksimović",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vlad Chiricheș",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Elseid Hysaj",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kalidou Koulibaly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Faouzi Ghoulam",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Raúl Albiol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Ruiz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Piotr Zieliński",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amadou Diawara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Callejón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simone Verdi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adam Ounas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dries Mertens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lorenzo Insigne",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amin Younes",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Arkadiusz Milik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marek Hamšík",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marko Rog",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

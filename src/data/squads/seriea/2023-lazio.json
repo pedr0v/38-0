@@ -1,0 +1,264 @@
+{
+  "id": "2023-lazio",
+  "year": 2023,
+  "club": "Lazio",
+  "shortName": "LAZ",
+  "title": {
+    "pt": "Vice da Serie A 2023",
+    "en": "Serie A 2023 runners-up",
+    "es": "Subcampeón de la Serie A 2023"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#87ceeb",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "A Lazio de Maurizio Sarri terminou em segundo lugar com 74 pontos, 16 atrás do Napoli, e sofreu só 30 gols em 38 jogos. Ganhou os dois clássicos contra a Roma por 1 a 0, com gols de Felipe Anderson em novembro de 2022 e de Mattia Zaccagni em março de 2023, e ainda bateu o futuro campeão fora de casa por 1 a 0, gol de Matías Vecino. Ciro Immobile foi o artilheiro do time na liga com 12 gols.",
+    "en": "Maurizio Sarri's Lazio finished second on 74 points, 16 behind Napoli, with only 30 goals conceded in 38 matches. They won both derbies against Roma 1-0, with goals from Felipe Anderson in November 2022 and Mattia Zaccagni in March 2023, and beat the eventual champions 1-0 away with a goal from Matías Vecino. Ciro Immobile was the team's top scorer in the league with 12 goals.",
+    "es": "La Lazio de Maurizio Sarri terminó segunda con 74 puntos, 16 menos que el Napoli, y recibió apenas 30 goles en 38 partidos. Ganó los dos clásicos ante la Roma por 1 a 0, con goles de Felipe Anderson en noviembre de 2022 y de Mattia Zaccagni en marzo de 2023, y además venció al futuro campeón como visitante por 1 a 0, con gol de Matías Vecino. Ciro Immobile fue el goleador del equipo en la liga con 12 goles."
+  },
+  "players": [
+    {
+      "name": "Luís Maximiano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luca Pellegrini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patric",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matías Vecino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcos Antônio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Felipe Anderson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Alberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matteo Cancellieri",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alessio Romagnoli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolò Casale",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ciro Immobile",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luka Romero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mattia Zaccagni",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergej Milinković-Savić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elseid Hysaj",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ștefan Radu",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Lazzari",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danilo Cataldi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mario Gila",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Bertini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adam Marušić",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Toma Bašić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ivan Provedel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

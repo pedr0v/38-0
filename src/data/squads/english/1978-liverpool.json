@@ -1,0 +1,332 @@
+{
+  "id": "1978-liverpool",
+  "year": 1978,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Campeão da European Cup 1978",
+    "en": "European Cup winners 1978",
+    "es": "Campeón de la European Cup 1978"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool reteve a European Cup em 1978, com a delicada finalização de Kenny Dalglish vencendo o Club Brugge por 1 a 0 em Wembley, mesmo terminando como vice-campeão da liga atrás do Forest.",
+    "en": "Liverpool retained the European Cup in 1978, Kenny Dalglish's delicate finish beating Club Brugge 1-0 at Wembley, even as they finished league runners-up to Forest.",
+    "es": "El Liverpool retuvo la European Cup en 1978, con la delicada definición de Kenny Dalglish venciendo al Club Brugge por 1 a 0 en Wembley, aun terminando como subcampeón de la liga detrás del Forest."
+  },
+  "players": [
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "outstanding England goalkeeper and the bedrock of Liverpool's defence"
+      }
+    },
+    {
+      "name": "Steve Ogrizovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "towering young reserve goalkeeper understudying Clemence"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "reliable, penalty-taking right-back and the club's most-decorated player"
+      }
+    },
+    {
+      "name": "Emlyn Hughes",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Crazy Horse', the inspirational England captain who lifted the cup"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy, slim centre-half and a future club captain"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant, ball-playing Scottish centre-half emerging into the side"
+      }
+    },
+    {
+      "name": "Joey Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "wholehearted Welsh full-back and cult hero"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'the Anfield Iron', the veteran whose goal won the previous final"
+      }
+    },
+    {
+      "name": "Terry McDermott",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "late-running midfielder with a flair for spectacular goals"
+      }
+    },
+    {
+      "name": "Graeme Souness",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ferociously talented Scottish midfield general who set up the winning goal"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ex-Arsenal striker brilliantly reinvented as a left-sided midfielder"
+      }
+    },
+    {
+      "name": "Jimmy Case",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough local midfielder with a ferocious long-range shot"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless, ever-loyal veteran and the club's record appearance holder"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the masterful 'King', whose delicate chip won the European Cup final"
+      }
+    },
+    {
+      "name": "Steve Heighway",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "pacy Irish winger who teed up Dalglish for the winner"
+      }
+    },
+    {
+      "name": "David Fairclough",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Supersub', whose late goals from the bench became legendary"
+      }
+    },
+    {
+      "name": "David Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England striker offering pace and goals"
+      }
+    },
+    {
+      "name": "Colin Irwin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender coming through the ranks"
+      }
+    },
+    {
+      "name": "Alan Kennedy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back signed late in the season for the future"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young local midfielder breaking through into the squad"
+      }
+    }
+  ]
+}

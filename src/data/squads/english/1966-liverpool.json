@@ -1,0 +1,367 @@
+{
+  "id": "1966-liverpool",
+  "year": 1966,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "First Division 1966",
+    "en": "First Division 1966",
+    "es": "First Division 1966"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Shankly disparou rumo ao segundo título em três anos usando pouco mais de quatorze jogadores, e depois perdeu por pouco a final da Recopa Europeia para o Borussia Dortmund.",
+    "en": "Shankly's Liverpool romped to a second title in three years using barely fourteen players, then narrowly lost the Cup Winners' Cup final to Borussia Dortmund.",
+    "es": "El Liverpool de Shankly se lanzó hacia el segundo título en tres años usando apenas catorce jugadores, y luego perdió por poco la final de la Recopa de Europa ante el Borussia Dortmund."
+  },
+  "players": [
+    {
+      "name": "Tommy Lawrence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Flying Pig', an ever-present sweeper-keeper for the champions"
+      }
+    },
+    {
+      "name": "Chris Lawler",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Silent Knight', an attacking right-back who chipped in with vital goals"
+      }
+    },
+    {
+      "name": "Gerry Byrne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tough, dependable England full-back of the title side"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the 'Anfield Iron', a fearsome and increasingly influential defender"
+      }
+    },
+    {
+      "name": "Ron Yeats",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the colossal Scottish captain Shankly called his 'Rolls-Royce'"
+      }
+    },
+    {
+      "name": "Willie Stevenson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant Scottish wing-half bringing composure to the midfield"
+      }
+    },
+    {
+      "name": "Geoff Strong",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile signing who covered midfield and defence and weighed in with goals"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless one-club legend and Liverpool's record appearance maker"
+      }
+    },
+    {
+      "name": "Roger Hunt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "'Sir Roger', the club's record league scorer and a 1966 World Cup winner with England"
+      }
+    },
+    {
+      "name": "Ian St John",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the influential Scottish forward adored on the Kop"
+      }
+    },
+    {
+      "name": "Peter Thompson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dazzling England left winger and one of the era's finest dribblers"
+      }
+    },
+    {
+      "name": "Gordon Milne",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "neat, hard-running England wing-half of the title side"
+      }
+    },
+    {
+      "name": "Bobby Graham",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Scottish forward providing attacking depth"
+      }
+    },
+    {
+      "name": "Phil Chisnall",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward and the last direct transfer from Manchester United to Liverpool"
+      }
+    },
+    {
+      "name": "Gordon Wallace",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward on the fringes of the title-winning squad"
+      }
+    },
+    {
+      "name": "Tommy Lowry",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender covering the half-back line"
+      }
+    },
+    {
+      "name": "Ronnie Moran",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran full-back and future Boot Room stalwart"
+      }
+    },
+    {
+      "name": "Alf Arrowsmith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "striker whose career was disrupted by serious injury"
+      }
+    },
+    {
+      "name": "Jim Furnell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper at Anfield"
+      }
+    },
+    {
+      "name": "Bobby Thomson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Stuart Mason",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve centre-half on the books at Anfield"
+      }
+    },
+    {
+      "name": "Ian Ross",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative young utility player coming through the ranks"
+      }
+    }
+  ]
+}

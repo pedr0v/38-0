@@ -1,0 +1,214 @@
+{
+  "id": "1962-penarol-lib",
+  "year": 1962,
+  "club": "Peñarol",
+  "shortName": "PEN",
+  "title": {
+    "pt": "Vice da Libertadores 1962",
+    "en": "Libertadores 1962 runners-up",
+    "es": "Subcampeón de la Libertadores 1962"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FFD700",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Atual bicampeão, o Peñarol de Béla Guttmann entrou direto na semifinal e passou pelo Nacional no saldo de gols, depois de empatar o jogo de desempate. Na final contra o Santos, perdeu por 2 a 1 no Centenario e venceu por 3 a 2 na Vila Belmiro, com dois gols de Spencer e um de Sasía, num jogo em que só 51 minutos valeram. No desempate em Buenos Aires, Pelé marcou duas vezes e o Santos fez 3 a 0.",
+    "en": "Two-time defending champions Peñarol, coached by Béla Guttmann, entered at the semi-final stage and edged Nacional on goal difference after a drawn play-off. Against Santos they lost 2-1 at the Centenario, then won 3-2 at Vila Belmiro with two goals from Spencer and one from Sasía, in a match where only 51 minutes counted. In the play-off in Buenos Aires, Pelé scored twice in a 3-0 Santos win.",
+    "es": "Bicampeón vigente, el Peñarol de Béla Guttmann entró directo en semifinales y superó a Nacional por diferencia de goles tras empatar el desempate. En la final ante Santos perdió 2 a 1 en el Centenario y ganó 3 a 2 en Vila Belmiro, con dos goles de Spencer y uno de Sasía, en un partido del que solo valieron 51 minutos. En el desempate de Buenos Aires, Pelé marcó dos veces y Santos ganó 3 a 0."
+  },
+  "players": [
+    {
+      "name": "Luis Maidana",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Lezcano",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Núber Cano",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Edgardo González",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Roberto Matosas",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Omar Caetano",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Néstor Gonçalves",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Fernández",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Joya",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José Sasía",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ángel Rubén Cabrera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alberto Spencer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

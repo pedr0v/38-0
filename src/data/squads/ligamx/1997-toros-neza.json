@@ -1,0 +1,262 @@
+{
+  "id": "1997-toros-neza",
+  "year": 1997,
+  "club": "Toros Neza",
+  "shortName": "NEZ",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Verano 1997",
+    "en": "Mexican Primera División Verano 1997 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Verano 1997"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#d0021b",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Toros Neza de Enrique Meza foi o terceiro do Verano 1997, com 30 pontos, eliminou Pumas UNAM e Necaxa, ambos por 4 a 3 no agregado, e chegou à final contra o Guadalajara. A ida, no Estádio Neza 86, terminou 1 a 1 em 29 de maio de 1997, com gol de Carlos Briseño. Três dias depois, no Estádio Jalisco, o Guadalajara venceu por 6 a 1, com quatro gols de Gustavo Nápoles no segundo tempo. O time também foi finalista da Copa México.",
+    "en": "Enrique Meza's Toros Neza finished third in the Verano 1997 with 30 points, beat Pumas UNAM and Necaxa, both 4-3 on aggregate, and reached the final against Guadalajara. The first leg at the Estadio Neza 86 ended 1-1 on 29 May 1997, with Carlos Briseño equalising. Three days later at the Estadio Jalisco, Guadalajara won 6-1 with four second-half goals from Gustavo Nápoles. Toros Neza were also runners-up in the Copa México.",
+    "es": "El Toros Neza de Enrique Meza fue tercero en el Verano 1997, con 30 puntos, eliminó a Pumas UNAM y a Necaxa, ambos por 4 a 3 en el global, y llegó a la final contra Guadalajara. La ida, en el Estadio Neza 86, terminó 1 a 1 el 29 de mayo de 1997, con gol de Carlos Briseño. Tres días después, en el Estadio Jalisco, Guadalajara ganó 6 a 1 con cuatro goles de Gustavo Nápoles en el segundo tiempo. El equipo también fue finalista de la Copa México."
+  },
+  "players": [
+    {
+      "name": "Pablo Larios",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Gutiérrez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Humberto González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Osorio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Herrera",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Humberto Romero",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús López",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Briseño",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Genaro Torres",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Lussenhoff",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Murillo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillermo Vázquez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Ruiz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Virchis",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Reinoso Jr.",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Saavedra",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Mohamed",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramiro Romero",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nildeson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Germán Arangio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Vega",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos García",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

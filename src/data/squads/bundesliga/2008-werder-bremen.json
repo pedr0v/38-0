@@ -1,0 +1,314 @@
+{
+  "id": "2008-werder-bremen",
+  "year": 2008,
+  "club": "Werder Bremen",
+  "shortName": "SVW",
+  "title": {
+    "pt": "Vice da Bundesliga 2008",
+    "en": "Bundesliga 2008 runners-up",
+    "es": "Subcampeón de la Bundesliga 2008"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#1d9053",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada sem Miroslav Klose, o Werder de Thomas Schaaf fez 75 gols, o melhor ataque da liga, e chegou à pausa de inverno empatado em pontos com o Bayern. Perdeu terreno no início do returno, mas uma reta final forte garantiu o segundo lugar, com 66 pontos, dez atrás do campeão. Markus Rosenberg fez 14 gols e Diego, 13. Na Europa, o time caiu na fase de grupos da Champions e nas oitavas da Copa da UEFA.",
+    "en": "In their first season without Miroslav Klose, Thomas Schaaf's Werder Bremen scored 75 goals, the most in the league, and were level on points with Bayern at the winter break. They lost ground early in the second half of the season, but a strong finish secured second place on 66 points, ten behind the champions. Markus Rosenberg scored 14 goals and Diego 13. In Europe they went out in the Champions League group stage and the UEFA Cup round of 16.",
+    "es": "En su primera temporada sin Miroslav Klose, el Werder de Thomas Schaaf marcó 75 goles, el mejor ataque de la liga, y llegó a la pausa invernal igualado en puntos con el Bayern. Perdió terreno al inicio de la segunda vuelta, pero un buen cierre le dio el segundo lugar con 66 puntos, diez menos que el campeón. Markus Rosenberg marcó 14 goles y Diego, 13. En Europa cayó en la fase de grupos de la Champions y en octavos de la Copa de la UEFA."
+  },
+  "players": [
+    {
+      "name": "Tim Wiese",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastian Boenisch",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Petri Pasanen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Naldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Frank Baumann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jurica Vranješ",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Clemens Fritz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Markus Rosenberg",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mesut Özil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Duško Tošić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aaron Hunt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Patrick Owomoyela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ivan Klasnić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Boubacar Sanogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Jensen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Torsten Frings",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Almeida",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tim Borowski",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peter Niemeyer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kevin Schindler",
+      "pos": [
+        "PD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Per Mertesacker",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Vander",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martin Harnik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Max Kruse",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leon Andreasen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Schulz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Mosquera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

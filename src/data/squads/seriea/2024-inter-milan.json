@@ -1,0 +1,276 @@
+{
+  "id": "2024-inter-milan",
+  "year": 2024,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Serie A 2024",
+    "en": "Serie A 2024",
+    "es": "Serie A 2024"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O 20º título italiano, o que rendeu à Inter a segunda estrela acima do escudo, foi confirmado no dérbi: 2 a 1 sobre o Milan em 22 de abril de 2024, com cinco rodadas de antecedência. O time de Simone Inzaghi fechou com 94 pontos, 19 à frente do rival, com 89 gols marcados e 22 sofridos. Lautaro Martínez foi o artilheiro do campeonato com 24 gols e fez o gol da vitória sobre o Napoli na final da Supercopa da Itália, em janeiro de 2024.",
+    "en": "The 20th league title, the one that earned Inter a second star above the badge, was sealed in the derby: a 2-1 win over AC Milan on 22 April 2024, with five matches still to play. Simone Inzaghi's team finished on 94 points, 19 clear of their rivals, with 89 goals scored and 22 conceded. Lautaro Martínez was the league's top scorer with 24 goals and scored the winner against Napoli in the Supercoppa Italiana final in January 2024.",
+    "es": "El 20.º título de liga, el que le dio al Inter la segunda estrella sobre el escudo, se aseguró en el derbi: 2 a 1 ante el Milan el 22 de abril de 2024, con cinco fechas por jugar. El equipo de Simone Inzaghi terminó con 94 puntos, 19 más que su rival, con 89 goles a favor y 22 en contra. Lautaro Martínez fue el goleador del campeonato con 24 goles y marcó el gol del triunfo sobre el Napoli en la final de la Supercopa de Italia, en enero de 2024."
+  },
+  "players": [
+    {
+      "name": "Yann Sommer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raffaele Di Gennaro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emil Audero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefan de Vrij",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francesco Acerbi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benjamin Pavard",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yann Aurel Bisseck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Federico Dimarco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matteo Darmian",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Denzel Dumfries",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefano Sensi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Cuadrado",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Davy Klaassen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Davide Frattesi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tajon Buchanan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hakan Çalhanoğlu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kristjan Asllani",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Henrikh Mkhitaryan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolò Barella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Augusto",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marko Arnautović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcus Thuram",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

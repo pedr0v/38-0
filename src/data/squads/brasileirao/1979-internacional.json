@@ -1,0 +1,290 @@
+{
+  "id": "1979-internacional",
+  "year": 1979,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Brasileirão 1979",
+    "en": "Brasileirão 1979",
+    "es": "Brasileirão 1979"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Único campeão brasileiro invicto da história: 16 vitórias e 7 empates sob o comando de Ênio Andrade, com Falcão regendo o time e a final vencida sobre o Vasco no Maracanã e no Beira-Rio.",
+    "en": "The only unbeaten Brazilian champion in history: 16 wins and 7 draws under Ênio Andrade, with Falcão orchestrating the team and the final won over Vasco at the Maracanã and the Beira-Rio.",
+    "es": "Único campeón brasileño invicto de la historia: 16 victorias y 7 empates bajo el mando de Ênio Andrade, con Falcão dirigiendo al equipo y la final ganada sobre el Vasco en el Maracanã y en el Beira-Rio."
+  },
+  "players": [
+    {
+      "name": "Benítez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Goleiro seguro da campanha invicta"
+      }
+    },
+    {
+      "name": "Gasperin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edevaldo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lateral que iria à Copa de 1982"
+      }
+    },
+    {
+      "name": "Mauro Pastor",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Início da carreira de um dos zagueiros mais elegantes do futebol brasileiro"
+      }
+    },
+    {
+      "name": "Cláudio Mineiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Batista",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Volante de Copa do Mundo, pulmão do time invicto"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Marcou na final contra o Vasco no Beira-Rio"
+      }
+    },
+    {
+      "name": "Falcão",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "selecao": "titular",
+        "legado": "Cérebro do tri invicto, melhor do Brasileirão pelo segundo ano seguido antes de reinar na Roma"
+      }
+    },
+    {
+      "name": "Caçapava",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Ídolo colorado dos anos 70, Bola de Prata em 1978"
+      }
+    },
+    {
+      "name": "Valdomiro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Veterano da Seleção de 74 e herói dos títulos de 75 e 76"
+      }
+    },
+    {
+      "name": "Valdir Lima",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mário Sérgio",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Talento e personalidade no lado esquerdo do ataque colorado"
+      }
+    },
+    {
+      "name": "Bira",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chico Spina",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Saiu do banco e marcou os dois gols da final no Maracanã"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Gilmar Rinaldi, jovem da base; estaria no grupo tetracampeão mundial de 1994"
+      }
+    },
+    {
+      "name": "Beretta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veterano remanescente dos títulos de 75 e 76"
+      }
+    },
+    {
+      "name": "Dionísio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hermes",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cléo Hickman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Silvinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudiomiro",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Ídolo colorado do início dos anos 70, no fim de sua trajetória no clube"
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "id": "2018-liverpool",
+  "year": 2018,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "UEFA Champions League 2018",
+    "en": "UEFA Champions League 2018",
+    "es": "UEFA Champions League 2018"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool avançou à final da Champions League em Kiev impulsionado pela recordista temporada de estreia de Mohamed Salah, mas perdeu por 3 a 1 para o Real Madrid após a lesão precoce dele.",
+    "en": "Liverpool stormed to the Champions League final in Kyiv behind Mohamed Salah's record-breaking debut season, only to lose 3-1 to Real Madrid after his early injury.",
+    "es": "El Liverpool avanzó a la final de la Champions League en Kiev impulsado por la récord temporada debut de Mohamed Salah, pero perdió 3-1 ante el Real Madrid tras su lesión temprana."
+  },
+  "players": [
+    {
+      "name": "Loris Karius",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German keeper whose two errors in the final defined a cruel night"
+      }
+    },
+    {
+      "name": "Simon Mignolet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Belgian keeper who deputised through the cup runs"
+      }
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy right-back whose passing range burst onto the European stage"
+      }
+    },
+    {
+      "name": "Joe Gomez",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Athletic young defender covering at right-back and centre-half"
+      }
+    },
+    {
+      "name": "Virgil van Dijk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Record signing in January who instantly transformed the defence"
+      }
+    },
+    {
+      "name": "Dejan Lovren",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Croatian who partnered Van Dijk through the run"
+      }
+    },
+    {
+      "name": "Andrew Robertson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Relentless Scottish left-back whose overlapping defined the flank"
+      }
+    },
+    {
+      "name": "Alberto Moreno",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish full-back displaced by Robertson's rise"
+      }
+    },
+    {
+      "name": "Ragnar Klavan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Estonian defender providing experienced cover at the back"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Driving captain who anchored midfield in the run to Kyiv"
+      }
+    },
+    {
+      "name": "Georginio Wijnaldum",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dutch all-rounder whose calm running tied the midfield together"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran whose assists set a Champions League record that season"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful German midfielder in his final season at the club"
+      }
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful runner whose thunderbolts lit up the European nights"
+      }
+    },
+    {
+      "name": "Naby Keita",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Guinean dynamo whose move was agreed ahead of the following season"
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Record-breaking Egyptian who scored 44 goals and was named PFA Player of the Year"
+      }
+    },
+    {
+      "name": "Sadio Mane",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Explosive Senegalese forward who scored in the Champions League final"
+      }
+    },
+    {
+      "name": "Roberto Firmino",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Selfless Brazilian whose pressing and link play powered the front three"
+      }
+    },
+    {
+      "name": "Adam Lallana",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Creative midfielder hampered by injury through the campaign"
+      }
+    },
+    {
+      "name": "Dominic Solanke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young striker providing depth up front"
+      }
+    },
+    {
+      "name": "Danny Ings",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Forward easing back from serious injury during the season"
+      }
+    },
+    {
+      "name": "Nathaniel Clyne",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "England right-back whose season was wrecked by a back injury"
+      }
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "id": "1997-vasco",
+  "year": 1997,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Brasileirão 1997",
+    "en": "Brasileirão 1997",
+    "es": "Brasileirão 1997"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Tri brasileiro com o ataque mais avassalador da história do campeonato até então: 69 gols, 29 deles de Edmundo, recorde em uma única edição.",
+    "en": "A third Brazilian title with the most overwhelming attack in the competition's history up to then: 69 goals, 29 of them from Edmundo, a record in a single edition.",
+    "es": "Tricampeonato brasileño con el ataque más arrollador de la historia del campeonato hasta entonces: 69 goles, 29 de ellos de Edmundo, récord en una sola edición."
+  },
+  "players": [
+    {
+      "name": "Carlos Germano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paredão vascaíno e presença constante nas convocações"
+      }
+    },
+    {
+      "name": "Márcio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva de Carlos Germano no tri de 97"
+      }
+    },
+    {
+      "name": "Vágner",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de ofício na campanha do tricampeonato"
+      }
+    },
+    {
+      "name": "César Prates",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral versátil do elenco campeão de 97"
+      }
+    },
+    {
+      "name": "Odvan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro revelação que chegou à Seleção pelo tri"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líbero impecável e cérebro da defesa menos vazada"
+      }
+    },
+    {
+      "name": "Válber",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão da América pelo São Paulo, polivalência no tri vascaíno"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral artilheiro de falta, cria de São Januário"
+      }
+    },
+    {
+      "name": "Luisinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equilíbrio e saída de bola no meio-campo do tri"
+      }
+    },
+    {
+      "name": "Nasa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação dura que liberava Juninho para criar"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota refinada nas armações do tricampeonato"
+      }
+    },
+    {
+      "name": "Juninho Pernambucano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro do tri, faltas indefensáveis e futuro maior ídolo moderno do clube"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dribles curtos e ousadia pela direita no tri de 97"
+      }
+    },
+    {
+      "name": "Mauricinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva da campanha do tricampeonato"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "o Animal em estado puro: 29 gols, recorde histórico, e a Bola de Ouro de 97"
+      }
+    },
+    {
+      "name": "Evair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro ideal de Edmundo no ataque recordista"
+      }
+    },
+    {
+      "name": "Donizete",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Pantera chegou para reforçar o ataque do tri"
+      }
+    },
+    {
+      "name": "Luizão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "contratado na reta final, entrou na decisão contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Caetano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do grupo tricampeão"
+      }
+    },
+    {
+      "name": "Pimentel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de reposição na campanha do tri"
+      }
+    },
+    {
+      "name": "Géder",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro de São Januário no grupo de 97"
+      }
+    },
+    {
+      "name": "Fabiano Eller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto da zaga que faria carreira na Colina"
+      }
+    },
+    {
+      "name": "Luiz Cláudio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia da base no elenco da era de ouro vascaína"
+      }
+    },
+    {
+      "name": "Wander",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do elenco campeão"
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "2020-boca-juniors",
+  "year": 2020,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Campeonato Argentino 2020",
+    "en": "Argentine Primera División 2020",
+    "es": "Campeonato Argentino 2020"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003F87",
+    "secondary": "#FFD100"
+  },
+  "curiosity": {
+    "pt": "O Boca entrou na última rodada do campeonato de 2019–20 um ponto atrás do River e virou a tabela em 7 de março de 2020: Carlos Tevez fez o gol do 1 a 0 sobre o Gimnasia, o River empatou em Tucumán e o título ficou com o Boca por 48 a 47. Miguel Ángel Russo tinha assumido no fim de dezembro no lugar de Gustavo Alfaro, e o time ganhou os seis últimos jogos. Sofreu só oito gols em 23 rodadas, e Tevez marcou nove.",
+    "en": "Boca went into the last round of the 2019–20 league a point behind River Plate and overturned it on 7 March 2020: Carlos Tevez scored in a 1-0 win over Gimnasia, River drew in Tucumán and the title was Boca's by 48 points to 47. Miguel Ángel Russo had replaced Gustavo Alfaro at the end of December, and the team won its last six matches. Boca conceded just eight goals in 23 rounds, and Tevez scored nine.",
+    "es": "Boca llegó a la última fecha del campeonato 2019–20 un punto por debajo de River y dio vuelta la tabla el 7 de marzo de 2020: Carlos Tevez hizo el gol del 1 a 0 sobre Gimnasia, River empató en Tucumán y el título quedó para Boca por 48 a 47. Miguel Ángel Russo había asumido a fines de diciembre en lugar de Gustavo Alfaro, y el equipo ganó los últimos seis partidos. Recibió apenas ocho goles en 23 fechas, y Tevez marcó nueve."
+  },
+  "players": [
+    {
+      "name": "Esteban Andrada",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcos Díaz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emmanuel Mas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julio Buffarini",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Zambrano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Frank Fabra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lisandro López",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Izquierdoz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gastón Ávila",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillermo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eduardo Salvio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Capaldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorman Campuzano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Iván Marcone",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Almendra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramón Ábila",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauro Zárate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastián Villa",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franco Soldano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Obando",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Júnior Alonso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

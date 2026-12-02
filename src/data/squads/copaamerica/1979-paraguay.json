@@ -1,0 +1,411 @@
+{
+  "id": "copaamerica-1979-paraguay",
+  "year": 1979,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Campeão da Copa América de 1979",
+    "en": "1979 Copa América champions",
+    "es": "Campeón de la Copa América de 1979"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1979.",
+    "en": "This team won the 1979 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1979."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Alcides Báez",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Fernández",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandrino Arce",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristín Cibils",
+      "no": null,
+      "club": "Atlético Tembetary",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Espínola",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerónimo Ovelar",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Paredes",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Ramón Sandoval",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alicio Solalinde",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Flaminio Sosa",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Torales",
+      "no": null,
+      "club": "Sportivo Luqueño",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Manuel Villalba",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo Aquino",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arecio Colmán",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adalberto Escobar",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aldo Florentín",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Kiese",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juvencio Osorio",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mariano Pesoa",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Romerito",
+      "no": null,
+      "club": "Sportivo Luqueño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hugo Talavera",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Ernesto Torres",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tito Vera",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Isabelino Acosta",
+      "no": null,
+      "club": "Sol de América",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Cabañas",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Fleitas",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Evaristo Isasi",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arsenio Meza",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eugenio Morel",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Milcíades Morel",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amado Pérez",
+      "no": null,
+      "club": "Sol de América",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Villalba",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "id": "2013-man-city",
+  "year": 2013,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Vice da Premier League 2013",
+    "en": "Premier League 2013 runners-up",
+    "es": "Subcampeón de la Premier League 2013"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O City terminou como vice-campeão em 2013, entregando seu título ao United, na última temporada de Roberto Mancini antes de ser demitido apesar de ter chegado à final da FA Cup.",
+    "en": "City finished runners-up in 2013, surrendering their title to United, in Roberto Mancini's final season before he was sacked despite reaching the FA Cup final.",
+    "es": "El City terminó como subcampeón en 2013, cediendo su título al United, en la última temporada de Roberto Mancini antes de ser destituido a pesar de haber llegado a la final de la FA Cup."
+  },
+  "players": [
+    {
+      "name": "Joe Hart",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England goalkeeper and a consistent shot-stopper behind the defence"
+      }
+    },
+    {
+      "name": "Costel Pantilimon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "towering Romanian back-up goalkeeper used in cup ties"
+      }
+    },
+    {
+      "name": "Pablo Zabaleta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fiercely committed Argentine full-back beloved for his warrior spirit"
+      }
+    },
+    {
+      "name": "Micah Richards",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful English defender whose campaign was disrupted by injury"
+      }
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Belgian captain and the undisputed leader at the back"
+      }
+    },
+    {
+      "name": "Matija Nastasic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed young Serbian defender who impressed in his debut season"
+      }
+    },
+    {
+      "name": "Joleon Lescott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "reliable England centre-back providing experienced cover"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Ivorian defender in his final season at the club"
+      }
+    },
+    {
+      "name": "Gael Clichy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced France left-back bringing pace and reliability"
+      }
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Serbian left-back with a fearsome left foot from dead balls"
+      }
+    },
+    {
+      "name": "Yaya Toure",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "imposing Ivorian whose surging runs and goals drove the midfield"
+      }
+    },
+    {
+      "name": "Gareth Barry",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable England midfielder bringing balance to the engine room"
+      }
+    },
+    {
+      "name": "Javi Garcia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish holding midfielder signed to add steel in the middle"
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "sublime Spanish playmaker and the creative heartbeat of the side"
+      }
+    },
+    {
+      "name": "Samir Nasri",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted France playmaker adding flair through the middle and flanks"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England midfielder valued for his energy and reliability"
+      }
+    },
+    {
+      "name": "Jack Rodwell",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English midfielder whose progress was checked by injuries"
+      }
+    },
+    {
+      "name": "Sergio Aguero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "lethal Argentine striker whose movement and finishing terrorised defences"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "relentless Argentine forward combining graft and goals up front"
+      }
+    },
+    {
+      "name": "Edin Dzeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Bosnian striker and a reliable scorer off the bench"
+      }
+    },
+    {
+      "name": "Mario Balotelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "mercurial Italian striker sold in January after another turbulent spell"
+      }
+    },
+    {
+      "name": "Scott Sinclair",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English winger struggling for minutes after his summer move"
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "id": "2002-liverpool",
+  "year": 2002,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice-campeão da Premier League 2002",
+    "en": "Premier League Runner-up 2002",
+    "es": "Subcampeón de la Premier League 2002"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool organizado e de contra-ataque de Gerard Houllier terminou como um forte vice-campeão, sua melhor colocação na liga em mais de uma década.",
+    "en": "Gerard Houllier's organised, counter-attacking Liverpool finished a strong runner-up, their highest league placing in over a decade.",
+    "es": "El Liverpool organizado y de contraataque de Gerard Houllier terminó como un sólido subcampeón, su mejor clasificación en la liga en más de una década."
+  },
+  "players": [
+    {
+      "name": "Jerzy Dudek",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Agile Polish goalkeeper who brought assurance between the posts"
+      }
+    },
+    {
+      "name": "Chris Kirkland",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young English keeper backing up Dudek"
+      }
+    },
+    {
+      "name": "Stephane Henchoz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rugged Swiss centre-back, a cornerstone of a mean defence"
+      }
+    },
+    {
+      "name": "Sami Hyypia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Towering, composed Finnish defender who led the back line superbly"
+      }
+    },
+    {
+      "name": "Jamie Carragher",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile, wholehearted local defender filling several roles"
+      }
+    },
+    {
+      "name": "John Arne Riise",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Norwegian left-back with a thunderbolt of a left foot"
+      }
+    },
+    {
+      "name": "Abel Xavier",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Distinctive Portuguese defender offering cover across the back"
+      }
+    },
+    {
+      "name": "Stephen Wright",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young right-back deputising during the season"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Local hero emerging as a powerful, all-action midfield force"
+      }
+    },
+    {
+      "name": "Dietmar Hamann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Disciplined German anchor who shielded the defence expertly"
+      }
+    },
+    {
+      "name": "Danny Murphy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Creative midfielder with a habit of scoring against United"
+      }
+    },
+    {
+      "name": "Gary McAllister",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran Scottish playmaker whose experience proved priceless"
+      }
+    },
+    {
+      "name": "Vladimir Smicer",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech attacker offering pace and goals from wide areas"
+      }
+    },
+    {
+      "name": "Patrik Berger",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech winger with a fierce shot and an eye for the spectacular"
+      }
+    },
+    {
+      "name": "Nicky Barmby",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile attacker who crossed Stanley Park from Everton"
+      }
+    },
+    {
+      "name": "Michael Owen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Lightning-fast finisher and reigning Ballon d'Or winner, the team's talisman"
+      }
+    },
+    {
+      "name": "Emile Heskey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Powerful England striker whose strength complemented Owen's pace"
+      }
+    },
+    {
+      "name": "Jari Litmanen",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Gifted Finnish playmaker with sublime technique"
+      }
+    },
+    {
+      "name": "Nicolas Anelka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pacy French striker who arrived on loan to bolster the attack"
+      }
+    },
+    {
+      "name": "Igor Biscan",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tall Croatian able to operate in midfield or defence"
+      }
+    },
+    {
+      "name": "Gregory Vignal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young French left-back providing depth on the flank"
+      }
+    },
+    {
+      "name": "Djimi Traore",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Athletic young defender developing in the squad"
+      }
+    }
+  ]
+}

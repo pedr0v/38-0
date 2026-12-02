@@ -1,0 +1,332 @@
+{
+  "id": "1978-ipswich",
+  "year": 1978,
+  "club": "Ipswich Town",
+  "shortName": "IPS",
+  "title": {
+    "pt": "FA Cup 1978",
+    "en": "FA Cup 1978",
+    "es": "FA Cup 1978"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#3A64A3",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Ipswich de Bobby Robson venceu o Arsenal por 1 a 0 na final da FA Cup de 1978, com Roger Osborne marcando o único gol antes de ser substituído, tomado pela emoção e pela exaustão.",
+    "en": "Bobby Robson's Ipswich beat Arsenal 1-0 in the 1978 FA Cup final, Roger Osborne scoring the only goal before being substituted, overcome with emotion and exhaustion.",
+    "es": "El Ipswich de Bobby Robson venció al Arsenal por 1 a 0 en la final de la FA Cup de 1978, con Roger Osborne marcando el único gol antes de ser sustituido, vencido por la emoción y el agotamiento."
+  },
+  "players": [
+    {
+      "name": "Paul Cooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "agile goalkeeper renowned as a specialist penalty-saver"
+      }
+    },
+    {
+      "name": "Laurie Sivell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving, diminutive reserve goalkeeper"
+      }
+    },
+    {
+      "name": "George Burley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "stylish, attacking Scottish right-back and academy graduate"
+      }
+    },
+    {
+      "name": "Mick Mills",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "long-serving England captain and the consummate club professional"
+      }
+    },
+    {
+      "name": "Allan Hunter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding Northern Ireland centre-half and defensive rock"
+      }
+    },
+    {
+      "name": "Kevin Beattie",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful, gifted defender Robson called the best English player he ever saw"
+      }
+    },
+    {
+      "name": "Dale Roberts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable squad defender providing cover"
+      }
+    },
+    {
+      "name": "Brian Talbot",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic England midfielder and tireless box-to-box runner"
+      }
+    },
+    {
+      "name": "John Wark",
+      "pos": [
+        "MEI",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goal-scoring Scottish midfielder with a knack for arriving in the box"
+      }
+    },
+    {
+      "name": "Roger Osborne",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "unsung local midfielder who scored the cup final's only goal"
+      }
+    },
+    {
+      "name": "Clive Woods",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky, direct left-winger who tormented Arsenal at Wembley"
+      }
+    },
+    {
+      "name": "Paul Mariner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "strong, all-round England centre-forward and the focal point of attack"
+      }
+    },
+    {
+      "name": "David Geddis",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward whose run set up the winning goal in the final"
+      }
+    },
+    {
+      "name": "Eric Gates",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever creative forward operating in the hole behind the strikers"
+      }
+    },
+    {
+      "name": "Trevor Whymark",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable striker and aerial threat, sidelined by injury at cup time"
+      }
+    },
+    {
+      "name": "Mick Lambert",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker providing width and squad depth"
+      }
+    },
+    {
+      "name": "Robin Turner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy striker and a popular squad member"
+      }
+    },
+    {
+      "name": "Russell Osman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured young centre-half emerging into the first team"
+      }
+    },
+    {
+      "name": "John Stirk",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back on the books"
+      }
+    },
+    {
+      "name": "Colin Harper",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing experienced cover"
+      }
+    }
+  ]
+}

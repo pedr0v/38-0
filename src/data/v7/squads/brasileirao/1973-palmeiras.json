@@ -1,0 +1,408 @@
+{
+  "id": "1973-palmeiras",
+  "year": 1973,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Brasileirão 1973",
+    "en": "Brasileirão 1973",
+    "es": "Brasileirão 1973"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No bicampeonato de 1973, a Academia confirmou o título no quadrangular final sustentada pela melhor defesa do país e pelo auge do Divino Ademir da Guia.",
+    "en": "In the 1973 back-to-back title, the Academy confirmed the championship in the final group stage, sustained by the country's best defense and the peak of the Divine Ademir da Guia.",
+    "es": "En el bicampeonato de 1973, la Academia confirmó el título en el cuadrangular final sostenida por la mejor defensa del país y por el auge del Divino Ademir da Guia."
+  },
+  "players": [
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro que viria a ser titular da Seleção na Copa de 1974"
+      }
+    },
+    {
+      "name": "Raul Barreto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva imediato de Leão nos dois títulos nacionais"
+      }
+    },
+    {
+      "name": "Eurico",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral-direito titular do bicampeonato da Academia"
+      }
+    },
+    {
+      "name": "Celso",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral reserva versátil do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Luís Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro-craque que seria titular da Seleção na Copa de 1974"
+      }
+    },
+    {
+      "name": "Alfredo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Alfredo Mostarda, sólido na zaga bicampeã e convocado para a Copa de 1974"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro reserva do elenco bicampeão de 1973"
+      }
+    },
+    {
+      "name": "Zeca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral-esquerdo da defesa menos vazada do campeonato"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "capitão veterano, encerrou a carreira como símbolo dos títulos da Academia"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de rodízio no meio-campo bicampeão"
+      }
+    },
+    {
+      "name": "Madurga",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia argentino utilizado ao longo da campanha de 1973"
+      }
+    },
+    {
+      "name": "Ademir da Guia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "o Divino no auge, maestro absoluto do bicampeonato e maior ídolo alviverde"
+      }
+    },
+    {
+      "name": "Leivinha",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "talento puro no ataque, convocado para a Copa de 1974"
+      }
+    },
+    {
+      "name": "Edu Bala",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ponta veloz, titular nas fases decisivas de 1973"
+      }
+    },
+    {
+      "name": "Fedato",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante que apareceu bem na fase final do bicampeonato"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Ronaldo Drummond, reserva de luxo antes de brilhar no Cruzeiro"
+      }
+    },
+    {
+      "name": "César Maluco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "centroavante de área e referência ofensiva do bicampeonato"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ponta-esquerda dos dois títulos nacionais da Academia"
+      }
+    },
+    {
+      "name": "Polaco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro reserva nos dois títulos da Segunda Academia"
+      }
+    },
+    {
+      "name": "Julião",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem defensor do elenco bicampeão brasileiro"
+      }
+    },
+    {
+      "name": "Dé",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano polivalente da defesa alviverde"
+      }
+    },
+    {
+      "name": "Édson Cegonha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "defensor experiente do grupo bicampeão de 1973"
+      }
+    },
+    {
+      "name": "Manfrini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia reserva da Segunda Academia"
+      }
+    },
+    {
+      "name": "Pio",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante reserva do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Moreno",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante do grupo campeão de 1973"
+      }
+    }
+  ]
+}

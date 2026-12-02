@@ -1,0 +1,382 @@
+{
+  "id": "1957-man-united",
+  "year": 1957,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "First Division 1957",
+    "en": "First Division 1957",
+    "es": "First Division 1957"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Os jovens 'Busby Babes' de Matt Busby venceram títulos consecutivos da liga e chegaram à semifinal da Copa dos Campeões Europeus antes que o desastre aéreo de Munique de 1958 ceifasse oito jogadores do time.",
+    "en": "Matt Busby's young 'Busby Babes' won back-to-back league titles and reached the European Cup semi-final before the 1958 Munich air disaster claimed eight of the team.",
+    "es": "Los jóvenes 'Busby Babes' de Matt Busby ganaron títulos de liga consecutivos y llegaron a la semifinal de la Copa de Campeones de Europa antes de que el desastre aéreo de Múnich de 1958 se llevara a ocho jugadores del equipo."
+  },
+  "players": [
+    {
+      "name": "Ray Wood",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England goalkeeper and first-choice keeper of the Busby Babes who survived Munich"
+      }
+    },
+    {
+      "name": "Harry Gregg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Northern Ireland keeper and Munich hero who returned to the burning wreckage to pull survivors clear"
+      }
+    },
+    {
+      "name": "Bill Foulkes",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "iron-willed defender who survived Munich and went on to win the European Cup in 1968"
+      }
+    },
+    {
+      "name": "Roger Byrne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England left-back and inspirational captain of the Busby Babes, lost at Munich at his peak"
+      }
+    },
+    {
+      "name": "Mark Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-half and pipe-smoking heart of the defence, killed at Munich"
+      }
+    },
+    {
+      "name": "Jackie Blanchflower",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland half-back whose career was ended by his Munich injuries"
+      }
+    },
+    {
+      "name": "Duncan Edwards",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "a colossal all-action half-back widely tipped to become the greatest of all, killed at Munich aged 21"
+      }
+    },
+    {
+      "name": "Eddie Colman",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the 'Snake Hips' wing-half whose body swerves dazzled Old Trafford, lost at Munich aged 21"
+      }
+    },
+    {
+      "name": "Tommy Taylor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "England centre-forward and prolific goalscorer, a brilliant header of the ball lost at Munich"
+      }
+    },
+    {
+      "name": "Dennis Viollet",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lithe, lethal forward who survived Munich and remains a United goalscoring legend"
+      }
+    },
+    {
+      "name": "David Pegg",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful England left winger of the Babes, killed at Munich aged 22"
+      }
+    },
+    {
+      "name": "Johnny Berry",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tricky England right winger whose career was ended by his Munich injuries"
+      }
+    },
+    {
+      "name": "Liam Whelan",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "graceful Irish inside-forward and top scorer of the title side, killed at Munich aged 22"
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emerging Babe who survived Munich and became a World Cup winner and Ballon d'Or laureate"
+      }
+    },
+    {
+      "name": "Wilf McGuinness",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young half-back who survived Munich by being out injured and later managed United"
+      }
+    },
+    {
+      "name": "Geoff Bent",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back and back-up to Byrne, killed at Munich aged 25"
+      }
+    },
+    {
+      "name": "Colin Webster",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh forward who deputised across the front line for the Babes"
+      }
+    },
+    {
+      "name": "Billy Whelan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad full-back option in the championship-winning season"
+      }
+    },
+    {
+      "name": "Ian Greaves",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable reserve full-back who deputised in the title run-in"
+      }
+    },
+    {
+      "name": "John Doherty",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward of the Babes whose career was cut short by injury"
+      }
+    },
+    {
+      "name": "Kenny Morgans",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Welsh winger and Munich survivor on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Albert Scanlon",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "speedy left winger and Munich survivor who broke into the side regularly"
+      }
+    },
+    {
+      "name": "Freddie Goodwin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve wing-half who covered the midfield engine room"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "2016-burnley",
+  "year": 2016,
+  "club": "Burnley",
+  "shortName": "BUR",
+  "title": {
+    "pt": "Championship 2016",
+    "en": "Championship 2016",
+    "es": "Championship 2016"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#6A003A",
+    "secondary": "#99D6EA"
+  },
+  "curiosity": {
+    "pt": "O Burnley venceu a Championship 2015-16 e voltou direto à Premier League, perdendo apenas três jogos de liga em toda a temporada.",
+    "en": "Burnley won the 2015-16 Championship and bounced straight back to the Premier League, losing only three league games all season.",
+    "es": "El Burnley ganó la Championship 2015-16 y regresó directamente a la Premier League, perdiendo solo tres partidos de liga en toda la temporada."
+  },
+  "players": [
+    {
+      "name": "Tom Heaton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "captain and goalkeeper who later earned England caps"
+      }
+    },
+    {
+      "name": "Matthew Lowton",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back of the promotion side"
+      }
+    },
+    {
+      "name": "Michael Keane",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back who later joined Everton and England"
+      }
+    },
+    {
+      "name": "Ben Mee",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable centre-back partner at the heart of defence"
+      }
+    },
+    {
+      "name": "Stephen Ward",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced left-back"
+      }
+    },
+    {
+      "name": "Joey Barton",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield leader named in the Championship team of the season"
+      }
+    },
+    {
+      "name": "Dean Marney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative central midfielder"
+      }
+    },
+    {
+      "name": "George Boyd",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working wide man"
+      }
+    },
+    {
+      "name": "Scott Arfield",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic attacking midfielder"
+      }
+    },
+    {
+      "name": "Andre Gray",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "top scorer with 23 league goals in the title campaign"
+      }
+    },
+    {
+      "name": "Sam Vokes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh target man and reliable goal threat"
+      }
+    },
+    {
+      "name": "David Jones",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy passer rotated through midfield"
+      }
+    },
+    {
+      "name": "Paul Robinson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran former England keeper as backup"
+      }
+    },
+    {
+      "name": "Tendayi Darikwa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing cover"
+      }
+    }
+  ]
+}

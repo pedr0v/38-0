@@ -1,0 +1,362 @@
+{
+  "id": "1984-southampton",
+  "year": 1984,
+  "club": "Southampton",
+  "shortName": "SOU",
+  "title": {
+    "pt": "Vice da First Division 1984",
+    "en": "First Division 1984 runners-up",
+    "es": "Subcampeón de la First Division 1984"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#D71920",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Southampton de Lawrie McMenemy viveu sua melhor temporada na liga, terminando como vice-campeão atrás do Liverpool com um time que mesclava talento veterano e um jovem Danny Wallace.",
+    "en": "Lawrie McMenemy's Southampton enjoyed their finest league season, finishing runners-up to Liverpool with a side blending veteran flair and a young Danny Wallace.",
+    "es": "El Southampton de Lawrie McMenemy vivió su mejor temporada en la liga, terminando como subcampeón detrás del Liverpool con un equipo que mezclaba talento veterano y un joven Danny Wallace."
+  },
+  "players": [
+    {
+      "name": "Peter Shilton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England's peerless goalkeeper, the foundation of the runners-up"
+      }
+    },
+    {
+      "name": "Phil Kite",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young reserve keeper behind Shilton"
+      }
+    },
+    {
+      "name": "Mark Dennis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fiery, attacking left-back with a fearsome reputation"
+      }
+    },
+    {
+      "name": "Ivan Golac",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Adventurous Yugoslav right-back who loved to attack"
+      }
+    },
+    {
+      "name": "Mark Wright",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant, ball-playing central defender and future England man"
+      }
+    },
+    {
+      "name": "Reuben Agboola",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile young defender in the back line"
+      }
+    },
+    {
+      "name": "Mark Whitlock",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve centre-back providing depth"
+      }
+    },
+    {
+      "name": "Steve Williams",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured England midfielder running the team's tempo"
+      }
+    },
+    {
+      "name": "Nick Holmes",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Loyal one-club midfielder and tireless worker"
+      }
+    },
+    {
+      "name": "David Armstrong",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Left-sided creator with a sweet shot and ever-present record"
+      }
+    },
+    {
+      "name": "Steve Moran",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Sharp local striker and a regular goalscorer"
+      }
+    },
+    {
+      "name": "Danny Wallace",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy, exciting young winger lighting up the flanks"
+      }
+    },
+    {
+      "name": "Frank Worthington",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Maverick veteran forward full of skill and flair"
+      }
+    },
+    {
+      "name": "Mick Channon",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Beloved club legend back at The Dell for one more spell"
+      }
+    },
+    {
+      "name": "David Puckett",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young forward providing useful goals from the bench"
+      }
+    },
+    {
+      "name": "Steve Baker",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable defender covering the full-back roles"
+      }
+    },
+    {
+      "name": "Andy Townsend",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder before his later rise to prominence"
+      }
+    },
+    {
+      "name": "Keith Cassells",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Squad forward used sparingly"
+      }
+    },
+    {
+      "name": "Gerry Forrest",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Steady right-back signing adding defensive cover"
+      }
+    },
+    {
+      "name": "Malcolm Waldron",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced defender on the books"
+      }
+    },
+    {
+      "name": "George Lawrence",
+      "pos": [
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Speedy winger providing squad depth"
+      }
+    },
+    {
+      "name": "Mark Blake",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young left-sided player in the reserves"
+      }
+    }
+  ]
+}

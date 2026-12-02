@@ -1,0 +1,216 @@
+{
+  "id": "2006-houston-dynamo",
+  "year": 2006,
+  "club": "Houston Dynamo",
+  "shortName": "HOU",
+  "title": {
+    "pt": "MLS 2006",
+    "en": "MLS 2006",
+    "es": "MLS 2006"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#f4911e",
+    "secondary": "#101820"
+  },
+  "curiosity": {
+    "pt": "No primeiro ano em Houston, depois da mudança da franquia que era o San Jose Earthquakes, o Dynamo de Dominic Kinnear foi segundo do Oeste com 46 pontos e levou a MLS Cup em Frisco. Twellman abriu o placar para o New England aos 113 minutos e Brian Ching, o MVP, empatou 71 segundos depois. Na primeira disputa de pênaltis da história da final, Ching converteu a cobrança decisiva, Pat Onstad defendeu a seguinte e o Houston venceu por 4 a 3.",
+    "en": "In their first year in Houston, after the franchise that had been the San Jose Earthquakes relocated, Dominic Kinnear's Dynamo finished second in the West with 46 points and won the MLS Cup in Frisco. Twellman put New England ahead in the 113th minute and MVP Brian Ching equalised 71 seconds later. In the first penalty shootout in the final's history, Ching scored the decisive kick, Pat Onstad saved the next one and Houston won 4-3.",
+    "es": "En su primer año en Houston, tras la mudanza de la franquicia que era el San Jose Earthquakes, el Dynamo de Dominic Kinnear fue segundo del Oeste con 46 puntos y ganó la MLS Cup en Frisco. Twellman adelantó a New England a los 113 minutos y Brian Ching, el MVP, empató 71 segundos después. En la primera tanda de penales de la historia de la final, Ching convirtió el tiro decisivo, Pat Onstad atajó el siguiente y Houston ganó 4 a 3."
+  },
+  "players": [
+    {
+      "name": "Eddie Robinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Goldthwaite",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ryan Cochrane",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kelly Gray",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Wondolowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paul Dalglish",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Mullan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brad Davis",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julian Nash",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Clark",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dwayne De Rosario",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Moreno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Craig Waibel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pat Onstad",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patrick Ianni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stuart Holden",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wade Barrett",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Ching",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrian Serioux",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

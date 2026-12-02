@@ -1,0 +1,362 @@
+{
+  "id": "2019-chelsea",
+  "year": 2019,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "UEFA Europa League 2019",
+    "en": "UEFA Europa League 2019",
+    "es": "UEFA Europa League 2019"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A única temporada de Maurizio Sarri terminou em glória quando o Chelsea goleou o Arsenal por 4 a 1 em Baku para conquistar a Europa League, com Eden Hazard marcando duas vezes em sua despedida dos Blues.",
+    "en": "Maurizio Sarri's only season ended in glory as Chelsea thrashed Arsenal 4-1 in Baku to win the Europa League, with Eden Hazard scoring twice in his Blues farewell.",
+    "es": "La única temporada de Maurizio Sarri terminó en gloria cuando el Chelsea goleó al Arsenal por 4-1 en Bakú para ganar la Europa League, con Eden Hazard marcando dos veces en su despedida de los Blues."
+  },
+  "players": [
+    {
+      "name": "Kepa Arrizabalaga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Record-fee Spanish keeper whose first season mixed promise and drama"
+      }
+    },
+    {
+      "name": "Willy Caballero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran Argentine cup keeper providing experienced backup"
+      }
+    },
+    {
+      "name": "Cesar Azpilicueta",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ever-present captain who barely missed a minute all season"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Flamboyant Brazilian whose passing started attacks from the back"
+      }
+    },
+    {
+      "name": "Antonio Rudiger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive German defender who marshalled the centre"
+      }
+    },
+    {
+      "name": "Andreas Christensen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Dane providing ball-playing cover in defence"
+      }
+    },
+    {
+      "name": "Marcos Alonso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Attacking left-back whose set-piece threat remained a weapon"
+      }
+    },
+    {
+      "name": "Emerson Palmieri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Italian-Brazilian full-back rotating on the left"
+      }
+    },
+    {
+      "name": "Davide Zappacosta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian wing-back providing depth on the right"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Metronomic Italian regista who orchestrated Sarri's possession game"
+      }
+    },
+    {
+      "name": "N'Golo Kante",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Tireless World Cup winner pushed into a more advanced role"
+      }
+    },
+    {
+      "name": "Mateo Kovacic",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Croatian on loan whose dribbling carried the ball through midfield"
+      }
+    },
+    {
+      "name": "Ross Barkley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England playmaker offering goals from midfield rotation"
+      }
+    },
+    {
+      "name": "Ruben Loftus-Cheek",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful homegrown midfielder who shone in the Europa League run"
+      }
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Belgian genius who signed off with two goals in the Europa League final"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sharp Spaniard whose movement and finishing remained valuable"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tricky Brazilian providing flair and big-game goals from wide"
+      }
+    },
+    {
+      "name": "Callum Hudson-Odoi",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Exciting young winger who broke through in the European campaign"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "French target man who top-scored in the Europa League run"
+      }
+    },
+    {
+      "name": "Gonzalo Higuain",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine striker signed on loan in January for added firepower"
+      }
+    },
+    {
+      "name": "Alvaro Morata",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish forward who departed on loan midway through the season"
+      }
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran captain reduced to a peripheral role in his final season"
+      }
+    }
+  ]
+}

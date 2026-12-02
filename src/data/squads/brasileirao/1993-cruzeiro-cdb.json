@@ -1,0 +1,362 @@
+{
+  "id": "1993-cruzeiro-cdb",
+  "year": 1993,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Copa do Brasil 1993",
+    "en": "Copa do Brasil 1993",
+    "es": "Copa do Brasil 1993"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#003DA5",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Cruzeiro venceu o Grêmio por 2 a 1 no Mineirão e levantou a Copa do Brasil de 1993; no elenco, um garoto de 16 anos chamado Ronaldo já treinava com os profissionais.",
+    "en": "Cruzeiro beat Grêmio 2-1 at the Mineirão and lifted the 1993 Copa do Brasil; in the squad, a 16-year-old kid named Ronaldo was already training with the professionals.",
+    "es": "El Cruzeiro venció al Grêmio por 2 a 1 en el Mineirão y levantó la Copa do Brasil de 1993; en el plantel, un chico de 16 años llamado Ronaldo ya entrenaba con los profesionales."
+  },
+  "players": [
+    {
+      "name": "Paulo César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular na final do título de 1993"
+      }
+    },
+    {
+      "name": "Harlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva, anos depois ídolo do Goiás"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão veterano que ergueu a taça de 1993"
+      }
+    },
+    {
+      "name": "Célio Lúcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro destaque e pilar da defesa campeã"
+      }
+    },
+    {
+      "name": "Róbson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da campanha do título de 1993"
+      }
+    },
+    {
+      "name": "Nonato",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo destaque da conquista celeste"
+      }
+    },
+    {
+      "name": "Ademir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante veterano de marcação do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista titular da campanha de 1993"
+      }
+    },
+    {
+      "name": "Edenílson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia conhecido como Pateta, criador do meio-campo celeste"
+      }
+    },
+    {
+      "name": "Boiadeiro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marco Antônio Boiadeiro, meio-campista de rodízio do elenco campeão"
+      }
+    },
+    {
+      "name": "Éder",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o veterano canhão de 36 anos, craque consagrado da Copa de 1982"
+      }
+    },
+    {
+      "name": "Cleisson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que marcou de cabeça na final do título de 1993"
+      }
+    },
+    {
+      "name": "Roberto Gaúcho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante que abriu o placar na decisão da Copa do Brasil"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fenômeno de 16 anos no grupo, ainda sem atuar pela Copa do Brasil"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão de 1993"
+      }
+    },
+    {
+      "name": "Toninho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva da defesa celeste"
+      }
+    },
+    {
+      "name": "Luizinho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro veterano de 34 anos no grupo campeão"
+      }
+    },
+    {
+      "name": "Genilson",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil do elenco de 1993"
+      }
+    },
+    {
+      "name": "Macalé",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do grupo celeste de 1993"
+      }
+    },
+    {
+      "name": "Aélson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco campeão da Copa do Brasil"
+      }
+    },
+    {
+      "name": "Nivaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante reserva do grupo celeste de 1993"
+      }
+    }
+  ]
+}

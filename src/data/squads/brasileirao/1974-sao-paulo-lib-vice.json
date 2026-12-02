@@ -1,0 +1,246 @@
+{
+  "id": "1974-sao-paulo-lib-vice",
+  "year": 1974,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice da Libertadores 1974",
+    "en": "Libertadores 1974 runners-up",
+    "es": "Subcampeón de la Libertadores 1974"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E60000",
+    "secondary": "#1A1A1A"
+  },
+  "curiosity": {
+    "pt": "O São Paulo de José Poy chegou à sua primeira final sem perder: passou invicto pelo grupo que tinha o Palmeiras e não sofreu gol no triangular semifinal contra Millonarios e Defensor Lima. Pedro Rocha e Terto foram artilheiros do torneio com 7 gols, ao lado de Fernando Morena. Na decisão, virada por 2 a 1 sobre o Independiente no Pacaembu, derrota por 2 a 0 em Avellaneda e 1 a 0 para os argentinos no desempate em Santiago.",
+    "en": "José Poy's São Paulo reached their first final without losing a game: unbeaten in a group that included Palmeiras, then no goals conceded in the semi-final group against Millonarios and Defensor Lima. Pedro Rocha and Terto shared the top-scorer honours on 7 goals with Fernando Morena. In the final they came from behind to beat Independiente 2-1 at the Pacaembu, lost 2-0 in Avellaneda and fell 1-0 in the play-off in Santiago.",
+    "es": "El São Paulo de José Poy llegó a su primera final sin perder: invicto en el grupo que compartió con Palmeiras y sin recibir goles en el triangular semifinal ante Millonarios y Defensor Lima. Pedro Rocha y Terto fueron goleadores del torneo con 7 tantos, junto a Fernando Morena. En la final dio vuelta el partido de ida ante Independiente, 2 a 1 en el Pacaembu, perdió 2 a 0 en Avellaneda y cayó 1 a 0 en el desempate de Santiago."
+  },
+  "players": [
+    {
+      "name": "Waldir Peres",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular nos três jogos da final contra o Independiente"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão nos dois primeiros jogos da final"
+      }
+    },
+    {
+      "name": "Forlán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Uruguaio, entrou no time no jogo de desempate em Santiago"
+      }
+    },
+    {
+      "name": "Paranhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Arlindo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gilberto Sorriso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no intervalo do primeiro jogo da final, vencido de virada por 2 a 1"
+      }
+    },
+    {
+      "name": "Ademir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Começou o primeiro jogo da final e saiu no intervalo"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Artilheiro do torneio com 7 gols, empatou o primeiro jogo da final e foi capitão no desempate"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular no primeiro jogo da final e no desempate em Santiago"
+      }
+    },
+    {
+      "name": "Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no fim do jogo de desempate, em Santiago"
+      }
+    },
+    {
+      "name": "Terto",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Um dos artilheiros da Libertadores de 1974, com 7 gols"
+      }
+    },
+    {
+      "name": "Mauro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva na maior parte do tempo, jogou as três partidas da final"
+      }
+    },
+    {
+      "name": "Piau",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mirandinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol da virada por 2 a 1 no primeiro jogo da final, no Pacaembu"
+      }
+    }
+  ]
+}

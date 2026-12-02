@@ -1,0 +1,391 @@
+{
+  "id": "2020-palmeiras-lib",
+  "year": 2020,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Libertadores 2020",
+    "en": "Libertadores 2020",
+    "es": "Libertadores 2020"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na final contra o Santos no Maracanã, Breno Lopes marcou de cabeça aos 53 do segundo tempo e deu ao Palmeiras de Abel Ferreira o bicampeonato da América.",
+    "en": "In the final against Santos at the Maracanã, Breno Lopes headed in at 53 minutes of the second half and gave Abel Ferreira's Palmeiras its second continental title.",
+    "es": "En la final contra el Santos en el Maracaná, Breno Lopes marcó de cabeza al minuto 53 del segundo tiempo y le dio al Palmeiras de Abel Ferreira el bicampeonato de América."
+  },
+  "players": [
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "defesas decisivas em toda a campanha continental"
+      }
+    },
+    {
+      "name": "Jailson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva experiente do elenco campeão da América"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "segurança defensiva na lateral direita campeã"
+      }
+    },
+    {
+      "name": "Mayke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio constante e confiável pela direita"
+      }
+    },
+    {
+      "name": "Gabriel Menino",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "revelação versátil da base, chegou à Seleção em 2020"
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão e símbolo da era Abel, gigante na campanha"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Gómez na zaga campeã da América"
+      }
+    },
+    {
+      "name": "Felipe Melo",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou de lesão grave a tempo de levantar a taça"
+      }
+    },
+    {
+      "name": "Matías Viña",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uruguaio intenso na lateral esquerda campeã"
+      }
+    },
+    {
+      "name": "Victor Luis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção da casa para o lado esquerdo"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante da base que se firmou na campanha continental"
+      }
+    },
+    {
+      "name": "Zé Rafael",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "intensidade e qualidade de passe no meio de Abel"
+      }
+    },
+    {
+      "name": "Patrick de Paula",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem de chute forte revelado pela base"
+      }
+    },
+    {
+      "name": "Raphael Veiga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "explodiu sob Abel: gols, pênaltis e protagonismo na América"
+      }
+    },
+    {
+      "name": "Gustavo Scarpa",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota que abasteceu o ataque na campanha"
+      }
+    },
+    {
+      "name": "Rony",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "correria incansável, símbolo ofensivo da campanha"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem veloz da base no elenco campeão"
+      }
+    },
+    {
+      "name": "Gabriel Veron",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base com lampejos decisivos na campanha"
+      }
+    },
+    {
+      "name": "Luiz Adriano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 9 experiente com gols importantes no mata-mata"
+      }
+    },
+    {
+      "name": "Breno Lopes",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói eterno: o gol do título aos 53 do segundo tempo"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bigode, experiência no rodízio ofensivo da campanha"
+      }
+    },
+    {
+      "name": "Lucas Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de passe no elenco campeão da América"
+      }
+    },
+    {
+      "name": "Alan Empereur",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro chegou do Verona para compor o elenco"
+      }
+    },
+    {
+      "name": "Lucas Esteves",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral da base na campanha do bi da América"
+      }
+    }
+  ]
+}

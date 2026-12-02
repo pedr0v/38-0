@@ -1,0 +1,290 @@
+{
+  "id": "copaamerica-2007-mexico",
+  "year": 2007,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 2007",
+    "en": "Historic 2007 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 2007"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 2007.",
+    "en": "This team competed in the 2007 Copa América.",
+    "es": "Esta selección disputó la Copa América de 2007."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "players": [
+    {
+      "name": "Oswaldo Sánchez",
+      "no": "1",
+      "club": "Santos Laguna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonny Magallón",
+      "no": "2",
+      "club": "Guadalajara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fausto Pinto",
+      "no": "3",
+      "club": "Pachuca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Márquez",
+      "no": "4",
+      "club": "Barcelona",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Israel Castro",
+      "no": "5",
+      "club": "UNAM",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerardo Torrado",
+      "no": "6",
+      "club": "Cruz Azul",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto Medina",
+      "no": "7",
+      "club": "Guadalajara",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Correa",
+      "no": "8",
+      "club": "Pachuca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Ángel Landín",
+      "no": "9",
+      "club": "Pachuca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cuauhtémoc Blanco",
+      "no": "10",
+      "club": "Chicago Fire",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Morales",
+      "no": "11",
+      "club": "Guadalajara",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Cacho",
+      "no": "12",
+      "club": "Pachuca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillermo Ochoa",
+      "no": "13",
+      "club": "América",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gonzalo Pineda",
+      "no": "14",
+      "club": "Guadalajara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Antonio Castro",
+      "no": "15",
+      "club": "América",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Lozano",
+      "no": "16",
+      "club": "Tigres UANL",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adolfo Bautista",
+      "no": "17",
+      "club": "Guadalajara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés Guardado",
+      "no": "18",
+      "club": "Atlas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Omar Bravo",
+      "no": "19",
+      "club": "Guadalajara",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Arce",
+      "no": "20",
+      "club": "Morelia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nery Castillo",
+      "no": "21",
+      "club": "Olympiacos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Francisco Javier Rodríguez",
+      "no": "22",
+      "club": "Guadalajara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

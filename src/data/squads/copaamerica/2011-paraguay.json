@@ -1,0 +1,303 @@
+{
+  "id": "copaamerica-2011-paraguay",
+  "year": 2011,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2011",
+    "en": "2011 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2011"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2011.",
+    "en": "This team finished second in the 2011 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2011."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Justo Villar",
+      "no": "1",
+      "club": "Valladolid",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Verón",
+      "no": "2",
+      "club": "UNAM",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iván Piris",
+      "no": "3",
+      "club": "Cerro Porteño",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Elvis Marecos",
+      "no": "4",
+      "club": "Guaraní",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antolín Alcaraz",
+      "no": "5",
+      "club": "Wigan Athletic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcos Cáceres",
+      "no": "6",
+      "club": "Racing",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Zeballos",
+      "no": "7",
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édgar Barreto",
+      "no": "8",
+      "club": "Atalanta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roque Santa Cruz",
+      "no": "9",
+      "club": "Blackburn Rovers",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Osvaldo Martínez",
+      "no": "10",
+      "club": "Monterrey",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonathan Santana",
+      "no": "11",
+      "club": "Kayserispor",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Barreto",
+      "no": "12",
+      "club": "Cerro Porteño",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Vera",
+      "no": "13",
+      "club": "LDU Quito",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo da Silva",
+      "no": "14",
+      "club": "Zaragoza",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Cáceres",
+      "no": "15",
+      "club": "Libertad",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Riveros",
+      "no": "16",
+      "club": "Sunderland",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aureliano Torres",
+      "no": "17",
+      "club": "San Lorenzo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelson Valdez",
+      "no": "18",
+      "club": "Hércules",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Barrios",
+      "no": "19",
+      "club": "Borussia Dortmund",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Néstor Ortigoza",
+      "no": "20",
+      "club": "San Lorenzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Estigarribia",
+      "no": "21",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gatito Fernández",
+      "no": "22",
+      "club": "Racing",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hernán Pérez",
+      "no": "23",
+      "club": "Villarreal B",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

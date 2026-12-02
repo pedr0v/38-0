@@ -1,0 +1,234 @@
+{
+  "id": "1997-guadalajara",
+  "year": 1997,
+  "club": "Guadalajara",
+  "shortName": "GDL",
+  "title": {
+    "pt": "Campeonato Mexicano Verano 1997",
+    "en": "Mexican Primera División Verano 1997",
+    "es": "Campeonato Mexicano Verano 1997"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com uma só derrota em 17 jogos, o Guadalajara de Ricardo Ferretti foi o segundo colocado da fase regular do Verano 1997, com 34 pontos. Na liguilla, eliminou o Santos Laguna por 6 a 1 e o Atlético Morelia pela melhor campanha, depois de 1 a 1 no agregado. A final contra o Toros Neza teve 1 a 1 na ida e um 6 a 1 no Estadio Jalisco, todos os gols no segundo tempo, quatro deles de Gustavo Nápoles. Foi o décimo título do clube.",
+    "en": "With a single defeat in 17 games, Ricardo Ferretti's Guadalajara finished second in the Verano 1997 regular phase on 34 points. In the play-offs they beat Santos Laguna 6-1 and went through against Atlético Morelia as the higher seed after a 1-1 aggregate draw. The final against Toros Neza brought a 1-1 draw in the first leg and a 6-1 win at the Estadio Jalisco, all seven goals after half-time, four by Gustavo Nápoles. It was their tenth title.",
+    "es": "Con una sola derrota en 17 partidos, el Guadalajara de Ricardo Ferretti fue segundo de la fase regular del Verano 1997, con 34 puntos. En la liguilla eliminó a Santos Laguna por 6 a 1 y a Atlético Morelia por su mejor posición en la tabla, tras un 1 a 1 global. La final ante Toros Neza tuvo un 1 a 1 en la ida y un 6 a 1 en el Estadio Jalisco, con todos los goles en el segundo tiempo y cuatro de Gustavo Nápoles. Fue el décimo título del club."
+  },
+  "players": [
+    {
+      "name": "Eduardo Fernández",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martín Zúñiga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Noé Zárate",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Suárez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Camilo Romero",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joel Sánchez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Castro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillermo Hernández",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alberto Coyote",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Ramírez",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Martínez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felipe Robles",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo César Chávez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Salvador Mercado",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Missael Espinoza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ignacio Vázquez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gustavo Nápoles",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel García",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Arreola",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sergio Pacheco",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

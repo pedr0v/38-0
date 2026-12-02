@@ -1,0 +1,423 @@
+{
+  "id": "2026-paraguay",
+  "year": 2026,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0038A8"
+  },
+  "curiosity": {
+    "pt": "O Paraguai de Gustavo Alfaro levou 4 a 1 dos Estados Unidos na estreia, mas bateu a Turquia por 1 a 0 com gol de Matías Galarza e avançou como um dos melhores terceiros. Nos 16 avos, empatou por 1 a 1 com a Alemanha, gol de Julio Enciso, e venceu nos pênaltis por 4 a 3. Parou nas oitavas de final, derrotado pela França por 1 a 0 com pênalti de Mbappé.",
+    "en": "Gustavo Alfaro's Paraguay lost 4-1 to the United States in their opener, then beat Turkey 1-0 through Matías Galarza and went through as one of the best third-placed teams. In the round of 32 they drew 1-1 with Germany, Julio Enciso scoring, and won the shootout 4-3. They went out in the round of 16, beaten 1-0 by France on a Mbappé penalty.",
+    "es": "El Paraguay de Gustavo Alfaro perdió 4 a 1 con Estados Unidos en el debut, pero venció 1 a 0 a Turquía con gol de Matías Galarza y avanzó como uno de los mejores terceros. En dieciseisavos empató 1 a 1 con Alemania, con gol de Julio Enciso, y ganó 4 a 3 en los penales. Quedó eliminado en octavos de final ante Francia, 1 a 0 con penal de Mbappé."
+  },
+  "players": [
+    {
+      "name": "Roberto Fernández",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular firmado durante as Eliminatórias para 2026.",
+          "en": "First-choice goalkeeper established during the 2026 qualifiers.",
+          "es": "Portero titular afianzado durante las Eliminatorias para 2026."
+        }
+      }
+    },
+    {
+      "name": "Gastón Olveira",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva do Olimpia, opção experiente no banco da Albirroja.",
+          "en": "Backup goalkeeper from Olimpia, an experienced option on the Albirroja's bench.",
+          "es": "Portero suplente del Olimpia, opción experimentada en el banco de la Albirroja."
+        }
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão e líder defensivo, ídolo do Palmeiras.",
+          "en": "Captain and defensive leader, a Palmeiras idol.",
+          "es": "Capitán y líder defensivo, ídolo del Palmeiras."
+        }
+      }
+    },
+    {
+      "name": "Omar Alderete",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro experiente que atua na Europa, parceiro de Gómez na defesa.",
+          "en": "Experienced centre-back playing in Europe, Gómez's partner in defence.",
+          "es": "Central experimentado que juega en Europa, compañero de Gómez en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Fabián Balbuena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro veterano do Grêmio, força no jogo aéreo e nas bolas paradas.",
+          "en": "Veteran centre-back from Grêmio, a force in the air and on set pieces.",
+          "es": "Central veterano del Grêmio, una fuerza en el juego aéreo y el balón parado."
+        }
+      }
+    },
+    {
+      "name": "Gustavo Velázquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Cerro Porteño, opção de profundidade na defesa paraguaia.",
+          "en": "Cerro Porteño centre-back, a depth option in the Paraguayan defence.",
+          "es": "Central del Cerro Porteño, opción de profundidad en la defensa paraguaya."
+        }
+      }
+    },
+    {
+      "name": "Juan José Cáceres",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral versátil que atua no futebol russo, cobre os dois lados.",
+          "en": "Versatile full-back playing in Russian football, covers both flanks.",
+          "es": "Lateral versátil que juega en el fútbol ruso, cubre ambas bandas."
+        }
+      }
+    },
+    {
+      "name": "Junior Alonso",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor versátil pela esquerda, com passagem por clubes europeus.",
+          "en": "Versatile defender on the left, with spells at European clubs.",
+          "es": "Defensor versátil por la izquierda, con paso por clubes europeos."
+        }
+      }
+    },
+    {
+      "name": "Damián Bobadilla",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de marcação que se firmou no meio-campo paraguaio.",
+          "en": "Ball-winning defensive midfielder who established himself in the Paraguayan midfield.",
+          "es": "Mediocampista defensivo de marca que se afianzó en el mediocampo paraguayo."
+        }
+      }
+    },
+    {
+      "name": "Andrés Cubas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Cão de guarda do meio, atua no Vancouver Whitecaps.",
+          "en": "Midfield watchdog, plays for the Vancouver Whitecaps.",
+          "es": "Perro de presa del medio, juega en el Vancouver Whitecaps."
+        }
+      }
+    },
+    {
+      "name": "Matías Galarza",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Atlanta United, equilibra marcação e saída de bola.",
+          "en": "Atlanta United midfielder who balances ball-winning with build-up.",
+          "es": "Mediocampista del Atlanta United que equilibra la marca con la salida de balón."
+        }
+      }
+    },
+    {
+      "name": "Diego Gómez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia box-to-box do Brighton, em ascensão na Premier League.",
+          "en": "Box-to-box midfielder at Brighton, on the rise in the Premier League.",
+          "es": "Mediocampista box-to-box del Brighton, en ascenso en la Premier League."
+        }
+      }
+    },
+    {
+      "name": "Miguel Almirón",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Velocista criativo, capitão de fato e estrela técnica da Albirroja.",
+          "en": "Creative speedster, de facto captain and the Albirroja's technical star.",
+          "es": "Velocista creativo, capitán de facto y estrella técnica de la Albirroja."
+        }
+      }
+    },
+    {
+      "name": "Julio Enciso",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Joia ofensiva revelada no Brighton, aposta de futuro do Paraguai.",
+          "en": "Attacking gem who emerged at Brighton, Paraguay's bet for the future.",
+          "es": "Joya ofensiva revelada en el Brighton, apuesta de futuro de Paraguay."
+        }
+      }
+    },
+    {
+      "name": "Ramón Sosa",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz que se transferiu ao Palmeiras, opção de explosão pela ala.",
+          "en": "Quick winger who moved to Palmeiras, an explosive option down the flank.",
+          "es": "Extremo veloz que fichó por el Palmeiras, opción de explosión por la banda."
+        }
+      }
+    },
+    {
+      "name": "Antonio Sanabria",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante do Cremonese e principal referência ofensiva da seleção.",
+          "en": "Cremonese striker and the national team's main attacking reference.",
+          "es": "Delantero centro del Cremonese y principal referencia ofensiva de la selección."
+        }
+      }
+    },
+    {
+      "name": "Gabriel Ávalos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante de área no Independiente, alternativa de força para Sanabria.",
+          "en": "Penalty-box striker at Independiente, a physical alternative to Sanabria.",
+          "es": "Delantero centro de área en Independiente, alternativa de fuerza para Sanabria."
+        }
+      }
+    },
+    {
+      "name": "Orlando Gill",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Goleiro que atua no San Lorenzo, terceira opção sob os três paus.",
+          "en": "Goalkeeper at San Lorenzo, the third option between the posts.",
+          "es": "Portero que juega en San Lorenzo, tercera opción bajo los tres palos."
+        }
+      }
+    },
+    {
+      "name": "José Canale",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Lanús, opção de profundidade na linha defensiva da Albirroja.",
+          "en": "Lanús centre-back, a depth option in the Albirroja's defensive line.",
+          "es": "Central del Lanús, opción de profundidad en la línea defensiva de la Albirroja."
+        }
+      }
+    },
+    {
+      "name": "Alexandro Maidana",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Jovem defensor do Talleres, versátil entre zaga e lateral-direita.",
+          "en": "Young Talleres defender, versatile between centre-back and right-back.",
+          "es": "Joven defensor del Talleres, versátil entre central y lateral derecho."
+        }
+      }
+    },
+    {
+      "name": "Braian Ojeda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Orlando City, dá equilíbrio e marcação ao meio-campo.",
+          "en": "Orlando City defensive midfielder who brings balance and tackling to the midfield.",
+          "es": "Volante del Orlando City que aporta equilibrio y marca al mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Alejandro Romero Gamarra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Conhecido como Kaku, meia criativo veterano que atua no Al-Ain.",
+          "en": "Known as Kaku, a veteran creative midfielder who plays for Al-Ain.",
+          "es": "Conocido como Kaku, mediapunta creativo veterano que juega en el Al-Ain."
+        }
+      }
+    },
+    {
+      "name": "Mauricio Magalhães",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem meio-campista revelado no Palmeiras, aposta de futuro do Paraguai.",
+          "en": "Young midfielder developed at Palmeiras, one of Paraguay's bets for the future.",
+          "es": "Joven mediocampista revelado en el Palmeiras, apuesta de futuro de Paraguay."
+        }
+      }
+    },
+    {
+      "name": "Gustavo Caballero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante que atua no Portsmouth, opção de movimentação no ataque.",
+          "en": "Forward playing for Portsmouth, a mobile option up front.",
+          "es": "Delantero que juega en el Portsmouth, opción de movilidad en el ataque."
+        }
+      }
+    },
+    {
+      "name": "Álex Arce",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante goleador do Independiente Rivadavia, opção de área.",
+          "en": "Goalscoring striker at Independiente Rivadavia, a penalty-box option.",
+          "es": "Delantero goleador del Independiente Rivadavia, opción de área."
+        }
+      }
+    },
+    {
+      "name": "Isidro Pitta",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Bragantino, convocação-surpresa de última hora de Alfaro.",
+          "en": "Bragantino forward, Alfaro's last-minute surprise call-up.",
+          "es": "Delantero del Bragantino, convocatoria sorpresa de última hora de Alfaro."
+        }
+      }
+    }
+  ]
+}

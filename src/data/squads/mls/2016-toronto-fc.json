@@ -1,0 +1,284 @@
+{
+  "id": "2016-toronto-fc",
+  "year": 2016,
+  "club": "Toronto FC",
+  "shortName": "TOR",
+  "title": {
+    "pt": "Vice da MLS 2016",
+    "en": "MLS 2016 runners-up",
+    "es": "Subcampeón de la MLS 2016"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#b81137",
+    "secondary": "#455560"
+  },
+  "curiosity": {
+    "pt": "Primeiro clube canadense a disputar a MLS Cup, o Toronto FC de Greg Vanney foi 3º na Conferência Leste e ganhou os primeiros jogos de playoff de sua história. Fez 7 a 0 no placar agregado sobre o New York City FC e 7 a 5 sobre o Montreal Impact, com prorrogação no jogo de volta. Na final em casa, empatou sem gols com o Seattle Sounders e perdeu nos pênaltis por 5 a 4. Sebastian Giovinco fez 17 gols na liga, e o time ganhou o Campeonato Canadense.",
+    "en": "The first Canadian club to play in an MLS Cup, Greg Vanney's Toronto FC finished third in the Eastern Conference and won the first playoff matches in their history. They beat New York City FC 7-0 on aggregate and the Montreal Impact 7-5, after extra time in the second leg. In the final at home they drew 0-0 with the Seattle Sounders and lost 5-4 on penalties. Sebastian Giovinco scored 17 league goals and the team won the Canadian Championship.",
+    "es": "Primer club canadiense en jugar la MLS Cup, el Toronto FC de Greg Vanney fue tercero en la Conferencia Este y ganó los primeros partidos de playoffs de su historia. Superó 7 a 0 en el global al New York City FC y 7 a 5 al Montreal Impact, con prórroga en la vuelta. En la final en casa empató sin goles con el Seattle Sounders y perdió 5 a 4 en los penales. Sebastian Giovinco marcó 17 goles en la liga y el equipo ganó el Campeonato Canadiense."
+  },
+  "players": [
+    {
+      "name": "Clint Irwin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Justin Morrow",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Drew Moor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Bradley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ashtone Morgan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nick Hagglund",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Will Johnson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benoît Cheyrou",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tsubasa Endoh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastian Giovinco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Molham Babouli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jay Chapman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eriq Zavaleta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jozy Altidore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marky Delgado",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Lovitz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Osorio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordan Hamilton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josh Williams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alex Bono",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mark Bloom",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Armando Cooper",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Steven Beitashour",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raheem Edwards",
+      "pos": [
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tosaint Ricketts",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Damien Perquis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

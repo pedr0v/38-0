@@ -1,0 +1,287 @@
+{
+  "id": "2018-france",
+  "year": 2018,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Campeões Mundiais de 2018",
+    "en": "2018 World Champions",
+    "es": "Campeones Mundiales de 2018"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#002395",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com um Mbappé de 19 anos despedaçando defesas e a maturidade de Griezmann, Kanté e Pogba, a França venceu a Croácia por 4 a 2 em Moscou e costurou a segunda estrela na camisa.",
+    "en": "With a 19-year-old Mbappé tearing defences apart and the maturity of Griezmann, Kanté and Pogba, France beat Croatia 4–2 in Moscow and stitched a second star onto the shirt.",
+    "es": "Con un Mbappé de 19 años destrozando defensas y la madurez de Griezmann, Kanté y Pogba, Francia venció a Croacia 4–2 en Moscú y cosió la segunda estrella en la camiseta."
+  },
+  "players": [
+    {
+      "name": "Antoine Griezmann",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "legado": "2018 Bronze Ball and Silver Boot: 4 goals, including the penalty in the final, and a direct hand in almost everything France created."
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Best Young Player of the World Cup at 19: he destroyed Argentina with two goals and scored in the final like no teenager since Pelé in 1958."
+      }
+    },
+    {
+      "name": "N'Golo Kanté",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Voted Premier League Player of the Year in 2017, he was the omnipresent ball-winner who covered every metre of the pitch on France's way to the title."
+      }
+    },
+    {
+      "name": "Paul Pogba",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Disciplined and decisive: he ran the midfield and scored France's third goal in the final against Croatia."
+      }
+    },
+    {
+      "name": "Raphaël Varane",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "In the same year he won the Champions League and the World Cup; his header opened the path against Uruguay in the quarter-finals."
+      }
+    },
+    {
+      "name": "Hugo Lloris",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The captain who lifted the trophy in Moscow, with a miraculous save against Uruguay in the quarter-finals."
+      }
+    },
+    {
+      "name": "Samuel Umtiti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the header that knocked out Belgium in the semi-final and put France in the final."
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A champion without scoring: the selfless target man who opened up space for Mbappé and Griezmann to shine."
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Deschamps's tactical soldier: he sacrificed himself down the left to balance the title-winning side."
+      }
+    },
+    {
+      "name": "Benjamin Pavard",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "His outside-of-the-boot volley against Argentina was voted the most beautiful goal of the 2018 World Cup."
+      }
+    },
+    {
+      "name": "Lucas Hernandez",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "An aggressive left-back, a starter throughout the campaign for the second title at just 22."
+      }
+    },
+    {
+      "name": "Ousmane Dembélé",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A starter early in the World Cup, he lost his place when Deschamps picked Giroud and reshaped the attack."
+      }
+    },
+    {
+      "name": "Corentin Tolisso",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The first midfield option off the bench, he came on in the final against Croatia."
+      }
+    },
+    {
+      "name": "Steven Nzonzi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He came on in the final to add muscle to the midfield and hold off the Croatian fightback."
+      }
+    },
+    {
+      "name": "Nabil Fekir",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Lyon star who was on the pitch as the final closed out in the dying minutes of the title."
+      }
+    },
+    {
+      "name": "Thomas Lemar",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A skilful winger just signed by Atlético, a creative option on the title-winning bench."
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A veteran goalkeeper who played against Denmark in the group stage of the title run."
+      }
+    },
+    {
+      "name": "Presnel Kimpembe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A young PSG centre-back who featured in the group stage of the campaign."
+      }
+    },
+    {
+      "name": "Benjamin Mendy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Manchester City full-back, a reserve in the campaign for the second star."
+      }
+    },
+    {
+      "name": "Florian Thauvin",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A standout for Olympique de Marseille, he rounded out the attack of the title-winning squad."
+      }
+    },
+    {
+      "name": "Djibril Sidibé",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "A French champion full-back with Monaco, Pavard's backup in Russia."
+      }
+    },
+    {
+      "name": "Adil Rami",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "The dressing-room veteran: a world champion without playing and keeper of the squad's lucky moustache."
+      }
+    },
+    {
+      "name": "Alphonse Areola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "The third-choice goalkeeper of the 2018 title-winning squad."
+      }
+    }
+  ]
+}

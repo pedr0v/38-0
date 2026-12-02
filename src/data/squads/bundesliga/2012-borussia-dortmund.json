@@ -1,0 +1,245 @@
+{
+  "id": "2012-borussia-dortmund",
+  "year": 2012,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Bundesliga 2012",
+    "en": "Bundesliga 2012",
+    "es": "Bundesliga 2012"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A temporada começou com derrota para o Schalke na Supercopa e terminou com a dobradinha do Dortmund de Jürgen Klopp. O time manteve o título da Bundesliga com 81 pontos, oito a mais que o Bayern, e teve a maior invencibilidade do campeonato, de 28 jogos. Robert Lewandowski fez 22 gols na liga e 30 no total. Em 12 de maio de 2012, a final da Copa da Alemanha terminou Dortmund 5 a 2 Bayern.",
+    "en": "The season opened with a DFL-Supercup defeat to Schalke and ended with Jürgen Klopp's Dortmund completing the league and cup double. They retained the Bundesliga title with 81 points, eight ahead of Bayern, and had the league's longest unbeaten run, 28 matches. Robert Lewandowski scored 22 league goals and 30 in all. On 12 May 2012 they beat Bayern 5-2 in the DFB-Pokal final.",
+    "es": "La temporada empezó con una derrota ante el Schalke en la Supercopa y terminó con el doblete del Dortmund de Jürgen Klopp. Retuvo el título de la Bundesliga con 81 puntos, ocho más que el Bayern, y tuvo el invicto más largo del campeonato, de 28 partidos. Robert Lewandowski marcó 22 goles en la liga y 30 en total. El 12 de mayo de 2012 venció 5 a 2 al Bayern en la final de la Copa de Alemania."
+  },
+  "players": [
+    {
+      "name": "Roman Weidenfeller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neven Subotić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastian Kehl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Florian Kringe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Moritz Leitner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Antônio da Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Robert Lewandowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Götze",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ivan Perišić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jakub Błaszczykowski",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Barrios",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Großkreutz",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mitchell Langerak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "İlkay Gündoğan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sven Bender",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Shinji Kagawa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Löwe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrick Owomoyela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Łukasz Piszczek",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felipe Santana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcel Schmelzer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

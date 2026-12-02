@@ -1,0 +1,377 @@
+{
+  "id": "2003-morelia",
+  "year": 2003,
+  "club": "Morelia",
+  "shortName": "MOR",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Apertura 2002 e Clausura 2003",
+    "en": "Mexican Primera División Apertura 2002 and Clausura 2003 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Apertura 2002 y Clausura 2003"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffd100",
+    "secondary": "#c8102e"
+  },
+  "curiosity": {
+    "pt": "O Morelia de Rubén Omar Romano chegou às duas finais de 2002–03 e perdeu ambas. No Apertura 2002, quarto colocado, venceu o Toluca por 1 a 0 no Estadio Morelos com gol de Javier Saavedra, mas levou 4 a 1 no Nemesio Díez, apesar do gol de Adolfo Bautista no primeiro minuto. No Clausura 2003 liderou a fase regular com 35 pontos e caiu para o Monterrey: 3 a 1 no Estadio Tecnológico e 0 a 0 em casa. Bautista fez 24 gols na temporada.",
+    "en": "Rubén Omar Romano's Morelia reached both finals of 2002–03 and lost both. In the Apertura 2002, after finishing fourth, they beat Toluca 1-0 at the Estadio Morelos through Javier Saavedra but lost 4-1 at the Nemesio Díez despite Adolfo Bautista scoring in the first minute. In the Clausura 2003 they topped the regular phase with 35 points and fell to Monterrey: 3-1 at the Estadio Tecnológico, 0-0 at home. Bautista scored 24 goals in the season.",
+    "es": "El Morelia de Rubén Omar Romano llegó a las dos finales de 2002–03 y las perdió. En el Apertura 2002, cuarto de la tabla, venció a Toluca 1 a 0 en el Estadio Morelos con gol de Javier Saavedra, pero cayó 4 a 1 en el Nemesio Díez pese al gol de Adolfo Bautista al minuto 1. En el Clausura 2003 lideró la fase regular con 35 puntos y perdió ante Monterrey: 3 a 1 en el Estadio Tecnológico y 0 a 0 en casa. Bautista hizo 24 goles en la temporada."
+  },
+  "players": [
+    {
+      "name": "Miguel Fuentes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Omar Rodríguez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Humberto González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Heriberto Morales",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Antonio González",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Almirón",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Fernandes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adolfo Bautista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Gómez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sergio Cisneros",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Hernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Ruiz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Antonio Noriega",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hernán Buján",
+      "pos": [
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Leyva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ismael Íñiguez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javier Lozano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Saavedra",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Omar Trujillo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Adrián Morales",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Moisés Muñoz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Franco",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Ramírez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ignacio Carrasco",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Palacios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Reinaldo Navia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique Vizcarra",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Antonio Urteaga",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Damián Álvarez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Pliego",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Gutiérrez",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Ruelas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oribe Peralta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Charel Hernández",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "2011-la-galaxy",
+  "year": 2011,
+  "club": "LA Galaxy",
+  "shortName": "LAG",
+  "title": {
+    "pt": "MLS 2011",
+    "en": "MLS 2011",
+    "es": "MLS 2011"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#00245d",
+    "secondary": "#ffd200"
+  },
+  "curiosity": {
+    "pt": "O Los Angeles Galaxy de Bruce Arena ganhou o Supporters' Shield pelo segundo ano seguido, com 67 pontos, e completou a dobradinha com a MLS Cup, algo que ninguém fazia desde o Columbus Crew de 2008. No mata-mata, eliminou o New York Red Bulls e bateu o Real Salt Lake por 3 a 1. Na final em Carson, venceu o Houston Dynamo por 1 a 0 com gol do capitão Landon Donovan, após passes de David Beckham e Robbie Keane.",
+    "en": "Bruce Arena's Los Angeles Galaxy won the Supporters' Shield for the second year running, with 67 points, and added the MLS Cup, a double no team had managed since the Columbus Crew in 2008. In the playoffs they knocked out the New York Red Bulls and beat Real Salt Lake 3-1. In the final in Carson they defeated the Houston Dynamo 1-0 with a goal from captain Landon Donovan, set up by David Beckham and Robbie Keane.",
+    "es": "El Los Angeles Galaxy de Bruce Arena ganó el Supporters' Shield por segundo año seguido, con 67 puntos, y completó el doblete con la MLS Cup, algo que nadie lograba desde el Columbus Crew de 2008. En los playoffs eliminó al New York Red Bulls y venció 3 a 1 al Real Salt Lake. En la final de Carson derrotó 1 a 0 al Houston Dynamo con gol del capitán Landon Donovan, tras pases de David Beckham y Robbie Keane."
+  },
+  "players": [
+    {
+      "name": "Donovan Ricketts",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Todd Dunivant",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gregg Berhalter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Omar Gonzalez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sean Franklin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Frankie Hejduk",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jovan Kirovski",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Birchall",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chad Barrett",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josh Saunders",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robbie Keane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dan Keat",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adam Cristman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mike Magee",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juninho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "A. J. DeLaGarza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Beckham",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brian Perk",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel López",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Stephens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bryan Jordan",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ryan Thomas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paolo Cardozo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jack McBean",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dasan Robinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

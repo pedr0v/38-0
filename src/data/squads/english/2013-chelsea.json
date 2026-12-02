@@ -1,0 +1,362 @@
+{
+  "id": "2013-chelsea",
+  "year": 2013,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Europa League 2013",
+    "en": "Europa League 2013",
+    "es": "Europa League 2013"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chelsea se tornou a primeira equipe a deter a Champions League e a Europa League ao mesmo tempo quando o cabeceio de Branislav Ivanovic nos acréscimos venceu o Benfica na final da Europa League de 2013.",
+    "en": "Chelsea became the first team to hold the Champions League and Europa League at once when Branislav Ivanovic's stoppage-time header beat Benfica in the 2013 Europa League final.",
+    "es": "El Chelsea se convirtió en el primer equipo en ostentar la Champions League y la Europa League al mismo tiempo cuando el cabezazo de Branislav Ivanovic en el tiempo de descuento venció al Benfica en la final de la Europa League de 2013."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elite Czech goalkeeper and a reassuring presence throughout the European run"
+      }
+    },
+    {
+      "name": "Ross Turnbull",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English reserve goalkeeper used in the earlier rounds"
+      }
+    },
+    {
+      "name": "Branislav Ivanovic",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful Serbian whose last-gasp header won the Europa League final"
+      }
+    },
+    {
+      "name": "Cesar Azpilicueta",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Spanish full-back equally assured on either flank"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England captain still leading the defence in a transitional season"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "flamboyant Brazilian deployed in defence and as a surprise deep-lying midfielder"
+      }
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dependable England centre-back forming a solid partnership at the back"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "veteran England left-back still among the most reliable in the league"
+      }
+    },
+    {
+      "name": "Ryan Bertrand",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English left-back deputising in cup competitions"
+      }
+    },
+    {
+      "name": "Ramires",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless Brazilian box-to-box midfielder covering vast distances"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England midfielder who became Chelsea's all-time leading scorer this season"
+      }
+    },
+    {
+      "name": "John Mikel Obi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Nigerian holding midfielder shielding the back four"
+      }
+    },
+    {
+      "name": "Oriol Romeu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Spanish anchor offering depth in midfield"
+      }
+    },
+    {
+      "name": "Juan Mata",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "brilliant Spanish playmaker voted the club's Player of the Year"
+      }
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "electric Belgian dribbler dazzling in his debut season in England"
+      }
+    },
+    {
+      "name": "Oscar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant Brazilian playmaker pulling the strings in the number ten role"
+      }
+    },
+    {
+      "name": "Victor Moses",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "direct Nigerian winger providing pace and goals in cup ties"
+      }
+    },
+    {
+      "name": "Marko Marin",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German winger who struggled for game time after his move"
+      }
+    },
+    {
+      "name": "Fernando Torres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish striker who scored in the Europa League final to spark his revival"
+      }
+    },
+    {
+      "name": "Demba Ba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Senegalese striker signed in January to add a focal point up top"
+      }
+    },
+    {
+      "name": "Daniel Sturridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English forward who left in January to become a star at Liverpool"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Dutch defender emerging from the academy"
+      }
+    }
+  ]
+}

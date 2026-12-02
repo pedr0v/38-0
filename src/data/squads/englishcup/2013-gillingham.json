@@ -1,0 +1,240 @@
+{
+  "id": "2013-gillingham",
+  "year": 2013,
+  "club": "Gillingham",
+  "shortName": "GIL",
+  "title": {
+    "pt": "League Two 2013",
+    "en": "League Two 2013",
+    "es": "League Two 2013"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003DA5",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Gillingham venceu o título da League Two de 2012-13 sob o comando de Martin Allen, garantindo o campeonato para retornar à League One.",
+    "en": "Gillingham won the 2012-13 League Two title under Martin Allen, clinching the championship to return to League One.",
+    "es": "El Gillingham ganó el título de la League Two de 2012-13 bajo el mando de Martin Allen, asegurando el campeonato para regresar a la League One."
+  },
+  "players": [
+    {
+      "name": "Stuart Nelson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "first-choice goalkeeper who missed only one league game"
+      }
+    },
+    {
+      "name": "Adam Barrett",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and rock at centre-back"
+      }
+    },
+    {
+      "name": "Leon Legge",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back signed from Brentford in January who started 22 league games of the title run-in"
+      }
+    },
+    {
+      "name": "Joe Martin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back with a fine delivery"
+      }
+    },
+    {
+      "name": "Matt Fish",
+      "pos": [
+        "LD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back in the promotion run"
+      }
+    },
+    {
+      "name": "Danny Kedwell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "talismanic striker and top scorer of the title win"
+      }
+    },
+    {
+      "name": "Charlie Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious midfielder driving the side forward"
+      }
+    },
+    {
+      "name": "Andy Frampton",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced defender adding cover"
+      }
+    },
+    {
+      "name": "Jack Payne",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder with an eye for goal"
+      }
+    },
+    {
+      "name": "Chris Whelpdale",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-running wide forward chipping in with goals"
+      }
+    },
+    {
+      "name": "Charlie Allen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder signed from Notts County who made 32 league appearances in the title season"
+      }
+    },
+    {
+      "name": "Cody McDonald",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Coventry loanee who scored four goals in seven league games"
+      }
+    },
+    {
+      "name": "Myles Weston",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacy wide player providing depth"
+      }
+    },
+    {
+      "name": "Deon Burton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Jamaica striker and second top scorer of the title win with 12 league goals"
+      }
+    }
+  ]
+}

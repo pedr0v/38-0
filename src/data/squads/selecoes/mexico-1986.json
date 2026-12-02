@@ -1,0 +1,277 @@
+{
+  "id": "mexico-1986",
+  "year": 1986,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Quartas de final 1986",
+    "en": "Quarter-finalists 1986",
+    "es": "Cuartos de final 1986"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "curiosity": {
+    "pt": "Como anfitrião, o México de Bora Milutinović surfou no estrelato de Hugo Sánchez, astro do Real Madrid, e na lendária bicicleta de Manuel Negrete para passar pela Bulgária, antes de cair diante da Alemanha Ocidental nos pênaltis nas quartas de final — ainda a melhor campanha de El Tri em Copas.",
+    "en": "As hosts, Bora Milutinović's Mexico rode Hugo Sánchez's Real Madrid star power and Manuel Negrete's legendary scissor kick past Bulgaria, before falling to West Germany on penalties in the quarter-final — still El Tri's best World Cup run.",
+    "es": "Como anfitrión, el México de Bora Milutinović se apoyó en el estrellato de Hugo Sánchez, figura del Real Madrid, y en la legendaria chilena de Manuel Negrete para superar a Bulgaria, antes de caer ante Alemania Occidental en los penaltis de los cuartos de final — todavía la mejor campaña de El Tri en un Mundial."
+  },
+  "players": [
+    {
+      "name": "Hugo Sánchez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Real Madrid's Pichichi winner at his absolute peak, he scored against Belgium and carried the hopes of an entire host nation."
+      }
+    },
+    {
+      "name": "Manuel Negrete",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "His scissor-kick volley against Bulgaria at the Azteca was voted the greatest goal in World Cup history in FIFA's 2018 fan poll."
+      }
+    },
+    {
+      "name": "Tomás Boy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Tigres idol and the captain who pulled the strings of the hosts' midfield throughout the quarter-final run."
+      }
+    },
+    {
+      "name": "Fernando Quirarte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalscoring centre-back: he netted against both Belgium and Iraq in the group stage as the hosts topped their group."
+      }
+    },
+    {
+      "name": "Pablo Larios",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Cruz Azul goalkeeper who conceded only twice in five matches, keeping West Germany scoreless for 120 minutes in the quarter-final."
+      }
+    },
+    {
+      "name": "Luis Flores",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Pumas striker who scored against Paraguay and partnered Hugo Sánchez up front for the hosts."
+      }
+    },
+    {
+      "name": "Javier Aguirre",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Hard-running midfielder sent off in extra time of the quarter-final against West Germany; he would later coach Mexico at two World Cups."
+      }
+    },
+    {
+      "name": "Raúl Servín",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Pumas left-back who scored the second goal in the round-of-16 win over Bulgaria at the Azteca."
+      }
+    },
+    {
+      "name": "Miguel España",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Pumas holding midfielder who did the dirty work behind Boy and Negrete in Bora Milutinović's midfield."
+      }
+    },
+    {
+      "name": "Félix Cruz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Pumas centre-back who partnered Quirarte in a defence unbeaten in normal time across all five matches."
+      }
+    },
+    {
+      "name": "Rafael Amador",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Pumas full-back who held down the right flank of the host nation's back line."
+      }
+    },
+    {
+      "name": "Carlos Muñoz",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Tigres midfielder who shared the engine room with Miguel España during the run to the quarter-finals."
+      }
+    },
+    {
+      "name": "Carlos de los Cobos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "América midfielder in Bora Milutinović's rotation; later a long-time international head coach."
+      }
+    },
+    {
+      "name": "Carlos Hermosillo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A 21-year-old América striker on the bench in 1986; he would become one of Mexico's all-time leading scorers."
+      }
+    },
+    {
+      "name": "Francisco Javier Cruz",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "'El Abuelo' — young Monterrey forward used off the bench during the host campaign."
+      }
+    },
+    {
+      "name": "Mario Trejo",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile América defender who provided cover across the host nation's back line."
+      }
+    },
+    {
+      "name": "Cristóbal Ortega",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "One-club América legend, the club's record appearance holder, bringing experience to the host squad."
+      }
+    },
+    {
+      "name": "Alejandro Domínguez",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "América midfielder providing depth behind Boy and Negrete in the host squad."
+      }
+    },
+    {
+      "name": "Javier Hernández",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "'Chícharo' of Tecos — father of future Mexico striker Javier 'Chicharito' Hernández, who would play at the 2010 World Cup."
+      }
+    },
+    {
+      "name": "Ignacio Rodríguez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Atlante goalkeeper, backup to Pablo Larios throughout the host campaign."
+      }
+    },
+    {
+      "name": "Armando Manzo",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "América centre-back rounding out the hosts' defensive corps."
+      }
+    },
+    {
+      "name": "Olaf Heredia",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper from Tigres in the 1986 host squad."
+      }
+    }
+  ]
+}

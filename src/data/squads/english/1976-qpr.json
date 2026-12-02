@@ -1,0 +1,335 @@
+{
+  "id": "1976-qpr",
+  "year": 1976,
+  "club": "Queens Park Rangers",
+  "shortName": "QPR",
+  "title": {
+    "pt": "Vice da First Division 1976",
+    "en": "First Division 1976 runners-up",
+    "es": "Subcampeón de la First Division 1976"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#1D5BA4",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O brilhante QPR de Dave Sexton ficou a apenas um ponto do título de 1975-76, o mais perto que o clube já esteve de ser campeão da Inglaterra.",
+    "en": "Dave Sexton's brilliant QPR came within a single point of the 1975-76 title, the closest the club has ever come to being champions of England.",
+    "es": "El brillante QPR de Dave Sexton quedó a un solo punto del título de 1975-76, lo más cerca que el club ha estado de ser campeón de Inglaterra."
+  },
+  "players": [
+    {
+      "name": "Phil Parkes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "outstanding, towering England goalkeeper and the side's last line"
+      }
+    },
+    {
+      "name": "Chris Woods",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage reserve goalkeeper who would later star for England"
+      }
+    },
+    {
+      "name": "Dave Clement",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England right-back and overlapping threat"
+      }
+    },
+    {
+      "name": "Ian Gillard",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "reliable, attacking England left-back"
+      }
+    },
+    {
+      "name": "Frank McLintock",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Scottish leader, the experienced organiser at the back"
+      }
+    },
+    {
+      "name": "Dave Webb",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rugged centre-half, an FA Cup hero with his former club Chelsea"
+      }
+    },
+    {
+      "name": "Tony Hazell",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable squad defender providing cover"
+      }
+    },
+    {
+      "name": "Gerry Francis",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant, all-action England captain and the team's driving force"
+      }
+    },
+    {
+      "name": "John Hollins",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic, ever-running midfielder and consummate professional"
+      }
+    },
+    {
+      "name": "Don Givens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "sharp Republic of Ireland striker and prolific international scorer"
+      }
+    },
+    {
+      "name": "Stan Bowles",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "mercurial, maverick playmaker and the gifted darling of Loftus Road"
+      }
+    },
+    {
+      "name": "Dave Thomas",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "flying England winger famed for playing with his socks rolled down"
+      }
+    },
+    {
+      "name": "Don Masson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "cultured Scottish midfield schemer with superb passing range"
+      }
+    },
+    {
+      "name": "Don Shanks",
+      "pos": [
+        "LD",
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Mick Leach",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working forward and goalscoring squad option"
+      }
+    },
+    {
+      "name": "John Beck",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder on the books"
+      }
+    },
+    {
+      "name": "Peter Eastoe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker providing attacking depth"
+      }
+    },
+    {
+      "name": "Ron Abbott",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder in the squad"
+      }
+    },
+    {
+      "name": "Eddie Kelly",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative Scottish midfielder adding steel in reserve"
+      }
+    },
+    {
+      "name": "Tommy Cunningham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-half coming through"
+      }
+    }
+  ]
+}

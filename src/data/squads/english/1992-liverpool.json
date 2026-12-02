@@ -1,0 +1,366 @@
+{
+  "id": "1992-liverpool",
+  "year": 1992,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "FA Cup 1992",
+    "en": "FA Cup 1992",
+    "es": "FA Cup 1992"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Graeme Souness venceu o Sunderland por 2 a 0 na final da FA Cup de 1992, com gols de Michael Thomas e Ian Rush, este último marcando seu recorde de quinto gol em finais da FA Cup.",
+    "en": "Graeme Souness's Liverpool beat Sunderland 2-0 in the 1992 FA Cup final, with goals from Michael Thomas and Ian Rush, the latter scoring a record fifth FA Cup final goal.",
+    "es": "El Liverpool de Graeme Souness venció al Sunderland por 2 a 0 en la final de la FA Cup de 1992, con goles de Michael Thomas e Ian Rush, este último marcando su récord de quinto gol en finales de la FA Cup."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Eccentric, agile keeper and a long-serving Anfield cup winner"
+      }
+    },
+    {
+      "name": "Mike Hooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper in the FA Cup-winning squad"
+      }
+    },
+    {
+      "name": "Rob Jones",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Outstanding young right-back tipped for a glittering England career"
+      }
+    },
+    {
+      "name": "Mark Wright",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant ball-playing centre-half who captained the cup win"
+      }
+    },
+    {
+      "name": "Glenn Hysen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed Swedish defender in the heart of the back line"
+      }
+    },
+    {
+      "name": "Nicky Tanner",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable defender who stepped up during an injury-hit season"
+      }
+    },
+    {
+      "name": "David Burrows",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Whippet, the energetic left-back of the cup-winning side"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Scottish defender, a vastly experienced Anfield stalwart"
+      }
+    },
+    {
+      "name": "Ronny Rosenthal",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Israeli forward whose pace offered an explosive option from the bench"
+      }
+    },
+    {
+      "name": "Jan Molby",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cultured Danish playmaker with a thunderous shot and majestic passing"
+      }
+    },
+    {
+      "name": "Steve McManaman",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gangly young winger who dazzled and starred in the Wembley final"
+      }
+    },
+    {
+      "name": "Ray Houghton",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic Irish wide man buzzing across the right of midfield"
+      }
+    },
+    {
+      "name": "Michael Thomas",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Box-to-box midfielder whose stunning volley opened the cup final"
+      }
+    },
+    {
+      "name": "Steve McMahon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tough, driving central midfielder and former engine of the side"
+      }
+    },
+    {
+      "name": "Jamie Redknapp",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young midfielder with a cultured passing range"
+      }
+    },
+    {
+      "name": "Ian Rush",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Lethal Welsh goal machine who scored a record fifth FA Cup final goal"
+      }
+    },
+    {
+      "name": "Dean Saunders",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sharp, mobile striker and record signing partnering Rush up front"
+      }
+    },
+    {
+      "name": "Mark Walters",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tricky winger offering flair and width on either flank"
+      }
+    },
+    {
+      "name": "Steve Harkness",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender providing cover down the left"
+      }
+    },
+    {
+      "name": "Mike Marsh",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local midfielder who featured through the cup run"
+      }
+    },
+    {
+      "name": "Don Hutchison",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Scottish all-rounder on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Barry Venison",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced defender covering at full-back and centre-half"
+      }
+    }
+  ]
+}

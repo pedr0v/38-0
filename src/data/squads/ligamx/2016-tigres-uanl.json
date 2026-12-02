@@ -1,0 +1,305 @@
+{
+  "id": "2016-tigres-uanl",
+  "year": 2016,
+  "club": "Tigres UANL",
+  "shortName": "TIG",
+  "title": {
+    "pt": "Liga MX Apertura 2015",
+    "en": "Liga MX Apertura 2015",
+    "es": "Liga MX Apertura 2015"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#F4C300",
+    "secondary": "#003B70"
+  },
+  "curiosity": {
+    "pt": "O Tigres de Ricardo Ferretti entrou na liguilla do Apertura 2015 como quinto colocado, com 28 pontos, e eliminou Chiapas por 3 a 1 e Toluca por 2 a 0 no agregado. Na final contra o Pumas, abriu 3 a 0 no Estadio Universitario com gols de Gignac, Aquino e Rafael Sóbis, perdeu por 4 a 1 após a prorrogação na Cidade do México, com 4 a 4 no agregado, e ganhou nos pênaltis por 4 a 2. Foi o quarto título do clube.",
+    "en": "Ricardo Ferretti's Tigres went into the Apertura 2015 play-offs as fifth seeds on 28 points and knocked out Chiapas 3-1 and Toluca 2-0 on aggregate. In the final against Pumas they won 3-0 at the Estadio Universitario with goals from Gignac, Aquino and Rafael Sóbis, lost 4-1 after extra time in Mexico City to leave it 4-4 on aggregate, and took the shoot-out 4-2. It was the club's fourth title.",
+    "es": "El Tigres de Ricardo Ferretti entró a la liguilla del Apertura 2015 como quinto lugar, con 28 puntos, y eliminó a Chiapas por 3 a 1 y a Toluca por 2 a 0 en el global. En la final ante Pumas ganó 3 a 0 en el Estadio Universitario con goles de Gignac, Aquino y Rafael Sóbis, perdió 4 a 1 tras la prórroga en Ciudad de México, con 4 a 4 en el global, y se impuso en los penales por 4 a 2. Fue el cuarto título del club."
+  },
+  "players": [
+    {
+      "name": "Nahuel Guzmán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Israel Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juninho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Ayala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Torres Nilo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Sóbis",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André-Pierre Gignac",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Damián Álvarez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Antonio Briseño",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Iván Estrada",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Viniegra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Francisco Torres",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Guido Pizarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Aquino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique Palos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Rivas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jürgen Damm",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Dueñas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Uvaldo Luna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Genaro Castillo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonathan Espericueta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Esqueda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jairo González",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Egidio Arévalo Ríos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joffre Guerrón",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Lugo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amaury Escoto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alonso Zamora",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

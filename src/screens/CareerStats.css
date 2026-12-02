@@ -1,0 +1,234 @@
+/* Career statistics of a Patrono (/estatisticas). Page box and margins follow the subscription page;
+   the app shell (.native-app .app) adds the safe areas. Tables turn into stacked rows on a phone. */
+
+.career-stats-page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 12px 12px 64px;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.career-stats-page > .link-btn { justify-self: start; }
+.career-stats-head { display: grid; gap: 6px; justify-items: start; }
+.career-stats-head .member-badge { margin-left: 0; }
+.career-stats-title {
+  margin: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.career-stats-lead { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+
+/* ─── summary ─── */
+.career-stats-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.career-stats-summary > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-sm, var(--shadow));
+  min-width: 0;
+}
+.career-stats-summary dt {
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.career-stats-summary dd { margin: 0; font: 400 30px/1.05 'Anton', sans-serif; color: var(--green-dark); }
+
+/* ─── sections ─── */
+.career-stats-section {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.career-stats-section h2 {
+  margin: 0;
+  font: 400 22px/1.15 'Anton', sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.career-stats-note,
+.career-stats-empty,
+.career-stats-error { margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+.career-stats-empty { font-size: 14px; }
+.career-stats-error {
+  padding: 10px 12px;
+  border-left: 3px solid var(--red);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: var(--ink);
+}
+
+/* ─── tables ─── */
+.career-stats-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.career-stats-table th,
+.career-stats-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.18);
+  text-align: right;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.career-stats-table thead th {
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  vertical-align: bottom;
+}
+.career-stats-table thead th:first-child,
+.career-stats-table .career-stats-name { text-align: left; }
+.career-stats-table tbody tr:last-child > * { border-bottom: none; }
+.career-stats-name { display: table-cell; font-weight: 700; }
+.career-stats-name > span { display: block; overflow-wrap: anywhere; }
+.career-stats-name > small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* ─── best drafts ─── */
+.career-stats-drafts,
+.career-stats-titles,
+.career-stats-teaser { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.career-stats-draft {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.18);
+}
+.career-stats-draft:last-child { border-bottom: none; }
+.career-stats-rank { font: 400 26px/1 'Anton', sans-serif; color: var(--ink-soft); text-align: center; }
+.career-stats-draft-main,
+.career-stats-title-main { display: grid; gap: 2px; min-width: 0; }
+.career-stats-draft-main strong,
+.career-stats-title-main strong { overflow-wrap: anywhere; }
+.career-stats-draft-main > span,
+.career-stats-title-main > span { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.career-stats-draft-result {
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── titles ─── */
+.career-stats-title-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.18);
+}
+.career-stats-title-row:last-child { border-bottom: none; }
+.career-stats-title-date { font: 700 12px/1.4 'Courier Prime', monospace; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.career-stats-title-row.is-medal .career-stats-title-main strong::before { content: '🏅 '; }
+.career-stats-title-row.is-campaign .career-stats-title-main strong::before { content: '🏆 '; }
+
+/* ─── locked teaser ─── */
+.career-stats-locked {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: var(--shadow);
+}
+.career-stats-locked-title { margin: 0; font: 400 24px/1.15 'Anton', sans-serif; text-transform: uppercase; }
+.career-stats-teaser li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.45);
+}
+.career-stats-teaser strong { font-size: 15px; }
+.career-stats-teaser span { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.career-stats-locked-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.career-stats-call { min-height: 44px; }
+
+/* ─── phone: stacked rows ─── */
+@media (max-width: 560px) {
+  .career-stats-page { padding-inline: 8px; gap: 16px; }
+  .career-stats-section,
+  .career-stats-locked { padding: 14px 14px; }
+  /* One line per number: three boxes side by side cut a long label ("APROVEITAMENTO") mid-word. */
+  .career-stats-summary { grid-template-columns: minmax(0, 1fr); gap: 0; border: 2px solid var(--ink); background: var(--paper-card); box-shadow: var(--shadow-sm, var(--shadow)); }
+  .career-stats-summary > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid rgba(var(--ink-rgb), 0.18);
+    box-shadow: none;
+  }
+  .career-stats-summary > div:last-child { border-bottom: 0; }
+  .career-stats-summary dd { font-size: 24px; }
+
+  /* The table keeps its roles; each row becomes a card with labelled cells. */
+  .career-stats-table,
+  .career-stats-table tbody { display: block; }
+  .career-stats-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .career-stats-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(var(--ink-rgb), 0.18);
+  }
+  .career-stats-table tbody tr:last-child { border-bottom: none; }
+  .career-stats-table th,
+  .career-stats-table td { display: block; padding: 0; border: none; text-align: left; }
+  .career-stats-opponents tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .career-stats-table .career-stats-name { grid-column: 1 / -1; }
+  .career-stats-table td::before {
+    content: attr(data-label);
+    display: block;
+    font: 700 10px/1.3 'Courier Prime', monospace;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .career-stats-draft { grid-template-columns: 26px minmax(0, 1fr); }
+  .career-stats-draft-result {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    white-space: normal;
+  }
+  .career-stats-title-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

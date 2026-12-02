@@ -1,0 +1,244 @@
+{
+  "id": "2012-tigres-uanl",
+  "year": 2012,
+  "club": "Tigres UANL",
+  "shortName": "TIG",
+  "title": {
+    "pt": "Campeonato Mexicano Apertura 2011",
+    "en": "Mexican Primera División Apertura 2011",
+    "es": "Campeonato Mexicano Apertura 2011"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#F4C300",
+    "secondary": "#003B70"
+  },
+  "curiosity": {
+    "pt": "Terceiro no Apertura 2011, com 28 pontos, o Tigres de Ricardo Ferretti atravessou a liguilla sofrendo um único gol: 4 a 0 no agregado sobre o Pachuca, 1 a 0 sobre o Querétaro e 4 a 1 sobre o Santos Laguna na final. Damián Álvarez fez o único gol da ida no Estádio Corona, em 8 de dezembro de 2011, e três dias depois Héctor Mancilla, Danilinho e Alan Pulido viraram a volta no Estádio Universitário para 3 a 1.",
+    "en": "Third in the Apertura 2011 with 28 points, Ricardo Ferretti's Tigres conceded a single goal in the liguilla: 4-0 on aggregate against Pachuca, 1-0 against Querétaro and 4-1 against Santos Laguna in the final. Damián Álvarez scored the only goal of the first leg at the Estadio Corona on 8 December 2011, and three days later Héctor Mancilla, Danilinho and Alan Pulido turned the return around for a 3-1 win at the Estadio Universitario.",
+    "es": "Tercero en el Apertura 2011, con 28 puntos, el Tigres de Ricardo Ferretti atravesó la liguilla con un solo gol en contra: 4 a 0 global sobre Pachuca, 1 a 0 sobre Querétaro y 4 a 1 sobre Santos Laguna en la final. Damián Álvarez hizo el único gol de la ida en el Estadio Corona el 8 de diciembre de 2011, y tres días después Héctor Mancilla, Danilinho y Alan Pulido remontaron la vuelta en el Estadio Universitario para el 3 a 1."
+  },
+  "players": [
+    {
+      "name": "Enrique Palos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Israel Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juninho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Ayala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Éder Borelli",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Torres Nilo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Mancilla",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danilinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Damián Álvarez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Navarro Morán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Viniegra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Lobos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Toledo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Acuña",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alan Pulido",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emmanuel Cerda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édgar Pacheco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lampros Kontogiannis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Arturo Rivas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alberto Acosta",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Dueñas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Salcido",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

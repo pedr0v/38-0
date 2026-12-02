@@ -1,0 +1,237 @@
+{
+  "id": "2007-america-sula",
+  "year": 2007,
+  "club": "América",
+  "shortName": "AME",
+  "title": {
+    "pt": "Vice da Sul-Americana 2007",
+    "en": "Sudamericana 2007 runners-up",
+    "es": "Subcampeón de la Sudamericana 2007"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#F9FF6B",
+    "secondary": "#004080"
+  },
+  "curiosity": {
+    "pt": "Daniel Brailovsky, ex-jogador do clube, assumiu o América em outubro de 2007 e chegou à final da Copa Sul-Americana depois de eliminar o Pachuca, campeão do ano anterior, o Vasco da Gama e o Millonarios. O time de Ochoa, Insúa e Cabañas perdeu por 3 a 2 no Azteca para o Arsenal de Sarandí e vencia por 2 a 0 na Argentina até os 83 minutos, quando o gol de Andrizzi deixou o agregado em 4 a 4 e deu a taça ao Arsenal pelos gols fora de casa.",
+    "en": "Daniel Brailovsky, a former player of the club, took charge of América in October 2007 and reached the Copa Sudamericana final by knocking out Pachuca, the holders, Vasco da Gama and Millonarios. The side of Ochoa, Insúa and Cabañas lost 3-2 at the Azteca to Arsenal de Sarandí and led 2-0 in Argentina until the 83rd minute, when Andrizzi's goal made it 4-4 on aggregate and gave Arsenal the trophy on away goals.",
+    "es": "Daniel Brailovsky, exjugador del club, asumió en el América en octubre de 2007 y llegó a la final de la Copa Sudamericana tras eliminar a Pachuca, el campeón vigente, a Vasco da Gama y a Millonarios. El equipo de Ochoa, Insúa y Cabañas perdió 3 a 2 en el Azteca ante Arsenal de Sarandí y ganaba 2 a 0 en Argentina hasta el minuto 83, cuando el gol de Andrizzi dejó el global 4 a 4 y le dio la copa a Arsenal por los goles de visitante."
+  },
+  "players": [
+    {
+      "name": "Guillermo Ochoa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José Antonio Castro",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Óscar Rojas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Duilio Davino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ricardo Rojas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ismael Rodríguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Germán Villa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alejandro Argüello",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Carlos Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Carlos Mosqueda",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Federico Insúa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucas Castromán",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Salvador Cabañas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rodrigo López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Enrique Esqueda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

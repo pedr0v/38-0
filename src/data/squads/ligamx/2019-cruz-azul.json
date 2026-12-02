@@ -1,0 +1,224 @@
+{
+  "id": "2019-cruz-azul",
+  "year": 2019,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2018",
+    "en": "Liga MX Apertura 2018 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2018"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Líder da fase regular do Apertura 2018 com 36 pontos, o Cruz Azul de Pedro Caixinha já tinha ganhado a Copa MX em 31 de outubro, com um 2 a 0 sobre o Monterrey fora de casa. Na liguilla, eliminou o Querétaro por 3 a 1 e o Monterrey pela melhor campanha, depois de 1 a 1 no agregado. A final contra o América teve os dois jogos no Estadio Azteca: 0 a 0 na ida e derrota por 2 a 0 na volta, com dois gols de Edson Álvarez.",
+    "en": "Top of the Apertura 2018 regular phase with 36 points, Pedro Caixinha's Cruz Azul had already lifted the Copa MX on 31 October with a 2-0 win away to Monterrey. In the play-offs they beat Querétaro 3-1 on aggregate and went past Monterrey as the higher seed after a 1-1 aggregate draw. Both legs of the final against América were played at the Estadio Azteca: a 0-0 draw, then a 2-0 defeat to two Edson Álvarez goals.",
+    "es": "Líder de la fase regular del Apertura 2018 con 36 puntos, el Cruz Azul de Pedro Caixinha ya había ganado la Copa MX el 31 de octubre, con un 2 a 0 en casa de Monterrey. En la liguilla eliminó a Querétaro por 3 a 1 y a Monterrey por su mejor posición en la tabla, tras un 1 a 1 global. La final ante América tuvo sus dos partidos en el Estadio Azteca: 0 a 0 en la ida y derrota por 2 a 0 en la vuelta, con dos goles de Edson Álvarez."
+  },
+  "players": [
+    {
+      "name": "José de Jesús Corona",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Allison",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pablo Aguilar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio César Domínguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Igor Lichnovsky",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gerardo Flores",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrián Aldrete",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Madueña",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordan Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Salas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Misael Domínguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Baca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Alvarado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Cauteruccio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milton Caraglio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Elías Hernández",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Édgar Méndez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Rentería",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martín Zúñiga",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Iván Marcone",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

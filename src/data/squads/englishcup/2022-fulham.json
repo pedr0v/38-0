@@ -1,0 +1,241 @@
+{
+  "id": "2022-fulham",
+  "year": 2022,
+  "club": "Fulham",
+  "shortName": "FUL",
+  "title": {
+    "pt": "Championship 2022",
+    "en": "Championship 2022",
+    "es": "Championship 2022"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Fulham de Marco Silva quebrou recordes em 2021-22, marcando 106 gols na liga e somando 90 pontos para vencer o Championship com folga.",
+    "en": "Marco Silva's Fulham smashed records in 2021-22, scoring 106 league goals and racking up 90 points to win the Championship at a canter.",
+    "es": "El Fulham de Marco Silva batió récords en 2021-22, marcando 106 goles en la liga y acumulando 90 puntos para ganar el Championship con comodidad."
+  },
+  "players": [
+    {
+      "name": "Marek Rodak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Slovakia international keeper between the posts"
+      }
+    },
+    {
+      "name": "Kenny Tete",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch right-back signed from Lyon"
+      }
+    },
+    {
+      "name": "Tosin Adarabioyo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall ball-playing centre-back"
+      }
+    },
+    {
+      "name": "Tim Ream",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced USA international and calming defensive presence"
+      }
+    },
+    {
+      "name": "Antonee Robinson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rapid attacking left-back capped by the USA"
+      }
+    },
+    {
+      "name": "Jean Michael Seri",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ivorian deep-lying playmaker who dictated tempo"
+      }
+    },
+    {
+      "name": "Harrison Reed",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious central midfielder"
+      }
+    },
+    {
+      "name": "Harry Wilson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh winger who weighed in with goals and assists from the right"
+      }
+    },
+    {
+      "name": "Bobby Decordova-Reid",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile Jamaica international attacker"
+      }
+    },
+    {
+      "name": "Neeskens Kebano",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative wide forward who shone in the run-in"
+      }
+    },
+    {
+      "name": "Aleksandar Mitrovic",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Serbian striker whose record 43 league goals broke the Championship scoring mark"
+      }
+    },
+    {
+      "name": "Nathaniel Chalobah",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield option providing physicality"
+      }
+    },
+    {
+      "name": "Denis Odoi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender covering across the back line"
+      }
+    },
+    {
+      "name": "Paulo Gazzaniga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "former Tottenham keeper as backup"
+      }
+    }
+  ]
+}

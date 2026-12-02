@@ -1,0 +1,361 @@
+{
+  "id": "1998-arsenal",
+  "year": 1998,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Dobradinha 1998",
+    "en": "Double 1998",
+    "es": "Doblete 1998"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira temporada completa, Arsene Wenger fundiu a velha defesa inglesa com o talento continental para vencer a dobradinha de Liga e FA Cup, superando o United com uma famosa arrancada no fim da temporada.",
+    "en": "In his first full season Arsene Wenger fused the old English back four with continental flair to win the League and FA Cup Double, overhauling United with a famous late-season surge.",
+    "es": "En su primera temporada completa, Arsene Wenger fusionó la vieja defensa inglesa con el talento continental para ganar el doblete de Liga y FA Cup, superando al United con una famosa arrancada al final de la temporada."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Safe Hands, England's commanding number one behind the famous back four"
+      }
+    },
+    {
+      "name": "Alex Manninger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Austrian keeper whose run of clean sheets kept the title bid alive"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Evergreen right-back and a pillar of the legendary back four"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Mr Arsenal, the inspirational captain whose strike sealed the title"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Towering centre-half and Adams's long-time defensive partner"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tenacious, uncompromising man-marker in the Double-winning defence"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless left-back completing the iconic back four"
+      }
+    },
+    {
+      "name": "Gilles Grimandi",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Frenchman who covered defence and midfield"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Imperious French powerhouse who dominated the centre of the pitch"
+      }
+    },
+    {
+      "name": "Emmanuel Petit",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Ponytailed World Cup winner who formed a peerless midfield axis with Vieira"
+      }
+    },
+    {
+      "name": "Marc Overmars",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Flying Dutchman whose pace and crucial goals lit up the title run-in"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "The Romford Pele, a tireless engine on the right of midfield"
+      }
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "The Iceman, a sublime Dutch artist and Footballer of the Year"
+      }
+    },
+    {
+      "name": "Ian Wright",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Beloved record goalscorer in his final season at Highbury"
+      }
+    },
+    {
+      "name": "Nicolas Anelka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Precocious teenage striker whose pace and finishing earned a starting role"
+      }
+    },
+    {
+      "name": "Christopher Wreh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Liberian forward whose vital goals proved priceless in the run-in"
+      }
+    },
+    {
+      "name": "Stephen Hughes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder who deputised in central areas"
+      }
+    },
+    {
+      "name": "David Platt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced former England captain offering midfield know-how"
+      }
+    },
+    {
+      "name": "Luis Boa Morte",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy Portuguese forward providing attacking cover"
+      }
+    },
+    {
+      "name": "Matthew Upson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young centre-half on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Remi Garde",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced French midfielder lending depth to the engine room"
+      }
+    },
+    {
+      "name": "Alberto Mendez",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fringe attacking midfielder in the Double squad"
+      }
+    }
+  ]
+}

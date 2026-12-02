@@ -1,0 +1,357 @@
+{
+  "id": "2005-athletico-pr-lib-vice",
+  "year": 2005,
+  "club": "Athletico Paranaense",
+  "shortName": "CAP",
+  "title": {
+    "pt": "Vice da Libertadores 2005",
+    "en": "Libertadores 2005 runners-up",
+    "es": "Subcampeón de la Libertadores 2005"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#CE181E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Furacão de Antônio Lopes chegou à primeira final de Libertadores entre brasileiros, mas não pôde mandar a ida na Arena da Baixada: a CONMEBOL exigia capacidade superior a 40 mil, contra cerca de 24 mil do estádio, e o 1 a 1 — com gol de cabeça de Aloísio — foi disputado no Beira-Rio, em Porto Alegre, antes do 4 a 0 do São Paulo no Morumbi. No caminho, Diego brilhou nos pênaltis contra o Cerro Porteño, com Evandro, de 18 anos, convertendo a cobrança decisiva; houve revanche sobre o Santos, na primeira vitória do CAP na Vila Belmiro, com dois gols de Aloísio, e 5 a 2 no agregado contra o Chivas.",
+    "en": "Antônio Lopes's Furacão reached the first all-Brazilian Libertadores final but could not host the first leg at home: CONMEBOL required a capacity above 40,000, while the Arena da Baixada held around 24,000, so the 1–1 draw — with Aloísio heading the goal — was played at Beira-Rio in Porto Alegre before São Paulo won 4–0 at the Morumbi. On the way, Diego was the hero in the shootout against Cerro Porteño, with 18-year-old Evandro scoring the winner; CAP took revenge on Santos with its first-ever win at Vila Belmiro, powered by an Aloísio brace, and beat Chivas 5–2 on aggregate.",
+    "es": "El Furacão de Antônio Lopes llegó a la primera final de Libertadores entre brasileños, pero no pudo jugar la ida en casa: la CONMEBOL exigía una capacidad superior a 40 mil espectadores, mientras la Arena da Baixada albergaba cerca de 24 mil, por lo que el 1 a 1 — con gol de cabeza de Aloísio — se disputó en el Beira-Rio de Porto Alegre antes del 4 a 0 de São Paulo en el Morumbi. En el camino, Diego fue el héroe en los penaltis contra Cerro Porteño, con Evandro, de 18 años, convirtiendo el decisivo; el CAP se vengó de Santos con su primera victoria en Vila Belmiro, impulsado por un doblete de Aloísio, y superó a Chivas por 5 a 2 en el global."
+  },
+  "players": [
+    {
+      "name": "Diego",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Herói nos pênaltis contra o Cerro Porteño nas oitavas"
+      }
+    },
+    {
+      "name": "Tiago Cardoso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva imediato do gol na campanha continental"
+      }
+    },
+    {
+      "name": "Jancarlos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cruzou para o gol de Aloísio na final"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro contratado em 2005 junto ao Paulista"
+      }
+    },
+    {
+      "name": "Durval",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pilar da zaga, marcou contra na final do Beira-Rio"
+      }
+    },
+    {
+      "name": "Marcão",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão da campanha vice-campeã da América"
+      }
+    },
+    {
+      "name": "Felipe Baloy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro panamenho do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Cocito",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Primeiro volante da equipe de Antônio Lopes"
+      }
+    },
+    {
+      "name": "Alan Bahia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante titular, foi expulso na ida das quartas de final"
+      }
+    },
+    {
+      "name": "André Rocha",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Começou o segundo jogo da final"
+      }
+    },
+    {
+      "name": "Rodrigo Souto",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de composição do elenco"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Já vendido ao Shakhtar por €8 milhões, ficou emprestado para a Libertadores antes de virar craque do Manchester City"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Chivas e acertou a trave em pênalti na final"
+      }
+    },
+    {
+      "name": "Evandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Aos 18 anos, converteu o pênalti decisivo contra o Cerro Porteño"
+      }
+    },
+    {
+      "name": "Vladimir Marín",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Colombiano especialista em bola parada"
+      }
+    },
+    {
+      "name": "Aloísio Chulapa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o único gol do Furacão na final e foi anunciado pelo São Paulo dias depois"
+      }
+    },
+    {
+      "name": "Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra Cerro e Santos e fez dois gols no Chivas"
+      }
+    },
+    {
+      "name": "Dênis Marques",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou gols na fase de grupos"
+      }
+    },
+    {
+      "name": "Cléo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Cerro Porteño"
+      }
+    },
+    {
+      "name": "Dagoberto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ficou lesionado durante boa parte da campanha"
+      }
+    },
+    {
+      "name": "Maciel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou dois gols contra o Libertad"
+      }
+    },
+    {
+      "name": "Jorge Henrique",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jovem atacante vindo do Náutico"
+      }
+    }
+  ]
+}

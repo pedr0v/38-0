@@ -1,0 +1,364 @@
+{
+  "id": "1987-everton",
+  "year": 1987,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "First Division 1987",
+    "en": "First Division 1987",
+    "es": "First Division 1987"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Everton de Howard Kendall reconquistou o título sem um centroavante reconhecido depois de vender Gary Lineker, distribuindo os gols entre o elenco num verdadeiro triunfo coletivo.",
+    "en": "Howard Kendall's Everton reclaimed the title without a recognised star striker after selling Gary Lineker, sharing the goals around in a true team triumph.",
+    "es": "El Everton de Howard Kendall reconquistó el título sin un centrodelantero reconocido después de vender a Gary Lineker, repartiendo los goles en la plantilla en un verdadero triunfo colectivo."
+  },
+  "players": [
+    {
+      "name": "Neville Southall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Outstanding Welsh keeper, the dominant goalkeeper of his generation"
+      }
+    },
+    {
+      "name": "Bobby Mimms",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper offering cover"
+      }
+    },
+    {
+      "name": "Gary Stevens",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic, overlapping England right-back"
+      }
+    },
+    {
+      "name": "Pat Van den Hauwe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tough, uncompromising left-back nicknamed Psycho Pat"
+      }
+    },
+    {
+      "name": "Kevin Ratcliffe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Lightning-quick Welsh captain lifting another championship"
+      }
+    },
+    {
+      "name": "Dave Watson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Strong, reliable centre-back now first choice at the back"
+      }
+    },
+    {
+      "name": "Derek Mountfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed defender providing cover and a goal threat"
+      }
+    },
+    {
+      "name": "Neil Pointon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young left-back establishing himself in the side"
+      }
+    },
+    {
+      "name": "Kevin Sheedy",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Left foot of pure quality supplying the killer passes and free-kicks"
+      }
+    },
+    {
+      "name": "Trevor Steven",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Skilful right-sided midfielder full of running and craft"
+      }
+    },
+    {
+      "name": "Peter Reid",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative, intelligent midfield engine and on-field leader"
+      }
+    },
+    {
+      "name": "Paul Bracewell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant passer battling back from a serious ankle injury"
+      }
+    },
+    {
+      "name": "Kevin Langley",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Midfielder who featured heavily in the first half of the season"
+      }
+    },
+    {
+      "name": "Paul Power",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran left-sided signing who proved an inspired late-career addition"
+      }
+    },
+    {
+      "name": "Graeme Sharp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Powerful Scottish centre-forward leading the line superbly"
+      }
+    },
+    {
+      "name": "Adrian Heath",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Nimble forward linking play and chipping in with goals"
+      }
+    },
+    {
+      "name": "Wayne Clarke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Mid-season signing whose goals helped clinch the title"
+      }
+    },
+    {
+      "name": "Alan Harper",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile utility man covering several positions"
+      }
+    },
+    {
+      "name": "Paul Wilkinson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Forward who contributed important goals as cover"
+      }
+    },
+    {
+      "name": "Ian Snodin",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Energetic midfield signing arriving mid-season"
+      }
+    },
+    {
+      "name": "Warren Aspinall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young forward on the fringes"
+      }
+    },
+    {
+      "name": "Ian Marshall",
+      "pos": [
+        "ZAG",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile young player providing depth"
+      }
+    }
+  ]
+}

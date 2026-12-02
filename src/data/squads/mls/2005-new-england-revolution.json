@@ -1,0 +1,262 @@
+{
+  "id": "2005-new-england-revolution",
+  "year": 2005,
+  "club": "New England Revolution",
+  "shortName": "NER",
+  "title": {
+    "pt": "Vice da MLS 2005",
+    "en": "MLS 2005 runners-up",
+    "es": "Subcampeón de la MLS 2005"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#0a2240",
+    "secondary": "#ce0e2d"
+  },
+  "curiosity": {
+    "pt": "Taylor Twellman fez 17 gols, levou a Chuteira de Ouro e o prêmio de MVP da liga, e o New England Revolution de Steve Nicol terminou em primeiro no Leste com 59 pontos. Nos playoffs, o time virou o confronto com o MetroStars com um 3 a 1 em casa e bateu o Chicago Fire por 1 a 0, gol de Clint Dempsey aos 4 minutos. Na final em Frisco, reedição da de 2002, o LA Galaxy venceu de novo: 1 a 0, gol de Guillermo Ramírez aos 107 minutos, na prorrogação.",
+    "en": "Taylor Twellman scored 17 goals, won the Golden Boot and the league MVP award, and Steve Nicol's New England Revolution finished top of the East with 59 points. In the playoffs they turned their tie with the MetroStars around with a 3-1 home win and beat the Chicago Fire 1-0 through a Clint Dempsey goal in the 4th minute. In the final in Frisco, a rematch of 2002, the LA Galaxy won again: 1-0, Guillermo Ramírez scoring in the 107th minute.",
+    "es": "Taylor Twellman hizo 17 goles, ganó la Bota de Oro y el premio al MVP de la liga, y el New England Revolution de Steve Nicol terminó primero del Este con 59 puntos. En los playoffs dio vuelta su llave con MetroStars con un 3 a 1 en casa y venció 1 a 0 al Chicago Fire, con gol de Clint Dempsey a los 4 minutos. En la final en Frisco, reedición de la de 2002, el LA Galaxy volvió a ganar: 1 a 0, con gol de Guillermo Ramírez a los 107 minutos."
+  },
+  "players": [
+    {
+      "name": "José Cancela",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andy Dorman",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jay Heaps",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jamie Holmes",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Shalrie Joseph",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ryan Latham",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pat Noonan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Phillips",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matt Reis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Khano Smith",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Taylor Twellman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Doug Warren",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clint Dempsey",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Connally Edozien",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joe Franchino",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Hernandez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Avery John",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeff Larentowicz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marshall Leonard",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michael Parkhurst",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steve Ralston",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "James Riley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luke Vercollone",
+      "pos": [
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

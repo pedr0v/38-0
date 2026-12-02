@@ -1,0 +1,389 @@
+{
+  "id": "2021-atletico-mg",
+  "year": 2021,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Brasileirão 2021",
+    "en": "Brasileirão 2021",
+    "es": "Brasileirão 2021"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Galo encerrou um jejum de 50 anos no Brasileirão com 84 pontos e ainda fechou o ano com a tríplice coroa: Brasileiro, Copa do Brasil e Mineiro.",
+    "en": "Galo ended a 50-year drought in the Brasileirão with 84 points and capped the year with a treble: Brasileiro, Copa do Brasil and Mineiro.",
+    "es": "El Galo terminó una sequía de 50 años en el Brasileirão con 84 puntos y además cerró el año con la triple corona: Brasileiro, Copa do Brasil y Mineiro."
+  },
+  "players": [
+    {
+      "name": "Everson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "muralha do Galo e pegador de pênaltis no ano da fila quebrada"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva experiente do elenco tricampeão no ano"
+      }
+    },
+    {
+      "name": "Mariano",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano confiável dos dois lados da defesa"
+      }
+    },
+    {
+      "name": "Guga",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral ofensivo no rodízio do time de Cuca"
+      }
+    },
+    {
+      "name": "Junior Alonso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "paraguaio impecável, pilar da melhor defesa do campeonato"
+      }
+    },
+    {
+      "name": "Nathan Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "raça e firmeza ao lado de Alonso na zaga campeã"
+      }
+    },
+    {
+      "name": "Réver",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e ídolo, ergueu a taça que esperou a vida toda"
+      }
+    },
+    {
+      "name": "Igor Rabello",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "peça de confiança no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Guilherme Arana",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "melhor lateral esquerdo do país no ano do título"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação implacável, surpresa da temporada"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equilíbrio e saída de bola no meio campeão"
+      }
+    },
+    {
+      "name": "Tchê Tchê",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatilidade no rodízio do meio-campo do Galo"
+      }
+    },
+    {
+      "name": "Nacho Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino de classe que organizou o time de Cuca"
+      }
+    },
+    {
+      "name": "Matías Zaracho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegadas na área e gols decisivos no mata-mata do ano"
+      }
+    },
+    {
+      "name": "Hyoran",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota fina saindo do banco na campanha"
+      }
+    },
+    {
+      "name": "Jefferson Savarino",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "venezuelano habilidoso no ataque do Galo campeão"
+      }
+    },
+    {
+      "name": "Keno",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e gols pela esquerda no ano da fila quebrada"
+      }
+    },
+    {
+      "name": "Eduardo Vargas",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chileno oportunista no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Hulk",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "craque e artilheiro do Brasileirão, dono do ano de 2021"
+      }
+    },
+    {
+      "name": "Diego Costa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço de peso para a reta final do título"
+      }
+    },
+    {
+      "name": "Eduardo Sasha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante chegou no meio do ano e somou gols no título"
+      }
+    },
+    {
+      "name": "Dodô",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral experiente, reserva imediato de Arana"
+      }
+    },
+    {
+      "name": "Nathan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia ex-Chelsea chegou no segundo semestre do bi"
+      }
+    },
+    {
+      "name": "Marrony",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante negociado com o Midtjylland durante a temporada"
+      }
+    }
+  ]
+}

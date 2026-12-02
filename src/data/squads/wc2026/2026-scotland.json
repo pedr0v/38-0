@@ -1,0 +1,421 @@
+{
+  "id": "2026-scotland",
+  "year": 2026,
+  "club": "Scotland",
+  "shortName": "SCO",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#0065BF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na primeira Copa desde 1998, a Escócia de Steve Clarke venceu o Haiti por 1 a 0, gol de John McGinn, e conquistou sua primeira vitória em Mundiais desde 1990. Depois perdeu por 1 a 0 para o Marrocos e por 3 a 0 para o Brasil, e o terceiro lugar no grupo não bastou para ficar entre os melhores terceiros. Caiu na fase de grupos.",
+    "en": "Back at a World Cup for the first time since 1998, Steve Clarke's Scotland beat Haiti 1-0 with a John McGinn goal, their first World Cup win since 1990. Defeats to Morocco (1-0) and Brazil (3-0) followed, and third place in the group was not enough to make the best eight third-placed teams. They went out in the group stage.",
+    "es": "En su primer Mundial desde 1998, la Escocia de Steve Clarke venció 1 a 0 a Haití con gol de John McGinn, su primera victoria mundialista desde 1990. Después perdió 1 a 0 con Marruecos y 3 a 0 con Brasil, y el tercer puesto del grupo no le alcanzó para estar entre los mejores terceros. Quedó eliminada en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Scott McTominay",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Eleito melhor jogador da Serie A no título do Napoli, motor do meio-campo.",
+          "en": "Voted Serie A's best player in Napoli's title win, the engine of the midfield.",
+          "es": "Elegido mejor jugador de la Serie A en el título del Napoli, motor del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Andrew Robertson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão e lateral-esquerdo campeão da Premier League e Champions pelo Liverpool.",
+          "en": "Captain and left-back, Premier League and Champions League winner with Liverpool.",
+          "es": "Capitán y lateral izquierdo, campeón de la Premier League y la Champions con el Liverpool."
+        }
+      }
+    },
+    {
+      "name": "John McGinn",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia box-to-box do Aston Villa, energia e gols pela seleção.",
+          "en": "Box-to-box midfielder for Aston Villa, energy and goals for the national team.",
+          "es": "Mediocampista box-to-box del Aston Villa, energía y goles con la selección."
+        }
+      }
+    },
+    {
+      "name": "Billy Gilmour",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de primeiro passe do Napoli, organização do meio.",
+          "en": "Deep-lying playmaker for Napoli, organizes the midfield.",
+          "es": "Mediocampista defensivo de primer pase del Napoli, organización del medio."
+        }
+      }
+    },
+    {
+      "name": "Kieran Tierney",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor versátil pela esquerda, retorno ao Celtic.",
+          "en": "Versatile defender down the left, back at Celtic.",
+          "es": "Defensor versátil por la izquierda, regreso al Celtic."
+        }
+      }
+    },
+    {
+      "name": "Jack Hendry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro forte no jogo aéreo, peça da defesa em três.",
+          "en": "Centre-back strong in the air, a piece of the back three.",
+          "es": "Central fuerte en el juego aéreo, pieza de la defensa de tres."
+        }
+      }
+    },
+    {
+      "name": "Grant Hanley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor experiente, liderança na linha de zaga.",
+          "en": "Experienced defender, leadership in the back line.",
+          "es": "Defensor experimentado, liderazgo en la línea defensiva."
+        }
+      }
+    },
+    {
+      "name": "Aaron Hickey",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito de chegada ao ataque, jovem do Brentford.",
+          "en": "Attacking right-back, a young player from Brentford.",
+          "es": "Lateral derecho con llegada al ataque, joven del Brentford."
+        }
+      }
+    },
+    {
+      "name": "Che Adams",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante de movimentação e finalização, referência ofensiva.",
+          "en": "Striker with movement and finishing, an attacking reference point.",
+          "es": "Delantero centro de movilidad y definición, referencia ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Ben Doak",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz e habilidoso, joia da nova geração escocesa.",
+          "en": "Fast and skilful winger, a gem of the new Scottish generation.",
+          "es": "Extremo veloz y habilidoso, joya de la nueva generación escocesa."
+        }
+      }
+    },
+    {
+      "name": "Angus Gunn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular, segurança entre as traves dos Tartan Army.",
+          "en": "First-choice goalkeeper, the Tartan Army's safety between the posts.",
+          "es": "Portero titular, seguridad entre los palos de los Tartan Army."
+        }
+      }
+    },
+    {
+      "name": "Liam Kelly",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva da seleção escocesa",
+          "en": "backup goalkeeper for Scotland",
+          "es": "portero suplente de la selección escocesa"
+        }
+      }
+    },
+    {
+      "name": "Lyndon Dykes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante de área, alternativa física no ataque.",
+          "en": "Penalty-box striker, a physical option up front.",
+          "es": "Delantero centro de área, alternativa física en el ataque."
+        }
+      }
+    },
+    {
+      "name": "Ryan Christie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia trabalhador, opção de meio-campo e bolas paradas.",
+          "en": "Hard-working midfielder, a midfield and set-piece option.",
+          "es": "Mediocampista trabajador, opción de mediocampo y balón parado."
+        }
+      }
+    },
+    {
+      "name": "Anthony Ralston",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito reserva, revelado no Celtic.",
+          "en": "Backup right-back, brought through at Celtic.",
+          "es": "Lateral derecho suplente, formado en el Celtic."
+        }
+      }
+    },
+    {
+      "name": "Craig Gordon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro veterano do Hearts, lenda e liderança no vestiário escocês.",
+          "en": "Veteran goalkeeper at Hearts, a legend and a leader in the Scotland dressing room.",
+          "es": "Portero veterano del Hearts, leyenda y líder en el vestuario escocés."
+        }
+      }
+    },
+    {
+      "name": "Lewis Ferguson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão do Bologna, volante box-to-box com chegada e qualidade no passe.",
+          "en": "Bologna captain, a box-to-box midfielder with goals and quality on the ball.",
+          "es": "Capitán del Bologna, mediocampista box-to-box con llegada y calidad de pase."
+        }
+      }
+    },
+    {
+      "name": "Nathan Patterson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-direito veloz do Everton, opção ofensiva pela direita.",
+          "en": "Fast right-back at Everton, an attacking option down the right.",
+          "es": "Lateral derecho veloz del Everton, opción ofensiva por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Scott McKenna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro canhoto do Dinamo Zagreb, forte na marcação e no jogo aéreo.",
+          "en": "Left-footed centre-back at Dinamo Zagreb, strong in the tackle and in the air.",
+          "es": "Central zurdo del Dinamo Zagreb, fuerte en la marca y en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Lawrence Shankland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante artilheiro do Hearts, faro de gol na área.",
+          "en": "Prolific Hearts striker with a sharp eye for goal in the box.",
+          "es": "Delantero centro goleador del Hearts, olfato de gol en el área."
+        }
+      }
+    },
+    {
+      "name": "John Souttar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro dos Rangers, forte no jogo aéreo e na saída de bola.",
+          "en": "Rangers centre-back, strong in the air and bringing the ball out.",
+          "es": "Central de los Rangers, fuerte en el juego aéreo y en la salida."
+        }
+      }
+    },
+    {
+      "name": "Dom Hyam",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Wrexham, opção segura e disciplinada na defesa.",
+          "en": "Wrexham centre-back, a reliable and disciplined defensive option.",
+          "es": "Central del Wrexham, opción segura y disciplinada en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Kenny McLean",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Capitão do Norwich, meio-campista versátil e bom em bolas paradas.",
+          "en": "Norwich captain, a versatile midfielder good on set-pieces.",
+          "es": "Capitán del Norwich, mediocampista versátil y bueno en balón parado."
+        }
+      }
+    },
+    {
+      "name": "Findlay Curtis",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem meia ofensivo do Kilmarnock, promessa da nova geração escocesa.",
+          "en": "Young attacking midfielder at Kilmarnock, a prospect of Scotland's new wave.",
+          "es": "Joven mediapunta del Kilmarnock, promesa de la nueva generación escocesa."
+        }
+      }
+    },
+    {
+      "name": "George Hirst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante do Ipswich, ponto de referência alto na área.",
+          "en": "Ipswich striker, a tall target man in the box.",
+          "es": "Delantero centro del Ipswich, punto de referencia alto en el área."
+        }
+      }
+    },
+    {
+      "name": "Ross Stewart",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante do Southampton, volta à seleção após quatro anos.",
+          "en": "Southampton striker, back with Scotland after four years away.",
+          "es": "Delantero centro del Southampton, regreso a la selección tras cuatro años."
+        }
+      }
+    }
+  ]
+}

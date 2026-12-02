@@ -1,0 +1,273 @@
+{
+  "id": "northern-ireland-1958",
+  "year": 1958,
+  "club": "Northern Ireland",
+  "shortName": "NIR",
+  "title": {
+    "pt": "Quartas de final 1958",
+    "en": "Quarter-finalists 1958",
+    "es": "Cuartos de final 1958"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#00843D",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com pouco mais de 1,4 milhão de habitantes, a Irlanda do Norte segue sendo a menor nação a alcançar uma quarta de final de Copa do Mundo, vencendo a Tchecoslováquia duas vezes em nove dias — a segunda na prorrogação com dois goleiros lesionados — antes de um elenco exausto cair diante da França.",
+    "en": "With barely 1.4 million people, Northern Ireland remain the smallest nation ever to reach a World Cup quarter-final, beating Czechoslovakia twice in nine days — the second time in extra time with two broken goalkeepers — before an exhausted squad fell to France.",
+    "es": "Con apenas 1,4 millones de habitantes, Irlanda del Norte sigue siendo la nación más pequeña en alcanzar unos cuartos de final de Copa del Mundo, venciendo a Checoslovaquia dos veces en nueve días — la segunda en la prórroga con dos porteros lesionados — antes de que un plantel agotado cayera ante Francia."
+  },
+  "players": [
+    {
+      "name": "Danny Blanchflower",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and brain of the side, dictating every Northern Ireland attack from right-half; three years later he lifted the Double as Tottenham's on-pitch general."
+      }
+    },
+    {
+      "name": "Harry Gregg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Voted best goalkeeper of the tournament just months after pulling survivors from the burning wreckage of the Munich air disaster."
+      }
+    },
+    {
+      "name": "Peter McParland",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored five of Northern Ireland's six goals in Sweden, including both in the extra-time playoff win over Czechoslovakia."
+      }
+    },
+    {
+      "name": "Jimmy McIlroy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Burnley's silky inside-forward who formed the creative axis with Blanchflower and played every match of the campaign."
+      }
+    },
+    {
+      "name": "Billy Bingham",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Direct outside-right who started all five games in Sweden — and later managed Northern Ireland at the 1982 and 1986 World Cups."
+      }
+    },
+    {
+      "name": "Wilbur Cush",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Pocket-sized utility man who headed the winner against Czechoslovakia in Northern Ireland's first ever World Cup match."
+      }
+    },
+    {
+      "name": "Bertie Peacock",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Celtic's tireless left-half who shielded the back line all tournament until injury caught up with him in the playoff."
+      }
+    },
+    {
+      "name": "Dick Keith",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Newcastle right-back, ever-present through all five matches of the run to the quarter-final."
+      }
+    },
+    {
+      "name": "Willie Cunningham",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran stopper who anchored the middle of Peter Doherty's threadbare defence in Sweden."
+      }
+    },
+    {
+      "name": "Alf McMichael",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Newcastle left-back who played every minute of Northern Ireland's first World Cup campaign."
+      }
+    },
+    {
+      "name": "Tommy Casey",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hard-running wing-half who plugged gaps wherever the injury-ravaged squad needed him, playing the playoff with a gashed leg."
+      }
+    },
+    {
+      "name": "Norman Uprichard",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Deputised for the injured Gregg in the playoff, broke a hand and wrecked an ankle, and still played through extra time — there were no substitutes."
+      }
+    },
+    {
+      "name": "Jackie Scott",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Grimsby winger drafted into the playoff and the France quarter-final as injuries bit into the tiny squad."
+      }
+    },
+    {
+      "name": "Billy Simpson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rangers' centre-forward whose World Cup ended with a muscle tear in the very first training session in Sweden."
+      }
+    },
+    {
+      "name": "Derek Dougan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A raw 20-year-old leading the line in the opening win over Czechoslovakia; cult-hero stardom at Wolves came later."
+      }
+    },
+    {
+      "name": "Fay Coyle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Led the line against Argentina in his only appearance of the tournament."
+      }
+    },
+    {
+      "name": "Len Graham",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced Doncaster full-back named in the 22 but left at home when Doherty trimmed the travelling party to seventeen."
+      }
+    },
+    {
+      "name": "Sammy McCrory",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Southend striker who scored against England at Wembley on his only cap, then travelled to Sweden without playing a minute."
+      }
+    },
+    {
+      "name": "Sammy Chapman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Portsmouth half-back registered in the official 22 but one of the five players who never travelled to Sweden."
+      }
+    },
+    {
+      "name": "Tommy Hamill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva",
+        "legado": "Linfield defender among the home-based reserves who completed the registered squad list."
+      }
+    },
+    {
+      "name": "Roy Rea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva",
+        "legado": "Glenavon goalkeeper, third choice on the official list, who stayed in Ireland as a non-travelling reserve."
+      }
+    },
+    {
+      "name": "Bobby Trainor",
+      "pos": [
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "legado": "Coleraine outside-right who filled out the 22-man registration but never left home."
+      }
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "id": "2009-internacional-vice",
+  "year": 2009,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice do Brasileirão 2009",
+    "en": "Brasileirão 2009 runners-up",
+    "es": "Subcampeón del Brasileirão 2009"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Inter de D'Alessandro brigou ponto a ponto com o Flamengo de Adriano, mas viu o título escapar na rodada final; meses depois, o mesmo grupo se vingaria conquistando o bi da Libertadores.",
+    "en": "D'Alessandro's Inter fought point for point with Adriano's Flamengo, but watched the title slip away on the final round; months later, the same squad would take revenge by winning their second Libertadores.",
+    "es": "El Inter de D'Alessandro peleó punto a punto con el Flamengo de Adriano, pero vio el título escaparse en la última fecha; meses después, el mismo grupo se vengaría conquistando el bicampeonato de la Libertadores."
+  },
+  "players": [
+    {
+      "name": "Lauro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Defendeu o gol colorado na campanha que caiu na última rodada"
+      }
+    },
+    {
+      "name": "Michel Alves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goleiro de cobertura no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Danilo Silva",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral direito da campanha de 65 pontos, futuro Dynamo de Kiev"
+      }
+    },
+    {
+      "name": "Felipe Baloy",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Panamenho versátil no sistema defensivo colorado"
+      }
+    },
+    {
+      "name": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão da defesa que sustentou a briga pelo título"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Raça de sempre na zaga do vice de 2009"
+      }
+    },
+    {
+      "name": "Danny Morais",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reposição de confiança no miolo defensivo"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Apoio constante na esquerda, titular também no bi da América"
+      }
+    },
+    {
+      "name": "Marcelo Cordeiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção da lateral esquerda na campanha do vice"
+      }
+    },
+    {
+      "name": "Pablo Guiñazú",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "O Cholo: combate argentino que virou ídolo do Beira-Rio"
+      }
+    },
+    {
+      "name": "Sandro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jovem de imposição física a caminho do Tottenham"
+      }
+    },
+    {
+      "name": "Magrão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experiência no rodízio de contenção colorado"
+      }
+    },
+    {
+      "name": "Glaydson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de reposição na campanha de 2009"
+      }
+    },
+    {
+      "name": "D'Alessandro",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gênio argentino do vice que meses depois seria Rei da América"
+      }
+    },
+    {
+      "name": "Giuliano",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou jovem em 2009 e explodiria nas finais de 2010"
+      }
+    },
+    {
+      "name": "Andrezinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegada de trás e chute forte no rodízio criativo"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Remanescente de 2006 como peça de rodízio"
+      }
+    },
+    {
+      "name": "Taison",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Drible desconcertante revelado na campanha do vice"
+      }
+    },
+    {
+      "name": "Nilmar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Fase artilheira que o levou à Seleção e ao Villarreal no meio do ano"
+      }
+    },
+    {
+      "name": "Alecsandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homem-gol da reta final da campanha de 2009"
+      }
+    },
+    {
+      "name": "Walter",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Talento bruto da base no ataque colorado"
+      }
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "2021-milan",
+  "year": 2021,
+  "club": "Milan",
+  "shortName": "MIL",
+  "title": {
+    "pt": "Vice da Serie A 2021",
+    "en": "Serie A 2021 runners-up",
+    "es": "Subcampeón de la Serie A 2021"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#fb090b",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O segundo lugar só foi garantido na última rodada: em 23 de maio de 2021, o Milan venceu a Atalanta fora de casa por 2 a 0, com dois pênaltis de Franck Kessié, e voltou à Champions pela primeira vez desde 2013–14. O time de Stefano Pioli terminou com 79 pontos, 12 atrás da Inter. Zlatan Ibrahimović fez 15 gols na liga, e em 20 de dezembro de 2020 Rafael Leão marcou contra o Sassuolo aos 6,76 segundos, o gol mais rápido da Serie A.",
+    "en": "Second place was only secured on the final day: on 23 May 2021 Milan won 2-0 at Atalanta with two Franck Kessié penalties and returned to the Champions League for the first time since 2013–14. Stefano Pioli's team finished on 79 points, 12 behind Inter. Zlatan Ibrahimović was the top scorer with 15 league goals, and on 20 December 2020 Rafael Leão scored against Sassuolo after 6.76 seconds, the fastest goal in Serie A history.",
+    "es": "El segundo puesto se aseguró en la última fecha: el 23 de mayo de 2021 el Milan ganó 2 a 0 en casa de la Atalanta, con dos penales de Franck Kessié, y volvió a la Champions por primera vez desde 2013–14. El equipo de Stefano Pioli sumó 79 puntos, 12 menos que el Inter. Zlatan Ibrahimović hizo 15 goles en la liga, y el 20 de diciembre de 2020 Rafael Leão le marcó al Sassuolo a los 6,76 segundos, el gol más rápido de la Serie A."
+  },
+  "players": [
+    {
+      "name": "Ciprian Tătărușanu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Davide Calabria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diogo Dalot",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alessio Romagnoli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Théo Hernandez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pierre Kalulu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fikayo Tomori",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Simon Kjær",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matteo Gabbia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ismaël Bennacer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sandro Tonali",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hakan Çalhanoğlu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Soualiho Meïté",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brahim Díaz",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Maldini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rade Krunić",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Franck Kessié",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Samu Castillejo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Mandžukić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zlatan Ibrahimović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ante Rebić",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jens Petter Hauge",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafael Leão",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Saelemaekers",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

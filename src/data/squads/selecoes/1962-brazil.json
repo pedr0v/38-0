@@ -1,0 +1,277 @@
+{
+  "id": "1962-brazil",
+  "year": 1962,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeões Mundiais de 1962",
+    "en": "1962 World Champions",
+    "es": "Campeones Mundiales de 1962"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "curiosity": {
+    "pt": "Pelé se lesionou na segunda partida e o Brasil virou o time de Garrincha: o anjo das pernas tortas driblou o Chile inteiro rumo ao segundo título. Na final em Santiago, a seleção virou para cima da Tchecoslováquia por 3 a 1.",
+    "en": "Pelé was injured in the second match and Brazil became Garrincha's team: the angel with bent legs dribbled past the whole of Chile on the way to a second title. In the final in Santiago, the national team came from behind to beat Czechoslovakia 3–1.",
+    "es": "Pelé se lesionó en el segundo partido y Brasil se convirtió en el equipo de Garrincha: el ángel de las piernas torcidas regateó a todo Chile rumbo al segundo título. En la final en Santiago, la selección remontó para vencer a Checoslovaquia por 3 a 1."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Two-time world champion goalkeeper in 58 and 62, synonymous with security and elegance between the posts."
+      }
+    },
+    {
+      "name": "Djalma Santos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Named to the Team of the Tournament in three consecutive World Cups (54, 58 and 62) — for many, the greatest right-back in history."
+      }
+    },
+    {
+      "name": "Mauro Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant captain who lifted the Jules Rimet Trophy in Santiago, leader of the two-time champion defence."
+      }
+    },
+    {
+      "name": "Zito",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Brains of the Santos and national team midfield; scored Brazil's second goal in the 62 final."
+      }
+    },
+    {
+      "name": "Zózimo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Two-time world champion centre-back, a quiet and efficient presence alongside Mauro in the 62 defence."
+      }
+    },
+    {
+      "name": "Nílton Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The Encyclopaedia of Football: at 37, the inventor of the attacking full-back closed out his national team career with a second title."
+      }
+    },
+    {
+      "name": "Garrincha",
+      "pos": [
+        "PD"
+      ],
+      "overall": 96,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "With Pelé out, he carried Brazil on his own: best player of the World Cup and top scorer with 4 goals (shared), Garrincha's World Cup."
+      }
+    },
+    {
+      "name": "Didi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "The Ethiopian Prince, best player of the 58 World Cup and maestro of the second title — master of the swerving free kick and the tempo of the national team."
+      }
+    },
+    {
+      "name": "Coutinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Pelé's give-and-go partner at Santos, taken to Chile as a 19-year-old prospect."
+      }
+    },
+    {
+      "name": "Pelé",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "legado": "The best player in the world at the time and champion in 58, he scored a stunning goal against Mexico but was injured in the second match and watched the second title from the bench."
+      }
+    },
+    {
+      "name": "Pepe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "The Cannon of Vila Belmiro: called up for his second World Cup, he was kept out of the matches by injury."
+      }
+    },
+    {
+      "name": "Jair Marinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Fluminense full-back, immediate backup to Djalma Santos in the second title run."
+      }
+    },
+    {
+      "name": "Bellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "The captain who lifted the Jules Rimet in 58 accepted a backup role in 62 — two-time champion and a symbol of leadership."
+      }
+    },
+    {
+      "name": "Jurandir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "São Paulo defender, part of the two-time champion squad in Chile."
+      }
+    },
+    {
+      "name": "Altair",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Fluminense left-back, shadow of Nílton Santos in 62 and also present at the 66 World Cup."
+      }
+    },
+    {
+      "name": "Zequinha",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Palmeiras defensive midfielder, part of the champion squad without taking the field in Chile."
+      }
+    },
+    {
+      "name": "Mengálvio",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Midfielder of Pelé's great Santos side, taken along as an alternative to Zito and Didi."
+      }
+    },
+    {
+      "name": "Vavá",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Chest of Steel: 4 goals in 62 (shared top-scorer honours) and the only man to score in two consecutive World Cup finals, 58 and 62."
+      }
+    },
+    {
+      "name": "Amarildo",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The Possessed One: he replaced the injured Pelé, was decisive against Spain and opened the comeback in the final — the substitute who became the hero of the second title."
+      }
+    },
+    {
+      "name": "Jair da Costa",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Quick winger from Portuguesa, world champion at 22 before shining at Inter Milan."
+      }
+    },
+    {
+      "name": "Zagallo",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The Little Ant: a winger who tracked back to defend, he invented the modern 4-3-3 on the pitch and was a two-time champion as a player in 58 and 62."
+      }
+    },
+    {
+      "name": "Castilho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Goalkeeper of four World Cups (50, 54, 58 and 62), Fluminense idol and the national team's eternally loyal backup."
+      }
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "2024-ipswich-town",
+  "year": 2024,
+  "club": "Ipswich Town",
+  "shortName": "IPS",
+  "title": {
+    "pt": "Championship 2024 (vice)",
+    "en": "Championship 2024 (vice)",
+    "es": "Championship 2024 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#3A64A3",
+    "secondary": "#DE2434"
+  },
+  "curiosity": {
+    "pt": "O Ipswich completou acessos consecutivos, terminando em segundo atrás do Leicester em 2023-24 para chegar à Premier League pela primeira vez desde 2002 sob o comando de Kieran McKenna.",
+    "en": "Ipswich completed back-to-back promotions, finishing second to Leicester in 2023-24 to reach the Premier League for the first time since 2002 under Kieran McKenna.",
+    "es": "El Ipswich completó ascensos consecutivos, terminando segundo por detrás del Leicester en 2023-24 para llegar a la Premier League por primera vez desde 2002 bajo el mando de Kieran McKenna."
+  },
+  "players": [
+    {
+      "name": "Vaclav Hladky",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Czech keeper who was a reliable presence in goal"
+      }
+    },
+    {
+      "name": "Harry Clarke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right-back overlapping down the flank"
+      }
+    },
+    {
+      "name": "Luke Woolfenden",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown centre-back and academy product"
+      }
+    },
+    {
+      "name": "Cameron Burgess",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back partner anchoring the defence"
+      }
+    },
+    {
+      "name": "Leif Davis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back who set a Championship assist record"
+      }
+    },
+    {
+      "name": "Sam Morsy",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and combative midfield anchor"
+      }
+    },
+    {
+      "name": "Massimo Luongo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced midfielder providing balance"
+      }
+    },
+    {
+      "name": "Conor Chaplin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative number ten and the team's heartbeat"
+      }
+    },
+    {
+      "name": "Wes Burns",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rapid Welsh winger on the right flank"
+      }
+    },
+    {
+      "name": "Nathan Broadhead",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh forward chipping in with goals and assists"
+      }
+    },
+    {
+      "name": "George Hirst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall striker leading the line through the run-in"
+      }
+    },
+    {
+      "name": "Kieffer Moore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh target man signed to add aerial power"
+      }
+    },
+    {
+      "name": "Omari Hutchinson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky Chelsea loanee who dazzled on the wing"
+      }
+    },
+    {
+      "name": "Axel Tuanzebe",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defender adding depth across the back line"
+      }
+    }
+  ]
+}

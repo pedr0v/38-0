@@ -1,0 +1,213 @@
+{
+  "id": "clubworldcup-2025-chelsea",
+  "year": 2025,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Campeão Mundial de Clubes 2025",
+    "en": "2025 Club World Champion",
+    "es": "Campeón Mundial de Clubes 2025"
+  },
+  "titleType": "champions",
+  "league": "clubworldcup",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chelsea venceu o Paris Saint-Germain por 3 a 0 na final, com dois gols e uma assistência de Cole Palmer.",
+    "en": "Chelsea beat Paris Saint-Germain 3-0 in the final, with Cole Palmer scoring twice and adding an assist.",
+    "es": "Chelsea venció 3-0 al Paris Saint-Germain en la final, con dos goles y una asistencia de Cole Palmer."
+  },
+  "players": [
+    {
+      "name": "Robert Sánchez",
+      "pos": ["GOL"],
+      "overall": 82,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Marc Cucurella",
+      "pos": ["LE"],
+      "overall": 88,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Tosin Adarabioyo",
+      "pos": ["ZAG"],
+      "overall": 82,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Benoît Badiashile",
+      "pos": ["ZAG"],
+      "overall": 79,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Levi Colwill",
+      "pos": ["ZAG"],
+      "overall": 84,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Pedro Neto",
+      "pos": ["PD", "PE"],
+      "overall": 85,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Enzo Fernández",
+      "pos": ["MEI", "VOL"],
+      "overall": 88,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Liam Delap",
+      "pos": ["CA"],
+      "overall": 80,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Cole Palmer",
+      "pos": ["MEI", "PD"],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": {
+          "pt": "Bola de Ouro do Mundial: dois gols e uma assistência na final.",
+          "en": "Club World Cup Golden Ball winner: two goals and one assist in the final.",
+          "es": "Balón de Oro del Mundial: dos goles y una asistencia en la final."
+        }
+      }
+    },
+    {
+      "name": "Noni Madueke",
+      "pos": ["PD"],
+      "overall": 83,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Filip Jörgensen",
+      "pos": ["GOL"],
+      "overall": 78,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Dário Essugo",
+      "pos": ["VOL"],
+      "overall": 76,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Nicolas Jackson",
+      "pos": ["CA"],
+      "overall": 82,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Andrey Santos",
+      "pos": ["VOL", "MEI"],
+      "overall": 82,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Christopher Nkunku",
+      "pos": ["MEI", "CA"],
+      "overall": 84,
+      "facts": { "role": "rodizio" }
+    },
+    {
+      "name": "Mamadou Sarr",
+      "pos": ["ZAG"],
+      "overall": 77,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "João Pedro",
+      "pos": ["CA", "MEI"],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Inscrito durante o torneio, marcou duas vezes na semifinal e uma vez na final.",
+          "en": "Registered during the tournament, he scored twice in the semifinal and once in the final.",
+          "es": "Inscrito durante el torneo, marcó dos veces en la semifinal y una vez en la final."
+        }
+      }
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "pos": ["MEI"],
+      "overall": 78,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "pos": ["ZAG"],
+      "overall": 83,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Reece James",
+      "pos": ["LD", "VOL"],
+      "overall": 86,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Moisés Caicedo",
+      "pos": ["VOL"],
+      "overall": 89,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Malo Gusto",
+      "pos": ["LD"],
+      "overall": 83,
+      "facts": { "role": "titular" }
+    },
+    {
+      "name": "Aarón Anselmino",
+      "pos": ["ZAG"],
+      "overall": 74,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Tyrique George",
+      "pos": ["PE"],
+      "overall": 76,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Josh Acheampong",
+      "pos": ["LD", "ZAG"],
+      "overall": 76,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Marc Guiu",
+      "pos": ["CA"],
+      "overall": 75,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Mike Penders",
+      "pos": ["GOL"],
+      "overall": 72,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Gabriel Slonina",
+      "pos": ["GOL"],
+      "overall": 70,
+      "facts": { "role": "reserva" }
+    },
+    {
+      "name": "Roméo Lavia",
+      "pos": ["VOL"],
+      "overall": 82,
+      "facts": { "role": "rodizio" }
+    }
+  ]
+}

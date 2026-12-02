@@ -1,0 +1,361 @@
+{
+  "id": "2007-ipatinga-b",
+  "year": 2007,
+  "club": "Ipatinga",
+  "shortName": "IPA",
+  "title": {
+    "pt": "Série B 2007",
+    "en": "Série B 2007",
+    "es": "Série B 2007"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFD700"
+  },
+  "curiosity": {
+    "pt": "Em uma das maiores zebras da história da Série B, o pequeno Ipatinga garantiu o acesso inédito à elite com duas rodadas de antecedência no Ipatingão, embalado pelos 25 gols de Alessandro, artilheiro da competição.",
+    "en": "In one of the biggest upsets in Série B history, little Ipatinga secured its first-ever promotion to the top flight with two matchdays to spare at the Ipatingão, spurred on by the 25 goals of Alessandro, the competition's top scorer.",
+    "es": "En una de las mayores sorpresas de la historia de la Série B, el pequeño Ipatinga aseguró su primer ascenso a la élite con dos fechas de anticipación en el Ipatingão, impulsado por los 25 goles de Alessandro, máximo goleador de la competición."
+  },
+  "players": [
+    {
+      "name": "Rodrigo Posso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro ídolo do clube, com o maior número de jogos da história do Ipatinga"
+      }
+    },
+    {
+      "name": "Émerson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso inédito"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha histórica do Tigre"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo da defesa do acesso à Série A"
+      }
+    },
+    {
+      "name": "Marcelo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de liderança da defesa do Ipatinga em 2007"
+      }
+    },
+    {
+      "name": "Rodrigão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme na campanha do acesso"
+      }
+    },
+    {
+      "name": "Geandro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de revezamento do elenco do acesso inédito"
+      }
+    },
+    {
+      "name": "Romário",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo do Tigre em 2007"
+      }
+    },
+    {
+      "name": "Marcos Aurélio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que dava equilíbrio ao Ipatinga"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de disposição na campanha do acesso"
+      }
+    },
+    {
+      "name": "Bida",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de revezamento do elenco do Tigre"
+      }
+    },
+    {
+      "name": "Wellington Saci",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador que conduziu o time no acesso inédito"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação do elenco do acesso de 2007"
+      }
+    },
+    {
+      "name": "Bochecha",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de drible do time do interior mineiro"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade do ataque do Tigre"
+      }
+    },
+    {
+      "name": "Júlio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda do ataque da campanha do acesso"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Série B 2007 com 25 gols, o grande herói do acesso inédito"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante parceiro de Alessandro na campanha do acesso"
+      }
+    },
+    {
+      "name": "Fábio Júnior",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de movimentação do elenco do Tigre"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do grupo do acesso inédito"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco do Ipatinga em 2007"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do grupo do acesso inédito"
+      }
+    }
+  ]
+}

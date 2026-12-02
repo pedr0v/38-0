@@ -1,0 +1,319 @@
+{
+  "id": "2007-gremio-lib-vice",
+  "year": 2007,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Vice da Libertadores 2007",
+    "en": "Libertadores 2007 runners-up",
+    "es": "Subcampeón de la Libertadores 2007"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Grêmio de Mano Menezes eliminou o São Paulo nas oitavas, devolveu os 2 a 0 ao Defensor Sporting para vencer nos pênaltis e passou pelo Santos na semifinal. Na final, parou em Juan Román Riquelme: 3 a 0 para o Boca Juniors na Bombonera, com Sandro Goiano expulso e gol contra de Patrício, e 2 a 0 no Olímpico com mais dois gols do camisa 10. O 5 a 0 no agregado é a maior diferença em uma decisão de Libertadores.",
+    "en": "Mano Menezes's Grêmio eliminated São Paulo in the round of 16, overturned a 2-0 deficit against Defensor Sporting to win on penalties, and beat Santos in the semi-final. In the final they ran into Juan Román Riquelme: Boca Juniors won 3-0 at La Bombonera, where Sandro Goiano was sent off and Patrício scored an own goal, and 2-0 at the Olímpico with two more from the number 10. The 5-0 aggregate remains the widest margin in a Libertadores final.",
+    "es": "El Grêmio de Mano Menezes eliminó a São Paulo en octavos, devolvió el 2 a 0 a Defensor Sporting para ganar por penales y superó a Santos en la semifinal. En la final chocó con Juan Román Riquelme: 3 a 0 de Boca Juniors en la Bombonera, con Sandro Goiano expulsado y gol en contra de Patrício, y 2 a 0 en el Olímpico con otros dos tantos del número 10. El 5 a 0 global es la mayor diferencia en una final de Libertadores."
+  },
+  "players": [
+    {
+      "name": "Sebastián Saja",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Eleito o melhor goleiro da Libertadores de 2007"
+      }
+    },
+    {
+      "name": "Galatto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Patrício",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra no fim do 3 a 0 da Bombonera, na ida da final"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Teco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Defensor Sporting na volta das quartas de final"
+      }
+    },
+    {
+      "name": "Rolando Schiavi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no lugar de Teco ainda no primeiro tempo do jogo de volta"
+      }
+    },
+    {
+      "name": "Lúcio",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Bruno Teles",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucas Leiva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jogou a final já vendido ao Liverpool, que anunciou sua contratação em maio"
+      }
+    },
+    {
+      "name": "Sandro Goiano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Expulso aos 13 do segundo tempo na ida da final, na Bombonera"
+      }
+    },
+    {
+      "name": "Diego Gavilán",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Edmílson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Tcheco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão, marcou contra São Paulo, Defensor e Santos no mata-mata"
+      }
+    },
+    {
+      "name": "Carlos Eduardo",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Santos na semifinal e foi vendido ao Hoffenheim em agosto"
+      }
+    },
+    {
+      "name": "Diego Souza",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Emprestado ao Grêmio em 2007, marcou contra São Paulo e Santos no mata-mata"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Tuta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Amoroso",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Contratado em abril de 2007, entrou no intervalo do jogo de volta da final"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no fim do primeiro jogo da final, na Bombonera"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no segundo tempo do jogo de volta, no Olímpico"
+      }
+    }
+  ]
+}

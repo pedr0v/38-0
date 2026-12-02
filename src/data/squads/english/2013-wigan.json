@@ -1,0 +1,364 @@
+{
+  "id": "2013-wigan",
+  "year": 2013,
+  "club": "Wigan Athletic",
+  "shortName": "WIG",
+  "title": {
+    "pt": "FA Cup 2013",
+    "en": "FA Cup 2013",
+    "es": "FA Cup 2013"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#005CB9",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O cabeceio tardio de Ben Watson afundou o Manchester City e deu ao Wigan sua primeira FA Cup, mas dias depois os Latics foram rebaixados da Premier League na mais agridoce das temporadas.",
+    "en": "Ben Watson's late header sank Manchester City to win Wigan a first-ever FA Cup, but days later the Latics were relegated from the Premier League in the most bittersweet of seasons.",
+    "es": "El cabezazo tardío de Ben Watson hundió al Manchester City y le dio al Wigan su primera FA Cup, pero días después los Latics fueron descendidos de la Premier League en la más agridulce de las temporadas."
+  },
+  "players": [
+    {
+      "name": "Joel Robles",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Loan keeper who starred in the FA Cup final win over Manchester City"
+      }
+    },
+    {
+      "name": "Ali Al-Habsi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Omani keeper and long-serving number one through the cup run"
+      }
+    },
+    {
+      "name": "Emmerson Boyce",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile captain who lifted the FA Cup at Wembley"
+      }
+    },
+    {
+      "name": "Antolin Alcaraz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Paraguayan centre-back in the three-man defence"
+      }
+    },
+    {
+      "name": "Paul Scharner",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Austrian who slotted into defence and midfield"
+      }
+    },
+    {
+      "name": "Maynor Figueroa",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable Honduran defender who covered the left of the back line"
+      }
+    },
+    {
+      "name": "Ivan Ramis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish centre-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Jean Beausejour",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Chilean wing-back who attacked tirelessly down the left"
+      }
+    },
+    {
+      "name": "Ronnie Stam",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch wing-back operating on the right flank"
+      }
+    },
+    {
+      "name": "James McCarthy",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Classy Irish midfielder who controlled games from the centre"
+      }
+    },
+    {
+      "name": "James McArthur",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic Scottish midfielder and box-to-box runner"
+      }
+    },
+    {
+      "name": "Ben Watson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scorer of the immortal stoppage-time header that won the FA Cup"
+      }
+    },
+    {
+      "name": "Shaun Maloney",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scottish playmaker whose corner set up the winning goal at Wembley"
+      }
+    },
+    {
+      "name": "Jordi Gomez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish midfielder providing craft and set-piece quality"
+      }
+    },
+    {
+      "name": "Gary Caldwell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Scottish centre-back and leader providing defensive cover"
+      }
+    },
+    {
+      "name": "Callum McManaman",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local winger named man of the match in the FA Cup final"
+      }
+    },
+    {
+      "name": "Arouna Kone",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ivorian striker and Wigan's leading marksman that season"
+      }
+    },
+    {
+      "name": "Franco Di Santo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine forward who led the line in the cup run"
+      }
+    },
+    {
+      "name": "Mauro Boselli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine striker providing attacking depth"
+      }
+    },
+    {
+      "name": "Roger Espinoza",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Honduran midfielder adding running power"
+      }
+    },
+    {
+      "name": "Fraser Fyvie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Scottish midfielder in the cup-winning squad"
+      }
+    },
+    {
+      "name": "Adrian Lopez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Defensive squad player offering back-line cover"
+      }
+    }
+  ]
+}

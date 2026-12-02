@@ -1,0 +1,295 @@
+{
+  "id": "1984-liverpool",
+  "year": 1984,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "First Division 1984",
+    "en": "First Division 1984",
+    "es": "First Division 1984"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool conquistou uma tríplice coroa inédita de título da liga, Copa dos Campeões da Europa e Copa da Liga em 1983-84, batendo a Roma nos pênaltis em seu próprio Stadio Olimpico para erguer a Copa dos Campeões da Europa.",
+    "en": "Liverpool won an unprecedented treble of League title, European Cup and League Cup in 1983-84, beating Roma on penalties in their own Stadio Olimpico to lift the European Cup.",
+    "es": "El Liverpool conquistó un triplete sin precedentes de título de liga, Copa de Europa y Copa de la Liga en 1983-84, venciendo a la Roma en los penales en su propio Stadio Olimpico para levantar la Copa de Europa."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Eccentric Zimbabwean keeper whose wobbly-legs antics won the Rome shootout"
+      }
+    },
+    {
+      "name": "Bob Bolder",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Liverpool's record appearance-maker among champions, scorer in two European Cup finals"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile Scot who could fill almost any position with class"
+      }
+    },
+    {
+      "name": "Mark Lawrenson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Elegant ball-playing defender, half of one of England's great centre-back pairings"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Supremely calm Scottish sweeper who played out from the back decades ahead of his time"
+      }
+    },
+    {
+      "name": "Gary Gillespie",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alan Kennedy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the winners in both the 1981 and 1984 European Cup finals"
+      }
+    },
+    {
+      "name": "Graeme Souness",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Iron-willed captain and midfield general, the heartbeat of the treble side"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tireless box-to-box engine alongside Souness"
+      }
+    },
+    {
+      "name": "Ronnie Whelan",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Composed Irish midfielder with a knack for big-game goals"
+      }
+    },
+    {
+      "name": "Craig Johnston",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Restless Australian runner who later invented the Predator boot"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "King Kenny, the greatest player in Liverpool history and peerless link man"
+      }
+    },
+    {
+      "name": "Kevin MacDonald",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Wark",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Goalscoring midfielder signed mid-season who chipped in vital goals"
+      }
+    },
+    {
+      "name": "Ian Rush",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Lethal Welsh predator, 47 goals in the treble season and Liverpool's all-time top scorer"
+      }
+    },
+    {
+      "name": "Michael Robinson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Hodgson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Walsh",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young forward signed late in the campaign"
+      }
+    },
+    {
+      "name": "Jim Beglin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Promising Irish full-back coming through the ranks"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran former captain in his final Liverpool season"
+      }
+    },
+    {
+      "name": "Brian Mooney",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Colin Russell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

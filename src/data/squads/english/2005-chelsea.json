@@ -1,0 +1,362 @@
+{
+  "id": "2005-chelsea",
+  "year": 2005,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Premier League 2005",
+    "en": "Premier League 2005",
+    "es": "Premier League 2005"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O primeiro Chelsea de Jose Mourinho conquistou o primeiro título de liga do clube em 50 anos com recordes de 95 pontos e sofrendo apenas 15 gols na temporada inteira.",
+    "en": "Jose Mourinho's first Chelsea side won the club's first league title in 50 years with a record 95 points and conceded only 15 goals all season.",
+    "es": "El primer Chelsea de Jose Mourinho conquistó el primer título de liga del club en 50 años con un récord de 95 puntos y encajando solo 15 goles en toda la temporada."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Czech goalkeeper who set an English record with 24 clean sheets and 1025 minutes unbeaten"
+      }
+    },
+    {
+      "name": "Carlo Cudicini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian goalkeeper and reliable deputy after years as first choice"
+      }
+    },
+    {
+      "name": "Paulo Ferreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Portuguese right-back who followed Mourinho from Porto"
+      }
+    },
+    {
+      "name": "Glen Johnson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England full-back providing depth on the right"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "captain, leader and PFA Player of the Year who marshalled the record defence"
+      }
+    },
+    {
+      "name": "Ricardo Carvalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy Portuguese centre-back and the perfect partner for John Terry"
+      }
+    },
+    {
+      "name": "William Gallas",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "versatile France defender comfortable across the back four"
+      }
+    },
+    {
+      "name": "Wayne Bridge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England left-back who shared the role through the title season"
+      }
+    },
+    {
+      "name": "Asier Del Horno",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative Spanish left-back signed to add steel out wide"
+      }
+    },
+    {
+      "name": "Claude Makelele",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "France anchor so influential the holding role was named after him"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "goalscoring England midfielder who finished runner-up for the Ballon d'Or"
+      }
+    },
+    {
+      "name": "Tiago",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tidy Portuguese midfielder adding control alongside Makelele"
+      }
+    },
+    {
+      "name": "Geremi",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cameroon international and set-piece specialist offering versatility"
+      }
+    },
+    {
+      "name": "Joe Cole",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England playmaker whose flair lit up the title-winning campaign"
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "electric Dutch winger whose pace and cutting inside terrified defences"
+      }
+    },
+    {
+      "name": "Damien Duff",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "direct Ireland winger and a constant menace down both flanks"
+      }
+    },
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful Ivory Coast striker who became Chelsea's totem in big games"
+      }
+    },
+    {
+      "name": "Eidur Gudjohnsen",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "intelligent Iceland forward who linked play and chipped in with goals"
+      }
+    },
+    {
+      "name": "Mateja Kezman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Serbian striker brought in to add finishing depth"
+      }
+    },
+    {
+      "name": "Robert Huth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young German centre-back offering physical cover in defence"
+      }
+    },
+    {
+      "name": "Alexey Smertin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Russia captain who provided midfield depth during the season"
+      }
+    },
+    {
+      "name": "Scott Parker",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tenacious England midfielder on the books in the title year"
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "2006-reading",
+  "year": 2006,
+  "club": "Reading",
+  "shortName": "RDG",
+  "title": {
+    "pt": "Championship 2006",
+    "en": "Championship 2006",
+    "es": "Championship 2006"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#004494",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Reading estabeleceu um recorde da Football League com 106 pontos em sua temporada de título da Championship 2005-06.",
+    "en": "Reading set a Football League record with 106 points in their 2005-06 Championship title season.",
+    "es": "El Reading estableció un récord de la Football League con 106 puntos en su temporada de título de la Championship 2005-06."
+  },
+  "players": [
+    {
+      "name": "Marcus Hahnemann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "American goalkeeper and a cornerstone of the record-breaking side"
+      }
+    },
+    {
+      "name": "Graeme Murty",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club captain and reliable right-back who lifted the trophy"
+      }
+    },
+    {
+      "name": "Ibrahima Sonko",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back at the heart of a mean defence"
+      }
+    },
+    {
+      "name": "Ivar Ingimarsson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile Icelandic defender and leader of the title side"
+      }
+    },
+    {
+      "name": "Nicky Shorey",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking left-back who later earned England caps"
+      }
+    },
+    {
+      "name": "Steve Sidwell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box engine in the record-breaking midfield"
+      }
+    },
+    {
+      "name": "James Harper",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless central midfielder throughout the promotion run"
+      }
+    },
+    {
+      "name": "Bobby Convey",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "American winger who provided creativity down the left"
+      }
+    },
+    {
+      "name": "Glen Little",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky right winger and provider of assists"
+      }
+    },
+    {
+      "name": "Kevin Doyle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish striker who burst onto the scene as a key scorer"
+      }
+    },
+    {
+      "name": "Dave Kitson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall target man and prolific marksman in the title season"
+      }
+    },
+    {
+      "name": "Leroy Lita",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey forward and impact option off the bench"
+      }
+    },
+    {
+      "name": "Brynjar Gunnarsson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Icelandic midfielder adding depth"
+      }
+    },
+    {
+      "name": "Andre Bikey",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical defensive cover for the title-winning squad"
+      }
+    }
+  ]
+}

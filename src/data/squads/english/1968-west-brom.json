@@ -1,0 +1,365 @@
+{
+  "id": "1968-west-brom",
+  "year": 1968,
+  "club": "West Bromwich Albion",
+  "shortName": "WBA",
+  "title": {
+    "pt": "FA Cup 1968",
+    "en": "FA Cup 1968",
+    "es": "FA Cup 1968"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#091453",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O West Brom venceu o Everton por 1 a 0 na prorrogação da final da FA Cup, com Jeff Astle marcando o gol da vitória com seu pé direito, o mais fraco.",
+    "en": "West Brom beat Everton 1-0 after extra time in the FA Cup final, Jeff Astle scoring the winner with his weaker right foot.",
+    "es": "El West Brom venció al Everton por 1 a 0 en la prórroga de la final de la FA Cup, con Jeff Astle marcando el gol de la victoria con su pie derecho, el más débil."
+  },
+  "players": [
+    {
+      "name": "John Osborne",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "calm, dependable goalkeeper nicknamed the 'Bionic Man' for his later replaced finger joints"
+      }
+    },
+    {
+      "name": "Rick Sheppard",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper at The Hawthorns"
+      }
+    },
+    {
+      "name": "Doug Fraser",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough Scottish full-back and reliable defender"
+      }
+    },
+    {
+      "name": "Graham Williams",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international captain who lifted the FA Cup at Wembley"
+      }
+    },
+    {
+      "name": "John Talbut",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady centre-half at the heart of the defence"
+      }
+    },
+    {
+      "name": "John Kaye",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile half-back converted from centre-forward, the team's enforcer"
+      }
+    },
+    {
+      "name": "Dick Krzywicki",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fast Welsh winger offering pace from the flanks"
+      }
+    },
+    {
+      "name": "Tony Brown",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'Bomber' Brown, the club's record goalscorer and a tireless attacking midfielder"
+      }
+    },
+    {
+      "name": "Bobby Hope",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant Scottish playmaker who pulled the strings in midfield"
+      }
+    },
+    {
+      "name": "Jeff Astle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "the 'King', a powerful England centre-forward who scored the winning goal in the final"
+      }
+    },
+    {
+      "name": "Clive Clark",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "speedy left winger with an eye for goal"
+      }
+    },
+    {
+      "name": "Ian Collard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "industrious midfielder of the cup-winning side"
+      }
+    },
+    {
+      "name": "Graham Lovett",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder who battled back from a serious car crash to play in the final"
+      }
+    },
+    {
+      "name": "Dennis Clarke",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defender who became the first substitute used in an FA Cup final"
+      }
+    },
+    {
+      "name": "Kenny Stephens",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing width from the bench"
+      }
+    },
+    {
+      "name": "Eddie Colquhoun",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish defender offering cover at centre-half"
+      }
+    },
+    {
+      "name": "Asa Hartford",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gifted young Scottish midfielder breaking through, a future Scotland regular"
+      }
+    },
+    {
+      "name": "Lyndon Hughes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad midfielder providing depth"
+      }
+    },
+    {
+      "name": "Bobby Cram",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Ray Fairfax",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable defender providing full-back cover"
+      }
+    },
+    {
+      "name": "Colin Suggett",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward emerging through the ranks"
+      }
+    },
+    {
+      "name": "Ronnie Rees",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Welsh winger-forward signed during the season to add attacking flair"
+      }
+    }
+  ]
+}

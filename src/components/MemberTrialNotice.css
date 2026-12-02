@@ -1,0 +1,33 @@
+/* The free trial: its dialogs (MemberTrialNotice) in the masthead of the account notices, and its
+   block on Minha assinatura (MemberTrialBlock). Every control keeps the 44 px touch target. */
+.member-trial-dialog .member-trial-actions { display: grid; gap: 8px; margin-bottom: 4px; }
+.member-trial-dialog .member-trial-keep { width: 100%; min-height: 44px; margin-top: 0; cursor: pointer; }
+.member-trial-dialog .member-trial-cancel {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: 600 14px 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+.subscription-trial {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  border-left: 6px solid var(--yellow);
+  background: var(--paper-card);
+}
+.subscription-trial h2 { margin: 0; font: 400 24px/1.1 'Anton', sans-serif; text-transform: uppercase; }
+.subscription-trial-text { margin: 0; font-size: 14px; line-height: 1.55; }
+.subscription-trial.is-canceled { border-left-color: var(--green); }
+.subscription-trial .btn { min-height: 44px; justify-self: start; }
+.subscription-trial-confirm { display: grid; gap: 8px; }
+.subscription-trial-confirm > p { margin: 0; font-weight: 700; }
+.subscription-trial-confirm > p:focus { outline: none; }
+.subscription-trial-confirm > p:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.subscription-trial-answers { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.account-drawer .account-plan-trial .account-plan-trial-link { align-self: flex-start; min-height: 44px; }

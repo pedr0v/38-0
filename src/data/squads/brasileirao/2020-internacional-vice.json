@@ -1,0 +1,391 @@
+{
+  "id": "2020-internacional-vice",
+  "year": 2020,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice do Brasileirão 2020",
+    "en": "Brasileirão 2020 Runners-up",
+    "es": "Subcampeón del Brasileirão 2020"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Liderou boa parte do campeonato com os gols de Thiago Galhardo, chegou vivo à última rodada contra o próprio Flamengo, mas o empate no Maracanã deixou o título escapar por um ponto.",
+    "en": "It led much of the championship on the back of Thiago Galhardo's goals and reached the final matchday still alive against Flamengo itself, but the draw at the Maracanã let the title slip away by a single point.",
+    "es": "Lideró buena parte del campeonato con los goles de Thiago Galhardo, llegó vivo a la última jornada contra el propio Flamengo, pero el empate en el Maracaná dejó escapar el título por un punto."
+  },
+  "players": [
+    {
+      "name": "Marcelo Lomba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "segurança no gol colorado na briga pelo título"
+      }
+    },
+    {
+      "name": "Danilo Fernandes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva experiente no elenco do quase"
+      }
+    },
+    {
+      "name": "Rodinei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo Flamengo, ficou fora justamente da decisão por cláusula contratual"
+      }
+    },
+    {
+      "name": "Renzo Saravia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "argentino que perdeu a temporada de 2020 por grave lesão"
+      }
+    },
+    {
+      "name": "Víctor Cuesta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "xerife argentino da defesa vice-campeã"
+      }
+    },
+    {
+      "name": "Rodrigo Moledo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Cuesta na campanha de 70 pontos"
+      }
+    },
+    {
+      "name": "Zé Gabriel",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente entre zaga e volância no time de Coudet"
+      }
+    },
+    {
+      "name": "Lucas Ribeiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro no banco colorado"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral ofensivo da esquerda no vice de 2020"
+      }
+    },
+    {
+      "name": "Uendel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de confiança na esquerda colorada"
+      }
+    },
+    {
+      "name": "Rodrigo Dourado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e primeiro volante da campanha do quase"
+      }
+    },
+    {
+      "name": "Rodrigo Lindoso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação e experiência no meio colorado"
+      }
+    },
+    {
+      "name": "Nonato",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "juventude no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "Matías Musto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino de contenção no banco do Beira-Rio"
+      }
+    },
+    {
+      "name": "Edenílson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-volante completo, coração do time de Coudet"
+      }
+    },
+    {
+      "name": "Patrick",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols e intensidade chegando de trás na campanha do vice"
+      }
+    },
+    {
+      "name": "D'Alessandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o ídolo argentino ainda dava as cartas aos 39 anos"
+      }
+    },
+    {
+      "name": "Boschilia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço vindo do Monaco em busca de espaço"
+      }
+    },
+    {
+      "name": "Marcos Guilherme",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de movimentação no ataque colorado"
+      }
+    },
+    {
+      "name": "Caio Vidal",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto do Celeiro de Ases com entradas elétricas"
+      }
+    },
+    {
+      "name": "Thiago Galhardo",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "a temporada da vida: artilheiro do time e símbolo do quase título"
+      }
+    },
+    {
+      "name": "Yuri Alberto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols decisivos do jovem camisa 9 na reta final"
+      }
+    },
+    {
+      "name": "Abel Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio rodado como opção de área"
+      }
+    },
+    {
+      "name": "Leandro Fernández",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante argentino do elenco vice-campeão"
+      }
+    }
+  ]
+}

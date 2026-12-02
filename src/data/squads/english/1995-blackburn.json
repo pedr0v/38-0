@@ -1,0 +1,362 @@
+{
+  "id": "1995-blackburn",
+  "year": 1995,
+  "club": "Blackburn Rovers",
+  "shortName": "BLB",
+  "title": {
+    "pt": "Premier League 1995",
+    "en": "Premier League 1995",
+    "es": "Premier League 1995"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#009EE0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Financiado por Jack Walker e comandado por Kenny Dalglish, o Blackburn superou o Manchester United na conquista do título de 1994-95 na última rodada, impulsionado pela letal dupla de ataque SAS formada por Shearer e Sutton.",
+    "en": "Bankrolled by Jack Walker and managed by Kenny Dalglish, Blackburn pipped Manchester United to the 1994-95 title on the final day, fired by the lethal SAS strike duo of Shearer and Sutton.",
+    "es": "Financiado por Jack Walker y dirigido por Kenny Dalglish, el Blackburn superó al Manchester United por el título de 1994-95 en la última jornada, impulsado por la letal dupla de ataque SAS formada por Shearer y Sutton."
+  },
+  "players": [
+    {
+      "name": "Tim Flowers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brave, agile England keeper whose late-season heroics secured the title"
+      }
+    },
+    {
+      "name": "Bobby Mimms",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced understudy keeper in the championship squad"
+      }
+    },
+    {
+      "name": "Henning Berg",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable Norwegian defender comfortable at right-back or centre-half"
+      }
+    },
+    {
+      "name": "Colin Hendry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Braveheart, the fearless Scottish heart of the title-winning defence"
+      }
+    },
+    {
+      "name": "Ian Pearce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young centre-back who deputised well alongside Hendry"
+      }
+    },
+    {
+      "name": "Graeme Le Saux",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured, attacking England left-back and a key creative outlet"
+      }
+    },
+    {
+      "name": "Jeff Kenna",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish full-back who arrived mid-season to firm up the defence"
+      }
+    },
+    {
+      "name": "David May",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile defender covering the back line through the campaign"
+      }
+    },
+    {
+      "name": "Tim Sherwood",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Driving captain who lifted the Premier League trophy at Anfield"
+      }
+    },
+    {
+      "name": "Mark Atkins",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Unsung midfield runner who chipped in with vital goals"
+      }
+    },
+    {
+      "name": "Stuart Ripley",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless right winger whose crosses fed the SAS partnership"
+      }
+    },
+    {
+      "name": "Jason Wilcox",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Direct left winger supplying ammunition from the flank"
+      }
+    },
+    {
+      "name": "David Batty",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative England ball-winner who anchored the midfield"
+      }
+    },
+    {
+      "name": "Alan Shearer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Unstoppable centre-forward, the league's top scorer and the engine of the title"
+      }
+    },
+    {
+      "name": "Chris Sutton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful record-signing striker, the other half of the feared SAS duo"
+      }
+    },
+    {
+      "name": "Mike Newell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Selfless striker providing forward cover and link play"
+      }
+    },
+    {
+      "name": "Kevin Gallacher",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy Scottish forward whose season was cut short by injury"
+      }
+    },
+    {
+      "name": "Paul Warhurst",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Adaptable squad man used in midfield and defence"
+      }
+    },
+    {
+      "name": "Robbie Slater",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Australian winger offering width off the bench"
+      }
+    },
+    {
+      "name": "Alan Wright",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Diminutive left-back providing cover down the flank"
+      }
+    },
+    {
+      "name": "Tony Gale",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran centre-half lending experience to the squad"
+      }
+    },
+    {
+      "name": "Matt Holmes",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Wide midfield squad option in the championship season"
+      }
+    }
+  ]
+}

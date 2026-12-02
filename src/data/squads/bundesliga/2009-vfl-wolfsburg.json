@@ -1,0 +1,294 @@
+{
+  "id": "2009-vfl-wolfsburg",
+  "year": 2009,
+  "club": "VfL Wolfsburg",
+  "shortName": "WOB",
+  "title": {
+    "pt": "Bundesliga 2009",
+    "en": "Bundesliga 2009",
+    "es": "Bundesliga 2009"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#65b32e",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Nono no fim do primeiro turno, o Wolfsburg de Felix Magath foi o melhor time do returno e conquistou seu primeiro título alemão na última rodada, com um 5 a 1 sobre o Werder Bremen. Somou 69 pontos, dois a mais que o Bayern, a quem também fez 5 a 1. Grafite, com 28 gols, e Edin Džeko, com 26, foram os dois maiores artilheiros da liga. Magath já tinha anunciado sua ida para o Schalke.",
+    "en": "Ninth at the halfway point, Felix Magath's Wolfsburg were the best team of the second half of the season and won their first German title on the final day, 5-1 at home to Werder Bremen. They finished on 69 points, two ahead of Bayern, whom they had also beaten 5-1. Grafite with 28 goals and Edin Džeko with 26 were the league's top two scorers. Magath had already announced his move to Schalke.",
+    "es": "Noveno al cierre de la primera vuelta, el Wolfsburg de Felix Magath fue el mejor equipo de la segunda y ganó su primer título alemán en la última jornada, con un 5 a 1 al Werder Bremen. Sumó 69 puntos, dos más que el Bayern, al que también le ganó 5 a 1. Grafite, con 28 goles, y Edin Džeko, con 26, fueron los dos máximos goleadores de la liga. Magath ya había anunciado su pase al Schalke."
+  },
+  "players": [
+    {
+      "name": "Diego Benaglio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Zaccardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Alvim",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcel Schäfer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Costa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jan Šimůnek",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Josué",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yoshito Ōkubo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edin Džeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zvjezdan Misimović",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Caiuby",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "André Lenz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Makoto Hasebe",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexander Madlung",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peter Pekarík",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sascha Riether",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Grafite",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ashkan Dejagah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Gentner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexander Esswein",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastian Schindzielorz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Reiche",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergei Karimov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Barzagli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Santana",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mahir Sağlık",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jacek Krzynówek",
+      "pos": [
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

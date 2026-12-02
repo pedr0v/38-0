@@ -1,0 +1,364 @@
+{
+  "id": "2022-man-city",
+  "year": 2022,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Premier League 2022",
+    "en": "Premier League 2022",
+    "es": "Premier League 2022"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "O City superou o Liverpool pelo título no último dia, recuperando-se de uma desvantagem de dois gols contra o Aston Villa graças a um impressionante doblete de Ilkay Gundogan.",
+    "en": "City pipped Liverpool to the title on the final day, recovering from two goals down against Aston Villa thanks to a stunning Ilkay Gundogan brace.",
+    "es": "El City superó al Liverpool por el título en el último día, recuperándose de una desventaja de dos goles ante el Aston Villa gracias a un impresionante doblete de Ilkay Gundogan."
+  },
+  "players": [
+    {
+      "name": "Ederson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sweeper-keeper whose distribution remained the foundation of City's build-up"
+      }
+    },
+    {
+      "name": "Zack Steffen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "American cup keeper providing backup through the campaign"
+      }
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Rapid England right-back whose recovery pace covered the high line"
+      }
+    },
+    {
+      "name": "Joao Cancelo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brilliant inverted full-back who created from both flanks all season"
+      }
+    },
+    {
+      "name": "Ruben Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Commanding Portuguese defender who organised the back line"
+      }
+    },
+    {
+      "name": "Aymeric Laporte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Classy Frenchman providing left-sided balance in defence"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ball-playing England defender rotating at centre-back"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutch defender providing depth across the back"
+      }
+    },
+    {
+      "name": "Oleksandr Zinchenko",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ukrainian deployed as a ball-playing left-back"
+      }
+    },
+    {
+      "name": "Rodri",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Metronomic Spanish anchor controlling the tempo from deep"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran captain offering leadership in his final season"
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Footballer of the Year whose four-goal haul at Wolves showcased his genius"
+      }
+    },
+    {
+      "name": "Ilkay Gundogan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German midfielder whose final-day brace sealed the title"
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless Portuguese in his best season, covering midfield and the wings"
+      }
+    },
+    {
+      "name": "Phil Foden",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Young England creator who continued to shine across the front line"
+      }
+    },
+    {
+      "name": "Jack Grealish",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Record British signing whose dribbling settled in over a debut season"
+      }
+    },
+    {
+      "name": "Riyad Mahrez",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial Algerian whose goals proved decisive in the run-in"
+      }
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Devastating England forward contributing goals in his final City season"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian forward leading the line and pressing relentlessly"
+      }
+    },
+    {
+      "name": "Cole Palmer",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy talent handed bright cameos in the title run"
+      }
+    },
+    {
+      "name": "Scott Carson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran third-choice keeper and respected dressing-room figure"
+      }
+    },
+    {
+      "name": "Luke Mbete",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young academy defender providing emergency cover at the back"
+      }
+    }
+  ]
+}

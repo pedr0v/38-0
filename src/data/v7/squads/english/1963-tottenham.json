@@ -1,0 +1,365 @@
+{
+  "id": "1963-tottenham",
+  "year": 1963,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "Vice-campeão da First Division 1963",
+    "en": "First Division Runner-Up 1963",
+    "es": "Subcampeón de la First Division 1963"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs terminou como vice-campeão da First Division atrás do Everton, mas tornou-se o primeiro clube britânico a vencer um troféu europeu com seu triunfo por 5 a 1 na final da Cup Winners' Cup.",
+    "en": "Spurs finished First Division runners-up to Everton, but became the first British club to win a European trophy with their 5-1 Cup Winners' Cup final triumph.",
+    "es": "El Spurs terminó como subcampeón de la First Division por detrás del Everton, pero se convirtió en el primer club británico en ganar un trofeo europeo con su triunfo por 5 a 1 en la final de la Cup Winners' Cup."
+  },
+  "players": [
+    {
+      "name": "Bill Brown",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "agile Scotland goalkeeper and last line of the great Spurs side"
+      }
+    },
+    {
+      "name": "John Hollowbread",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover"
+      }
+    },
+    {
+      "name": "Peter Baker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady, reliable right-back of the team"
+      }
+    },
+    {
+      "name": "Ron Henry",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "consistent and dependable left-back"
+      }
+    },
+    {
+      "name": "Maurice Norman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dominant England centre-half and aerial powerhouse at the back"
+      }
+    },
+    {
+      "name": "Dave Mackay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ferocious, inspirational Scotland wing-half regarded as the driving heart of the team"
+      }
+    },
+    {
+      "name": "Danny Blanchflower",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "visionary captain and twice Footballer of the Year in his final great season"
+      }
+    },
+    {
+      "name": "John White",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the 'Ghost of White Hart Lane', a Scotland schemer tragically killed by lightning in 1964"
+      }
+    },
+    {
+      "name": "Cliff Jones",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fearless, fast Welsh winger and one of the most exciting wide men of his generation"
+      }
+    },
+    {
+      "name": "Jimmy Greaves",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "England's deadliest goalscorer of the era, a finisher of genius and the team's top scorer"
+      }
+    },
+    {
+      "name": "Bobby Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful England centre-forward and Greaves's bruising strike partner"
+      }
+    },
+    {
+      "name": "Terry Dyson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless left winger who scored twice in the Cup Winners' Cup final"
+      }
+    },
+    {
+      "name": "Tony Marchi",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defensive deputy who covered both half-back and centre-half"
+      }
+    },
+    {
+      "name": "John Smith",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward squad player providing midfield cover"
+      }
+    },
+    {
+      "name": "Frank Saul",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward who deputised up front through the season"
+      }
+    },
+    {
+      "name": "Terry Medwin",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Welsh winger and attacking option across the front line"
+      }
+    },
+    {
+      "name": "Mel Hopkins",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international full-back providing cover at left-back"
+      }
+    },
+    {
+      "name": "Eddie Clayton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "utility forward who filled in across the attack"
+      }
+    },
+    {
+      "name": "Phil Beal",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender breaking into the side, later a 1967 FA Cup winner"
+      }
+    },
+    {
+      "name": "Ken Barton",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Les Allen",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific inside-forward of the Double side now squeezed out by the signing of Greaves"
+      }
+    },
+    {
+      "name": "John Hills",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at the back"
+      }
+    }
+  ]
+}

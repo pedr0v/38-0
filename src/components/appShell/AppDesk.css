@@ -1,0 +1,124 @@
+/* The four tabs beside the side rail of a desktop (desktop rework, D3): the head of the page, the
+   two columns, and what a mouse adds to the blocks of the phone (AppKit.css). Every rule hangs on
+   `.app.app-shell-rail`: with `desktop_shell` off, and in the shell of a phone, none matches. */
+
+/* The page of a tab is as wide as the column beside the rail: nothing runs to an edge of a screen. */
+.app.app-shell-on.app-shell-rail:has(.app-page) { --app-page-pad: 0px; }
+
+/* ───────────── the head of the page ───────────── */
+
+.app.app-shell-rail .app-desk-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 10px;
+}
+
+.app.app-shell-rail .app-desk-head h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 56px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.app.app-shell-rail .app-desk-head-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.app.app-shell-rail .app-desk-edition {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  /* As tall empty as with its text (border-box: 14px of line, 11px of padding, 1px of rule), so the
+     columns do not move when a screen fills it after its data lands. */
+  box-sizing: border-box;
+  min-height: 26px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--ink);
+  padding: 5px 0 6px;
+  color: var(--app-muted);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+/* ───────────── the two columns ───────────── */
+
+.app.app-shell-rail .app-desk-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: var(--shell-cols-gap, 20px);
+}
+
+.app.app-shell-rail .app-desk-cols.is-wide { grid-template-columns: minmax(0, 1fr) var(--shell-aside-w, 340px); }
+.app.app-shell-rail .app-desk-cols.is-single { grid-template-columns: minmax(0, 1fr); }
+
+.app.app-shell-rail .app-desk-aside { min-width: 0; }
+
+/* A column that follows the scroll. Nothing is fixed: the strip at the bottom of the window is the
+   anchor ad's, and the page scrolls as a document. */
+.app.app-shell-rail .app-desk-aside.is-sticky {
+  position: sticky;
+  top: var(--shell-aside-top, 16px);
+}
+
+/* ───────────── the blocks of the phone, with a mouse ───────────── */
+
+.app.app-shell-rail .app-section-head { margin-bottom: 10px; }
+
+.app.app-shell-rail .app-section-head h2,
+.app.app-shell-rail .app-section-head h3 { font-size: 24px; }
+
+.app.app-shell-rail .app-section.is-minor > .app-section-head h3 { font-size: 24px; }
+
+.app.app-shell-rail .app-section.is-kicker > .app-section-head h2,
+.app.app-shell-rail .app-section.is-kicker > .app-section-head h3 { font-size: 11px; }
+
+.app.app-shell-rail .app-row.is-link:hover { background: rgba(var(--ink-rgb), 0.06); }
+
+.app.app-shell-rail .app-section-link { cursor: pointer; }
+
+.app.app-shell-rail .app-section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app.app-shell-rail .app-btn { cursor: pointer; }
+
+.app.app-shell-rail .app-btn:hover {
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+:root[data-theme='dark'] .app.app-shell-rail .app-btn:hover { box-shadow: 4px 4px 0 #000; }
+
+.app.app-shell-rail .app-btn:active {
+  box-shadow: var(--app-press-in);
+  transform: translate(2px, 2px);
+}
+
+.app.app-shell-rail .app-btn.is-plain:hover {
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: none;
+}
+
+/* Below 1100px the column beside the rail is 896px wide. */
+@media (max-width: 1099px) {
+  .app.app-shell-rail .app-desk-head h1 { font-size: 46px; }
+}

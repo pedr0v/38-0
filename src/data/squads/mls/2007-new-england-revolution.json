@@ -1,0 +1,230 @@
+{
+  "id": "2007-new-england-revolution",
+  "year": 2007,
+  "club": "New England Revolution",
+  "shortName": "NER",
+  "title": {
+    "pt": "Vice da MLS 2007",
+    "en": "MLS 2007 runners-up",
+    "es": "Subcampeón de la MLS 2007"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#0a2240",
+    "secondary": "#ce0e2d"
+  },
+  "curiosity": {
+    "pt": "Terceira final seguida da MLS Cup para o New England Revolution de Steve Nicol, e a terceira derrota. Segundo na Conferência Leste com 50 pontos, o time passou por New York Red Bulls e Chicago Fire sem sofrer gols, com Taylor Twellman decidindo os dois confrontos. Em Washington, Twellman abriu o placar, mas o Houston Dynamo virou para 2 a 1 e repetiu o título do ano anterior. O consolo veio na U.S. Open Cup, primeiro troféu do clube.",
+    "en": "A third straight MLS Cup final for Steve Nicol's New England Revolution, and a third defeat. Second in the Eastern Conference with 50 points, they got past the New York Red Bulls and Chicago Fire without conceding, Taylor Twellman deciding both ties. In Washington, Twellman scored first but the Houston Dynamo came back to win 2-1 and retain the title. Consolation came in the U.S. Open Cup, the club's first trophy.",
+    "es": "Tercera final consecutiva de la MLS Cup para el New England Revolution de Steve Nicol, y tercera derrota. Segundo en la Conferencia Este con 50 puntos, superó a New York Red Bulls y Chicago Fire sin recibir goles, con Taylor Twellman definiendo ambas llaves. En Washington, Twellman abrió el marcador, pero el Houston Dynamo lo dio vuelta 2 a 1 y repitió el título del año anterior. El consuelo llegó en la U.S. Open Cup, primer trofeo del club."
+  },
+  "players": [
+    {
+      "name": "Matt Reis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Avery John",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jay Heaps",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adam Cristman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joe Franchino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pat Noonan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Doug Warren",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeff Larentowicz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steve Ralston",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Parkhurst",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "James Riley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gary Flood",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Taylor Twellman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shalrie Joseph",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andy Dorman",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bryan Byrne",
+      "pos": [
+        "PE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wells Thompson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kenny Mansally",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sainey Nyassi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Khano Smith",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

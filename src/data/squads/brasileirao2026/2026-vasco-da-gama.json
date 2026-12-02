@@ -1,0 +1,415 @@
+{
+  "id": "2026-vasco-da-gama",
+  "year": 2026,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Brasileirão 2026",
+    "en": "Brasileirão 2026",
+    "es": "Brasileirão 2026"
+  },
+  "titleType": "brasileirao",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No corte de 22 de agosto, o Vasco da Gama ocupava o 19º lugar após 22 jogos no Brasileirão 2026.",
+    "en": "At the August 22 snapshot, Vasco da Gama sat 19th after 22 matches in the 2026 Brasileirão.",
+    "es": "En el corte del 22 de agosto, Vasco da Gama ocupaba el 19.º lugar tras 22 partidos en el Brasileirão 2026."
+  },
+  "players": [
+    {
+      "name": "Léo Jardim",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Daniel Fuzato",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Robert Renan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Carlos Cuesta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Lucas Freitas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Alan Saldivia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Walace Falcão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Cuiabano",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Lucas Piton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Paulo Henrique",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "José Luis Rodríguez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Santiago Sosa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Cauan Barros",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Thiago Mendes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Tchê Tchê",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Johan Rojas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Guilherme Estrella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Andrés Gómez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "David",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Nuno Moreira",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Marino Hinestroza",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Adson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Facundo Colidio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Claudio Spinelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Brenner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+/* Career frames: stadium wayfinding in six inks, stamped into three metal cuts.
+   These tokens also paint the equipped medal on a seat, a profile and a ranking card. */
+.is-milestone-goals-frame {
+  --milestone-flag: #55c895;
+  --milestone-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m12 8 4 3-1.5 4.5h-5L8 11Zm0 0V3m4 8 4.5-1.5m-6 6 3 4m-8-4-3 4M8 11 3.5 9.5'/%3E%3C/svg%3E");
+}
+.is-milestone-wins-frame {
+  --milestone-flag: #6cbafe;
+  --milestone-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='m4 12 8-7 8 7M4 19l8-7 8 7'/%3E%3C/svg%3E");
+}
+.is-milestone-titles-frame {
+  --milestone-flag: #fd996d;
+  --milestone-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M8 3h8v7a4 4 0 0 1-8 0Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 1h10'/%3E%3C/svg%3E");
+}
+.is-milestone-rooms-frame {
+  --milestone-flag: #67d3d5;
+  --milestone-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M12 5v14M3 9h3v6H3m18-6h-3v6h3'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3C/svg%3E");
+}
+.is-milestone-scorers-frame {
+  --milestone-flag: #f482ae;
+  --milestone-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 2.8 6.8 7.2.6-5.5 4.7 1.7 7.2-6.2-3.8-6.2 3.8 1.7-7.2L2 9.4l7.2-.6Z'/%3E%3C/svg%3E");
+}
+.is-milestone-competitions-frame {
+  --milestone-flag: #bda1ff;
+  --milestone-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 22V3c5-5 9 5 15 0v11c-6 5-10-5-15 0m5-8v5m5-3v5'/%3E%3C/svg%3E");
+}
+
+.is-milestone-frame.is-milestone-bronze-frame {
+  --medal-accent: #8d5139;
+  --milestone-mid: #c48666;
+  --milestone-shine: #f3c2a0;
+  --milestone-cut: linear-gradient(145deg, var(--milestone-shine) 0 21%, var(--milestone-mid) 21% 66%, var(--medal-accent) 66%);
+  --milestone-badge-radius: 3px;
+}
+.is-milestone-frame.is-milestone-silver-frame {
+  --medal-accent: #697588;
+  --milestone-mid: #acc0ce;
+  --milestone-shine: #f1fbff;
+  --milestone-cut: repeating-linear-gradient(135deg, var(--medal-accent) 0 3px, var(--milestone-mid) 3px 6px, var(--milestone-shine) 6px 9px, var(--milestone-mid) 9px 12px);
+  --milestone-badge-radius: 6px;
+}
+.is-milestone-frame.is-milestone-gold-frame {
+  --medal-accent: #9a621e;
+  --milestone-mid: #e7b64e;
+  --milestone-shine: #fff1b5;
+  --milestone-cut: conic-gradient(from 45deg, var(--milestone-mid), var(--medal-accent), var(--milestone-shine) 35%, var(--milestone-mid) 47%, var(--milestone-shine) 62%, var(--medal-accent) 82%, var(--milestone-shine));
+  --milestone-badge-radius: 50%;
+}
+
+:is(.player-seat.has-equipped-frame, .player-actions-profile-frame.has-equipped-frame, .multiplayer-medal:not(.is-member-frame-option)).is-milestone-frame {
+  --medal-ink-light: var(--ink);
+  --medal-ink-dark: var(--ink);
+  --milestone-signature: linear-gradient(115deg, transparent 12%, var(--milestone-flag) 12% 28%, #182023 28% 31%, var(--milestone-flag) 31% 34%, transparent 34%);
+  --milestone-rim: var(--milestone-signature), var(--milestone-cut);
+  border-color: transparent;
+  background: linear-gradient(var(--paper-card), var(--paper-card)) padding-box, var(--milestone-signature) border-box, var(--milestone-cut) border-box;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 60%, var(--medal-accent));
+  animation: none;
+  will-change: auto;
+}
+.player-seat.has-equipped-frame.is-milestone-frame { --frame-paint: var(--milestone-rim); }
+.player-seat.has-equipped-frame.is-milestone-frame.is-me { box-shadow: 0 0 0 1px var(--ink), inset 0 0 0 2px var(--green); }
+
+:is(.is-milestone-frame.has-equipped-frame, .multiplayer-medal.is-milestone-frame) :is(.player-seat-frame-icon, .multiplayer-medal-icon, .player-actions-frame-medal) {
+  display: grid;
+  place-items: center;
+  border: 1px solid #182023;
+  border-radius: var(--milestone-badge-radius);
+  background: color-mix(in srgb, var(--milestone-flag) 82%, var(--milestone-shine));
+  color: #182023;
+  font-size: 0;
+}
+.is-milestone-frame .player-actions-frame-medal { width: 19px; height: 19px; }
+.is-milestone-frame :is(.player-seat-frame-icon, .multiplayer-medal-icon, .player-actions-frame-medal)::before {
+  content: '';
+  display: block;
+  width: 74%;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: var(--milestone-mark) center / contain no-repeat;
+}

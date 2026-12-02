@@ -1,0 +1,390 @@
+{
+  "id": "1984-fluminense",
+  "year": 1984,
+  "club": "Fluminense",
+  "shortName": "FLU",
+  "title": {
+    "pt": "Brasileirão 1984",
+    "en": "Brasileirão 1984",
+    "es": "Brasileirão 1984"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#9E1B32",
+    "secondary": "#00543D"
+  },
+  "curiosity": {
+    "pt": "Com gol de Romerito na ida e um 0 a 0 heroico diante de quase 130 mil no Maracanã contra o Vasco, a máquina tricolor de Parreira levou o bi nacional.",
+    "en": "With a goal by Romerito in the first leg and a heroic 0-0 in front of nearly 130,000 at the Maracanã against Vasco, Parreira's tricolor machine claimed its second national title.",
+    "es": "Con gol de Romerito en la ida y un heroico 0 a 0 ante casi 130 mil personas en el Maracaná contra el Vasco, la máquina tricolor de Parreira se llevó el bicampeonato nacional."
+  },
+  "players": [
+    {
+      "name": "Paulo Vítor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro seguro e elegante da máquina tricolor dos anos 80"
+      }
+    },
+    {
+      "name": "Ricardo Lopes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fiel escudeiro de Paulo Vítor no banco"
+      }
+    },
+    {
+      "name": "Aldo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito constante da campanha do bi"
+      }
+    },
+    {
+      "name": "Getúlio",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção para as duas laterais"
+      }
+    },
+    {
+      "name": "Branco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chute potente de canhota; futuro tetracampeão mundial em 94"
+      }
+    },
+    {
+      "name": "Renato Martins",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atuou na reta final da campanha, inclusive na decisão"
+      }
+    },
+    {
+      "name": "Duílio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da defesa menos vazada da primeira fase"
+      }
+    },
+    {
+      "name": "Ricardo Gomes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão aos 19 anos; futuro capitão da Seleção"
+      }
+    },
+    {
+      "name": "Maurão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição de confiança na zaga tricolor"
+      }
+    },
+    {
+      "name": "Vica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói do título de 1983, seguiu no grupo campeão de 84"
+      }
+    },
+    {
+      "name": "Jandir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante incansável do time de Parreira"
+      }
+    },
+    {
+      "name": "Deley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box raçudo, símbolo do Time de Guerreiros"
+      }
+    },
+    {
+      "name": "Leomir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deu fôlego ao meio-campo durante a campanha"
+      }
+    },
+    {
+      "name": "Romerito",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque paraguaio, Bola de Ouro de 1984 e autor do gol do título"
+      }
+    },
+    {
+      "name": "Assis",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "driblador genial, um dos grandes ídolos tricolores da década"
+      }
+    },
+    {
+      "name": "Renê",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa de criação no elenco campeão"
+      }
+    },
+    {
+      "name": "Tato",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz do ataque campeão de 84"
+      }
+    },
+    {
+      "name": "Washington",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área da máquina tricolor"
+      }
+    },
+    {
+      "name": "Wilsinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou em campo na decisão contra o Vasco"
+      }
+    },
+    {
+      "name": "Daíco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do elenco campeão"
+      }
+    },
+    {
+      "name": "Pintinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia veterano de duas passagens, experiência no grupo campeão"
+      }
+    },
+    {
+      "name": "Édson Mariano",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de reposição do elenco bicampeão nacional"
+      }
+    },
+    {
+      "name": "Paulinho Carioca",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva da máquina tricolor de 1984"
+      }
+    },
+    {
+      "name": "Paulinho Cascavel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva que depois faria sucesso em Portugal"
+      }
+    }
+  ]
+}

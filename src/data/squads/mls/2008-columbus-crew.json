@@ -1,0 +1,278 @@
+{
+  "id": "2008-columbus-crew",
+  "year": 2008,
+  "club": "Columbus Crew",
+  "shortName": "CLB",
+  "title": {
+    "pt": "MLS 2008",
+    "en": "MLS 2008",
+    "es": "MLS 2008"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#fedd00",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Guillermo Barros Schelotto comandou o Columbus Crew de Sigi Schmid à dobradinha: Supporters' Shield com 57 pontos, 11 a mais que o segundo do Leste, e a primeira MLS Cup do clube. O argentino, MVP da temporada regular com 16 assistências, deu os três passes da vitória por 3 a 1 sobre o New York Red Bulls em Carson, para os gols de Alejandro Moreno, Chad Marshall e Frankie Hejduk, e também foi eleito o melhor da final.",
+    "en": "Guillermo Barros Schelotto drove Sigi Schmid's Columbus Crew to the double: the Supporters' Shield with 57 points, 11 clear of second place in the East, and the club's first MLS Cup. The Argentine, regular-season MVP with 16 assists, set up all three goals in the 3-1 win over the New York Red Bulls in Carson, scored by Alejandro Moreno, Chad Marshall and Frankie Hejduk, and was also named MVP of the final.",
+    "es": "Guillermo Barros Schelotto condujo al Columbus Crew de Sigi Schmid al doblete: Supporters' Shield con 57 puntos, 11 más que el segundo del Este, y la primera MLS Cup del club. El argentino, MVP de la temporada regular con 16 asistencias, dio los tres pases del 3 a 1 sobre el New York Red Bulls en Carson, para los goles de Alejandro Moreno, Chad Marshall y Frankie Hejduk, y también fue elegido MVP de la final."
+  },
+  "players": [
+    {
+      "name": "William Hesmer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Frankie Hejduk",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brad Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gino Padula",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danny O'Rourke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andy Iro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Guillermo Barros Schelotto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Duncan Oughton",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jason Garey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alejandro Moreno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pat Noonan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eddie Gaven",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrew Peterson",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chad Marshall",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefani Miglioranzi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Carroll",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emmanuel Ekpo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robbie Rogers",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adam Moffat",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ezra Hendrickson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jed Zayner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cory Elenio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ryan Junge",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andy Gruenebaum",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steven Lenhart",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

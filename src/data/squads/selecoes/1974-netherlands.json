@@ -1,0 +1,280 @@
+{
+  "id": "1974-netherlands",
+  "year": 1974,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1974",
+    "en": "1974 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1974"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FF6600",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Laranja Mecânica de Rinus Michels encantou o mundo com o Futebol Total: abriu 1 a 0 na final sem deixar o adversário tocar na bola, apenas para ver o título escapar quando a Alemanha virou em Munique. O vice mais celebrado da história das Copas do Mundo.",
+    "en": "Rinus Michels' Clockwork Orange enchanted the world with Total Football: they went 1–0 up in the final without letting the opponent touch the ball, only to see the title slip away as Germany came from behind in Munich. The most celebrated runner-up in World Cup history.",
+    "es": "La Naranja Mecánica de Rinus Michels encantó al mundo con el Fútbol Total: se puso 1 a 0 en la final sin dejar al rival tocar la pelota, solo para ver el título escaparse cuando Alemania remontó en Múnich. El subcampeón más celebrado de la historia de las Copas del Mundo."
+  },
+  "players": [
+    {
+      "name": "Jan Jongbloed",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "The sweeper-keeper wearing number 8: a surprise call-up at 33 who fit perfectly into Total Football."
+      }
+    },
+    {
+      "name": "Piet Schrijvers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Twente goalkeeper, the second choice between the Dutch posts."
+      }
+    },
+    {
+      "name": "Eddy Treytel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper, from Feyenoord."
+      }
+    },
+    {
+      "name": "Wim Suurbier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Full-back of the great three-time European champion Ajax, tireless in the to-and-fro of the Dutch Carousel."
+      }
+    },
+    {
+      "name": "Wim Rijsbergen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Young Feyenoord centre-back, a starter throughout the campaign until he was injured in the final."
+      }
+    },
+    {
+      "name": "Arie Haan",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Ajax midfielder dropped into central defence by Michels — the improvisation that held up Total Football."
+      }
+    },
+    {
+      "name": "Rinus Israël",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Captain of the 1970 European champion Feyenoord, the veteran voice of the squad."
+      }
+    },
+    {
+      "name": "Kees van Ierssel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Twente defender, without any minutes at the World Cup."
+      }
+    },
+    {
+      "name": "Pleun Strik",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile PSV player, unused during the campaign."
+      }
+    },
+    {
+      "name": "Ruud Krol",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Named to the 1974 Team of the Tournament: the symbol of a defence that also attacked, scoring in the rout of Argentina."
+      }
+    },
+    {
+      "name": "Harry Vos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Feyenoord full-back, on the fringe of the squad."
+      }
+    },
+    {
+      "name": "Wim Jansen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Feyenoord's ball-winning engine who gave balance to the Carousel."
+      }
+    },
+    {
+      "name": "Johan Neeskens",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Converted the first penalty in final history, in the opening minute; 5 goals in the campaign and a place in the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Wim van Hanegem",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "'De Kromme': Feyenoord's curving left foot that brought guile and venom to the Dutch midfield."
+      }
+    },
+    {
+      "name": "Theo de Jong",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in several matches and scored in the rout of Bulgaria."
+      }
+    },
+    {
+      "name": "René van de Kerkhof",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "At 22, he came on in the final to replace the injured Rensenbrink."
+      }
+    },
+    {
+      "name": "Willy van de Kerkhof",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "The other PSV twin, a squad option during the runner-up campaign."
+      }
+    },
+    {
+      "name": "Piet Keizer",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Left-wing legend of the three-time European champion Ajax, passed over in the setup built around Cruyff and Rensenbrink."
+      }
+    },
+    {
+      "name": "Johnny Rep",
+      "pos": [
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Four goals in the campaign, including two against Uruguay in the Clockwork Orange's opener."
+      }
+    },
+    {
+      "name": "Rob Rensenbrink",
+      "pos": [
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Named to the 1974 Team of the Tournament; injured, he had to leave the final at half-time."
+      }
+    },
+    {
+      "name": "Johan Cruyff",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 96,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The Prophet of Total Football: Golden Ball of the tournament and Ballon d'Or in '73 and '74, two goals against Argentina and the 'Cruyff Turn' unveiled to the world."
+      }
+    },
+    {
+      "name": "Ruud Geels",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Future top scorer of the Dutch league, back then a backup to Cruyff."
+      }
+    }
+  ]
+}

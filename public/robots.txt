@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://38zero.com.br/sitemap.xml
+Sitemap: https://38nil.fun/sitemap.xml
+Sitemap: https://8nil.fun/sitemap.xml

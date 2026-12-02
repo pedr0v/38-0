@@ -1,0 +1,256 @@
+{
+  "id": "1983-santos-vice",
+  "year": 1983,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Brasileirão 1983",
+    "en": "Brasileirão 1983 runners-up",
+    "es": "Subcampeón del Brasileirão 1983"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Santos de Serginho Chulapa e Pita venceu o Flamengo por 2 a 1 no Morumbi, mas na volta caiu por 3 a 0 diante de 155 mil pagantes no Maracanã, o maior público da história do Brasileirão.",
+    "en": "Santos, of Serginho Chulapa and Pita, beat Flamengo 2-1 at the Morumbi, but in the return leg fell 3-0 in front of 155,000 paying fans at the Maracanã, the largest crowd in Brasileirão history.",
+    "es": "El Santos de Serginho Chulapa y Pita venció al Flamengo por 2 a 1 en el Morumbi, pero en la vuelta cayó por 3 a 0 ante 155 mil espectadores en el Maracaná, la mayor asistencia de la historia del Brasileirão."
+  },
+  "players": [
+    {
+      "name": "Marolla",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Goleiro titular nas duas finais contra o Flamengo"
+      }
+    },
+    {
+      "name": "Ademir Maria",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva do elenco vice-campeão de 1983"
+      }
+    },
+    {
+      "name": "Toninho Oliveira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-direito titular nas duas decisões"
+      }
+    },
+    {
+      "name": "Dimas",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva da campanha de 1983"
+      }
+    },
+    {
+      "name": "Márcio Rossini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular na vitória do Morumbi sobre o Flamengo"
+      }
+    },
+    {
+      "name": "Toninho Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular nas duas partidas da final"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou no time titular na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Betão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Zagueiro de reposição do elenco santista"
+      }
+    },
+    {
+      "name": "Gilberto Sorriso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Doze anos após o vice de 1971 pelo São Paulo, disputou outra decisão nacional"
+      }
+    },
+    {
+      "name": "Lino",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante titular na vitória sobre o Flamengo no Morumbi"
+      }
+    },
+    {
+      "name": "Toninho Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Escalado na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Serginho Dourado",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou no jogo de volta da final"
+      }
+    },
+    {
+      "name": "Paulo Isidoro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Meia da Copa de 82, terceiro vice seguido após as finais de 81 e 82 pelo Grêmio"
+      }
+    },
+    {
+      "name": "Pita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ídolo santista da década, abriu o placar da final no Morumbi"
+      }
+    },
+    {
+      "name": "Camargo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular na ida da decisão"
+      }
+    },
+    {
+      "name": "Paulinho Batistote",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou nas duas partidas da decisão contra o Flamengo"
+      }
+    },
+    {
+      "name": "Serginho Chulapa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "artilheiro": true,
+        "legado": "Artilheiro do Brasileirão com 22 gols, marcou na vitória santista do Morumbi"
+      }
+    },
+    {
+      "name": "Nilson Dias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante reserva do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-esquerda titular nas duas finais de 1983"
+      }
+    }
+  ]
+}

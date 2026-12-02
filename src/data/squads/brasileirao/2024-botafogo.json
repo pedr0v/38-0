@@ -1,0 +1,405 @@
+{
+  "id": "2024-botafogo",
+  "year": 2024,
+  "club": "Botafogo",
+  "shortName": "BOT",
+  "title": {
+    "pt": "Brasileirão 2024",
+    "en": "Brasileirão 2024",
+    "es": "Brasileirão 2024"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na semana mais gloriosa de sua história, o Botafogo venceu a Libertadores no sábado e confirmou o Brasileirão dias depois, primeiro título nacional desde 1995.",
+    "en": "In the most glorious week of its history, Botafogo won the Libertadores on Saturday and clinched the Brasileirão days later, its first national title since 1995.",
+    "es": "En la semana más gloriosa de su historia, el Botafogo ganó la Libertadores el sábado y confirmó el Brasileirão días después, primer título nacional desde 1995."
+  },
+  "players": [
+    {
+      "name": "John",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "defesas gigantes na reta final e vaga na Seleção"
+      }
+    },
+    {
+      "name": "Gatito Fernández",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo paraguaio premiado com o ano histórico"
+      }
+    },
+    {
+      "name": "Damián Suárez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio rodado na lateral direita campeã"
+      }
+    },
+    {
+      "name": "Mateo Ponte",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem uruguaio no rodízio da direita"
+      }
+    },
+    {
+      "name": "Bastos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "angolano seguro e goleador na campanha dupla"
+      }
+    },
+    {
+      "name": "Alexander Barboza",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino guerreiro, xerife da defesa alvinegra"
+      }
+    },
+    {
+      "name": "Danilo Barbosa",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatilidade preciosa no elenco campeão duplo"
+      }
+    },
+    {
+      "name": "Alex Telles",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou no meio do ano e qualificou a lateral esquerda"
+      }
+    },
+    {
+      "name": "Cuiabano",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols importantes atuando como lateral e ponta"
+      }
+    },
+    {
+      "name": "Marlon Freitas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão de fato do meio-campo na campanha dupla"
+      }
+    },
+    {
+      "name": "Gregore",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "guerreiro da marcação, símbolo da raça alvinegra"
+      }
+    },
+    {
+      "name": "Tchê Tchê",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio experiente no meio-campo campeão"
+      }
+    },
+    {
+      "name": "Thiago Almada",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "campeão do mundo com a Argentina, talento puro no Glorioso"
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "qualidade de passe na primeira metade da campanha"
+      }
+    },
+    {
+      "name": "Jefferson Savarino",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "venezuelano genial, garçom e goleador do ano histórico"
+      }
+    },
+    {
+      "name": "Luiz Henrique",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rei da América 2024, decisivo na Liberta e no Brasileirão"
+      }
+    },
+    {
+      "name": "Jeffinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou do Lyon para somar na campanha dupla"
+      }
+    },
+    {
+      "name": "Igor Jesus",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chegou em julho, virou camisa 9 e foi à Seleção"
+      }
+    },
+    {
+      "name": "Tiquinho Soares",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "artilheiro de 2023 que somou gols no ano do título"
+      }
+    },
+    {
+      "name": "Júnior Santos",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Libertadores 2024, herói da primeira fase"
+      }
+    },
+    {
+      "name": "Vitinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na final da Glória Eterna em Buenos Aires"
+      }
+    },
+    {
+      "name": "Marçal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano, esteve no banco na final da Libertadores"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-Everton, entrou em campo na final continental"
+      }
+    },
+    {
+      "name": "Matheus Martins",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante emprestado pela Udinese no ano histórico"
+      }
+    },
+    {
+      "name": "Pablo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro emprestado pelo Flamengo para compor a defesa"
+      }
+    }
+  ]
+}

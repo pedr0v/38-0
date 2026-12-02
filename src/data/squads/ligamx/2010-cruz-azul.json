@@ -1,0 +1,274 @@
+{
+  "id": "2010-cruz-azul",
+  "year": 2010,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Apertura 2009",
+    "en": "Mexican Primera División Apertura 2009 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Apertura 2009"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Cruz Azul de Enrique Meza venceu onze dos 17 jogos do Apertura 2009 e terminou em segundo, com 33 pontos, com Emanuel Villa artilheiro do torneio, com 17 gols. Passou pelo Puebla por 7 a 6 no agregado e pelo Morelia por 2 a 1 para chegar à final contra o Monterrey. No Estádio Tecnológico, vencia por 3 a 1 no intervalo e perdeu por 4 a 3. No Estádio Azul, em 13 de dezembro de 2009, caiu por 2 a 1.",
+    "en": "Enrique Meza's Cruz Azul won eleven of their 17 matches in the Apertura 2009 and finished second with 33 points, with Emanuel Villa the tournament's top scorer on 17 goals. They edged Puebla 7-6 on aggregate and Morelia 2-1 to reach the final against Monterrey. At the Estadio Tecnológico they led 3-1 at half-time and lost 4-3, and a 2-1 defeat at the Estadio Azul on 13 December 2009 made it 6-4 on aggregate.",
+    "es": "El Cruz Azul de Enrique Meza ganó once de sus 17 partidos del Apertura 2009 y terminó segundo, con 33 puntos, con Emanuel Villa como goleador del torneo, con 17 goles. Superó a Puebla por 7 a 6 en el global y a Morelia por 2 a 1 para llegar a la final contra Monterrey. En el Estadio Tecnológico ganaba 3 a 1 al descanso y perdió 4 a 3. En el Estadio Azul cayó 2 a 1 el 13 de diciembre de 2009."
+  },
+  "players": [
+    {
+      "name": "José de Jesús Corona",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yosgart Gutiérrez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fausto Pinto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joel Huiqui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julio César Domínguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Melvin Brown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Horacio Cervantes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rogelio Chávez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Castro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adrián Cortés",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabino Velasco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerardo Torrado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Riveros",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Édgar Andrade",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramón Núñez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "César Villaluz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Lozano",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Lugo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Héctor Gutiérrez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Zeballos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mario Ortiz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emilio Hernández",
+      "pos": [
+        "PE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Vela",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javier Orozco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emanuel Villa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

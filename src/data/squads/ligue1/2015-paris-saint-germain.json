@@ -1,0 +1,234 @@
+{
+  "id": "2015-paris-saint-germain",
+  "year": 2015,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Ligue 1 2015",
+    "en": "Ligue 1 2015",
+    "es": "Ligue 1 2015"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Depois de um começo lento, o PSG de Laurent Blanc travou uma disputa com o Lyon e garantiu no Stade de la Mosson o terceiro título seguido, terminando com 83 pontos, oito à frente. Com a Coupe de France (1 a 0 no Auxerre, gol de Edinson Cavani), a Coupe de la Ligue (4 a 0 no Bastia) e o Trophée des Champions, fechou um quádruplo nacional inédito. Zlatan Ibrahimović fez 19 gols na liga.",
+    "en": "After a slow start, Laurent Blanc's PSG fought off Lyon and sealed a third straight title at the Stade de la Mosson, finishing on 83 points, eight clear. With the Coupe de France (1-0 against Auxerre, an Edinson Cavani goal), the Coupe de la Ligue (4-0 against Bastia) and the Trophée des Champions, they completed an unprecedented domestic quadruple. Zlatan Ibrahimović scored 19 league goals.",
+    "es": "Tras un arranque lento, el PSG de Laurent Blanc superó al Lyon y aseguró en el Stade de la Mosson su tercer título seguido, con 83 puntos, ocho más que su perseguidor. Con la Coupe de France (1 a 0 al Auxerre, gol de Edinson Cavani), la Copa de la Liga francesa (4 a 0 al Bastia) y el Trophée des Champions, completó un cuádruple nacional inédito. Zlatan Ibrahimović marcó 19 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Nicolas Douchez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yohan Cabaye",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zoumana Camara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Moura",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zlatan Ibrahimović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean-Christophe Bahebeck",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Digne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ezequiel Lavezzi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gregory van der Wiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Verratti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrien Rabiot",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javier Pastore",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Salvatore Sirigu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clément Chantôme",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

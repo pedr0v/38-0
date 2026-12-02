@@ -1,0 +1,360 @@
+{
+  "id": "2009-liverpool",
+  "year": 2009,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da Premier League 2009",
+    "en": "Premier League 2009 runners-up",
+    "es": "Subcampeón de la Premier League 2009"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Rafael Benitez levou o Manchester United até o limite em 2009, perdendo apenas dois jogos na liga e fazendo a dobradinha sobre o United, mas ainda assim terminou quatro pontos atrás, em segundo lugar.",
+    "en": "Rafael Benitez's Liverpool ran Manchester United to the wire in 2009, losing only two league games and doing the double over United, but still finished four points adrift in second.",
+    "es": "El Liverpool de Rafael Benitez llevó al Manchester United hasta el límite en 2009, perdiendo solo dos partidos de liga y haciendo el doblete sobre el United, pero aun así terminó cuatro puntos por detrás, en segundo lugar."
+  },
+  "players": [
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding Spanish goalkeeper and a consistent Golden Glove contender"
+      }
+    },
+    {
+      "name": "Diego Cavalieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian back-up goalkeeper covering through the season"
+      }
+    },
+    {
+      "name": "Alvaro Arbeloa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "intelligent Spanish full-back equally comfortable on either flank"
+      }
+    },
+    {
+      "name": "Jamie Carragher",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "wholehearted England defender and the emotional core of the side"
+      }
+    },
+    {
+      "name": "Martin Skrtel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "rugged Slovak centre-back forming a strong partnership at the back"
+      }
+    },
+    {
+      "name": "Daniel Agger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ball-playing Dane offering composure when fit"
+      }
+    },
+    {
+      "name": "Fabio Aurelio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured Brazilian left-back with a dangerous left foot from set pieces"
+      }
+    },
+    {
+      "name": "Andrea Dossena",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian full-back who memorably scored against both United and Real Madrid"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "talismanic captain in arguably his finest season, playing just behind the striker"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant Spanish playmaker dictating the tempo with sublime long passing"
+      }
+    },
+    {
+      "name": "Javier Mascherano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ferocious Argentine ball-winner shielding the back four"
+      }
+    },
+    {
+      "name": "Lucas Leiva",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Brazilian midfielder learning his trade in a deep role"
+      }
+    },
+    {
+      "name": "Dirk Kuyt",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless Dutch forward whose work rate made him invaluable on the right"
+      }
+    },
+    {
+      "name": "Albert Riera",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish winger providing natural width on the left"
+      }
+    },
+    {
+      "name": "Yossi Benayoun",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "clever Israeli playmaker who chipped in with crucial late goals"
+      }
+    },
+    {
+      "name": "Ryan Babel",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick Dutch forward used as a pacy option off the bench"
+      }
+    },
+    {
+      "name": "Fernando Torres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "lethal Spanish striker whose pace and finishing made him one of the world's best"
+      }
+    },
+    {
+      "name": "Robbie Keane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Irish striker whose much-hyped move was cut short after just half a season"
+      }
+    },
+    {
+      "name": "David Ngog",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French striker deputising for the front line"
+      }
+    },
+    {
+      "name": "Jamie Spearing",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown midfielder on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Philipp Degen",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Swiss full-back providing cover on the right"
+      }
+    },
+    {
+      "name": "Emiliano Insua",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Argentine left-back stepping in late in the season"
+      }
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "1958-sweden",
+  "year": 1958,
+  "club": "Sweden",
+  "shortName": "SWE",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1958",
+    "en": "1958 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1958"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFCD00",
+    "secondary": "#006AA7"
+  },
+  "curiosity": {
+    "pt": "Jogando em casa e liderada pelos veteranos do Gre-No-Li, a Suécia teve a melhor campanha de sua história: eliminou os então campeões da Alemanha Ocidental na semifinal e abriu o placar na final, mas caiu diante do Brasil de Pelé.",
+    "en": "Playing at home and led by the Gre-No-Li veterans, Sweden enjoyed the best campaign in their history: they knocked out the reigning champions West Germany in the semi-final and opened the scoring in the final, but fell to Pelé's Brazil.",
+    "es": "Jugando en casa y liderada por los veteranos del Gre-No-Li, Suecia tuvo la mejor campaña de su historia: eliminó a los entonces campeones de Alemania Occidental en la semifinal y abrió el marcador en la final, pero cayó ante el Brasil de Pelé."
+  },
+  "players": [
+    {
+      "name": "Kalle Svensson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Rio-Kalle: a veteran goalkeeper of two World Cups, he held Sweden together all the way to the 1958 final on home soil."
+      }
+    },
+    {
+      "name": "Tore Svensson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup goalkeeper in the 1958 runners-up squad."
+      }
+    },
+    {
+      "name": "Ingemar Haraldsson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper in the 1958 runners-up squad."
+      }
+    },
+    {
+      "name": "Orvar Bergmark",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Regarded as the best right-back of the 1958 World Cup, a pillar of the historic home campaign."
+      }
+    },
+    {
+      "name": "Sven Axbom",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left-back throughout the campaign, he suffered in the final against Garrincha's dribbling."
+      }
+    },
+    {
+      "name": "Bengt Gustavsson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Atalanta centre-back who marshalled the Swedish defence during the runners-up campaign."
+      }
+    },
+    {
+      "name": "Åke Johansson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup centre-back in the 1958 runners-up squad."
+      }
+    },
+    {
+      "name": "Sigge Parling",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The Iron Diesel: a combative defensive midfielder who marked the Brazilian midfielders in the 1958 final."
+      }
+    },
+    {
+      "name": "Reino Börjesson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting midfielder in the 1958 final, a tireless worker in Raynor's system."
+      }
+    },
+    {
+      "name": "Prawitz Öberg",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Squad player in the 1958 runners-up team."
+      }
+    },
+    {
+      "name": "Olle Håkansson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Squad player in the 1958 runners-up team."
+      }
+    },
+    {
+      "name": "Nils Liedholm",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "The Baron of Milan: the captain who opened the scoring in the final at 35, the oldest player to score in a World Cup final."
+      }
+    },
+    {
+      "name": "Gunnar Gren",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The Professor of the Gre-No-Li trio: at 37 he scored in the semi-final against Germany and led Sweden to the final."
+      }
+    },
+    {
+      "name": "Kurt Hamrin",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "4 goals in 1958, including the historic slalom that knocked out reigning champions West Germany in the semi-final."
+      }
+    },
+    {
+      "name": "Agne Simonsson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Centre-forward with 4 goals in the campaign, including one in the final against Brazil."
+      }
+    },
+    {
+      "name": "Lennart Skoglund",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Nacka: a brilliant left winger from Inter, named in the 1958 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Arne Selmosson",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lazio's Moonbeam, he featured in the attacking rotation during the group stage."
+      }
+    },
+    {
+      "name": "Gösta Löfgren",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Squad player in the 1958 runners-up team."
+      }
+    },
+    {
+      "name": "Bror Mellberg",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veteran of the 1950 World Cup, he played in the rotated side against Wales."
+      }
+    },
+    {
+      "name": "Henry Källgren",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Squad player in the 1958 runners-up team."
+      }
+    },
+    {
+      "name": "Bengt Berndtsson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup winger in the 1958 runners-up squad."
+      }
+    },
+    {
+      "name": "Ove Ohlsson",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Squad player in the 1958 runners-up team."
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "id": "2014-argentina",
+  "year": 2014,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 2014",
+    "en": "2014 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 2014"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Carregada por Messi, eleito o melhor jogador do torneio, a Argentina chegou à final no Maracanã, mas foi barrada por Neuer e pelas chances desperdiçadas por Higuaín e Palacio antes do gol de Götze na prorrogação.",
+    "en": "Carried by Messi, named the tournament's best player, Argentina reached the final at the Maracanã but were stopped by Neuer and by the chances squandered by Higuaín and Palacio before Götze's goal in extra time.",
+    "es": "Cargada por Messi, elegido el mejor jugador del torneo, Argentina llegó a la final en el Maracaná, pero fue frenada por Neuer y por las ocasiones desperdiciadas por Higuaín y Palacio antes del gol de Götze en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Lionel Messi",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Golden Ball of the 2014 World Cup: 4 goals and a string of magical assists that carried Argentina to the final at the Maracanã."
+      }
+    },
+    {
+      "name": "Javier Mascherano",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Heart of the campaign: his goal-saving slide tackle on Robben late in the semi-final became a symbol of Argentine commitment."
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the goal that sent Argentina through in the 118th minute against Switzerland; an injury in the quarter-finals kept him out of the final."
+      }
+    },
+    {
+      "name": "Sergio Agüero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Manchester City's top scorer, he started the World Cup in the first eleven, battled injuries, and returned in the final off the bench."
+      }
+    },
+    {
+      "name": "Gonzalo Higuaín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the goal that knocked Belgium out in the quarter-finals, but is remembered for the one-on-one chance against Neuer he squandered in the final."
+      }
+    },
+    {
+      "name": "Sergio Romero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Hero of the semi-final: saved the spot kicks from Vlaar and Sneijder in the penalty shootout against the Netherlands."
+      }
+    },
+    {
+      "name": "Pablo Zabaleta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless right-back, a starter throughout the campaign all the way to the final at the Maracanã."
+      }
+    },
+    {
+      "name": "Ezequiel Garay",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Pillar of a defence that conceded only 4 goals throughout the entire 2014 World Cup."
+      }
+    },
+    {
+      "name": "Marcos Rojo",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Starter at left-back and scorer of the winning goal against Nigeria in the group stage."
+      }
+    },
+    {
+      "name": "Lucas Biglia",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Won his place in the knockout rounds and started in the semi-final and the final."
+      }
+    },
+    {
+      "name": "Ezequiel Lavezzi",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Speedster who started the final at the Maracanã and became famous for squirting water on coach Sabella."
+      }
+    },
+    {
+      "name": "Martín Demichelis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veteran who came into the side in the quarter-finals and helped keep clean sheets against Belgium and the Netherlands."
+      }
+    },
+    {
+      "name": "Enzo Pérez",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Di María's replacement in the semi-final and the final, he ran for two men at the Maracanã."
+      }
+    },
+    {
+      "name": "Fernando Gago",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Clean-passing midfielder who rotated in and out of the starting eleven during the campaign."
+      }
+    },
+    {
+      "name": "Federico Fernández",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Starting centre-back in the group stage before losing his place to Demichelis."
+      }
+    },
+    {
+      "name": "Rodrigo Palacio",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Came on in extra time of the final and is remembered for the chip he wasted in front of Neuer."
+      }
+    },
+    {
+      "name": "Maxi Rodríguez",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran of three World Cups who converted the decisive penalty against the Netherlands in the semi-final."
+      }
+    },
+    {
+      "name": "Ricky Álvarez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Left-footed midfielder from Inter Milan, a creative option on the Argentine bench."
+      }
+    },
+    {
+      "name": "Hugo Campagnaro",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced defender who played in the opener against Bosnia."
+      }
+    },
+    {
+      "name": "José María Basanta",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Back-up full-back who came from Mexican football to round out the runners-up squad."
+      }
+    },
+    {
+      "name": "Augusto Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Celta's defensive midfielder, a rotation piece in Sabella's midfield."
+      }
+    },
+    {
+      "name": "Agustín Orión",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Boca Juniors' back-up goalkeeper, he did not take the field at the World Cup."
+      }
+    },
+    {
+      "name": "Mariano Andújar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper of the 2014 runners-up squad."
+      }
+    }
+  ]
+}

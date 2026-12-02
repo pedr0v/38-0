@@ -1,0 +1,361 @@
+{
+  "id": "1957-tottenham",
+  "year": 1957,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "Vice-campeão da First Division 1957",
+    "en": "First Division Runner-Up 1957",
+    "es": "Subcampeón de la First Division 1957"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs terminou como vice-campeão da First Division atrás do Manchester United, construindo as bases do time que venceria a Dobradinha quatro anos depois.",
+    "en": "Spurs finished First Division runners-up behind Manchester United, building the foundations of the side that would win the Double four years later.",
+    "es": "El Spurs terminó como subcampeón de la First Division por detrás del Manchester United, construyendo los cimientos del equipo que ganaría el Doblete cuatro años después."
+  },
+  "players": [
+    {
+      "name": "Ron Reynolds",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable goalkeeper sharing the gloves through the season"
+      }
+    },
+    {
+      "name": "Ted Ditchburn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England goalkeeper and Spurs great in the latter stage of his career"
+      }
+    },
+    {
+      "name": "Peter Baker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back establishing himself in the side"
+      }
+    },
+    {
+      "name": "Mel Hopkins",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy Welsh international left-back"
+      }
+    },
+    {
+      "name": "Maurice Norman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dominant centre-half and aerial powerhouse"
+      }
+    },
+    {
+      "name": "Danny Blanchflower",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "visionary captain and Footballer of the Year, the on-field general of Spurs"
+      }
+    },
+    {
+      "name": "Jim Iley",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative left-half of the side"
+      }
+    },
+    {
+      "name": "Terry Medwin",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Welsh winger and useful goalscorer"
+      }
+    },
+    {
+      "name": "George Robb",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "amateur-turned-professional England left winger"
+      }
+    },
+    {
+      "name": "Bobby Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "powerful England centre-forward and the team's top scorer"
+      }
+    },
+    {
+      "name": "Tommy Harmer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tiny, gifted inside-forward known as 'Harmer the Charmer'"
+      }
+    },
+    {
+      "name": "Alfie Stokes",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "sharp inside-forward who scored freely that season"
+      }
+    },
+    {
+      "name": "Tony Marchi",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defensive deputy across half-back and centre-half"
+      }
+    },
+    {
+      "name": "Eddie Baily",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced England inside-forward of the push-and-run era"
+      }
+    },
+    {
+      "name": "Johnny Brooks",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant England inside-forward and creative option"
+      }
+    },
+    {
+      "name": "Ron Henry",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender developing into a future Double winner"
+      }
+    },
+    {
+      "name": "Dave Dunmore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward providing cover up front"
+      }
+    },
+    {
+      "name": "Harry Clarke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-half providing defensive cover"
+      }
+    },
+    {
+      "name": "John Ryden",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish defender on the fringe of the side"
+      }
+    },
+    {
+      "name": "Cliff Jones",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fearless Welsh winger newly signed and breaking into the team"
+      }
+    },
+    {
+      "name": "George Hancock",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the squad"
+      }
+    },
+    {
+      "name": "Terry Dyson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless young left winger pushing for a place"
+      }
+    }
+  ]
+}

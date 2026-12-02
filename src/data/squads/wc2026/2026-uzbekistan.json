@@ -1,0 +1,427 @@
+{
+  "id": "2026-uzbekistan",
+  "year": 2026,
+  "club": "Uzbekistan",
+  "shortName": "UZB",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#1EB53A",
+    "secondary": "#0099B5"
+  },
+  "curiosity": {
+    "pt": "Estreante em Copas, o Uzbequistão de Fabio Cannavaro marcou seu primeiro gol em Mundiais com Abbosbek Fayzullaev, na derrota por 3 a 1 para a Colômbia. Depois levou 5 a 0 de Portugal e, mesmo abrindo o placar com Eldor Shomurodov, perdeu por 3 a 1 para a RD Congo. Caiu na fase de grupos, com três derrotas.",
+    "en": "Making their World Cup debut, Fabio Cannavaro's Uzbekistan scored their first ever goal at the finals through Abbosbek Fayzullaev in a 3-1 defeat to Colombia. They then lost 5-0 to Portugal and, despite taking the lead through Eldor Shomurodov, 3-1 to DR Congo. Three defeats meant they went out in the group stage.",
+    "es": "Debutante en Mundiales, el Uzbekistán de Fabio Cannavaro marcó su primer gol en la historia del torneo con Abbosbek Fayzullaev, en la derrota 3 a 1 ante Colombia. Luego cayó 5 a 0 con Portugal y, pese a abrir el marcador con Eldor Shomurodov, 3 a 1 con RD Congo. Quedó eliminado en la fase de grupos, con tres derrotas."
+  },
+  "players": [
+    {
+      "name": "Utkir Yusupov",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular na campanha historica de classificacao.",
+          "en": "Starting goalkeeper in the historic qualifying campaign.",
+          "es": "Portero titular en la histórica campaña de clasificación."
+        }
+      }
+    },
+    {
+      "name": "Botirali Ergashev",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva, opcao confiavel no banco.",
+          "en": "Backup goalkeeper, a reliable option off the bench.",
+          "es": "Portero suplente, opción confiable en el banco."
+        }
+      }
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Manchester City, joia mais valiosa da Asia Central.",
+          "en": "Manchester City centre-back, Central Asia's most valuable gem.",
+          "es": "Central del Manchester City, la joya más valiosa de Asia Central."
+        }
+      }
+    },
+    {
+      "name": "Rustamjon Ashurmatov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor experiente, lider da zaga uzbeque.",
+          "en": "Experienced defender, leader of the Uzbek defence.",
+          "es": "Defensor experimentado, líder de la zaga uzbeka."
+        }
+      }
+    },
+    {
+      "name": "Sherzod Nasrullaev",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito de boa marcacao e apoio.",
+          "en": "Right-back with good marking and support play.",
+          "es": "Lateral derecho de buena marca y apoyo."
+        }
+      }
+    },
+    {
+      "name": "Farrukh Sayfiev",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo do Neftchi, marcador firme pela esquerda da defesa.",
+          "en": "Neftchi left-back, a firm marker down the left of the defence.",
+          "es": "Lateral izquierdo del Neftchi, marcador firme por la izquierda de la zaga."
+        }
+      }
+    },
+    {
+      "name": "Umar Eshmurodov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Nasaf, opcao defensiva solida no rodizio da defesa.",
+          "en": "Nasaf centre-back, a solid defensive rotation option at the back.",
+          "es": "Central del Nasaf, opción defensiva sólida en la rotación de la zaga."
+        }
+      }
+    },
+    {
+      "name": "Abbosbek Fayzullaev",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Craque do Istanbul Basaksehir, cerebro criativo da selecao.",
+          "en": "Istanbul Basaksehir star, the creative brain of the national team.",
+          "es": "Estrella del Istanbul Basaksehir, el cerebro creativo de la selección."
+        }
+      }
+    },
+    {
+      "name": "Jaloliddin Masharipov",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia habilidoso e veterano, referencia tecnica.",
+          "en": "Skilful, veteran attacking midfielder, a technical reference.",
+          "es": "Mediapunta habilidoso y veterano, referencia técnica."
+        }
+      }
+    },
+    {
+      "name": "Otabek Shukurov",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de equilibrio, capitao do meio-campo.",
+          "en": "Balanced defensive midfielder, captain of the midfield.",
+          "es": "Mediocampista defensivo de equilibrio, capitán del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Khojiakbar Alijonov",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista box-to-box, marcacao e chegada.",
+          "en": "Box-to-box midfielder, marking and late runs.",
+          "es": "Mediocampista box-to-box, marca y llegada."
+        }
+      }
+    },
+    {
+      "name": "Odiljon Xamrobekov",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Tractor, no Ira, motor de marcacao e recomposicao do meio.",
+          "en": "Tractor (Iran) defensive midfielder, an engine of tackling and recovery in midfield.",
+          "es": "Mediocampista defensivo del Tractor (Irán), motor de marca y recuperación en el medio."
+        }
+      }
+    },
+    {
+      "name": "Oston Urunov",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-atacante do Persepolis, drible e criatividade pela esquerda.",
+          "en": "Persepolis attacking midfielder, dribbling and creativity down the left.",
+          "es": "Mediapunta del Persepolis, regate y creatividad por la izquierda."
+        }
+      }
+    },
+    {
+      "name": "Eldor Shomurodov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante com passagens por Roma e Napoli, capitao e maior artilheiro historico.",
+          "en": "Striker with spells at Roma and Napoli, captain and the all-time top scorer.",
+          "es": "Delantero centro con pasos por Roma y Napoli, capitán y máximo goleador histórico."
+        }
+      }
+    },
+    {
+      "name": "Igor Sergeev",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante artilheiro historico, faro de gol comprovado.",
+          "en": "Historic top-scoring forward, a proven nose for goal.",
+          "es": "Delantero goleador histórico, olfato de gol comprobado."
+        }
+      }
+    },
+    {
+      "name": "Dostonbek Khamdamov",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Pakhtakor, velocidade e drible para desequilibrar pelos lados.",
+          "en": "Pakhtakor winger, pace and dribbling to break games open out wide.",
+          "es": "Extremo del Pakhtakor, velocidad y regate para desequilibrar por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Azizbek Amonov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante do Dinamo Samarqand, opcao de area no banco de ataque.",
+          "en": "Dinamo Samarqand centre-forward, a penalty-box option off the attacking bench.",
+          "es": "Delantero centro del Dinamo Samarqand, opción de área en el banco ofensivo."
+        }
+      }
+    },
+    {
+      "name": "Abduvohid Nematov",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Nasaf, terceira opcao confiavel para o gol uzbeque.",
+          "en": "Nasaf goalkeeper, a reliable third option for the Uzbek goal.",
+          "es": "Portero del Nasaf, tercera opción confiable para el arco uzbeko."
+        }
+      }
+    },
+    {
+      "name": "Abdulla Abdullaev",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do Dibba, nos Emirados, versatil pela esquerda e no eixo da zaga.",
+          "en": "Dibba (UAE) defender, versatile down the left and in the heart of the back line.",
+          "es": "Defensor del Dibba (EAU), versátil por la izquierda y en el eje de la zaga."
+        }
+      }
+    },
+    {
+      "name": "Avazbek Ulmasaliev",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do AGMK, opcao de marcacao no rodizio defensivo.",
+          "en": "AGMK centre-back, a marking option in the defensive rotation.",
+          "es": "Central del AGMK, opción de marca en la rotación defensiva."
+        }
+      }
+    },
+    {
+      "name": "Jakhongir Urozov",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito do Dinamo Samarqand, reforco de profundidade pelo flanco.",
+          "en": "Dinamo Samarqand right-back, depth cover down the flank.",
+          "es": "Lateral derecho del Dinamo Samarqand, refuerzo de profundidad por la banda."
+        }
+      }
+    },
+    {
+      "name": "Behruz Karimov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo do Surkhon, alternativa para a defesa pela esquerda.",
+          "en": "Surkhon left-back, an alternative for the left of the defence.",
+          "es": "Lateral izquierdo del Surkhon, alternativa para la izquierda de la zaga."
+        }
+      }
+    },
+    {
+      "name": "Azizjon Ganiev",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista veterano do Al Bataeh, equilibrio e experiencia no meio.",
+          "en": "Veteran Al Bataeh midfielder, balance and experience in the centre.",
+          "es": "Mediocampista veterano del Al Bataeh, equilibrio y experiencia en el medio."
+        }
+      }
+    },
+    {
+      "name": "Akmal Mozgovoy",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Pakhtakor, jovem motor de recomposicao no meio-campo.",
+          "en": "Pakhtakor defensive midfielder, a young recovery engine in midfield.",
+          "es": "Mediocampista defensivo del Pakhtakor, joven motor de recuperación en el medio."
+        }
+      }
+    },
+    {
+      "name": "Jamshid Iskanderov",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-atacante do Neftchi, criatividade e bola parada pela frente.",
+          "en": "Neftchi attacking midfielder, creativity and set-piece threat up front.",
+          "es": "Mediapunta del Neftchi, creatividad y peligro a balón parado arriba."
+        }
+      }
+    },
+    {
+      "name": "Sherzod Esanov",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia do Bukhara, opcao ofensiva de rodizio pelos lados do ataque.",
+          "en": "Bukhara midfielder, an attacking rotation option out on the flanks.",
+          "es": "Mediapunta del Bukhara, opción ofensiva de rotación por las bandas."
+        }
+      }
+    }
+  ]
+}

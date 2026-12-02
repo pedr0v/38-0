@@ -1,0 +1,368 @@
+{
+  "id": "1962-ipswich",
+  "year": 1962,
+  "club": "Ipswich Town",
+  "shortName": "IPS",
+  "title": {
+    "pt": "First Division 1962",
+    "en": "First Division 1962",
+    "es": "First Division 1962"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#3A64A3",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O desacreditado Ipswich de Alf Ramsey conquistou o título em sua primeira temporada na elite, suas táticas inovadoras confundindo os grandes clubes antes de levar a Inglaterra à Copa do Mundo.",
+    "en": "Alf Ramsey's unfancied Ipswich won the title in their first-ever top-flight season, his innovative tactics baffling the big clubs before he led England to the World Cup.",
+    "es": "El desacreditado Ipswich de Alf Ramsey conquistó el título en su primera temporada en la élite, sus tácticas innovadoras confundiendo a los grandes clubes antes de llevar a Inglaterra a la Copa del Mundo."
+  },
+  "players": [
+    {
+      "name": "Roy Bailey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable goalkeeper and near ever-present in the title season"
+      }
+    },
+    {
+      "name": "Wilf Hall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover at Portman Road"
+      }
+    },
+    {
+      "name": "Larry Carberry",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present right-back of the title-winning team"
+      }
+    },
+    {
+      "name": "John Compton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back and converted wing-half"
+      }
+    },
+    {
+      "name": "Andy Nelson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present centre-half and captain who lifted the title"
+      }
+    },
+    {
+      "name": "Bill Baxter",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile Scottish wing-half and a cornerstone of Ramsey's side"
+      }
+    },
+    {
+      "name": "John Elsworthy",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh wing-half and the only man to win Third, Second and First Division titles with Ipswich"
+      }
+    },
+    {
+      "name": "Roy Stephenson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful right winger and provider in the championship year"
+      }
+    },
+    {
+      "name": "Jimmy Leadbetter",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deep-lying left winger whose unique role was the tactical key to Ramsey's title"
+      }
+    },
+    {
+      "name": "Ray Crawford",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "England centre-forward and the league's joint top scorer with 33 goals"
+      }
+    },
+    {
+      "name": "Ted Phillips",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ferocious shooter and strike partner who plundered 28 league goals"
+      }
+    },
+    {
+      "name": "Doug Moran",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish inside-forward and ever-present who weighed in with 14 league goals"
+      }
+    },
+    {
+      "name": "Dermot Curtis",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Republic of Ireland forward providing cover up front"
+      }
+    },
+    {
+      "name": "Reg Pickett",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced wing-half deputising in midfield"
+      }
+    },
+    {
+      "name": "Ken Malcolm",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Scottish full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Aled Owen",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh winger providing wide cover in the title side"
+      }
+    },
+    {
+      "name": "Billy Reed",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger on the fringe of the championship squad"
+      }
+    },
+    {
+      "name": "Trevor Hartley",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward developing in the reserves at Portman Road"
+      }
+    },
+    {
+      "name": "Dai Miller",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Bobby Blackwood",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish forward in the wider squad"
+      }
+    },
+    {
+      "name": "John Cobbold",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward of the title-winning squad"
+      }
+    },
+    {
+      "name": "Joe Davin",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender on the books at Portman Road"
+      }
+    }
+  ]
+}

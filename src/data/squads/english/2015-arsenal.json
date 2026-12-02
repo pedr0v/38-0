@@ -1,0 +1,362 @@
+{
+  "id": "2015-arsenal",
+  "year": 2015,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "FA Cup 2015",
+    "en": "FA Cup 2015",
+    "es": "FA Cup 2015"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de Arsene Wenger manteve a FA Cup com uma goleada de 4 a 0 sobre o Aston Villa em Wembley, o recordista 12º título do clube na competição.",
+    "en": "Arsene Wenger's Arsenal retained the FA Cup with a 4-0 demolition of Aston Villa at Wembley, the club's record-extending 12th triumph in the competition.",
+    "es": "El Arsenal de Arsene Wenger retuvo la FA Cup con una goleada de 4-0 sobre el Aston Villa en Wembley, el récord de 12º título del club en la competición."
+  },
+  "players": [
+    {
+      "name": "Wojciech Szczesny",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Polish keeper who started the cup run before losing his league place"
+      }
+    },
+    {
+      "name": "David Ospina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Composed Colombian who seized the gloves during the run-in"
+      }
+    },
+    {
+      "name": "Hector Bellerin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lightning-quick academy right-back who burst onto the scene"
+      }
+    },
+    {
+      "name": "Per Mertesacker",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering German captain who marshalled the defence in the final"
+      }
+    },
+    {
+      "name": "Laurent Koscielny",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant French centre-half and the back line's best defender"
+      }
+    },
+    {
+      "name": "Nacho Monreal",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable Spaniard who excelled at left-back and as a makeshift centre-half"
+      }
+    },
+    {
+      "name": "Kieran Gibbs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown left-back rotating with Monreal on the flank"
+      }
+    },
+    {
+      "name": "Calum Chambers",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Englishman providing versatile defensive cover"
+      }
+    },
+    {
+      "name": "Francis Coquelin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reborn destroyer whose January recall transformed the midfield balance"
+      }
+    },
+    {
+      "name": "Santi Cazorla",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Two-footed Spanish magician who dictated tempo from deep"
+      }
+    },
+    {
+      "name": "Aaron Ramsey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic Welshman with a knack for arriving late in the box"
+      }
+    },
+    {
+      "name": "Mesut Ozil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World Cup winner whose vision unlocked defences with effortless passing"
+      }
+    },
+    {
+      "name": "Alexis Sanchez",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Relentless Chilean dynamo who electrified his debut season in England"
+      }
+    },
+    {
+      "name": "Theo Walcott",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Flying winger who returned from injury to score in the cup final"
+      }
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Direct, powerful runner offering thrust from wide and central areas"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Strong French target man who led the line and scored in the final"
+      }
+    },
+    {
+      "name": "Danny Welbeck",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Hard-running England forward whose pace stretched defences"
+      }
+    },
+    {
+      "name": "Tomas Rosicky",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech veteran offering creativity in midfield rotation"
+      }
+    },
+    {
+      "name": "Mathieu Flamini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative midfielder providing experienced cover at the base"
+      }
+    },
+    {
+      "name": "Mathieu Debuchy",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "French right-back whose injuries opened the door for Bellerin"
+      }
+    },
+    {
+      "name": "Gabriel Paulista",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian defender signed in January to deepen the back line"
+      }
+    },
+    {
+      "name": "Jack Wilshere",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Talented homegrown midfielder limited by persistent injuries"
+      }
+    }
+  ]
+}

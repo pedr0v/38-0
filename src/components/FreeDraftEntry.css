@@ -1,0 +1,59 @@
+/* The sheet the "Draft livre (treino)" row of the Home opens (FreeDraftEntry.tsx): the lock, or the
+   two choices of a Patrono. The box itself is the shared .choice-box. */
+
+.free-draft-entry .fde-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+
+.free-draft-entry .fde-head h4 { margin: 0; }
+.free-draft-entry .fde-close { margin-left: auto; }
+
+.free-draft-entry .fde-text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.free-draft-entry .fde-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.free-draft-entry .fde-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  /* 16px keeps iOS Safari from zooming the page when the field takes the focus. */
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.free-draft-entry .fde-note {
+  margin: 4px 0 16px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.free-draft-entry .fde-start {
+  display: block;
+  width: 100%;
+}

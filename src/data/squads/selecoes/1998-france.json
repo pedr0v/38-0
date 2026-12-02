@@ -1,0 +1,280 @@
+{
+  "id": "1998-france",
+  "year": 1998,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Campeões Mundiais de 1998",
+    "en": "1998 World Champions",
+    "es": "Campeones Mundiales de 1998"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0055A4",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em casa, a geração multicultural de Aimé Jacquet conquistou a première étoile: Zidane marcou duas vezes de cabeça na final contra o Brasil e o Stade de France explodiu com o 3–0 que parou os Champs-Élysées.",
+    "en": "On home soil, Aimé Jacquet's multicultural generation won the première étoile: Zidane scored twice with his head in the final against Brazil and the Stade de France erupted with the 3–0 that brought the Champs-Élysées to a standstill.",
+    "es": "En casa, la generación multicultural de Aimé Jacquet conquistó la première étoile: Zidane marcó dos veces de cabeza en la final contra Brasil y el Stade de France estalló con el 3–0 que paralizó los Champs-Élysées."
+  },
+  "players": [
+    {
+      "name": "Fabien Barthez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Winner of the Yashin Award as the tournament's best goalkeeper, his bald head kissed by Blanc before every match."
+      }
+    },
+    {
+      "name": "Bernard Lama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A former first-choice keeper for the national team, he accepted a place on the bench behind Barthez during the title run."
+      }
+    },
+    {
+      "name": "Lionel Charbonnier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lilian Thuram",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Named to the Team of the Tournament and scorer of both goals in the semi-final against Croatia — the only goals of his entire international career."
+      }
+    },
+    {
+      "name": "Vincent Candela",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Roma full-back who covered both flanks coming off the bench."
+      }
+    },
+    {
+      "name": "Marcel Desailly",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Rock: named to the Team of the Tournament, he held the final together even after being sent off in the second half."
+      }
+    },
+    {
+      "name": "Laurent Blanc",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the first golden goal in World Cup history, against Paraguay, but missed the final after an unjust sending-off following Bilić's theatrics."
+      }
+    },
+    {
+      "name": "Frank Lebœuf",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Replaced the suspended Blanc in the final and shut down Ronaldo on France's most important night."
+      }
+    },
+    {
+      "name": "Bixente Lizarazu",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Bayern's Basque full-back, the undisputed master of the left flank throughout the title run."
+      }
+    },
+    {
+      "name": "Didier Deschamps",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'water carrier' who lifted France's first World Cup as captain — and later the second as head coach."
+      }
+    },
+    {
+      "name": "Emmanuel Petit",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Sealed the 3–0 in the final in the last minute, the goal that made all of France chant 'et un, et deux, et trois-zéro'."
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": "Arsenal's young giant, he came on in the final and provided the assist for Petit's third goal."
+      }
+    },
+    {
+      "name": "Christian Karembeu",
+      "pos": [
+        "VOL",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "An engine down the right of midfield in the final, days after winning the Champions League with Real Madrid."
+      }
+    },
+    {
+      "name": "Alain Boghossian",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Jacquet's trusted defensive midfielder for closing out games off the bench."
+      }
+    },
+    {
+      "name": "Zinedine Zidane",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 95,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Two headed goals in the final against Brazil and the Ballon d'Or in the same year: the première étoile wears the face of Zizou."
+      }
+    },
+    {
+      "name": "Youri Djorkaeff",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The Snake: the link between Zidane and the attack throughout the title run."
+      }
+    },
+    {
+      "name": "Robert Pires",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Metz's elegant winger, Jacquet's pace weapon in the second half of matches."
+      }
+    },
+    {
+      "name": "Bernard Diomède",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Auxerre's left winger, a starter during the group stage of the campaign."
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "legado": "At 20 he was France's top scorer at the World Cup, with 3 goals, but watched the final from the bench; it was just the beginning for the greatest goalscorer in Les Bleus' history."
+      }
+    },
+    {
+      "name": "David Trezeguet",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Converted his kick in the dramatic penalty shootout against Italy in the quarter-finals."
+      }
+    },
+    {
+      "name": "Stéphane Guivarc'h",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "The centre-forward who scored no goals at all and yet came away a world champion as a starter in the final."
+      }
+    },
+    {
+      "name": "Christophe Dugarry",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored France's first goal of the World Cup, a header against South Africa."
+      }
+    }
+  ]
+}

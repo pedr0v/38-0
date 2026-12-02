@@ -1,0 +1,364 @@
+{
+  "id": "copaamerica-2021-argentina",
+  "year": 2021,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 2021",
+    "en": "2021 Copa América champions",
+    "es": "Campeón de la Copa América de 2021"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2021.",
+    "en": "This team won the 2021 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2021."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Franco Armani",
+      "no": "1",
+      "club": "River Plate",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Martínez Quarta",
+      "no": "2",
+      "club": "Fiorentina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "no": "3",
+      "club": "Ajax",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "no": "4",
+      "club": "River Plate",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "no": "5",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Germán Pezzella",
+      "no": "6",
+      "club": "Fiorentina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "no": "7",
+      "club": "Udinese",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcos Acuña",
+      "no": "8",
+      "club": "Sevilla",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Agüero",
+      "no": "9",
+      "club": "Manchester City",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lionel Messi",
+      "no": "10",
+      "club": "Barcelona",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "no": "11",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Marchesín",
+      "no": "12",
+      "club": "Porto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Romero",
+      "no": "13",
+      "club": "Atalanta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "no": "14",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás González",
+      "no": "15",
+      "club": "VfB Stuttgart",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joaquín Correa",
+      "no": "16",
+      "club": "Lazio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Domínguez",
+      "no": "17",
+      "club": "Bologna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guido Rodríguez",
+      "no": "18",
+      "club": "Real Betis",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "no": "19",
+      "club": "Benfica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "no": "20",
+      "club": "Tottenham Hotspur",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ángel Correa",
+      "no": "21",
+      "club": "Atlético Madrid",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "no": "22",
+      "club": "Internazionale",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emiliano Martínez",
+      "no": "23",
+      "club": "Aston Villa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro \"Papu\" Gómez",
+      "no": "24",
+      "club": "Sevilla",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lisandro Martínez",
+      "no": "25",
+      "club": "Ajax",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nahuel Molina",
+      "no": "26",
+      "club": "Udinese",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julián Alvarez",
+      "no": "27",
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Musso",
+      "no": "28",
+      "club": "Udinese",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

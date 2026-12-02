@@ -1,0 +1,219 @@
+{
+  "id": "1961-palmeiras-lib-vice",
+  "year": 1961,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice da Libertadores 1961",
+    "en": "Libertadores 1961 runners-up",
+    "es": "Subcampeón de la Libertadores 1961"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na segunda edição do torneio, o Palmeiras do argentino Armando Renganeschi venceu o Independiente duas vezes e goleou o Santa Fe por 4 a 1 no Pacaembu para chegar à decisão. Contra o Peñarol, perdeu por 1 a 0 em Montevidéu com gol de Spencer aos 89 minutos e saiu atrás logo aos 2 minutos em São Paulo, com Sasía. Nardo empatou em 1 a 1, mas o título ficou com os uruguaios.",
+    "en": "In the tournament's second edition, Armando Renganeschi's Palmeiras beat Independiente home and away and thrashed Santa Fe 4-1 at the Pacaembu to reach the final. Against Peñarol they lost 1-0 in Montevideo to an 89th-minute Alberto Spencer goal, then fell behind after two minutes in São Paulo through José Sasía. Nardo equalised for a 1-1 draw, but the title stayed with the Uruguayans.",
+    "es": "En la segunda edición del torneo, el Palmeiras del argentino Armando Renganeschi le ganó dos veces a Independiente y goleó 4 a 1 a Santa Fe en el Pacaembu para llegar a la final. Ante Peñarol cayó 1 a 0 en Montevideo con gol de Spencer a los 89 minutos y en São Paulo quedó abajo a los 2 minutos por un tanto de Sasía. Nardo empató 1 a 1, pero el título se quedó con los uruguayos."
+  },
+  "players": [
+    {
+      "name": "Valdir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goleiro titular nos dois jogos da final contra o Peñarol"
+      }
+    },
+    {
+      "name": "Djalma Santos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão do Palmeiras nos dois jogos da decisão"
+      }
+    },
+    {
+      "name": "Valdemar Carabina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro de 592 jogos pelo Palmeiras, titular nas duas partidas da final"
+      }
+    },
+    {
+      "name": "Aldemar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Geraldo Scotto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do 1 a 0 sobre o Independiente no Pacaembu"
+      }
+    },
+    {
+      "name": "Zequinha",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 0 sobre o Independiente em Avellaneda"
+      }
+    },
+    {
+      "name": "Chinesinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 2 com o Santa Fe em Bogotá, na semifinal"
+      }
+    },
+    {
+      "name": "Geraldo II",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou do Náutico em 1961 e foi titular nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Julinho Botelho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular nos dois jogos da final contra o Peñarol"
+      }
+    },
+    {
+      "name": "Romeiro",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez dois gols nos 4 a 1 sobre o Santa Fe no Pacaembu"
+      }
+    },
+    {
+      "name": "Gildo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Abriu o placar fora de casa contra o Independiente e contra o Santa Fe"
+      }
+    },
+    {
+      "name": "Humberto Tozzi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou duas vezes nos 4 a 1 sobre o Santa Fe, na semifinal"
+      }
+    },
+    {
+      "name": "Nardo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco e empatou o segundo jogo da final, no Pacaembu"
+      }
+    }
+  ]
+}

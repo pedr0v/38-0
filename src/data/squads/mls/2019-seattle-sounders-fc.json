@@ -1,0 +1,284 @@
+{
+  "id": "2019-seattle-sounders-fc",
+  "year": 2019,
+  "club": "Seattle Sounders FC",
+  "shortName": "SEA",
+  "title": {
+    "pt": "MLS 2019",
+    "en": "MLS 2019",
+    "es": "MLS 2019"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#5d9741",
+    "secondary": "#005595"
+  },
+  "curiosity": {
+    "pt": "Diante de 69.274 torcedores, recorde do CenturyLink Field, o Seattle Sounders venceu o Toronto FC por 3 a 1 e ganhou sua segunda MLS Cup, a primeira decidida em casa. Kelvin Leerdam, Víctor Rodríguez, eleito o MVP, e Raúl Ruidíaz marcaram no segundo tempo. O time de Brian Schmetzer foi 2º na Conferência Oeste, passou pelo FC Dallas com três gols de Jordan Morris e venceu o Los Angeles FC, dono do Supporters' Shield, por 3 a 1 fora de casa.",
+    "en": "In front of 69,274 fans, a CenturyLink Field record, the Seattle Sounders beat Toronto FC 3-1 to win their second MLS Cup, the first they hosted. Kelvin Leerdam, Víctor Rodríguez, named MVP, and Raúl Ruidíaz scored in the second half. Brian Schmetzer's team finished second in the Western Conference, got past FC Dallas with a Jordan Morris hat-trick and won 3-1 away to Supporters' Shield winners Los Angeles FC.",
+    "es": "Ante 69.274 espectadores, récord del CenturyLink Field, el Seattle Sounders venció 3 a 1 al Toronto FC y ganó su segunda MLS Cup, la primera que jugó en casa. Kelvin Leerdam, Víctor Rodríguez, elegido MVP, y Raúl Ruidíaz marcaron en el segundo tiempo. El equipo de Brian Schmetzer fue segundo en la Conferencia Oeste, superó al FC Dallas con tres goles de Jordan Morris y ganó 3 a 1 de visitante a Los Angeles FC, dueño del Supporters' Shield."
+  },
+  "players": [
+    {
+      "name": "Jonathan Campbell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustav Svensson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nouhou Tolo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Roldan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Raúl Ruidíaz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brad Smith",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Saad Abdul-Salaam",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordan Morris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emanuel Cecchini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alex Roldan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Will Bruin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kelvin Leerdam",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harry Shipp",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kim Kee-hee",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordy Delem",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Silva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefan Frei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Xavier Arreaga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Román Torres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joevin Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Handwalla Bwana",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danny Leyva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfonso Ocampo-Chavez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Justin Dhillon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

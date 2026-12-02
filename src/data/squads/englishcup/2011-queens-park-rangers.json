@@ -1,0 +1,242 @@
+{
+  "id": "2011-queens-park-rangers",
+  "year": 2011,
+  "club": "Queens Park Rangers",
+  "shortName": "QPR",
+  "title": {
+    "pt": "Championship 2011",
+    "en": "Championship 2011",
+    "es": "Championship 2011"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#1D5BA4",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O QPR venceu a Championship de 2010-11 para chegar à Premier League pela primeira vez em 15 anos.",
+    "en": "QPR won the 2010-11 Championship to reach the Premier League for the first time in 15 years.",
+    "es": "El QPR ganó la Championship de 2010-11 para llegar a la Premier League por primera vez en 15 años."
+  },
+  "players": [
+    {
+      "name": "Paddy Kenny",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper who kept goal through the title run"
+      }
+    },
+    {
+      "name": "Bradley Orr",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back signed from Bristol City in the summer of 2010"
+      }
+    },
+    {
+      "name": "Matthew Connolly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back who started 33 league games of the title-winning campaign"
+      }
+    },
+    {
+      "name": "Fitz Hall",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding defender at the back"
+      }
+    },
+    {
+      "name": "Clint Hill",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "no-nonsense defender and dressing-room leader"
+      }
+    },
+    {
+      "name": "Shaun Derry",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-winner in front of the back four who started 45 league games"
+      }
+    },
+    {
+      "name": "Alejandro Faurlin",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant Argentine midfielder dictating play"
+      }
+    },
+    {
+      "name": "Adel Taarabt",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "captain, mercurial playmaker and Player of the Year who carried the side"
+      }
+    },
+    {
+      "name": "Wayne Routledge",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey winger stretching defences wide"
+      }
+    },
+    {
+      "name": "Jamie Mackie",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic Scottish forward full of running"
+      }
+    },
+    {
+      "name": "Heidar Helguson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "battling Icelandic striker and penalty taker"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward and creative option in support"
+      }
+    },
+    {
+      "name": "Kaspars Gorkss",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Latvian centre-back providing defensive depth"
+      }
+    },
+    {
+      "name": "Hogan Ephraim",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky wide player offering bench impact"
+      }
+    }
+  ]
+}

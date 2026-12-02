@@ -1,0 +1,386 @@
+{
+  "id": "1999-juventude",
+  "year": 1999,
+  "club": "Juventude",
+  "shortName": "JUV",
+  "title": {
+    "pt": "Copa do Brasil 1999",
+    "en": "Copa do Brasil 1999",
+    "es": "Copa do Brasil 1999"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#006B3F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Maior zebra da história da Copa do Brasil: o Ju de Caxias do Sul despachou Internacional e Corinthians e bateu o Botafogo na final, com 0 a 0 num Maracanã lotado guardando o título conquistado em casa.",
+    "en": "The biggest upset in the history of the Copa do Brasil: the Ju from Caxias do Sul dispatched Internacional and Corinthians and beat Botafogo in the final, with a 0-0 at a packed Maracanã safeguarding the title won at home.",
+    "es": "La mayor sorpresa en la historia de la Copa do Brasil: el Ju de Caxias do Sul despachó a Internacional y Corinthians y venció al Botafogo en la final, con un 0 a 0 en un Maracanã repleto que custodió el título conquistado en casa."
+  },
+  "players": [
+    {
+      "name": "Émerson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "paredão na campanha do título mais improvável da Copa do Brasil"
+      }
+    },
+    {
+      "name": "Humberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco da zebra de 1999"
+      }
+    },
+    {
+      "name": "Marcos Teixeira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito que marcou na campanha do título"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "esteio da zaga alviverde na conquista histórica"
+      }
+    },
+    {
+      "name": "Capone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro artilheiro do título, fez 5 gols na campanha"
+      }
+    },
+    {
+      "name": "Dênis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo titular da campeã de 1999"
+      }
+    },
+    {
+      "name": "Roberto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pulmão do meio-campo na arrancada do título"
+      }
+    },
+    {
+      "name": "Lauro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "armador recuado do time da grande zebra"
+      }
+    },
+    {
+      "name": "Flávio Campos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e cérebro do meio-campo, 4 gols na campanha"
+      }
+    },
+    {
+      "name": "Mabília",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de rodízio com gols importantes na conquista"
+      }
+    },
+    {
+      "name": "Maurílio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de movimentação que abriu espaços no título"
+      }
+    },
+    {
+      "name": "Márcio Mixirica",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcou na campanha e virou símbolo da zebra de 1999"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de rodízio com gols decisivos na Copa"
+      }
+    },
+    {
+      "name": "Rodrigo Gral",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem artilheiro que viraria goleador na década seguinte"
+      }
+    },
+    {
+      "name": "Mário Tilico",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do elenco que depois passou por São Paulo e Cruzeiro"
+      }
+    },
+    {
+      "name": "Kiko",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição no grupo da conquista"
+      }
+    },
+    {
+      "name": "Élder",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Wallace",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de meio-campo na campanha histórica"
+      }
+    },
+    {
+      "name": "Gil Baiano",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de marcação no rodízio do título"
+      }
+    },
+    {
+      "name": "Picoli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reserva no grupo da zebra"
+      }
+    },
+    {
+      "name": "Édson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva da campeã de 1999"
+      }
+    },
+    {
+      "name": "Alcir",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição na lateral direita no elenco campeão"
+      }
+    },
+    {
+      "name": "Sandro Sotilli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do banco no time da grande conquista"
+      }
+    },
+    {
+      "name": "Vágner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem completando o elenco campeão"
+      }
+    }
+  ]
+}

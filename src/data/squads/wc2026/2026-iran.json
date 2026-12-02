@@ -1,0 +1,427 @@
+{
+  "id": "2026-iran",
+  "year": 2026,
+  "club": "Iran",
+  "shortName": "IRN",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#239F40",
+    "secondary": "#DA0000"
+  },
+  "curiosity": {
+    "pt": "O Irã empatou os três jogos do Grupo G: 2 a 2 com a Nova Zelândia, 0 a 0 com a Bélgica e 1 a 1 com o Egito. Contra os egípcios, Shojae Khalilzadeh marcou nos acréscimos o gol que daria ao país a primeira vaga no mata-mata, mas o VAR anulou por impedimento. Com três pontos, ficou em nono entre os terceiros colocados e caiu na fase de grupos.",
+    "en": "Iran drew all three Group G games: 2-2 with New Zealand, 0-0 with Belgium and 1-1 with Egypt. Against Egypt, Shojae Khalilzadeh scored in stoppage time for what would have been Iran's first ever knockout berth, but VAR ruled it out for offside. With three points they ranked ninth among the third-placed teams and went out in the group stage.",
+    "es": "Irán empató sus tres partidos del Grupo G: 2 a 2 con Nueva Zelanda, 0 a 0 con Bélgica y 1 a 1 con Egipto. Ante los egipcios, Shojae Khalilzadeh marcó en el tiempo añadido el gol que le daba su primera clasificación a la fase final, pero el VAR lo anuló por fuera de juego. Con tres puntos quedó noveno entre los terceros y cayó en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Alireza Beiranvand",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro veterano e líder da seleção iraniana há mais de uma década",
+          "en": "veteran goalkeeper and leader of the Iranian national team for over a decade",
+          "es": "portero veterano y líder de la selección iraní desde hace más de una década"
+        }
+      }
+    },
+    {
+      "name": "Payam Niazmand",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva com passagem por clubes europeus",
+          "en": "backup goalkeeper with experience at European clubs",
+          "es": "portero suplente con paso por clubes europeos"
+        }
+      }
+    },
+    {
+      "name": "Hossein Hosseini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do Sepahan, terceira opção experiente para o gol iraniano",
+          "en": "Sepahan goalkeeper, an experienced third option for the Iranian goal",
+          "es": "portero del Sepahan, tercera opción experimentada para el arco iraní"
+        }
+      }
+    },
+    {
+      "name": "Ramin Rezaeian",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito experiente e titular, com forte apoio ao ataque",
+          "en": "experienced starting right-back with strong attacking support",
+          "es": "lateral derecho experimentado y titular, con fuerte apoyo al ataque"
+        }
+      }
+    },
+    {
+      "name": "Shojae Khalilzadeh",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro experiente e referência defensiva do Irã",
+          "en": "experienced centre-back and defensive cornerstone of Iran",
+          "es": "central experimentado y referencia defensiva de Irán"
+        }
+      }
+    },
+    {
+      "name": "Hossein Kanaanizadegan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro alto e dominante no jogo aéreo, pilar da defesa iraniana",
+          "en": "tall centre-back dominant in the air, a pillar of the Iranian defence",
+          "es": "central alto y dominante en el juego aéreo, pilar de la defensa iraní"
+        }
+      }
+    },
+    {
+      "name": "Saleh Hardani",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "defensor versátil do Esteghlal, atua na lateral e na zaga",
+          "en": "versatile Esteghlal defender who plays at full-back and centre-back",
+          "es": "defensor versátil del Esteghlal, juega de lateral y de central"
+        }
+      }
+    },
+    {
+      "name": "Milad Mohammadi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo conhecido pelo arremesso lateral de longa distância",
+          "en": "left-back known for his long throw-ins",
+          "es": "lateral izquierdo conocido por su saque de banda de larga distancia"
+        }
+      }
+    },
+    {
+      "name": "Saeid Ezatolahi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de marcação que protege a defesa iraniana",
+          "en": "ball-winning defensive midfielder who shields the Iranian defence",
+          "es": "mediocampista defensivo de marca que protege la defensa iraní"
+        }
+      }
+    },
+    {
+      "name": "Rouzbeh Cheshmi",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Esteghlal com chute de longa distância, autor de gol em Copa",
+          "en": "Esteghlal midfielder with a long-range shot, a World Cup goalscorer",
+          "es": "mediocampista del Esteghlal con disparo de larga distancia, goleador en Copa"
+        }
+      }
+    },
+    {
+      "name": "Saman Ghoddos",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista técnico com longa passagem pelo futebol europeu",
+          "en": "technical midfielder with a long spell in European football",
+          "es": "mediocampista técnico con largo recorrido por el fútbol europeo"
+        }
+      }
+    },
+    {
+      "name": "Mehdi Ghayedi",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta habilidoso que dá velocidade ao ataque iraniano",
+          "en": "skilful winger who brings pace to the Iranian attack",
+          "es": "extremo habilidoso que da velocidad al ataque iraní"
+        }
+      }
+    },
+    {
+      "name": "Mehdi Torabi",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia-atacante do Tractor que joga aberto pela esquerda e finaliza bem",
+          "en": "Tractor attacking midfielder who plays wide on the left with a good finish",
+          "es": "mediapunta del Tractor que juega abierto por la izquierda y define bien"
+        }
+      }
+    },
+    {
+      "name": "Alireza Jahanbakhsh",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ex-artilheiro da Eredivisie, capitão e estrela criativa do Irã",
+          "en": "former Eredivisie top scorer, captain and creative star of Iran",
+          "es": "exgoleador de la Eredivisie, capitán y estrella creativa de Irán"
+        }
+      }
+    },
+    {
+      "name": "Mohammad Mohebi",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz com passagem pelo Rostov, opção de velocidade no ataque",
+          "en": "fast winger with a spell at Rostov, a pace option in attack",
+          "es": "extremo veloz con paso por el Rostov, opción de velocidad en ataque"
+        }
+      }
+    },
+    {
+      "name": "Mehdi Taremi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "estrela e principal goleador da seleção iraniana, indo para sua última Copa",
+          "en": "star and top scorer of the Iranian national team, heading to his final World Cup",
+          "es": "estrella y máximo goleador de la selección iraní, rumbo a su última Copa"
+        }
+      }
+    },
+    {
+      "name": "Amirhossein Hosseinzadeh",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "atacante jovem e versátil do Tractor, opção de banco pelos lados",
+          "en": "young, versatile Tractor forward, a wide attacking option off the bench",
+          "es": "delantero joven y versátil del Tractor, opción de banco por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Ehsan Hajsafi",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão histórico com mais de 140 jogos, líder e utilitário da defesa ao meio",
+          "en": "historic captain with over 140 caps, a leader and utility man from defence to midfield",
+          "es": "capitán histórico con más de 140 partidos, líder y comodín de la defensa al medio"
+        }
+      }
+    },
+    {
+      "name": "Ali Nemati",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro do Foolad, opção sólida e jovem no eixo da defesa iraniana",
+          "en": "Foolad centre-back, a solid young option at the heart of the Iranian defence",
+          "es": "central del Foolad, opción sólida y joven en el eje de la defensa iraní"
+        }
+      }
+    },
+    {
+      "name": "Danial Eiri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro jovem do Malavan, promessa defensiva convocada para a Copa",
+          "en": "young Malavan centre-back, a defensive prospect called up for the World Cup",
+          "es": "central joven del Malavan, promesa defensiva convocada para la Copa"
+        }
+      }
+    },
+    {
+      "name": "Mohammad Ghorbani",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Al Wahda, motor jovem do meio-campo iraniano",
+          "en": "Al Wahda midfielder, a young engine in the Iranian midfield",
+          "es": "mediocampista del Al Wahda, motor joven del centro del campo iraní"
+        }
+      }
+    },
+    {
+      "name": "Aria Yousefi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-direito jovem do Sepahan, aposta de futuro na defesa do Irã",
+          "en": "young Sepahan right-back, a future bet in the Iranian defence",
+          "es": "lateral derecho joven del Sepahan, apuesta de futuro en la defensa de Irán"
+        }
+      }
+    },
+    {
+      "name": "Amirmohammad Razzaghinia",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meio-campista jovem do Esteghlal, talento em ascensão no Team Melli",
+          "en": "young Esteghlal midfielder, a rising talent in Team Melli",
+          "es": "mediocampista joven del Esteghlal, talento en ascenso en el Team Melli"
+        }
+      }
+    },
+    {
+      "name": "Shahriyar Moghanlou",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante do Kalba, artilheiro na liga dos Emirados e opção de área",
+          "en": "Kalba centre-forward, a scorer in the UAE league and a box presence",
+          "es": "delantero centro del Kalba, goleador en la liga emiratí y opción de área"
+        }
+      }
+    },
+    {
+      "name": "Ali Alipour",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante do Persépolis, finalizador consagrado na liga iraniana",
+          "en": "Persepolis centre-forward, a proven finisher in the Iranian league",
+          "es": "delantero centro del Persépolis, definidor consagrado en la liga iraní"
+        }
+      }
+    },
+    {
+      "name": "Dennis Dargahi",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "atacante do Standard Liège naturalizado, reforço europeu para o ataque",
+          "en": "naturalised Standard Liège forward, a European boost for the attack",
+          "es": "delantero del Standard Lieja nacionalizado, refuerzo europeo para el ataque"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* The public page shares the editor's identity card and theme palette. */
+.multiplayer-profile-screen.club-profile-page { --profile-ink:var(--ink); --profile-surface:var(--paper-card); --profile-accent:var(--green); max-width:1240px; margin:auto; padding:20px 24px 72px; color:var(--ink); }
+.multiplayer-profile-screen.club-profile-page::before { display:none; }
+.club-profile-page .multiplayer-profile-topbar { border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:28px; }
+.club-profile-page .multiplayer-profile-topbar .btn { box-shadow:none; }
+.club-profile-page .club-profile-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; padding:32px; margin:0 0 30px; }
+.club-profile-header .club-public-identity { margin:0; gap:24px; }
+.club-profile-header .club-public-identity h1 { font-size:clamp(32px,4.5vw,54px); line-height:1.05; }
+.club-profile-header .club-public-identity .club-crest { width:72px; height:86px; }
+.club-profile-membership { display:flex; flex-direction:column; align-items:flex-end; gap:8px; align-self:center; max-width:200px; text-align:right; }
+.club-profile-membership > :is(span:not(.member-badge),small) { font:11px/1.4 'Courier Prime',monospace; }
+.club-profile-page .club-profile-bio { grid-column:1/-1; margin:0; max-width:680px; font:17px/1.5 'Archivo Narrow',sans-serif; }
+.club-profile-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:36px; }
+.club-profile-content,.club-profile-sidebar { min-width:0; }
+.club-profile-page .multiplayer-profile-stats { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); padding:20px 0; }
+.club-profile-page .multiplayer-profile-stats article { border:0; border-right:1px solid var(--line); background:none; box-shadow:none; min-height:70px; padding:6px; gap:8px; }
+.club-profile-page .multiplayer-profile-stats article:last-child { border-right:0; }
+.club-profile-page .multiplayer-profile-stats article strong { font:clamp(24px,3vw,36px)/1 'Anton',sans-serif; color:var(--ink); }
+.club-profile-page .multiplayer-profile-rank-card .kicker { display:none; }
+.club-profile-page .multiplayer-profile-stats article span { font-size:9px; line-height:1.4; }
+.club-profile-page .multiplayer-profile-medals { margin-top:30px; padding:0; background:none; box-shadow:none; border:0; }
+.club-profile-page .multiplayer-profile-section-head { padding-bottom:16px; border-bottom:2px solid var(--ink); align-items:end; }
+.club-profile-page .multiplayer-profile-section-head h2 { font:30px/1.1 'Anton',sans-serif; text-transform:uppercase; margin:5px 0 0; }
+.club-profile-page .multiplayer-profile-section-head > strong { font:30px/1 'Anton',sans-serif; }
+.club-profile-page .multiplayer-profile-section-head .kicker,.club-profile-sidebar .kicker { font:700 10px/1.4 'Courier Prime',monospace; letter-spacing:.06em; text-transform:uppercase; margin:0 0 12px; }
+.club-profile-sidebar { display:flex; flex-direction:column; gap:24px; }
+.club-profile-sidebar > section { border-top:2px solid var(--ink); padding-top:16px; }
+.club-profile-page .multiplayer-profile-social { display:grid; gap:24px; margin:0; }
+.club-profile-page .profile-actions { padding:18px; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); background:var(--paper-card); }
+.club-profile-page .profile-actions h2 { margin:0 0 12px; font:24px/1.1 'Anton',sans-serif; text-transform:uppercase; }
+.club-profile-page .profile-actions p { font:15px/1.5 'Archivo Narrow',sans-serif; }
+.club-profile-page .profile-action-row { gap:12px; }
+.club-profile-page .profile-action-row .btn,.club-profile-page .profile-signin-gate .btn { width:100%; font-size:13px; padding:12px 10px; white-space:normal; }
+.club-profile-page .profile-head-to-head { margin:0; }
+.club-profile-page .multiplayer-medal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:900px) {
+  .club-profile-layout { grid-template-columns:minmax(0,1fr) 260px; gap:24px; }
+  .club-profile-page .multiplayer-medal-grid { grid-template-columns:1fr; }
+}
+@media(max-width:700px) {
+  .multiplayer-profile-screen.club-profile-page { padding:12px 14px 48px; }
+  .club-profile-page .multiplayer-profile-topbar { margin-bottom:20px; }
+  .club-profile-page .club-profile-header { grid-template-columns:1fr; padding:20px; gap:16px; margin-bottom:24px; }
+  .club-profile-header .club-public-identity { gap:16px; }
+  .club-profile-header .club-public-identity .club-crest { width:52px; height:64px; }
+  .club-profile-membership { flex-direction:row; flex-wrap:wrap; max-width:none; align-items:center; text-align:left; gap:8px 12px; }
+  .club-profile-membership small { flex-basis:100%; }
+  .club-profile-page .club-profile-bio { font-size:16px; }
+  .club-profile-layout { grid-template-columns:1fr; gap:30px; }
+  .club-profile-page .multiplayer-profile-stats { padding:14px 0; }
+  .club-profile-page .multiplayer-profile-stats article { min-height:58px; padding:4px; }
+  .club-profile-page .multiplayer-profile-stats article strong { font-size:24px; }
+  .club-profile-page .multiplayer-profile-stats article span { font-size:8px; }
+  .club-profile-page .multiplayer-profile-section-head h2 { font-size:26px; }
+}
+.club-profile-page .multiplayer-profile-rank-card { grid-column:auto; }
+.club-profile-page .multiplayer-profile-section-head { display:flex; flex-direction:row; text-align:left; }
+.club-profile-page .multiplayer-medal.is-art-frame .multiplayer-medal-copy p { color:inherit; opacity:.85; }
+/* The Passport level of a season of the miles, under the season stats and above the seal banner. */
+.multiplayer-profile-pass { display:flex; justify-content:center; margin:18px 0 0; }

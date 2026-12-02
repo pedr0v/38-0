@@ -1,0 +1,276 @@
+{
+  "id": "poland-1982",
+  "year": 1982,
+  "club": "Poland",
+  "shortName": "POL",
+  "title": {
+    "pt": "Terceiro Lugar 1982",
+    "en": "Third Place 1982",
+    "es": "Tercer Lugar 1982"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#DC143C"
+  },
+  "curiosity": {
+    "pt": "O hat-trick perfeito de Boniek afundou a Bélgica no Camp Nou, mas sua suspensão foi muito sentida na derrota na semifinal para a Itália de Rossi — a Polônia ainda venceu a França por 3-2 para conquistar um segundo bronze em três Copas do Mundo.",
+    "en": "Boniek's perfect hat-trick sank Belgium at Camp Nou, but his suspension was sorely felt in the semi-final defeat to Rossi's Italy — Poland still beat France 3-2 for a second bronze in three World Cups.",
+    "es": "El hat-trick perfecto de Boniek hundió a Bélgica en el Camp Nou, pero su suspensión se sintió mucho en la derrota en la semifinal ante la Italia de Rossi — Polonia aun así venció a Francia por 3-2 para conquistar un segundo bronce en tres Copas del Mundo."
+  },
+  "players": [
+    {
+      "name": "Zbigniew Boniek",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Perfect hat-trick against Belgium at Camp Nou — right foot, header, rounding the keeper — then watched the semi-final suspended as Juventus awaited his signature."
+      }
+    },
+    {
+      "name": "Władysław Żmuda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain at his third of four World Cups, marshalling the defence on the way to a record-equalling 21 finals matches."
+      }
+    },
+    {
+      "name": "Grzegorz Lato",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The 1974 Golden Boot winner at his third World Cup, still patrolling the right wing and a scorer in the 5-1 rout of Peru."
+      }
+    },
+    {
+      "name": "Włodzimierz Smolarek",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Widzew's livewire forward who famously killed the clock at the corner flag in the 0-0 with the Soviet Union that sent Poland to the semis."
+      }
+    },
+    {
+      "name": "Józef Młynarczyk",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Unflappable in goal through all seven matches, conceding just five goals; later a European Cup winner with Porto."
+      }
+    },
+    {
+      "name": "Janusz Kupcewicz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Arka Gdynia's left-footed playmaker whose thumping free-kick made it 3-1 in the bronze-medal win over France."
+      }
+    },
+    {
+      "name": "Paweł Janas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Legia centre-back who played every minute of all seven matches on the road to bronze."
+      }
+    },
+    {
+      "name": "Andrzej Buncol",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Box-to-box engine of the midfield who got on the scoresheet in the 5-1 demolition of Peru."
+      }
+    },
+    {
+      "name": "Waldemar Matysik",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "20-year-old ball-winner from Górnik Zabrze who anchored the midfield throughout the run to bronze."
+      }
+    },
+    {
+      "name": "Andrzej Szarmach",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hero of 1974 whose 40th-minute equaliser against France set Poland on the way to a second bronze."
+      }
+    },
+    {
+      "name": "Stefan Majewski",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "No-frills Legia stopper who partnered Żmuda in defence and put Poland 2-1 up in the bronze-medal win over France."
+      }
+    },
+    {
+      "name": "Marek Dziuba",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "ŁKS Łódź defender who slotted in across the back line during the run to the semi-finals."
+      }
+    },
+    {
+      "name": "Andrzej Iwan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Wisła Kraków striker who featured in the tight group-stage draws before fading from the starting XI."
+      }
+    },
+    {
+      "name": "Roman Wójcicki",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Śląsk Wrocław defender providing cover across the back line; a mainstay four years later in Mexico."
+      }
+    },
+    {
+      "name": "Włodzimierz Ciołek",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Stal Mielec forward who capped the 5-1 demolition of Peru with Poland's fifth goal."
+      }
+    },
+    {
+      "name": "Jan Jałocha",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Wisła Kraków full-back comfortable on either flank in Piechniczek's rotation."
+      }
+    },
+    {
+      "name": "Jacek Kazimierski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Legia Warsaw's understudy to Młynarczyk, part of both the 1982 and 1986 squads."
+      }
+    },
+    {
+      "name": "Marek Kusto",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third World Cup as a squad man — a bronze medallist in 1974 and now again in Spain."
+      }
+    },
+    {
+      "name": "Andrzej Pałasz",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Górnik Zabrze utility attacker kept in reserve through the bronze campaign."
+      }
+    },
+    {
+      "name": "Tadeusz Dolny",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Górnik Zabrze defender who travelled to Spain as an unused reserve."
+      }
+    },
+    {
+      "name": "Piotr Skrobowski",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wisła Kraków defender who watched the bronze run from the bench."
+      }
+    },
+    {
+      "name": "Piotr Mowlik",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Lech Poznań veteran serving as third goalkeeper of the bronze run."
+      }
+    }
+  ]
+}

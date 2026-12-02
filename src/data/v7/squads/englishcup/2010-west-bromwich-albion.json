@@ -1,0 +1,236 @@
+{
+  "id": "2010-west-bromwich-albion",
+  "year": 2010,
+  "club": "West Bromwich Albion",
+  "shortName": "WBA",
+  "title": {
+    "pt": "Championship 2010 (vice)",
+    "en": "Championship 2010 (vice)",
+    "es": "Championship 2010 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#122F67",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O West Brom terminou como vice-campeão atrás do Newcastle em 2009-10, voltando de imediato à Premier League sob o comando de Roberto Di Matteo.",
+    "en": "West Brom finished runners-up to Newcastle in 2009-10, bouncing straight back to the Premier League under Roberto Di Matteo.",
+    "es": "El West Brom terminó como subcampeón por detrás del Newcastle en 2009-10, regresando de inmediato a la Premier League bajo el mando de Roberto Di Matteo."
+  },
+  "players": [
+    {
+      "name": "Scott Carson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "former England keeper and the promotion side's number one"
+      }
+    },
+    {
+      "name": "Gianni Zuiverloon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch right-back who started most of the campaign"
+      }
+    },
+    {
+      "name": "Jonas Olsson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rock at the heart of the defence for years at the Hawthorns"
+      }
+    },
+    {
+      "name": "Gabriel Tamas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Romanian centre-back partner in promotion"
+      }
+    },
+    {
+      "name": "Joe Mattock",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young left-back who covered the flank"
+      }
+    },
+    {
+      "name": "Youssouf Mulumbu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative midfield anchor and fan favourite"
+      }
+    },
+    {
+      "name": "Graham Dorrans",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative playmaker named the club's player of the year"
+      }
+    },
+    {
+      "name": "Chris Brunt",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "set-piece specialist and long-serving leader"
+      }
+    },
+    {
+      "name": "Jerome Thomas",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger down the left"
+      }
+    },
+    {
+      "name": "Roman Bednar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Czech striker who chipped in with goals"
+      }
+    },
+    {
+      "name": "Marc-Antoine Fortune",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful forward and target man"
+      }
+    },
+    {
+      "name": "Robert Koren",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Slovenian midfielder rotating through the middle"
+      }
+    },
+    {
+      "name": "Simon Cox",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish striker contributing off the bench"
+      }
+    },
+    {
+      "name": "Nicky Shorey",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced left-back depth on loan"
+      }
+    }
+  ]
+}

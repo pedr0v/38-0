@@ -1,0 +1,426 @@
+{
+  "id": "2026-canada",
+  "year": 2026,
+  "club": "Canada",
+  "shortName": "CAN",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Coanfitrião da Copa 2026, o Canadá joga em casa pela primeira vez no Mundial, com a geração de Alphonso Davies e Jonathan David buscando o feito inédito de avançar de fase.",
+    "en": "Co-host of the Copa 2026, Canada play at home for the first time at the World Cup, with the generation of Alphonso Davies and Jonathan David chasing the unprecedented feat of advancing past the group stage.",
+    "es": "Coanfitrión de la Copa 2026, Canadá juega en casa por primera vez en el Mundial, con la generación de Alphonso Davies y Jonathan David buscando la hazaña inédita de avanzar de fase."
+  },
+  "players": [
+    {
+      "name": "Maxime Crépeau",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular atuando na MLS, referência defensiva do Canadá",
+          "en": "starting goalkeeper playing in MLS, Canada's defensive cornerstone",
+          "es": "portero titular que juega en la MLS, referencia defensiva de Canadá"
+        }
+      }
+    },
+    {
+      "name": "Dayne St. Clair",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro jovem em disputa pela titularidade",
+          "en": "young goalkeeper competing for the starting spot",
+          "es": "portero joven en disputa por la titularidad"
+        }
+      }
+    },
+    {
+      "name": "Alistair Johnston",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito do Celtic, motor da direita canadense",
+          "en": "Celtic right-back, the engine of Canada's right flank",
+          "es": "lateral derecho del Celtic, motor de la banda derecha canadiense"
+        }
+      }
+    },
+    {
+      "name": "Richie Laryea",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral versátil do Toronto FC, opção pelos dois lados",
+          "en": "versatile Toronto FC full-back, an option on both flanks",
+          "es": "lateral versátil del Toronto FC, opción por ambas bandas"
+        }
+      }
+    },
+    {
+      "name": "Moïse Bombito",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro jovem e veloz em ascensão no futebol europeu",
+          "en": "young, fast centre-back on the rise in European football",
+          "es": "central joven y veloz en ascenso en el fútbol europeo"
+        }
+      }
+    },
+    {
+      "name": "Derek Cornelius",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro experiente e parceiro de zaga titular",
+          "en": "experienced centre-back and first-choice central defensive partner",
+          "es": "central experimentado y compañero de zaga titular"
+        }
+      }
+    },
+    {
+      "name": "Niko Sigur",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem defensor do Hajduk Split, versátil na zaga e na lateral",
+          "en": "young Hajduk Split defender, versatile at centre-back and right-back",
+          "es": "joven defensor del Hajduk Split, versátil en la zaga y el lateral"
+        }
+      }
+    },
+    {
+      "name": "Alphonso Davies",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "estrela do Bayern de Munique e maior craque da história canadense",
+          "en": "Bayern Munich star and the greatest player in Canadian history",
+          "es": "estrella del Bayern de Múnich y el mayor crack de la historia canadiense"
+        }
+      }
+    },
+    {
+      "name": "Stephen Eustáquio",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante do Porto e maestro do meio-campo canadense",
+          "en": "Porto defensive midfielder and the conductor of Canada's midfield",
+          "es": "mediocampista defensivo del Porto y maestro del mediocampo canadiense"
+        }
+      }
+    },
+    {
+      "name": "Ismaël Koné",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista box-to-box jovem com energia e passe",
+          "en": "young box-to-box midfielder with energy and passing",
+          "es": "mediocampista box-to-box joven con energía y pase"
+        }
+      }
+    },
+    {
+      "name": "Jonathan Osorio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia experiente e líder vindo do Toronto FC",
+          "en": "experienced midfielder and leader coming from Toronto FC",
+          "es": "mediocampista experimentado y líder procedente del Toronto FC"
+        }
+      }
+    },
+    {
+      "name": "Liam Millar",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia-atacante do Hull City, opção pelo lado canhoto",
+          "en": "Hull City attacking midfielder, an option on the left flank",
+          "es": "mediapunta del Hull City, opción por la banda izquierda"
+        }
+      }
+    },
+    {
+      "name": "Tajon Buchanan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta veloz do Villarreal com passagem pela Inter de Milão",
+          "en": "fast Villarreal winger with a spell at Inter Milan",
+          "es": "extremo veloz del Villarreal con un paso por el Inter de Milán"
+        }
+      }
+    },
+    {
+      "name": "Jacob Shaffelburg",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta veloz da MLS, opção de velocidade no ataque",
+          "en": "fast MLS winger, a pace option in attack",
+          "es": "extremo veloz de la MLS, opción de velocidad en el ataque"
+        }
+      }
+    },
+    {
+      "name": "Cyle Larin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "maior goleador da história da seleção canadense",
+          "en": "all-time leading scorer of the Canadian national team",
+          "es": "máximo goleador de la historia de la selección canadiense"
+        }
+      }
+    },
+    {
+      "name": "Jonathan David",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante goleador da Juventus, estrela do ataque canadense",
+          "en": "prolific Juventus striker, the star of Canada's attack",
+          "es": "delantero centro goleador de la Juventus, estrella del ataque canadiense"
+        }
+      }
+    },
+    {
+      "name": "Tani Oluwaseyi",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "atacante jovem do Villarreal, força e mobilidade na frente",
+          "en": "young Villarreal forward with strength and movement up front",
+          "es": "delantero joven del Villarreal, fuerza y movilidad en ataque"
+        }
+      }
+    },
+    {
+      "name": "Promise David",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante do Union Saint-Gilloise em ascensão na Bélgica",
+          "en": "Union Saint-Gilloise striker on the rise in Belgium",
+          "es": "delantero centro del Union Saint-Gilloise en ascenso en Bélgica"
+        }
+      }
+    },
+    {
+      "name": "Owen Goodman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro jovem do Crystal Palace cedido ao Barnsley",
+          "en": "young Crystal Palace goalkeeper on loan at Barnsley",
+          "es": "portero joven del Crystal Palace cedido al Barnsley"
+        }
+      }
+    },
+    {
+      "name": "Joel Waterman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro experiente da MLS, opção de reserva na defesa",
+          "en": "experienced MLS centre-back, a defensive depth option",
+          "es": "central experimentado de la MLS, opción de reserva en defensa"
+        }
+      }
+    },
+    {
+      "name": "Luc de Fougerolles",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem zagueiro formado no Fulham, promessa da defesa",
+          "en": "young centre-back from Fulham's academy, a defensive prospect",
+          "es": "joven central formado en el Fulham, promesa de la defensa"
+        }
+      }
+    },
+    {
+      "name": "Alfie Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do Middlesbrough, reforço de altura na defesa",
+          "en": "Middlesbrough centre-back adding height to the defence",
+          "es": "central del Middlesbrough, refuerzo de altura en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Mathieu Choinière",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meio-campista do LAFC, equilíbrio e marcação no meio",
+          "en": "LAFC midfielder providing balance and tackling in midfield",
+          "es": "mediocampista del LAFC, equilibrio y marca en el medio"
+        }
+      }
+    },
+    {
+      "name": "Nathan Saliba",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem volante do Anderlecht, futuro do meio-campo canadense",
+          "en": "young Anderlecht midfielder, the future of Canada's midfield",
+          "es": "joven mediocampista del Anderlecht, futuro del mediocampo canadiense"
+        }
+      }
+    },
+    {
+      "name": "Ali Ahmed",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia-atacante do Norwich City, energia e drible pelos lados",
+          "en": "Norwich City attacking midfielder with energy and dribbling out wide",
+          "es": "mediapunta del Norwich City, energía y regate por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Jayden Nelson",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz do Austin FC, opção de velocidade no ataque",
+          "en": "fast Austin FC winger, a pace option in attack",
+          "es": "extremo veloz del Austin FC, opción de velocidad en el ataque"
+        }
+      }
+    }
+  ]
+}

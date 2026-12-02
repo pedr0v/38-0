@@ -1,0 +1,328 @@
+{
+  "id": "2012-atletico-mg-vice",
+  "year": 2012,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Vice do Brasileirão 2012",
+    "en": "Brasileirão 2012 runners-up",
+    "es": "Subcampeón del Brasileirão 2012"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com Ronaldinho Gaúcho em segunda primavera e eleito o melhor do campeonato, o Galo de Cuca fez 72 pontos, perdeu o título para o Fluminense e plantou a semente da Libertadores de 2013.",
+    "en": "With Ronaldinho Gaúcho enjoying a second spring and voted the championship's best player, Cuca's Galo earned 72 points, lost the title to Fluminense, and planted the seed of the 2013 Libertadores.",
+    "es": "Con Ronaldinho Gaúcho en una segunda primavera y elegido el mejor del campeonato, el Galo de Cuca hizo 72 puntos, perdió el título ante el Fluminense y plantó la semilla de la Libertadores de 2013."
+  },
+  "players": [
+    {
+      "name": "Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou do Grêmio no meio do ano e virou paredão do vice"
+      }
+    },
+    {
+      "name": "Giovanni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Segurou o gol do Galo no primeiro semestre de 2012"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ida e volta constante na lateral direita da campanha"
+      }
+    },
+    {
+      "name": "Carlos César",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva imediato da lateral direita alvinegra"
+      }
+    },
+    {
+      "name": "Réver",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Prata e Seleção: o líder da defesa do vice"
+      }
+    },
+    {
+      "name": "Leonardo Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dupla de aço com Réver na campanha de 72 pontos"
+      }
+    },
+    {
+      "name": "Rafael Marques",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro de rotação no elenco que mirava a Libertadores"
+      }
+    },
+    {
+      "name": "Júnior César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veterano dono da faixa esquerda do vice de 2012"
+      }
+    },
+    {
+      "name": "Richarlyson",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Polivalência multicampeã a serviço de Cuca"
+      }
+    },
+    {
+      "name": "Pierre",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão de marcação do meio-campo alvinegro"
+      }
+    },
+    {
+      "name": "Leandro Donizete",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Incansável na dupla de contenção que protegia Ronaldinho"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Volante de rodízio na campanha do vice"
+      }
+    },
+    {
+      "name": "Ronaldinho Gaúcho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 2012: assistências mágicas que ressuscitaram o gênio"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canhota de bola parada no banco alvinegro"
+      }
+    },
+    {
+      "name": "Escudero",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentino de rodízio no meio-campo de Cuca"
+      }
+    },
+    {
+      "name": "Bernard",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Artilheiro do time com 11 gols, a revelação elétrica do vice"
+      }
+    },
+    {
+      "name": "Neto Berola",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Velocidade pelas pontas no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Jô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegou no meio do ano e fez 10 gols na arrancada do vice"
+      }
+    },
+    {
+      "name": "André",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Matador do início do ano que perdeu espaço com a chegada de Jô"
+      }
+    },
+    {
+      "name": "Alecsandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção de área na reta final da campanha"
+      }
+    }
+  ]
+}

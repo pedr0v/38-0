@@ -1,0 +1,254 @@
+{
+  "id": "2024-america",
+  "year": 2024,
+  "club": "América",
+  "shortName": "AME",
+  "title": {
+    "pt": "Liga MX Apertura 2023 e Clausura 2024",
+    "en": "Liga MX Apertura 2023 and Clausura 2024",
+    "es": "Liga MX Apertura 2023 y Clausura 2024"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffe600",
+    "secondary": "#002d62"
+  },
+  "curiosity": {
+    "pt": "O América de André Jardine liderou a fase regular dos dois torneios de 2023–24, com 40 pontos no Apertura 2023 e 35 no Clausura 2024, e ganhou os dois. Em dezembro de 2023, empatou em 1 a 1 com o Tigres na ida da final e fez 3 a 0 na prorrogação no Estadio Azteca. Em maio de 2024, depois de outro 1 a 1 na ida, contra o Cruz Azul, um pênalti de Henry Martín aos 77 minutos deu o segundo título seguido. Julián Quiñones marcou 23 gols na temporada.",
+    "en": "André Jardine's América topped the regular phase of both 2023–24 tournaments, with 40 points in the Apertura 2023 and 35 in the Clausura 2024, and won them both. In December 2023 they drew 1-1 at Tigres in the first leg of the final and won 3-0 in extra time at the Azteca. In May 2024, after another 1-1 first leg, against Cruz Azul, a 77th-minute Henry Martín penalty sealed back-to-back titles. Julián Quiñones scored 23 goals in the season.",
+    "es": "El América de André Jardine lideró la fase regular de los dos torneos de 2023–24, con 40 puntos en el Apertura 2023 y 35 en el Clausura 2024, y ganó ambos. En diciembre de 2023 empató 1 a 1 con Tigres en la ida de la final y ganó 3 a 0 en la prórroga en el Estadio Azteca. En mayo de 2024, tras otro 1 a 1 en la ida, ante Cruz Azul, un penal de Henry Martín al minuto 77 le dio el bicampeonato. Julián Quiñones marcó 23 goles en la temporada."
+  },
+  "players": [
+    {
+      "name": "Luis Malagón",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Jiménez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Fuentes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Israel Reyes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Cáceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Álvarez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Néstor Araujo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Calderón",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emilio Lara",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salvador Reyes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ramón Juárez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Igor Lichnovsky",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan dos Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álvaro Fidalgo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Valdés",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Naveda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Zendejas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richard Sánchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javairô Dilrosun",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Rodríguez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Illian Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Henry Martín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julián Quiñones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

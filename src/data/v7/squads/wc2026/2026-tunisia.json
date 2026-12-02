@@ -1,0 +1,423 @@
+{
+  "id": "2026-tunisia",
+  "year": 2026,
+  "club": "Tunisia",
+  "shortName": "TUN",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#E70013",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "As Águias de Cartago voltam ao Mundial com uma equipe disciplinada e defensiva, apostando na solidez tática para surpreender as favoritas.",
+    "en": "The Eagles of Carthage return to the World Cup with a disciplined and defensive side, betting on tactical solidity to surprise the favorites.",
+    "es": "Las Águilas de Cartago vuelven al Mundial con un equipo disciplinado y defensivo, apostando por la solidez táctica para sorprender a las favoritas."
+  },
+  "players": [
+    {
+      "name": "Aymen Dahmen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular do CS Sfaxien, bons reflexos sob pressão.",
+          "en": "Starting goalkeeper for CS Sfaxien, good reflexes under pressure.",
+          "es": "Portero titular del CS Sfaxien, buenos reflejos bajo presión."
+        }
+      }
+    },
+    {
+      "name": "Sabri Ben Hassen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Étoile du Sahel, opção reserva entre as traves das Águias.",
+          "en": "Goalkeeper at Étoile du Sahel, backup option between the posts for the Eagles.",
+          "es": "Portero del Étoile du Sahel, opción suplente entre los palos de las Águilas."
+        }
+      }
+    },
+    {
+      "name": "Montassar Talbi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro forte no jogo aéreo, pilar da defesa das Águias.",
+          "en": "Centre-back strong in the air, a pillar of the Eagles' defence.",
+          "es": "Central fuerte en el juego aéreo, pilar de la defensa de las Águilas."
+        }
+      }
+    },
+    {
+      "name": "Dylan Bronn",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro de experiência europeia no Servette, sólido na marcação.",
+          "en": "Centre-back with European experience at Servette, solid in the tackle.",
+          "es": "Central con experiencia europea en el Servette, sólido en la marca."
+        }
+      }
+    },
+    {
+      "name": "Omar Rekik",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro formado no Arsenal, jovem opção para a linha defensiva.",
+          "en": "Centre-back who came through at Arsenal, a young option for the back line.",
+          "es": "Central formado en el Arsenal, joven opción para la línea defensiva."
+        }
+      }
+    },
+    {
+      "name": "Ali Abdi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo de apoio, titular pelas Eliminatórias africanas.",
+          "en": "Attacking left-back, a starter through the African qualifiers.",
+          "es": "Lateral izquierdo de apoyo, titular durante las eliminatorias africanas."
+        }
+      }
+    },
+    {
+      "name": "Yan Valéry",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito do Young Boys, com chegada ao ataque pela direita.",
+          "en": "Right-back at Young Boys, gets forward down the right flank.",
+          "es": "Lateral derecho del Young Boys, con llegada al ataque por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Ellyes Skhiri",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante box-to-box do Eintracht Frankfurt, qualidade na Bundesliga.",
+          "en": "Box-to-box midfielder at Eintracht Frankfurt, quality in the Bundesliga.",
+          "es": "Mediocampista box-to-box del Eintracht Frankfurt, calidad en la Bundesliga."
+        }
+      }
+    },
+    {
+      "name": "Rani Khedira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante experiente do Union Berlin, posicionamento e equilíbrio no meio.",
+          "en": "Experienced defensive midfielder at Union Berlin, positioning and balance in midfield.",
+          "es": "Mediocentro experimentado del Union Berlin, posicionamiento y equilibrio en el medio."
+        }
+      }
+    },
+    {
+      "name": "Anis Ben Slimane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Norwich, energia e versatilidade no setor central.",
+          "en": "Norwich midfielder, energy and versatility in central midfield.",
+          "es": "Centrocampista del Norwich, energía y versatilidad en el sector central."
+        }
+      }
+    },
+    {
+      "name": "Hannibal Mejbri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo revelado no Manchester United, talento da nova geração.",
+          "en": "Creative midfielder who came through at Manchester United, a talent of the new generation.",
+          "es": "Centrocampista creativo surgido del Manchester United, talento de la nueva generación."
+        }
+      }
+    },
+    {
+      "name": "Ismaël Gharbi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-armador habilidoso, formado no PSG e em evolução no Augsburg.",
+          "en": "Skilful playmaker, PSG academy product developing at Augsburg.",
+          "es": "Mediapunta habilidoso, formado en el PSG y en evolución en el Augsburg."
+        }
+      }
+    },
+    {
+      "name": "Elias Achouri",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz, em boa fase no futebol dinamarquês.",
+          "en": "Quick winger, in good form in Danish football.",
+          "es": "Extremo veloz, en buen momento en el fútbol danés."
+        }
+      }
+    },
+    {
+      "name": "Sebastian Tounekti",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta driblador do Celtic, velocidade e desequilíbrio pelos lados.",
+          "en": "Dribbling winger at Celtic, pace and unpredictability out wide.",
+          "es": "Extremo regateador del Celtic, velocidad y desequilibrio por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Elias Saâd",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Hannover 96, opção rápida e direta no ataque tunisino.",
+          "en": "Hannover 96 winger, a quick and direct option in the Tunisian attack.",
+          "es": "Extremo del Hannover 96, opción rápida y directa en el ataque tunecino."
+        }
+      }
+    },
+    {
+      "name": "Hazem Mastouri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante de área, referência na frente de ataque.",
+          "en": "Penalty-box striker, the reference point up front.",
+          "es": "Delantero centro de área, referencia en la línea de ataque."
+        }
+      }
+    },
+    {
+      "name": "Khalil Ayari",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante jovem ligado ao PSG, opção ofensiva para o banco.",
+          "en": "Young forward linked to PSG, an attacking option off the bench.",
+          "es": "Delantero joven vinculado al PSG, opción ofensiva para el banco."
+        }
+      }
+    },
+    {
+      "name": "Abdelmouhib Chamakh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Club Africain, terceira opção entre as traves das Águias.",
+          "en": "Club Africain goalkeeper, third-choice option between the posts for the Eagles.",
+          "es": "Portero del Club Africain, tercera opción entre los palos de las Águilas."
+        }
+      }
+    },
+    {
+      "name": "Adem Arous",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Kasımpaşa na Süper Lig, jovem e cobiçado por clubes maiores.",
+          "en": "Centre-back at Kasımpaşa in the Süper Lig, young and coveted by bigger clubs.",
+          "es": "Central del Kasımpaşa en la Süper Lig, joven y codiciado por clubes mayores."
+        }
+      }
+    },
+    {
+      "name": "Raed Chikhaoui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do US Monastir, revelação chamada ao Mundial aos 21 anos.",
+          "en": "US Monastir centre-back, a revelation called up to the World Cup at 21.",
+          "es": "Central del US Monastir, revelación convocada al Mundial a los 21 años."
+        }
+      }
+    },
+    {
+      "name": "Mohamed Amine Ben Hamida",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo do Espérance de Tunis, regularidade na liga tunisina.",
+          "en": "Espérance de Tunis left-back, a regular in the Tunisian league.",
+          "es": "Lateral izquierdo del Espérance de Tunis, regularidad en la liga tunecina."
+        }
+      }
+    },
+    {
+      "name": "Moutaz Neffati",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito jovem do IFK Norrköping, opção para a faixa direita.",
+          "en": "Young right-back at IFK Norrköping, an option down the right flank.",
+          "es": "Lateral derecho joven del IFK Norrköping, opción para la banda derecha."
+        }
+      }
+    },
+    {
+      "name": "Mortadha Ben Ouanes",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo versátil do Kasımpaşa, também rende como ala avançado.",
+          "en": "Versatile Kasımpaşa left-back who also operates as an advanced wide man.",
+          "es": "Lateral izquierdo versátil del Kasımpaşa, también rinde como carrilero adelantado."
+        }
+      }
+    },
+    {
+      "name": "Mohamed Hadj-Mahmoud",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Lugano, equilíbrio e leitura de jogo no meio-campo.",
+          "en": "Lugano defensive midfielder, balance and game-reading in midfield.",
+          "es": "Mediocentro del Lugano, equilibrio y lectura de juego en el medio campo."
+        }
+      }
+    },
+    {
+      "name": "Firas Chaouat",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Artilheiro do Club Africain, líder de gols na Ligue 1 tunisina.",
+          "en": "Club Africain marksman, top scorer in the Tunisian Ligue 1.",
+          "es": "Goleador del Club Africain, máximo anotador de la Ligue 1 tunecina."
+        }
+      }
+    },
+    {
+      "name": "Rayan Elloumi",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Vancouver Whitecaps, aos 18 anos o mais jovem do elenco.",
+          "en": "Vancouver Whitecaps forward, at 18 the youngest player in the squad.",
+          "es": "Delantero del Vancouver Whitecaps, con 18 años el más joven del plantel."
+        }
+      }
+    }
+  ]
+}

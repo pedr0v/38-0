@@ -1,0 +1,294 @@
+{
+  "id": "2010-spain",
+  "year": 2010,
+  "club": "Spain",
+  "shortName": "ESP",
+  "title": {
+    "pt": "Campeões Mundiais de 2010",
+    "en": "2010 World Champions",
+    "es": "Campeones Mundiales de 2010"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#C60B1E",
+    "secondary": "#FFC400"
+  },
+  "curiosity": {
+    "pt": "O tiki-taka de Del Bosque transformou posse de bola em título: mesmo após perder a estreia para a Suíça, a Espanha venceu todos os quatro jogos do mata-mata por 1–0, até o gol de Iniesta na prorrogação no Soccer City.",
+    "en": "Del Bosque's tiki-taka turned possession into a title: even after losing the opener to Switzerland, Spain won all four knockout matches 1–0, right up to Iniesta's goal in extra time at Soccer City.",
+    "es": "El tiki-taka de Del Bosque convirtió la posesión en título: incluso tras perder el debut ante Suiza, España ganó los cuatro partidos de eliminatoria por 1–0, hasta el gol de Iniesta en la prórroga en el Soccer City."
+  },
+  "players": [
+    {
+      "name": "Iker Casillas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain and the tournament's Golden Glove: his foot save one-on-one against Robben preserved the title in Johannesburg."
+      }
+    },
+    {
+      "name": "Raúl Albiol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Back-up centre-back in the squad that won the title in South Africa."
+      }
+    },
+    {
+      "name": "Gerard Piqué",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "At 23 he formed, alongside Puyol, the centre-back pairing named to the tournament's Team of the Tournament."
+      }
+    },
+    {
+      "name": "Carlos Marchena",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Talisman of the golden era: he came on time and again to see out the matches during the run."
+      }
+    },
+    {
+      "name": "Carles Puyol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The header in the semi-final against Germany that put Spain into the first final in their history. Team of the Tournament."
+      }
+    },
+    {
+      "name": "Andrés Iniesta",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The title-winning goal in the 116th minute at Soccer City and the tribute undershirt 'Dani Jarque siempre con nosotros'. Runner-up for the 2010 Ballon d'Or."
+      }
+    },
+    {
+      "name": "David Villa",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Five goals, the Silver Boot and the Bronze Ball: he carried the Spanish attack to the title. Team of the Tournament."
+      }
+    },
+    {
+      "name": "Xavi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The brain of the tiki-taka: nobody touched the ball more in South Africa. Team of the Tournament and 3rd in the 2010 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Fernando Torres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "legado": "El Niño arrived off-colour after knee surgery and lost his place, but ended up a world champion."
+      }
+    },
+    {
+      "name": "Cesc Fàbregas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench in the final to provide the assist for Iniesta's title-winning goal."
+      }
+    },
+    {
+      "name": "Joan Capdevila",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left-back in all seven matches of the campaign."
+      }
+    },
+    {
+      "name": "Víctor Valdés",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Barcelona goalkeeper on the bench of the champion squad."
+      }
+    },
+    {
+      "name": "Juan Mata",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young talent who rounded out the 2010 champion squad."
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Conductor of the champion midfield: he took De Jong's flying kick to the chest in the final and kept on running the game."
+      }
+    },
+    {
+      "name": "Sergio Ramos",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless right-back of the title-winning side, named to the 2010 FIFPro World XI."
+      }
+    },
+    {
+      "name": "Sergio Busquets",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The invisible balance of the tiki-taka: a starter at 21 throughout the entire campaign."
+      }
+    },
+    {
+      "name": "Álvaro Arbeloa",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Back-up full-back in the world champion squad."
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Won Torres's place and started in the semi-final and the title-winning final."
+      }
+    },
+    {
+      "name": "Fernando Llorente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Penalty-box centre-forward on the bench of the champion squad."
+      }
+    },
+    {
+      "name": "Javi Martínez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young defensive midfielder who rounded out the champion group."
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A starter in the opener, he became a rotation weapon in the tiki-taka side."
+      }
+    },
+    {
+      "name": "Jesús Navas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pure pace down the right off the bench, including in the final."
+      }
+    },
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Back-up goalkeeper and morale-booster of the champion dressing room."
+      }
+    }
+  ]
+}

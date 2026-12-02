@@ -1,0 +1,366 @@
+{
+  "id": "1970-everton",
+  "year": 1970,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "First Division 1970",
+    "en": "First Division 1970",
+    "es": "First Division 1970"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O elegante Everton de Harry Catterick disparou na conquista do título, impulsionado pela magnífica 'Santíssima Trindade' do meio-campo formada por Ball, Harvey e Kendall.",
+    "en": "Harry Catterick's stylish Everton ran away with the title, powered by the magnificent midfield 'Holy Trinity' of Ball, Harvey and Kendall.",
+    "es": "El elegante Everton de Harry Catterick se escapó con el título, impulsado por la magnífica 'Santísima Trinidad' del mediocampo formada por Ball, Harvey y Kendall."
+  },
+  "players": [
+    {
+      "name": "Gordon West",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding England goalkeeper and a Goodison great for over a decade"
+      }
+    },
+    {
+      "name": "Andy Rankin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capable reserve keeper who deputised when required"
+      }
+    },
+    {
+      "name": "Tommy Wright",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England right-back of the title-winning side"
+      }
+    },
+    {
+      "name": "Sandy Brown",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "adaptable Scottish full-back covering both flanks"
+      }
+    },
+    {
+      "name": "Brian Labone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-half and one-club captain, the 'Last of the Great Corinthians'"
+      }
+    },
+    {
+      "name": "John Hurst",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed, ball-playing central defender and reliable partner to Labone"
+      }
+    },
+    {
+      "name": "Tommy Jackson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "industrious Northern Ireland midfielder who provided defensive balance"
+      }
+    },
+    {
+      "name": "Alan Ball",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the tireless, fiery World Cup winner, an inspirational and supremely gifted midfielder"
+      }
+    },
+    {
+      "name": "Howard Kendall",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant, combative midfielder of the famed 'Holy Trinity' and later a legendary manager"
+      }
+    },
+    {
+      "name": "Colin Harvey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the graceful 'White Pele', the cultured third member of the 'Holy Trinity'"
+      }
+    },
+    {
+      "name": "Joe Royle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "powerful young England centre-forward and the side's top scorer"
+      }
+    },
+    {
+      "name": "Alan Whittle",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lively young forward whose run of goals helped clinch the title"
+      }
+    },
+    {
+      "name": "Johnny Morrissey",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough, tricky left winger who tormented full-backs"
+      }
+    },
+    {
+      "name": "Jimmy Husband",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "nimble forward and goal threat from wide positions"
+      }
+    },
+    {
+      "name": "Roger Kenyon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable young centre-half providing cover"
+      }
+    },
+    {
+      "name": "Keith Newton",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured England full-back signed to strengthen the defence"
+      }
+    },
+    {
+      "name": "David Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young striker emerging through the ranks at Goodison"
+      }
+    },
+    {
+      "name": "Gerry Humphreys",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh wide player on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Jimmy Gabriel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Scottish wing-half nearing the end of his Everton days"
+      }
+    },
+    {
+      "name": "Frank D'Arcy",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing full-back cover"
+      }
+    },
+    {
+      "name": "Geoff Barnett",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young keeper who later moved to Arsenal"
+      }
+    },
+    {
+      "name": "Terry Darracott",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough young local defender coming through the ranks"
+      }
+    }
+  ]
+}

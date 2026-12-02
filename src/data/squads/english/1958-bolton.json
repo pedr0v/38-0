@@ -1,0 +1,363 @@
+{
+  "id": "1958-bolton",
+  "year": 1958,
+  "club": "Bolton Wanderers",
+  "shortName": "BOL",
+  "title": {
+    "pt": "FA Cup 1958",
+    "en": "FA Cup 1958",
+    "es": "FA Cup 1958"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1A2D6B"
+  },
+  "curiosity": {
+    "pt": "O Bolton venceu por 2 a 0 um Manchester United no pós-Munique na final da FA Cup, com os dois gols marcados por Nat Lofthouse, o 'Leão de Viena'.",
+    "en": "Bolton beat a post-Munich Manchester United 2-0 in the FA Cup final, both goals scored by Nat Lofthouse, the 'Lion of Vienna'.",
+    "es": "El Bolton venció por 2 a 0 a un Manchester United en el post-Múnich en la final de la FA Cup, con los dos goles marcados por Nat Lofthouse, el 'León de Viena'."
+  },
+  "players": [
+    {
+      "name": "Eddie Hopkinson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "long-serving England goalkeeper and a Bolton legend"
+      }
+    },
+    {
+      "name": "Joe Dean",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover at Burnden Park"
+      }
+    },
+    {
+      "name": "Roy Hartle",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-tackling right-back of the famous full-back pairing"
+      }
+    },
+    {
+      "name": "Tommy Banks",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "rugged England left-back known for his uncompromising tackling"
+      }
+    },
+    {
+      "name": "John Higgins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable centre-half anchoring the Cup-winning defence"
+      }
+    },
+    {
+      "name": "Derek Hennin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "industrious right-half of the side"
+      }
+    },
+    {
+      "name": "Bryan Edwards",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistent left-half and long-serving Bolton man"
+      }
+    },
+    {
+      "name": "Brian Birch",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "right winger and provider in the Cup run"
+      }
+    },
+    {
+      "name": "Doug Holden",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England winger and creative force on the flank"
+      }
+    },
+    {
+      "name": "Nat Lofthouse",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the 'Lion of Vienna', a fearless England centre-forward who scored both goals in the 1958 final"
+      }
+    },
+    {
+      "name": "Ray Parry",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England inside-forward and goalscorer"
+      }
+    },
+    {
+      "name": "Dennis Stevens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic inside-forward who later won the title with Everton"
+      }
+    },
+    {
+      "name": "Nat Birchall",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-half providing midfield cover"
+      }
+    },
+    {
+      "name": "Gordon Taylor",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger, later head of the players' union"
+      }
+    },
+    {
+      "name": "Terry Allcock",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward who deputised in attack"
+      }
+    },
+    {
+      "name": "Bill McGarry",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tough wing-half providing experienced cover"
+      }
+    },
+    {
+      "name": "Ralph Gubbins",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward who featured during the season"
+      }
+    },
+    {
+      "name": "John Threlfall",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the Cup-winning squad"
+      }
+    },
+    {
+      "name": "Cyril Roberts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Bobby Hill",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward at Burnden Park"
+      }
+    },
+    {
+      "name": "Freddie Hill",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young schemer breaking into the side"
+      }
+    },
+    {
+      "name": "Syd Farrimond",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back coming through the ranks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "id": "copaamerica-2001-colombia",
+  "year": 2001,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Campeão da Copa América de 2001",
+    "en": "2001 Copa América champions",
+    "es": "Campeón de la Copa América de 2001"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2001.",
+    "en": "This team won the 2001 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2001."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "players": [
+    {
+      "name": "Óscar Córdoba",
+      "no": "1",
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iván Córdoba",
+      "no": "2",
+      "club": "Internazionale",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Yepes",
+      "no": "3",
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Carlos Cortés",
+      "no": "4",
+      "club": "Independiente Medellín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Orozco",
+      "no": "5",
+      "club": "Independiente Medellín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Vargas",
+      "no": "6",
+      "club": "América de Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elson Becerra",
+      "no": "7",
+      "club": "Deportes Tolima",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Ferreira",
+      "no": "8",
+      "club": "América de Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Aristizábal",
+      "no": "10",
+      "club": "Deportivo Cali",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eudalio Arriaga",
+      "no": "11",
+      "club": "Atlético Junior",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Calero",
+      "no": "12",
+      "club": "Pachuca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Restrepo",
+      "no": "13",
+      "club": "Independiente Medellín",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iván López",
+      "no": "14",
+      "club": "Santa Fe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Elkin Murillo",
+      "no": "15",
+      "club": "Deportivo Cali",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jersson González",
+      "no": "16",
+      "club": "América de Cali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Carlos Ramírez",
+      "no": "17",
+      "club": "Atlético Junior",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jairo Castillo",
+      "no": "18",
+      "club": "Vélez Sársfield",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Freddy Grisales",
+      "no": "19",
+      "club": "Atlético Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerardo Bedoya",
+      "no": "20",
+      "club": "Deportivo Cali",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Óscar Díaz",
+      "no": "21",
+      "club": "Cortuluá",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauricio Molina",
+      "no": "23",
+      "club": "Envigado",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giovanni Hernández",
+      "no": "24",
+      "club": "Deportivo Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

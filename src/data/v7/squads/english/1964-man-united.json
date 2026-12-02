@@ -1,0 +1,366 @@
+{
+  "id": "1964-man-united",
+  "year": 1964,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "First Division 1964",
+    "en": "First Division 1964",
+    "es": "First Division 1964"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O United reconstruído por Matt Busby pressionou de perto o campeão Liverpool enquanto o jovem George Best surgia em cena em Old Trafford.",
+    "en": "Matt Busby's rebuilt United pushed champions Liverpool close as the young George Best burst onto the scene at Old Trafford.",
+    "es": "El United reconstruido por Matt Busby presionó de cerca al campeón Liverpool mientras el joven George Best irrumpía en escena en Old Trafford."
+  },
+  "players": [
+    {
+      "name": "David Gaskell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "agile keeper who held the gloves before Harry Gregg and Pat Dunne"
+      }
+    },
+    {
+      "name": "Harry Gregg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland keeper and Munich hero who pulled survivors from the wreckage"
+      }
+    },
+    {
+      "name": "Shay Brennan",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Irish full-back and Munich survivor"
+      }
+    },
+    {
+      "name": "Tony Dunne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick, reliable Republic of Ireland left-back of the rebuilt side"
+      }
+    },
+    {
+      "name": "Bill Foulkes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Munich survivor and granite-hard centre-half who anchored the defence"
+      }
+    },
+    {
+      "name": "Maurice Setters",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative wing-half who added steel to the United midfield"
+      }
+    },
+    {
+      "name": "Nobby Stiles",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious local enforcer breaking into the side, a future World Cup winner"
+      }
+    },
+    {
+      "name": "Pat Crerand",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Scottish playmaker whose passing pulled the strings"
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England forward and Munich survivor, the heartbeat of Busby's rebuild"
+      }
+    },
+    {
+      "name": "Denis Law",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the 'King', a lethal Scottish striker about to be crowned 1964 European Footballer of the Year"
+      }
+    },
+    {
+      "name": "David Herd",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful and prolific Scottish centre-forward, a reliable source of goals"
+      }
+    },
+    {
+      "name": "George Best",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the teenage Belfast prodigy making his electrifying first-team breakthrough"
+      }
+    },
+    {
+      "name": "John Connelly",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fast England winger signed to add width and goals"
+      }
+    },
+    {
+      "name": "Albert Quixall",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Britain's then-record signing, a clever inside-forward"
+      }
+    },
+    {
+      "name": "Graham Moore",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh inside-forward who offered midfield cover"
+      }
+    },
+    {
+      "name": "Pat Dunne",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish keeper who would take over in goal the following season"
+      }
+    },
+    {
+      "name": "Phil Chisnall",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward later sold to Liverpool"
+      }
+    },
+    {
+      "name": "Ian Moir",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish winger competing for a place out wide"
+      }
+    },
+    {
+      "name": "Tony Sadler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender on the books at Old Trafford"
+      }
+    },
+    {
+      "name": "Jimmy Nicholson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland wing-half offering midfield depth"
+      }
+    },
+    {
+      "name": "Noel Cantwell",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Irish full-back and club captain who lifted the 1963 FA Cup"
+      }
+    },
+    {
+      "name": "Jimmy Sheils",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fringe inside-forward in the reserves"
+      }
+    }
+  ]
+}

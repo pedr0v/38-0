@@ -1,0 +1,391 @@
+{
+  "id": "1992-sao-paulo-lib",
+  "year": 1992,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Libertadores 1992",
+    "en": "Libertadores 1992",
+    "es": "Libertadores 1992"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#D40000",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeira Libertadores do São Paulo de Telê Santana: Zetti pegou pênalti na decisão contra o Newell's no Morumbi e Palhinha foi o artilheiro da competição.",
+    "en": "First Libertadores for Telê Santana's São Paulo: Zetti saved a penalty in the final against Newell's at the Morumbi and Palhinha was the top scorer of the competition.",
+    "es": "Primera Libertadores del São Paulo de Telê Santana: Zetti atajó un penalti en la definición contra el Newell's en el Morumbi y Palhinha fue el goleador de la competición."
+  },
+  "players": [
+    {
+      "name": "Zetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "muralha da era Telê, decisivo nos pênaltis da final de 92"
+      }
+    },
+    {
+      "name": "Alexandre",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva de Zetti que passou as dicas dos cobradores na decisão por pênaltis"
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral incansável revelado pelo clube, futuro capitão do penta"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "converteu pênalti na decisão contra o Newell's"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Ivan Rocha, lateral seguro e cobrador frio de pênalti na final"
+      }
+    },
+    {
+      "name": "Ronaldo Luís",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral versátil do elenco bicampeão da América"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro técnico da primeira Libertadores tricolor"
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "xerife da defesa campeã da América e do mundo"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "líbero de saída limpa no time de Telê"
+      }
+    },
+    {
+      "name": "Sídnei",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva da zaga na campanha continental de 92"
+      }
+    },
+    {
+      "name": "Pintado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cão de guarda do meio-campo e cobrador na decisão"
+      }
+    },
+    {
+      "name": "Suélio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante reserva do elenco campeão de 92"
+      }
+    },
+    {
+      "name": "Raí",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "camisa 10 e símbolo do SP de Telê, gol e liderança na final de 92"
+      }
+    },
+    {
+      "name": "Catê",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia-atacante da base, peça do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Elivélton",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "velocidade pela esquerda no time de Telê"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "driblador irreverente, ídolo tricolor em duas Américas"
+      }
+    },
+    {
+      "name": "Macedo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ponta veloz que entrou na decisão contra o Newell's"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nao",
+        "legado": "artilheiro da Libertadores 92 com sete gols"
+      }
+    },
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "goleiro do elenco na campanha continental de 92"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano bicampeão brasileiro no grupo da América"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem zagueiro da base no elenco campeão"
+      }
+    },
+    {
+      "name": "Válber",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "polivalente que ganharia espaço no bi de 93"
+      }
+    },
+    {
+      "name": "Dinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante que chegou para dar musculatura ao meio-campo"
+      }
+    },
+    {
+      "name": "Rinaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante de velocidade do elenco de 92"
+      }
+    }
+  ]
+}

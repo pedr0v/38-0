@@ -1,0 +1,318 @@
+{
+  "id": "1980-west-ham",
+  "year": 1980,
+  "club": "West Ham United",
+  "shortName": "WHU",
+  "title": {
+    "pt": "FA Cup 1980",
+    "en": "FA Cup 1980",
+    "es": "FA Cup 1980"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#7A263A",
+    "secondary": "#1BB1E7"
+  },
+  "curiosity": {
+    "pt": "O West Ham, da Second Division, surpreendeu o Arsenal por 1 a 0 na final da FA Cup de 1980, com o raro gol de cabeça de Trevor Brooking tornando-os o último time de fora da elite a vencer a copa.",
+    "en": "Second Division West Ham stunned Arsenal 1-0 in the 1980 FA Cup final, Trevor Brooking's rare headed goal making them the last team from outside the top flight to win the cup.",
+    "es": "El West Ham, de la Second Division, sorprendió al Arsenal por 1 a 0 en la final de la FA Cup de 1980, con el raro gol de cabeza de Trevor Brooking convirtiéndolos en el último equipo de fuera de la élite en ganar la copa."
+  },
+  "players": [
+    {
+      "name": "Phil Parkes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "outstanding, towering England goalkeeper and a record signing"
+      }
+    },
+    {
+      "name": "Bobby Ferguson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced reserve goalkeeper providing cover"
+      }
+    },
+    {
+      "name": "Ray Stewart",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking Scottish right-back famed for his thunderous penalties"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran overlapping left-back whose late goal sent the team to the final"
+      }
+    },
+    {
+      "name": "Billy Bonds",
+      "pos": [
+        "ZAG",
+        "LD",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "iconic, wholehearted captain who lifted the cup, the spirit of the club"
+      }
+    },
+    {
+      "name": "Alvin Martin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding young centre-half and academy graduate"
+      }
+    },
+    {
+      "name": "Alan Devonshire",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gloriously gifted, gliding winger and the team's creative spark"
+      }
+    },
+    {
+      "name": "Trevor Brooking",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "graceful England playmaker whose rare header won the cup final"
+      }
+    },
+    {
+      "name": "Geoff Pike",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless, combative midfielder and unsung engine of the side"
+      }
+    },
+    {
+      "name": "Pat Holland",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working wide midfielder and loyal one-club man"
+      }
+    },
+    {
+      "name": "Stuart Pearson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced England striker 'Pancho' leading the line"
+      }
+    },
+    {
+      "name": "David Cross",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "strong, brave centre-forward and the side's main goal threat"
+      }
+    },
+    {
+      "name": "Paul Allen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "at 17 the youngest-ever FA Cup finalist, a precocious midfield talent"
+      }
+    },
+    {
+      "name": "Nigel Stride",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder providing depth"
+      }
+    },
+    {
+      "name": "Jimmy Neighbour",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced winger offering width and squad cover"
+      }
+    },
+    {
+      "name": "Nicky Morgan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker on the books"
+      }
+    },
+    {
+      "name": "Paul Brush",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at full-back"
+      }
+    },
+    {
+      "name": "Bobby Barnes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker coming through the academy"
+      }
+    },
+    {
+      "name": "Nicky Cole",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder in the squad"
+      }
+    }
+  ]
+}

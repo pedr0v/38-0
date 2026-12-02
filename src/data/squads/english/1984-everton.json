@@ -1,0 +1,362 @@
+{
+  "id": "1984-everton",
+  "year": 1984,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "FA Cup 1984",
+    "en": "FA Cup 1984",
+    "es": "FA Cup 1984"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A vitória do Everton por 2 a 0 sobre o Watford encerrou um jejum de 14 anos sem troféus e lançou a geração de ouro de Howard Kendall rumo ao título na temporada seguinte.",
+    "en": "Everton's 2-0 win over Watford ended a 14-year trophy drought and launched Howard Kendall's golden generation toward the title the following season.",
+    "es": "La victoria del Everton por 2-0 sobre el Watford puso fin a una sequía de 14 años sin trofeos y lanzó a la generación dorada de Howard Kendall hacia el título la temporada siguiente."
+  },
+  "players": [
+    {
+      "name": "Neville Southall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brilliant Welsh keeper emerging as one of the world's finest"
+      }
+    },
+    {
+      "name": "Jim Arnold",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper offering cover"
+      }
+    },
+    {
+      "name": "Gary Stevens",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic, overlapping right-back and future England regular"
+      }
+    },
+    {
+      "name": "Pat Van den Hauwe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tough, uncompromising left-back nicknamed Psycho Pat"
+      }
+    },
+    {
+      "name": "Kevin Ratcliffe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Lightning-quick Welsh captain who lifted the cup at Wembley"
+      }
+    },
+    {
+      "name": "Derek Mountfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed centre-half with a knack for vital goals"
+      }
+    },
+    {
+      "name": "Mark Higgins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Former captain whose career was cut short by injury"
+      }
+    },
+    {
+      "name": "Peter Reid",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative, intelligent midfield engine and driving force"
+      }
+    },
+    {
+      "name": "Kevin Sheedy",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Left foot of pure quality supplying the killer passes and free-kicks"
+      }
+    },
+    {
+      "name": "Trevor Steven",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Skilful right-sided midfielder full of running and craft"
+      }
+    },
+    {
+      "name": "Alan Harper",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile utility man covering several positions"
+      }
+    },
+    {
+      "name": "Kevin Richardson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable midfielder who stepped in seamlessly"
+      }
+    },
+    {
+      "name": "Andy Gray",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brave, inspirational Scottish striker who scored in the final"
+      }
+    },
+    {
+      "name": "Graeme Sharp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Powerful Scottish centre-forward and prolific marksman"
+      }
+    },
+    {
+      "name": "Adrian Heath",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Nimble forward whose late goal at Oxford turned the season"
+      }
+    },
+    {
+      "name": "Terry Curran",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tricky winger offering an attacking option wide"
+      }
+    },
+    {
+      "name": "John Bailey",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced full-back providing cover on the left"
+      }
+    },
+    {
+      "name": "Alan Irvine",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Scottish forward on the fringes"
+      }
+    },
+    {
+      "name": "Stuart Rimmer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve striker in the squad"
+      }
+    },
+    {
+      "name": "Ian Atkins",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced midfielder used during the campaign"
+      }
+    },
+    {
+      "name": "Paul Lodge",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder in the reserves"
+      }
+    },
+    {
+      "name": "Jason Danskin",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender on the books providing depth"
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "2020-river-plate",
+  "year": 2020,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Vice do Campeonato Argentino 2020",
+    "en": "Argentine Primera División 2020 runners-up",
+    "es": "Subcampeón del Campeonato Argentino 2020"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "O River de Marcelo Gallardo chegou à última rodada do campeonato de 2019–20 na liderança, mas empatou em 1 a 1 com o Atlético Tucumán em 7 de março de 2020, enquanto o Boca vencia o Gimnasia por 1 a 0, e perdeu o título por um ponto, 48 a 47. Teve o melhor ataque, com 41 gols, e Rafael Santos Borré dividiu a artilharia, com 12. Na mesma temporada ganhou a Copa Argentina e perdeu a final da Libertadores de 2019 para o Flamengo por 2 a 1.",
+    "en": "Marcelo Gallardo's River went into the last round of the 2019–20 league on top, but drew 1-1 at Atlético Tucumán on 7 March 2020 while Boca Juniors beat Gimnasia 1-0, and lost the title by a point, 48 to 47. They had the best attack, with 41 goals, and Rafael Santos Borré was the league's joint top scorer with 12. In the same season River won the Copa Argentina and lost the 2019 Copa Libertadores final 2-1 to Flamengo.",
+    "es": "El River de Marcelo Gallardo llegó a la última fecha del campeonato 2019–20 como líder, pero empató 1 a 1 con Atlético Tucumán el 7 de marzo de 2020 mientras Boca le ganaba 1 a 0 a Gimnasia, y perdió el título por un punto, 48 a 47. Tuvo el mejor ataque, con 41 goles, y Rafael Santos Borré fue uno de los dos goleadores del torneo, con 12. En la misma temporada ganó la Copa Argentina y perdió 2 a 1 con Flamengo la final de la Libertadores 2019."
+  },
+  "players": [
+    {
+      "name": "Franco Armani",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique Bologna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Robert Rojas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabrizio Angileri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paulo Díaz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Elías López",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Milton Casco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Pinola",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lucas Martínez Quarta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nahuel Gallardo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bruno Zuculini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Carrascal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Fernando Quintero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás De La Cruz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Santiago Sosa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Ferreira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leonardo Ponzio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enzo Pérez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignacio Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matías Suárez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julián Álvarez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benjamín Rollheiser",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Santos Borré",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Pratto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignacio Scocco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

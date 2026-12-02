@@ -1,0 +1,397 @@
+{
+  "id": "1963-santos-lib",
+  "year": 1963,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Libertadores 1963",
+    "en": "Libertadores 1963",
+    "es": "Libertadores 1963"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Depois de golear o Botafogo de Garrincha por 4 a 0 no Maracanã na semifinal, o Santos venceu o Boca Juniors na própria Bombonera.",
+    "en": "After thrashing Garrincha's Botafogo 4-0 at the Maracanã in the semifinal, Santos beat Boca Juniors at La Bombonera itself.",
+    "es": "Tras golear al Botafogo de Garrincha por 4 a 0 en el Maracanã en la semifinal, el Santos venció a Boca Juniors en la propia Bombonera."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "goleiro bicampeão mundial pela Seleção e bicampeão da América com o Santos"
+      }
+    },
+    {
+      "name": "Laércio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ficou no banco na semifinal e nas finais de 1963 como reserva imediato de Gilmar"
+      }
+    },
+    {
+      "name": "Lima",
+      "pos": [
+        "LD",
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "curinga do time, marcou na goleada sobre o Botafogo na semifinal de 1963"
+      }
+    },
+    {
+      "name": "Ismael",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva improvisado em várias posições nas decisões da era de ouro"
+      }
+    },
+    {
+      "name": "Mauro Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão campeão do mundo em 1962, líder da defesa bicampeã da América"
+      }
+    },
+    {
+      "name": "Calvet",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme que também fazia a proteção do meio-campo nas finais de 1963"
+      }
+    },
+    {
+      "name": "Geraldino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular da defesa nas duas finais contra o Boca Juniors"
+      }
+    },
+    {
+      "name": "Olavo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano do elenco, suplente na campanha do bicampeonato"
+      }
+    },
+    {
+      "name": "Haroldo",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva utilizado nas grandes decisões internacionais de 1963"
+      }
+    },
+    {
+      "name": "Dalmo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo de todas as conquistas continentais do Santos de Pelé"
+      }
+    },
+    {
+      "name": "Zito",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão bicampeão mundial pela Seleção, dono do meio-campo santista"
+      }
+    },
+    {
+      "name": "Mengálvio",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "campeão mundial de 1962, peça de equilíbrio do bicampeonato da América"
+      }
+    },
+    {
+      "name": "Dorval",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta-direita clássico da linha ofensiva mais temida do continente"
+      }
+    },
+    {
+      "name": "Coutinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "carrasco das finais, decisivo contra o Boca Juniors no auge da dupla com Pelé"
+      }
+    },
+    {
+      "name": "Pelé",
+      "pos": [
+        "CA",
+        "MEI",
+        "PE"
+      ],
+      "overall": 99,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "o Rei, melhor jogador de todos os tempos no auge; fez três na semifinal e brilhou na Bombonera"
+      }
+    },
+    {
+      "name": "Pepe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Canhão da Vila, dono da ponta esquerda e das bombas de pé esquerdo"
+      }
+    },
+    {
+      "name": "Almir",
+      "pos": [
+        "MEI",
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Almir Pernambuquinho, reserva de luxo e talento genial do ataque santista"
+      }
+    },
+    {
+      "name": "Edevar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro da base, anos depois assumiria a meta santista"
+      }
+    },
+    {
+      "name": "Pagão",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói das finais de 1962, seguiu no grupo do bicampeonato"
+      }
+    },
+    {
+      "name": "Batista",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "substituía Dorval na ponta-direita em jogos da campanha de 1963"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do elenco bicampeão da América"
+      }
+    },
+    {
+      "name": "Joel Camargo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base que despontava e viraria zagueiro de Seleção"
+      }
+    },
+    {
+      "name": "Nenê",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do elenco bicampeão continental"
+      }
+    },
+    {
+      "name": "Tite",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva da era de ouro da Vila Belmiro"
+      }
+    }
+  ]
+}

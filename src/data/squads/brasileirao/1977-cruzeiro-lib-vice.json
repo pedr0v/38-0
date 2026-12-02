@@ -1,0 +1,219 @@
+{
+  "id": "1977-cruzeiro-lib-vice",
+  "year": 1977,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Vice da Libertadores 1977",
+    "en": "Libertadores 1977 runners-up",
+    "es": "Subcampeón de la Libertadores 1977"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeão de 1976, o Cruzeiro de Yustrich entrou direto na semifinal e passou invicto por Internacional e Portuguesa, da Venezuela. Na final contra o Boca Juniors, perdeu por 1 a 0 na Bombonera e devolveu o placar no Mineirão com gol de Nelinho. O desempate no Centenário terminou 0 a 0 depois da prorrogação, e Hugo Gatti defendeu a última cobrança, de Vanderlei, nos 5 a 4 dos pênaltis.",
+    "en": "As 1976 champions, Yustrich's Cruzeiro entered at the semi-final stage and went unbeaten against Internacional and Venezuela's Portuguesa. In the final they lost 1-0 to Boca Juniors at La Bombonera and won by the same score at the Mineirão through a Nelinho goal. The play-off at the Centenario finished 0-0 after extra time, and Hugo Gatti saved the last kick, from Vanderlei, to give Boca a 5-4 shoot-out win.",
+    "es": "Campeón de 1976, el Cruzeiro de Yustrich entró directo en la semifinal y pasó invicto ante Internacional y Portuguesa de Venezuela. En la final contra Boca Juniors perdió 1 a 0 en la Bombonera y devolvió el resultado en el Mineirão con gol de Nelinho. El desempate en el Centenario terminó 0 a 0 tras el alargue, y Hugo Gatti atajó el último remate, de Vanderlei, en el 5 a 4 de los penales."
+  },
+  "players": [
+    {
+      "name": "Raul Plassmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Não sofreu gol no Mineirão nem no desempate de Montevidéu, decidido nos pênaltis"
+      }
+    },
+    {
+      "name": "Nelinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do 1 a 0 no Mineirão que levou a final para o jogo de desempate"
+      }
+    },
+    {
+      "name": "Mariano",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no lugar de Nelinho no jogo de desempate"
+      }
+    },
+    {
+      "name": "Darci Menezes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão do time, converteu sua cobrança na decisão por pênaltis"
+      }
+    },
+    {
+      "name": "Morais",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez dois gols na campanha e converteu seu pênalti em Montevidéu"
+      }
+    },
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Teve a última cobrança da decisão defendida por Hugo Gatti"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Eli Carlos",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Artilheiro do Campeonato Mineiro de 1977, com 17 gols"
+      }
+    },
+    {
+      "name": "Lívio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco em dois jogos da final e converteu seu pênalti em Montevidéu"
+      }
+    },
+    {
+      "name": "Neca",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu sua cobrança na decisão por pênaltis contra o Boca"
+      }
+    },
+    {
+      "name": "Eli Mendes",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "id": "2026-ivory-coast",
+  "year": 2026,
+  "club": "Ivory Coast",
+  "shortName": "CIV",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#FF8200",
+    "secondary": "#009A44"
+  },
+  "curiosity": {
+    "pt": "Amad Diallo decidiu a estreia contra o Equador aos 90 minutos e, após perder para a Alemanha por 2 a 1, a Costa do Marfim fez 2 a 0 em Curaçao com dois gols de Nicolas Pépé. Segunda do Grupo E, chegou ao mata-mata de uma Copa pela primeira vez. Diallo empatou contra a Noruega, mas Erling Haaland fez 2 a 1 aos 86 minutos. Parou nos 16 avos de final.",
+    "en": "Amad Diallo won the opener against Ecuador in the 90th minute and, after a 2-1 loss to Germany, Nicolas Pépé scored twice in a 2-0 win over Curaçao. Second in Group E, Ivory Coast reached a World Cup knockout stage for the first time. Diallo equalised against Norway, but Erling Haaland made it 2-1 in the 86th minute. They went out in the round of 32.",
+    "es": "Amad Diallo definió el debut ante Ecuador en el minuto 90 y, tras caer 2 a 1 con Alemania, Costa de Marfil venció 2 a 0 a Curazao con doblete de Nicolas Pépé. Segunda del Grupo E, llegó por primera vez a la fase final de un Mundial. Diallo empató ante Noruega, pero Erling Haaland marcó el 2 a 1 en el minuto 86. Se despidió en los dieciseisavos de final."
+  },
+  "players": [
+    {
+      "name": "Yahia Fofana",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular atuando na França, destaque na conquista da CAN 2023",
+          "en": "first-choice goalkeeper playing in France, standout in the 2023 AFCON triumph",
+          "es": "portero titular que juega en Francia, destacado en la conquista de la CAN 2023"
+        }
+      }
+    },
+    {
+      "name": "Alban Lafont",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro experiente formado no futebol francês, atualmente no Panathinaikos",
+          "en": "experienced goalkeeper developed in French football, now at Panathinaikos",
+          "es": "portero experimentado formado en el fútbol francés, actualmente en el Panathinaikos"
+        }
+      }
+    },
+    {
+      "name": "Mohamed Koné",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "terceiro goleiro, atuando no futebol belga pelo Charleroi",
+          "en": "third-choice goalkeeper playing in Belgian football for Charleroi",
+          "es": "tercer portero, jugando en el fútbol belga con el Charleroi"
+        }
+      }
+    },
+    {
+      "name": "Odilon Kossounou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro veloz com passagem pelo Bayer Leverkusen, atualmente na Atalanta",
+          "en": "fast centre-back with a spell at Bayer Leverkusen, now at Atalanta",
+          "es": "central veloz con un paso por el Bayer Leverkusen, actualmente en el Atalanta"
+        }
+      }
+    },
+    {
+      "name": "Evan Ndicka",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro da Roma e pilar da defesa campeã africana",
+          "en": "Roma centre-back and pillar of the African champions' defence",
+          "es": "central de la Roma y pilar de la defensa campeona de África"
+        }
+      }
+    },
+    {
+      "name": "Ousmane Diomande",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro do Sporting CP, jovem pilar da defesa marfinense",
+          "en": "Sporting CP centre-back, young pillar of the Ivorian defence",
+          "es": "central del Sporting CP, joven pilar de la defensa marfileña"
+        }
+      }
+    },
+    {
+      "name": "Emmanuel Agbadou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro forte fisicamente com passagem pela Premier League",
+          "en": "physically strong centre-back with Premier League experience",
+          "es": "central fuerte físicamente con experiencia en la Premier League"
+        }
+      }
+    },
+    {
+      "name": "Wilfried Singo",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito potente do Galatasaray, versátil e veloz",
+          "en": "powerful right-back at Galatasaray, versatile and quick",
+          "es": "lateral derecho potente del Galatasaray, versátil y veloz"
+        }
+      }
+    },
+    {
+      "name": "Guéla Doué",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito jovem do Strasbourg com boa subida ao ataque",
+          "en": "young right-back at Strasbourg with good attacking overlaps",
+          "es": "lateral derecho joven del Strasbourg con buena proyección ofensiva"
+        }
+      }
+    },
+    {
+      "name": "Ghislain Konan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo titular de boa subida ao ataque",
+          "en": "first-choice left-back with a good attacking overlap",
+          "es": "lateral izquierdo titular con buena proyección ofensiva"
+        }
+      }
+    },
+    {
+      "name": "Clément Akpa",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "defensor versátil do Auxerre, opção de profundidade na zaga",
+          "en": "versatile defender at Auxerre, providing depth at the back",
+          "es": "defensor versátil del Auxerre, opción de profundidad en la zaga"
+        }
+      }
+    },
+    {
+      "name": "Seko Fofana",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante box-to-box potente e líder do meio-campo",
+          "en": "powerful box-to-box defensive midfielder and midfield leader",
+          "es": "mediocampista defensivo box-to-box potente y líder del mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Franck Kessié",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão, ex-Milan e Barcelona, craque do meio e herói da final da CAN 2023",
+          "en": "captain, former Milan and Barcelona player, midfield star and hero of the 2023 AFCON final",
+          "es": "capitán, ex-Milan y Barcelona, crack del mediocampo y héroe de la final de la CAN 2023"
+        }
+      }
+    },
+    {
+      "name": "Ibrahim Sangaré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de marcação do Nottingham Forest",
+          "en": "ball-winning defensive midfielder for Nottingham Forest",
+          "es": "mediocampista defensivo de marca del Nottingham Forest"
+        }
+      }
+    },
+    {
+      "name": "Jean-Michaël Seri",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia veterano de boa visão de jogo, ex-Fulham e Nice",
+          "en": "veteran playmaking midfielder with good vision, former Fulham and Nice",
+          "es": "mediocampista veterano con buena visión de juego, ex-Fulham y Niza"
+        }
+      }
+    },
+    {
+      "name": "Christ Inao Oulaï",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "jovem volante de marcação revelado no Trabzonspor",
+          "en": "young ball-winning midfielder who emerged at Trabzonspor",
+          "es": "joven mediocampista de marca surgido en el Trabzonspor"
+        }
+      }
+    },
+    {
+      "name": "Parfait Guiagon",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia-atacante jovem do Charleroi, novidade na seleção",
+          "en": "young attacking midfielder at Charleroi, a fresh face in the squad",
+          "es": "mediapunta joven del Charleroi, novedad en la selección"
+        }
+      }
+    },
+    {
+      "name": "Simon Adingra",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta veloz e driblador, revelação da CAN 2023",
+          "en": "fast, dribbling winger, a revelation of the 2023 AFCON",
+          "es": "extremo veloz y driblador, revelación de la CAN 2023"
+        }
+      }
+    },
+    {
+      "name": "Nicolas Pépé",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta de drible e finalização, ex-Arsenal, hoje no Villarreal",
+          "en": "winger with dribbling and finishing ability, former Arsenal player, now at Villarreal",
+          "es": "extremo de regate y definición, ex-Arsenal, hoy en el Villarreal"
+        }
+      }
+    },
+    {
+      "name": "Amad Diallo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "estrela do Manchester United, atacante de velocidade e talento",
+          "en": "Manchester United star, a forward with pace and talent",
+          "es": "estrella del Manchester United, delantero de velocidad y talento"
+        }
+      }
+    },
+    {
+      "name": "Yan Diomande",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta jovem e veloz, revelação do RB Leipzig na Bundesliga",
+          "en": "fast young winger, a breakout star for RB Leipzig in the Bundesliga",
+          "es": "extremo joven y veloz, revelación del RB Leipzig en la Bundesliga"
+        }
+      }
+    },
+    {
+      "name": "Evann Guessand",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante forte e móvel, em ascensão no Crystal Palace",
+          "en": "strong, mobile centre-forward on the rise at Crystal Palace",
+          "es": "delantero centro fuerte y móvil, en ascenso en el Crystal Palace"
+        }
+      }
+    },
+    {
+      "name": "Ange-Yoan Bonny",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante jovem da Inter de Milão, primeira convocação à seleção",
+          "en": "young Inter Milan centre-forward, first senior call-up",
+          "es": "delantero centro joven del Inter de Milán, primera convocatoria a la selección"
+        }
+      }
+    },
+    {
+      "name": "Elye Wahi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante potente e veloz, atacante do Nice",
+          "en": "powerful, fast centre-forward, striker for Nice",
+          "es": "delantero centro potente y veloz, ariete del Niza"
+        }
+      }
+    },
+    {
+      "name": "Oumar Diakité",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "atacante jovem e móvel revelado no futebol belga",
+          "en": "young, mobile forward who emerged in Belgian football",
+          "es": "delantero joven y móvil surgido en el fútbol belga"
+        }
+      }
+    },
+    {
+      "name": "Bazoumana Touré",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta veloz e driblador atuando na Bundesliga pelo Hoffenheim",
+          "en": "fast, dribbling winger playing in the Bundesliga for Hoffenheim",
+          "es": "extremo veloz y driblador que juega en la Bundesliga con el Hoffenheim"
+        }
+      }
+    }
+  ]
+}

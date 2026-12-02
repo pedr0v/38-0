@@ -1,0 +1,254 @@
+{
+  "id": "2025-bayer-leverkusen",
+  "year": 2025,
+  "club": "Bayer Leverkusen",
+  "shortName": "LEV",
+  "title": {
+    "pt": "Vice da Bundesliga 2025",
+    "en": "Bundesliga 2025 runners-up",
+    "es": "Subcampeón de la Bundesliga 2025"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#e32221",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O campeão do ano anterior passou a Bundesliga 2024–25 inteira sem perder fora de casa, mas doze empates deixaram o Leverkusen de Xabi Alonso em segundo, com 69 pontos, 13 atrás do Bayern de Munique. O 2 a 2 com o Freiburg, em 4 de maio de 2025, entregou o título ao Bayern com duas rodadas de antecedência. Patrik Schick fez 21 gols na liga, e o único troféu da temporada foi a Supercopa da Alemanha, nos pênaltis, depois de um 2 a 2 com o Stuttgart.",
+    "en": "The defending champions went the whole 2024–25 Bundesliga season without an away defeat, yet twelve draws left Xabi Alonso's Leverkusen second on 69 points, 13 behind Bayern Munich. A 2-2 draw at Freiburg on 4 May 2025 handed Bayern the title with two matches to spare. Patrik Schick scored 21 league goals, and the season's only trophy was the DFL-Supercup, won on penalties after a 2-2 draw with VfB Stuttgart.",
+    "es": "El campeón del año anterior no perdió de visitante en toda la Bundesliga 2024–25, pero doce empates dejaron al Leverkusen de Xabi Alonso segundo, con 69 puntos, a 13 del Bayern Múnich. El 2 a 2 con el Friburgo, el 4 de mayo de 2025, le dio el título al Bayern con dos jornadas de anticipación. Patrik Schick marcó 21 goles en la liga, y el único trofeo de la temporada fue la Supercopa de Alemania, ganada por penales tras un 2 a 2 con el Stuttgart."
+  },
+  "players": [
+    {
+      "name": "Lukas Hradecky",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Piero Hincapié",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Tah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Hermoso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonas Hofmann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robert Andrich",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Florian Wirtz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martin Terrier",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edmond Tapsoba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arthur",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrik Schick",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emiliano Buendía",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matěj Kovář",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nathan Tella",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Álex Grimaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amine Adli",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Victor Boniface",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nordi Mukiele",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aleix García",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jeanuël Belocian",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "id": "1986-france",
+  "year": 1986,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "O Quadrado Mágico de Platini — 1986",
+    "en": "Platini's Magic Square — 1986",
+    "es": "El Cuadrado Mágico de Platini — 1986"
+  },
+  "titleType": "wcicon",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0055A4",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeã europeia em '84, a França do 'carré magique' — Platini, Giresse, Tigana e Fernández — eliminou o Brasil de Zico em uma das maiores partidas da história, nos pênaltis em Guadalajara. Voltou a esbarrar na Alemanha na semifinal e ficou com o terceiro lugar.",
+    "en": "European champions in '84, the France of the 'carré magique' — Platini, Giresse, Tigana and Fernández — knocked out Zico's Brazil in one of the greatest matches in history, on penalties in Guadalajara. They ran into Germany again in the semi-final and took third place.",
+    "es": "Campeona europea en '84, la Francia del 'carré magique' — Platini, Giresse, Tigana y Fernández — eliminó al Brasil de Zico en uno de los mayores partidos de la historia, en los penaltis en Guadalajara. Volvió a toparse con Alemania en la semifinal y se quedó con el tercer lugar."
+  },
+  "players": [
+    {
+      "name": "Joël Bats",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved Sócrates' penalty in normal time of the epic match against Brazil in Guadalajara."
+      }
+    },
+    {
+      "name": "Philippe Bergeroo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Second-choice goalkeeper of the third-place campaign."
+      }
+    },
+    {
+      "name": "Albert Rust",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper, Olympic champion in '84, with no minutes in Mexico."
+      }
+    },
+    {
+      "name": "Manuel Amoros",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The best full-back in Europe in the 1980s, capable of dominating both flanks."
+      }
+    },
+    {
+      "name": "William Ayache",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Nantes full-back, a starter in the quarter-final against Brazil."
+      }
+    },
+    {
+      "name": "Michel Bibard",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "PSG full-back, Olympic champion in '84, a reserve at the World Cup."
+      }
+    },
+    {
+      "name": "Maxime Bossis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A veteran of Seville '82, this time he converted his spot-kick in the penalty shootout win over Brazil."
+      }
+    },
+    {
+      "name": "Patrick Battiston",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The victim of Schumacher's collision in '82 returned as a starter and met his tormentor again in the '86 semi-final."
+      }
+    },
+    {
+      "name": "Yvon Le Roux",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A hard-tackling centre-back, a starter in the early stages of the campaign."
+      }
+    },
+    {
+      "name": "Thierry Tusseau",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A versatile Bordeaux player, used in defence and midfield throughout the campaign."
+      }
+    },
+    {
+      "name": "Luis Fernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The watchdog of the carré magique: converted the decisive penalty that knocked Brazil out in Guadalajara."
+      }
+    },
+    {
+      "name": "Jean Tigana",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Runner-up for the 1984 Ballon d'Or: the tireless engine of the magic square, elegance and stamina in the same player."
+      }
+    },
+    {
+      "name": "Alain Giresse",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Ballon d'Or runner-up in 1982: the diminutive Bordeaux man stitched together the most talented midfield in Europe."
+      }
+    },
+    {
+      "name": "Michel Platini",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Three-time consecutive Ballon d'Or winner ('83, '84 and '85): scored against Brazil on his birthday and led France's golden era."
+      }
+    },
+    {
+      "name": "Bernard Genghini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A left-footed midfielder with a fine touch, the luxury back-up to the magic square."
+      }
+    },
+    {
+      "name": "Jean-Marc Ferreri",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A young prospect from Auxerre, he came on in group-stage matches and in the third-place play-off."
+      }
+    },
+    {
+      "name": "Philippe Vercruysse",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Lens midfielder, a reserve in the third-place campaign."
+      }
+    },
+    {
+      "name": "Dominique Rocheteau",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "The Green Angel of Saint-Étienne, the focal point of the French attack until injuries slowed him in the knockout rounds."
+      }
+    },
+    {
+      "name": "Yannick Stopyra",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A hard-working centre-forward, he scored during the campaign and opened up space for Platini to decide matches."
+      }
+    },
+    {
+      "name": "Bruno Bellone",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "His spot-kick against Brazil hit the post, bounced off Carlos's back and went in — the most improbable penalty in World Cup history."
+      }
+    },
+    {
+      "name": "Jean-Pierre Papin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "At 22 he scored against Canada; the future 1991 Ballon d'Or winner was taking his first steps there."
+      }
+    },
+    {
+      "name": "Daniel Xuereb",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Lens forward, Olympic champion in '84, a reserve in Mexico."
+      }
+    }
+  ]
+}

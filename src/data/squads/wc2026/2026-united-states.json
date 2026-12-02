@@ -1,0 +1,421 @@
+{
+  "id": "2026-united-states",
+  "year": 2026,
+  "club": "United States",
+  "shortName": "USA",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#002868",
+    "secondary": "#BF0A30"
+  },
+  "curiosity": {
+    "pt": "Os Estados Unidos de Mauricio Pochettino golearam o Paraguai por 4 a 1, com dois gols de Folarin Balogun, a primeira vez que o país marcou quatro gols num jogo de Copa, e bateram a Austrália por 2 a 0 para garantir o primeiro lugar do grupo. Nos 16 avos, venceram a Bósnia e Herzegovina por 2 a 0. Pararam nas oitavas de final, goleados pela Bélgica por 4 a 1 em Seattle.",
+    "en": "Mauricio Pochettino's United States beat Paraguay 4-1, with two goals from Folarin Balogun, the first time the country had scored four in a World Cup match, and then beat Australia 2-0 to clinch top spot in the group. They beat Bosnia and Herzegovina 2-0 in the round of 32. They went out in the round of 16, beaten 4-1 by Belgium in Seattle.",
+    "es": "El Estados Unidos de Mauricio Pochettino goleó 4 a 1 a Paraguay, con dos goles de Folarin Balogun, la primera vez que el país marcó cuatro en un partido mundialista, y venció 2 a 0 a Australia para asegurar el primer puesto del grupo. En dieciseisavos superó 2 a 0 a Bosnia y Herzegovina. Cayó en octavos de final, goleado 4 a 1 por Bélgica en Seattle."
+  },
+  "players": [
+    {
+      "name": "Matt Turner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro confiavel, titular na campanha de 2022.",
+          "en": "Reliable goalkeeper, starter in the 2022 campaign.",
+          "es": "Portero confiable, titular en la campaña de 2022."
+        }
+      }
+    },
+    {
+      "name": "Matt Freese",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Goleiro do New York City FC que disputa a posicao.",
+          "en": "New York City FC goalkeeper pushing for the spot.",
+          "es": "Portero del New York City FC que disputa el puesto."
+        }
+      }
+    },
+    {
+      "name": "Chris Brady",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem goleiro do Chicago Fire, terceira opcao.",
+          "en": "Young Chicago Fire goalkeeper, the third option.",
+          "es": "Joven portero del Chicago Fire, tercera opción."
+        }
+      }
+    },
+    {
+      "name": "Sergino Dest",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral ofensivo com passagem por Barcelona e PSV.",
+          "en": "Attacking full-back with spells at Barcelona and PSV.",
+          "es": "Lateral ofensivo con paso por Barcelona y PSV."
+        }
+      }
+    },
+    {
+      "name": "Joe Scally",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral versatil do Borussia Monchengladbach.",
+          "en": "Versatile full-back at Borussia Monchengladbach.",
+          "es": "Lateral versátil del Borussia Monchengladbach."
+        }
+      }
+    },
+    {
+      "name": "Alex Freeman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito jovem do Villarreal, filho do astro da NFL Antonio Freeman.",
+          "en": "Young Villarreal right-back, son of NFL star Antonio Freeman.",
+          "es": "Joven lateral derecho del Villarreal, hijo del astro de la NFL Antonio Freeman."
+        }
+      }
+    },
+    {
+      "name": "Chris Richards",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Crystal Palace, forte no jogo aereo.",
+          "en": "Crystal Palace centre-back, strong in the air.",
+          "es": "Central del Crystal Palace, fuerte en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Tim Ream",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor veterano e lider da zaga.",
+          "en": "Veteran defender and leader of the back line.",
+          "es": "Defensor veterano y líder de la zaga."
+        }
+      }
+    },
+    {
+      "name": "Miles Robinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro fisico do FC Cincinnati, forte na bola aerea.",
+          "en": "Physical FC Cincinnati centre-back, strong in the air.",
+          "es": "Central físico del FC Cincinnati, fuerte por alto."
+        }
+      }
+    },
+    {
+      "name": "Mark McKenzie",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Toulouse com boa saida de bola.",
+          "en": "Toulouse centre-back comfortable bringing the ball out.",
+          "es": "Central del Toulouse con buena salida de balón."
+        }
+      }
+    },
+    {
+      "name": "Auston Trusty",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro canhoto do Celtic, opcao pelo lado esquerdo.",
+          "en": "Left-footed Celtic centre-back, an option on the left side.",
+          "es": "Central zurdo del Celtic, opción por la banda izquierda."
+        }
+      }
+    },
+    {
+      "name": "Antonee Robinson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo veloz e ofensivo do Fulham.",
+          "en": "Fast, attacking left-back from Fulham.",
+          "es": "Lateral izquierdo veloz y ofensivo del Fulham."
+        }
+      }
+    },
+    {
+      "name": "Max Arfsten",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo ofensivo do Columbus Crew em ascensao.",
+          "en": "Attacking Columbus Crew left-back on the rise.",
+          "es": "Lateral izquierdo ofensivo del Columbus Crew en alza."
+        }
+      }
+    },
+    {
+      "name": "Tyler Adams",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e volante de muita marcacao.",
+          "en": "Captain and a hard-tackling defensive midfielder.",
+          "es": "Capitán y mediocampista defensivo de mucha marca."
+        }
+      }
+    },
+    {
+      "name": "Weston McKennie",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista box-to-box da Juventus.",
+          "en": "Box-to-box midfielder from Juventus.",
+          "es": "Mediocampista box-to-box de la Juventus."
+        }
+      }
+    },
+    {
+      "name": "Malik Tillman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo do Bayer Leverkusen, em ascensao.",
+          "en": "Creative attacking midfielder at Bayer Leverkusen, on the rise.",
+          "es": "Mediapunta creativo del Bayer Leverkusen, en alza."
+        }
+      }
+    },
+    {
+      "name": "Sebastian Berhalter",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Vancouver Whitecaps, filho do ex-tecnico Gregg Berhalter.",
+          "en": "Vancouver Whitecaps midfielder, son of former coach Gregg Berhalter.",
+          "es": "Mediocampista del Vancouver Whitecaps, hijo del extécnico Gregg Berhalter."
+        }
+      }
+    },
+    {
+      "name": "Cristian Roldan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meio-campista incansavel e capitao do Seattle Sounders.",
+          "en": "Tireless midfielder and Seattle Sounders captain.",
+          "es": "Mediocampista incansable y capitán del Seattle Sounders."
+        }
+      }
+    },
+    {
+      "name": "Christian Pulisic",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao America, estrela do Milan e maior craque dos EUA.",
+          "en": "Captain America, Milan star and the United States' biggest player.",
+          "es": "Capitán América, estrella del Milan y la mayor figura de EE. UU."
+        }
+      }
+    },
+    {
+      "name": "Timothy Weah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz do Marseille, filho de George Weah.",
+          "en": "Fast winger at Marseille, son of George Weah.",
+          "es": "Extremo veloz del Marseille, hijo de George Weah."
+        }
+      }
+    },
+    {
+      "name": "Brenden Aaronson",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-ponta intenso do Leeds United.",
+          "en": "Energetic attacking midfielder and winger at Leeds United.",
+          "es": "Mediapunta y extremo intenso del Leeds United."
+        }
+      }
+    },
+    {
+      "name": "Gio Reyna",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia criativo com talento de sobra.",
+          "en": "Creative attacking midfielder with talent to spare.",
+          "es": "Mediapunta creativo con talento de sobra."
+        }
+      }
+    },
+    {
+      "name": "Alejandro Zendejas",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta habilidoso destaque do Club America.",
+          "en": "Skilful winger starring for Club America.",
+          "es": "Extremo habilidoso destacado en el Club América."
+        }
+      }
+    },
+    {
+      "name": "Folarin Balogun",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante goleador do Monaco que optou pelos EUA.",
+          "en": "Goalscoring Monaco striker who chose the United States.",
+          "es": "Delantero centro goleador del Mónaco que optó por EE. UU."
+        }
+      }
+    },
+    {
+      "name": "Ricardo Pepi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Artilheiro eficiente no futebol holandes.",
+          "en": "Efficient goalscorer in Dutch football.",
+          "es": "Artillero eficiente en el fútbol neerlandés."
+        }
+      }
+    },
+    {
+      "name": "Haji Wright",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante alto do Coventry City, opcao fisica.",
+          "en": "Tall Coventry City striker, a physical option up front.",
+          "es": "Delantero alto del Coventry City, opción física."
+        }
+      }
+    }
+  ]
+}

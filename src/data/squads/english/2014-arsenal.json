@@ -1,0 +1,363 @@
+{
+  "id": "2014-arsenal",
+  "year": 2014,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "FA Cup 2014",
+    "en": "FA Cup 2014",
+    "es": "FA Cup 2014"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal encerrou um jejum de títulos de nove anos ao vencer a FA Cup de 2014, recuperando-se de uma desvantagem de 2 a 0 nos primeiros oito minutos para bater o Hull City por 3 a 2 na prorrogação.",
+    "en": "Arsenal ended a nine-year trophy drought by winning the 2014 FA Cup, recovering from 2-0 down inside eight minutes to beat Hull City 3-2 after extra time.",
+    "es": "El Arsenal puso fin a una sequía de títulos de nueve años al ganar la FA Cup de 2014, recuperándose de una desventaja de 2-0 en los primeros ocho minutos para vencer al Hull City por 3-2 en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Wojciech Szczesny",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "confident Polish goalkeeper who held the number-one spot all season"
+      }
+    },
+    {
+      "name": "Lukasz Fabianski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Polish goalkeeper who played the FA Cup run before leaving in the summer"
+      }
+    },
+    {
+      "name": "Bacary Sagna",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "reliable France right-back in his final season at the club"
+      }
+    },
+    {
+      "name": "Per Mertesacker",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering Germany centre-back whose calm authority steadied the defence"
+      }
+    },
+    {
+      "name": "Laurent Koscielny",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "quick, aggressive France defender forming an excellent partnership at the back"
+      }
+    },
+    {
+      "name": "Thomas Vermaelen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Belgian defender and captain reduced to a squad role"
+      }
+    },
+    {
+      "name": "Nacho Monreal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable Spanish left-back providing balance down the flank"
+      }
+    },
+    {
+      "name": "Kieran Gibbs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "homegrown left-back competing for the starting role"
+      }
+    },
+    {
+      "name": "Mathieu Flamini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative France midfielder who returned to add bite to the engine room"
+      }
+    },
+    {
+      "name": "Mikel Arteta",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "intelligent Spanish captain dictating play from the base of midfield"
+      }
+    },
+    {
+      "name": "Aaron Ramsey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh midfielder who scored the FA Cup-winning goal in extra time"
+      }
+    },
+    {
+      "name": "Jack Wilshere",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted English midfielder whose creativity shone between injuries"
+      }
+    },
+    {
+      "name": "Santi Cazorla",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "two-footed Spanish playmaker whose free-kick started the comeback in the final"
+      }
+    },
+    {
+      "name": "Mesut Ozil",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant Germany playmaker whose record signing brought elite creativity"
+      }
+    },
+    {
+      "name": "Tomas Rosicky",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic Czech playmaker bringing tempo and craft off the bench"
+      }
+    },
+    {
+      "name": "Theo Walcott",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England winger whose season was ended by a serious knee injury in January"
+      }
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful young English winger offering pace and drive from wide"
+      }
+    },
+    {
+      "name": "Lukas Podolski",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Germany forward with a ferocious left foot used as a rotation option"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "strong France striker leading the line as the focal point of the attack"
+      }
+    },
+    {
+      "name": "Yaya Sanogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French striker providing raw depth in attack"
+      }
+    },
+    {
+      "name": "Serge Gnabry",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young German winger emerging from the academy"
+      }
+    },
+    {
+      "name": "Carl Jenkinson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown right-back providing cover on the flank"
+      }
+    }
+  ]
+}

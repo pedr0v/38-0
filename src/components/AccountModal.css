@@ -1,0 +1,1411 @@
+/* The account drawer: a right drawer on a desktop, a bottom sheet on a phone. OverlaySheet draws
+   the panel; these rules draw the content. The rules start at .account-drawer, the className of
+   the sheet, so they cover the scroll area and the footer. Every color comes from a theme token. */
+
+.account-drawer {
+  /* Light text on the green card, the green buttons and the Discord card, in both themes. */
+  --account-light-text: var(--paper);
+  /* Dark text on the yellow areas and the light chips, in both themes. */
+  --account-dark-text: var(--ink);
+  --account-card-bg: var(--green-dark);
+  --account-rule: rgba(var(--ink-rgb), 0.2);
+  /* Discord blurple, dark enough for the light text. No theme token holds a brand color. */
+  --account-discord-bg: #3b3f8f;
+  --account-accent: var(--green);
+}
+
+:root[data-theme='dark'] .account-drawer {
+  --account-light-text: var(--ink);
+  --account-dark-text: var(--paper);
+  --account-card-bg: color-mix(in srgb, var(--green) 42%, var(--paper-card));
+  --account-accent: var(--green-dark);
+}
+
+.account-drawer .account-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ─── head and body ─── */
+.account-drawer .account-sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  background: var(--paper-card);
+  border-bottom: 3px solid var(--ink);
+}
+
+.account-drawer .account-sheet-head h4 {
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-sheet.is-signed-out .account-sheet-head h4 {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.account-drawer .account-sheet-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.account-drawer .account-sheet-close:hover {
+  background: var(--ink);
+  color: var(--paper-card);
+}
+
+.account-drawer .account-sheet-close:focus-visible,
+.account-drawer .account-player-frames:focus-visible,
+.account-drawer .account-profile-save:focus-visible,
+.account-drawer .account-offer-cta:focus-visible,
+.account-drawer .account-action:focus-visible,
+.account-drawer .account-career:focus-visible,
+.account-drawer .account-send:focus-visible,
+.account-drawer .account-confirm:focus-visible,
+.account-drawer .account-plan-button:focus-visible,
+.account-drawer .account-member-line:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.account-drawer .account-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px 24px 28px;
+}
+
+.account-drawer .account-sheet.is-signed-out .account-sheet-body {
+  gap: 20px;
+  padding-top: 28px;
+}
+
+.account-drawer .account-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ─── player card ─── */
+.account-drawer .account-player {
+  position: relative;
+  margin: 8px 0 0 8px;
+  /* A drop shadow follows the cut of a frame (Maré, Prisma, Brasa); a box shadow does not. */
+  filter: drop-shadow(5px 5px 0 var(--ink));
+}
+
+/* The frame classes come from playerFrameClasses(), the same contract as the room seat. The
+   frame keeps its paint, its cut and its motion. The drawer sets only the ring: a thick border
+   that carries the paint, around the card. The selectors start at .account-player, so they win
+   over the plate rules of index.css. */
+.account-drawer .account-player > .account-player-frame.player-actions-profile-frame {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+
+.account-drawer .account-player > .account-player-frame:not(.has-equipped-frame) {
+  padding: 2px;
+  background: var(--ink);
+}
+
+.account-drawer .account-player > .account-player-frame.has-equipped-frame {
+  border-width: 6px;
+  padding: 0;
+}
+
+/* Relva keeps its turf band along the bottom. */
+.account-drawer .account-player > .account-player-frame.is-patron-frame-relva {
+  border-width: 5px 5px 14px;
+}
+
+/* Maré cuts a wave into the bottom edge. The card stays above the cut. */
+.account-drawer .account-player > .account-player-frame.is-patron-frame-mare {
+  padding-bottom: 12px;
+}
+
+/* A pill does not fit a tall card, so Eclipse keeps its ring with a smaller corner. */
+.account-drawer .account-player > .account-player-frame.is-patron-frame-eclipse,
+.account-drawer .account-player > .account-player-frame.is-patron-frame-eclipse::after {
+  border-radius: 28px;
+}
+
+/* The card sits above the animated layers (::before) of a Patrono frame. It takes the corner of
+   the frame, so a round frame does not show a square card corner. */
+.account-drawer .account-player-card {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 16px 22px;
+  background: var(--account-card-bg);
+  color: var(--account-light-text);
+}
+
+.account-drawer .account-player-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-drawer .account-player-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--account-light-text);
+  color: var(--account-card-bg);
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.account-drawer .account-player-names {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-drawer .account-player-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.account-drawer .account-player-email {
+  overflow: hidden;
+  color: color-mix(in srgb, var(--account-light-text) 78%, var(--account-card-bg));
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-drawer .account-tier-chip {
+  flex: none;
+  padding: 3px 8px;
+  background: var(--yellow);
+  color: var(--account-dark-text);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.account-drawer .account-tier-chip.is-free {
+  background: var(--account-light-text);
+}
+
+.account-drawer .account-player-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--account-light-text) 28%, transparent);
+}
+
+.account-drawer .account-player-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.account-drawer .account-player-stat dt {
+  color: var(--yellow);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-player-stat dd {
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+.account-drawer .account-player-frames {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: var(--account-light-text);
+  color: var(--account-dark-text);
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-drawer .account-player-frame-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* The seals sit outside the frame, so a frame cut cannot clip them. */
+.account-drawer .account-player > .player-actions-frame-medal {
+  position: absolute;
+  top: -13px;
+  left: -13px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--account-light-text);
+  border-radius: 50%;
+  background: var(--account-dark-text);
+  color: var(--account-light-text);
+  font-family: 'Courier Prime', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  transform: none;
+}
+
+.account-drawer .account-player > .player-frame-medal-seal {
+  top: -11px;
+  right: -11px;
+  width: 30px;
+  height: 30px;
+  transform: none;
+}
+
+/* ─── profile: nick and club ─── */
+.account-drawer .account-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-drawer .account-section-title {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.account-drawer .account-field {
+  gap: 6px;
+  margin: 0;
+}
+
+.account-drawer .account-field > span {
+  color: var(--ink);
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.account-drawer .account-field input {
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 17px;
+}
+
+.account-drawer .account-club {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-drawer .link-btn.account-club-remove {
+  align-self: flex-start;
+  min-height: 32px;
+  font-size: 13px;
+}
+
+.account-drawer .account-profile-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-drawer .account-nick-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.account-drawer .account-nick-note[data-tone='error'] {
+  color: var(--red);
+}
+
+.account-drawer .account-profile-save {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper-card);
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-drawer .account-profile-save:disabled,
+.account-drawer .account-send:disabled,
+.account-drawer .account-confirm:disabled,
+.account-drawer .account-plan-button:disabled,
+.account-drawer .account-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ─── membership: paid plan ─── */
+.account-drawer .account-plan {
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.account-drawer .account-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--account-dark-text);
+}
+
+.account-drawer .account-plan-head h5 {
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-plan-state {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The date phrase that closes the state ("renova em 12 dez") never splits: a long label wraps before it.
+   A canceled plan's phrase comes in two pieces, "Cancelada —" and "membro até 12 dez", and may break between them. */
+.account-drawer .account-plan-date {
+  white-space: nowrap;
+}
+
+.account-drawer .account-plan-perks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+}
+
+.account-drawer .account-plan-perks li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--account-rule);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.account-drawer .account-plan-perks li::before {
+  content: '✓';
+  flex: none;
+  color: var(--account-accent);
+  font-weight: 700;
+}
+
+/* The Patrono extras are long lines. They take the full width under the member perks. */
+.account-drawer .account-plan-perks li.is-patron {
+  grid-column: 1 / -1;
+}
+
+.account-drawer .account-plan-perks li.is-patron::before {
+  content: '✦';
+}
+
+.account-drawer .account-plan-detail {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--account-rule);
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.account-drawer .account-plan-renewal,
+.account-drawer .account-plan-patron {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--account-rule);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.account-drawer .account-plan-patron {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.account-drawer .account-plan-patron-copy {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 3px;
+  min-width: 0;
+}
+
+.account-drawer .account-plan-patron-copy strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-plan-patron-copy small {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* "Presente do mês": the Patrono's monthly gift, under the perk list. The fields are the gift form's. */
+.account-drawer .patron-gift {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--account-rule);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.account-drawer .patron-gift-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.account-drawer .patron-gift-lead,
+.account-drawer .patron-gift-next {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.account-drawer .gift-form.patron-gift-form {
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.account-drawer .account-plan-button {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: var(--green);
+  color: var(--account-light-text);
+  font-family: 'Anton', sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-drawer .account-plan-note {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--account-rule);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.account-drawer .account-plan-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 14px;
+  padding: 2px 16px;
+  font-size: 14px;
+}
+
+.account-drawer .account-plan-thanks {
+  padding: 10px 0;
+  color: var(--ink-soft);
+}
+
+.account-drawer .account-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.account-drawer .link-btn.account-plan-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--account-accent);
+  font-weight: 700;
+}
+
+/* ─── membership: free offer ─── */
+.account-drawer .account-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  color: var(--account-dark-text);
+}
+
+.account-drawer .account-offer-kicker {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-offer-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-offer-cta {
+  min-height: 50px;
+  padding: 10px 16px;
+  border: 0;
+  background: var(--account-dark-text);
+  color: var(--account-light-text);
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-drawer .account-offer-line {
+  font-size: 13px;
+  text-align: center;
+}
+
+.account-drawer .account-offer-cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.account-drawer .account-offer .account-terms.account-offer-terms {
+  margin: 0;
+  color: var(--account-dark-text);
+  font-size: 12px;
+}
+
+.account-drawer .account-offer .account-plan-note {
+  padding: 0;
+  border: 0;
+  color: var(--account-dark-text);
+}
+
+.account-drawer .account-offer .subscription-disclosure {
+  color: var(--account-dark-text);
+}
+
+.account-drawer .account-offer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 16px;
+}
+
+.account-drawer .account-offer .link-btn,
+.account-drawer .account-offer .link-btn.account-plan-link {
+  color: var(--account-dark-text);
+}
+
+/* ─── the career statistics row: a Patrono screen, locked (PATRONO badge) for everyone else ─── */
+.account-drawer .account-career {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-drawer .account-career:hover {
+  background: var(--paper);
+}
+
+.account-drawer .account-career-copy {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 4px;
+  min-width: 0;
+}
+
+.account-drawer .account-career-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.account-drawer .account-career-sub {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.account-drawer .account-career .account-career-badge {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+.account-drawer .account-career-arrow {
+  flex: 0 0 auto;
+  font-size: 18px;
+}
+
+/* ─── actions: gift and Discord ─── */
+.account-drawer .account-actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+}
+
+.account-drawer .account-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-drawer .account-action:hover,
+.account-drawer .account-action[aria-expanded='true'] {
+  background: var(--paper);
+}
+
+.account-drawer .account-action[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.account-drawer .account-action-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-action-sub {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.account-drawer .account-action.account-action-discord,
+.account-drawer .account-action.account-action-discord:hover {
+  background: var(--account-discord-bg);
+  color: var(--account-light-text);
+}
+
+.account-drawer .account-action.account-action-discord:not(.is-static):hover {
+  filter: brightness(1.12);
+}
+
+.account-drawer .account-action-discord .account-action-sub {
+  color: color-mix(in srgb, var(--account-light-text) 84%, var(--account-discord-bg));
+}
+
+.account-drawer .account-action.is-static {
+  cursor: default;
+}
+
+.account-drawer .gift-form {
+  max-width: none;
+  margin: 0;
+  padding: 14px;
+}
+
+/* ─── footer ─── */
+.account-drawer .account-sheet-foot {
+  padding: 4px 24px calc(4px + var(--safe-bottom));
+  border-top: 2px solid var(--ink);
+  background: var(--paper-card);
+}
+
+.account-drawer .account-sheet-foot.has-member-line {
+  padding: 0;
+  border-top: 0;
+}
+
+.account-drawer .account-sheet-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-drawer .link-btn.account-foot-signout,
+.account-drawer .link-btn.account-foot-delete {
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.account-drawer .link-btn.account-foot-signout {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.account-drawer .link-btn.account-foot-delete {
+  color: var(--red);
+}
+
+.account-drawer .link-btn.account-foot-signout:hover,
+.account-drawer .link-btn.account-foot-delete:hover {
+  text-decoration: underline;
+}
+
+.account-drawer .account-msg {
+  margin: 10px 0 2px;
+  color: var(--red);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.account-drawer .account-msg[data-tone='info'] {
+  color: var(--account-accent);
+}
+
+.account-drawer .account-member-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 24px calc(14px + var(--safe-bottom));
+  border: 0;
+  border-top: 3px solid var(--ink);
+  background: var(--yellow);
+  color: var(--account-dark-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-drawer .account-member-line-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.account-drawer .account-member-line-copy strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-member-line-copy small {
+  font-size: 13px;
+}
+
+.account-drawer .account-member-line-arrow {
+  flex: none;
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+}
+
+/* ─── signed out: sign in and code ─── */
+.account-drawer .account-renew.account-checkout-summary {
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--account-dark-text);
+  font-size: 14px;
+}
+
+.account-drawer .account-signin-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* The purchase step: the plan and its price, then what the sign-in leads to. */
+.account-drawer .account-signin-hero.is-checkout .account-checkout-summary span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.account-drawer .account-signin-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 48px;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.account-drawer .account-signin-title span {
+  color: var(--account-accent);
+}
+
+.account-drawer .account-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.account-drawer .account-referral-entry {
+  display: grid;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+}
+
+.account-drawer .account-referral-entry label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.account-drawer .account-referral-entry input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.account-drawer .account-referral-entry input:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.account-drawer .account-referral-entry small {
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+/* The influencer code waits behind this link, under the sign-in buttons. */
+.account-drawer .link-btn.account-referral-toggle {
+  align-self: flex-start;
+  min-height: 44px;
+  margin: -6px 0;
+  font-size: 14px;
+}
+
+.account-drawer .account-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.account-drawer .btn.account-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 10px;
+  border-width: 3px;
+  box-shadow: none;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.account-drawer .account-or {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.account-drawer .account-or::before,
+.account-drawer .account-or::after {
+  height: 1px;
+  background: rgba(var(--ink-rgb), 0.3);
+}
+
+.account-drawer .account-email {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-drawer .account-email-row {
+  display: flex;
+  height: 56px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.account-drawer .account-email-row:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent);
+}
+
+.account-drawer .account-email-field {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.account-drawer .account-email-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+.account-drawer .account-email-field input::placeholder {
+  color: rgba(var(--ink-rgb), 0.45);
+}
+
+.account-drawer .account-send {
+  flex: none;
+  padding: 0 16px;
+  border: 0;
+  border-left: 3px solid var(--ink);
+  background: var(--green);
+  color: var(--account-light-text);
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-drawer .account-captcha,
+.account-drawer .account-captcha-notice {
+  margin: 0;
+}
+
+/* The widget is an inline frame of 65 px: without this its line adds 5 px under it. */
+.account-drawer .account-captcha {
+  line-height: 0;
+}
+
+.account-drawer .account-email-hint {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.account-drawer .account-email .account-msg,
+.account-drawer .account-code-step .account-msg {
+  margin: 0;
+}
+
+.account-drawer .account-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  counter-reset: account-reason;
+  list-style: none;
+}
+
+.account-drawer .account-reasons li {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+  counter-increment: account-reason;
+}
+
+.account-drawer .account-reasons li::before {
+  content: counter(account-reason, decimal-leading-zero);
+  flex: none;
+  color: var(--red);
+  font-family: 'Anton', sans-serif;
+}
+
+.account-drawer .account-terms.account-auth-terms {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  text-align: left;
+}
+
+.account-drawer .account-code-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-drawer .account-code-step .account-field input.account-code {
+  height: 56px;
+  border-width: 3px;
+}
+
+.account-drawer .account-confirm {
+  min-height: 52px;
+  border: 3px solid var(--ink);
+  background: var(--green);
+  color: var(--account-light-text);
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-drawer .link-btn.account-back {
+  align-self: flex-start;
+  min-height: 44px;
+  margin: 0;
+}
+
+/* The legal document covers the whole panel, the footer included. */
+.account-drawer .account-legal-panel {
+  z-index: 4;
+}
+
+/* ─── phone: the bottom sheet ─── */
+@media (max-width: 640px) {
+  .account-drawer .account-sheet-head {
+    padding: 4px 16px 10px;
+    border-bottom-width: 2px;
+  }
+
+  .account-drawer .account-sheet-head h4 {
+    font-size: 24px;
+  }
+
+  .account-drawer .account-sheet-close {
+    border-color: transparent;
+  }
+
+  .account-drawer .account-sheet-body {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  /* The sign-in is tight on a phone: both buttons, the e-mail field, "Enviar código" and the
+     anti-robot check fit the first screen at 360 × 640. */
+  .account-drawer .account-sheet.is-signed-out .account-sheet-body {
+    gap: 12px;
+    padding: 10px 18px 18px;
+  }
+
+  .account-drawer .account-player {
+    margin: 6px 0 0 6px;
+    filter: drop-shadow(4px 4px 0 var(--ink));
+  }
+
+  .account-drawer .account-player > .account-player-frame.has-equipped-frame {
+    border-width: 5px;
+  }
+
+  .account-drawer .account-player > .account-player-frame.is-patron-frame-relva {
+    border-width: 4px 4px 12px;
+  }
+
+  .account-drawer .account-player-card {
+    gap: 10px;
+    padding: 14px 14px 12px 16px;
+  }
+
+  .account-drawer .account-player-id {
+    gap: 10px;
+  }
+
+  .account-drawer .account-player-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .account-drawer .account-player-name {
+    font-size: 24px;
+  }
+
+  .account-drawer .account-player-email {
+    font-size: 10px;
+  }
+
+  .account-drawer .account-player-stat dd {
+    font-size: 16px;
+  }
+
+  .account-drawer .account-player-frames {
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .account-drawer .account-player > .player-actions-frame-medal {
+    top: -10px;
+    left: -10px;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .account-drawer .account-profile-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .account-drawer .account-section-title {
+    display: none;
+  }
+
+  .account-drawer .account-field > span {
+    font-size: 13px;
+  }
+
+  .account-drawer .account-field input {
+    font-size: 16px;
+  }
+
+  .account-drawer .account-profile-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .account-drawer .account-profile-save {
+    min-height: 48px;
+  }
+
+  .account-drawer .account-plan {
+    border-width: 2px;
+  }
+
+  .account-drawer .account-plan-head {
+    padding: 10px 12px;
+  }
+
+  .account-drawer .account-plan-head h5 {
+    font-size: 17px;
+  }
+
+  .account-drawer .account-plan-perks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-drawer .account-plan-perks li {
+    padding: 7px 12px;
+  }
+
+  .account-drawer .account-plan-renewal,
+  .account-drawer .account-plan-patron,
+  .account-drawer .account-plan-note {
+    padding: 10px 12px;
+  }
+
+  .account-drawer .account-plan-foot {
+    padding: 0 12px;
+  }
+
+  .account-drawer .account-plan-thanks {
+    display: none;
+  }
+
+  .account-drawer .account-offer {
+    padding: 14px;
+  }
+
+  .account-drawer .account-offer-title {
+    font-size: 22px;
+  }
+
+  .account-drawer .account-offer-cta {
+    min-height: 54px;
+    font-size: 18px;
+  }
+
+  .account-drawer .account-actions {
+    gap: 10px;
+  }
+
+  .account-drawer .account-action {
+    align-items: center;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .account-drawer .account-action-title {
+    font-size: 15px;
+  }
+
+  .account-drawer .account-career-title {
+    font-size: 17px;
+  }
+
+  .account-drawer .account-career-sub {
+    font-size: 12px;
+  }
+
+  .account-drawer .account-action-sub {
+    font-size: 12px;
+  }
+
+  .account-drawer .account-sheet-foot {
+    padding: 2px 16px calc(2px + var(--safe-bottom));
+  }
+
+  .account-drawer .account-member-line {
+    padding: 12px 18px calc(12px + var(--safe-bottom));
+  }
+
+  .account-drawer .account-member-line-copy strong {
+    font-size: 16px;
+  }
+
+  .account-drawer .account-signin-title {
+    font-size: 36px;
+  }
+
+  .account-drawer .account-signin-hero {
+    gap: 8px;
+  }
+
+  /* One line at 360 px in the three languages ("Falta 1 paso para suscribirte." is the longest). */
+  .account-drawer .account-signin-hero.is-checkout .account-signin-title {
+    font-size: min(32px, 6.9vw);
+  }
+
+  .account-drawer .account-lead {
+    font-size: 15px;
+  }
+
+  .account-drawer .account-socials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-drawer .btn.account-social {
+    height: 50px;
+    font-size: 17px;
+  }
+
+  .account-drawer .account-or {
+    font-size: 11px;
+  }
+
+  /* The e-mail field and "Enviar código" share one row on a phone too, as on a computer. Stacked,
+     they left the anti-robot check under the fold of a 360 × 640 phone whose browser bar shows. */
+  .account-drawer .account-email-row {
+    height: 50px;
+  }
+
+  .account-drawer .account-email-field input {
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
+  .account-drawer .account-send {
+    padding: 0 12px;
+  }
+
+  .account-drawer .account-reasons li {
+    font-size: 14px;
+  }
+
+  .account-drawer .account-terms.account-auth-terms {
+    font-size: 11px;
+    text-align: center;
+  }
+}
+
+.account-drawer .account-player-stat.is-series[data-series] dd { display: inline-block; padding: 5px 9px; background: var(--series-fill); color: #221c13; border: 2px solid #221c13; }

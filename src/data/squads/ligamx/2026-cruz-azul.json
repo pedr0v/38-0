@@ -1,0 +1,226 @@
+{
+  "id": "2026-cruz-azul",
+  "year": 2026,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Liga MX Clausura 2026",
+    "en": "Liga MX Clausura 2026",
+    "es": "Liga MX Clausura 2026"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Nicolás Larcamón foi demitido em 22 de abril de 2026, depois de nove jogos sem vencer, e o interino Joel Huiqui assumiu um time que terminou o Clausura 2026 em terceiro, com 33 pontos. O Cruz Azul eliminou Atlas e Guadalajara, empatou a ida da final com o Pumas UNAM em 0 a 0 e venceu a volta por 2 a 1 no Estádio Olímpico Universitário, com gol de Carlos Rotondi aos 95 minutos. Foi o décimo título de liga do clube.",
+    "en": "Nicolás Larcamón was dismissed on 22 April 2026 after nine matches without a win, and interim coach Joel Huiqui took over a side that finished third in the Clausura 2026 with 33 points. Cruz Azul knocked out Atlas and Guadalajara, drew the first leg of the final 0-0 with Pumas UNAM and won the return 2-1 at the Estadio Olímpico Universitario with a Carlos Rotondi goal in the 95th minute. It was the club's tenth league title.",
+    "es": "Nicolás Larcamón fue destituido el 22 de abril de 2026, tras nueve partidos sin ganar, y el interino Joel Huiqui tomó a un equipo que terminó tercero en el Clausura 2026 con 33 puntos. Cruz Azul eliminó a Atlas y a Guadalajara, empató 0 a 0 la ida de la final con Pumas UNAM y ganó la vuelta 2 a 1 en el Estadio Olímpico Universitario, con gol de Carlos Rotondi al minuto 95. Fue el décimo título de liga del club."
+  },
+  "players": [
+    {
+      "name": "Andrés Gudiño",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Mier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Omar Campos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Willer Ditta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Orozco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Rodarte",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Piovi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Érik Lira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Agustín Palavecino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andrés Montaño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeremy Márquez",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Amaury García",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luka Romero",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Paradela",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Rotondi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Ibáñez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Ebere",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Fernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bryan Gamboa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

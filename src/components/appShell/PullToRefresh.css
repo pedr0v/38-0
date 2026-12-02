@@ -1,0 +1,75 @@
+/* The chip of the pull to refresh (mobile rework, phase 5), PullToRefresh.tsx. Drawn only in the
+   app shell of a phone. It sits under the app header (`--shell-top`) and moves by transform and
+   opacity only: no layout, no blur. */
+
+.app.app-shell-on .app-ptr {
+  position: fixed;
+  top: var(--shell-top);
+  left: 0;
+  right: 0;
+  z-index: 59;
+  display: flex;
+  justify-content: center;
+  height: 0;
+  pointer-events: none;
+}
+
+.app.app-shell-on .app-ptr-chip {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  /* At rest the chip waits above the top of the page, under the header. */
+  margin-top: -44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  opacity: 0;
+  will-change: transform, opacity;
+  /* Back to its place when the pull ends: the spring. */
+  transition: transform 260ms var(--shell-ease), opacity 200ms ease-out;
+}
+
+/* While the finger is on the page the chip follows it. */
+.app.app-shell-on .app-ptr.is-pulling .app-ptr-chip,
+.app.app-shell-on .app-ptr.is-armed .app-ptr-chip {
+  transition: none;
+}
+
+.app.app-shell-on .app-ptr-arrow {
+  display: block;
+  transition: transform 120ms linear;
+}
+
+.app.app-shell-on .app-ptr.is-armed .app-ptr-chip {
+  background: var(--paper);
+}
+
+.app.app-shell-on .app-ptr-spinner {
+  display: block;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--ink);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: app-ptr-spin 700ms linear infinite;
+}
+
+@keyframes app-ptr-spin { to { transform: rotate(360deg); } }
+
+/* The dark paper: the shadow under the chip would be a light line, so it goes. */
+:root[data-theme='dark'] .app.app-shell-on .app-ptr-chip {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Less motion: no spring and no spinning (the ring stands still); the arrow flips when the pull is
+   armed (pullArrowTurn). */
+@media (prefers-reduced-motion: reduce) {
+  .app.app-shell-on .app-ptr-chip,
+  .app.app-shell-on .app-ptr-arrow { transition: none; }
+  .app.app-shell-on .app-ptr-spinner { animation: none; }
+}

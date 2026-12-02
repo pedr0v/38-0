@@ -1,0 +1,348 @@
+{
+  "id": "1975-derby",
+  "year": 1975,
+  "club": "Derby County",
+  "shortName": "DER",
+  "title": {
+    "pt": "First Division 1975",
+    "en": "First Division 1975",
+    "es": "First Division 1975"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1B1B1B"
+  },
+  "curiosity": {
+    "pt": "Dave Mackay deu ao Derby um segundo título de liga em 1974-75, provando que os céticos estavam errados após assumir o lugar do departado Brian Clough.",
+    "en": "Dave Mackay won Derby a second league title in 1974-75, proving the doubters wrong after taking over from the departed Brian Clough.",
+    "es": "Dave Mackay dio al Derby un segundo título de liga en 1974-75, demostrando que los escépticos estaban equivocados tras tomar el lugar del partido Brian Clough."
+  },
+  "players": [
+    {
+      "name": "Colin Boulton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present goalkeeper who again played every league game of the title run"
+      }
+    },
+    {
+      "name": "Colin Macken",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve goalkeeper in the championship squad"
+      }
+    },
+    {
+      "name": "Rod Thomas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international right-back, quick and dependable"
+      }
+    },
+    {
+      "name": "David Nish",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant, attacking England left-back and a record signing"
+      }
+    },
+    {
+      "name": "Roy McFarland",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-half and the cornerstone of the defence"
+      }
+    },
+    {
+      "name": "Colin Todd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "cool, quick England defender and PFA Player of the Year in 1975"
+      }
+    },
+    {
+      "name": "Peter Daniel",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender who deputised when McFarland was injured"
+      }
+    },
+    {
+      "name": "Steve Powell",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young player covering defence and midfield"
+      }
+    },
+    {
+      "name": "Archie Gemmill",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dynamic Scottish midfield dynamo and the side's tireless engine"
+      }
+    },
+    {
+      "name": "Bruce Rioch",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "powerful Scottish midfielder with a ferocious shot, top scorer in 1975"
+      }
+    },
+    {
+      "name": "Henry Newton",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working midfielder providing balance and bite"
+      }
+    },
+    {
+      "name": "Alan Hinton",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Gladys', a left-winger with a wicked cross and fearsome shot"
+      }
+    },
+    {
+      "name": "Charlie George",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "charismatic forward signed from Arsenal who lit up the title run"
+      }
+    },
+    {
+      "name": "Kevin Hector",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'The King', prolific forward and Derby's record goalscorer"
+      }
+    },
+    {
+      "name": "Francis Lee",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced England striker signed from Manchester City for the title push"
+      }
+    },
+    {
+      "name": "Roger Davies",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall, aerially dominant centre-forward and useful goal threat"
+      }
+    },
+    {
+      "name": "Jeff Bourne",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve striker offering attacking depth"
+      }
+    },
+    {
+      "name": "Tony Macken",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad defender providing cover"
+      }
+    },
+    {
+      "name": "Steve James",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve central defender on the books"
+      }
+    },
+    {
+      "name": "John Sims",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder in the championship squad"
+      }
+    },
+    {
+      "name": "Vic Halom",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced reserve forward providing depth up front"
+      }
+    }
+  ]
+}

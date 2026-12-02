@@ -1,0 +1,365 @@
+{
+  "id": "2025-crystal-palace",
+  "year": 2025,
+  "club": "Crystal Palace",
+  "shortName": "CRY",
+  "title": {
+    "pt": "FA Cup 2025",
+    "en": "FA Cup 2025",
+    "es": "FA Cup 2025"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#1B458F",
+    "secondary": "#C4122E"
+  },
+  "curiosity": {
+    "pt": "O Crystal Palace conquistou o primeiro grande título de sua história ao bater o Manchester City por 1 a 0 na final da FA Cup, em Wembley, em 17 de maio de 2025. Eberechi Eze completou de primeira um cruzamento de Daniel Muñoz aos 16 minutos e Dean Henderson defendeu o pênalti de Omar Marmoush. O time de Oliver Glasner havia feito 3 a 0 no Fulham e no Aston Villa no caminho e ainda fechou a liga com 53 pontos, recorde do clube na Premier League.",
+    "en": "Crystal Palace won the first major trophy in their history by beating Manchester City 1-0 in the FA Cup final at Wembley on 17 May 2025. Eberechi Eze volleyed in a Daniel Muñoz cross in the 16th minute and Dean Henderson saved Omar Marmoush's penalty. Oliver Glasner's team had beaten Fulham and Aston Villa 3-0 on the way and also finished the league season on 53 points, a club record in the Premier League.",
+    "es": "El Crystal Palace ganó el primer gran título de su historia al vencer 1 a 0 al Manchester City en la final de la FA Cup, en Wembley, el 17 de mayo de 2025. Eberechi Eze empalmó de volea un centro de Daniel Muñoz a los 16 minutos y Dean Henderson le atajó un penal a Omar Marmoush. El equipo de Oliver Glasner había goleado 3 a 0 al Fulham y al Aston Villa en el camino y además cerró la liga con 53 puntos, récord del club en la Premier League."
+  },
+  "players": [
+    {
+      "name": "Dean Henderson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saved Omar Marmoush's penalty in the FA Cup final, one of his 44 appearances"
+      }
+    },
+    {
+      "name": "Matt Turner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "On loan from Nottingham Forest: four appearances"
+      }
+    },
+    {
+      "name": "Daniel Muñoz",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Crossed for Eze's winner in the FA Cup final and scored six goals in 46 appearances"
+      }
+    },
+    {
+      "name": "Nathaniel Clyne",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "19 appearances, on the bench for the FA Cup final"
+      }
+    },
+    {
+      "name": "Joel Ward",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Last survivor of the 2016 final, lifted the FA Cup with Guéhi before leaving after 13 years"
+      }
+    },
+    {
+      "name": "Marc Guéhi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Club captain who lifted the FA Cup at Wembley: 44 appearances and three goals"
+      }
+    },
+    {
+      "name": "Maxence Lacroix",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Wolfsburg for £18 million, started 43 matches, the final included"
+      }
+    },
+    {
+      "name": "Chris Richards",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "His clearance started the move for the FA Cup final goal, one of his 32 appearances"
+      }
+    },
+    {
+      "name": "Tyrick Mitchell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "45 appearances, all of them as a starter"
+      }
+    },
+    {
+      "name": "Ben Chilwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "On loan from Chelsea from February: 11 appearances and one goal"
+      }
+    },
+    {
+      "name": "Jefferson Lerma",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "42 appearances, replaced the injured Guéhi in the FA Cup final"
+      }
+    },
+    {
+      "name": "Will Hughes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "41 appearances, came on late in the FA Cup final"
+      }
+    },
+    {
+      "name": "Adam Wharton",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Started the FA Cup final in midfield, one of his 27 appearances"
+      }
+    },
+    {
+      "name": "Cheick Doucouré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "14 appearances, five as a starter"
+      }
+    },
+    {
+      "name": "Daichi Kamada",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed on a free transfer from Lazio, played the one-two with Mateta before the FA Cup final goal"
+      }
+    },
+    {
+      "name": "Justin Devenny",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scored at Doncaster Rovers in the FA Cup fourth round, 28 appearances"
+      }
+    },
+    {
+      "name": "Eberechi Eze",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scored the FA Cup final winner, and in the quarter-final and the semi-final: 14 goals in all"
+      }
+    },
+    {
+      "name": "Matheus França",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Seven appearances, all from the bench, and one goal"
+      }
+    },
+    {
+      "name": "Ismaila Sarr",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Marseille: 12 goals, two of them in the 3-0 semi-final win over Aston Villa"
+      }
+    },
+    {
+      "name": "Romain Esse",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Millwall in January: nine appearances and one goal"
+      }
+    },
+    {
+      "name": "Jean-Philippe Mateta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Top scorer with 17 goals, 14 of them in the league"
+      }
+    },
+    {
+      "name": "Eddie Nketiah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Arsenal for £25 million, scored in the FA Cup fifth round and quarter-final"
+      }
+    }
+  ]
+}

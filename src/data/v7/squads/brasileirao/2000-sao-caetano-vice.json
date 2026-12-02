@@ -1,0 +1,330 @@
+{
+  "id": "2000-sao-caetano-vice",
+  "year": 2000,
+  "club": "São Caetano",
+  "shortName": "SCA",
+  "title": {
+    "pt": "Vice do Brasileirão 2000",
+    "en": "Brasileirão 2000 runners-up",
+    "es": "Subcampeón del Brasileirão 2000"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0066B3",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Azulão de Jair Picerni saiu do módulo dos pequenos, eliminou gigantes na Copa João Havelange e só caiu diante do Vasco numa final remarcada após o desabamento da grade de São Januário.",
+    "en": "Jair Picerni's Azulão came out of the small clubs' module, knocked out giants in the Copa João Havelange and only fell to Vasco in a final rescheduled after the railing at São Januário collapsed.",
+    "es": "El Azulão de Jair Picerni salió del módulo de los pequeños, eliminó a gigantes en la Copa João Havelange y solo cayó ante Vasco en una final reprogramada tras el derrumbe de la valla de São Januário."
+  },
+  "players": [
+    {
+      "name": "Sílvio Luiz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Gigante de 1,98m que renasceu no Azulão e virou muralha da campanha histórica"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva de confiança de Sílvio Luiz na arrancada de 2000"
+      }
+    },
+    {
+      "name": "Japinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala direito do time-base que encantou o Brasil"
+      }
+    },
+    {
+      "name": "Mancini",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Revezava na lateral direita do Azulão de Picerni"
+      }
+    },
+    {
+      "name": "Russo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Opção das laterais no elenco da campanha histórica"
+      }
+    },
+    {
+      "name": "Daniel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro firme nas duas finais contra o Vasco de Romário"
+      }
+    },
+    {
+      "name": "Dininho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Líder da defesa que eliminou Fluminense, Palmeiras e Grêmio"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Raça e liderança na zaga, eterno símbolo trágico do Azulão"
+      }
+    },
+    {
+      "name": "César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Fez o gol do empate na ida da final contra o Vasco"
+      }
+    },
+    {
+      "name": "Claudecir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante de chegada do meio-campo operário de Picerni"
+      }
+    },
+    {
+      "name": "Simão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Marcador que revezava com Claudecir na cabeça de área"
+      }
+    },
+    {
+      "name": "Iriney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem volante que depois faria carreira no futebol espanhol"
+      }
+    },
+    {
+      "name": "Adãozinho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Maestro operário do Azulão na campanha que parou o Brasil"
+      }
+    },
+    {
+      "name": "Aílton",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia de infiltração do time-base vice-campeão"
+      }
+    },
+    {
+      "name": "Esquerdinha",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Canhota mágica que abasteceu Adhemar na Copa João Havelange"
+      }
+    },
+    {
+      "name": "Anaílson",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Saía do banco para decidir, símbolo da entrega do Azulão"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Parceiro de ataque de Adhemar, titular nas finais contra o Vasco"
+      }
+    },
+    {
+      "name": "Magrão",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante do rodízio que cresceria no time em 2001"
+      }
+    },
+    {
+      "name": "Adhemar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "não convocado",
+        "legado": "22 gols na Copa João Havelange, o matador da campanha que encantou o Brasil"
+      }
+    },
+    {
+      "name": "Somália",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva imediato de Adhemar no ataque azul"
+      }
+    }
+  ]
+}

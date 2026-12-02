@@ -1,0 +1,397 @@
+{
+  "id": "copaamerica-1983-uruguay",
+  "year": 1983,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 1983",
+    "en": "1983 Copa América champions",
+    "es": "Campeón de la Copa América de 1983"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1983.",
+    "en": "This team won the 1983 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1983."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Rodolfo Rodríguez",
+      "no": "1",
+      "club": "Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Olivera",
+      "no": "2",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelson Gutiérrez",
+      "no": "3",
+      "club": "Peñarol",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Néstor Mario Montelongo",
+      "no": "4",
+      "club": "Peñarol",
+      "pos": [
+        "LD",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelson Agresta",
+      "no": "5",
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Washington González",
+      "no": "6",
+      "club": "Nacional",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Alberto Acosta",
+      "no": "7",
+      "club": "Wanderers",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Walter Barrios",
+      "no": "8",
+      "club": "Wanderers",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Venancio Ramos",
+      "no": "9",
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arsenio Luzardo",
+      "no": "10",
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wilmar Cabrera",
+      "no": "11",
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Luis Sosa",
+      "no": "12",
+      "club": "Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Acevedo",
+      "no": "13",
+      "club": "Defensor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Víctor Diogo",
+      "no": "14",
+      "club": "Peñarol",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Saralegui",
+      "no": "15",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Aguilera",
+      "no": "16",
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Esnal",
+      "no": "17",
+      "club": "Wanderers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Bossio",
+      "no": "18",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Víctor Rabuñal",
+      "no": "19",
+      "club": "Bella Vista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Vásquez",
+      "no": "20",
+      "club": "Bella Vista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Alzamendi",
+      "no": "21",
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustavo Fernández",
+      "no": "22",
+      "club": "Peñarol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfredo de los Santos",
+      "no": "23",
+      "club": "Defensor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enzo Francéscoli",
+      "no": "24",
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Santelli",
+      "no": "25",
+      "club": "Defensor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Acuña",
+      "no": "26",
+      "club": "Defensor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Muhlethaler",
+      "no": "27",
+      "club": "Rampla Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eliseo Rivero",
+      "no": "28",
+      "club": "Danubio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Villazán",
+      "no": "29",
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Ferrari",
+      "no": "30",
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Morena",
+      "no": "31",
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

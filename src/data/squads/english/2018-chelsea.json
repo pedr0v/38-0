@@ -1,0 +1,362 @@
+{
+  "id": "2018-chelsea",
+  "year": 2018,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "FA Cup 2018",
+    "en": "FA Cup 2018",
+    "es": "FA Cup 2018"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O último ato de Antonio Conte no Chelsea foi um título da FA Cup, com um pênalti de Eden Hazard batendo o Manchester United por 1 a 0 em Wembley.",
+    "en": "Antonio Conte's final act at Chelsea was an FA Cup triumph, an Eden Hazard penalty beating Manchester United 1-0 at Wembley.",
+    "es": "El último acto de Antonio Conte en el Chelsea fue un título de la FA Cup, con un penalti de Eden Hazard venciendo al Manchester United por 1-0 en Wembley."
+  },
+  "players": [
+    {
+      "name": "Thibaut Courtois",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Towering Belgian who kept a clean sheet in the FA Cup final"
+      }
+    },
+    {
+      "name": "Willy Caballero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Argentine cup keeper providing backup"
+      }
+    },
+    {
+      "name": "Cesar Azpilicueta",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless Spaniard excelling on the right of the back three"
+      }
+    },
+    {
+      "name": "Antonio Rudiger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful German defender who anchored the centre"
+      }
+    },
+    {
+      "name": "Gary Cahill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Captain who lifted the FA Cup in his last great season"
+      }
+    },
+    {
+      "name": "Andreas Christensen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed young Dane who emerged as a ball-playing centre-half"
+      }
+    },
+    {
+      "name": "Marcos Alonso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Attacking left wing-back whose goals and set-pieces were a weapon"
+      }
+    },
+    {
+      "name": "Victor Moses",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Nigerian reborn as a marauding right wing-back"
+      }
+    },
+    {
+      "name": "Davide Zappacosta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian wing-back signed to add depth on the right"
+      }
+    },
+    {
+      "name": "N'Golo Kante",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World Cup winner whose tireless ball-winning remained world-class"
+      }
+    },
+    {
+      "name": "Cesc Fabregas",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Master passer pulling the strings from deep"
+      }
+    },
+    {
+      "name": "Tiemoue Bakayoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful Frenchman whose debut season flickered inconsistently"
+      }
+    },
+    {
+      "name": "Danny Drinkwater",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Title-winning midfielder who found minutes hard to come by"
+      }
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Mesmeric Belgian who won the FA Cup final with a coolly taken penalty"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sharp Spaniard whose movement and finishing stretched defences"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tricky Brazilian providing flair and goals from wide"
+      }
+    },
+    {
+      "name": "Alvaro Morata",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish striker whose bright start faded amid injury and form"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "French target man signed in January who held up play superbly"
+      }
+    },
+    {
+      "name": "Michy Batshuayi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Belgian forward whose goals off the bench earned points before a loan"
+      }
+    },
+    {
+      "name": "Emerson Palmieri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian-Brazilian left-back signed in January for depth"
+      }
+    },
+    {
+      "name": "Ross Barkley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "England playmaker recovering from injury after a January move"
+      }
+    },
+    {
+      "name": "Ethan Ampadu",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile teenager handed early experience in cup ties"
+      }
+    }
+  ]
+}

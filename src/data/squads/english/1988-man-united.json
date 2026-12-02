@@ -1,0 +1,363 @@
+{
+  "id": "1988-man-united",
+  "year": 1988,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Vice da First Division 1988",
+    "en": "First Division 1988 runners-up",
+    "es": "Subcampeón de la First Division 1988"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "A segunda temporada de Alex Ferguson trouxe um forte vice-campeonato atrás do Liverpool, com Brian McClair se tornando o primeiro jogador do United a marcar 20 gols na liga desde George Best.",
+    "en": "Alex Ferguson's second season brought a strong runners-up finish behind Liverpool, with Brian McClair becoming United's first 20-goal league man since George Best.",
+    "es": "La segunda temporada de Alex Ferguson trajo un fuerte subcampeonato por detrás del Liverpool, con Brian McClair convirtiéndose en el primer jugador del United en marcar 20 goles en la liga desde George Best."
+  },
+  "players": [
+    {
+      "name": "Chris Turner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable keeper who shared duties through the campaign"
+      }
+    },
+    {
+      "name": "Gary Walsh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young keeper competing for the gloves"
+      }
+    },
+    {
+      "name": "Viv Anderson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced, attacking England right-back"
+      }
+    },
+    {
+      "name": "Mike Duxbury",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile, dependable defender covering several roles"
+      }
+    },
+    {
+      "name": "Steve Bruce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Commanding, brave centre-half signed to organise the defence"
+      }
+    },
+    {
+      "name": "Kevin Moran",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Fearless Irish centre-half who threw himself into everything"
+      }
+    },
+    {
+      "name": "Paul McGrath",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Supremely gifted Irish defender, elegant and dominant despite dodgy knees"
+      }
+    },
+    {
+      "name": "Colin Gibson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking left-back with a cultured left foot"
+      }
+    },
+    {
+      "name": "Arthur Albiston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Long-serving Scottish full-back in his final United season"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Captain Marvel, the inspirational all-action England skipper"
+      }
+    },
+    {
+      "name": "Norman Whiteside",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tough, talented Northern Irishman battling persistent injuries"
+      }
+    },
+    {
+      "name": "Gordon Strachan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Busy, skilful Scottish wing-wizard supplying craft and crosses"
+      }
+    },
+    {
+      "name": "Jesper Olsen",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tricky Danish winger with quick feet and an eye for goal"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "First United man to score 20 league goals since George Best"
+      }
+    },
+    {
+      "name": "Peter Davenport",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Sharp forward sharing the striking duties"
+      }
+    },
+    {
+      "name": "Remi Moses",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative midfielder providing bite in the engine room"
+      }
+    },
+    {
+      "name": "Clayton Blackmore",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Welshman comfortable in defence or midfield"
+      }
+    },
+    {
+      "name": "Liam O'Brien",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish midfielder providing squad depth"
+      }
+    },
+    {
+      "name": "Tony Gill",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young utility player on the fringes"
+      }
+    },
+    {
+      "name": "Billy Garton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve defender offering cover at the back"
+      }
+    },
+    {
+      "name": "Deiniol Graham",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young forward in the reserves"
+      }
+    },
+    {
+      "name": "Graeme Hogg",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish centre-back providing defensive cover"
+      }
+    }
+  ]
+}

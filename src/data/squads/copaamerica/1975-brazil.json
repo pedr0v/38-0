@@ -1,0 +1,396 @@
+{
+  "id": "copaamerica-1975-brazil",
+  "year": 1975,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1975",
+    "en": "Historic 1975 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1975"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1975.",
+    "en": "This team competed in the 1975 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1975."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Waldir Peres",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raul Plassman",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Careca",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Getúlio",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Ferreira",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Modesto Malachias",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Morais",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelinho",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luís Antônio Neto",
+      "no": null,
+      "club": "Caldense",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darci Menezes",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wilson Piazza",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luís Pereira",
+      "no": null,
+      "club": "Palmeiras",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vanderlei Lázaro",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vantuir",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amaral dos Santos",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ângelo",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danival",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vanderlei Paiva",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dirceu Lopes",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Amorim",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Geraldo",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ivo Wortmann",
+      "no": null,
+      "club": "America (RJ)",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Oliveira",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cosme Campos",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Batata",
+      "no": null,
+      "club": "Cruzeiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Dinamite",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Romeu Evangelista",
+      "no": null,
+      "club": "Atlético Mineiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

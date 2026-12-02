@@ -1,0 +1,185 @@
+{
+  "id": "ukraine-2006",
+  "year": 2006,
+  "club": "Ukraine",
+  "shortName": "UKR",
+  "title": {
+    "pt": "Quartas de final 2006",
+    "en": "Quarter-finalists 2006",
+    "es": "Cuartos de final 2006"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFD500",
+    "secondary": "#0057B7"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira Copa do Mundo como nação independente, a Ucrânia de Andriy Shevchenko se recuperou de uma goleada por 4 a 0 sofrida da Espanha para chegar às quartas de final, batendo a Suíça nos pênaltis nas oitavas antes de cair diante da Itália, futura campeã.",
+    "en": "On their first-ever World Cup as an independent nation, Andriy Shevchenko's Ukraine recovered from a 4–0 thrashing by Spain to reach the quarter-finals, edging Switzerland on penalties in the round of 16 before bowing out to eventual champions Italy.",
+    "es": "En su primer Mundial como nación independiente, la Ucrania de Andriy Shevchenko se recuperó de una goleada por 4 a 0 ante España para llegar a los cuartos de final, superando a Suiza en los penales en los octavos antes de caer ante Italia, futura campeona."
+  },
+  "players": [
+    {
+      "name": "Andriy Shevchenko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "The captain and 2004 Ballon d'Or winner who carried Ukraine to the quarter-finals on their debut and scored against Saudi Arabia."
+      }
+    },
+    {
+      "name": "Anatoliy Tymoshchuk",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Metronomic midfield anchor who later won the Champions League treble with Bayern Munich."
+      }
+    },
+    {
+      "name": "Oleksandr Shovkovskyi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved three penalties in the round-of-16 shootout against Switzerland — the first World Cup penalty shootout in which one side failed to score."
+      }
+    },
+    {
+      "name": "Andriy Voronin",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Shevchenko's mobile strike partner who linked play and pressed tirelessly throughout the run."
+      }
+    },
+    {
+      "name": "Oleg Gusev",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick Dynamo Kyiv winger who supplied width and energy on the right flank."
+      }
+    },
+    {
+      "name": "Maksym Kalynychenko",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Creative Spartak Moscow midfielder who scored in the group-stage rout of Saudi Arabia."
+      }
+    },
+    {
+      "name": "Andriy Rusol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Composed centre-back who marshalled the defence after the opening loss to Spain."
+      }
+    },
+    {
+      "name": "Vladyslav Vashchuk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced Dynamo Kyiv defender who partnered Rusol at the heart of the back line."
+      }
+    },
+    {
+      "name": "Andriy Nesmachniy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Steady left-back who started every match of the quarter-final campaign."
+      }
+    },
+    {
+      "name": "Vyacheslav Sviderskyi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile defender who covered the right side of the back four in Germany."
+      }
+    },
+    {
+      "name": "Serhiy Rebrov",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Shevchenko's old Dynamo strike partner, the second-half playmaker who scored against Saudi Arabia."
+      }
+    },
+    {
+      "name": "Ruslan Rotan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Tidy Dnipro midfielder used to control games from the bench during the run."
+      }
+    },
+    {
+      "name": "Andriy Gusin",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Combative veteran who provided cover across midfield and defence."
+      }
+    },
+    {
+      "name": "Artem Milevskyi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Teenage forward who coolly converted the decisive spot-kick in the shootout win over Switzerland."
+      }
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "id": "2024-arsenal",
+  "year": 2024,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice da Premier League 2024",
+    "en": "Premier League 2024 runners-up",
+    "es": "Subcampeón de la Premier League 2024"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal levou o City até o último dia com a melhor defesa da liga, terminando como vice-campeão pela segunda temporada seguida por apenas dois pontos.",
+    "en": "Arsenal pushed City all the way to the final day with the league's best defence, finishing runner-up for the second season running by just two points.",
+    "es": "El Arsenal llevó al City hasta el último día con la mejor defensa de la liga, terminando como subcampeón por segunda temporada consecutiva por apenas dos puntos."
+  },
+  "players": [
+    {
+      "name": "David Raya",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Loanee keeper who won the Golden Glove behind a miserly defence"
+      }
+    },
+    {
+      "name": "Aaron Ramsdale",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England keeper who lost his place but stayed professional in support"
+      }
+    },
+    {
+      "name": "Ben White",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Excellent right-back whose overlaps and crossing aided the attack"
+      }
+    },
+    {
+      "name": "William Saliba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant French defender who played every minute as the defensive rock"
+      }
+    },
+    {
+      "name": "Gabriel Magalhaes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dominant Brazilian whose aerial threat and defending were vital"
+      }
+    },
+    {
+      "name": "Jakub Kiwior",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Polish defender who stepped in capably at left-back and centre-half"
+      }
+    },
+    {
+      "name": "Oleksandr Zinchenko",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ukrainian whose inverted role gave the build-up extra control"
+      }
+    },
+    {
+      "name": "Takehiro Tomiyasu",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable Japanese full-back able to cover both sides"
+      }
+    },
+    {
+      "name": "Jurrien Timber",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutch signing whose debut was wrecked by an early injury"
+      }
+    },
+    {
+      "name": "Declan Rice",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Record signing who instantly became the defensive and leadership anchor"
+      }
+    },
+    {
+      "name": "Martin Odegaard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Inspirational Norwegian captain pulling the strings with vision and goals"
+      }
+    },
+    {
+      "name": "Kai Havertz",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German who found his feet as a goalscoring midfielder and false nine"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Italian providing calm control when rotated in"
+      }
+    },
+    {
+      "name": "Thomas Partey",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Ghanaian midfielder hampered by recurring injuries"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Star winger whose goals and assists again made him the talisman"
+      }
+    },
+    {
+      "name": "Gabriel Martinelli",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Direct Brazilian winger whose pace stretched defences"
+      }
+    },
+    {
+      "name": "Leandro Trossard",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Belgian whose goals off the bench earned crucial points"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian striker whose pressing led the line when fit"
+      }
+    },
+    {
+      "name": "Eddie Nketiah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown striker providing an alternative focal point"
+      }
+    },
+    {
+      "name": "Fabio Vieira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Creative young Portuguese offering midfield depth"
+      }
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Talented academy graduate limited by fitness and competition"
+      }
+    },
+    {
+      "name": "Reiss Nelson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Winger providing pace and depth in the wide areas"
+      }
+    }
+  ]
+}

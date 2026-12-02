@@ -1,0 +1,424 @@
+{
+  "id": "2026-belgium",
+  "year": 2026,
+  "club": "Belgium",
+  "shortName": "BEL",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A Bélgica de Rudi Garcia empatou com Egito e Irã e só garantiu o primeiro lugar do Grupo G com um 5 a 1 sobre a Nova Zelândia. Nos 16 avos, perdia de 2 a 0 para o Senegal e virou para 3 a 2, com pênalti de Tielemans aos 124 minutos e 44 segundos, o gol mais tardio da história das Copas. Depois de golear os Estados Unidos por 4 a 1, parou nas quartas de final, derrotada por 2 a 1 pela Espanha.",
+    "en": "Rudi Garcia's Belgium drew with Egypt and Iran and only sealed first place in Group G with a 5-1 win over New Zealand. In the round of 32 they came back from 2-0 down to beat Senegal 3-2, Tielemans scoring a penalty at 124 minutes and 44 seconds, the latest goal in World Cup history. After a 4-1 win over the United States, they went out in the quarter-finals, beaten 2-1 by Spain.",
+    "es": "La Bélgica de Rudi Garcia empató con Egipto e Irán y aseguró el primer puesto del Grupo G con un 5 a 1 sobre Nueva Zelanda. En dieciseisavos remontó un 0 a 2 ante Senegal y ganó 3 a 2, con un penal de Tielemans a los 124 minutos y 44 segundos, el gol más tardío en la historia de los Mundiales. Tras golear 4 a 1 a Estados Unidos, cayó en cuartos de final, 2 a 1 ante España."
+  },
+  "players": [
+    {
+      "name": "Thibaut Courtois",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro do Real Madrid e um dos melhores do mundo, retorna como dono do gol belga.",
+          "en": "Real Madrid goalkeeper and one of the best in the world, returns as Belgium's number one.",
+          "es": "Portero del Real Madrid y uno de los mejores del mundo, regresa como dueno del arco belga."
+        }
+      }
+    },
+    {
+      "name": "Senne Lammens",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro jovem do Manchester United, opcao de futuro no gol belga.",
+          "en": "Young Manchester United goalkeeper, a future option in the Belgian goal.",
+          "es": "Joven portero del Manchester United, opcion de futuro en el arco belga."
+        }
+      }
+    },
+    {
+      "name": "Timothy Castagne",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito aplicado e regular nas competicoes europeias.",
+          "en": "Diligent and consistent right-back in European competitions.",
+          "es": "Lateral derecho aplicado y regular en las competiciones europeas."
+        }
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito veterano do Lille, experiencia em grandes torneios pela Belgica.",
+          "en": "Veteran Lille right-back, brings major-tournament experience to Belgium.",
+          "es": "Lateral derecho veterano del Lille, aporta experiencia de grandes torneos a Belgica."
+        }
+      }
+    },
+    {
+      "name": "Zeno Debast",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Jovem zagueiro com boa saida de bola, futuro da defesa.",
+          "en": "Young centre-back with good ball distribution, the future of the defence.",
+          "es": "Joven central con buena salida de balon, futuro de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Koni De Winter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Milan, solido na marcacao e confiavel na construcao.",
+          "en": "AC Milan centre-back, solid in defence and reliable in build-up.",
+          "es": "Central del Milan, solido en la marca y fiable en la salida."
+        }
+      }
+    },
+    {
+      "name": "Arthur Theate",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor canhoto versatil, atua na lateral e na zaga.",
+          "en": "Versatile left-footed defender, plays at full-back and centre-back.",
+          "es": "Defensor zurdo versatil, juega de lateral y de central."
+        }
+      }
+    },
+    {
+      "name": "Maxim De Cuyper",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo em ascensao, bom no apoio ofensivo.",
+          "en": "Rising left-back, good in attacking support.",
+          "es": "Lateral izquierdo en ascenso, bueno en el apoyo ofensivo."
+        }
+      }
+    },
+    {
+      "name": "Axel Witsel",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Veterano lider do meio-campo, recua para a zaga e da equilibrio a equipe.",
+          "en": "Veteran midfield leader who drops into central defence and gives the team balance.",
+          "es": "Veterano lider del mediocampo, retrocede a la zaga y da equilibrio al equipo."
+        }
+      }
+    },
+    {
+      "name": "Amadou Onana",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante imponente do Aston Villa, forte fisicamente e na recuperacao.",
+          "en": "Commanding defensive midfielder at Aston Villa, strong physically and in ball recovery.",
+          "es": "Mediocampista defensivo imponente del Aston Villa, fuerte fisicamente y en la recuperacion."
+        }
+      }
+    },
+    {
+      "name": "Youri Tielemans",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e meio-campista completo, organiza o jogo e chega com perigo.",
+          "en": "Captain and complete midfielder, runs the game and arrives with danger.",
+          "es": "Capitan y mediocampista completo, organiza el juego y llega con peligro."
+        }
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Maestro da selecao, um dos maiores passadores da historia recente do futebol.",
+          "en": "The national team's maestro, one of the greatest passers in recent football history.",
+          "es": "Maestro de la seleccion, uno de los mayores pasadores de la historia reciente del futbol."
+        }
+      }
+    },
+    {
+      "name": "Jeremy Doku",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta explosivo do Manchester City, desequilibra pelo drible e velocidade.",
+          "en": "Explosive winger at Manchester City, breaks down defences with his dribbling and pace.",
+          "es": "Extremo explosivo del Manchester City, desequilibra por el regate y la velocidad."
+        }
+      }
+    },
+    {
+      "name": "Leandro Trossard",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante versatil do Arsenal, decisivo entrando ou comecando jogos.",
+          "en": "Versatile forward at Arsenal, decisive whether coming on or starting matches.",
+          "es": "Delantero versatil del Arsenal, decisivo entrando o comenzando partidos."
+        }
+      }
+    },
+    {
+      "name": "Charles De Ketelaere",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-atacante da Atalanta, criativo e com bom faro de gol.",
+          "en": "Atalanta attacking midfielder, creative and with a good eye for goal.",
+          "es": "Mediapunta de la Atalanta, creativo y con buen olfato de gol."
+        }
+      }
+    },
+    {
+      "name": "Alexis Saelemaekers",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante versatil do Milan, cobre a faixa direita do ataque a defesa.",
+          "en": "Versatile AC Milan wide player, covers the right flank from attack to defence.",
+          "es": "Jugador versatil del Milan, cubre la banda derecha del ataque a la defensa."
+        }
+      }
+    },
+    {
+      "name": "Dodi Lukebakio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta habilidoso e finalizador, alternativa ofensiva pela direita.",
+          "en": "Skilful winger and finisher, an attacking alternative on the right.",
+          "es": "Extremo habilidoso y finalizador, alternativa ofensiva por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Maior artilheiro da historia da selecao, referencia no ataque.",
+          "en": "The national team's all-time top scorer, the reference point in attack.",
+          "es": "Maximo goleador de la historia de la seleccion, referencia en el ataque."
+        }
+      }
+    },
+    {
+      "name": "Mike Penders",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem goleiro promissor, terceira opcao no gol belga.",
+          "en": "Promising young goalkeeper, the third choice in the Belgian goal.",
+          "es": "Joven portero prometedor, tercera opcion en el arco belga."
+        }
+      }
+    },
+    {
+      "name": "Brandon Mechele",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro experiente do Club Brugge, solido e lider na defesa.",
+          "en": "Experienced Club Brugge centre-back, solid and a leader at the back.",
+          "es": "Central experimentado del Club Brujas, solido y lider en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Nathan Ngoy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro jovem do Lille, forte no duelo e em ascensao.",
+          "en": "Young Lille centre-back, strong in duels and on the rise.",
+          "es": "Joven central del Lille, fuerte en el duelo y en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Joaquin Seys",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral versatil do Club Brugge, atua nos dois lados da defesa.",
+          "en": "Versatile Club Brugge full-back, plays on both flanks of the defence.",
+          "es": "Lateral versatil del Club Brujas, juega en ambas bandas de la defensa."
+        }
+      }
+    },
+    {
+      "name": "Nicolas Raskin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante combativo do Rangers, dinamico na recuperacao de bola.",
+          "en": "Combative Rangers midfielder, dynamic at recovering the ball.",
+          "es": "Mediocampista combativo del Rangers, dinamico en la recuperacion."
+        }
+      }
+    },
+    {
+      "name": "Hans Vanaken",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia experiente e icone do Club Brugge, intelige no ultimo terco.",
+          "en": "Experienced midfielder and Club Brugge icon, intelligent in the final third.",
+          "es": "Mediocampista experimentado e icono del Club Brujas, inteligente en el ultimo tercio."
+        }
+      }
+    },
+    {
+      "name": "Matias Fernandez-Pardo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem ponta revelacao do Lille, rapido e direto na primeira convocacao.",
+          "en": "Breakout young Lille winger, fast and direct on his first call-up.",
+          "es": "Joven extremo revelacion del Lille, rapido y directo en su primera convocatoria."
+        }
+      }
+    },
+    {
+      "name": "Diego Moreira",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante canhoto veloz, opcao ofensiva pela esquerda.",
+          "en": "Quick left-footed attacker, an attacking option down the left.",
+          "es": "Atacante zurdo veloz, opcion ofensiva por la izquierda."
+        }
+      }
+    }
+  ]
+}

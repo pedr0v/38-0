@@ -1,0 +1,272 @@
+{
+  "1970-fixture-albion": {
+    "id": "1970-fixture-albion",
+    "year": 1970,
+    "club": "Fixture Albion",
+    "edition": "1969-70",
+    "kind": "champion",
+    "players": [
+      {
+        "name": "Fixture Player 01",
+        "article": "Fixture Player 01 (fixture)",
+        "coarse": "GK",
+        "no": 1,
+        "nat": "FIX",
+        "apps": 21,
+        "goals": 1
+      },
+      {
+        "name": "Fixture Player 02",
+        "article": "Fixture Player 02 (fixture)",
+        "coarse": "GK",
+        "no": 2,
+        "nat": "FIX",
+        "apps": 22,
+        "goals": 2
+      },
+      {
+        "name": "Fixture Player 03",
+        "article": null,
+        "coarse": "DF",
+        "no": 3,
+        "nat": "FIX",
+        "apps": 23,
+        "goals": 3
+      },
+      {
+        "name": "Fixture Player 04",
+        "article": "Fixture Player 04 (fixture)",
+        "coarse": "DF",
+        "no": 4,
+        "nat": null,
+        "apps": 24,
+        "goals": 0
+      },
+      {
+        "name": "Fixture Player 05",
+        "article": "Fixture Player 05 (fixture)",
+        "coarse": "DF",
+        "no": 5,
+        "nat": "FIX",
+        "apps": null,
+        "goals": null
+      },
+      {
+        "name": "Fixture Player 06",
+        "article": null,
+        "coarse": "DF",
+        "no": 6,
+        "nat": "FIX",
+        "apps": 26,
+        "goals": 2
+      },
+      {
+        "name": "Fixture Player 07",
+        "article": "Fixture Player 07 (fixture)",
+        "coarse": "MF",
+        "no": 7,
+        "nat": "FIX",
+        "apps": 27,
+        "goals": 3
+      },
+      {
+        "name": "Fixture Player 08",
+        "article": "Fixture Player 08 (fixture)",
+        "coarse": "MF",
+        "no": 8,
+        "nat": null,
+        "apps": 28,
+        "goals": 0
+      },
+      {
+        "name": "Fixture Player 09",
+        "article": null,
+        "coarse": "MF",
+        "no": 9,
+        "nat": "FIX",
+        "apps": 29,
+        "goals": 1
+      },
+      {
+        "name": "Fixture Player 10",
+        "article": "Fixture Player 10 (fixture)",
+        "coarse": "MF",
+        "no": 10,
+        "nat": "FIX",
+        "apps": null,
+        "goals": null
+      },
+      {
+        "name": "Fixture Player 11",
+        "article": "Fixture Player 11 (fixture)",
+        "coarse": "FW",
+        "no": 11,
+        "nat": "FIX",
+        "apps": 31,
+        "goals": 3
+      },
+      {
+        "name": "Fixture Player 12",
+        "article": null,
+        "coarse": "FW",
+        "no": 12,
+        "nat": null,
+        "apps": 32,
+        "goals": 0
+      },
+      {
+        "name": "Fixture Player 13",
+        "article": "Fixture Player 13 (fixture)",
+        "coarse": "FW",
+        "no": 13,
+        "nat": "FIX",
+        "apps": 33,
+        "goals": 1
+      },
+      {
+        "name": "Fixture Player 15",
+        "article": null,
+        "coarse": "DF",
+        "no": 15,
+        "nat": "FIX",
+        "apps": null,
+        "goals": null
+      }
+    ]
+  },
+  "1975-fixture-dynamo": {
+    "id": "1975-fixture-dynamo",
+    "year": 1975,
+    "club": "Fixture Dynamo",
+    "edition": "1974-75",
+    "kind": "facup",
+    "players": [
+      {
+        "name": "Fixture Player 01",
+        "article": "Fixture Player 01 (fixture)",
+        "coarse": "GK",
+        "no": 1,
+        "nat": "FIX",
+        "apps": 21,
+        "goals": 1
+      },
+      {
+        "name": "Fixture Player 02",
+        "article": "Fixture Player 02 (fixture)",
+        "coarse": "GK",
+        "no": 2,
+        "nat": "FIX",
+        "apps": 22,
+        "goals": 2
+      },
+      {
+        "name": "Fixture Player 03",
+        "article": null,
+        "coarse": "DF",
+        "no": 3,
+        "nat": "FIX",
+        "apps": 23,
+        "goals": 3
+      },
+      {
+        "name": "Fixture Player 04",
+        "article": "Fixture Player 04 (fixture)",
+        "coarse": "DF",
+        "no": 4,
+        "nat": null,
+        "apps": 24,
+        "goals": 0
+      },
+      {
+        "name": "Fixture Player 05",
+        "article": "Fixture Player 05 (fixture)",
+        "coarse": "DF",
+        "no": 5,
+        "nat": "FIX",
+        "apps": null,
+        "goals": null
+      },
+      {
+        "name": "Fixture Player 06",
+        "article": null,
+        "coarse": "DF",
+        "no": 6,
+        "nat": "FIX",
+        "apps": 26,
+        "goals": 2
+      },
+      {
+        "name": "Fixture Player 07",
+        "article": "Fixture Player 07 (fixture)",
+        "coarse": "MF",
+        "no": 7,
+        "nat": "FIX",
+        "apps": 27,
+        "goals": 3
+      },
+      {
+        "name": "Fixture Player 08",
+        "article": "Fixture Player 08 (fixture)",
+        "coarse": "MF",
+        "no": 8,
+        "nat": null,
+        "apps": 28,
+        "goals": 0
+      },
+      {
+        "name": "Fixture Player 09",
+        "article": null,
+        "coarse": "MF",
+        "no": 9,
+        "nat": "FIX",
+        "apps": 29,
+        "goals": 1
+      },
+      {
+        "name": "Fixture Player 10",
+        "article": "Fixture Player 10 (fixture)",
+        "coarse": "MF",
+        "no": 10,
+        "nat": "FIX",
+        "apps": null,
+        "goals": null
+      },
+      {
+        "name": "Fixture Player 11",
+        "article": "Fixture Player 11 (fixture)",
+        "coarse": "FW",
+        "no": 11,
+        "nat": "FIX",
+        "apps": 31,
+        "goals": 3
+      },
+      {
+        "name": "Fixture Player 12",
+        "article": null,
+        "coarse": "FW",
+        "no": 12,
+        "nat": null,
+        "apps": 32,
+        "goals": 0
+      },
+      {
+        "name": "Fixture Player 13",
+        "article": "Fixture Player 13 (fixture)",
+        "coarse": "FW",
+        "no": 13,
+        "nat": "FIX",
+        "apps": 33,
+        "goals": 1
+      },
+      {
+        "name": "Fixture Player 14",
+        "article": "Fixture Player 14 (fixture)",
+        "coarse": "FW",
+        "no": 14,
+        "nat": "FIX",
+        "apps": 34,
+        "goals": 2
+      }
+    ]
+  }
+}

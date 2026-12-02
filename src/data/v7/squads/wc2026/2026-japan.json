@@ -1,0 +1,425 @@
+{
+  "id": "2026-japan",
+  "year": 2026,
+  "club": "Japan",
+  "shortName": "JPN",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#00008B",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Maior forca da Asia, o Japao foi o primeiro a se classificar para 2026 e sonha em furar a barreira das oitavas.",
+    "en": "Asia's greatest force, Japan was the first to qualify for 2026 and dreams of breaking through the round-of-16 barrier.",
+    "es": "Máxima potencia de Asia, Japón fue el primero en clasificarse para 2026 y sueña con romper la barrera de los octavos."
+  },
+  "players": [
+    {
+      "name": "Zion Suzuki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro jovem do Parma, destaque da nova geracao japonesa.",
+          "en": "Young goalkeeper for Parma, a standout of the new Japanese generation.",
+          "es": "Joven portero del Parma, destacado de la nueva generación japonesa."
+        }
+      }
+    },
+    {
+      "name": "Keisuke Osako",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Sanfrecce Hiroshima, reserva confiavel da selecao.",
+          "en": "Sanfrecce Hiroshima goalkeeper, a reliable backup for the national team.",
+          "es": "Portero del Sanfrecce Hiroshima, suplente confiable de la selección."
+        }
+      }
+    },
+    {
+      "name": "Tomiyasu Takehiro",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor versatil do Arsenal, forte na marcacao.",
+          "en": "Versatile defender for Arsenal, strong in marking.",
+          "es": "Defensor versátil del Arsenal, fuerte en la marca."
+        }
+      }
+    },
+    {
+      "name": "Ko Itakura",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro solido com passagem pela Bundesliga.",
+          "en": "Solid centre-back with a spell in the Bundesliga.",
+          "es": "Central sólido con paso por la Bundesliga."
+        }
+      }
+    },
+    {
+      "name": "Hiroki Ito",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor canhoto do Bayern de Munique.",
+          "en": "Left-footed defender for Bayern Munich.",
+          "es": "Defensor zurdo del Bayern de Múnich."
+        }
+      }
+    },
+    {
+      "name": "Tsuyoshi Watanabe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Feyenoord, seguro na saida de bola.",
+          "en": "Feyenoord centre-back, composed in possession.",
+          "es": "Central del Feyenoord, seguro en la salida de balón."
+        }
+      }
+    },
+    {
+      "name": "Yukinari Sugawara",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-direito ofensivo do Werder Bremen.",
+          "en": "Attacking right-back for Werder Bremen.",
+          "es": "Lateral derecho ofensivo del Werder Bremen."
+        }
+      }
+    },
+    {
+      "name": "Tomoki Hayakawa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Kashima Antlers, terceiro arqueiro da selecao.",
+          "en": "Kashima Antlers goalkeeper, the national team's third keeper.",
+          "es": "Portero del Kashima Antlers, tercer arquero de la selección."
+        }
+      }
+    },
+    {
+      "name": "Yuto Nagatomo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Veterano lateral-esquerdo do FC Tokyo, em sua quinta Copa.",
+          "en": "Veteran FC Tokyo left-back, at his fifth World Cup.",
+          "es": "Veterano lateral izquierdo del FC Tokyo, en su quinto Mundial."
+        }
+      }
+    },
+    {
+      "name": "Shogo Taniguchi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro experiente do Sint-Truiden, forte no jogo aereo.",
+          "en": "Experienced Sint-Truiden centre-back, strong in the air.",
+          "es": "Central experimentado del Sint-Truiden, fuerte por alto."
+        }
+      }
+    },
+    {
+      "name": "Ayumu Seko",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do Le Havre, jovem e versatil na linha de tras.",
+          "en": "Le Havre defender, young and versatile across the backline.",
+          "es": "Defensor del Le Havre, joven y versátil en la zaga."
+        }
+      }
+    },
+    {
+      "name": "Junnosuke Suzuki",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo do Copenhagen, com bom passe e marcacao.",
+          "en": "Copenhagen left-back with good passing and marking.",
+          "es": "Lateral izquierdo del Copenhague, con buen pase y marca."
+        }
+      }
+    },
+    {
+      "name": "Kaishu Sano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante do Mainz 05, bom de marcacao e recuperacao.",
+          "en": "Mainz 05 holding midfielder, strong at tackling and recovery.",
+          "es": "Mediocampista del Mainz 05, bueno marcando y recuperando."
+        }
+      }
+    },
+    {
+      "name": "Shuto Machino",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante do Borussia Monchengladbach, movel e oportunista.",
+          "en": "Borussia Monchengladbach forward, mobile and opportunistic.",
+          "es": "Atacante del Borussia Monchengladbach, móvil y oportunista."
+        }
+      }
+    },
+    {
+      "name": "Ao Tanaka",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante do Leeds United, bom na recomposicao e na chegada.",
+          "en": "Leeds United midfielder, strong at recovering and arriving in the box.",
+          "es": "Mediocampista del Leeds United, bueno recuperando y llegando al área."
+        }
+      }
+    },
+    {
+      "name": "Daichi Kamada",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia tecnico com bom faro de gol na Premier League.",
+          "en": "Technical playmaker with a good eye for goal in the Premier League.",
+          "es": "Mediapunta técnico con buen olfato de gol en la Premier League."
+        }
+      }
+    },
+    {
+      "name": "Takefusa Kubo",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Craque da Real Sociedad, talento criativo e veloz.",
+          "en": "Real Sociedad star, a creative and fast talent.",
+          "es": "Crack de la Real Sociedad, talento creativo y veloz."
+        }
+      }
+    },
+    {
+      "name": "Ritsu Doan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta do Eintracht Frankfurt, decisivo e de pe esquerdo letal.",
+          "en": "Eintracht Frankfurt winger, decisive with a lethal left foot.",
+          "es": "Extremo del Eintracht Frankfurt, decisivo y con una zurda letal."
+        }
+      }
+    },
+    {
+      "name": "Junya Ito",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta rapido e bom de cruzamento.",
+          "en": "Quick winger, good at crossing.",
+          "es": "Extremo rápido y bueno en el centro."
+        }
+      }
+    },
+    {
+      "name": "Keito Nakamura",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta-esquerda do Stade de Reims, veloz e driblador.",
+          "en": "Stade de Reims left winger, fast and a fine dribbler.",
+          "es": "Extremo izquierdo del Stade de Reims, veloz y regateador."
+        }
+      }
+    },
+    {
+      "name": "Ayase Ueda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante artilheiro do Feyenoord no futebol holandes.",
+          "en": "Goal-scoring striker for Feyenoord in Dutch football.",
+          "es": "Delantero centro goleador del Feyenoord en el fútbol holandés."
+        }
+      }
+    },
+    {
+      "name": "Daizen Maeda",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante veloz e marcador do Celtic.",
+          "en": "Fast, hard-working forward for Celtic.",
+          "es": "Atacante veloz y marcador del Celtic."
+        }
+      }
+    },
+    {
+      "name": "Koki Ogawa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante do NEC Nijmegen, finalizador de area.",
+          "en": "NEC Nijmegen centre-forward, a box finisher.",
+          "es": "Delantero centro del NEC Nijmegen, rematador de área."
+        }
+      }
+    },
+    {
+      "name": "Yuito Suzuki",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia criativo do Freiburg, bom no ultimo passe.",
+          "en": "Creative Freiburg midfielder, sharp with the final pass.",
+          "es": "Mediapunta creativo del Friburgo, bueno en el último pase."
+        }
+      }
+    },
+    {
+      "name": "Kento Shiogai",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Wolfsburg, rapido e direto pelos flancos.",
+          "en": "Wolfsburg forward, fast and direct down the flanks.",
+          "es": "Atacante del Wolfsburg, rápido y directo por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Keisuke Goto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante jovem do Sint-Truiden, faro de gol na area.",
+          "en": "Young Sint-Truiden centre-forward with a poacher's instinct.",
+          "es": "Joven delantero centro del Sint-Truiden, con olfato de gol."
+        }
+      }
+    }
+  ]
+}

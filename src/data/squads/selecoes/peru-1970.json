@@ -1,0 +1,273 @@
+{
+  "id": "peru-1970",
+  "year": 1970,
+  "club": "Peru",
+  "shortName": "PER",
+  "title": {
+    "pt": "Quartas de final 1970",
+    "en": "Quarter-finals 1970",
+    "es": "Cuartos de final 1970"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#D91023",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Semanas após o devastador terremoto de Áncash em casa, o Peru de Didi jogou o futebol mais romântico do torneio, virando uma desvantagem de 2-0 para vencer a Bulgária antes de cair por 4-2 diante da futura campeã Brasil em umas quartas de final clássicas.",
+    "en": "Weeks after the devastating Ancash earthquake back home, Didi's Peru played the tournament's most romantic football, coming from 2-0 down to beat Bulgaria before falling 4-2 to eventual champions Brazil in a classic quarter-final.",
+    "es": "Semanas después del devastador terremoto de Áncash en casa, el Perú de Didi jugó el fútbol más romántico del torneo, remontando un 2-0 en contra para vencer a Bulgaria antes de caer por 4-2 ante la futura campeona Brasil en unos cuartos de final clásicos."
+  },
+  "players": [
+    {
+      "name": "Teófilo Cubillas",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Five goals at just 21 made him the tournament's best young player and drew the famous line from Pelé: 'I have a successor.'"
+      }
+    },
+    {
+      "name": "Héctor Chumpitaz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Peru's eternal captain, who scored in the famous comeback against Bulgaria and marshalled the national defence for two decades."
+      }
+    },
+    {
+      "name": "Hugo Sotil",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Electric super-sub off the bench in Mexico; four years later he was Cruyff's strike partner in Barcelona's title-winning side."
+      }
+    },
+    {
+      "name": "Roberto Challe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Universitario's playmaker who pulled the strings of Didi's free-flowing midfield and scored in the 3-0 win over Morocco."
+      }
+    },
+    {
+      "name": "Ramón Mifflin",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "The elegant pivot Didi built his midfield around; later played alongside Pelé at both Santos and the New York Cosmos."
+      }
+    },
+    {
+      "name": "Alberto Gallardo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Sporting Cristal winger who scored in the comeback against Bulgaria and again in the quarter-final against Brazil."
+      }
+    },
+    {
+      "name": "Nicolás Fuentes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking left-back rated among the finest of his era and an automatic pick throughout the campaign in Mexico."
+      }
+    },
+    {
+      "name": "Luis Rubiños",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Sporting Cristal goalkeeper who kept goal in all four matches of Peru's first World Cup since 1930."
+      }
+    },
+    {
+      "name": "Eloy Campos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Reliable Sporting Cristal right-back of the settled back four that carried Peru to the quarter-finals."
+      }
+    },
+    {
+      "name": "Orlando de la Torre",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Chumpitaz's calm centre-back partner in every match of the campaign in Mexico."
+      }
+    },
+    {
+      "name": "Julio Baylón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick right winger who started the famous comeback against Bulgaria; later among the first Peruvians in the Bundesliga."
+      }
+    },
+    {
+      "name": "Pedro Pablo León",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "'Perico' León, Alianza Lima's powerful forward who led the line against Brazil in the quarter-final."
+      }
+    },
+    {
+      "name": "Oswaldo Ramírez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "'Cachito', whose famous goal at La Bombonera in the qualifying draw knocked out Argentina and sent Peru to Mexico."
+      }
+    },
+    {
+      "name": "Luis Cruzado",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Universitario midfielder who gave Didi trusted cover across the engine room."
+      }
+    },
+    {
+      "name": "Félix Salinas",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile Universitario defender held in reserve behind the settled back four."
+      }
+    },
+    {
+      "name": "Pedro González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Universitario midfielder who waited in reserve behind Didi's settled engine room in Mexico."
+      }
+    },
+    {
+      "name": "José Fernández",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sporting Cristal defender who waited in reserve behind Campos and Chumpitaz."
+      }
+    },
+    {
+      "name": "Javier González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Alianza Lima utility man covering the midfield holding roles in Mexico."
+      }
+    },
+    {
+      "name": "Rubén Correa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Universitario's number 12, the patient understudy to Rubiños in Mexico."
+      }
+    },
+    {
+      "name": "José del Castillo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sporting Cristal forward in reserve behind Peru's gifted attacking line."
+      }
+    },
+    {
+      "name": "Eladio Reyes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Juan Aurich forward who travelled to Mexico as extra cover for Peru's gifted attack."
+      }
+    },
+    {
+      "name": "Jesús Goyzueta",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Universitario's young third-choice goalkeeper on Peru's return to the World Cup stage."
+      }
+    }
+  ]
+}

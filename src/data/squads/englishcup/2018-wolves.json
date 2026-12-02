@@ -1,0 +1,240 @@
+{
+  "id": "2018-wolves",
+  "year": 2018,
+  "club": "Wolverhampton Wanderers",
+  "shortName": "WOL",
+  "title": {
+    "pt": "Championship 2018",
+    "en": "Championship 2018",
+    "es": "Championship 2018"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FDB913",
+    "secondary": "#231F20"
+  },
+  "curiosity": {
+    "pt": "O Wolves de Nuno Espirito Santo arrasou na conquista do título da Championship 2017-18 com 99 pontos, impulsionado pela contratação apoiada por Jorge Mendes.",
+    "en": "Nuno Espirito Santo's Wolves stormed to the 2017-18 Championship title with 99 points, powered by the Jorge Mendes-backed recruitment.",
+    "es": "El Wolves de Nuno Espirito Santo arrasó en la conquista del título de la Championship 2017-18 con 99 puntos, impulsado por los fichajes respaldados por Jorge Mendes."
+  },
+  "players": [
+    {
+      "name": "John Ruddy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper and a key veteran presence"
+      }
+    },
+    {
+      "name": "Matt Doherty",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking wing-back who thrived in the back-three system"
+      }
+    },
+    {
+      "name": "Conor Coady",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain who marshalled the defence as a sweeper"
+      }
+    },
+    {
+      "name": "Willy Boly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "imposing French centre-back signed from Porto"
+      }
+    },
+    {
+      "name": "Ryan Bennett",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable third centre-back"
+      }
+    },
+    {
+      "name": "Barry Douglas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "set-piece specialist left wing-back with 14 assists"
+      }
+    },
+    {
+      "name": "Ruben Neves",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Portuguese deep-lying playmaker and the standout talent of the division"
+      }
+    },
+    {
+      "name": "Romain Saiss",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Moroccan midfield enforcer"
+      }
+    },
+    {
+      "name": "Ivan Cavaleiro",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct winger who added goals from the flank"
+      }
+    },
+    {
+      "name": "Diogo Jota",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "17-goal forward who later starred for Liverpool"
+      }
+    },
+    {
+      "name": "Leo Bonatini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian striker who led the line in the first half of the season"
+      }
+    },
+    {
+      "name": "Helder Costa",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful wide attacker"
+      }
+    },
+    {
+      "name": "Alfred N'Diaye",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical midfield option on loan"
+      }
+    },
+    {
+      "name": "Benik Afobe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "striker who returned in January to bolster the front line"
+      }
+    }
+  ]
+}

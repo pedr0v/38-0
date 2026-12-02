@@ -1,0 +1,426 @@
+{
+  "id": "2026-portugal",
+  "year": 2026,
+  "club": "Portugal",
+  "shortName": "POR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#006600",
+    "secondary": "#FF0000"
+  },
+  "curiosity": {
+    "pt": "Campeã da Liga das Nações em 2025, Portugal vive provável última Copa de Cristiano Ronaldo, com uma geração talentosa liderada por Bernardo Silva e Vitinha.",
+    "en": "Champions of the Nations League in 2025, Portugal face Cristiano Ronaldo's likely final World Cup, with a talented generation led by Bernardo Silva and Vitinha.",
+    "es": "Campeona de la Liga de las Naciones en 2025, Portugal vive el probable último Mundial de Cristiano Ronaldo, con una generación talentosa liderada por Bernardo Silva y Vitinha."
+  },
+  "players": [
+    {
+      "name": "Diogo Costa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular do Porto, herói nos pênaltis pela seleção",
+          "en": "Porto's starting goalkeeper, penalty shootout hero for the national team",
+          "es": "portero titular del Porto, héroe en los penales con la selección"
+        }
+      }
+    },
+    {
+      "name": "José Sá",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva com experiência na Premier League",
+          "en": "backup goalkeeper with Premier League experience",
+          "es": "portero suplente con experiencia en la Premier League"
+        }
+      }
+    },
+    {
+      "name": "Rui Silva",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do Sporting, terceira opção experiente da seleção",
+          "en": "Sporting goalkeeper, experienced third choice for the national team",
+          "es": "portero del Sporting, experimentada tercera opción de la selección"
+        }
+      }
+    },
+    {
+      "name": "Diogo Dalot",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito do Manchester United, titular consolidado",
+          "en": "Manchester United right-back, established starter",
+          "es": "lateral derecho del Manchester United, titular consolidado"
+        }
+      }
+    },
+    {
+      "name": "João Cancelo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral versátil do Barcelona, ofensivo pelos dois lados",
+          "en": "versatile Barcelona full-back, attacking on both flanks",
+          "es": "lateral versátil del Barcelona, ofensivo por ambas bandas"
+        }
+      }
+    },
+    {
+      "name": "Nélson Semedo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-direito experiente do Fenerbahçe, força física e marcação",
+          "en": "experienced Fenerbahçe right-back, physical strength and tackling",
+          "es": "lateral derecho experimentado del Fenerbahçe, fuerza física y marca"
+        }
+      }
+    },
+    {
+      "name": "Rúben Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro do Manchester City, líder e melhor defensor português",
+          "en": "Manchester City centre-back, leader and best Portuguese defender",
+          "es": "central del Manchester City, líder y mejor defensor portugués"
+        }
+      }
+    },
+    {
+      "name": "Gonçalo Inácio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro canhoto do Sporting, saída de bola refinada",
+          "en": "left-footed Sporting centre-back, refined ball-playing ability",
+          "es": "central zurdo del Sporting, salida de balón refinada"
+        }
+      }
+    },
+    {
+      "name": "Tomás Araújo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro jovem do Benfica, forte no jogo aéreo",
+          "en": "young Benfica centre-back, strong in the air",
+          "es": "joven central del Benfica, fuerte en el juego aéreo"
+        }
+      }
+    },
+    {
+      "name": "Renato Veiga",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "defensor versátil do Villarreal, joga na zaga e no meio",
+          "en": "versatile Villarreal defender, plays in defence and midfield",
+          "es": "defensor versátil del Villarreal, juega de central y de medio"
+        }
+      }
+    },
+    {
+      "name": "Rúben Neves",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante de passe longo, versátil na defesa",
+          "en": "long-passing defensive midfielder, versatile in defence",
+          "es": "mediocampista defensivo de pase largo, versátil en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Nuno Mendes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo do PSG, um dos melhores do mundo na posição",
+          "en": "PSG left-back, one of the best in the world in his position",
+          "es": "lateral izquierdo del PSG, uno de los mejores del mundo en su posición"
+        }
+      }
+    },
+    {
+      "name": "Vitinha",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "maestro do PSG campeão da Champions, cérebro do meio-campo",
+          "en": "maestro of Champions League winners PSG, the midfield's brain",
+          "es": "maestro del PSG campeón de la Champions, cerebro del mediocampo"
+        }
+      }
+    },
+    {
+      "name": "João Neves",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "jovem volante do PSG, intensidade e qualidade de passe",
+          "en": "young PSG defensive midfielder, intensity and passing quality",
+          "es": "joven mediocampista defensivo del PSG, intensidad y calidad de pase"
+        }
+      }
+    },
+    {
+      "name": "Matheus Nunes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meio-campista do Manchester City, força e capacidade de chegada",
+          "en": "Manchester City midfielder, power and ability to arrive in the box",
+          "es": "centrocampista del Manchester City, fuerza y llegada al área"
+        }
+      }
+    },
+    {
+      "name": "Samú Costa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante de marcação do Mallorca, recuperação de bola e equilíbrio",
+          "en": "Mallorca holding midfielder, ball recovery and balance",
+          "es": "mediocampista de marca del Mallorca, recuperación y equilibrio"
+        }
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e craque do Manchester City, talento e liderança",
+          "en": "Manchester City captain and star, talent and leadership",
+          "es": "capitán y crack del Manchester City, talento y liderazgo"
+        }
+      }
+    },
+    {
+      "name": "Bruno Fernandes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia-armador do Manchester United, motor criativo da seleção",
+          "en": "Manchester United attacking midfielder, the national team's creative engine",
+          "es": "mediapunta del Manchester United, motor creativo de la selección"
+        }
+      }
+    },
+    {
+      "name": "Rafael Leão",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta-esquerda explosivo do Milan, drible e velocidade",
+          "en": "explosive Milan left winger, dribbling and pace",
+          "es": "extremo izquierdo explosivo del Milan, regate y velocidad"
+        }
+      }
+    },
+    {
+      "name": "Pedro Neto",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta do Chelsea, velocidade e capacidade de desequilíbrio",
+          "en": "Chelsea winger, pace and ability to unbalance defences",
+          "es": "extremo del Chelsea, velocidad y capacidad de desequilibrio"
+        }
+      }
+    },
+    {
+      "name": "Francisco Trincão",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta criativo do Sporting, drible e passe de qualidade",
+          "en": "creative Sporting winger, dribbling and quality passing",
+          "es": "extremo creativo del Sporting, regate y pase de calidad"
+        }
+      }
+    },
+    {
+      "name": "Francisco Conceição",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta-direita da Juventus, velocidade e capacidade de drible",
+          "en": "Juventus right winger, pace and dribbling ability",
+          "es": "extremo derecho de la Juventus, velocidad y regate"
+        }
+      }
+    },
+    {
+      "name": "Gonçalo Guedes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "atacante da Real Sociedad, polivalência no ataque",
+          "en": "Real Sociedad forward, versatility across the attack",
+          "es": "delantero de la Real Sociedad, polivalencia en el ataque"
+        }
+      }
+    },
+    {
+      "name": "João Félix",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "atacante criativo do Al Nassr, talento técnico e versatilidade",
+          "en": "creative Al Nassr forward, technical talent and versatility",
+          "es": "delantero creativo del Al Nassr, talento técnico y versatilidad"
+        }
+      }
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "maior ídolo da história portuguesa, recordista de gols por seleções",
+          "en": "Portugal's greatest idol in history, all-time top scorer in international football",
+          "es": "el mayor ídolo de la historia portuguesa, máximo goleador en selecciones nacionales"
+        }
+      }
+    },
+    {
+      "name": "Gonçalo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante do PSG, autor de hat-trick em Copa do Mundo",
+          "en": "PSG striker, scored a hat-trick at the World Cup",
+          "es": "delantero centro del PSG, autor de un hat-trick en un Mundial"
+        }
+      }
+    }
+  ]
+}

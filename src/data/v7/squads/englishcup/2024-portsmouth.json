@@ -1,0 +1,243 @@
+{
+  "id": "2024-portsmouth",
+  "year": 2024,
+  "club": "Portsmouth",
+  "shortName": "POR",
+  "title": {
+    "pt": "League One 2024",
+    "en": "League One 2024",
+    "es": "League One 2024"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#001489",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Portsmouth de John Mousinho encerrou um exílio de 12 anos longe da segunda divisão, vencendo o título da League One na temporada de seu 125º aniversário.",
+    "en": "John Mousinho's Portsmouth ended a 12-year exile from the second tier, winning the League One title in their 125th anniversary season.",
+    "es": "El Portsmouth de John Mousinho puso fin a un exilio de 12 años fuera de la segunda división, ganando el título de la League One en la temporada de su 125º aniversario."
+  },
+  "players": [
+    {
+      "name": "Will Norris",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assured goalkeeper through the title campaign"
+      }
+    },
+    {
+      "name": "Sean Raggett",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dominant centre-back and defensive leader"
+      }
+    },
+    {
+      "name": "Regan Poole",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing defender and captain"
+      }
+    },
+    {
+      "name": "Connor Ogilvie",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable left-sided defender"
+      }
+    },
+    {
+      "name": "Joe Rafferty",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back"
+      }
+    },
+    {
+      "name": "Marlon Pack",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced holding midfielder and skipper"
+      }
+    },
+    {
+      "name": "Joe Morrell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious midfielder and Wales international"
+      }
+    },
+    {
+      "name": "Abu Kamara",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "exciting loan winger who dazzled on the flank"
+      }
+    },
+    {
+      "name": "Paddy Lane",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct winger with end product"
+      }
+    },
+    {
+      "name": "Colby Bishop",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talismanic striker and top scorer in the title win"
+      }
+    },
+    {
+      "name": "Kusini Yengi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Australian forward providing an alternative up top"
+      }
+    },
+    {
+      "name": "Gavin Whyte",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker offering pace from the bench"
+      }
+    },
+    {
+      "name": "Tom Lowery",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder in the rotation"
+      }
+    },
+    {
+      "name": "Christian Saydee",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward used as a squad option"
+      }
+    }
+  ]
+}

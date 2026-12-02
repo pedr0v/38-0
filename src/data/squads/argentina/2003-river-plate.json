@@ -1,0 +1,284 @@
+{
+  "id": "2003-river-plate",
+  "year": 2003,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Campeonato Argentino Clausura 2003",
+    "en": "Argentine Primera División Clausura 2003",
+    "es": "Campeonato Argentino Clausura 2003"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "O River de Manuel Pellegrini somou um ponto nas duas primeiras rodadas do Clausura 2003 e depois engatou oito vitórias seguidas, entre elas um 6 a 0 no Huracán. Garantiu o título em 29 de junho, ao vencer o Olimpo em Bahía Blanca, com uma rodada de antecedência. Terminou com 43 pontos, quatro a mais que o Boca, e 43 gols, 12 deles de Fernando Cavenaghi. Na Libertadores, caiu nas quartas para o América, da Colômbia.",
+    "en": "Manuel Pellegrini's River took one point from the first two rounds of the 2003 Clausura and then won eight in a row, including a 6-0 at Huracán. They clinched the title on 29 June by beating Olimpo in Bahía Blanca, with a round to spare. River finished on 43 points, four more than Boca, with 43 goals, 12 of them from Fernando Cavenaghi. In the Copa Libertadores they lost in the quarter-finals to Colombia's América.",
+    "es": "El River de Manuel Pellegrini sumó un punto en las dos primeras fechas del Clausura 2003 y después encadenó ocho victorias seguidas, entre ellas un 6 a 0 a Huracán. Aseguró el título el 29 de junio, al ganarle a Olimpo en Bahía Blanca, con una fecha de anticipación. Terminó con 43 puntos, cuatro más que Boca, y 43 goles, 12 de Fernando Cavenaghi. En la Libertadores cayó en cuartos con el América de Colombia."
+  },
+  "players": [
+    {
+      "name": "Ángel Comizzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ricardo Rojas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Astrada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martin Demichelis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eduardo Coudet",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fernando Cavenaghi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andres D'Alessandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Victor Zapata",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José María Buljubasich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ariel Garcé",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Pereyra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matías Lequi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franco Costanzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Barrado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxi López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nelson Cuevas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucho González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gaston Fernandez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Ahumada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Esteban Fuertes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Husain",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martin del Campo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osmar Ferreyra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darío Husaín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Horacio Ameli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Ludueña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

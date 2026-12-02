@@ -1,0 +1,258 @@
+{
+  "id": "2009-real-salt-lake",
+  "year": 2009,
+  "club": "Real Salt Lake",
+  "shortName": "RSL",
+  "title": {
+    "pt": "MLS 2009",
+    "en": "MLS 2009",
+    "es": "MLS 2009"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#b30838",
+    "secondary": "#013a81"
+  },
+  "curiosity": {
+    "pt": "Nenhum campeão da MLS tinha terminado a temporada regular com mais derrotas que vitórias até o Real Salt Lake de Jason Kreis: 11 vitórias, 12 derrotas, 7 empates e a oitava e última vaga nos playoffs. Na chave do Leste, o time eliminou o Columbus Crew e passou pelo Chicago Fire nos pênaltis. Na final em Seattle, Findley empatou com o LA Galaxy em 1 a 1 e o primeiro título do clube saiu por 5 a 4 nos pênaltis, com o goleiro Nick Rimando como MVP.",
+    "en": "No MLS champion had finished the regular season with a losing record before Jason Kreis's Real Salt Lake: 11 wins, 12 defeats, 7 draws and the eighth and last playoff berth. Seeded into the Eastern bracket, they knocked out the Columbus Crew and got past the Chicago Fire on penalties. In the final in Seattle, Findley levelled at 1-1 against the LA Galaxy and the club's first title came 5-4 on penalties, with goalkeeper Nick Rimando named MVP.",
+    "es": "Ningún campeón de la MLS había terminado la temporada regular con más derrotas que victorias hasta el Real Salt Lake de Jason Kreis: 11 triunfos, 12 derrotas, 7 empates y el octavo y último cupo a los playoffs. En la llave del Este eliminó al Columbus Crew y superó al Chicago Fire por penales. En la final en Seattle, Findley empató 1 a 1 ante el LA Galaxy y el primer título del club llegó 5 a 4 en los penales, con el arquero Nick Rimando de MVP."
+  },
+  "players": [
+    {
+      "name": "Chris Seitz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tony Beltran",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robbie Russell",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jámison Olave",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kyle Beckerman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nat Borchers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Will Johnson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robbie Findley",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Morales",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean Alexandre",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yura Movsisyan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Espíndola",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Wingert",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nick Rimando",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Campos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ned Grabavoy",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rachid El Khalifi",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raphael Cox",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kyle Reynish",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tino Nuñez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Horst",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andy Williams",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clint Mathis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

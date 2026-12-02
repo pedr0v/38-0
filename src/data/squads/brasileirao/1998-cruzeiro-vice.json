@@ -1,0 +1,362 @@
+{
+  "id": "1998-cruzeiro-vice",
+  "year": 1998,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Vice do Brasileirão 1998",
+    "en": "Brasileirão 1998 runners-up",
+    "es": "Subcampeón del Brasileirão 1998"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeão da América em 97, o Cruzeiro de Dida e Levir Culpi abriu 2 a 0 no Mineirão na primeira final, levou o empate, e caiu diante do Corinthians na melhor de três decidida por 2 a 0 no Morumbi.",
+    "en": "Champion of the Americas in '97, the Cruzeiro of Dida and Levir Culpi went 2-0 up at the Mineirão in the first final, conceded the equalizer, and fell to Corinthians in the best-of-three decided 2-0 at the Morumbi.",
+    "es": "Campeón de América en el 97, el Cruzeiro de Dida y Levir Culpi se puso 2 a 0 arriba en el Mineirão en la primera final, sufrió el empate y cayó ante el Corinthians en la mejor de tres decidida por 2 a 0 en el Morumbi."
+  },
+  "players": [
+    {
+      "name": "Dida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro da Copa de 98 e quarto menos vazado da Série A, às vésperas do Milan"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato de Dida na campanha do vice"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral da era de ouro celeste, remanescente da Libertadores 97"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a primeira final no Mineirão pela direita"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na decisão do Morumbi pelo lado direito da defesa"
+      }
+    },
+    {
+      "name": "Marcelo Djian",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bola de Prata de 98, cérebro da zaga celeste nas três finais"
+      }
+    },
+    {
+      "name": "Wilson Gottardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o xerife capitão da Libertadores 97 ainda comandava a defesa"
+      }
+    },
+    {
+      "name": "Gilberto",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "técnico e versátil, alternou lateral e meio nas finais"
+      }
+    },
+    {
+      "name": "Gustavo",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "presente nas três finais, ora na esquerda, ora no meio-campo"
+      }
+    },
+    {
+      "name": "Djair",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante das decisões contra o Corinthians"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcador aguerrido da era de ouro celeste"
+      }
+    },
+    {
+      "name": "Marcos Paulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da Toca que começou a primeira final no Mineirão"
+      }
+    },
+    {
+      "name": "Valdir",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência no rodízio do meio-campo nas três finais"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "recordista de títulos pelo clube, futuro pentacampeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Valdo",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "de volta da Europa, Bola de Prata de 98 e gol na primeira final"
+      }
+    },
+    {
+      "name": "Caio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o meia do vice da Lusa em 96 viveu outra final perdida em 98"
+      }
+    },
+    {
+      "name": "Cleisson",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prata da casa versátil em sua despedida da Toca"
+      }
+    },
+    {
+      "name": "Elivélton",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "autor do gol do título da Libertadores 97, opção pela esquerda em 98"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de três Copas, marcou no 2 a 2 da primeira final"
+      }
+    },
+    {
+      "name": "Fábio Júnior",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "18 gols e Bola de Prata em 98, vendido à Roma na sequência"
+      }
+    },
+    {
+      "name": "Marcelo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo da Libertadores 97, fez o gol celeste na segunda final"
+      }
+    },
+    {
+      "name": "Alex Alves",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "vice pela Lusa em 96, ficou no banco da decisão antes de explodir em 99"
+      }
+    }
+  ]
+}

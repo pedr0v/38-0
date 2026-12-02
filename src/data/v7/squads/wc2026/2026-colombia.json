@@ -1,0 +1,417 @@
+{
+  "id": "2026-colombia",
+  "year": 2026,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "curiosity": {
+    "pt": "Finalista da Copa America 2024, a Colombia volta a Copa do Mundo em 2026 embalada pela genialidade de James Rodriguez e o poder de Luis Diaz.",
+    "en": "A finalist at the 2024 Copa America, Colombia returns to the World Cup in 2026 driven by the genius of James Rodriguez and the power of Luis Diaz.",
+    "es": "Finalista de la Copa América 2024, Colombia vuelve a la Copa del Mundo en 2026 impulsada por la genialidad de James Rodriguez y el poder de Luis Diaz."
+  },
+  "players": [
+    {
+      "name": "Camilo Vargas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro experiente e regular, dono da meta colombiana.",
+          "en": "Experienced and consistent goalkeeper, owner of the Colombian goal.",
+          "es": "Portero experimentado y regular, dueño de la portería colombiana."
+        }
+      }
+    },
+    {
+      "name": "David Ospina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro veterano e maior recordista de jogos pela selecao, lideranca no vestiario.",
+          "en": "Veteran goalkeeper and the nation's most-capped player ever, a leader in the dressing room.",
+          "es": "Portero veterano y el jugador con mas partidos en la historia de la seleccion, lider en el vestuario."
+        }
+      }
+    },
+    {
+      "name": "Alvaro Montero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro alto e seguro do Velez Sarsfield, terceira opcao na meta.",
+          "en": "Tall, dependable Velez Sarsfield goalkeeper, the third option in goal.",
+          "es": "Portero alto y seguro del Velez Sarsfield, tercera opcion en la porteria."
+        }
+      }
+    },
+    {
+      "name": "Daniel Munoz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral intenso do Crystal Palace, forte no apoio e na marcacao.",
+          "en": "Intense full-back for Crystal Palace, strong going forward and in marking.",
+          "es": "Lateral intenso del Crystal Palace, fuerte en el apoyo y en la marca."
+        }
+      }
+    },
+    {
+      "name": "Davinson Sanchez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro veloz e experiente, lider da defesa colombiana.",
+          "en": "Quick and experienced centre-back, leader of the Colombian defence.",
+          "es": "Central rápido y experimentado, líder de la defensa colombiana."
+        }
+      }
+    },
+    {
+      "name": "Yerry Mina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor alto e dominante no jogo aereo nas duas areas.",
+          "en": "Tall defender, dominant in the air in both boxes.",
+          "es": "Defensor alto y dominante en el juego aéreo en ambas áreas."
+        }
+      }
+    },
+    {
+      "name": "Jhon Lucumi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Bologna, forte na marcacao e seguro na saida de bola.",
+          "en": "Bologna centre-back, strong in the tackle and assured in possession.",
+          "es": "Central del Bologna, fuerte en la marca y seguro en la salida de balon."
+        }
+      }
+    },
+    {
+      "name": "Santiago Arias",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito veterano, experiencia em duas Copas pela Colombia.",
+          "en": "Veteran right-back with experience from two World Cups for Colombia.",
+          "es": "Lateral derecho veterano con experiencia en dos Mundiales con Colombia."
+        }
+      }
+    },
+    {
+      "name": "Willer Ditta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Cruz Azul, firme na marcacao e bom no jogo aereo.",
+          "en": "Cruz Azul centre-back, firm in the tackle and strong in the air.",
+          "es": "Central del Cruz Azul, firme en la marca y bueno en el juego aereo."
+        }
+      }
+    },
+    {
+      "name": "Deiver Machado",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo do Nantes, veloz e ativo no apoio ofensivo.",
+          "en": "Nantes left-back, quick and active joining the attack.",
+          "es": "Lateral izquierdo del Nantes, veloz y activo en el apoyo ofensivo."
+        }
+      }
+    },
+    {
+      "name": "Johan Mojica",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo veloz com bom poder de cruzamento.",
+          "en": "Quick left-back with good crossing ability.",
+          "es": "Lateral izquierdo veloz con buena capacidad de centro."
+        }
+      }
+    },
+    {
+      "name": "Richard Rios",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante revelacao, recupera bolas e da saida com qualidade.",
+          "en": "Breakout defensive midfielder, wins the ball back and builds play with quality.",
+          "es": "Mediocampista defensivo revelación, recupera balones y da salida con calidad."
+        }
+      }
+    },
+    {
+      "name": "Jefferson Lerma",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante combativo do Crystal Palace, equilibrio do meio-campo.",
+          "en": "Combative defensive midfielder for Crystal Palace, the balance of the midfield.",
+          "es": "Mediocampista defensivo combativo del Crystal Palace, el equilibrio del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Kevin Castano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante jovem do River Plate, dinamico na recuperacao e na primeira saida.",
+          "en": "Young River Plate defensive midfielder, dynamic in winning the ball and starting moves.",
+          "es": "Mediocampista defensivo joven del River Plate, dinamico en la recuperacion y la primera salida."
+        }
+      }
+    },
+    {
+      "name": "Gustavo Puerta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante jovem do Racing Santander, promessa de marcacao e organizacao.",
+          "en": "Young Racing Santander defensive midfielder, a promising ball-winner and organiser.",
+          "es": "Mediocampista defensivo joven del Racing Santander, promesa de marca y organizacion."
+        }
+      }
+    },
+    {
+      "name": "Juan Portilla",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante do Athletico Paranaense, combativo na recuperacao de bolas.",
+          "en": "Athletico Paranaense defensive midfielder, combative at winning the ball back.",
+          "es": "Mediocampista defensivo del Athletico Paranaense, combativo en la recuperacion."
+        }
+      }
+    },
+    {
+      "name": "James Rodriguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Maior craque da geracao, maestro e artilheiro da Copa America 2024.",
+          "en": "The greatest star of the generation, playmaker and top scorer of the 2024 Copa America.",
+          "es": "El mayor crack de la generación, maestro y goleador de la Copa América 2024."
+        }
+      }
+    },
+    {
+      "name": "Juan Fernando Quintero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia criativo do River Plate, passe de qualidade e bolas paradas.",
+          "en": "Creative attacking midfielder at River Plate, quality passing and set-pieces.",
+          "es": "Mediapunta creativo del River Plate, pase de calidad y balones parados."
+        }
+      }
+    },
+    {
+      "name": "Jorge Carrascal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia driblador do Flamengo, talento para desequilibrar entre as linhas.",
+          "en": "Dribbling attacking midfielder at Flamengo, talented at unlocking defences between the lines.",
+          "es": "Mediapunta gambeteador del Flamengo, talento para desequilibrar entre lineas."
+        }
+      }
+    },
+    {
+      "name": "Jhon Arias",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante habilidoso e trabalhador, desequilibra pela direita.",
+          "en": "Skilful and hard-working attacker, causes trouble down the right.",
+          "es": "Atacante habilidoso y trabajador, desequilibra por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Luis Diaz",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta-esquerda explosivo do Bayern de Munique, principal estrela da selecao.",
+          "en": "Explosive left winger for Bayern Munich, the team's main star.",
+          "es": "Extremo izquierdo explosivo del Bayern de Munich, la principal estrella de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Jaminton Campaz",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta canhoto do Rosario Central, driblador e veloz pelos lados.",
+          "en": "Left-footed Rosario Central winger, a quick dribbler down the flanks.",
+          "es": "Extremo zurdo del Rosario Central, gambeteador y veloz por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Carlos Andres Gomez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta-direita do Vasco da Gama, encarador e perigoso no um contra um.",
+          "en": "Vasco da Gama right winger, direct and dangerous in one-on-ones.",
+          "es": "Extremo derecho del Vasco da Gama, encarador y peligroso en el uno contra uno."
+        }
+      }
+    },
+    {
+      "name": "Cucho Hernandez",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante versatil do Real Betis, finalizador movel e tecnico.",
+          "en": "Versatile Real Betis forward, a mobile and technical finisher.",
+          "es": "Delantero versatil del Real Betis, finalizador movil y tecnico."
+        }
+      }
+    },
+    {
+      "name": "Luis Suarez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante goleador do Sporting, oportunista dentro da area.",
+          "en": "Goalscoring striker at Sporting CP, a poacher inside the box.",
+          "es": "Delantero centro goleador del Sporting, oportunista dentro del area."
+        }
+      }
+    },
+    {
+      "name": "Jhon Cordoba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante forte e fisico do Krasnodar, referencia de area.",
+          "en": "Strong, physical striker at Krasnodar, a target man in the box.",
+          "es": "Delantero centro fuerte y fisico del Krasnodar, referencia de area."
+        }
+      }
+    }
+  ]
+}

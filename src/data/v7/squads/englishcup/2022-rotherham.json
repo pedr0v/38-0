@@ -1,0 +1,243 @@
+{
+  "id": "2022-rotherham",
+  "year": 2022,
+  "club": "Rotherham United",
+  "shortName": "ROT",
+  "title": {
+    "pt": "League One 2022 (vice)",
+    "en": "League One 2022 (vice)",
+    "es": "League One 2022 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D71920",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Rotherham United terminou como vice-campeão atrás do Wigan em 2021-22, selando o acesso automático de volta à Championship na primeira tentativa.",
+    "en": "Rotherham United finished runners-up to Wigan in 2021-22, sealing automatic promotion back to the Championship at the first attempt.",
+    "es": "El Rotherham United terminó como subcampeón por detrás del Wigan en 2021-22, sellando el ascenso automático de vuelta a la Championship al primer intento."
+  },
+  "players": [
+    {
+      "name": "Viktor Johansson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Swedish keeper who made crucial late-season saves"
+      }
+    },
+    {
+      "name": "Wes Harding",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic full-back in the back line"
+      }
+    },
+    {
+      "name": "Michael Ihiekwe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rock at the heart of the defence"
+      }
+    },
+    {
+      "name": "Richard Wood",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran captain and centre-back leader"
+      }
+    },
+    {
+      "name": "Joshua Kayode",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker offering pace off the bench"
+      }
+    },
+    {
+      "name": "Mickel Miller",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-back covering the left flank"
+      }
+    },
+    {
+      "name": "Ben Wiles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy product and creative midfield engine"
+      }
+    },
+    {
+      "name": "Ollie Rathbone",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder breaking up play"
+      }
+    },
+    {
+      "name": "Dan Barlaser",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "set-piece specialist controlling tempo"
+      }
+    },
+    {
+      "name": "Chiedozie Ogbene",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "explosive Republic of Ireland winger"
+      }
+    },
+    {
+      "name": "Michael Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful target man and top scorer"
+      }
+    },
+    {
+      "name": "Freddie Ladapo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "mobile forward forming a key strike partnership"
+      }
+    },
+    {
+      "name": "Rarmani Edmonds-Green",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing depth"
+      }
+    },
+    {
+      "name": "Jordi Osei-Tutu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking full-back on loan"
+      }
+    }
+  ]
+}

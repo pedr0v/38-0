@@ -1,0 +1,286 @@
+{
+  "id": "usa-2002",
+  "year": 2002,
+  "club": "United States",
+  "shortName": "USA",
+  "title": {
+    "pt": "Quartas de final 2002",
+    "en": "Quarterfinals 2002",
+    "es": "Cuartos de final 2002"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#B22234",
+    "secondary": "#3C3B6E"
+  },
+  "curiosity": {
+    "pt": "Dados como mortos antes do apito inicial, os EUA surpreenderam Portugal por 3 a 2, venceram o México por 2 a 0 nas famosas oitavas do 'dos a cero' e dominaram a Alemanha nas quartas — onde apenas uma mão não marcada de Torsten Frings em cima da linha barrou o chute de Berhalter e impediu os americanos de forçar a prorrogação.",
+    "en": "Written off before kickoff, the USA stunned Portugal 3-2, beat Mexico 2-0 in the famous 'dos a cero' round of 16, and outplayed Germany in the quarterfinal — where only Torsten Frings' uncalled goal-line handball kept Berhalter's shot out and the Americans from forcing extra time.",
+    "es": "Dados por muertos antes del pitido inicial, los EE. UU. sorprendieron a Portugal por 3 a 2, vencieron a México por 2 a 0 en los famosos octavos del 'dos a cero' y dominaron a Alemania en los cuartos — donde solo una mano no señalada de Torsten Frings sobre la línea detuvo el disparo de Berhalter e impidió que los estadounidenses forzaran la prórroga."
+  },
+  "players": [
+    {
+      "name": "Brad Friedel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved penalties in consecutive matches against South Korea and Poland — the wall the quarterfinal run was built on."
+      }
+    },
+    {
+      "name": "Claudio Reyna",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain America: the only US player ever named to the FIFA World Cup All-Star team, pulling the strings of the 2002 run."
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Twenty-year-old revelation who scored against Poland and headed in the second 'dos a cero' goal against Mexico."
+      }
+    },
+    {
+      "name": "Brian McBride",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Fearless target man whose diving header sank Portugal and whose finish opened the scoring against Mexico."
+      }
+    },
+    {
+      "name": "John O'Brien",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Ajax-schooled midfielder who pounced for the shock fourth-minute opener against Portugal."
+      }
+    },
+    {
+      "name": "Eddie Pope",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "The classiest American center-back of his era, anchoring the line through the knockout run."
+      }
+    },
+    {
+      "name": "Tony Sanneh",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Marauding right-back whose late header against Germany nearly forced extra time in the quarterfinal."
+      }
+    },
+    {
+      "name": "Kasey Keller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A world-class keeper in his own right, stuck behind Friedel in America's deepest position."
+      }
+    },
+    {
+      "name": "DaMarcus Beasley",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Twenty-year-old jet on the left wing who terrorized Portugal's full-backs in the opening upset."
+      }
+    },
+    {
+      "name": "Pablo Mastroeni",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless ball-winner who screened the back line in the wins over Portugal and Mexico."
+      }
+    },
+    {
+      "name": "Clint Mathis",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Mohawked maverick who chested down and lashed in the goal against co-hosts South Korea."
+      }
+    },
+    {
+      "name": "Frankie Hejduk",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Surfer-turned-full-back whose endless engine covered both flanks across the run to the last eight."
+      }
+    },
+    {
+      "name": "Eddie Lewis",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "His left-footed cross picked out Donovan for the second goal in the 'dos a cero' defeat of Mexico."
+      }
+    },
+    {
+      "name": "Gregg Berhalter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "His goal-bound shot against Germany was stopped on the line by Frings' arm — the phantom handball of 2002."
+      }
+    },
+    {
+      "name": "Jeff Agoos",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veteran defender who started all three group games before injury ended his tournament."
+      }
+    },
+    {
+      "name": "Earnie Stewart",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hero of 1994 against Colombia, now a steadying veteran presence at his third World Cup."
+      }
+    },
+    {
+      "name": "Cobi Jones",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dreadlocked super-sub at his third World Cup, bringing chaos off the bench against Mexico and Germany."
+      }
+    },
+    {
+      "name": "Steve Cherundolo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Hannover's young right-back who watched from the bench in 2002 before starring in 2006 and 2010."
+      }
+    },
+    {
+      "name": "Josh Wolff",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Surprise starter against Mexico whose clever layoff set up McBride's opener in the round of 16."
+      }
+    },
+    {
+      "name": "Joe-Max Moore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Everton forward and veteran of three World Cups, used off the bench in the group stage."
+      }
+    },
+    {
+      "name": "David Regis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "French-born left-back back for a second World Cup after starting throughout France 1998."
+      }
+    },
+    {
+      "name": "Tony Meola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Captain of the 1990 and 1994 teams, returning as the third goalkeeper and locker-room elder."
+      }
+    },
+    {
+      "name": "Carlos Llamosa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Colombian-born defender who survived the 1993 World Trade Center bombing on his way to a World Cup squad."
+      }
+    }
+  ]
+}

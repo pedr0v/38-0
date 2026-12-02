@@ -1,0 +1,332 @@
+{
+  "id": "1977-man-united",
+  "year": 1977,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 1977",
+    "en": "FA Cup 1977",
+    "es": "FA Cup 1977"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O jovem e ofensivo Manchester United de Tommy Docherty venceu o Liverpool, que buscava a tríplice coroa, por 2 a 1 na final da FA Cup de 1977, negando aos rivais um lugar na história.",
+    "en": "Tommy Docherty's young, attacking Manchester United beat treble-chasing Liverpool 2-1 in the 1977 FA Cup final, denying their rivals a place in history.",
+    "es": "El joven y ofensivo Manchester United de Tommy Docherty venció al Liverpool, que buscaba el triplete, por 2 a 1 en la final de la FA Cup de 1977, negando a sus rivales un lugar en la historia."
+  },
+  "players": [
+    {
+      "name": "Alex Stepney",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran goalkeeper and 1968 European Cup winner still going strong"
+      }
+    },
+    {
+      "name": "Paddy Roche",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish reserve goalkeeper deputising for Stepney"
+      }
+    },
+    {
+      "name": "Jimmy Nicholl",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking Northern Ireland right-back who came through the youth ranks"
+      }
+    },
+    {
+      "name": "Stewart Houston",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "solid Scottish left-back, though injury cost him the final"
+      }
+    },
+    {
+      "name": "Brian Greenhoff",
+      "pos": [
+        "ZAG",
+        "LD",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England defender, composed and reliable at the back"
+      }
+    },
+    {
+      "name": "Martin Buchan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "cool, classy Scottish captain and elegant centre-half"
+      }
+    },
+    {
+      "name": "Arthur Albiston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young Scottish left-back who stepped in to play the cup final"
+      }
+    },
+    {
+      "name": "David McCreery",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-running Northern Ireland midfielder and a useful super-sub"
+      }
+    },
+    {
+      "name": "Sammy McIlroy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "creative Northern Ireland midfielder, the 'last Busby Babe'"
+      }
+    },
+    {
+      "name": "Lou Macari",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "lively Scottish forward-midfielder whose deflected shot won the final"
+      }
+    },
+    {
+      "name": "Gerry Daly",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "neat Irish midfielder and reliable penalty taker"
+      }
+    },
+    {
+      "name": "Steve Coppell",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless, intelligent England winger and graduate signing"
+      }
+    },
+    {
+      "name": "Gordon Hill",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "thrilling, goal-scoring left-winger and crowd favourite 'Merlin'"
+      }
+    },
+    {
+      "name": "Stuart Pearson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "sharp England striker 'Pancho' who opened the scoring in the final"
+      }
+    },
+    {
+      "name": "Jimmy Greenhoff",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever, unselfish forward whose deflection sealed the cup"
+      }
+    },
+    {
+      "name": "Tommy Jackson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Northern Ireland midfielder providing cover"
+      }
+    },
+    {
+      "name": "Alex Forsyth",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scottish full-back offering defensive depth"
+      }
+    },
+    {
+      "name": "Tony Grimshaw",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder on the books"
+      }
+    },
+    {
+      "name": "Chris McGrath",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland winger providing wide cover"
+      }
+    },
+    {
+      "name": "Ashley Grimes",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Irish utility player coming through"
+      }
+    }
+  ]
+}

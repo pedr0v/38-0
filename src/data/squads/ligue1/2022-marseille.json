@@ -1,0 +1,266 @@
+{
+  "id": "2022-marseille",
+  "year": 2022,
+  "club": "Marseille",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Vice da Ligue 1 2022",
+    "en": "Ligue 1 2022 runners-up",
+    "es": "Subcampeón de la Ligue 1 2022"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#2faee0",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Olympique de Marseille de Jorge Sampaoli terminou em segundo com 71 pontos, 15 atrás do Paris Saint-Germain e dois à frente do Monaco, depois de golear o Strasbourg por 4 a 0 na última rodada. Eliminado na fase de grupos da Europa League, o time chegou às semifinais da Conference League e caiu para o Feyenoord por 3 a 2 no placar agregado. Dimitri Payet foi o artilheiro do clube na liga, com 12 gols, e Arkadiusz Milik marcou 20 na temporada.",
+    "en": "Jorge Sampaoli's Marseille finished second on 71 points, 15 behind Paris Saint-Germain and two ahead of Monaco, after beating Strasbourg 4-0 on the final day. Out of the Europa League in the group stage, they went on to reach the Europa Conference League semi-finals, losing 3-2 on aggregate to Feyenoord. Dimitri Payet was the club's top league scorer with 12 goals, and Arkadiusz Milik scored 20 in all competitions.",
+    "es": "El Olympique de Marsella de Jorge Sampaoli terminó segundo con 71 puntos, 15 menos que el Paris Saint-Germain y dos más que el Mónaco, tras golear 4 a 0 al Estrasburgo en la última fecha. Eliminado en la fase de grupos de la Europa League, llegó a las semifinales de la Conference League y cayó ante el Feyenoord por 3 a 2 en el global. Dimitri Payet fue el goleador del club en la liga, con 12 tantos, y Arkadiusz Milik marcó 20 en la temporada."
+  },
+  "players": [
+    {
+      "name": "William Saliba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álvaro González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Boubacar Kamara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Balerdi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Guendouzi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amine Harit",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gerson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arkadiusz Milik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dimitri Payet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Henrique",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bamba Dieng",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cédric Bakambu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luan Peres",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Duje Ćaleta-Car",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pau López",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cengiz Ünder",
+      "pos": [
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Konrad de la Fuente",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Valentin Rongier",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pape Gueye",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sead Kolašinac",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Oussama Targhalline",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pol Lirola",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Salim Ben Seghir",
+      "pos": [
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

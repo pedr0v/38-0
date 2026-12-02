@@ -1,0 +1,302 @@
+{
+  "id": "copaamerica-2011-venezuela",
+  "year": 2011,
+  "club": "Venezuela",
+  "shortName": "VEN",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 2011",
+    "en": "Historic 2011 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 2011"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 2011.",
+    "en": "This team competed in the 2011 Copa América.",
+    "es": "Esta selección disputó la Copa América de 2011."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#800020",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Renny Vega",
+      "no": "1",
+      "club": "Caracas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Luis Granados",
+      "no": "2",
+      "club": "Real Esppor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Manuel Rey",
+      "no": "3",
+      "club": "Mineros de Guayana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oswaldo Vizcarrondo",
+      "no": "4",
+      "club": "Deportivo Anzoátegui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giácomo Di Giorgi",
+      "no": "5",
+      "club": "Deportivo Anzoátegui",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Cichero",
+      "no": "6",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miku",
+      "no": "7",
+      "club": "Getafe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tomás Rincón",
+      "no": "8",
+      "club": "Hamburger SV",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giancarlo Maldonado",
+      "no": "9",
+      "club": "Atlante",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yohandry Orozco",
+      "no": "10",
+      "club": "VfL Wolfsburg",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César González",
+      "no": "11",
+      "club": "Gimnasia La Plata",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Morales",
+      "no": "12",
+      "club": "Deportivo Anzoátegui",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Manuel Seijas",
+      "no": "13",
+      "club": "Santa Fe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Franklin Lucena",
+      "no": "14",
+      "club": "Caracas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Moreno",
+      "no": "15",
+      "club": "Chivas USA",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Rosales",
+      "no": "16",
+      "club": "Twente",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Arismendi",
+      "no": "17",
+      "club": "Deportivo Anzoátegui",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Arango",
+      "no": "18",
+      "club": "Borussia Mönchengladbach",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Meza",
+      "no": "19",
+      "club": "Zamora",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Grenddy Perozo",
+      "no": "20",
+      "club": "Boyacá Chicó",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexander González",
+      "no": "21",
+      "club": "Caracas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dani Hernández",
+      "no": "22",
+      "club": "Real Murcia",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salomón Rondón",
+      "no": "23",
+      "club": "Málaga",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

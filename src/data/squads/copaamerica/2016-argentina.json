@@ -1,0 +1,309 @@
+{
+  "id": "copaamerica-2016-argentina",
+  "year": 2016,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2016",
+    "en": "2016 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2016"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2016.",
+    "en": "This team finished second in the 2016 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2016."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Sergio Romero",
+      "no": "1",
+      "club": "Manchester United",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonatan Maidana",
+      "no": "2",
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Facundo Roncaglia",
+      "no": "3",
+      "club": "Fiorentina",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Mercado",
+      "no": "4",
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matías Kranevitter",
+      "no": "5",
+      "club": "Atlético Madrid",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Biglia",
+      "no": "6",
+      "club": "Lazio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "no": "7",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Augusto Fernández",
+      "no": "8",
+      "club": "Atlético Madrid",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gonzalo Higuaín",
+      "no": "9",
+      "club": "Napoli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lionel Messi",
+      "no": "10",
+      "club": "Barcelona",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Agüero",
+      "no": "11",
+      "club": "Manchester City",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nahuel Guzmán",
+      "no": "12",
+      "club": "UANL",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramiro Funes Mori",
+      "no": "13",
+      "club": "Everton",
+      "pos": [
+        "ZAG",
+        "LE",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Mascherano",
+      "no": "14",
+      "club": "Barcelona",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Cuesta",
+      "no": "15",
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcos Rojo",
+      "no": "16",
+      "club": "Manchester United",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "no": "17",
+      "club": "Manchester City",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erik Lamela",
+      "no": "18",
+      "club": "Tottenham Hotspur",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Éver Banega",
+      "no": "19",
+      "club": "Sevilla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Gaitán",
+      "no": "20",
+      "club": "Benfica",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Pastore",
+      "no": "21",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ezequiel Lavezzi",
+      "no": "22",
+      "club": "Hebei China Fortune",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mariano Andújar",
+      "no": "23",
+      "club": "Estudiantes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

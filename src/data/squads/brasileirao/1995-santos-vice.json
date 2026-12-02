@@ -1,0 +1,313 @@
+{
+  "id": "1995-santos-vice",
+  "year": 1995,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Brasileirão 1995",
+    "en": "Brasileirão 1995 runners-up",
+    "es": "Subcampeón del Brasileirão 1995"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Santos mágico de Giovanni e Jamelli encantou o país em 95, mas parou na final diante do Botafogo de Túlio: derrota no Maracanã e empate no Pacaembu selaram o vice.",
+    "en": "The magical Santos of Giovanni and Jamelli enchanted the country in '95, but fell in the final against Túlio's Botafogo: a defeat at the Maracanã and a draw at the Pacaembu sealed the runner-up finish.",
+    "es": "El mágico Santos de Giovanni y Jamelli encantó al país en el 95, pero se detuvo en la final ante el Botafogo de Túlio: derrota en el Maracanã y empate en el Pacaembu sellaron el subcampeonato."
+  },
+  "players": [
+    {
+      "name": "Edinho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o filho de Pelé defendeu o gol santista nas duas finais de 95"
+      }
+    },
+    {
+      "name": "Gilberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Marquinhos Capixaba",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral titular nas duas decisões contra o Botafogo"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a final do Pacaembu na defesa santista"
+      }
+    },
+    {
+      "name": "Narciso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro elegante revelado na Vila, logo chegaria à Seleção"
+      }
+    },
+    {
+      "name": "Paulo Ronaldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição da zaga na campanha de 95"
+      }
+    },
+    {
+      "name": "Marcos Adriano",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo da final do Pacaembu"
+      }
+    },
+    {
+      "name": "Marcos Paulo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a primeira final no Maracanã"
+      }
+    },
+    {
+      "name": "Gallo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão do meio-campo na campanha do vice de 95"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante titular nas duas finais contra o Botafogo"
+      }
+    },
+    {
+      "name": "Vágner",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem volante que depois rodaria a Europa pelo Celta"
+      }
+    },
+    {
+      "name": "Pintado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação experiente no rodízio do meio santista"
+      }
+    },
+    {
+      "name": "Giovanni",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Messias da Vila: 17 gols no Brasileirão 95 e passaporte carimbado para o Barcelona"
+      }
+    },
+    {
+      "name": "Jamelli",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Giovanni na armação do time mágico de 95"
+      }
+    },
+    {
+      "name": "Marcelo Passos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia titular nas duas finais do Brasileirão 95"
+      }
+    },
+    {
+      "name": "Robert",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talento canhoto que começou as duas decisões"
+      }
+    },
+    {
+      "name": "Camanducaia",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante da final do Pacaembu, xodó da Vila em 95"
+      }
+    },
+    {
+      "name": "Macedo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas duas finais contra o Botafogo"
+      }
+    },
+    {
+      "name": "Whelliton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do grupo de apoio do vice de 95"
+      }
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "2020-america",
+  "year": 2020,
+  "club": "América",
+  "shortName": "AME",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2019",
+    "en": "Liga MX Apertura 2019 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2019"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffe600",
+    "secondary": "#002d62"
+  },
+  "curiosity": {
+    "pt": "Sexto na fase regular do Apertura 2019 com 31 pontos, o América de Miguel Herrera virou as quartas contra o Tigres com um 4 a 2 fora de casa e passou pelo Morelia na semifinal pela melhor campanha, depois de 2 a 2 no agregado. Na final, perdeu por 2 a 1 em Monterrey, venceu pelo mesmo placar no Estadio Azteca com gols de Federico Viñas e Richard Sánchez e caiu nos pênaltis por 4 a 2. Henry Martín fez 8 gols no torneio.",
+    "en": "Sixth in the Apertura 2019 regular phase with 31 points, Miguel Herrera's América turned their quarter-final against Tigres around with a 4-2 away win and got past Morelia in the semi-finals as the higher seed after a 2-2 aggregate draw. In the final they lost 2-1 in Monterrey, won by the same score at the Estadio Azteca through Federico Viñas and Richard Sánchez and fell 4-2 on penalties. Henry Martín scored 8 goals in the tournament.",
+    "es": "Sexto en la fase regular del Apertura 2019 con 31 puntos, el América de Miguel Herrera remontó los cuartos ante Tigres con un 4 a 2 como visitante y superó a Morelia en semifinales por su mejor posición en la tabla, tras un 2 a 2 global. En la final perdió 2 a 1 en Monterrey, ganó por el mismo marcador en el Estadio Azteca con goles de Federico Viñas y Richard Sánchez y cayó en los penales por 4 a 2. Henry Martín hizo 8 goles en el torneo."
+  },
+  "players": [
+    {
+      "name": "Guillermo Ochoa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Jiménez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Sánchez",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bruno Valdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emanuel Aguilera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paul Aguilar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Ibargüen",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Benedetti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastián Córdova",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richard Sánchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roger Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovani dos Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolás Castillo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Henry Martín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Viñas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guido Rodríguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato Ibarra",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

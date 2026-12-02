@@ -1,0 +1,317 @@
+{
+  "id": "2008-fluminense-lib-vice",
+  "year": 2008,
+  "club": "Fluminense",
+  "shortName": "FLU",
+  "title": {
+    "pt": "Vice da Libertadores 2008",
+    "en": "Libertadores 2008 runners-up",
+    "es": "Subcampeón de la Libertadores 2008"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#7A1F3D",
+    "secondary": "#006B3F"
+  },
+  "curiosity": {
+    "pt": "Para chegar à sua primeira final, o Fluminense de Renato Gaúcho derrubou o São Paulo nas quartas e o Boca Juniors, atual campeão, na semifinal. Depois do 4 a 2 da LDU em Quito, Thiago Neves fez três gols no 3 a 1 do Maracanã, diante de mais de 86 mil torcedores, e a decisão foi para a prorrogação. Nos pênaltis, o goleiro Cevallos pegou três cobranças e os equatorianos venceram por 3 a 1.",
+    "en": "To reach their first final, Renato Gaúcho's Fluminense knocked out São Paulo in the quarter-finals and holders Boca Juniors in the semi-finals. After losing 4-2 to LDU in Quito, Thiago Neves scored a hat-trick in a 3-1 win at the Maracanã, in front of more than 86,000, to force extra time. In the shoot-out goalkeeper José Francisco Cevallos saved three kicks and the Ecuadorians won 3-1.",
+    "es": "Para llegar a su primera final, el Fluminense de Renato Gaúcho eliminó a São Paulo en cuartos y a Boca Juniors, el campeón vigente, en la semifinal. Tras el 4 a 2 de Liga en Quito, Thiago Neves marcó tres goles en el 3 a 1 del Maracanã, ante más de 86 mil hinchas, y la definición se fue al alargue. En los penales, el arquero Cevallos atajó tres remates y los ecuatorianos ganaron 3 a 1."
+  },
+  "players": [
+    {
+      "name": "Fernando Henrique",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ricardo Berna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou na goleada de 6 a 0 sobre o Arsenal de Sarandí na fase de grupos"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 2 com o Boca Juniors na ida da semifinal"
+      }
+    },
+    {
+      "name": "Luiz Alberto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão, foi expulso no fim da prorrogação do jogo de volta no Maracanã"
+      }
+    },
+    {
+      "name": "Júnior César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final e encerrou a carreira no Fluminense em 2008"
+      }
+    },
+    {
+      "name": "Ygor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Emprestado ao Fluminense na temporada de 2008, foi titular nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Arouca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Cícero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Único tricolor a converter sua cobrança na decisão por pênaltis"
+      }
+    },
+    {
+      "name": "Conca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou em Quito na ida da final e parou em Cevallos na disputa de pênaltis"
+      }
+    },
+    {
+      "name": "Thiago Neves",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez três gols no Maracanã e quatro na final, mas perdeu sua cobrança nos pênaltis"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Tartá",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Washington",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez 6 gols no torneio, dois deles no 3 a 1 sobre o São Paulo nas quartas"
+      }
+    },
+    {
+      "name": "Dodô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra São Paulo e Boca Juniors no mata-mata e entrou nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Alan",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Somália",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "2017-roma",
+  "year": 2017,
+  "club": "Roma",
+  "shortName": "ROM",
+  "title": {
+    "pt": "Vice da Serie A 2017",
+    "en": "Serie A 2017 runners-up",
+    "es": "Subcampeón de la Serie A 2017"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#8e1f2f",
+    "secondary": "#f0bc42"
+  },
+  "curiosity": {
+    "pt": "Foi a 24ª e última temporada de Francesco Totti, encerrada com a vitória por 3 a 2 sobre o Genoa em 28 de maio de 2017, com gol de Diego Perotti aos 90 minutos. A Roma de Luciano Spalletti fez 87 pontos, quatro a menos que a Juventus e um a mais que o Napoli. Edin Džeko foi o artilheiro da Serie A com 29 gols e dividiu a artilharia da Liga Europa, com oito.",
+    "en": "This was Francesco Totti's 24th and last season, ending with a 3-2 win over Genoa on 28 May 2017 in which Diego Perotti scored in the 90th minute. Luciano Spalletti's Roma took 87 points, four fewer than Juventus and one more than Napoli. Edin Džeko was Serie A's top scorer with 29 goals and shared the Europa League top scorer award with eight.",
+    "es": "Fue la temporada número 24 y la última de Francesco Totti, cerrada con el triunfo por 3 a 2 sobre el Genoa el 28 de mayo de 2017, con gol de Diego Perotti a los 90 minutos. La Roma de Luciano Spalletti sumó 87 puntos, cuatro menos que la Juventus y uno más que el Napoli. Edin Džeko fue el goleador de la Serie A con 29 tantos y compartió el título de goleador de la Europa League, con ocho."
+  },
+  "players": [
+    {
+      "name": "Wojciech Szczęsny",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Rüdiger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Jesus",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bruno Peres",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Vermaelen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Fazio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mário Rui",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kostas Manolas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radja Nainggolan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Strootman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clément Grenier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniele De Rossi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Florenzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Perotti",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edin Džeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francesco Totti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stephan El Shaarawy",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Iturbe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

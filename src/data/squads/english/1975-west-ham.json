@@ -1,0 +1,349 @@
+{
+  "id": "1975-west-ham",
+  "year": 1975,
+  "club": "West Ham United",
+  "shortName": "WHU",
+  "title": {
+    "pt": "FA Cup 1975",
+    "en": "FA Cup 1975",
+    "es": "FA Cup 1975"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#7A263A",
+    "secondary": "#1BB1E7"
+  },
+  "curiosity": {
+    "pt": "O West Ham venceu o Fulham por 2 a 0 na final da FA Cup de 1975, com Alan Taylor marcando os dois gols, como havia feito em todas as rodadas a partir das quartas de final.",
+    "en": "West Ham beat Fulham 2-0 in the 1975 FA Cup final, with Alan Taylor scoring both goals as he had in every round from the quarter-finals onward.",
+    "es": "El West Ham venció al Fulham por 2 a 0 en la final de la FA Cup de 1975, con Alan Taylor marcando los dos goles, como había hecho en cada ronda desde los cuartos de final en adelante."
+  },
+  "players": [
+    {
+      "name": "Mervyn Day",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young goalkeeper and PFA Young Player of the Year in 1975"
+      }
+    },
+    {
+      "name": "Bobby Ferguson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced reserve goalkeeper providing cover"
+      }
+    },
+    {
+      "name": "John McDowell",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender, reliable at right-back and in the centre"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy, overlapping England left-back and club stalwart"
+      }
+    },
+    {
+      "name": "Tommy Taylor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed central defender at the heart of the cup-winning side"
+      }
+    },
+    {
+      "name": "Kevin Lock",
+      "pos": [
+        "ZAG",
+        "LE",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender who came through the academy"
+      }
+    },
+    {
+      "name": "Mick McGiven",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable squad defender providing cover"
+      }
+    },
+    {
+      "name": "Billy Bonds",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "iconic, wholehearted captain and the spirit of the club"
+      }
+    },
+    {
+      "name": "Trevor Brooking",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "graceful England playmaker and the club's most cultured talent"
+      }
+    },
+    {
+      "name": "Graham Paddon",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed midfielder with a fine range of passing"
+      }
+    },
+    {
+      "name": "Pat Holland",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working wide midfielder and loyal one-club man"
+      }
+    },
+    {
+      "name": "Billy Jennings",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward signed to lead the line in the cup run"
+      }
+    },
+    {
+      "name": "Alan Taylor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "unlikely cup hero who scored two goals in every knockout round to the final"
+      }
+    },
+    {
+      "name": "Keith Robson",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative, skilful winger who added bite to the attack"
+      }
+    },
+    {
+      "name": "Bobby Gould",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced journeyman striker offering attacking depth"
+      }
+    },
+    {
+      "name": "Clyde Best",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful Bermudian forward and a pioneering Black footballer in England"
+      }
+    },
+    {
+      "name": "Tommy Best",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder in the cup-winning squad"
+      }
+    },
+    {
+      "name": "Alan Wooler",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing depth"
+      }
+    },
+    {
+      "name": "John Ayris",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger on the books"
+      }
+    },
+    {
+      "name": "Bertie Lutton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Northern Ireland midfielder providing squad cover"
+      }
+    },
+    {
+      "name": "Bill Green",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve centre-half on the books"
+      }
+    }
+  ]
+}

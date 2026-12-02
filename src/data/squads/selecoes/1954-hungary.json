@@ -1,0 +1,283 @@
+{
+  "id": "1954-hungary",
+  "year": 1954,
+  "club": "Hungary",
+  "shortName": "HUN",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1954",
+    "en": "1954 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1954"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Aranycsapat chegou à final invicto havia 31 partidas, goleou a própria Alemanha por 8 a 3 na fase de grupos e marcou 27 gols em 5 jogos, mas foi virado em Berna na maior zebra da história das Copas do Mundo.",
+    "en": "The Aranycsapat reached the final unbeaten in 31 matches, thrashed Germany themselves 8–3 in the group stage and scored 27 goals in 5 games, but were overturned in Bern in the greatest upset in World Cup history.",
+    "es": "El Aranycsapat llegó a la final invicto durante 31 partidos, goleó a la propia Alemania por 8 a 3 en la fase de grupos y marcó 27 goles en 5 juegos, pero fue remontado en Berna en la mayor sorpresa de la historia de las Copas del Mundo."
+  },
+  "players": [
+    {
+      "name": "Gyula Grosics",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Black Panther: the revolutionary sweeper-keeper of the Magical Magyars, named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Sándor Gellér",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup goalkeeper of the Aranycsapat."
+      }
+    },
+    {
+      "name": "Géza Gulyás",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper of the 1954 runners-up squad."
+      }
+    },
+    {
+      "name": "Jenő Buzánszky",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Right-back in all the big matches of the Aranycsapat, named to the 1954 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Gyula Lóránt",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Centre-back of the Golden Team, the bedrock of the defence on the unbeaten run to the final."
+      }
+    },
+    {
+      "name": "Mihály Lantos",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Left-back of the Aranycsapat, named to the 1954 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Béla Kárpáti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup centre-back of the 1954 runners-up squad."
+      }
+    },
+    {
+      "name": "Pál Várhidi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup centre-back of the 1954 runners-up squad."
+      }
+    },
+    {
+      "name": "József Bozsik",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Midfield maestro of the Aranycsapat and a member of parliament in Budapest, named to the 1954 Team of the Tournament."
+      }
+    },
+    {
+      "name": "József Zakariás",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Holding defensive midfielder who balanced out the overwhelming attack of the Magical Magyars."
+      }
+    },
+    {
+      "name": "Imre Kovács",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup midfielder of the 1954 runners-up squad."
+      }
+    },
+    {
+      "name": "Ferenc Szojka",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup midfielder of the 1954 runners-up squad."
+      }
+    },
+    {
+      "name": "Nándor Hidegkuti",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The original false 9: he dropped back from the centre-forward role and dismantled tactics the world over, including England at Wembley."
+      }
+    },
+    {
+      "name": "Ferenc Puskás",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 95,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The Galloping Major: captain and the most feared left foot in the world, he played the final injured, scored, and had a late equaliser disallowed."
+      }
+    },
+    {
+      "name": "Sándor Kocsis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "Golden Head: top scorer of the 1954 World Cup with 11 goals, including the two in extra time in the semifinal against Uruguay."
+      }
+    },
+    {
+      "name": "Zoltán Czibor",
+      "pos": [
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Devilish left winger of the Aranycsapat, he scored in the Bern final and was named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "László Budai",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Honvéd right winger, a starter in the 8–3 rout and the semifinal, but left out of the decider."
+      }
+    },
+    {
+      "name": "József Tóth",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Csepel winger who won the spot on the right wing for the Bern final."
+      }
+    },
+    {
+      "name": "Mihály Tóth",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A surprise selection in the Bern final, he played out wide while Czibor roamed across the attack."
+      }
+    },
+    {
+      "name": "Péter Palotás",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Deep-lying centre-forward of MTK who paved the way for Hidegkuti's invention of the false 9."
+      }
+    },
+    {
+      "name": "Ferenc Machos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup forward of the 1954 runners-up squad."
+      }
+    },
+    {
+      "name": "Lajos Csordás",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup forward of the 1954 runners-up squad."
+      }
+    }
+  ]
+}

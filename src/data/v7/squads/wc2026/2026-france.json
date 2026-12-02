@@ -1,0 +1,423 @@
+{
+  "id": "2026-france",
+  "year": 2026,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#002395",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Vice-campeã em 2022, a França de Kylian Mbappé volta como favorita absoluta, buscando o terceiro título mundial de sua história.",
+    "en": "Runners-up in 2022, France's Kylian Mbappé returns as an outright favorite, chasing the third world title in their history.",
+    "es": "Subcampeona en 2022, la Francia de Kylian Mbappé vuelve como favorita absoluta, buscando el tercer título mundial de su historia."
+  },
+  "players": [
+    {
+      "name": "Mike Maignan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular e capitão, herdeiro da camisa de Lloris",
+          "en": "starting goalkeeper and captain, heir to Lloris's jersey",
+          "es": "portero titular y capitán, heredero de la camiseta de Lloris"
+        }
+      }
+    },
+    {
+      "name": "Brice Samba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva regular no futebol francês",
+          "en": "backup goalkeeper, a regular in French football",
+          "es": "portero suplente, habitual en el fútbol francés"
+        }
+      }
+    },
+    {
+      "name": "Robin Risser",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem terceiro goleiro do Lens, promessa entre as traves",
+          "en": "young third-choice goalkeeper at Lens, a promising shot-stopper",
+          "es": "joven tercer portero del Lens, promesa bajo los palos"
+        }
+      }
+    },
+    {
+      "name": "Jules Koundé",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito versátil do Barcelona, presente na final de 2022",
+          "en": "versatile right-back from Barcelona, present in the 2022 final",
+          "es": "lateral derecho versátil del Barcelona, presente en la final de 2022"
+        }
+      }
+    },
+    {
+      "name": "Malo Gusto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-direito jovem e veloz do Chelsea, opção pela direita",
+          "en": "young, quick right-back from Chelsea, an option down the right",
+          "es": "lateral derecho joven y veloz del Chelsea, opción por la derecha"
+        }
+      }
+    },
+    {
+      "name": "Dayot Upamecano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro do Bayern, pilar da defesa francesa",
+          "en": "Bayern centre-back, pillar of the French defence",
+          "es": "central del Bayern, pilar de la defensa francesa"
+        }
+      }
+    },
+    {
+      "name": "William Saliba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro elegante do Arsenal, futuro da defesa Bleu",
+          "en": "elegant Arsenal centre-back, the future of the Bleu defence",
+          "es": "central elegante del Arsenal, futuro de la defensa Bleu"
+        }
+      }
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do Liverpool, opção de força física",
+          "en": "Liverpool centre-back, a physical option",
+          "es": "central del Liverpool, opción de fuerza física"
+        }
+      }
+    },
+    {
+      "name": "Theo Hernández",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo ofensivo, titular da campanha de 2022",
+          "en": "attacking left-back, starter in the 2022 campaign",
+          "es": "lateral izquierdo ofensivo, titular de la campaña de 2022"
+        }
+      }
+    },
+    {
+      "name": "Lucas Hernández",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-esquerdo e zagueiro do PSG, campeão mundial de 2018",
+          "en": "left-back and centre-back from PSG, 2018 world champion",
+          "es": "lateral izquierdo y central del PSG, campeón mundial de 2018"
+        }
+      }
+    },
+    {
+      "name": "Maxence Lacroix",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro físico do Crystal Palace, opção defensiva sólida",
+          "en": "physical Crystal Palace centre-back, a solid defensive option",
+          "es": "central físico del Crystal Palace, opción defensiva sólida"
+        }
+      }
+    },
+    {
+      "name": "Lucas Digne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-esquerdo experiente do Aston Villa, bola parada e cruzamentos",
+          "en": "experienced Aston Villa left-back, set pieces and crossing",
+          "es": "lateral izquierdo experimentado del Aston Villa, balón parado y centros"
+        }
+      }
+    },
+    {
+      "name": "Aurélien Tchouaméni",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante do Real Madrid, dono do meio-campo francês",
+          "en": "Real Madrid defensive midfielder, master of the French midfield",
+          "es": "mediocampista defensivo del Real Madrid, dueño del mediocampo francés"
+        }
+      }
+    },
+    {
+      "name": "N'Golo Kanté",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante incansável campeão mundial de 2018, motor do meio-campo",
+          "en": "tireless defensive midfielder and 2018 world champion, the midfield engine",
+          "es": "mediocampista defensivo incansable y campeón mundial de 2018, motor del mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Adrien Rabiot",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista box-to-box do Milan, experiência e regularidade",
+          "en": "box-to-box midfielder at Milan, experience and consistency",
+          "es": "mediocampista box-to-box del Milan, experiencia y regularidad"
+        }
+      }
+    },
+    {
+      "name": "Manu Koné",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante de marcação da Roma, energia e recuperação de bola",
+          "en": "ball-winning midfielder at Roma, energy and ball recovery",
+          "es": "mediocampista de marca de la Roma, energía y recuperación de balón"
+        }
+      }
+    },
+    {
+      "name": "Warren Zaïre-Emery",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem meio-campista do PSG, maturidade precoce no meio",
+          "en": "young PSG midfielder with precocious maturity in midfield",
+          "es": "joven mediocampista del PSG, madurez precoz en el medio"
+        }
+      }
+    },
+    {
+      "name": "Maghnes Akliouche",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia-atacante criativo do Monaco, talento entre linhas",
+          "en": "creative attacking midfielder at Monaco, talent between the lines",
+          "es": "mediapunta creativo del Mónaco, talento entre líneas"
+        }
+      }
+    },
+    {
+      "name": "Rayan Cherki",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia criativo do Manchester City, talento e dribles no último terço",
+          "en": "creative attacking midfielder at Manchester City, flair and dribbling in the final third",
+          "es": "mediapunta creativo del Manchester City, talento y regate en el último tercio"
+        }
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e estrela máxima, campeão mundial de 2018 e artilheiro da final de 2022",
+          "en": "captain and biggest star, 2018 world champion and scorer in the 2022 final",
+          "es": "capitán y máxima estrella, campeón mundial de 2018 y goleador de la final de 2022"
+        }
+      }
+    },
+    {
+      "name": "Ousmane Dembélé",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta driblador do PSG, vencedor da Bola de Ouro",
+          "en": "dribbling winger from PSG, Ballon d'Or winner",
+          "es": "extremo regateador del PSG, ganador del Balón de Oro"
+        }
+      }
+    },
+    {
+      "name": "Michael Olise",
+      "pos": [
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta-direita do Bayern, criação e gols pelas pontas",
+          "en": "right winger at Bayern, creation and goals from the flank",
+          "es": "extremo derecho del Bayern, creación y goles por la banda"
+        }
+      }
+    },
+    {
+      "name": "Marcus Thuram",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante potente da Inter, referência de área",
+          "en": "powerful Inter striker, a focal point in the box",
+          "es": "delantero centro potente del Inter, referencia de área"
+        }
+      }
+    },
+    {
+      "name": "Désiré Doué",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem ponta do PSG, decisivo na conquista da Champions",
+          "en": "young PSG winger, decisive in the Champions League triumph",
+          "es": "joven extremo del PSG, decisivo en la conquista de la Champions"
+        }
+      }
+    },
+    {
+      "name": "Bradley Barcola",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem ponta do PSG, velocidade pelos lados",
+          "en": "young PSG winger, pace down the flanks",
+          "es": "joven extremo del PSG, velocidad por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Jean-Philippe Mateta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante do Crystal Palace, força e faro de gol",
+          "en": "Crystal Palace striker, strength and a nose for goal",
+          "es": "delantero centro del Crystal Palace, fuerza y olfato goleador"
+        }
+      }
+    }
+  ]
+}

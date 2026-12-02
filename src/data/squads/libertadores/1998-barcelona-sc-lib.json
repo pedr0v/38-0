@@ -1,0 +1,254 @@
+{
+  "id": "1998-barcelona-sc-lib",
+  "year": 1998,
+  "club": "Barcelona SC",
+  "shortName": "BSC",
+  "title": {
+    "pt": "Vice da Libertadores 1998",
+    "en": "Libertadores 1998 runners-up",
+    "es": "Subcampeón de la Libertadores 1998"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#1A1A1A"
+  },
+  "curiosity": {
+    "pt": "O Barcelona de Rubén Darío Insúa eliminou o Colo-Colo com três gols de Agustín Delgado nos dois jogos, goleou o Bolívar por 4 a 0 em casa e passou pelo Cerro Porteño nos pênaltis, por 4 a 3. Na segunda final do clube, com o capitão Jimmy Montanero em campo como em 1990, perdeu para o Vasco por 2 a 0 em São Januário e por 2 a 1 no Monumental de Guayaquil, onde Anthony de Ávila descontou aos 79 minutos.",
+    "en": "Rubén Darío Insúa's Barcelona knocked out Colo-Colo with three goals from Agustín Delgado across the two legs, thrashed Bolívar 4-0 at home and beat Cerro Porteño 4-3 on penalties. In the club's second final, with captain Jimmy Montanero on the pitch as he had been in 1990, they lost to Vasco da Gama 2-0 at São Januário and 2-1 at the Monumental in Guayaquil, where Anthony de Ávila pulled one back in the 79th minute.",
+    "es": "El Barcelona de Rubén Darío Insúa eliminó a Colo-Colo con tres goles de Agustín Delgado en los dos partidos, goleó 4 a 0 a Bolívar en casa y superó a Cerro Porteño por penales, 4 a 3. En la segunda final del club, con el capitán Jimmy Montanero en la cancha igual que en 1990, perdió ante Vasco da Gama 2 a 0 en São Januário y 2 a 1 en el Monumental de Guayaquil, donde Anthony de Ávila descontó a los 79 minutos."
+  },
+  "players": [
+    {
+      "name": "José Francisco Cevallos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Emilio Valencia",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Gómez",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Hólger Quiñónez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jimmy Montanero",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Raúl Noriega",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Capurro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fricson George",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Héctor Carabalí",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marcelo Morales",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Julio Rosero",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Roberto Macías",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Washington Aires",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Anthony de Ávila",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nicolás Asencio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Agustin Delgado",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

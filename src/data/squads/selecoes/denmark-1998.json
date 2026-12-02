@@ -1,0 +1,277 @@
+{
+  "id": "denmark-1998",
+  "year": 1998,
+  "club": "Denmark",
+  "shortName": "DEN",
+  "title": {
+    "pt": "Quartas de final 1998",
+    "en": "Quarter-finalists 1998",
+    "es": "Cuartos de final 1998"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Os irmãos Laudrup se despediram em grande estilo: depois de avançar do grupo a duras penas, a Dinamarca desmantelou a Nigéria por 4 a 1 e levou o futuro finalista Brasil até o limite num clássico de quartas de final por 3 a 2.",
+    "en": "The Laudrup brothers signed off in style: after squeezing out of the group, Denmark dismantled Nigeria 4–1 and pushed eventual finalists Brazil all the way in a 3–2 quarter-final classic.",
+    "es": "Los hermanos Laudrup se despidieron a lo grande: tras clasificar del grupo con apuros, Dinamarca desmanteló a Nigeria por 4–1 y llevó al límite al futuro finalista Brasil en un clásico de cuartos de final por 3–2."
+  },
+  "players": [
+    {
+      "name": "Michael Laudrup",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain and conductor of his farewell tournament, named in the 1998 World Cup All-Star Team before retiring."
+      }
+    },
+    {
+      "name": "Peter Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The great Dane of Manchester United kept Denmark alive all the way to within a goal of the semi-finals."
+      }
+    },
+    {
+      "name": "Brian Laudrup",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Scored against Nigeria and Brazil and joined his brother in the 1998 World Cup All-Star Team."
+      }
+    },
+    {
+      "name": "Thomas Helveg",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Udinese right-back who capped the 4–1 dismantling of Nigeria with the fourth goal."
+      }
+    },
+    {
+      "name": "Marc Rieper",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Towering Celtic centre-back who headed the winner against Saudi Arabia in the opening match."
+      }
+    },
+    {
+      "name": "Martin Jørgensen",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Stunned Brazil after two minutes of the quarter-final, scoring the opener in the 3–2 classic."
+      }
+    },
+    {
+      "name": "Allan Nielsen",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Tottenham midfielder who opened the scoring in the group-stage draw with South Africa."
+      }
+    },
+    {
+      "name": "Jes Høgh",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Fenerbahçe centre-back, a starter throughout the run to the quarter-finals."
+      }
+    },
+    {
+      "name": "Michael Schjønberg",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Fresh from winning the Bundesliga with Kaiserslautern, he held down the left side of the Danish defence."
+      }
+    },
+    {
+      "name": "Jan Heintze",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran Bayer Leverkusen left-back who brought Bundesliga steel to the Danish flank."
+      }
+    },
+    {
+      "name": "Ebbe Sand",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored 16 seconds after coming on against Nigeria — the fastest substitute goal in World Cup history."
+      }
+    },
+    {
+      "name": "Peter Møller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "His third-minute strike against Nigeria set the 4–1 rout in motion."
+      }
+    },
+    {
+      "name": "René Henriksen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Unused in France, the AB centre-back later anchored Denmark's defence and earned a move to Panathinaikos."
+      }
+    },
+    {
+      "name": "Stig Tøfting",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "'The Lawnmower': a ferocious ball-winner in front of the Danish back line."
+      }
+    },
+    {
+      "name": "Jacob Laursen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile Derby County defender handed a start in the group decider against France."
+      }
+    },
+    {
+      "name": "Per Frandsen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Bolton's midfield organiser, depth behind the Laudrup-led midfield."
+      }
+    },
+    {
+      "name": "Morten Wieghorst",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Celtic midfielder sent off against South Africa only minutes after coming on."
+      }
+    },
+    {
+      "name": "Søren Colding",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Young Brøndby right-back who started four of Denmark's five matches in France."
+      }
+    },
+    {
+      "name": "Bjarne Goldbæk",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "FC Copenhagen wide man who never got on the pitch in France, then joined Chelsea that autumn."
+      }
+    },
+    {
+      "name": "Mogens Krogh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Brøndby's loyal number two behind the untouchable Schmeichel."
+      }
+    },
+    {
+      "name": "Miklos Molnar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sevilla striker whose tournament lasted eight minutes: on as a substitute against South Africa, then shown a straight red card."
+      }
+    },
+    {
+      "name": "Peter Kjær",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Silkeborg keeper, third choice behind Schmeichel and Krogh."
+      }
+    }
+  ]
+}

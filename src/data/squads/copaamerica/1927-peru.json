@@ -1,0 +1,216 @@
+{
+  "id": "copaamerica-1927-peru",
+  "year": 1927,
+  "club": "Peru",
+  "shortName": "PER",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1927",
+    "en": "Historic 1927 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1927"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1927.",
+    "en": "This team competed in the 1927 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1927."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D91023"
+  },
+  "players": [
+    {
+      "name": "Segundo Aranda",
+      "no": null,
+      "club": "Circolo Sportivo Italiano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leopoldo Basurto",
+      "no": null,
+      "club": "Association FBC",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Esteban Dagnino",
+      "no": null,
+      "club": "Atlético Chalaco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Filomeno García",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Koochoi Sarmiento",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Lavalle",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Maquilón",
+      "no": null,
+      "club": "Circolo Sportivo Italiano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto Montellanos",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Moscoso",
+      "no": null,
+      "club": "Association FBC",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adolfo Rodolfo Muro",
+      "no": null,
+      "club": "Circolo Sportivo Italiano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Demetrio Neyra",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Pardon",
+      "no": null,
+      "club": "Circolo Sportivo Italiano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfonso Saldarriaga",
+      "no": null,
+      "club": "Atlético Chalaco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eugenio Segalá",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santiago Ulloa",
+      "no": null,
+      "club": "Sportivo Tarapacá Ferrocarril",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Villanueva",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

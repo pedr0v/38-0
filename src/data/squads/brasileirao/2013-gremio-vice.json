@@ -1,0 +1,345 @@
+{
+  "id": "2013-gremio-vice",
+  "year": 2013,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Vice do Brasileirão 2013",
+    "en": "Brasileirão 2013 Runners-up",
+    "es": "Subcampeón del Brasileirão 2013"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Entre Luxemburgo e Renato Gaúcho, o Grêmio somou 65 pontos e garantiu o vice, mas viu o Cruzeiro disparar e fechar o campeonato com 11 pontos de vantagem.",
+    "en": "Between Luxemburgo and Renato Gaúcho, Grêmio tallied 65 points and secured the runners-up spot, but watched Cruzeiro pull away and finish the championship 11 points clear.",
+    "es": "Entre Luxemburgo y Renato Gaúcho, el Grêmio sumó 65 puntos y aseguró el subcampeonato, pero vio al Cruzeiro dispararse y cerrar el campeonato con 11 puntos de ventaja."
+  },
+  "players": [
+    {
+      "name": "Dida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano campeão do mundo fechando a carreira com vice em Porto Alegre"
+      }
+    },
+    {
+      "name": "Marcelo Grohe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base que disputava posição com Dida antes de virar ídolo"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral constante da campanha do vice de 2013"
+      }
+    },
+    {
+      "name": "Saimon",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor da base que quebrou galhos na defesa tricolor"
+      }
+    },
+    {
+      "name": "Rhodolfo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou no meio do ano e foi eleito o melhor da temporada gremista"
+      }
+    },
+    {
+      "name": "Werley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de ofício e pilar defensivo do vice de 2013"
+      }
+    },
+    {
+      "name": "Bressan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro que revezava na defesa tricolor"
+      }
+    },
+    {
+      "name": "Cris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Zagueiro da Virada encerrando a carreira no Grêmio"
+      }
+    },
+    {
+      "name": "Alex Telles",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "temporada de seleção do campeonato antes de ser vendido ao Galatasaray"
+      }
+    },
+    {
+      "name": "Fábio Aurélio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-Liverpool encerrando a carreira como reserva no Tricolor"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de marcação forte do time de 2013"
+      }
+    },
+    {
+      "name": "Cristian Riveros",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio de chegada na área e experiência de Copa"
+      }
+    },
+    {
+      "name": "Adriano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio na campanha do vice"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aos 39 anos seguia sendo o cérebro do meio-campo gremista"
+      }
+    },
+    {
+      "name": "Elano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de bola parada refinada no elenco do vice"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo Dynamo de Kiev, mostrou em 2013 o que viria depois"
+      }
+    },
+    {
+      "name": "Eduardo Vargas",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chileno veloz emprestado pelo Napoli para a campanha de 2013"
+      }
+    },
+    {
+      "name": "Welliton",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-artilheiro da Rússia em passagem discreta pelo Tricolor"
+      }
+    },
+    {
+      "name": "Hernán Barcos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Pirata, artilheiro e garçom do time com 13 gols na temporada"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Gladiador, faro de gol e temperamento na campanha do vice"
+      }
+    },
+    {
+      "name": "Yuri Mamute",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promessa da base no elenco vice-campeão"
+      }
+    }
+  ]
+}

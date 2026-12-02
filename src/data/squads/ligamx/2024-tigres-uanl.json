@@ -1,0 +1,254 @@
+{
+  "id": "2024-tigres-uanl",
+  "year": 2024,
+  "club": "Tigres UANL",
+  "shortName": "TIG",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2023",
+    "en": "Liga MX Apertura 2023 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2023"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#F4C300",
+    "secondary": "#003B70"
+  },
+  "curiosity": {
+    "pt": "Campeão do torneio anterior, o Tigres de Robert Siboldi abriu a temporada 2023–24 com os títulos do Campeón de Campeones e da Campeones Cup e terminou a fase regular do Apertura 2023 em terceiro, com 30 pontos. Passou por Puebla (5 a 2 no agregado) e Pumas (2 a 1) e empatou a ida da final com o América em 1 a 1, gol de Ozziel Herrera. No Estadio Azteca, o 0 a 0 levou a decisão à prorrogação, e o América fez 3 a 0.",
+    "en": "Defending champions Tigres, coached by Robert Siboldi, opened 2023–24 by winning the Campeón de Campeones and the Campeones Cup and finished third in the Apertura 2023 regular phase with 30 points. They beat Puebla 5-2 and Pumas 2-1 on aggregate, then drew the first leg of the final 1-1 with América through Ozziel Herrera. At the Estadio Azteca a goalless 90 minutes sent the tie to extra time, where América scored three.",
+    "es": "Campeón del torneo anterior, el Tigres de Robert Siboldi abrió la temporada 2023–24 con dos títulos, Campeón de Campeones y Campeones Cup, y terminó la fase regular del Apertura 2023 en el tercer lugar, con 30 puntos. Superó a Puebla (5 a 2 en el global) y a Pumas (2 a 1) y empató la ida de la final ante América 1 a 1, con gol de Ozziel Herrera. En el Estadio Azteca, el 0 a 0 llevó la definición a la prórroga, donde América ganó 3 a 0."
+  },
+  "players": [
+    {
+      "name": "Nahuel Guzmán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Samir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Carioca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Pablo Vigón",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Gorriarán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Ibáñez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "André-Pierre Gignac",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Reyes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Garza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Lainez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Córdova",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guido Pizarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Aquino",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eugenio Pizzuto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raymundo Fulgencio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Quiñones",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Felipe Rodríguez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Fierro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Angulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Ordóñez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ozziel Herrera",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vladimir Loroña",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

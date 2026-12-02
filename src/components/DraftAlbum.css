@@ -1,0 +1,697 @@
+/* Draft album, redesign "Direção 1A" (design 3D).
+   The drawn squad is an album page. On a wide screen the line-up stays at the side. On a narrow
+   screen a dock at the bottom edge shows the progress and the draft buttons.
+   Two screens use this layout: Draft (the XI draft of a solo game, a multiplayer room and the World
+   Cup call-up inside a Season) and RosterDraft (the manager-mode squad, `.is-roster`). Every rule
+   starts with .draft-screen, so the mid-season window keeps its own look (one exception: the
+   margins of the ad in `.draft-side`, the side column of the desktop shell).
+   index.css still holds the old draft rules for the same class names. The .draft-screen prefix
+   gives these rules a higher specificity, so they win in any load order. The rules here are also
+   complete: they do not need the old rules. */
+
+.draft-screen.draft-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  /* The ad sits under the album; the line-up stays beside both, so its sticky run is the same. */
+  grid-template-areas:
+    'controls controls'
+    'main lineup'
+    'ad lineup';
+  gap: 0 28px;
+  align-items: start;
+  /* The last pick scrolls this screen back into view (useShowLineupWhenDone): the margin leaves
+     the site header above it on screen, and keeps it clear of the fixed top bar on a wide screen. */
+  scroll-margin-top: 160px;
+}
+
+.draft-screen .draft-controls { grid-area: controls; }
+.draft-screen .draft-main { grid-area: main; min-width: 0; }
+.draft-screen .lineup-panel { grid-area: lineup; }
+.draft-screen .ad-draft { grid-area: ad; }
+
+/* A complete XI: the line-up comes first, so the ad never sits next to the start button. */
+.draft-screen.is-done.draft-layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'controls'
+    'lineup'
+    'main'
+    'ad';
+}
+
+.draft-screen.is-done .lineup-panel {
+  position: static;
+  width: min(100%, 560px);
+}
+
+/* ───────── header row: pick count, pot, re-roll pips and the dock ───────── */
+
+.draft-screen .draft-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin: 0;
+  padding: 6px 0 18px;
+  border: 0;
+}
+
+.draft-screen .draft-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+.draft-screen .draft-count {
+  font-family: 'Anton', sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.draft-screen .pot-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.draft-screen .pot-badge.pot-0 { background: rgba(var(--ink-rgb), 0.06); }
+
+/* Yellow stays light in the dark theme too, so the text keeps a dark ink. */
+.draft-screen .pot-badge.pot-3 {
+  background: var(--yellow);
+  color: #1a160e;
+}
+
+.draft-screen .reroll-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.draft-screen .reroll-pips .pip {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 1;
+}
+
+/* The member's extra re-roll is the last pip, in the member yellow. */
+.draft-screen .reroll-pips .pip.member { background: var(--yellow); }
+.draft-screen .reroll-pips .pip.used {
+  background: transparent;
+  opacity: 0.35;
+}
+
+.draft-screen .draft-dock {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* A wide screen has the line-up at the side, so the dock shows only the buttons. */
+.draft-screen .draft-dock-progress { display: none; }
+
+.draft-screen .draft-dock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* A room confirms the XI on the 11th pick, so a finished room draft has no button. */
+.draft-screen .draft-dock-actions:empty { display: none; }
+
+.draft-screen .draft-dock .btn {
+  padding: 10px 18px;
+  font-size: 18px;
+  line-height: 1.1;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.draft-screen .draft-dock .btn:not(:disabled):hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.draft-screen .draft-dock .btn:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.draft-screen .draft-dock .btn:disabled { box-shadow: none; }
+
+/* The member offer button keeps the flat yellow of the design. */
+.draft-screen .draft-dock .btn.draft-perk { box-shadow: none; }
+
+/* The member's own "+1 sorteio": a stamp, not a button, because the re-roll is already counted. */
+.draft-screen .draft-perk.is-member {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px dashed var(--ink);
+  background: color-mix(in srgb, var(--yellow) 30%, transparent);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ───────── album page ───────── */
+
+.draft-screen .album-page {
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 6px 6px 0 var(--ink);
+  outline: 0;
+}
+
+.draft-screen .album-ribbon {
+  height: 18px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.draft-screen .album-header {
+  padding: 18px 22px 12px;
+  border-bottom: 2px solid var(--ink);
+  overflow: visible;
+}
+
+.draft-screen .album-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+
+.draft-screen .album-header h2 {
+  margin: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.draft-screen .album-year { color: var(--red); }
+
+.draft-screen .album-header .title-stamp {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 8px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.draft-screen .album-header .trivia {
+  max-width: 640px;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+/* The roster draft rule under the squad story: "Contratações neste elenco: 1/2". */
+.draft-screen .album-note {
+  margin-top: 10px;
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.draft-screen .sector {
+  padding: 14px 22px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.22);
+}
+
+.draft-screen .sector:last-child { border-bottom: 0; }
+
+.draft-screen .sector-title {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.draft-screen .sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 12px;
+}
+
+/* The design asks for a double margin above the draft rectangle: more than the 48px floor. */
+.draft-screen .ad-draft { margin: 56px auto 24px; }
+
+/* The same margins in the side column of the desktop shell (`draft-side` in Draft.tsx), which a
+   room draws in a column of its own, outside the draft screen. */
+.draft-side .ad-draft { margin: 56px auto 24px; }
+
+/* ───────── line-up ───────── */
+
+.draft-screen .lineup-panel {
+  position: sticky;
+  top: 14px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 6px 6px 0 var(--ink);
+  outline: 0;
+}
+
+.native-app .draft-screen .lineup-panel { top: calc(14px + var(--safe-top)); }
+
+.draft-screen .lineup-panel h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:root[data-theme='dark'] .draft-screen .lineup-panel h3 {
+  background: #000;
+  color: var(--ink);
+}
+
+.draft-screen .lineup-panel .team-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.draft-screen .lineup-panel .avg {
+  flex: none;
+  color: inherit;
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.draft-screen .lineup-panel .slot-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) minmax(0, auto) 32px;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.22);
+  font-size: 15px;
+}
+
+.draft-screen .lineup-panel .slot-row:last-child { border-bottom: 0; }
+
+.draft-screen .lineup-panel .slot-pos {
+  width: auto;
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.draft-screen .lineup-panel .slot-name {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.draft-screen .lineup-panel .slot-name.empty {
+  grid-column: 2 / -1;
+  color: rgba(var(--ink-rgb), 0.45);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* A long club label ("Tchecoslováquia 62") gives way before the player name does. */
+.draft-screen .lineup-panel .slot-from {
+  max-width: 104px;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.draft-screen .lineup-panel .slot-rating {
+  justify-self: end;
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+/* The OVR colors of the album sticker, on the line-up too. */
+.draft-screen .lineup-panel .slot-rating.star,
+.draft-screen .lineup-panel .slot-rating.legend {
+  padding: 1px 4px 0;
+  color: var(--paper-card);
+}
+
+.draft-screen .lineup-panel .slot-rating.star { background: var(--green); }
+.draft-screen .lineup-panel .slot-rating.legend { background: var(--red); }
+
+:root[data-theme='dark'] .draft-screen .lineup-panel .slot-rating.star,
+:root[data-theme='dark'] .draft-screen .lineup-panel .slot-rating.legend { color: var(--ink); }
+
+/* Drag to swap on the rows (Draft with `allowSwap`, outside the app shell). The states come from
+   SlotSwap.css; a row keeps its marks inside the panel, and the row in the hand is opaque. */
+.draft-screen .lineup-panel .slot-row.swap-slot {
+  border-radius: 0;
+  outline-offset: -2px;
+}
+
+.draft-screen .lineup-panel .slot-row.is-swap-dragging { background: var(--paper-card); }
+
+/* The marks above are outlines too: the keyboard focus needs one of its own over them. */
+.draft-screen .lineup-panel .slot-row.swap-slot:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* The last row keeps its rule above this line. */
+.draft-screen .lineup-panel .lineup-swap-hint {
+  margin: 0;
+  padding: 8px 16px;
+  color: var(--ink-soft);
+  font: 400 12px/1.3 'Courier Prime', monospace;
+}
+
+/* The line says why a move was refused: it must not read as the hint that was there. */
+.draft-screen .lineup-panel .lineup-swap-hint.is-notice {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The roster line-up groups the squad by sector, with a heading per sector. */
+.draft-screen .lineup-panel .sector-title {
+  margin: 0;
+  padding: 10px 16px 4px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.draft-screen .lineup-sector .slot-row:last-child { border-bottom: 0; }
+
+/* A row without a position ("— ninguém ainda —") uses the full width. */
+.draft-screen .lineup-panel .slot-row > .slot-name.empty:first-child { grid-column: 1 / -1; }
+
+.draft-screen.is-roster .lineup-panel .slot-row { min-height: 34px; padding-top: 5px; padding-bottom: 5px; }
+
+/* The roster draft has two rows of buttons on a phone when "Próximo elenco" is open. */
+.draft-screen.is-roster { --draft-dock-space: 188px; }
+
+/* A squad of 22 is taller than the screen. On a wide screen the sticky line-up scrolls inside. */
+@media (min-width: 901px) {
+  .draft-screen.is-roster:not(.is-done) .lineup-panel {
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+}
+
+/* The room draft callout above this screen shows the same clock on yellow. The dark theme turned
+   its text cream, so it keeps a dark ink here too. */
+:root[data-theme='dark'] .multiplayer-draft .draft-timer {
+  border-color: #1a160e;
+  color: #1a160e;
+}
+
+/* ───────── narrow screens: one column and the bottom dock ───────── */
+
+@media (max-width: 900px) {
+  .draft-screen.draft-layout,
+  .draft-screen.is-done.draft-layout {
+    grid-template-columns: minmax(0, 1fr);
+    /* The fixed dock covers the bottom of the page. This space keeps the line-up above it. */
+    padding-bottom: calc(var(--draft-dock-space, 132px) + var(--safe-bottom));
+  }
+
+  /* The ad comes after the line-up: nothing stands between the stickers and the XI being built. */
+  .draft-screen.draft-layout {
+    grid-template-areas:
+      'controls'
+      'main'
+      'lineup'
+      'ad';
+  }
+
+  .draft-screen .draft-controls { padding-bottom: 12px; }
+  .draft-screen .reroll-pips { display: none; }
+
+  /* The draft rectangle scrolls under the fixed dock. The larger bottom margin keeps it clear of
+     the dock buttons at the end of the scroll (AdSense rule on accidental clicks). */
+  .draft-screen .ad-draft { margin-bottom: 48px; }
+
+  .draft-screen .lineup-panel {
+    position: static;
+    margin-top: 24px;
+  }
+
+  .draft-screen.is-done .lineup-panel { margin: 0 0 8px; }
+
+  .draft-screen .draft-dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 0;
+    padding: 10px calc(16px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    border-top: 3px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 -8px 22px -10px rgba(var(--ink-rgb), 0.6);
+  }
+
+  :root[data-theme='dark'] .draft-screen .draft-dock {
+    border-top-color: rgba(var(--ink-rgb), 0.55);
+    background: #000;
+    color: var(--ink);
+    box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.95);
+  }
+
+  .draft-screen .draft-dock-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .draft-screen .draft-dock-count {
+    font-family: 'Anton', sans-serif;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .draft-screen .draft-dock-bar {
+    display: flex;
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+  }
+
+  .draft-screen .draft-dock-fill {
+    background: var(--yellow);
+    transition: width 0.25s;
+  }
+
+  .draft-screen .draft-dock-clock {
+    flex: none;
+    padding: 2px 6px;
+    background: var(--yellow);
+    color: #1a160e;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .draft-screen .draft-dock-note {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .draft-screen .draft-dock-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .draft-screen .draft-dock-actions > :only-child,
+  .draft-screen .draft-dock-actions > .draft-next { grid-column: 1 / -1; }
+
+  .draft-screen .draft-dock .btn,
+  .draft-screen .draft-dock .btn:not(:disabled):hover,
+  .draft-screen .draft-dock .btn:not(:disabled):active {
+    min-height: 48px;
+    padding: 6px 10px;
+    border: 2px solid var(--paper);
+    font-size: 16px;
+    line-height: 1.05;
+    white-space: normal;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .draft-screen .draft-perk.is-member {
+    min-height: 48px;
+    padding: 4px 8px;
+    border-color: var(--yellow);
+    background: transparent;
+    color: var(--yellow);
+    font-size: 12px;
+  }
+
+  /* The room chat button moves above the dock, so the dock never hides it. */
+  .multiplayer-screen:has(.draft-screen .draft-dock) .multiplayer-chat {
+    bottom: calc(126px + var(--safe-bottom));
+  }
+}
+
+/* ───────── phones: the album fills the screen ───────── */
+
+@media (max-width: 640px) {
+  .draft-screen .draft-wide-only { display: none; }
+
+  .draft-screen .draft-controls {
+    flex-wrap: nowrap;
+    padding: 0 0 10px;
+  }
+
+  .draft-screen .draft-status {
+    flex: 1;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .draft-screen .draft-count { font-size: 22px; }
+
+  .draft-screen .pot-badge {
+    flex: none;
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+
+  .draft-screen .album-page {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .draft-screen .album-ribbon {
+    height: 12px;
+    border-top: 3px solid var(--ink);
+  }
+
+  .draft-screen .album-header {
+    padding: 14px 0 4px;
+    border-bottom: 0;
+  }
+
+  .draft-screen .album-header h2 { font-size: 36px; }
+
+  .draft-screen .album-header .title-stamp {
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    transform: none;
+  }
+
+  .draft-screen .album-header .trivia {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .draft-screen .sector {
+    padding: 12px 0 2px;
+    border-bottom: 0;
+  }
+
+  .draft-screen .sector-title {
+    margin-bottom: 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--ink);
+    font-size: 11px;
+  }
+
+  .draft-screen .sticker-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+
+  /* The closed "Próximo elenco" button would only take dock space: the album note tells the rule.
+     The button comes back when the squad has nobody left to sign. */
+  .draft-screen .draft-dock .draft-next:disabled { display: none; }
+
+  .draft-screen .lineup-panel h3 { padding: 10px 12px; }
+
+  .draft-screen .lineup-panel .slot-row {
+    grid-template-columns: 46px minmax(0, 1fr) minmax(0, auto) 28px;
+    gap: 6px;
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+}

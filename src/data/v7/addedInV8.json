@@ -1,0 +1,53 @@
+{
+  "brasileirao": [
+    "1961-palmeiras-lib-vice",
+    "1968-palmeiras-lib-vice",
+    "1974-sao-paulo-lib-vice",
+    "1977-cruzeiro-lib-vice",
+    "1980-internacional-lib-vice",
+    "1984-gremio-lib-vice",
+    "1994-sao-paulo-lib-vice",
+    "2000-palmeiras-lib-vice",
+    "2002-sao-caetano-lib-vice",
+    "2007-gremio-lib-vice",
+    "2008-fluminense-lib-vice",
+    "2009-cruzeiro-lib-vice",
+    "2020-santos-lib-vice",
+    "2022-athletico-pr-lib-vice",
+    "2024-atletico-mg-lib-vice",
+    "2025-corinthians-cdb",
+    "2026-palmeiras-lib"
+  ],
+  "english": [
+    "2025-arsenal",
+    "2025-crystal-palace",
+    "2025-liverpool",
+    "2026-arsenal",
+    "2026-man-city"
+  ],
+  "libertadores": [
+    "1962-penarol-lib",
+    "1965-penarol-lib",
+    "1969-nacional-lib",
+    "1970-penarol-lib",
+    "1982-cobreloa-lib",
+    "1983-penarol-lib",
+    "1989-olimpia-lib",
+    "1991-olimpia-lib",
+    "1992-newell-s-old-boys-lib",
+    "1995-atletico-nacional-lib",
+    "1996-america-de-cali-lib",
+    "1998-barcelona-sc-lib",
+    "2001-cruz-azul-lib",
+    "2010-guadalajara-lib",
+    "2013-olimpia-lib",
+    "2015-tigres-uanl-lib",
+    "2019-river-plate-lib",
+    "2026-estudiantes-de-la-plata-lib"
+  ],
+  "selecoes": [
+    "2026-argentina-wc",
+    "2026-england-wc",
+    "2026-spain-wc"
+  ]
+}

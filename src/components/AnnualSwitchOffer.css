@@ -1,0 +1,72 @@
+/* The annual plan offered to a monthly member (src/annualSwitchOffer.ts). A quiet card: a dashed
+   rule on the page, the rhythm of the Patrono row in the drawer. Class selectors only: the session
+   replay keeps a fixed list of attributes. */
+.annual-switch-offer {
+  display: grid;
+  gap: 6px;
+}
+
+.annual-switch-offer-title {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.annual-switch-offer-body,
+.annual-switch-offer-note {
+  margin: 0;
+}
+
+.annual-switch-offer-note {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.annual-switch-offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 4px;
+}
+
+.annual-switch-offer .annual-switch-offer-dismiss {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+/* Minha assinatura */
+.subscription-actions .annual-switch-offer {
+  padding: 14px 16px;
+  border: 1px dashed var(--ink);
+  background: var(--paper-card);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.subscription-actions .annual-switch-offer-title {
+  font-size: 20px;
+}
+
+.subscription-actions .annual-switch-offer-cta {
+  padding: 8px 16px;
+  font-size: 15px;
+}
+
+/* The account drawer */
+.account-drawer .annual-switch-offer {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--account-rule);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.account-drawer .annual-switch-offer-title {
+  font-size: 17px;
+}
+
+.account-drawer .annual-switch-offer .annual-switch-offer-dismiss {
+  min-height: 44px;
+}

@@ -1,0 +1,366 @@
+{
+  "id": "1970-man-city",
+  "year": 1970,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Cup Winners' Cup 1970",
+    "en": "Cup Winners' Cup 1970",
+    "es": "Cup Winners' Cup 1970"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O City venceu a Recopa Europeia sob um temporal em Viena, batendo o Gornik Zabrze por 2-1 para somar um troféu europeu à League Cup conquistada dias antes.",
+    "en": "City won the European Cup Winners' Cup in a Vienna downpour, beating Gornik Zabrze 2-1 to add a European trophy to the League Cup won days earlier.",
+    "es": "El City ganó la Recopa de Europa bajo un aguacero en Viena, venciendo al Gornik Zabrze por 2-1 para sumar un trofeo europeo a la League Cup conquistada días antes."
+  },
+  "players": [
+    {
+      "name": "Joe Corrigan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "imposing young goalkeeper establishing himself as the long-term number one"
+      }
+    },
+    {
+      "name": "Harry Dowd",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper sharing duties during the campaign"
+      }
+    },
+    {
+      "name": "Tony Book",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the inspirational veteran captain who lifted City's European trophy"
+      }
+    },
+    {
+      "name": "Glyn Pardoe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile, loyal full-back and long-serving club man"
+      }
+    },
+    {
+      "name": "Tommy Booth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed young centre-half who became a defensive mainstay"
+      }
+    },
+    {
+      "name": "Mike Doyle",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile, fiercely committed defender and future club captain"
+      }
+    },
+    {
+      "name": "Alan Oakes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant, tireless wing-half and the club's all-time record appearance maker"
+      }
+    },
+    {
+      "name": "Colin Bell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Nijinsky', a magnificent box-to-box England midfielder and City's greatest player"
+      }
+    },
+    {
+      "name": "Mike Summerbee",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful, combative England winger and key creative force"
+      }
+    },
+    {
+      "name": "Francis Lee",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "barrel-chested England forward who scored the winning penalty in the final"
+      }
+    },
+    {
+      "name": "Neil Young",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "stylish left-footed forward who opened the scoring in the European final"
+      }
+    },
+    {
+      "name": "Ian Bowyer",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder-forward who deputised in the run to the final"
+      }
+    },
+    {
+      "name": "David Connor",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile utility player and dependable squad man"
+      }
+    },
+    {
+      "name": "Arthur Mann",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish full-back offering defensive options"
+      }
+    },
+    {
+      "name": "George Heslop",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable centre-half providing experienced cover"
+      }
+    },
+    {
+      "name": "Tony Towers",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young midfielder breaking into the side"
+      }
+    },
+    {
+      "name": "Derek Jeffries",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Bobby Owen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker offering attacking depth"
+      }
+    },
+    {
+      "name": "Chris Jones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward on the books at Maine Road"
+      }
+    },
+    {
+      "name": "Ken Mulhearn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deputy keeper who had played in the title-winning season"
+      }
+    },
+    {
+      "name": "Phil Burrows",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing depth"
+      }
+    },
+    {
+      "name": "Stan Bowles",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "mercurial young talent on the books before forging his career elsewhere"
+      }
+    }
+  ]
+}

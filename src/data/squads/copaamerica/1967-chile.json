@@ -1,0 +1,228 @@
+{
+  "id": "copaamerica-1967-chile",
+  "year": 1967,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1967",
+    "en": "Historic 1967 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1967"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1967.",
+    "en": "This team competed in the 1967 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1967."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Víctor Adriazola",
+      "no": null,
+      "club": "Universidad Católica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Araya",
+      "no": null,
+      "club": "Universidad de Chile",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Campos",
+      "no": null,
+      "club": "Universidad de Chile",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Castañeda",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo Castro",
+      "no": null,
+      "club": "Unión La Calera",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Humberto Cruz",
+      "no": null,
+      "club": "Colo Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elías Figueroa",
+      "no": null,
+      "club": "Santiago Wanderers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Gallardo",
+      "no": null,
+      "club": "Universidad Católica",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Herrera",
+      "no": null,
+      "club": "Santiago Wanderers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Hodge",
+      "no": null,
+      "club": "Universidad de Chile",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubén Marcos",
+      "no": null,
+      "club": "Universidad de Chile",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Moris",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Olivares",
+      "no": null,
+      "club": "Santiago Wanderers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignacio Prieto",
+      "no": null,
+      "club": "Universidad Católica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Saavedra",
+      "no": null,
+      "club": "Unión La Calera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Armando Tobar",
+      "no": null,
+      "club": "Universidad Católica",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Villanueva",
+      "no": null,
+      "club": "Universidad de Chile",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

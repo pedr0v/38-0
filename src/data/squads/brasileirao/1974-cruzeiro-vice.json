@@ -1,0 +1,293 @@
+{
+  "id": "1974-cruzeiro-vice",
+  "year": 1974,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Vice do Brasileirão 1974",
+    "en": "Brasileirão 1974 runners-up",
+    "es": "Subcampeón del Brasileirão 1974"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No Maracanã com mais de 110 mil pessoas, o Cruzeiro perdeu a decisão por 2 a 1 para o Vasco e ainda viu Armando Marques anular misteriosamente o gol de empate de Zé Carlos nos minutos finais.",
+    "en": "At the Maracanã with more than 110,000 people, Cruzeiro lost the final 2-1 to Vasco and even saw Armando Marques mysteriously disallow Zé Carlos's equalizing goal in the closing minutes.",
+    "es": "En el Maracanã con más de 110 mil personas, el Cruzeiro perdió la final por 2 a 1 ante el Vasco y además vio a Armando Marques anular misteriosamente el gol del empate de Zé Carlos en los minutos finales."
+  },
+  "players": [
+    {
+      "name": "Vítor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular na decisão do Maracanã contra o Vasco"
+      }
+    },
+    {
+      "name": "Raul Plassmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Ídolo celeste, revezou no gol durante a temporada de 1974"
+      }
+    },
+    {
+      "name": "Hélio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Nelinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Marcou de fora da área o gol celeste na decisão contra o Vasco"
+      }
+    },
+    {
+      "name": "Pedro Paulo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva da campanha de 1974"
+      }
+    },
+    {
+      "name": "Perfumo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Roberto Perfumo, caudilho argentino e um dos grandes zagueiros sul-americanos da época"
+      }
+    },
+    {
+      "name": "Darci Menezes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Morais",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Zagueiro do rodízio que seria campeão da América em 1976"
+      }
+    },
+    {
+      "name": "Procópio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Veterano ídolo da geração celeste de 1966, em fim de ciclo"
+      }
+    },
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular na decisão contra o Vasco"
+      }
+    },
+    {
+      "name": "Piazza",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Capitão tricampeão do mundo em 1970, líder do time na decisão de 1974"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Teve o gol de empate anulado por Armando Marques no fim da decisão"
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meio-campista completo, titular na final do Maracanã"
+      }
+    },
+    {
+      "name": "Dirceu Lopes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Gênio da geração de ouro celeste, maestro da campanha de 1974"
+      }
+    },
+    {
+      "name": "Baiano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou no decorrer da decisão contra o Vasco"
+      }
+    },
+    {
+      "name": "Eli Mendes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meia reserva do elenco vice-campeão de 1974"
+      }
+    },
+    {
+      "name": "Roberto Batata",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-de-lança veloz, titular na decisão; símbolo eterno do clube"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Dono da camisa 9 celeste, referência do ataque na campanha de 1974"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Ponta canhoto genial, entrou na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Lima",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante do elenco vice-campeão de 1974"
+      }
+    },
+    {
+      "name": "Silva",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante de rodízio na temporada de 1974"
+      }
+    },
+    {
+      "name": "Roberto César",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Centroavante reserva do grupo de 1974"
+      }
+    }
+  ]
+}

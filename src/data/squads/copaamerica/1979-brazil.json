@@ -1,0 +1,469 @@
+{
+  "id": "copaamerica-1979-brazil",
+  "year": 1979,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1979",
+    "en": "Historic 1979 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1979"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1979.",
+    "en": "This team competed in the 1979 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1979."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Émerson Leão",
+      "no": "1",
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Toninho",
+      "no": "2",
+      "club": "Flamengo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar",
+      "no": "26",
+      "club": "Ponte Preta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amaral",
+      "no": "3",
+      "club": "Corinthians",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edinho",
+      "no": "4",
+      "club": "Fluminense",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Júnior",
+      "no": "23",
+      "club": "Flamengo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "no": "6",
+      "club": "Vasco da Gama",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nílton Batata",
+      "no": "24",
+      "club": "Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Alberto Pintinho",
+      "no": "15",
+      "club": "Vasco da Gama",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jair",
+      "no": "17",
+      "club": "Internacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo Roberto Falcão",
+      "no": "8",
+      "club": "Internacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sócrates",
+      "no": "9",
+      "club": "Corinthians",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zico",
+      "no": "30",
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Éder",
+      "no": "25",
+      "club": "Grêmio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos",
+      "no": "12",
+      "club": "Ponte Preta",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nelinho",
+      "no": "13",
+      "club": "Cruzeiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rondinelli",
+      "no": "14",
+      "club": "Flamengo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Batista",
+      "no": "28",
+      "club": "Internacional",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chicão",
+      "no": "18",
+      "club": "São Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "no": "16",
+      "club": "Palmeiras",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo César Carpegiani",
+      "no": "5",
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zenon",
+      "no": "20",
+      "club": "Guarani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "no": "10",
+      "club": "Corinthians",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Dinamite",
+      "no": "29",
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Sérgio",
+      "no": "11",
+      "club": "São Paulo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juary",
+      "no": "19",
+      "club": "Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tita",
+      "no": "7",
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato",
+      "no": "31",
+      "club": "São Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tarciso",
+      "no": "34",
+      "club": "Grêmio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zezé",
+      "no": "21",
+      "club": "Fluminense",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gomes",
+      "no": "27",
+      "club": "Guarani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "João Leite",
+      "no": "22",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adílio",
+      "no": "33",
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Toninho Cerezo",
+      "no": "35",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pita",
+      "no": "32",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "no": "36",
+      "club": "Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Serginho",
+      "no": "37",
+      "club": "São Paulo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

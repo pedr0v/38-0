@@ -1,0 +1,278 @@
+{
+  "id": "1970-brazil",
+  "year": 1970,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeões Mundiais de 1970",
+    "en": "1970 World Champions",
+    "es": "Campeones Mundiales de 1970"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "curiosity": {
+    "pt": "Venceu todas as seis partidas da Copa do Mundo com cinco camisas 10 em campo: Pelé, Gérson, Tostão, Jairzinho e Rivellino. O 4 a 1 sobre a Itália no Azteca selou o terceiro título e imortalizou o time como o maior de todos os tempos.",
+    "en": "Won all six World Cup matches with five number 10s on the pitch: Pelé, Gérson, Tostão, Jairzinho and Rivellino. The 4–1 over Italy at the Azteca sealed the third title and immortalised the team as the greatest of all time.",
+    "es": "Ganó los seis partidos de la Copa del Mundo con cinco números 10 en el campo: Pelé, Gérson, Tostão, Jairzinho y Rivellino. El 4 a 1 sobre Italia en el Azteca selló el tercer título e inmortalizó al equipo como el mejor de todos los tiempos."
+  },
+  "players": [
+    {
+      "name": "Félix",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper of the third title and eternal target of criticism: the weak link in a team that settled everything in attack."
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Captain: lifted the trophy and closed out the final with the fourth goal, the goal that came to symbolise jogo bonito; named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Brito",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "An imposing centre-back for Flamengo, a starter in all six matches of the third-title campaign."
+      }
+    },
+    {
+      "name": "Piazza",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "A defensive midfielder by trade, improvised at centre-back with immense class; a quiet pillar of Cruzeiro and of the third title."
+      }
+    },
+    {
+      "name": "Everaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "A dependable left-back for Grêmio, the only gaúcho to start in the third-title campaign."
+      }
+    },
+    {
+      "name": "Clodoaldo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Equalised in the semi-final against Uruguay and dribbled past four Italians in the build-up to Carlos Alberto's goal in the final."
+      }
+    },
+    {
+      "name": "Gérson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The brain of the team: a thunderbolt left-footed strike from outside the box in the Azteca final and a place in the 1970 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Jairzinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Hurricane of the World Cup: scored in every one of Brazil's matches in 1970, including the final — a feat unique in history."
+      }
+    },
+    {
+      "name": "Tostão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Played the World Cup months after surgery for a detached retina and was voted the best player in South America in 1971."
+      }
+    },
+    {
+      "name": "Pelé",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 99,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The King: three-time world champion, best player of the 1970 World Cup and the undisputed consensus as the greatest footballer of all time."
+      }
+    },
+    {
+      "name": "Rivellino",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Atomic Kick: three left-footed goals in the third title, an iconic moustache and a spot in the 1970 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Paulo Cézar Caju",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Stepped in for the injured Gérson in the group stage with real character, starting against Romania and England."
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Fluminense left-back who earned minutes in the group stage at just 19 years old."
+      }
+    },
+    {
+      "name": "Fontana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cruzeiro centre-back, used by Zagallo as part of the defensive rotation in the group stage."
+      }
+    },
+    {
+      "name": "Roberto Miranda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Botafogo centre-forward, Tostão's immediate backup with minutes in the group stage."
+      }
+    },
+    {
+      "name": "Edu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Santos prodigy, the youngest player ever called up back in '66; in Mexico, a luxury option on the left wing."
+      }
+    },
+    {
+      "name": "Dario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Dadá Maravilha: called up amid public clamour — and that of President Médici. Pure Brazilian football folklore."
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Portuguesa full-back, Carlos Alberto's understudy in Mexico and a future starter for the national team."
+      }
+    },
+    {
+      "name": "Joel Camargo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Much-decorated centre-back with Santos, defensive depth in Mexico."
+      }
+    },
+    {
+      "name": "Ado",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Corinthians goalkeeper, second choice between the posts in the third title."
+      }
+    },
+    {
+      "name": "Baldocchi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Palmeiras centre-back, part of the champion squad without taking the field."
+      }
+    },
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper at 20; he would own the number 1 shirt in the World Cups that followed."
+      }
+    }
+  ]
+}

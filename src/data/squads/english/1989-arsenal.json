@@ -1,0 +1,277 @@
+{
+  "id": "1989-arsenal",
+  "year": 1989,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "First Division 1989",
+    "en": "First Division 1989",
+    "es": "First Division 1989"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal conquistou o título de 1988-89 no final mais dramático da história do futebol inglês, precisando vencer o campeão Liverpool por dois gols em Anfield na noite decisiva e arrebatando o troféu com o gol de Michael Thomas nos acréscimos: It's up for grabs now!",
+    "en": "Arsenal won the 1988-89 title in the most dramatic finish in English football history, needing to beat champions Liverpool by two goals at Anfield on the final night and snatching it with Michael Thomas's stoppage-time strike: It's up for grabs now!",
+    "es": "El Arsenal conquistó el título de 1988-89 en el final más dramático de la historia del fútbol inglés, necesitando vencer al campeón Liverpool por dos goles en Anfield en la noche decisiva y arrebatándolo con el gol de Michael Thomas en el tiempo de descuento: It's up for grabs now!"
+  },
+  "players": [
+    {
+      "name": "John Lukic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Dependable keeper who launched the long throw that led to the title-winning goal"
+      }
+    },
+    {
+      "name": "Alan Miller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Overlapping right-back, cornerstone of the famous Arsenal back four"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative left-back and another fixture of the legendary defence"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Colossus captain at just 22, Mr Arsenal who led from the back"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Towering, no-nonsense centre-half alongside Adams"
+      }
+    },
+    {
+      "name": "David O'Leary",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Elegant veteran defender and the club's record appearance-maker"
+      }
+    },
+    {
+      "name": "Gus Caesar",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kevin Richardson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced midfielder who added title-winning know-how from his Everton days"
+      }
+    },
+    {
+      "name": "Michael Thomas",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the last-gasp Anfield goal that won the title in the cruellest, sweetest fashion"
+      }
+    },
+    {
+      "name": "David Rocastle",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Rocky, the silky, much-loved midfielder who could glide past anyone"
+      }
+    },
+    {
+      "name": "Paul Davis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Cultured passer and the creative metronome of the midfield"
+      }
+    },
+    {
+      "name": "Brian Marwood",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Wide man whose crosses fed the strikers all season"
+      }
+    },
+    {
+      "name": "Alan Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Clinical target man and the First Division's top scorer that season"
+      }
+    },
+    {
+      "name": "Paul Merson",
+      "pos": [
+        "CA",
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Mercurial young talent named PFA Young Player of the Year"
+      }
+    },
+    {
+      "name": "Perry Groves",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Energetic flame-haired winger and cult-hero impact substitute"
+      }
+    },
+    {
+      "name": "Kevin Campbell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Powerful young striker breaking through the ranks"
+      }
+    },
+    {
+      "name": "Martin Hayes",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Michael Marwood",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Hillier",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Hodge",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Experienced England midfielder used in rotation"
+      }
+    },
+    {
+      "name": "Colin Pates",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

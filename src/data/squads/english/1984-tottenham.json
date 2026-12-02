@@ -1,0 +1,359 @@
+{
+  "id": "1984-tottenham",
+  "year": 1984,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "UEFA Cup 1984",
+    "en": "UEFA Cup 1984",
+    "es": "UEFA Cup 1984"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs venceu a UEFA Cup nos pênaltis contra o Anderlecht, com o goleiro reserva Tony Parks defendendo a cobrança decisiva depois de Graham Roberts ter forçado a prorrogação.",
+    "en": "Spurs won the UEFA Cup on penalties against Anderlecht, with substitute keeper Tony Parks saving the decisive spot-kick after Graham Roberts had forced extra time.",
+    "es": "El Spurs ganó la UEFA Cup en los penales contra el Anderlecht, con el portero suplente Tony Parks atajando el lanzamiento decisivo después de que Graham Roberts forzara la prórroga."
+  },
+  "players": [
+    {
+      "name": "Tony Parks",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young keeper who became a legend by saving the winning penalty in the final"
+      }
+    },
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran England keeper, the regular number one across the campaign"
+      }
+    },
+    {
+      "name": "Chris Hughton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured Irish left-back and Tottenham mainstay"
+      }
+    },
+    {
+      "name": "Gary Stevens",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile defender-cum-midfielder, not the Everton namesake"
+      }
+    },
+    {
+      "name": "Paul Miller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative home-grown centre-half"
+      }
+    },
+    {
+      "name": "Graham Roberts",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rugged England defender whose late goal forced extra time in the final"
+      }
+    },
+    {
+      "name": "Gary Mabbutt",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile, dependable defender and future club captain"
+      }
+    },
+    {
+      "name": "Steve Perryman",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Record-appearance captain and the soul of the club"
+      }
+    },
+    {
+      "name": "Glenn Hoddle",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sublime playmaker whose vision lit up the European run"
+      }
+    },
+    {
+      "name": "Micky Hazard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Creative midfielder thriving alongside Hoddle"
+      }
+    },
+    {
+      "name": "Tony Galvin",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless left-sided winger and Republic of Ireland international"
+      }
+    },
+    {
+      "name": "Steve Archibald",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Sharp Scottish striker and the team's leading scorer"
+      }
+    },
+    {
+      "name": "Mark Falco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Powerful striker who scored crucial goals across the cup run"
+      }
+    },
+    {
+      "name": "Garth Crooks",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy forward providing a goal threat from attack"
+      }
+    },
+    {
+      "name": "Alan Brazil",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scottish striker signed to add firepower up front"
+      }
+    },
+    {
+      "name": "Ossie Ardiles",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Returning Argentine maestro restricted by injury during the season"
+      }
+    },
+    {
+      "name": "Gary Brooke",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lively attacking option from the bench"
+      }
+    },
+    {
+      "name": "Danny Thomas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic right-back signing adding pace to the defence"
+      }
+    },
+    {
+      "name": "Ally Dick",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Scottish winger on the fringes"
+      }
+    },
+    {
+      "name": "Mark Bowen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young Welsh left-back"
+      }
+    },
+    {
+      "name": "Ian Crook",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve midfielder breaking through"
+      }
+    },
+    {
+      "name": "John Lacy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tall centre-back providing squad depth"
+      }
+    }
+  ]
+}

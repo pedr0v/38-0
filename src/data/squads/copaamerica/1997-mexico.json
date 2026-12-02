@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1997-mexico",
+  "year": 1997,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1997",
+    "en": "Historic 1997 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1997"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1997.",
+    "en": "This team competed in the 1997 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1997."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "players": [
+    {
+      "name": "Adolfo Ríos",
+      "no": "1",
+      "club": "Veracruz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Suárez",
+      "no": "2",
+      "club": "Guadalajara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joel Sánchez",
+      "no": "3",
+      "club": "Guadalajara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Germán Villa",
+      "no": "4",
+      "club": "América",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Duilio Davino",
+      "no": "5",
+      "club": "Tecos UAG",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Lara",
+      "no": "6",
+      "club": "América",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael García",
+      "no": "7",
+      "club": "Pumas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolas Ramirez",
+      "no": "8",
+      "club": "Santos Laguna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo Chávez",
+      "no": "9",
+      "club": "Guadalajara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eustacio Rizo",
+      "no": "10",
+      "club": "Tecos UAG",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cuauhtémoc Blanco",
+      "no": "11",
+      "club": "América",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Pineda",
+      "no": "12",
+      "club": "América",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pável Pardo",
+      "no": "13",
+      "club": "Atlas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Camilo Romero",
+      "no": "14",
+      "club": "Guadalajara",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Hernández",
+      "no": "15",
+      "club": "Necaxa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gilberto Jiménez",
+      "no": "16",
+      "club": "Puebla",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Palencia",
+      "no": "17",
+      "club": "Cruz Azul",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Saavedra",
+      "no": "18",
+      "club": "Toros Neza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Francisco Gabriel de Anda",
+      "no": "19",
+      "club": "Santos Laguna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Manuel Abundis",
+      "no": "20",
+      "club": "Toluca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Sancho",
+      "no": "21",
+      "club": "Pumas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martín Zúñiga",
+      "no": "22",
+      "club": "Guadalajara",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

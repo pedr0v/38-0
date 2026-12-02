@@ -1,0 +1,362 @@
+{
+  "id": "2017-tottenham",
+  "year": 2017,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "Premier League 2017",
+    "en": "Premier League 2017",
+    "es": "Premier League 2017"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#132257",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O jovem Spurs de Mauricio Pochettino terminou como vice-campeão com a melhor defesa da liga e finalmente acabou acima do rival Arsenal pela primeira vez em duas décadas.",
+    "en": "Mauricio Pochettino's young Spurs finished runner-up with the league's best defence and finally ended above rivals Arsenal for the first time in two decades.",
+    "es": "El joven Spurs de Mauricio Pochettino terminó como subcampeón con la mejor defensa de la liga y finalmente acabó por encima del rival Arsenal por primera vez en dos décadas."
+  },
+  "players": [
+    {
+      "name": "Hugo Lloris",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sweeper-keeper captain whose command anchored the meanest defence"
+      }
+    },
+    {
+      "name": "Michel Vorm",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Dutch cup keeper deputising for Lloris"
+      }
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Blistering England right-back in arguably his finest season"
+      }
+    },
+    {
+      "name": "Kieran Trippier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Crossing specialist providing quality cover at right-back"
+      }
+    },
+    {
+      "name": "Toby Alderweireld",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant Belgian defender whose passing started attacks from the back"
+      }
+    },
+    {
+      "name": "Jan Vertonghen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Belgian who formed a superb partnership alongside Alderweireld"
+      }
+    },
+    {
+      "name": "Eric Dier",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Englishman used in the back three and as a holding midfielder"
+      }
+    },
+    {
+      "name": "Danny Rose",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Marauding England left wing-back whose drive stretched defences"
+      }
+    },
+    {
+      "name": "Ben Davies",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable Welsh full-back who stepped in seamlessly when needed"
+      }
+    },
+    {
+      "name": "Victor Wanyama",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Kenyan destroyer who shielded the back line superbly"
+      }
+    },
+    {
+      "name": "Mousa Dembele",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Unstoppable Belgian who glided through midfield with the ball"
+      }
+    },
+    {
+      "name": "Christian Eriksen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Danish maestro whose passing and set-pieces pulled the strings"
+      }
+    },
+    {
+      "name": "Dele Alli",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Goal-scoring midfielder named PFA Young Player of the Year again"
+      }
+    },
+    {
+      "name": "Heung-min Son",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Two-footed Korean whose pace and finishing flourished in his breakout year"
+      }
+    },
+    {
+      "name": "Harry Kane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Clinical England striker who won the Golden Boot with a flurry of goals"
+      }
+    },
+    {
+      "name": "Moussa Sissoko",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Frenchman offering athletic cover across midfield"
+      }
+    },
+    {
+      "name": "Harry Winks",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy midfielder who broke through with composed displays"
+      }
+    },
+    {
+      "name": "Vincent Janssen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch striker signed to back up Kane who struggled for goals"
+      }
+    },
+    {
+      "name": "Georges-Kevin Nkoudou",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French winger offering raw pace from the bench"
+      }
+    },
+    {
+      "name": "Kevin Wimmer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Austrian defender providing cover at centre-back"
+      }
+    },
+    {
+      "name": "Cameron Carter-Vickers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young American defender on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Josh Onomah",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy midfielder handed occasional minutes"
+      }
+    }
+  ]
+}

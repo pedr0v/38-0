@@ -1,0 +1,276 @@
+{
+  "id": "sweden-1994",
+  "year": 1994,
+  "club": "Sweden",
+  "shortName": "SWE",
+  "title": {
+    "pt": "Terceiro Lugar 1994",
+    "en": "Third Place 1994",
+    "es": "Tercer Lugar 1994"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFCD00",
+    "secondary": "#005293"
+  },
+  "curiosity": {
+    "pt": "Os 15 gols da Suécia a tornaram a maior artilheira da Copa de 1994, com Brolin, Dahlin e Kennet Andersson dividindo 12 deles. Após as façanhas de Ravelli na disputa de pênaltis contra a Romênia, caíram diante do Brasil na semifinal e depois esmagaram a Bulgária por 4 a 0 pelo bronze.",
+    "en": "Sweden's 15 goals made them the top scorers of USA '94, with Brolin, Dahlin and Kennet Andersson sharing 12 of them. After Ravelli's shootout heroics against Romania they fell to Brazil in the semi-final, then crushed Bulgaria 4-0 for the bronze.",
+    "es": "Los 15 goles de Suecia la convirtieron en la máxima goleadora del Mundial de 1994, con Brolin, Dahlin y Kennet Andersson repartiéndose 12 de ellos. Tras las hazañas de Ravelli en la tanda de penales contra Rumanía, cayeron ante Brasil en la semifinal y luego aplastaron a Bulgaria por 4 a 0 por el bronce."
+  },
+  "players": [
+    {
+      "name": "Tomas Brolin",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Parma's golden boy and the brain of the attack: three goals, including the rehearsed free-kick routine against Romania, and a place in the 1994 All-Star team."
+      }
+    },
+    {
+      "name": "Martin Dahlin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Mönchengladbach's explosive striker who scored four goals, including a brace in the 3-1 win over Russia."
+      }
+    },
+    {
+      "name": "Kennet Andersson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Five goals in the USA, none bigger than the looping extra-time header that hauled Sweden level in the quarter-final against Romania."
+      }
+    },
+    {
+      "name": "Thomas Ravelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Sweden's wild-eyed long-time record cap holder whose two shootout saves against Romania, the last from Belodedici, sent the team into the semi-finals."
+      }
+    },
+    {
+      "name": "Jonas Thern",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Sweden's captain and midfield organiser, then of Napoli, whose red card left ten men to fight Brazil in the semi-final."
+      }
+    },
+    {
+      "name": "Stefan Schwarz",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Benfica's left-footed enforcer with a ferocious strike, the bite alongside Thern in midfield."
+      }
+    },
+    {
+      "name": "Patrik Andersson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Mönchengladbach's young leader at the heart of the defence, later a Bundesliga and Champions League winner with Bayern."
+      }
+    },
+    {
+      "name": "Roland Nilsson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Sheffield Wednesday's impeccably tidy right-back who barely missed a minute of the bronze run."
+      }
+    },
+    {
+      "name": "Klas Ingesson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "PSV's tireless box-to-box engine who did the running so Brolin could create."
+      }
+    },
+    {
+      "name": "Anders Limpar",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Everton's flair winger, the change of rhythm off either flank when Sweden needed invention."
+      }
+    },
+    {
+      "name": "Joachim Björklund",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick, no-frills IFK Göteborg stopper who partnered Patrik Andersson throughout the tournament."
+      }
+    },
+    {
+      "name": "Henrik Larsson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The 22-year-old with the dreadlocks: converted in the shootout against Romania and scored in the 4-0 bronze-medal win over Bulgaria."
+      }
+    },
+    {
+      "name": "Håkan Mild",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Servette's industrious midfielder who scored Sweden's second in the 4-0 demolition of Bulgaria."
+      }
+    },
+    {
+      "name": "Roger Ljung",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Galatasaray's left-back who headed Sweden's opening goal of the tournament against Cameroon."
+      }
+    },
+    {
+      "name": "Jesper Blomqvist",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The 20-year-old IFK Göteborg left winger, later a treble winner with Manchester United."
+      }
+    },
+    {
+      "name": "Mikael Nilsson",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "IFK Göteborg's right-sided utility man, trusted to fill in anywhere down the flank in the USA."
+      }
+    },
+    {
+      "name": "Stefan Rehn",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "IFK Göteborg's playmaker, a calm passing option off the bench during the bronze run."
+      }
+    },
+    {
+      "name": "Magnus Erlingmark",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "IFK Göteborg's quiet utility man, able to cover defence or midfield whenever called upon."
+      }
+    },
+    {
+      "name": "Pontus Kåmark",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "legado": "IFK Göteborg full-back who appeared in four matches of the bronze run; cruciate injuries would cruelly interrupt his career in the years that followed."
+      }
+    },
+    {
+      "name": "Lars Eriksson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "IFK Norrköping's dependable number two, forever warming up behind the unmovable Ravelli."
+      }
+    },
+    {
+      "name": "Teddy Lučić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Västra Frölunda's 21-year-old defender along for the ride, who would still be starting World Cup matches for Sweden twelve years later."
+      }
+    },
+    {
+      "name": "Magnus Hedman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "AIK's 21-year-old third goalkeeper, who grew into Sweden's number one by the 2002 World Cup."
+      }
+    }
+  ]
+}

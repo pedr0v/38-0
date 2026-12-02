@@ -1,0 +1,330 @@
+{
+  "id": "1994-corinthians-vice",
+  "year": 1994,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Vice do Brasileirão 1994",
+    "en": "Brasileirão 1994 runners-up",
+    "es": "Subcampeón del Brasileirão 1994"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com Viola e Marcelinho Carioca inspirados, o time de Jair Pereira levou a decisão ao Pacaembu, mas o empate em 1 a 1 no jogo final deu o bicampeonato ao rival Palmeiras.",
+    "en": "With Viola and Marcelinho Carioca inspired, Jair Pereira's team took the decider to the Pacaembu, but the 1-1 draw in the final game gave the second title to rivals Palmeiras.",
+    "es": "Con Viola y Marcelinho Carioca inspirados, el equipo de Jair Pereira llevó la definición al Pacaembu, pero el empate 1 a 1 en el partido final le dio el bicampeonato al rival Palmeiras."
+  },
+  "players": [
+    {
+      "name": "Ronaldo Giovanelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ídolo da Fiel, segurou o Timão nas finais contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cria da base e eterno reserva de confiança de Giovanelli"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano titular nas duas finais de 94"
+      }
+    },
+    {
+      "name": "Gralak",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "entrou na primeira final e começou a decisão do Pacaembu"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro titular nas duas finais contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Pinga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "começou a primeira final do Brasileirão 94"
+      }
+    },
+    {
+      "name": "Célio Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro forte que viraria pilar do Timão na sequência"
+      }
+    },
+    {
+      "name": "Branco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "voltou tetracampeão do mundo e bateu as faltas do vice de 94"
+      }
+    },
+    {
+      "name": "Sylvinho",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "garoto da base; anos depois brilharia no Arsenal e Barcelona"
+      }
+    },
+    {
+      "name": "Zé Elias",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de 18 anos que a Europa levaria após o Mundial sub-20"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meio-campista titular nas duas finais de 94"
+      }
+    },
+    {
+      "name": "Luisinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "equilíbrio do meio-campo alvinegro na decisão"
+      }
+    },
+    {
+      "name": "Ezequiel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "remanescente do título de 90 no rodízio do Timão"
+      }
+    },
+    {
+      "name": "Wilson Mano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "raça do título de 90 ainda a serviço do elenco de 94"
+      }
+    },
+    {
+      "name": "Marcelinho Carioca",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o Pé-de-Anjo chegou em 94 e virou o craque do vice antes de virar lenda"
+      }
+    },
+    {
+      "name": "Marcelinho Paulista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia titular nas duas finais contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Tupãzinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "herói de 90 que entrou na decisão do Pacaembu"
+      }
+    },
+    {
+      "name": "Viola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "no ano da Copa de 94, foi o homem-gol da campanha do vice"
+      }
+    },
+    {
+      "name": "Marques",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante veloz titular na decisão; futuro ídolo do Galo"
+      }
+    },
+    {
+      "name": "Casagrande",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o ídolo da Democracia Corintiana encerrando a carreira no elenco de 94"
+      }
+    }
+  ]
+}

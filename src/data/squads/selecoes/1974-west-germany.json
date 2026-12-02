@@ -1,0 +1,281 @@
+{
+  "id": "1974-west-germany",
+  "year": 1974,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Campeões Mundiais de 1974",
+    "en": "1974 World Champions",
+    "es": "Campeones Mundiales de 1974"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Batida pela Alemanha Oriental na fase de grupos — sua única derrota na campanha — a equipe de Beckenbauer se reagrupou e, na final de Munique, virou sobre a Holanda de Cruyff com gols de Breitner e Gerd Müller antes do intervalo.",
+    "en": "Beaten by East Germany in the group stage — their only defeat of the campaign — Beckenbauer's side regrouped and, in the Munich final, came from behind to overcome Cruyff's Netherlands with goals from Breitner and Gerd Müller before half-time.",
+    "es": "Batida por Alemania Oriental en la fase de grupos — su única derrota de la campaña — el equipo de Beckenbauer se reagrupó y, en la final de Múnich, remontó sobre la Holanda de Cruyff con goles de Breitner y Gerd Müller antes del descanso."
+  },
+  "players": [
+    {
+      "name": "Sepp Maier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "'Die Katze' (The Cat): named goalkeeper of the 1974 Team of the Tournament, a cornerstone of the three-time European champion Bayern."
+      }
+    },
+    {
+      "name": "Norbert Nigbur",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Schalke goalkeeper, the second-choice option who saw no minutes."
+      }
+    },
+    {
+      "name": "Wolfgang Kleff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper, from Borussia Mönchengladbach."
+      }
+    },
+    {
+      "name": "Berti Vogts",
+      "pos": [
+        "LD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "'The Terrier': hounded Cruyff throughout the Munich final and made the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Horst-Dieter Höttges",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "A veteran of the 1966 and 1970 World Cups, he closed out his national-team run as a champion squad player."
+      }
+    },
+    {
+      "name": "Hans-Georg Schwarzenbeck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The Kaiser's squire at Bayern and for the national team; months earlier, his strike had rescued the European Cup final."
+      }
+    },
+    {
+      "name": "Franz Beckenbauer",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 95,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The Kaiser: 1972 Ballon d'Or winner, inventor of the modern sweeper and World Cup-winning captain on home soil."
+      }
+    },
+    {
+      "name": "Paul Breitner",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Converted the equalising penalty in the 25th minute of the final; a rebellious full-back named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Helmut Kremers",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Schalke left-back, providing depth for the champion squad."
+      }
+    },
+    {
+      "name": "Jupp Kapellmann",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bayern's utility man for the right-hand side of the pitch."
+      }
+    },
+    {
+      "name": "Rainer Bonhof",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The breakout star of the title run: he broke into the side in the second group phase and assisted Müller's goal in the final."
+      }
+    },
+    {
+      "name": "Herbert Wimmer",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "1972 European champion and tireless Gladbach wide man, used in the first group phase."
+      }
+    },
+    {
+      "name": "Bernhard Cullmann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cologne defensive midfielder, a starter in the opening matches of the title campaign."
+      }
+    },
+    {
+      "name": "Wolfgang Overath",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Cologne's classic left foot: runner-up in 1966, third in 1970 and champion in 1974, named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Günter Netzer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": "The genius of Euro 72 lost his place to Overath: he played just twenty minutes, precisely in the defeat to East Germany."
+      }
+    },
+    {
+      "name": "Heinz Flohe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Skilful Cologne midfielder, with minutes in the first group phase."
+      }
+    },
+    {
+      "name": "Jürgen Grabowski",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Eintracht Frankfurt right winger, a starter in the Munich final."
+      }
+    },
+    {
+      "name": "Uli Hoeneß",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Bayern speedster: had a penalty saved by Tomaszewski in the decisive match against Poland, but finished as champion."
+      }
+    },
+    {
+      "name": "Gerd Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Der Bomber: Ballon d'Or winner and top scorer of the 1970 World Cup with 10 goals; in 1974 he scored the title-winning goal and bowed out as the World Cup's all-time top scorer, with 14."
+      }
+    },
+    {
+      "name": "Bernd Hölzenbein",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Eintracht dribbler: won the penalty that sparked Germany's comeback in the final."
+      }
+    },
+    {
+      "name": "Jupp Heynckes",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Top scorer of German champions Borussia Mönchengladbach, used in the first group phase."
+      }
+    },
+    {
+      "name": "Dieter Herzog",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Fortuna Düsseldorf winger, with two appearances in the second group phase of the World Cup."
+      }
+    }
+  ]
+}

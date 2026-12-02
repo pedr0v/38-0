@@ -1,0 +1,281 @@
+-- Pix Automático: a member who pays the membership on a mandate subscribes to Patrono on a new one.
+--
+-- woovi-checkout used to refuse any second mandate (409 `woovi-active-subscription`), so a member on
+-- Pix Automático could only reach Patrono by card. It now lets a Patrono mandate take the place of the
+-- member mandate the account pays on, and names that one on the attempt (`context.replaces.woovi`).
+-- A Patrono mandate over a Patrono one, and a member mandate over any, are still refused there.
+--
+-- The grant used to keep the running mandate on the profile and drop the id of a new one. This
+-- redefinition (from 0188, the only change being `v_takes_mandate`) points the profile at the new
+-- Patrono mandate when its first installment is paid (`_woovi_replaces` names the member mandate the
+-- checkout saw). Right after the grant the payment code cancels the member mandate at Woovi
+-- (`replacePixMandate`: one MANDATE_REPLACED row, retried by woovi-reconcile while Woovi refuses).
+--
+-- Replayable: it only redefines the function; `create or replace` keeps its grants.
+create or replace function public.grant_billing_entitlement(
+  p_provider text,
+  p_grant_key text,
+  p_event_id text,
+  p_event_type text,
+  p_user_id uuid,
+  p_access_seconds integer,
+  p_renews_at timestamptz default null,
+  p_profile_patch jsonb default '{}'::jsonb,
+  p_tier text default 'member',
+  p_lifetime boolean default false
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_profile public.profiles%rowtype;
+  v_paid_until timestamptz;
+  v_patron_until timestamptz;
+  v_requested_paid_until timestamptz;
+  v_requested_patron_until timestamptz;
+  v_lifetime_until timestamptz := public.membership_lifetime_until();
+  v_event_created bigint;
+  v_paid boolean;
+  v_preserve_membership boolean;
+  v_promo_key text;
+  v_promo public.membership_promos%rowtype;
+  v_renewal boolean;
+  v_renewal_floor timestamptz;
+  v_takes_mandate boolean;
+begin
+  if coalesce(auth.role() = 'service_role', false) is not true then
+    raise exception 'service-role-only' using errcode = '42501';
+  end if;
+  if p_provider not in ('stripe', 'asaas', 'abacatepay', 'woovi')
+     or nullif(btrim(p_grant_key), '') is null
+     or p_user_id is null
+     or coalesce(p_tier, 'member') not in ('member', 'patron') then
+    raise exception 'invalid billing grant' using errcode = '22000';
+  end if;
+
+  if p_provider = 'stripe' then
+    v_event_created := nullif(p_profile_patch->>'_stripe_event_created_at', '')::bigint;
+    v_paid := nullif(p_profile_patch->>'_membership_paid', '')::boolean;
+    if v_event_created is null or v_event_created <= 0 or v_paid is null then
+      raise exception 'invalid stripe entitlement event' using errcode = '22000';
+    end if;
+  elsif p_access_seconds is null or p_access_seconds <= 0 then
+    raise exception 'invalid billing grant' using errcode = '22000';
+  end if;
+
+  select * into v_profile
+  from public.profiles
+  where id = p_user_id
+  for update;
+  if not found then
+    insert into public.profiles (id) values (p_user_id) on conflict (id) do nothing;
+    select * into v_profile
+    from public.profiles
+    where id = p_user_id
+    for update;
+    if not found then
+      raise exception 'profile-not-found' using errcode = 'P0002';
+    end if;
+  end if;
+
+  insert into public.billing_webhook_events (
+    provider, grant_key, event_id, event_type, user_id
+  ) values (
+    p_provider, p_grant_key, p_event_id, p_event_type, p_user_id
+  ) on conflict (provider, grant_key) do nothing;
+  if not found then return false; end if;
+
+  if p_provider = 'stripe' then
+    if v_profile.stripe_event_created_at is not null
+       and v_event_created < v_profile.stripe_event_created_at then
+      return false;
+    end if;
+    if v_profile.stripe_event_created_at is not null
+       and v_event_created = v_profile.stripe_event_created_at then
+      if v_paid is true then
+        if v_profile.paid is true then return false; end if;
+      else
+        if v_profile.paid is not true then return false; end if;
+      end if;
+    end if;
+
+    v_preserve_membership := v_paid is false
+      and v_profile.paid_until is not null
+      and public.is_member(v_profile);
+
+    -- A Stripe patron subscription carries its own clock. Cancellation leaves it to run out.
+    v_requested_patron_until := nullif(p_profile_patch->>'_membership_patron_until', '')::timestamptz;
+    if v_paid is true and p_tier = 'patron' and v_requested_patron_until is not null then
+      v_patron_until := greatest(coalesce(v_profile.patron_until, v_requested_patron_until), v_requested_patron_until);
+    else
+      v_patron_until := v_profile.patron_until;
+    end if;
+
+    update public.profiles set
+      paid = case when v_preserve_membership then paid else v_paid end,
+      -- 0188: a timed member clock that already ended no longer keeps a paying Stripe account out.
+      paid_until = case
+        when v_paid is true and paid_until is not null and paid_until <= now() then null
+        else paid_until
+      end,
+      renews_at = p_renews_at,
+      patron_until = v_patron_until,
+      stripe_customer_id = coalesce(
+        nullif(p_profile_patch->>'stripe_customer_id', ''),
+        stripe_customer_id
+      ),
+      stripe_event_created_at = v_event_created
+    where id = p_user_id;
+    return true;
+  end if;
+
+  if p_provider = 'woovi' and p_profile_patch ? '_membership_paid_until' then
+    v_requested_paid_until := nullif(p_profile_patch->>'_membership_paid_until', '')::timestamptz;
+  end if;
+
+  -- 0224: the first installment of a Patrono Pix Automático mandate whose checkout opened while the
+  -- account paid the membership on another mandate (woovi-checkout names that one on the attempt,
+  -- and the payment sends it as `_woovi_replaces`). The new mandate takes its place on the profile,
+  -- and the payment code then cancels the member one at Woovi. Only while the profile still points
+  -- at the mandate the checkout named and that one still runs: a newer mandate keeps its place, and
+  -- a member payment never moves the profile off a running mandate. The grant key claimed above
+  -- makes a replay of the installment change nothing.
+  v_takes_mandate := p_provider = 'woovi'
+    and coalesce(p_tier, 'member') = 'patron'
+    and nullif(p_profile_patch->>'woovi_subscription_id', '') is not null
+    and v_profile.woovi_canceled is not true
+    and v_profile.woovi_subscription_id is not null
+    and v_profile.woovi_subscription_id = nullif(p_profile_patch->>'_woovi_replaces', '');
+
+  -- 0182: an installment of a Pix Automático subscription other than the first (the webhook sets
+  -- `_membership_renewal`) buys the month after the running period. The grant key claimed above
+  -- makes it count once. A lapsed period restarts from the payment, and never ends before one
+  -- calendar month from now(), whatever the request says.
+  v_renewal := p_provider = 'woovi' and coalesce(p_profile_patch->>'_membership_renewal', '') = 'true';
+  if v_renewal then
+    v_renewal_floor := greatest(
+      v_requested_paid_until,
+      (now() at time zone 'UTC' + interval '1 month') at time zone 'UTC'
+    );
+  end if;
+
+  if coalesce(p_lifetime, false) then
+    v_paid_until := v_lifetime_until;
+  elsif v_profile.paid_until = v_lifetime_until then
+    -- A lifetime clock never moves. Extending it would break lifetime detection.
+    v_paid_until := v_lifetime_until;
+  elsif v_profile.paid is true and v_profile.paid_until is null then
+    -- A never-expiring member keeps an open member clock. Stripe members carry no paid_until, so a
+    -- timed grant (a gift, or a patron month) must leave the clock open instead of closing it in 33
+    -- days. The patron clock below still extends normally.
+    v_paid_until := null;
+  elsif coalesce(p_profile_patch->>'_membership_patron_until_sync', '') = 'true'
+    and v_profile.paid_until is not null
+    and v_profile.paid_until > now() then
+    -- A pro-rata upgrade buys only the rest of the running cycle. The member subscription keeps
+    -- renewing this clock, so the upgrade must not hand out another 33 free member days.
+    v_paid_until := v_profile.paid_until;
+  elsif v_renewal then
+    -- One calendar month after the running period, with the three-day grace kept after it (the
+    -- grace of wooviRecurringPeriod in _shared/woovi.ts). A null clock (no access yet) takes the floor.
+    v_paid_until := greatest(
+      v_renewal_floor,
+      ((v_profile.paid_until at time zone 'UTC') - interval '3 days' + interval '1 month' + interval '3 days')
+        at time zone 'UTC'
+    );
+  elsif v_requested_paid_until is not null and v_requested_paid_until > now() then
+    v_paid_until := greatest(now(), coalesce(v_profile.paid_until, now()), v_requested_paid_until);
+  else
+    v_paid_until := greatest(now(), coalesce(v_profile.paid_until, now()))
+      + make_interval(secs => p_access_seconds);
+  end if;
+
+  if p_tier <> 'patron' then
+    v_patron_until := v_profile.patron_until;
+  elsif coalesce(p_lifetime, false) then
+    v_patron_until := v_lifetime_until;
+  elsif v_profile.patron_until = v_lifetime_until then
+    v_patron_until := v_lifetime_until;
+  elsif coalesce(p_profile_patch->>'_membership_patron_until_sync', '') = 'true'
+    and v_profile.paid_until is not null
+    and v_profile.paid_until <> v_lifetime_until
+    and v_profile.paid_until > now() then
+    -- A pro-rata upgrade buys the REST of the running member cycle, not another full month. The
+    -- credit already paid for those days, so the patron clock simply matches the member clock.
+    v_patron_until := greatest(coalesce(v_profile.patron_until, v_profile.paid_until), v_profile.paid_until);
+  elsif v_renewal then
+    -- A patron installment renews the patron clock by the same rule.
+    v_patron_until := greatest(
+      v_renewal_floor,
+      ((v_profile.patron_until at time zone 'UTC') - interval '3 days' + interval '1 month' + interval '3 days')
+        at time zone 'UTC'
+    );
+  else
+    v_requested_patron_until := nullif(p_profile_patch->>'_membership_patron_until', '')::timestamptz;
+    if v_requested_patron_until is not null and v_requested_patron_until > now() then
+      v_patron_until := greatest(now(), coalesce(v_profile.patron_until, now()), v_requested_patron_until);
+    else
+      v_patron_until := greatest(now(), coalesce(v_profile.patron_until, now()))
+        + make_interval(secs => p_access_seconds);
+    end if;
+  end if;
+
+  update public.profiles set
+    paid = true,
+    paid_until = v_paid_until,
+    patron_until = v_patron_until,
+    renews_at = coalesce(p_renews_at, renews_at),
+    asaas_customer_id = coalesce(nullif(p_profile_patch->>'asaas_customer_id', ''), asaas_customer_id),
+    asaas_subscription_id = coalesce(nullif(p_profile_patch->>'asaas_subscription_id', ''), asaas_subscription_id),
+    asaas_checkout_id = coalesce(nullif(p_profile_patch->>'asaas_checkout_id', ''), asaas_checkout_id),
+    abacatepay_customer_id = coalesce(nullif(p_profile_patch->>'abacatepay_customer_id', ''), abacatepay_customer_id),
+    abacatepay_subscription_id = coalesce(nullif(p_profile_patch->>'abacatepay_subscription_id', ''), abacatepay_subscription_id),
+    abacatepay_checkout_id = coalesce(nullif(p_profile_patch->>'abacatepay_checkout_id', ''), abacatepay_checkout_id),
+    woovi_customer_id = coalesce(nullif(p_profile_patch->>'woovi_customer_id', ''), woovi_customer_id),
+    woovi_subscription_id = case
+      when nullif(p_profile_patch->>'woovi_subscription_id', '') is null then woovi_subscription_id
+      when woovi_subscription_id is null
+        or woovi_subscription_id = nullif(p_profile_patch->>'woovi_subscription_id', '')
+        or woovi_canceled is true
+        then nullif(p_profile_patch->>'woovi_subscription_id', '')
+      -- 0224: a Patrono mandate takes the place of the member mandate its checkout named.
+      when v_takes_mandate then nullif(p_profile_patch->>'woovi_subscription_id', '')
+      else woovi_subscription_id
+    end,
+    woovi_charge_id = coalesce(nullif(p_profile_patch->>'woovi_charge_id', ''), woovi_charge_id),
+    asaas_canceled = case
+      when p_profile_patch ? 'asaas_canceled' then (p_profile_patch->>'asaas_canceled')::boolean
+      else asaas_canceled
+    end,
+    abacatepay_canceled = case
+      when p_profile_patch ? 'abacatepay_canceled' then (p_profile_patch->>'abacatepay_canceled')::boolean
+      else abacatepay_canceled
+    end,
+    woovi_canceled = case
+      when p_profile_patch ? 'woovi_canceled'
+        and (
+          nullif(p_profile_patch->>'woovi_subscription_id', '') is null
+          or woovi_subscription_id is null
+          or woovi_subscription_id = nullif(p_profile_patch->>'woovi_subscription_id', '')
+          or woovi_canceled is true
+        ) then (p_profile_patch->>'woovi_canceled')::boolean
+      else woovi_canceled
+    end
+  where id = p_user_id;
+
+  -- A promo sale counts in the same transaction. A race that oversells never blocks a paid grant.
+  v_promo_key := nullif(p_profile_patch->>'_membership_promo_key', '');
+  if coalesce(p_lifetime, false) and v_promo_key is not null then
+    update public.membership_promos set sold = sold + 1
+    where key = v_promo_key
+    returning * into v_promo;
+    if found and v_promo.sold > v_promo.quota then
+      raise notice 'membership promo % oversold: % of %', v_promo_key, v_promo.sold, v_promo.quota;
+    end if;
+  end if;
+
+  return true;
+end;
+$$;

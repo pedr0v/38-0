@@ -1,0 +1,244 @@
+{
+  "id": "2018-schalke-04",
+  "year": 2018,
+  "club": "Schalke 04",
+  "shortName": "SCH",
+  "title": {
+    "pt": "Vice da Bundesliga 2018",
+    "en": "Bundesliga 2018 runners-up",
+    "es": "Subcampeón de la Bundesliga 2018"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#004d9d",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Décimo na temporada anterior, o Schalke de Domenico Tedesco passou quase toda a 2017–18 entre os três primeiros, com 11 jogos invicto de setembro a janeiro e seis vitórias seguidas em fevereiro e março. Um 2 a 1 em Augsburg, em 5 de maio de 2018, garantiu o segundo lugar e a volta à Champions após quatro anos. Foram 63 pontos, 21 atrás do Bayern, e Guido Burgstaller fez 11 gols na liga.",
+    "en": "Tenth the season before, Domenico Tedesco's Schalke spent most of 2017–18 in the top three, going 11 games unbeaten from September to January and winning six in a row in February and March. A 2-1 win at Augsburg on 5 May 2018 sealed second place and a first Champions League return in four years. They finished on 63 points, 21 behind Bayern, and Guido Burgstaller scored 11 league goals.",
+    "es": "Décimo la temporada anterior, el Schalke de Domenico Tedesco pasó casi toda la 2017–18 entre los tres primeros, con 11 partidos invicto de septiembre a enero y seis triunfos seguidos en febrero y marzo. Un 2 a 1 en Augsburgo, el 5 de mayo de 2018, aseguró el segundo lugar y el regreso a la Champions tras cuatro años. Sumó 63 puntos, 21 menos que el Bayern, y Guido Burgstaller marcó 11 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Ralf Fährmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Weston McKennie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pablo Insua",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matija Nastasić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Max Meyer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leon Goretzka",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franco Di Santo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nabil Bentaleb",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yevhen Konoplyanka",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Baba Rahman",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Benjamin Stambouli",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Caligiuri",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guido Burgstaller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thilo Kehrer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marko Pjaca",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cedric Teuchert",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bastian Oczipka",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amine Harit",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Schöpf",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Naldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexander Nübel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Breel Embolo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

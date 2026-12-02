@@ -1,0 +1,279 @@
+{
+  "id": "1982-west-germany",
+  "year": 1982,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 1982",
+    "en": "1982 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 1982"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A campanha teve de tudo: a vergonha do 'pacto de Gijón' contra a Áustria, a entrada brutal de Schumacher em Battiston e a primeira disputa de pênaltis da história das Copas, na épica semifinal contra a França. Na final, a Itália venceu por 3–1.",
+    "en": "The campaign had it all: the disgrace of the 'Gijón pact' against Austria, Schumacher's brutal challenge on Battiston, and the first penalty shootout in World Cup history, in the epic semifinal against France. In the final, Italy won 3–1.",
+    "es": "La campaña lo tuvo todo: la vergüenza del 'pacto de Gijón' contra Austria, la brutal entrada de Schumacher sobre Battiston y la primera tanda de penaltis en la historia de las Copas, en la épica semifinal contra Francia. En la final, Italia ganó por 3–1."
+  },
+  "players": [
+    {
+      "name": "Harald Schumacher",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved two penalties in the semifinal against France, but was branded the villain for the brutal collision that knocked out Battiston."
+      }
+    },
+    {
+      "name": "Bernd Franke",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran Eintracht Braunschweig goalkeeper, immediate backup to Schumacher."
+      }
+    },
+    {
+      "name": "Eike Immel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper, a young prospect from Borussia Dortmund."
+      }
+    },
+    {
+      "name": "Manfred Kaltz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Hamburg full-back famous for his 'Bananenflanken', the curving crosses that became his trademark."
+      }
+    },
+    {
+      "name": "Karlheinz Förster",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Stuttgart's relentless marker, a starter in the 82 and 86 finals."
+      }
+    },
+    {
+      "name": "Bernd Förster",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Karlheinz's older brother, who partnered him in the runners-up defence."
+      }
+    },
+    {
+      "name": "Uli Stielike",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Real Madrid sweeper; he missed his kick in the semifinal and broke down in tears until Schumacher bailed him out in the shootout."
+      }
+    },
+    {
+      "name": "Hans-Peter Briegel",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A former decathlete, the 'Kaiserslautern Tractor' bulldozed down the left with the physique of an Olympic athlete."
+      }
+    },
+    {
+      "name": "Wilfried Hannes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Mönchengladbach centre-back, a reserve in the runners-up campaign."
+      }
+    },
+    {
+      "name": "Holger Hieronymus",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Hamburg defender, with no minutes at the World Cup."
+      }
+    },
+    {
+      "name": "Wolfgang Dremmler",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Bayern defensive midfielder, an unsung starter in the runners-up midfield."
+      }
+    },
+    {
+      "name": "Paul Breitner",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Ballon d'Or runner-up in 1981; he scored in the 82 final and joined the very rare club of players who have scored in two World Cup finals (74 and 82)."
+      }
+    },
+    {
+      "name": "Lothar Matthäus",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "At 21 he was a bit-part player coming off the bench — eight years later he would lift the World Cup as captain."
+      }
+    },
+    {
+      "name": "Felix Magath",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cerebral Hamburg midfielder, who rotated as a playmaker during the 82 campaign."
+      }
+    },
+    {
+      "name": "Hansi Müller",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Gifted left-footer from Stuttgart, who came on in the final against Italy."
+      }
+    },
+    {
+      "name": "Stephan Engels",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Köln midfielder, a reserve at the World Cup in Spain."
+      }
+    },
+    {
+      "name": "Pierre Littbarski",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Bow-legged dribbler from Köln, who scored in the epic semifinal against France."
+      }
+    },
+    {
+      "name": "Karl-Heinz Rummenigge",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Two-time Ballon d'Or winner (80 and 81) and the tournament's Bronze Ball; though injured, he came off the bench and scored in extra time in the semifinal against France."
+      }
+    },
+    {
+      "name": "Klaus Fischer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "His bicycle kick for 3–3 in the semifinal against France is one of the most beautiful goals in World Cup history."
+      }
+    },
+    {
+      "name": "Horst Hrubesch",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The 'Heading Monster' converted the decisive penalty that knocked out France in the first penalty shootout in World Cup history."
+      }
+    },
+    {
+      "name": "Uwe Reinders",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Werder Bremen forward, used sparingly in the first round."
+      }
+    },
+    {
+      "name": "Thomas Allofs",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Fortuna Düsseldorf forward, a reserve who got no minutes in Spain."
+      }
+    }
+  ]
+}

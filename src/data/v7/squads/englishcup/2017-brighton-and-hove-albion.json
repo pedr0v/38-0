@@ -1,0 +1,238 @@
+{
+  "id": "2017-brighton-and-hove-albion",
+  "year": 2017,
+  "club": "Brighton & Hove Albion",
+  "shortName": "BHA",
+  "title": {
+    "pt": "Championship 2017 (vice)",
+    "en": "Championship 2017 (runners-up)",
+    "es": "Championship 2017 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0057B8",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Brighton terminou como vice-campeão atrás do Newcastle em 2016-17 para chegar à elite pela primeira vez em 34 anos, sob o comando de Chris Hughton.",
+    "en": "Brighton finished runners-up to Newcastle in 2016-17 to reach the top flight for the first time in 34 years under Chris Hughton.",
+    "es": "El Brighton terminó como subcampeón por detrás del Newcastle en 2016-17 para llegar a la élite por primera vez en 34 años, bajo el mando de Chris Hughton."
+  },
+  "players": [
+    {
+      "name": "David Stockdale",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable keeper who anchored a stingy defence"
+      }
+    },
+    {
+      "name": "Bruno Saltor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish captain and dependable right-back"
+      }
+    },
+    {
+      "name": "Lewis Dunk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown centre-back who became a club legend"
+      }
+    },
+    {
+      "name": "Shane Duffy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding Irish centre-back signed mid-season"
+      }
+    },
+    {
+      "name": "Gaetan Bong",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "solid left-back covering the flank"
+      }
+    },
+    {
+      "name": "Dale Stephens",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield metronome who dictated play"
+      }
+    },
+    {
+      "name": "Beram Kayal",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Israeli midfielder providing bite in the middle"
+      }
+    },
+    {
+      "name": "Anthony Knockaert",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Championship player of the year and the season's standout"
+      }
+    },
+    {
+      "name": "Solly March",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy winger with pace down the wing"
+      }
+    },
+    {
+      "name": "Glenn Murray",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran striker and the team's main goal threat"
+      }
+    },
+    {
+      "name": "Tomer Hemed",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Israeli forward sharing the goalscoring load"
+      }
+    },
+    {
+      "name": "Steve Sidwell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced midfielder used in rotation"
+      }
+    },
+    {
+      "name": "Sebastien Pocognoli",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Belgian full-back providing depth"
+      }
+    },
+    {
+      "name": "Connor Goldson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back covering at the back"
+      }
+    }
+  ]
+}

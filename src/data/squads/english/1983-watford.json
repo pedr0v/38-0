@@ -1,0 +1,362 @@
+{
+  "id": "1983-watford",
+  "year": 1983,
+  "club": "Watford",
+  "shortName": "WAT",
+  "title": {
+    "pt": "Vice da First Division 1983",
+    "en": "First Division 1983 runners-up",
+    "es": "Subcampeón de la First Division 1983"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FBEE23",
+    "secondary": "#ED2127"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira temporada na elite, o Watford de Graham Taylor avançou até o vice-campeonato atrás do Liverpool, impulsionado pelos gols de Luther Blissett e pela mágica nas pontas de um John Barnes adolescente.",
+    "en": "In their first ever top-flight season, Graham Taylor's Watford stormed to runners-up behind Liverpool, fuelled by the goals of Luther Blissett and the wing wizardry of a teenage John Barnes.",
+    "es": "En su primera temporada en la élite, el Watford de Graham Taylor avanzó hasta el subcampeonato detrás del Liverpool, impulsado por los goles de Luther Blissett y la magia por las bandas de un John Barnes adolescente."
+  },
+  "players": [
+    {
+      "name": "Steve Sherwood",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tall, dependable keeper behind the swashbuckling Hornets"
+      }
+    },
+    {
+      "name": "Eric Steele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper offering cover"
+      }
+    },
+    {
+      "name": "David Bardsley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Overlapping right-back in Taylor's direct system"
+      }
+    },
+    {
+      "name": "Wilf Rostron",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable captain and ever-present left-back"
+      }
+    },
+    {
+      "name": "Steve Sims",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Commanding central defender at the heart of the back four"
+      }
+    },
+    {
+      "name": "Ian Bolton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cultured centre-half with a long-range shot"
+      }
+    },
+    {
+      "name": "Pat Rice",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Vastly experienced ex-Arsenal defender lending leadership"
+      }
+    },
+    {
+      "name": "Les Taylor",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hard-working midfield anchor and skipper"
+      }
+    },
+    {
+      "name": "Kenny Jackett",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international midfielder providing balance"
+      }
+    },
+    {
+      "name": "Nigel Callaghan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Right winger whose crosses fed the prolific strikers"
+      }
+    },
+    {
+      "name": "John Barnes",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dazzling teenage winger announcing himself as a future England star"
+      }
+    },
+    {
+      "name": "Luther Blissett",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Banging in 27 league goals, the First Division's top scorer that season"
+      }
+    },
+    {
+      "name": "Ross Jenkins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Towering target man perfect for Taylor's long-ball attack"
+      }
+    },
+    {
+      "name": "Gerry Armstrong",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland World Cup hero adding firepower"
+      }
+    },
+    {
+      "name": "Jan Lohman",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch midfielder offering creativity from the bench"
+      }
+    },
+    {
+      "name": "Martin Patching",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Squad midfielder during the breakthrough season"
+      }
+    },
+    {
+      "name": "Paul Franklin",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender providing depth at the back"
+      }
+    },
+    {
+      "name": "Neil Price",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve full-back at Vicarage Road"
+      }
+    },
+    {
+      "name": "Charlie Palmer",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender on the books"
+      }
+    },
+    {
+      "name": "Worrell Sterling",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Speedy young forward emerging from the youth side"
+      }
+    },
+    {
+      "name": "Steve Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Home-grown centre-back pushing for a place"
+      }
+    },
+    {
+      "name": "Cliff Hall",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve midfielder in the squad"
+      }
+    }
+  ]
+}

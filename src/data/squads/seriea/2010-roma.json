@@ -1,0 +1,320 @@
+{
+  "id": "2010-roma",
+  "year": 2010,
+  "club": "Roma",
+  "shortName": "ROM",
+  "title": {
+    "pt": "Vice da Serie A 2010",
+    "en": "Serie A 2010 runners-up",
+    "es": "Subcampeón de la Serie A 2010"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#8e1f2f",
+    "secondary": "#f0bc42"
+  },
+  "curiosity": {
+    "pt": "Depois de duas derrotas que deixaram a Roma em último, Luciano Spalletti saiu e Claudio Ranieri assumiu em 2 de setembro de 2009. O time bateu a Inter por 2 a 1 em março, com gol de Luca Toni, e chegou à liderança em abril, mas a perda em casa para a Sampdoria por 2 a 1 em 25 de abril de 2010 o devolveu ao segundo lugar, com 80 pontos, dois atrás da Inter. A Inter venceu também a final da Copa da Itália, por 1 a 0.",
+    "en": "Two defeats left Roma bottom of the table, Luciano Spalletti departed, and Claudio Ranieri took over on 2 September 2009. The team beat Inter 2-1 in March with a Luca Toni goal and reached first place in April, but a 2-1 home loss to Sampdoria on 25 April 2010 dropped them back to second, where they finished on 80 points, two behind Inter. Inter also beat Roma 1-0 in the Coppa Italia final.",
+    "es": "Dos derrotas dejaron a la Roma en el último lugar, Luciano Spalletti se fue y Claudio Ranieri asumió el 2 de septiembre de 2009. El equipo le ganó 2 a 1 al Inter en marzo, con gol de Luca Toni, y llegó a la punta en abril, pero la caída en casa ante la Sampdoria por 2 a 1 el 25 de abril de 2010 lo devolvió al segundo puesto, con 80 puntos, dos menos que el Inter. El Inter también ganó la final de la Copa Italia, por 1 a 0."
+  },
+  "players": [
+    {
+      "name": "Nicolás Burdisso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele De Rossi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mirko Vučinić",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luca Toni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefano Okaka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Francesco Totti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "John Arne Riise",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessio Cerci",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Andreolli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Simone Perrotta",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefano Guberti",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Júlio Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cicinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Pizarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Faty",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bogdan Lobonț",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Cassetti",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Taddei",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Júlio Baptista",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Brighi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jérémy Ménez",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Philippe Mexès",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Motta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Doni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Artur Moraes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Max Tonetto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrian Piț",
+      "pos": [
+        "PE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefano Pettinari",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

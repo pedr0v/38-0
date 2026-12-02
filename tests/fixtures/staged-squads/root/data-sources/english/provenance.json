@@ -1,0 +1,18 @@
+{
+  "collected_at": "2026-11-18T18:00:00.000Z",
+  "squads": {
+    "1970-fixture-albion": {
+      "source": "wikipedia",
+      "lang": "en",
+      "title": "1969–70 Fixture Albion season",
+      "revid": 1360639092,
+      "revtime": "2026-06-22T18:42:39Z",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1360639092"
+    },
+    "1975-fixture-dynamo": {
+      "source": "rsssf",
+      "url": "https://example.org/rsssf/fixture-dynamo-1975.html",
+      "retrieved_at": "2026-11-18T18:00:00.000Z"
+    }
+  }
+}

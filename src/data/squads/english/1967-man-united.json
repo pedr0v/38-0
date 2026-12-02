@@ -1,0 +1,368 @@
+{
+  "id": "1967-man-united",
+  "year": 1967,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "First Division 1967",
+    "en": "First Division 1967",
+    "es": "First Division 1967"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O United conquistou o título para se classificar à Copa dos Campeões da Europa, que ergueria no ano seguinte, com Best, Law e Charlton em seu auge irresistível.",
+    "en": "United won the title to qualify for the European Cup they would lift the following year, with Best, Law and Charlton at their irresistible peak.",
+    "es": "El United conquistó el título para clasificarse a la Copa de Europa, que levantaría al año siguiente, con Best, Law y Charlton en su irresistible apogeo."
+  },
+  "players": [
+    {
+      "name": "Alex Stepney",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "newly signed goalkeeper who brought security to the United goal"
+      }
+    },
+    {
+      "name": "David Gaskell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving reserve keeper covering the goal"
+      }
+    },
+    {
+      "name": "Shay Brennan",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Irish full-back and Munich survivor"
+      }
+    },
+    {
+      "name": "Tony Dunne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick, reliable Republic of Ireland left-back"
+      }
+    },
+    {
+      "name": "Bill Foulkes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Munich survivor and granite rock at the heart of defence"
+      }
+    },
+    {
+      "name": "Nobby Stiles",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tenacious midfield enforcer fresh from winning the 1966 World Cup with England"
+      }
+    },
+    {
+      "name": "Pat Crerand",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Scottish playmaker whose passing dictated the rhythm"
+      }
+    },
+    {
+      "name": "David Sadler",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender-midfielder who slotted in across the side"
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the reigning 1966 Ballon d'Or winner and World Cup hero, the heartbeat of United"
+      }
+    },
+    {
+      "name": "Denis Law",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the 'King', a former Ballon d'Or winner and a deadly striker, top scorer of the champions"
+      }
+    },
+    {
+      "name": "George Best",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the mesmerising Belfast genius, now a global superstar and the most exciting player in Europe"
+      }
+    },
+    {
+      "name": "David Herd",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "prolific Scottish centre-forward and reliable goalscorer until a broken leg intervened"
+      }
+    },
+    {
+      "name": "John Aston",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "flying left winger emerging as a key wide man"
+      }
+    },
+    {
+      "name": "Brian Kidd",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "local teenage forward making his breakthrough"
+      }
+    },
+    {
+      "name": "Bobby Noble",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young full-back whose career was ended by a car crash"
+      }
+    },
+    {
+      "name": "John Fitzpatrick",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative Scottish utility player and squad option"
+      }
+    },
+    {
+      "name": "Jimmy Ryan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide squad player who later became a long-serving United coach"
+      }
+    },
+    {
+      "name": "Francis Burns",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Scottish full-back pushing into the side"
+      }
+    },
+    {
+      "name": "John Connelly",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fast England winger nearing the end of his Old Trafford days"
+      }
+    },
+    {
+      "name": "Jimmy Rimmer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve keeper learning his trade"
+      }
+    },
+    {
+      "name": "Carlo Sartori",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian-born forward coming through the youth ranks"
+      }
+    },
+    {
+      "name": "Alan Gowling",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall part-time amateur forward breaking into the first team"
+      }
+    }
+  ]
+}

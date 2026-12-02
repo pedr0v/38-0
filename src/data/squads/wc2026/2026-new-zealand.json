@@ -1,0 +1,427 @@
+{
+  "id": "2026-new-zealand",
+  "year": 2026,
+  "club": "New Zealand",
+  "shortName": "NZL",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Nova Zelândia estreou com 2 a 2 diante do Irã, com dois gols de Elijah Just, mas depois perdeu para o Egito por 3 a 1 e para a Bélgica por 5 a 1. Just marcou três dos quatro gols da equipe, que segue sem vitórias em suas três participações em Copas. Terminou em último no Grupo G e caiu na fase de grupos.",
+    "en": "New Zealand opened with a 2-2 draw against Iran, Elijah Just scoring twice, but then lost 3-1 to Egypt and 5-1 to Belgium. Just scored three of the team's four goals, and New Zealand are still without a win after three World Cup appearances. They finished bottom of Group G and went out in the group stage.",
+    "es": "Nueva Zelanda debutó con un 2 a 2 ante Irán, con doblete de Elijah Just, pero luego perdió 3 a 1 con Egipto y 5 a 1 con Bélgica. Just marcó tres de los cuatro goles del equipo, que sigue sin ganar en sus tres participaciones mundialistas. Terminó último en el Grupo G y quedó fuera en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Alex Paulsen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro jovem dos All Whites, vinculado ao Bournemouth.",
+          "en": "Young goalkeeper for the All Whites, contracted to Bournemouth.",
+          "es": "Joven portero de los All Whites, vinculado al Bournemouth."
+        }
+      }
+    },
+    {
+      "name": "Tyler Bindon",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro em ascensão no futebol inglês.",
+          "en": "Centre-back on the rise in English football.",
+          "es": "Central en ascenso en el fútbol inglés."
+        }
+      }
+    },
+    {
+      "name": "Nando Pijnaker",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro central de boa saída de bola.",
+          "en": "Centre-back with good ball distribution.",
+          "es": "Central con buena salida de balón."
+        }
+      }
+    },
+    {
+      "name": "Finn Surman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor jovem na MLS.",
+          "en": "Young defender in the MLS.",
+          "es": "Joven defensor en la MLS."
+        }
+      }
+    },
+    {
+      "name": "Michael Boxall",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro veterano e experiente, lider da defesa pelo Minnesota United na MLS.",
+          "en": "Veteran, experienced centre-back, defensive leader for Minnesota United in the MLS.",
+          "es": "Central veterano y experimentado, lider de la defensa con el Minnesota United en la MLS."
+        }
+      }
+    },
+    {
+      "name": "Liberato Cacace",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo destaque, com passagem na Serie A.",
+          "en": "Standout left-back, with a spell in Serie A.",
+          "es": "Lateral izquierdo destacado, con un paso por la Serie A."
+        }
+      }
+    },
+    {
+      "name": "Tim Payne",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito experiente dos All Whites.",
+          "en": "Experienced right-back for the All Whites.",
+          "es": "Lateral derecho experimentado de los All Whites."
+        }
+      }
+    },
+    {
+      "name": "Joe Bell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de organização no meio-campo neozelandês.",
+          "en": "Playmaking defensive midfielder in the New Zealand midfield.",
+          "es": "Mediocampista defensivo de organización en el mediocampo neozelandés."
+        }
+      }
+    },
+    {
+      "name": "Marko Stamenic",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista box-to-box em clubes europeus.",
+          "en": "Box-to-box midfielder at European clubs.",
+          "es": "Mediocampista box-to-box en clubes europeos."
+        }
+      }
+    },
+    {
+      "name": "Matthew Garbett",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo na armação da seleção.",
+          "en": "Creative midfielder in the national team's build-up.",
+          "es": "Mediocampista creativo en la creación de juego de la selección."
+        }
+      }
+    },
+    {
+      "name": "Sarpreet Singh",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-atacante habilidoso, revelado nas categorias de base do Bayern de Munique, hoje no Wellington Phoenix.",
+          "en": "Skilful attacking midfielder, a graduate of Bayern Munich's youth ranks, now at Wellington Phoenix.",
+          "es": "Mediapunta habilidoso, formado en las inferiores del Bayern de Munich, hoy en el Wellington Phoenix."
+        }
+      }
+    },
+    {
+      "name": "Chris Wood",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão e maior artilheiro histórico, estrela na Premier League pelo Nottingham Forest.",
+          "en": "Captain and all-time top scorer, a star in the Premier League with Nottingham Forest.",
+          "es": "Capitán y máximo goleador histórico, estrella en la Premier League con el Nottingham Forest."
+        }
+      }
+    },
+    {
+      "name": "Ben Old",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta jovem e veloz dos All Whites.",
+          "en": "Young and fast winger for the All Whites.",
+          "es": "Extremo joven y veloz de los All Whites."
+        }
+      }
+    },
+    {
+      "name": "Ryan Thomas",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta experiente com longa carreira no futebol holandes pelo PEC Zwolle.",
+          "en": "Experienced winger with a long career in Dutch football at PEC Zwolle.",
+          "es": "Extremo experimentado con una larga carrera en el futbol neerlandes con el PEC Zwolle."
+        }
+      }
+    },
+    {
+      "name": "Kosta Barbarouses",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante veterano com longa história na seleção.",
+          "en": "Veteran forward with a long history with the national team.",
+          "es": "Delantero veterano con una larga trayectoria en la selección."
+        }
+      }
+    },
+    {
+      "name": "Ben Waine",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante jovem dos All Whites, atuando no futebol ingles pelo Port Vale.",
+          "en": "Young centre-forward for the All Whites, playing in English football for Port Vale.",
+          "es": "Delantero centro joven de los All Whites, jugando en el futbol ingles con el Port Vale."
+        }
+      }
+    },
+    {
+      "name": "Elijah Just",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante de drible e velocidade saindo do banco.",
+          "en": "Forward with dribbling and pace coming off the bench.",
+          "es": "Delantero con regate y velocidad saliendo del banco."
+        }
+      }
+    },
+    {
+      "name": "Max Crocombe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva experiente, atuando no futebol ingles pelo Millwall.",
+          "en": "Experienced backup goalkeeper, playing in English football for Millwall.",
+          "es": "Portero suplente experimentado, jugando en el futbol ingles con el Millwall."
+        }
+      }
+    },
+    {
+      "name": "Michael Woud",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Auckland FC, terceira opcao dos All Whites.",
+          "en": "Auckland FC goalkeeper, third option for the All Whites.",
+          "es": "Portero del Auckland FC, tercera opcion de los All Whites."
+        }
+      }
+    },
+    {
+      "name": "Francis de Vries",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo canhoto do Auckland FC, premiado pela torcida na A-League.",
+          "en": "Left-footed left-back for Auckland FC, fan-voted player of the season in the A-League.",
+          "es": "Lateral izquierdo zurdo del Auckland FC, premiado por la aficion en la A-League."
+        }
+      }
+    },
+    {
+      "name": "Callan Elliot",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito do Auckland FC, opcao defensiva dos All Whites.",
+          "en": "Right-back for Auckland FC, a defensive option for the All Whites.",
+          "es": "Lateral derecho del Auckland FC, opcion defensiva de los All Whites."
+        }
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro veterano, sobrevivente da Copa de 2010 a disputar seu segundo Mundial.",
+          "en": "Veteran centre-back, a 2010 World Cup survivor playing his second World Cup.",
+          "es": "Central veterano, superviviente del Mundial de 2010 disputando su segunda Copa."
+        }
+      }
+    },
+    {
+      "name": "Alex Rufer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante de marcacao e capitao do Wellington Phoenix.",
+          "en": "Ball-winning defensive midfielder and Wellington Phoenix captain.",
+          "es": "Mediocampista defensivo de marca y capitan del Wellington Phoenix."
+        }
+      }
+    },
+    {
+      "name": "Lachlan Bayliss",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meio-campista jovem dos All Whites, atuando na Austrália pelo Newcastle Jets.",
+          "en": "Young midfielder for the All Whites, playing in Australia for Newcastle Jets.",
+          "es": "Mediocampista joven de los All Whites, jugando en Australia con el Newcastle Jets."
+        }
+      }
+    },
+    {
+      "name": "Callum McCowatt",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante de drible no futebol dinamarques pelo Silkeborg.",
+          "en": "Forward with dribbling skills in Danish football for Silkeborg.",
+          "es": "Delantero con regate en el futbol danes con el Silkeborg."
+        }
+      }
+    },
+    {
+      "name": "Jesse Randall",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta veloz do Auckland FC, revelacao na A-League.",
+          "en": "Fast winger for Auckland FC, a breakout name in the A-League.",
+          "es": "Extremo veloz del Auckland FC, revelacion en la A-League."
+        }
+      }
+    }
+  ]
+}

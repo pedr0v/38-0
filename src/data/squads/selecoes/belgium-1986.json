@@ -1,0 +1,277 @@
+{
+  "id": "belgium-1986",
+  "year": 1986,
+  "club": "Belgium",
+  "shortName": "BEL",
+  "title": {
+    "pt": "Quarto lugar 1986",
+    "en": "Fourth Place 1986",
+    "es": "Cuarto lugar 1986"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#ED2939",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A equipe de Guy Thys avançou do grupo a duras penas como uma das melhores terceiras colocadas, e então produziu um dos grandes jogos das Copas do Mundo — vencendo a URSS de Belanov por 4 a 3 na prorrogação — antes de só os dois gols de Maradona na semifinal encerrarem a campanha.",
+    "en": "Guy Thys's side limped out of the group as a best third-placed team, then produced one of the great World Cup games — beating Belanov's USSR 4-3 after extra time — before only Maradona's two semi-final goals ended the run.",
+    "es": "El equipo de Guy Thys avanzó del grupo a duras penas como uno de los mejores terceros, y luego produjo uno de los grandes partidos de las Copas del Mundo — venciendo a la URSS de Belanov por 4-3 en la prórroga — antes de que solo los dos goles de Maradona en semifinales pusieran fin a la campaña."
+  },
+  "players": [
+    {
+      "name": "Jan Ceulemans",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "'Big Jan', the captain who scored the equaliser in the 4-3 USSR epic and dragged the Red Devils to fourth place, earning a spot in the tournament All-Star Team."
+      }
+    },
+    {
+      "name": "Jean-Marie Pfaff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Bayern Munich's showman keeper, the All-Star Team's number one, whose saves and shootout heroics carried Belgium to the semi-finals."
+      }
+    },
+    {
+      "name": "Enzo Scifo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Twenty-year-old Anderlecht prodigy who scored against Iraq and the USSR — the first of his record four World Cups for Belgium."
+      }
+    },
+    {
+      "name": "Eric Gerets",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "PSV's iron right-back and future European Cup winner, the snarling leader of the back line in Mexico."
+      }
+    },
+    {
+      "name": "Franky Vercauteren",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Anderlecht's 'Little Prince', whose left foot scored against Paraguay and whipped in the crosses that fed the knockout run."
+      }
+    },
+    {
+      "name": "Nico Claesen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick Standard Liège striker who finished with three goals, including the extra-time clincher in the 4-3 win over the USSR."
+      }
+    },
+    {
+      "name": "Franky Van der Elst",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless Club Brugge ball-winner screening the defence at the first of his four World Cups."
+      }
+    },
+    {
+      "name": "Georges Grün",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant young Anderlecht defender who grew into a pillar of the run to the semi-finals."
+      }
+    },
+    {
+      "name": "Stéphane Demol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Twenty-year-old who rose to head the extra-time goal that put Belgium 3-2 up against the USSR."
+      }
+    },
+    {
+      "name": "René Vandereycken",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hard-edged general of the Euro 1980 runners-up, lending bite and experience to the midfield rotation."
+      }
+    },
+    {
+      "name": "Erwin Vandenbergh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Europe's top league scorer of 1980 who netted Belgium's opening goal of the tournament against hosts Mexico."
+      }
+    },
+    {
+      "name": "Michel Renquin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran Standard Liège stopper who anchored the centre of defence through the Mexican heat."
+      }
+    },
+    {
+      "name": "Leo Clijsters",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Waterschei's no-nonsense centre-half — later better known as the father of tennis champion Kim Clijsters."
+      }
+    },
+    {
+      "name": "Daniel Veyt",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Waregem forward who capped his breakout UEFA Cup season with a goal against Paraguay in the group stage."
+      }
+    },
+    {
+      "name": "Patrick Vervoort",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Twenty-one-year-old left-back whose dead-ball deliveries became a weapon in the knockout rounds."
+      }
+    },
+    {
+      "name": "Michel De Wolf",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Gent's versatile left-sided defender who deputised across the back line whenever Thys reshuffled."
+      }
+    },
+    {
+      "name": "Hugo Broos",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Club Brugge veteran of the Euro 1980 final, a steady 34-year-old hand in the defensive rotation."
+      }
+    },
+    {
+      "name": "Raymond Mommens",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lokeren's left-footed utility man, a quiet squad contributor across the campaign in Mexico."
+      }
+    },
+    {
+      "name": "Leo Van der Elst",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench to bury the decisive penalty in the quarter-final shootout against Spain."
+      }
+    },
+    {
+      "name": "Jacky Munaron",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Anderlecht's dependable number two, watching every minute of the run from behind Pfaff."
+      }
+    },
+    {
+      "name": "Philippe Desmet",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Waregem winger fresh from a UEFA Cup semi-final, a fringe option on the right in Mexico."
+      }
+    },
+    {
+      "name": "Gilbert Bodart",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Standard Liège's young third-choice keeper getting his first taste of a World Cup."
+      }
+    }
+  ]
+}

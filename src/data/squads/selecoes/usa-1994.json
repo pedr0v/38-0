@@ -1,0 +1,185 @@
+{
+  "id": "usa-1994",
+  "year": 1994,
+  "club": "United States",
+  "shortName": "USA",
+  "title": {
+    "pt": "Oitavas de final 1994",
+    "en": "Round of 16 1994",
+    "es": "Octavos de final 1994"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#002868",
+    "secondary": "#BF0A30"
+  },
+  "curiosity": {
+    "pt": "Como anfitriões, os Estados Unidos chegaram às oitavas de final pela primeira vez na era moderna, com destaque para uma surpreendente vitória por 2 a 1 sobre a Colômbia na fase de grupos, antes de caírem por 1 a 0 diante do Brasil, futuro campeão, no Dia da Independência.",
+    "en": "As hosts, the United States reached the round of 16 for the first time in the modern era, highlighted by a stunning 2-1 group-stage win over Colombia, before bowing out 1-0 to eventual champions Brazil on the Fourth of July.",
+    "es": "Como anfitriones, los Estados Unidos llegaron a los octavos de final por primera vez en la era moderna, con el destacado de una sorprendente victoria por 2 a 1 sobre Colombia en la fase de grupos, antes de caer por 1 a 0 ante Brasil, futuro campeón, el Día de la Independencia."
+  },
+  "players": [
+    {
+      "name": "Tony Meola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and goalkeeper whose composure helped the hosts reach the knockout rounds on home soil."
+      }
+    },
+    {
+      "name": "Marcelo Balboa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Sweeper and defensive leader, famous for an acrobatic bicycle-kick attempt against Colombia."
+      }
+    },
+    {
+      "name": "Alexi Lalas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Red-bearded centre-back who became the breakout face of US soccer during the home tournament."
+      }
+    },
+    {
+      "name": "Paul Caligiuri",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile defender, hero of qualifying, who held the right side of the back line."
+      }
+    },
+    {
+      "name": "Fernando Clavijo",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced full-back who steadied the flanks throughout the run to the last 16."
+      }
+    },
+    {
+      "name": "Mike Sorber",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Defensive midfielder who shielded the back four against Colombia and Brazil."
+      }
+    },
+    {
+      "name": "John Harkes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "England-based midfielder who pulled the strings in the centre of the park for the hosts."
+      }
+    },
+    {
+      "name": "Tab Ramos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Skilful playmaker and the creative spark of the United States midfield."
+      }
+    },
+    {
+      "name": "Thomas Dooley",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "German-American midfield organiser who brought tactical discipline to the side."
+      }
+    },
+    {
+      "name": "Earnie Stewart",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the winning goal in the historic 2-1 upset of Colombia at the Rose Bowl."
+      }
+    },
+    {
+      "name": "Eric Wynalda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Striker who curled in a memorable free-kick to earn a 1-1 draw with Switzerland in the opener."
+      }
+    },
+    {
+      "name": "Roy Wegerle",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Technical forward who linked play and led the line for the host nation."
+      }
+    },
+    {
+      "name": "Cobi Jones",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Dreadlocked winger whose pace off the bench injected energy into the attack."
+      }
+    },
+    {
+      "name": "Hugo Pérez",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Creative attacking midfielder providing depth in the squad that thrilled home fans."
+      }
+    }
+  ]
+}

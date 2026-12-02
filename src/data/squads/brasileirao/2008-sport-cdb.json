@@ -1,0 +1,358 @@
+{
+  "id": "2008-sport-cdb",
+  "year": 2008,
+  "club": "Sport",
+  "shortName": "SPT",
+  "title": {
+    "pt": "Copa do Brasil 2008",
+    "en": "Copa do Brasil 2008",
+    "es": "Copa do Brasil 2008"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Único campeão nordestino da Copa do Brasil: o Leão de Nelsinho Baptista perdeu por 3 a 1 no Morumbi, mas venceu por 2 a 0 na Ilha do Retiro e levou o título de virada, em noite inesquecível no Recife.",
+    "en": "The only Copa do Brasil champion from the Northeast: Nelsinho Baptista's Leão lost 3-1 at the Morumbi but won 2-0 at Ilha do Retiro and took the title with a comeback, on an unforgettable night in Recife.",
+    "es": "Único campeón nordestino de la Copa do Brasil: el Leão de Nelsinho Baptista perdió por 3 a 1 en el Morumbi, pero ganó por 2 a 0 en la Ilha do Retiro y se llevó el título de remontada, en una noche inolvidable en Recife."
+  },
+  "players": [
+    {
+      "name": "Magrão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão, ídolo eterno e herói nos pênaltis da campanha"
+      }
+    },
+    {
+      "name": "Saulo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Diogo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito titular do título nordestino"
+      }
+    },
+    {
+      "name": "Igor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme na conquista histórica do Leão"
+      }
+    },
+    {
+      "name": "Durval",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da defesa, futuro Santos e convocado à Seleção"
+      }
+    },
+    {
+      "name": "Dutra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo titular do título de 2008"
+      }
+    },
+    {
+      "name": "Luisinho Netto",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de rodízio na campanha campeã"
+      }
+    },
+    {
+      "name": "Daniel Paulista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante titular que depois viraria treinador"
+      }
+    },
+    {
+      "name": "Sandro Goiano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "âncora do meio-campo do Leão campeão"
+      }
+    },
+    {
+      "name": "Luciano Henrique",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia que marcou na final histórica da Ilha do Retiro"
+      }
+    },
+    {
+      "name": "Kássio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criação no meio-campo do título nordestino"
+      }
+    },
+    {
+      "name": "Carlinhos Bala",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "xodó da torcida com gols decisivos na campanha do título"
+      }
+    },
+    {
+      "name": "Leandro Machado",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante titular na final contra o Corinthians"
+      }
+    },
+    {
+      "name": "Romerito",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da campanha, força do ataque mesmo fora da final"
+      }
+    },
+    {
+      "name": "Enílton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "supersub que marcou nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção pelos lados que entrou na decisão do título"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de reposição que atuou na final"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco do título nordestino"
+      }
+    },
+    {
+      "name": "Tobi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo de reposição no grupo campeão"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição na campanha do Leão"
+      }
+    },
+    {
+      "name": "Marcelinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição completando o elenco campeão"
+      }
+    },
+    {
+      "name": "Élton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do banco no título histórico de 2008"
+      }
+    }
+  ]
+}

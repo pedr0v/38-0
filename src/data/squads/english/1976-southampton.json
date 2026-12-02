@@ -1,0 +1,366 @@
+{
+  "id": "1976-southampton",
+  "year": 1976,
+  "club": "Southampton",
+  "shortName": "SOU",
+  "title": {
+    "pt": "FA Cup 1976",
+    "en": "FA Cup 1976",
+    "es": "FA Cup 1976"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#D71920",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Southampton, da Second Division, surpreendeu o Manchester United por 1 a 0 na final da FA Cup de 1976, com Bobby Stokes marcando o gol que deu ao clube seu único troféu importante.",
+    "en": "Second Division Southampton shocked Manchester United 1-0 in the 1976 FA Cup final, Bobby Stokes scoring the goal that delivered the club's only major trophy.",
+    "es": "El Southampton, de la Second Division, sorprendió al Manchester United por 1 a 0 en la final de la FA Cup de 1976, con Bobby Stokes marcando el gol que dio al club su único trofeo importante."
+  },
+  "players": [
+    {
+      "name": "Ian Turner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goalkeeper who kept a clean sheet to deny Manchester United at Wembley"
+      }
+    },
+    {
+      "name": "Eric Martin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Scottish reserve goalkeeper in the cup-winning squad"
+      }
+    },
+    {
+      "name": "Peter Rodrigues",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international right-back and the captain who lifted the FA Cup"
+      }
+    },
+    {
+      "name": "David Peach",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back and penalty specialist of the cup-winning side"
+      }
+    },
+    {
+      "name": "Mel Blyth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-half who organised the Wembley rearguard"
+      }
+    },
+    {
+      "name": "Jim Steele",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uncompromising Scottish defender named man of the match in the final"
+      }
+    },
+    {
+      "name": "Nick Holmes",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided midfielder and a dependable engine of the cup run"
+      }
+    },
+    {
+      "name": "Paul Gilchrist",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder whose pass released Stokes for the winning goal at Wembley"
+      }
+    },
+    {
+      "name": "Jim McCalliog",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "creative Scottish playmaker who threaded the assist for the cup winner"
+      }
+    },
+    {
+      "name": "Mick Channon",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "England striker, club legend and famed for his windmill goal celebration"
+      }
+    },
+    {
+      "name": "Peter Osgood",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'King of Stamford Bridge', a gifted centre-forward and cup-final star"
+      }
+    },
+    {
+      "name": "Bobby Stokes",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "local hero who scored the only goal of the 1976 final to beat United"
+      }
+    },
+    {
+      "name": "Hugh Fisher",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady Scottish midfielder providing cover in central areas"
+      }
+    },
+    {
+      "name": "Jim Mills",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile squad defender in the cup-winning season"
+      }
+    },
+    {
+      "name": "Pat Earles",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker on the fringes of the cup-winning squad"
+      }
+    },
+    {
+      "name": "Gerry O'Brien",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish winger providing attacking depth on the left"
+      }
+    },
+    {
+      "name": "Tony Byrne",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish full-back offering cover on the flanks"
+      }
+    },
+    {
+      "name": "Bob McCarthy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve striker in the famous FA Cup-winning campaign"
+      }
+    },
+    {
+      "name": "Steve Williams",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emerging young midfielder who would later star for Arsenal and England"
+      }
+    },
+    {
+      "name": "Manny Andruszewski",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing depth in the title-winning squad"
+      }
+    },
+    {
+      "name": "David Fairclough",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back on the books in the cup-winning year"
+      }
+    },
+    {
+      "name": "George O'Brien",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad forward offering depth in the historic season"
+      }
+    }
+  ]
+}

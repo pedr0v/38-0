@@ -1,0 +1,368 @@
+{
+  "id": "1968-man-city",
+  "year": 1968,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "First Division 1968",
+    "en": "First Division 1968",
+    "es": "First Division 1968"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "O ousado City de Joe Mercer e Malcolm Allison superou o vizinho United no título da liga no último dia da temporada.",
+    "en": "Joe Mercer and Malcolm Allison's swashbuckling City pipped neighbours United to the League title on the final day of the season.",
+    "es": "El audaz City de Joe Mercer y Malcolm Allison superó al vecino United en el título de la liga en el último día de la temporada."
+  },
+  "players": [
+    {
+      "name": "Ken Mulhearn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goalkeeper who held the gloves for most of the title-winning campaign"
+      }
+    },
+    {
+      "name": "Harry Dowd",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving keeper who shared duties during the championship season"
+      }
+    },
+    {
+      "name": "Tony Book",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inspirational captain who only reached the top flight in his 30s, later joint Footballer of the Year"
+      }
+    },
+    {
+      "name": "Glyn Pardoe",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile left-back and one-club man of the great City side"
+      }
+    },
+    {
+      "name": "George Heslop",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable centre-half who marshalled the title-winning defence"
+      }
+    },
+    {
+      "name": "Mike Doyle",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fiercely committed local defender and a future England international"
+      }
+    },
+    {
+      "name": "Alan Oakes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless wing-half and City's all-time record appearance maker"
+      }
+    },
+    {
+      "name": "Colin Bell",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the magnificent box-to-box engine nicknamed 'Nijinsky' for his stamina, City's finest player"
+      }
+    },
+    {
+      "name": "Mike Summerbee",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative England winger whose crossing and grit lit up the right flank"
+      }
+    },
+    {
+      "name": "Francis Lee",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "barrel-chested England forward and penalty king, a relentless goalscorer"
+      }
+    },
+    {
+      "name": "Neil Young",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "elegant left-sided forward with a wonderful shot, top scorer of the title win"
+      }
+    },
+    {
+      "name": "Tony Coleman",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fiery, unpredictable left winger who provided width and goals"
+      }
+    },
+    {
+      "name": "Stan Bowles",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "mercurial young forward at the start of a cult career"
+      }
+    },
+    {
+      "name": "Bobby Kennedy",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced defensive squad player covering the back line"
+      }
+    },
+    {
+      "name": "David Connor",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile utility man who filled in across midfield and defence"
+      }
+    },
+    {
+      "name": "Stan Horne",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield squad player providing cover and energy"
+      }
+    },
+    {
+      "name": "Paul Hince",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger on the fringe of the championship squad"
+      }
+    },
+    {
+      "name": "Dave Wagstaffe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide man in the squad during the early part of the title season"
+      }
+    },
+    {
+      "name": "Bobby Owen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker on the fringes of the first team"
+      }
+    },
+    {
+      "name": "Chris Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing back-line cover"
+      }
+    },
+    {
+      "name": "Arthur Mann",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish full-back signed during the title-winning season"
+      }
+    },
+    {
+      "name": "Roy Cheetham",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving squad half-back at Maine Road"
+      }
+    }
+  ]
+}

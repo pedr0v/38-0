@@ -1,0 +1,269 @@
+{
+  "id": "1980-atletico-mg-vice",
+  "year": 1980,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Vice do Brasileirão 1980",
+    "en": "Brasileirão 1980 runners-up",
+    "es": "Subcampeón del Brasileirão 1980"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na final mais polêmica da história do Brasileirão, o Galo de Reinaldo, Éder e Cerezo perdeu por 3 a 2 para o Flamengo de Zico no Maracanã, em jogo marcado pela arbitragem de José de Assis Aragão e três expulsões atleticanas.",
+    "en": "In the most controversial final in Brasileirão history, the Galo of Reinaldo, Éder and Cerezo lost 3-2 to Zico's Flamengo at the Maracanã, in a match marked by the refereeing of José de Assis Aragão and three Atlético sending-offs.",
+    "es": "En la final más polémica de la historia del Brasileirão, el Galo de Reinaldo, Éder y Cerezo perdió 3 a 2 ante el Flamengo de Zico en el Maracaná, en un partido marcado por el arbitraje de José de Assis Aragão y tres expulsiones del Atlético."
+  },
+  "players": [
+    {
+      "name": "João Leite",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Goleiro convocado por Telê, titular em toda a campanha de 1980"
+      }
+    },
+    {
+      "name": "Luiz Eduardo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Goleiro reserva do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Orlando",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-direito titular na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Silvestre",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou na final no lugar de Orlando"
+      }
+    },
+    {
+      "name": "Alves",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Veterano da campanha invicta de 1977, opção da defesa"
+      }
+    },
+    {
+      "name": "Osmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Osmar Guarnelli, vice em 1972 pelo Botafogo, titular da zaga do Galo de 80"
+      }
+    },
+    {
+      "name": "Luisinho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Zagueiro de Seleção, pilar da defesa menos vazada do campeonato"
+      }
+    },
+    {
+      "name": "Geraldo",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão no lugar de Luisinho"
+      }
+    },
+    {
+      "name": "Hilton Brunis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Zagueiro de reposição do elenco de 1980"
+      }
+    },
+    {
+      "name": "Jorge Valença",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante pegador do trio de meio-campo da final de 1980"
+      }
+    },
+    {
+      "name": "Toninho Cerezo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "No auge, titular da Seleção de Telê e motor do Galo de 1980"
+      }
+    },
+    {
+      "name": "Ângelo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Remanescente do vice invicto de 1977 no grupo de 1980"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ex-artilheiro celeste, formava trio telepático com Reinaldo e Éder"
+      }
+    },
+    {
+      "name": "Fernando Roberto",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Meio-campista bastante utilizado na campanha de 1980"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Pedrinho Gaúcho, ponta-direita titular na decisão"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Símbolo do Galo, expulso na final polêmica do Maracanã"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante reserva, remanescente da campanha de 1977"
+      }
+    },
+    {
+      "name": "Éder",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "O canhão da Copa de 82, dono da ponta esquerda do Galo de 80"
+      }
+    },
+    {
+      "name": "Henry",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante do elenco vice-campeão de 1980"
+      }
+    }
+  ]
+}

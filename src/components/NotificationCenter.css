@@ -1,0 +1,15 @@
+.notification-center { color: var(--ink); background: var(--paper); }
+.notification-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; border-bottom:3px solid var(--ink); padding-bottom:16px; }
+.notification-head h2 { font-family:'Anton',sans-serif; font-size:32px; margin:8px 0 0; text-transform:uppercase; }
+.notification-head small,.notification-center article>small { font-family:'Courier Prime',monospace; font-size:11px; }
+.notification-head>button { font-size:28px; background:none; color:inherit; border:0; min-width:44px; min-height:44px; }
+.notification-center section { margin-top:24px; }
+.notification-center h3 { font-family:'Anton',sans-serif; font-size:22px; }
+.notification-center article { border:2px solid var(--ink); padding:16px; margin-top:12px; overflow-wrap:anywhere; }
+/* A notice not read yet (the Passport miles): the green of a new thing, in both themes. */
+.notification-center article.is-unread { border-color:var(--green); box-shadow:4px 4px 0 var(--green); }
+.notification-center h4 { font-size:22px; margin:8px 0; }
+.notification-center p { line-height:1.5; }
+.notification-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.notification-center .btn { white-space:normal; min-height:44px; }
+.notification-center .overlay-sheet-scroll { padding:20px 20px max(20px,var(--safe-bottom)); }

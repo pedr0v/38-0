@@ -1,0 +1,315 @@
+{
+  "id": "1988-internacional-vice",
+  "year": 1988,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice do Brasileirão 1988",
+    "en": "Brasileirão 1988 runners-up",
+    "es": "Subcampeón del Brasileirão 1988"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Dono do melhor ataque do campeonato, o Inter de Abel Braga perdeu por 2 a 1 na Fonte Nova e empatou em 0 a 0 no Beira-Rio, vendo o Bahia levantar a taça mesmo com Taffarel eleito Bola de Ouro.",
+    "en": "Owner of the best attack in the tournament, Abel Braga's Inter lost 2-1 at Fonte Nova and drew 0-0 at Beira-Rio, watching Bahia lift the trophy even with Taffarel named Bola de Ouro.",
+    "es": "Dueño del mejor ataque del campeonato, el Inter de Abel Braga perdió 2 a 1 en el Fonte Nova y empató 0 a 0 en el Beira-Rio, viendo al Bahia levantar la copa aun con Taffarel elegido Bola de Ouro."
+  },
+  "players": [
+    {
+      "name": "Taffarel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Bola de Ouro de 88 e prata olímpica em Seul: o melhor do Brasil jogava no gol colorado"
+      }
+    },
+    {
+      "name": "Ademir Maria",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano que vivia à sombra de Taffarel no Beira-Rio"
+      }
+    },
+    {
+      "name": "Luís Carlos Winck",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral de Seleção, titular nas duas finais contra o Bahia"
+      }
+    },
+    {
+      "name": "Norberto",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente do time de Abel, jogava de volante e na direita"
+      }
+    },
+    {
+      "name": "Aguirregaray",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio gigante na zaga, eleito um dos melhores defensores de 88"
+      }
+    },
+    {
+      "name": "Nenê",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na primeira final contra o Bahia"
+      }
+    },
+    {
+      "name": "Norton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na zaga colorada na decisão do Beira-Rio"
+      }
+    },
+    {
+      "name": "Dacroce",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição defensiva do grupo vice-campeão"
+      }
+    },
+    {
+      "name": "João Luís",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo da primeira final na Fonte Nova"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assumiu a esquerda na decisão do Beira-Rio"
+      }
+    },
+    {
+      "name": "Luís Carlos Martins",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor do meio-campo nas duas finais de 88"
+      }
+    },
+    {
+      "name": "Leomir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegada de trás e marcação no time de Abel Braga"
+      }
+    },
+    {
+      "name": "Bonamigo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista do grupo, futuro técnico rodado do futebol brasileiro"
+      }
+    },
+    {
+      "name": "Luís Fernando",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "armador que começou a segunda final contra o Bahia"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita titular das finais, velocidade do melhor ataque de 88"
+      }
+    },
+    {
+      "name": "Hêider",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas duas finais no lugar de Maurício"
+      }
+    },
+    {
+      "name": "Edu Lima",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "8 gols na campanha do vice pelo lado esquerdo"
+      }
+    },
+    {
+      "name": "Nílson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro do Brasileirão 88 com 15 gols e Bola de Prata"
+      }
+    },
+    {
+      "name": "Diego Aguirre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante uruguaio que entrou na primeira final; herói do Peñarol em 87"
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+/* The "Minhas ligas" tab of the Multiplayer lobby (Direção 1A, 3A). The frame, the cards and the
+   buttons come from MultiplayerLobbyFrame.css. */
+
+.mpl-leagues { padding-bottom: 48px; }
+
+.mpl-leagues-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+.mpl-leagues-side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* ── my leagues ── */
+
+.mpl-leagues-board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mpl-leagues-cols,
+.mpl-league {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px 110px 170px;
+  gap: 12px;
+  align-items: center;
+}
+
+.mpl-leagues-cols {
+  padding: 12px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-leagues-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpl-league {
+  padding: 14px 22px;
+  border-top: 1px solid var(--mpl-rule);
+}
+
+.mpl-leagues-list > .mpl-league:first-child { border-top: 0; }
+
+.mpl-league-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mpl-league-open:hover .mpl-league-name { text-decoration: underline; }
+
+.mpl-league-name {
+  max-width: 100%;
+  font: 400 26px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.mpl-league-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font: 13px/1.3 'Courier Prime', monospace;
+}
+
+.mpl-league-key {
+  padding: 1px 6px;
+  border: 1px solid var(--ink);
+  letter-spacing: 0.1em;
+}
+
+.mpl-league-meta-members { display: none; }
+
+.mpl-league-members { font-size: 16px; }
+
+.mpl-league-rank {
+  font: 400 28px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.mpl-league-rank.is-podium { color: var(--mpl-live); }
+.mpl-league-rank.is-none { color: var(--ink-soft); }
+
+.mpl-league.is-closed .mpl-league-name,
+.mpl-league.is-closed .mpl-league-members,
+.mpl-league.is-frozen .mpl-league-name,
+.mpl-league.is-frozen .mpl-league-members { color: var(--ink-soft); }
+
+.mpl-league-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.mpl-league-go {
+  min-width: 48px;
+  padding: 6px 12px;
+  border-width: 2px;
+  box-shadow: none;
+  font-size: 18px;
+}
+
+.mpl-leagues-empty {
+  margin: 0;
+  padding: 18px 22px;
+  color: var(--ink-soft);
+}
+
+.mpl-leagues-empty strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.mpl-leagues-empty p { margin: 0; }
+
+.mpl-leagues-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 22px;
+  border-top: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.mpl-leagues-foot .mpl-inline-link { font-size: 15px; }
+
+/* ── create and join ── */
+
+.mpl-league-create {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.mpl-league-create:not(.is-locked) {
+  background: var(--mpl-pitch);
+  color: var(--mpl-on-pitch);
+}
+
+.mpl-league-create.is-locked {
+  background: var(--mpl-promo);
+  color: var(--ink);
+}
+
+.mpl-league-create-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.mpl-league-create h2 {
+  margin: 0;
+  font: 400 28px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-league-create.is-locked h2 { font-size: 32px; }
+
+.mpl-league-create-count {
+  color: var(--yellow);
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-league-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mpl-league-create-form input {
+  height: 52px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 3px solid var(--ink);
+  outline: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.mpl-league-create-form input:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.mpl-league-create-form .mpl-btn {
+  min-height: 56px;
+  font-size: 22px;
+}
+
+.mpl-league-create-note {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.mpl-league-perk {
+  margin: 0;
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-league-create.is-locked > p:not(.mpl-league-perk) {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.mpl-league-create.is-locked .mpl-btn {
+  min-height: 54px;
+  box-shadow: none;
+}
+
+.mpl-league-join {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  box-shadow: none;
+}
+
+.mpl-league-join h2 {
+  margin: 0;
+  font: 400 24px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-league-join p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.mpl-league-join .mpl-code { height: 54px; }
+
+.mpl-league-join .mpl-code input {
+  font-size: 20px;
+  letter-spacing: 0.14em;
+}
+
+.mpl-league-join .mpl-code button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mpl-leagues-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 640px;
+  padding: 22px;
+}
+
+.mpl-leagues-gate h2 {
+  margin: 0;
+  font: 400 30px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+
+.mpl-leagues-gate p { margin: 0; }
+
+@media (max-width: 900px) {
+  .mpl-leagues-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .mpl-leagues-head .mpl-kicker,
+  .mpl-leagues-head .mpl-lede { display: none; }
+
+  .mpl-leagues-cols { display: none; }
+
+  .mpl-league {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'open rank'
+      'actions actions';
+    gap: 8px 10px;
+    padding: 12px 14px;
+  }
+
+  .mpl-league-open { grid-area: open; }
+  .mpl-league-rank { grid-area: rank; font-size: 24px; }
+  .mpl-league-members { display: none; }
+  .mpl-league-meta-members { display: inline; }
+
+  .mpl-league-actions {
+    grid-area: actions;
+    justify-content: flex-start;
+  }
+
+  /* The league name already opens the league on a phone, like the mobile design. */
+  .mpl-league-go { display: none; }
+
+  .mpl-league-name { font-size: 19px; line-height: 1.05; }
+  .mpl-league-meta { font-size: 11px; }
+
+  .mpl-leagues-empty,
+  .mpl-leagues-foot { padding: 12px 14px; }
+
+  .mpl-leagues-foot { font-size: 13px; }
+
+  /* The design puts the join box right under the list and the create card last. */
+  .mpl-league-join { order: -1; }
+
+  .mpl-league-create,
+  .mpl-league-join { padding: 16px; }
+
+  .mpl-league-create h2 { font-size: 24px; }
+  .mpl-league-create.is-locked h2 { font-size: 28px; }
+}
+
+.league-invite-picker { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin:16px 0; }
+.league-invite-picker label { display:grid; gap:6px; flex:1; min-width:0; }
+.league-invite-picker select { width:100%; min-height:44px; color:var(--ink); background:var(--paper); border:2px solid var(--ink); padding:8px; }
+.league-invite-picker p { flex-basis:100%; margin:0; }

@@ -1,0 +1,302 @@
+// `node scripts/reconcile-asaas.mjs --rail-steps` is how a person reads the steps billing could not
+// finish at a provider. Its output goes into cards and PRs, so accounts and subscriptions print as a
+// short hash and the maintenance key never prints.
+//
+// The real script runs here as a child process. Only its two ways out are fakes: the `supabase`
+// CLI it asks for the key (a stand-in first on PATH) and `fetch` (a preload that answers what the
+// test wrote and records what the script sent).
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { afterEach, describe, expect, it } from 'vitest'
+
+const root = resolve(__dirname, '..')
+const KEY = 'fake-maintenance-key-0123456789'
+const USER = '00000000-0000-4000-8000-000000019601'
+const short = (value: string) => createHash('sha256').update(value).digest('hex').slice(0, 8)
+
+const dirs: string[] = []
+afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }) })
+
+/** Runs the script against a deployed function that answers `answer`. */
+function railSteps(answer: unknown, flags: string[] = []) {
+  const dir = mkdtempSync(join(tmpdir(), 'reconcile-asaas-'))
+  dirs.push(dir)
+  writeFileSync(join(dir, 'supabase'), `#!/bin/sh\necho '[{"name":"anon","api_key":"anon"},{"name":"service_role","api_key":"${KEY}"}]'\n`)
+  chmodSync(join(dir, 'supabase'), 0o755)
+  writeFileSync(join(dir, 'answer.json'), JSON.stringify(answer))
+  writeFileSync(join(dir, 'preload.mjs'), `
+    import { readFileSync, writeFileSync } from 'node:fs'
+    globalThis.fetch = async (url, init) => {
+      writeFileSync(${JSON.stringify(join(dir, 'sent.json'))}, JSON.stringify({ url: String(url), headers: init.headers, body: JSON.parse(init.body) }))
+      return new Response(readFileSync(${JSON.stringify(join(dir, 'answer.json'))}, 'utf8'), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    }
+  `)
+  const run = spawnSync(process.execPath, ['--import', pathToFileURL(join(dir, 'preload.mjs')).href, join(root, 'scripts/reconcile-asaas.mjs'), '--rail-steps', ...flags], {
+    cwd: root, encoding: 'utf8',
+    env: { PATH: `${dir}:${dirname(process.execPath)}:/usr/bin:/bin`, SUPABASE_PROJECT_REF: 'abcdefghijklmnopqrst' },
+  })
+  const lines = run.stdout.split('\n').filter(Boolean).map((line) => JSON.parse(line) as Record<string, unknown>)
+  return { run, lines, sent: JSON.parse(readFileSync(join(dir, 'sent.json'), 'utf8')) as { url: string; headers: Record<string, string>; body: unknown } }
+}
+
+const pendingCard = {
+  userId: USER, rail: 'asaas', step: 'replace-asaas', plan: 'lifetime-member', subscriptionId: 'sub_card_live', state: 'pending', retries: 2,
+  error: 'asaas-subscription-pause-http-500', failedAt: '2026-11-18T15:00:00.000Z', lastAttemptAt: '2026-11-18T15:15:00.000Z',
+  nextAttemptAt: '2026-11-18T15:30:00.000Z', before: { value: 10, nextDueDate: '2026-12-05', status: 'ACTIVE', pendingPayments: 1 },
+}
+const givenUpMandate = {
+  userId: USER, rail: 'woovi', step: 'replace-woovi', plan: 'lifetime-patron', subscriptionId: 'mandate_pix_live', state: 'gave-up', retries: 10,
+  error: 'woovi-api-error (HTTP 500): Erro interno', failedAt: '2026-11-10T15:00:00.000Z', lastAttemptAt: '2026-11-12T09:40:00.000Z',
+  before: { status: 'ACTIVE' },
+}
+
+describe('scripts/reconcile-asaas.mjs --rail-steps', () => {
+  it('prints the rails a paid plan could not stop, one line each, with accounts and subscriptions as a short hash', () => {
+    const { run, lines, sent } = railSteps({ railSteps: true, apply: false, steps: [], replacements: [givenUpMandate, pendingCard] })
+    expect(run.status, run.stderr).toBe(0)
+    expect(sent.url).toBe('https://abcdefghijklmnopqrst.supabase.co/functions/v1/asaas-admin-reconcile')
+    expect(sent.body).toEqual({ railSteps: true, apply: false })
+    // The first line closes the renewal-price steps, which come before; the rails follow it.
+    expect(lines[0]).toMatchObject({ apply: false, pending: 0 })
+    expect(lines.slice(1)).toEqual([
+      {
+        account: short(USER), rail: 'woovi', step: 'replace-woovi', plan: 'lifetime-patron', subscription: short('mandate_pix_live'),
+        state: 'gave-up', retries: 10, failure: givenUpMandate.error, failedAt: givenUpMandate.failedAt, lastAttemptAt: givenUpMandate.lastAttemptAt,
+        before: { status: 'ACTIVE' },
+      },
+      {
+        account: short(USER), rail: 'asaas', step: 'replace-asaas', plan: 'lifetime-member', subscription: short('sub_card_live'),
+        state: 'pending', retries: 2, failure: pendingCard.error, failedAt: pendingCard.failedAt, lastAttemptAt: pendingCard.lastAttemptAt,
+        nextAttemptAt: pendingCard.nextAttemptAt, before: pendingCard.before,
+      },
+      { apply: false, railReplacements: 2, gaveUp: 1, stopped: 0, closed: 0, stillFailing: 0 },
+    ])
+    // Nothing that names the account, the rail at the provider or the key leaves the script.
+    for (const secret of [USER, 'sub_card_live', 'mandate_pix_live', KEY]) expect(run.stdout + run.stderr).not.toContain(secret)
+  })
+
+  it('with --apply asks for the steps to run and counts what each one came to', () => {
+    const { run, lines, sent } = railSteps({
+      railSteps: true, apply: true, steps: [],
+      replacements: [
+        { ...givenUpMandate, result: 'done', after: { status: 'CANCELED' } },
+        { ...pendingCard, result: 'failed', after: pendingCard.before },
+        { ...pendingCard, subscriptionId: 'sub_patron_live', result: 'skipped', after: { ...pendingCard.before, value: 30 } },
+        { ...givenUpMandate, subscriptionId: 'mandate_ended_live', state: 'pending', result: 'closed', after: { status: 'CANCELED' } },
+        { ...pendingCard, subscriptionId: 'sub_paused_live', result: 'already', after: { ...pendingCard.before, status: 'INACTIVE' } },
+      ],
+    }, ['--apply'])
+    expect(run.status, run.stderr).toBe(0)
+    expect(sent.body).toEqual({ railSteps: true, apply: true })
+    expect(lines[1]).toMatchObject({ rail: 'woovi', result: 'done', after: { status: 'CANCELED' } })
+    expect(lines.at(-1)).toEqual({ apply: true, railReplacements: 5, gaveUp: 1, stopped: 2, closed: 2, stillFailing: 1 })
+  })
+
+  it('says how many steps the call did not get to in its time, and to run it again', () => {
+    const { run, lines } = railSteps({
+      railSteps: true, apply: true, stepsLeft: 1, replacementsLeft: 2,
+      steps: [
+        { userId: USER, plan: 'black-2026-member-annual-card', subscriptionId: 'sub_promo_live', state: 'failed', result: 'done' },
+        { userId: USER, plan: 'black-2026-patron-annual-card', subscriptionId: 'sub_left_live', state: 'failed' },
+      ],
+      replacements: [
+        { ...givenUpMandate, result: 'done', after: { readError: 'not-read-out-of-time' } },
+        { ...pendingCard },
+        { ...pendingCard, subscriptionId: 'sub_other_live', before: { readError: 'not-read-out-of-time' } },
+      ],
+    }, ['--apply'])
+    expect(run.status, run.stderr).toBe(0)
+    expect(lines[2]).toEqual({ apply: true, pending: 2, waitingForInvoice: 0, moved: 1, closed: 0, stillFailing: 0, left: 1 })
+    expect(lines.at(-2)).toEqual({ apply: true, railReplacements: 3, gaveUp: 1, stopped: 1, closed: 0, stillFailing: 0, left: 2 })
+    expect(lines.at(-1)).toEqual({ left: 3, note: 'The time of the call ended before these steps ran. Nothing was changed for them: run the command again.' })
+    // A call that got to everything says nothing more after its totals.
+    const done = railSteps({ railSteps: true, apply: true, stepsLeft: 0, replacementsLeft: 0, steps: [], replacements: [{ ...givenUpMandate, result: 'done' }] }, ['--apply'])
+    expect(done.lines.at(-1)).toEqual({ apply: true, railReplacements: 1, gaveUp: 1, stopped: 1, closed: 0, stillFailing: 0, left: 0 })
+  })
+
+  it('says so when the deployed function is older and reports none, instead of printing an empty list', () => {
+    const { run, lines } = railSteps({ railSteps: true, apply: false, steps: [] })
+    expect(run.status, run.stderr).toBe(0)
+    expect(lines[0]).toMatchObject({ apply: false, pending: 0 })
+    expect(lines.slice(1)).toEqual([{ railReplacements: null, note: 'The deployed asaas-admin-reconcile does not report them yet.' }])
+  })
+})
+
+// `--verify-double-charge` reads one account that may have paid twice, and with `--refund` /
+// `--remove-subscription` asks the function to act on it. The cards name the account by the first 8
+// characters of the md5 of its id, and payments and subscriptions by the first 6 of theirs: the
+// script finds the real ids in memory and prints only those short forms.
+describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
+  // Ids whose md5 starts like the first case of the script's closed list (account 3ade1cec:
+  // subscription 3e6333, payment 4b376c), so the real list is what the test goes through.
+  const ACCOUNT = '00000000-0000-4000-8000-000048a5d410'
+  const PAYMENT = 'pay_fixture_00000098db7d'
+  const COVER = 'pay_cover_000000f4382d'
+  const SUBSCRIPTION = 'sub_fixture_000000c55dc1'
+  const md5 = (value: string, length: number) => createHash('md5').update(value).digest('hex').slice(0, length)
+  const payer = { source: 'asaas-customer', cpf: 'a1b2c3d4e5f6', name: '0f0e0d0c0b0a', card: 'VISA:112233445566', emailIsAccount: true, bank: null }
+  const read = {
+    doubleCharge: true, apply: false, userId: ACCOUNT, idsInAnotherAccount: 0, actions: [],
+    access: { before: { paid: true, paidUntil: '2027-02-17T03:36:18.000Z', patronUntil: null }, after: { paid: true, paidUntil: '2027-02-17T03:36:18.000Z', patronUntil: null }, unchanged: true },
+    payments: [
+      {
+        provider: 'asaas', paymentId: PAYMENT, subscriptionId: SUBSCRIPTION, checkoutId: 'chk_old_live', customerId: 'cus_old_live', plan: 'card',
+        gift: false, lifetime: false, method: 'card', amount: 10, paidAt: '2026-08-27T15:00:00.000Z', providerStatus: 'CONFIRMED', paid: true, refunded: false,
+        payer, overlaps: [{ paymentId: COVER, samePayer: true, sameCard: true, sameName: true }], coveredBy: COVER, verdict: 'refundable', refundable: true, blockers: [],
+      },
+      {
+        provider: 'asaas', paymentId: COVER, subscriptionId: 'sub_kept_live', checkoutId: 'chk_new_live', customerId: 'cus_new_live', plan: 'card',
+        gift: false, lifetime: false, method: 'card', amount: 10, paidAt: '2026-09-05T15:00:00.000Z', providerStatus: 'CONFIRMED', paid: true, refunded: false,
+        payer, overlaps: [{ paymentId: PAYMENT, samePayer: true, sameCard: true, sameName: true }], coveredBy: PAYMENT, verdict: 'refundable', refundable: true, blockers: [],
+      },
+    ],
+    subscriptions: [
+      { provider: 'asaas', subscriptionId: 'sub_kept_live', plan: 'card', isProfile: true, state: { status: 'ACTIVE', value: 10, nextDueDate: '2026-12-05', pendingPayments: 1 }, removable: false, blockers: ['subscription-of-the-profile'] },
+      { provider: 'asaas', subscriptionId: SUBSCRIPTION, plan: 'card', isProfile: false, state: { status: 'ACTIVE', value: 10, nextDueDate: '2026-11-27', pendingPayments: 2 }, removable: true, blockers: [] },
+    ],
+  }
+  const SECRETS = [ACCOUNT, PAYMENT, COVER, SUBSCRIPTION, 'sub_kept_live', 'cus_old_live', 'cus_new_live', 'chk_old_live', KEY, '00000000-0000-4000-8000-000000019601']
+
+  /** Runs the script: `accounts` is what the payments view lists, `answers` what the function says to each call, in order. */
+  function doubleCharge(flags: string[], answers: { status?: number; body: unknown }[], accounts: string[] = [ACCOUNT, USER]) {
+    const dir = mkdtempSync(join(tmpdir(), 'reconcile-asaas-'))
+    dirs.push(dir)
+    writeFileSync(join(dir, 'supabase'), `#!/bin/sh\necho '[{"name":"anon","api_key":"anon"},{"name":"service_role","api_key":"${KEY}"}]'\n`)
+    chmodSync(join(dir, 'supabase'), 0o755)
+    writeFileSync(join(dir, 'answers.json'), JSON.stringify({ accounts, answers }))
+    writeFileSync(join(dir, 'sent.json'), '[]')
+    writeFileSync(join(dir, 'preload.mjs'), `
+      import { readFileSync, writeFileSync } from 'node:fs'
+      const { accounts, answers } = JSON.parse(readFileSync(${JSON.stringify(join(dir, 'answers.json'))}, 'utf8'))
+      const sent = []
+      globalThis.fetch = async (url, init) => {
+        sent.push({ url: String(url), auth: init.headers.Authorization, body: init.body ? JSON.parse(init.body) : null })
+        writeFileSync(${JSON.stringify(join(dir, 'sent.json'))}, JSON.stringify(sent))
+        const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+        if (String(url).includes('/rest/v1/')) return json(accounts.map((user_id) => ({ user_id })))
+        const answer = answers[sent.filter((call) => call.url.includes('/functions/v1/')).length - 1]
+        return json(answer.body, answer.status)
+      }
+    `)
+    const run = spawnSync(process.execPath, ['--import', pathToFileURL(join(dir, 'preload.mjs')).href, join(root, 'scripts/reconcile-asaas.mjs'), ...flags], {
+      cwd: root, encoding: 'utf8',
+      env: { PATH: `${dir}:${dirname(process.execPath)}:/usr/bin:/bin`, SUPABASE_PROJECT_REF: 'abcdefghijklmnopqrst' },
+    })
+    const lines = run.stdout.split('\n').filter(Boolean).map((line) => JSON.parse(line) as Record<string, unknown>)
+    const sent = JSON.parse(readFileSync(join(dir, 'sent.json'), 'utf8')) as { url: string; auth: string; body: Record<string, unknown> | null }[]
+    return { run, lines, sent, asked: sent.filter((call) => call.url.includes('/functions/v1/')).map((call) => call.body) }
+  }
+
+  it('reads the account and prints payments, payers and subscriptions with no id and no key', () => {
+    const { run, lines, sent, asked } = doubleCharge(['--verify-double-charge', '3ade1cec'], [{ body: read }])
+    expect(run.status, run.stderr).toBe(0)
+    expect(sent[0].url).toBe('https://abcdefghijklmnopqrst.supabase.co/rest/v1/billing_payments?select=user_id&order=user_id,payment_key&limit=1000&offset=0')
+    // One read, with nothing to act on and no apply.
+    expect(asked).toEqual([{ doubleCharge: { userId: ACCOUNT }, apply: false }])
+    expect(lines).toEqual([
+      {
+        account: '3ade1cec', payment: '4b376c', provider: 'asaas', subscription: '3e6333', customer: md5('cus_old_live', 6), plan: 'card', method: 'card',
+        amount: 10, paidAt: '2026-08-27T15:00:00.000Z', status: 'CONFIRMED', paid: true, refunded: false, gift: false, lifetime: false, payer,
+        overlaps: [{ samePayer: true, sameCard: true, sameName: true, payment: '12f676' }], coveredBy: '12f676', verdict: 'refundable', refundable: true, blockers: [],
+      },
+      {
+        account: '3ade1cec', payment: '12f676', provider: 'asaas', subscription: md5('sub_kept_live', 6), customer: md5('cus_new_live', 6), plan: 'card', method: 'card',
+        amount: 10, paidAt: '2026-09-05T15:00:00.000Z', status: 'CONFIRMED', paid: true, refunded: false, gift: false, lifetime: false, payer,
+        overlaps: [{ samePayer: true, sameCard: true, sameName: true, payment: '4b376c' }], coveredBy: '4b376c', verdict: 'refundable', refundable: true, blockers: [],
+      },
+      { account: '3ade1cec', subscription: md5('sub_kept_live', 6), provider: 'asaas', plan: 'card', isProfile: true, state: read.subscriptions[0].state, removable: false, blockers: ['subscription-of-the-profile'] },
+      { account: '3ade1cec', subscription: '3e6333', provider: 'asaas', plan: 'card', isProfile: false, state: read.subscriptions[1].state, removable: true, blockers: [] },
+      { account: '3ade1cec', apply: false, payments: 2, refundable: ['4b376c', '12f676'], needsDecision: [], removable: ['3e6333'], idsInAnotherAccount: 0, access: read.access },
+    ])
+    for (const secret of SECRETS) expect(run.stdout + run.stderr).not.toContain(secret)
+  })
+
+  it('prints a payment the function leaves to a person apart, and a refund it did not make fails the run', () => {
+    const doubt = { verdict: 'needs-decision', refundable: false, blockers: ['card-not-the-same'], coveredBy: undefined }
+    const answer = (apply: boolean) => ({
+      ...read, apply,
+      payments: [{ ...read.payments[0], ...doubt }, read.payments[1]],
+      actions: [{ kind: 'refund', id: PAYMENT, result: 'needs-decision', blockers: ['card-not-the-same'], amount: 10, coveredBy: COVER }],
+    })
+    for (const apply of [false, true]) {
+      const flags = ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', ...(apply ? ['--apply'] : [])]
+      const { run, lines } = doubleCharge(flags, [{ body: { ...answer(false), actions: [] } }, { body: answer(apply) }])
+      expect(run.status).toBe(1)
+      expect(lines[0]).toMatchObject({ payment: '4b376c', verdict: 'needs-decision', refundable: false, blockers: ['card-not-the-same'] })
+      expect(lines).toContainEqual({ account: '3ade1cec', action: 'refund', target: '4b376c', result: 'needs-decision', blockers: ['card-not-the-same'], amount: 10, coveredBy: '12f676' })
+      expect(lines.at(-1)).toMatchObject({ apply, refundable: ['12f676'], needsDecision: ['4b376c'] })
+    }
+  })
+
+  it('asks for the refund and the removal by their real ids, and only with --apply does the function act', () => {
+    const acted = (apply: boolean) => ({
+      ...read, apply,
+      actions: [
+        { kind: 'remove-subscription', id: SUBSCRIPTION, result: apply ? 'done' : 'would-run', ...(apply ? { after: { status: 'DELETED', pendingPayments: 0 } } : {}) },
+        { kind: 'refund', id: PAYMENT, result: apply ? 'done' : 'would-run', amount: 10, coveredBy: COVER, ...(apply ? { after: { status: 'REFUNDED', refunded: true } } : {}) },
+      ],
+    })
+    const flags = ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', '--remove-subscription', '3e6333']
+    const dry = doubleCharge(flags, [{ body: read }, { body: acted(false) }])
+    expect(dry.run.status, dry.run.stderr).toBe(0)
+    // First the read that turns the short forms into ids, then the request itself.
+    expect(dry.asked).toEqual([
+      { doubleCharge: { userId: ACCOUNT }, apply: false },
+      { doubleCharge: { userId: ACCOUNT, refund: [PAYMENT], removeSubscription: [SUBSCRIPTION] }, apply: false },
+    ])
+    expect(dry.lines.slice(4, 6)).toEqual([
+      { account: '3ade1cec', action: 'remove-subscription', target: '3e6333', result: 'would-run' },
+      { account: '3ade1cec', action: 'refund', target: '4b376c', result: 'would-run', amount: 10, coveredBy: '12f676' },
+    ])
+    const applied = doubleCharge([...flags, '--apply'], [{ body: read }, { body: acted(true) }])
+    expect(applied.run.status, applied.run.stderr).toBe(0)
+    // The read that comes first carries nothing to act on and no apply, even with --apply.
+    expect(applied.asked).toEqual([
+      { doubleCharge: { userId: ACCOUNT }, apply: false },
+      { doubleCharge: { userId: ACCOUNT, refund: [PAYMENT], removeSubscription: [SUBSCRIPTION] }, apply: true },
+    ])
+    expect(applied.lines.slice(4, 6)).toEqual([
+      { account: '3ade1cec', action: 'remove-subscription', target: '3e6333', result: 'done', after: { status: 'DELETED', pendingPayments: 0 } },
+      { account: '3ade1cec', action: 'refund', target: '4b376c', result: 'done', amount: 10, coveredBy: '12f676', after: { status: 'REFUNDED', refunded: true } },
+    ])
+    for (const secret of SECRETS) expect(dry.run.stdout + dry.run.stderr + applied.run.stdout + applied.run.stderr).not.toContain(secret)
+  })
+
+  it('asks nothing for a payment or a subscription outside its closed list', () => {
+    // The other half of the pair is of the same account, and still not on the list.
+    for (const flags of [['--refund', '12f676'], ['--remove-subscription', md5('sub_kept_live', 6)], ['--refund', '4b376c', '--refund', 'zzzzzz']]) {
+      const { run, sent } = doubleCharge(['--verify-double-charge', '3ade1cec', ...flags, '--apply'], [{ body: read }])
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toMatch(/closed list|6 characters/)
+      expect(sent).toEqual([])
+    }
+    // An account with no case on the list can be read, and nothing of it can be acted on.
+    const other = md5(USER, 8)
+    const stranger = doubleCharge(['--verify-double-charge', other, '--refund', '4b376c', '--apply'], [{ body: read }])
+    expect(stranger.run.status).not.toBe(0)
+    expect(stranger.sent).toEqual([])
+    expect(doubleCharge(['--verify-double-charge', other], [{ body: { ...read, userId: USER } }]).asked).toEqual([{ doubleCharge: { userId: USER }, apply: false }])
+  })
+
+  it('fails the run when the function refuses, when an action is not confirmed, and when the account is not found', () => {
+    const flags = ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', '--apply']
+    const refused = doubleCharge(flags, [{ body: read }, { body: { ...read, apply: true, actions: [{ kind: 'refund', id: PAYMENT, result: 'refused', blockers: ['payer-not-the-same'] }] } }])
+    expect(refused.run.status).toBe(1)
+    expect(refused.lines.at(-2)).toEqual({ account: '3ade1cec', action: 'refund', target: '4b376c', result: 'refused', blockers: ['payer-not-the-same'] })
+    const unconfirmed = doubleCharge(flags, [{ body: read }, { body: { ...read, apply: true, actions: [{ kind: 'refund', id: PAYMENT, result: 'unconfirmed', error: 'asaas-refund-unanswered' }] } }])
+    expect(unconfirmed.run.status).toBe(1)
+    // A function error may carry the account id: only its kind is printed.
+    const failed = doubleCharge(['--verify-double-charge', '3ade1cec'], [{ status: 500, body: { error: `Error: double-charge-profile-read-failed:XX000:${ACCOUNT}` } }])
+    expect(failed.run.status).not.toBe(0)
+    expect(failed.run.stderr).toContain('Double charge read failed (HTTP 500): Error: double-charge-profile-read-failed')
+    expect(failed.run.stdout + failed.run.stderr).not.toContain(ACCOUNT)
+    const unknown = doubleCharge(['--verify-double-charge', '3ade1cec'], [{ body: read }], [USER])
+    expect(unknown.run.status).not.toBe(0)
+    expect(unknown.run.stderr).toContain('0 accounts with a payment match 3ade1cec.')
+    expect(unknown.asked).toEqual([])
+  })
+})

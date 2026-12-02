@@ -1,0 +1,410 @@
+{
+  "aliases": {
+    "1959-eintracht-frankfurt": {
+      "richard kreß": {
+        "name": "Richard Kress",
+        "squadId": "1960-eintracht-frankfurt"
+      }
+    },
+    "1969-bayern-munich": {
+      "georg schwarzenbeck": {
+        "name": "Hans-Georg Schwarzenbeck",
+        "squadId": "1974-west-germany"
+      }
+    },
+    "1972-bayern-munich": {
+      "georg schwarzenbeck": {
+        "name": "Hans-Georg Schwarzenbeck",
+        "squadId": "1974-west-germany"
+      }
+    },
+    "1973-bayern-munich": {
+      "georg schwarzenbeck": {
+        "name": "Hans-Georg Schwarzenbeck",
+        "squadId": "1974-west-germany"
+      }
+    },
+    "1974-bayern-munich": {
+      "uli hoeness": {
+        "name": "Uli Hoeneß",
+        "squadId": "1974-west-germany"
+      },
+      "wilhelm hoffmann": {
+        "name": "Willi Hoffmann",
+        "squadId": "1972-bayern-munich"
+      }
+    },
+    "1975-bayern-munich": {
+      "uli hoeness": {
+        "name": "Uli Hoeneß",
+        "squadId": "1974-west-germany"
+      }
+    },
+    "1975-borussia-monchengladbach": {
+      "calle del'haye": {
+        "name": "Karl Del'Haye",
+        "squadId": "1980-west-germany"
+      },
+      "frank schafer": {
+        "name": "Frank Schaffer",
+        "squadId": "1977-borussia-monchengladbach"
+      }
+    },
+    "1976-bayern-munich": {
+      "uli hoeness": {
+        "name": "Uli Hoeneß",
+        "squadId": "1974-west-germany"
+      }
+    },
+    "1977-borussia-monchengladbach": {
+      "calle del'haye": {
+        "name": "Karl Del'Haye",
+        "squadId": "1980-west-germany"
+      }
+    },
+    "1982-bayern-munich": {
+      "dieter hoeness": {
+        "name": "Dieter Hoeneß",
+        "squadId": "1986-west-germany"
+      }
+    },
+    "1987-bayern-munich": {
+      "dieter hoeness": {
+        "name": "Dieter Hoeneß",
+        "squadId": "1986-west-germany"
+      },
+      "hans-dieter flick": {
+        "name": "Hansi Flick",
+        "squadId": "1986-bayern-munich"
+      }
+    },
+    "1988-psv-eindhoven": {
+      "soren lerby": {
+        "name": "Søren Lerby",
+        "squadId": "1984-denmark"
+      }
+    },
+    "1991-1-fc-kaiserslautern": {
+      "bjarne goldbaek": {
+        "name": "Bjarne Goldbæk",
+        "squadId": "denmark-1998"
+      }
+    },
+    "1994-1-fc-kaiserslautern": {
+      "bjarne goldbaek": {
+        "name": "Bjarne Goldbæk",
+        "squadId": "denmark-1998"
+      }
+    },
+    "1997-borussia-dortmund": {
+      "karlheinz riedle": {
+        "name": "Karl-Heinz Riedle",
+        "squadId": "1990-west-germany"
+      }
+    },
+    "2005-schalke-04": {
+      "hamit altintop": {
+        "name": "Hamit Altıntop",
+        "squadId": "2008-bayern-munich"
+      }
+    },
+    "2007-schalke-04": {
+      "halil altintop": {
+        "name": "Halil Altıntop",
+        "squadId": "2010-schalke-04"
+      },
+      "hamit altintop": {
+        "name": "Hamit Altıntop",
+        "squadId": "2008-bayern-munich"
+      }
+    },
+    "2010-newcastle-united": {
+      "peter lovenkrands": {
+        "name": "Peter Løvenkrands",
+        "squadId": "2004-denmark"
+      }
+    },
+    "2015-bayern-munich": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2015-fc-augsburg": {
+      "halil altintop": {
+        "name": "Halil Altıntop",
+        "squadId": "2010-schalke-04"
+      }
+    },
+    "2016-bayern-munich": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2016-spain": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2017-bayern-munich": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2018-bayern-munich": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2019-bayern-munich": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2020-spain": {
+      "thiago": {
+        "name": "Thiago Alcantara",
+        "squadId": "2020-bayern-munich"
+      }
+    },
+    "2026-germany": {
+      "pascal gross": {
+        "name": "Pascal Groß",
+        "squadId": "2024-germany"
+      }
+    }
+  },
+  "groups": {
+    "carlos eduardo": [
+      [
+        "2007-gremio-lib-vice",
+        "2013-flamengo-cdb",
+        "2009-tsg-hoffenheim"
+      ],
+      [
+        "2026-mirassol",
+        "2009-fluminense-sula"
+      ]
+    ],
+    "emerson": [
+      [
+        "1995-gremio-lib",
+        "1996-gremio",
+        "1999-bayer-leverkusen",
+        "2000-bayer-leverkusen"
+      ],
+      [
+        "2001-athletico-pr"
+      ],
+      [
+        "2010-fluminense",
+        "2011-corinthians"
+      ],
+      [
+        "1996-portuguesa-vice"
+      ],
+      [
+        "2011-lille"
+      ],
+      [
+        "2017-roma",
+        "2019-chelsea",
+        "2021-chelsea"
+      ]
+    ],
+    "fabricio": [
+      [
+        "1996-portuguesa-vice"
+      ],
+      [
+        "2002-corinthians-vice",
+        "2009-cruzeiro-lib-vice",
+        "2010-cruzeiro-vice"
+      ],
+      [
+        "2004-athletico-pr-vice",
+        "2005-athletico-pr-lib-vice"
+      ],
+      [
+        "2009-flamengo",
+        "2009-tsg-hoffenheim"
+      ],
+      [
+        "clubworldcup-2016-kashima-antlers"
+      ],
+      [
+        "2026-red-bull-bragantino"
+      ]
+    ],
+    "frank hartmann": [
+      [
+        "1982-1-fc-koln"
+      ],
+      [
+        "1986-bayern-munich"
+      ]
+    ],
+    "fritz walter": [
+      [
+        "1954-west-germany"
+      ],
+      [
+        "1992-vfb-stuttgart"
+      ]
+    ],
+    "heinz muller": [
+      [
+        "1968-1-fc-nurnberg"
+      ],
+      [
+        "2011-mainz-05"
+      ]
+    ],
+    "jorginho": [
+      [
+        "2000-vasco",
+        "1993-bayern-munich",
+        "1994-bayern-munich",
+        "1994-brazil"
+      ],
+      [
+        "2025-flamengo",
+        "2025-arsenal",
+        "2019-chelsea",
+        "2021-chelsea",
+        "2023-arsenal",
+        "2024-arsenal",
+        "2020-italy",
+        "2024-italy",
+        "2026-flamengo",
+        "2016-napoli",
+        "2018-napoli"
+      ]
+    ],
+    "julio cesar": [
+      [
+        "1980-flamengo"
+      ],
+      [
+        "1992-flamengo"
+      ],
+      [
+        "2010-fluminense"
+      ],
+      [
+        "2011-corinthians",
+        "2012-corinthians-lib",
+        "2021-red-bull-bragantino-sula",
+        "2008-corinthians-b",
+        "2009-corinthians-cdb"
+      ],
+      [
+        "2008-inter-milan",
+        "2009-inter-milan",
+        "2011-inter-milan",
+        "2010-inter-milan",
+        "copaamerica-2004-brazil"
+      ],
+      [
+        "2004-bolivar-sula"
+      ],
+      [
+        "1993-juventus",
+        "1995-borussia-dortmund",
+        "1996-borussia-dortmund"
+      ]
+    ],
+    "lajos szucs": [
+      [
+        "1972-hungary"
+      ],
+      [
+        "1998-1-fc-kaiserslautern"
+      ]
+    ],
+    "lucio": [
+      [
+        "2002-brazil",
+        "2002-bayer-leverkusen",
+        "2010-inter-milan",
+        "2008-bayern-munich",
+        "2009-bayern-munich",
+        "2011-inter-milan",
+        "2005-bayern-munich",
+        "2006-bayern-munich"
+      ],
+      [
+        "2007-gremio-lib-vice"
+      ]
+    ],
+    "matthias zimmermann": [
+      [
+        "2000-spvgg-unterhaching"
+      ],
+      [
+        "2012-borussia-monchengladbach"
+      ]
+    ],
+    "rafinha": [
+      [
+        "2012-fluminense"
+      ],
+      [
+        "2019-flamengo",
+        "2010-schalke-04",
+        "2015-bayern-munich",
+        "2016-bayern-munich",
+        "2017-bayern-munich",
+        "2018-bayern-munich",
+        "2019-bayern-munich",
+        "2022-sao-paulo-sula",
+        "2012-bayern-munich",
+        "2013-bayern-munich",
+        "2023-sao-paulo-cdb",
+        "2007-schalke-04",
+        "2014-bayern-munich"
+      ],
+      [
+        "2021-paris-saint-germain",
+        "2015-barcelona"
+      ]
+    ],
+    "ratinho": [
+      [
+        "1973-sao-paulo-vice"
+      ],
+      [
+        "1998-1-fc-kaiserslautern"
+      ]
+    ],
+    "ze roberto": [
+      [
+        "2009-flamengo"
+      ],
+      [
+        "1996-portuguesa-vice",
+        "2007-santos-vice",
+        "2013-gremio-vice",
+        "2016-palmeiras",
+        "2008-bayern-munich",
+        "2009-bayern-munich",
+        "2002-bayer-leverkusen",
+        "1998-brazil",
+        "copaamerica-1997-brazil",
+        "copaamerica-1999-brazil",
+        "2015-palmeiras-cdb",
+        "1999-bayer-leverkusen",
+        "2000-bayer-leverkusen",
+        "2003-bayern-munich",
+        "2004-bayern-munich",
+        "2005-bayern-munich",
+        "2006-bayern-munich"
+      ]
+    ]
+  }
+}

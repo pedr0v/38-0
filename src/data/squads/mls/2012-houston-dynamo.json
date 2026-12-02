@@ -1,0 +1,255 @@
+{
+  "id": "2012-houston-dynamo",
+  "year": 2012,
+  "club": "Houston Dynamo",
+  "shortName": "HOU",
+  "title": {
+    "pt": "Vice da MLS 2012",
+    "en": "MLS 2012 runners-up",
+    "es": "Subcampeón de la MLS 2012"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#f4911e",
+    "secondary": "#101820"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada no BBVA Compass Stadium, o Houston Dynamo de Dominic Kinnear foi apenas quinto do Leste, com 53 pontos, mas voltou à final: venceu o Chicago Fire por 2 a 1 na repescagem, derrubou o Sporting Kansas City, primeiro colocado, e eliminou o D.C. United por 4 a 2 no agregado. Na revanche da decisão de 2011, em Carson, Calen Carr abriu o placar, mas o LA Galaxy virou para 3 a 1. Will Bruin fez 12 gols na liga.",
+    "en": "In their first season at BBVA Compass Stadium, Dominic Kinnear's Houston Dynamo finished only fifth in the East with 53 points but made it back to the final: they won 2-1 at the Chicago Fire in the wild-card game, upset top seeds Sporting Kansas City and beat D.C. United 4-2 on aggregate. In a rematch of the 2011 final in Carson, Calen Carr opened the scoring before the LA Galaxy came back to win 3-1. Will Bruin scored 12 league goals.",
+    "es": "En su primera temporada en el BBVA Compass Stadium, el Houston Dynamo de Dominic Kinnear fue apenas quinto del Este, con 53 puntos, pero volvió a la final: ganó 2 a 1 de visita al Chicago Fire en el partido de comodín, eliminó al Sporting Kansas City, primer clasificado, y al D.C. United por 4 a 2 en el global. En la revancha de la final de 2011, en Carson, Calen Carr abrió el marcador, pero el LA Galaxy ganó 3 a 1. Will Bruin hizo 12 goles."
+  },
+  "players": [
+    {
+      "name": "Tally Hall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Calen Carr",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jermaine Taylor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Warren Creavalle",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nathan Sturgis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Colin Clark",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kofi Sarkodie",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Macoumba Kandji",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Je-Vaughn Watson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brad Davis",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Will Bruin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cam Weaver",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adam Moffat",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luiz Camargo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Dixon",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Geoff Cameron",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Ownby",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tyler Deric",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brian Ching",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Corey Ashe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André Hainault",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bobby Boswell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Boniek García",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

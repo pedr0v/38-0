@@ -1,0 +1,258 @@
+{
+  "id": "2020-borussia-dortmund",
+  "year": 2020,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Vice da Bundesliga 2020",
+    "en": "Bundesliga 2020 runners-up",
+    "es": "Subcampeón de la Bundesliga 2020"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Dortmund de Lucien Favre abriu 2019–20 batendo o Bayern de Munique por 2 a 0 na Supercopa da Alemanha, mas terminou a liga 13 pontos atrás do rival, em segundo, com 69. Jadon Sancho fez 17 gols na liga e Erling Haaland, que chegou do Red Bull Salzburg em janeiro de 2020, marcou 13, três deles no 5 a 3 sobre o Augsburg. O Bayern venceu por 1 a 0 em Dortmund em 26 de maio de 2020, gol de Joshua Kimmich, e confirmou o título em 16 de junho.",
+    "en": "Lucien Favre's Dortmund opened 2019–20 by beating Bayern Munich 2-0 in the DFL-Supercup, but finished the league 13 points behind them, second with 69. Jadon Sancho was the club's top scorer with 17 league goals, and Erling Haaland, signed from Red Bull Salzburg in January 2020, added 13, three of them in a 5-3 win at Augsburg. Bayern won 1-0 in Dortmund on 26 May 2020 with a Joshua Kimmich goal and clinched the title on 16 June.",
+    "es": "El Dortmund de Lucien Favre abrió 2019–20 venciendo 2 a 0 al Bayern Múnich en la Supercopa de Alemania, pero terminó la liga 13 puntos por detrás de su rival, segundo con 69. Jadon Sancho hizo 17 goles en la liga y Erling Haaland, llegado del Red Bull Salzburgo en enero de 2020, marcó 13, tres de ellos en el 5 a 3 al Augsburgo. El Bayern ganó 1 a 0 en Dortmund el 26 de mayo de 2020, con gol de Joshua Kimmich, y aseguró el título el 16 de junio."
+  },
+  "players": [
+    {
+      "name": "Roman Bürki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dan-Axel Zagadou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Achraf Hakimi",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Delaney",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jadon Sancho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mahmoud Dahoud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mario Gotze",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Reus",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raphaël Guerreiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nico Schulz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erling Haaland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Balerdi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julian Brandt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mateu Morey",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thorgan Hazard",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Łukasz Piszczek",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Axel Witsel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Schmelzer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giovanni Reyna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marwin Hitz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

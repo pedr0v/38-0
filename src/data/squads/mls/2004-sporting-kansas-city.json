@@ -1,0 +1,246 @@
+{
+  "id": "2004-sporting-kansas-city",
+  "year": 2004,
+  "club": "Kansas City Wizards",
+  "shortName": "SKC",
+  "title": {
+    "pt": "Vice da MLS 2004",
+    "en": "MLS 2004 runners-up",
+    "es": "Subcampeón de la MLS 2004"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#93b1d7",
+    "secondary": "#002f65"
+  },
+  "curiosity": {
+    "pt": "O Kansas City Wizards de Bob Gansler foi primeiro do Oeste com 49 pontos e a defesa menos vazada da liga, 30 gols sofridos, e em setembro ganhou sua primeira U.S. Open Cup, 1 a 0 sobre o Chicago Fire. Nos playoffs, tirou o San Jose Earthquakes, então campeão, e o LA Galaxy. Na final em Carson, José Burciaga Jr. abriu o placar aos 6 minutos, mas o D.C. United fez três gols em sete minutos e venceu por 3 a 2. Josh Wolff, de pênalti, descontou.",
+    "en": "Bob Gansler's Kansas City Wizards finished top of the West with 49 points and the league's best defence, 30 goals conceded, and in September won their first U.S. Open Cup, 1-0 against the Chicago Fire. In the playoffs they knocked out holders San Jose Earthquakes and the LA Galaxy. In the final in Carson, José Burciaga Jr. scored in the 6th minute, but D.C. United struck three times in seven minutes and won 3-2. Josh Wolff replied with a penalty.",
+    "es": "El Kansas City Wizards de Bob Gansler fue primero del Oeste con 49 puntos y la defensa menos goleada de la liga, 30 goles, y en septiembre ganó su primera U.S. Open Cup, 1 a 0 ante el Chicago Fire. En los playoffs eliminó al San Jose Earthquakes, vigente campeón, y al LA Galaxy. En la final en Carson, José Burciaga Jr. marcó a los 6 minutos, pero el D.C. United hizo tres goles en siete minutos y ganó 3 a 2. Josh Wolff descontó de penal."
+  },
+  "players": [
+    {
+      "name": "Tony Meola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vuk Rasovic",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nick Garcia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shavar Thomas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kerry Zavagnin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jose Burciaga Jr.",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Gutierrez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Walsh",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Gomez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Preki",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jimmy Conrad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jack Jewsbury",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Josh Wolff",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Klein",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matt Taylor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Igor Simutenkov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Davy Arnaud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Zotinca",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Khari Stephenson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bo Oshoniyi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Taylor Graham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Justin Detter",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

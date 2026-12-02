@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1963-argentina",
+  "year": 1963,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1963",
+    "en": "Historic 1963 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1963"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1963.",
+    "en": "This team competed in the 1963 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1963."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Rafael Albrecht",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edgardo Norberto Andrada",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Norberto Claudio Bautista",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Bernao",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Néstor Lucas Cardoso",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roque Ditro",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Hugo Fernández",
+      "no": null,
+      "club": "Atlanta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Santiago Fernández",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Ferreiro",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Griguol",
+      "no": null,
+      "club": "Atlanta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ernesto Juárez",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Lallana",
+      "no": null,
+      "club": "Argentinos Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Óscar Raimundo Martín",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César Luis Menotti",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Mesiano",
+      "no": null,
+      "club": "Argentinos Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubén Marino Navarro",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Alberto Oleinicki",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Rodríguez",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oscar Rossi",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Savoy",
+      "no": null,
+      "club": "Chacarita Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Ricardo Vásquez",
+      "no": null,
+      "club": "Chacarita Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Zárate",
+      "no": null,
+      "club": "Banfield",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

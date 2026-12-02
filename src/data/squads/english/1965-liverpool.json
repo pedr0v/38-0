@@ -1,0 +1,366 @@
+{
+  "id": "1965-liverpool",
+  "year": 1965,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "FA Cup 1965",
+    "en": "FA Cup 1965",
+    "es": "FA Cup 1965"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool conquistou a FA Cup pela primeira vez em sua história, batendo o Leeds por 2 a 1 na prorrogação em Wembley.",
+    "en": "Liverpool won the FA Cup for the first time in their history, beating Leeds 2-1 after extra time at Wembley.",
+    "es": "El Liverpool conquistó la FA Cup por primera vez en su historia, venciendo al Leeds por 2 a 1 en la prórroga en Wembley."
+  },
+  "players": [
+    {
+      "name": "Tommy Lawrence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Flying Pig', a pioneering sweeper-keeper behind the Shankly defence"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the 'Anfield Iron', a ferociously committed local defender"
+      }
+    },
+    {
+      "name": "Chris Lawler",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Silent Knight', an attacking right-back with a gift for scoring"
+      }
+    },
+    {
+      "name": "Gerry Byrne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the England full-back who played most of the 1965 final with a broken collarbone"
+      }
+    },
+    {
+      "name": "Ron Yeats",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the colossal Scottish captain who lifted the club's first FA Cup"
+      }
+    },
+    {
+      "name": "Willie Stevenson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant Scottish wing-half who brought composure to midfield"
+      }
+    },
+    {
+      "name": "Gordon Milne",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "neat, hard-running England wing-half, injured and a non-playing reserve in the final"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless one-club legend and Liverpool's record appearance maker"
+      }
+    },
+    {
+      "name": "Roger Hunt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "'Sir Roger', who scored in the final, a prolific England striker and World Cup winner to be"
+      }
+    },
+    {
+      "name": "Ian St John",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the Scot who headed the extra-time winner in the 1965 final, a Kop idol"
+      }
+    },
+    {
+      "name": "Peter Thompson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dazzling England left winger and one of the era's finest dribblers"
+      }
+    },
+    {
+      "name": "Geoff Strong",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile forward-midfielder signed to add goals and options"
+      }
+    },
+    {
+      "name": "Bobby Graham",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Scottish forward pushing for first-team chances"
+      }
+    },
+    {
+      "name": "Alf Arrowsmith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising striker whose career was hampered by injury"
+      }
+    },
+    {
+      "name": "Gordon Wallace",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward on the fringes of the cup-winning squad"
+      }
+    },
+    {
+      "name": "Tommy Lowry",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Ronnie Moran",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran full-back and future Boot Room stalwart"
+      }
+    },
+    {
+      "name": "Tommy Smith II",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back option on the books at Anfield"
+      }
+    },
+    {
+      "name": "Phil Chisnall",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward signed from Manchester United"
+      }
+    },
+    {
+      "name": "Wilf Smith",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-half in the reserves"
+      }
+    },
+    {
+      "name": "Jim Furnell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper at Anfield"
+      }
+    },
+    {
+      "name": "Bobby Thomson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing defensive cover"
+      }
+    }
+  ]
+}

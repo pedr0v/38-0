@@ -1,0 +1,425 @@
+{
+  "id": "2026-morocco",
+  "year": 2026,
+  "club": "Morocco",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#C1272D",
+    "secondary": "#006233"
+  },
+  "curiosity": {
+    "pt": "Marrocos foi segundo no Grupo C, com Ismael Saibari marcando nos três jogos. Nos 16 avos, Issa Diop empatou com a Holanda nos acréscimos e Saibari converteu o pênalti da vitória por 3 a 2 na disputa. Depois fez 3 a 0 no Canadá, mas perdeu para a França por 2 a 0, mesmo com Yassine Bounou defendendo um pênalti de Mbappé. Parou nas quartas de final.",
+    "en": "Morocco finished second in Group C, with Ismael Saibari scoring in all three games. Issa Diop equalised in stoppage time against the Netherlands and Saibari scored the winning kick in a 3-2 shoot-out. Morocco then beat Canada 3-0 but lost 2-0 to France, despite Yassine Bounou saving a Mbappé penalty. They went out in the quarter-finals.",
+    "es": "Marruecos fue segundo del Grupo C, con Ismael Saibari anotando en los tres partidos. En dieciseisavos, Issa Diop empató ante Países Bajos en el tiempo añadido y Saibari convirtió el penal decisivo en la tanda, 3 a 2. Luego goleó 3 a 0 a Canadá, pero perdió 2 a 0 con Francia, pese a que Yassine Bounou le atajó un penal a Mbappé. Cayó en cuartos de final."
+  },
+  "players": [
+    {
+      "name": "Yassine Bounou",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Heroi nos penaltis contra a Espanha em 2022, e um dos melhores goleiros africanos.",
+          "en": "Hero in the penalty shootout against Spain in 2022, and one of the best African goalkeepers.",
+          "es": "Heroe en los penaltis contra Espana en 2022, y uno de los mejores porteros africanos."
+        }
+      }
+    },
+    {
+      "name": "Munir El Kajoui",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do RS Berkane, reserva confiavel da selecao marroquina.",
+          "en": "RS Berkane goalkeeper, a reliable backup for the Moroccan national team.",
+          "es": "Portero del RS Berkane, suplente fiable de la seleccion marroqui."
+        }
+      }
+    },
+    {
+      "name": "Achraf Hakimi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral do PSG e estrela maxima da selecao, rapido e decisivo no ataque.",
+          "en": "PSG full-back and the national team's biggest star, fast and decisive going forward.",
+          "es": "Lateral del PSG y maxima estrella de la seleccion, rapido y decisivo en ataque."
+        }
+      }
+    },
+    {
+      "name": "Nayef Aguerd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro solido que foi pilar da defesa na campanha de 2022.",
+          "en": "Solid centre-back who was a pillar of the defence in the 2022 campaign.",
+          "es": "Central solido que fue pilar de la defensa en la campana de 2022."
+        }
+      }
+    },
+    {
+      "name": "Noussair Mazraoui",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral versatil do Manchester United, joga nos dois lados.",
+          "en": "Versatile Manchester United full-back, plays on both sides.",
+          "es": "Lateral versatil del Manchester United, juega en ambos lados."
+        }
+      }
+    },
+    {
+      "name": "Chadi Riad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Crystal Palace, jovem e forte na marcacao.",
+          "en": "Crystal Palace centre-back, young and strong in the tackle.",
+          "es": "Central del Crystal Palace, joven y fuerte en la marca."
+        }
+      }
+    },
+    {
+      "name": "Issa Diop",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro alto do Fulham, robusto no jogo aereo.",
+          "en": "Tall Fulham centre-back, robust in the air.",
+          "es": "Central alto del Fulham, robusto en el juego aereo."
+        }
+      }
+    },
+    {
+      "name": "Anass Salah-Eddine",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo no PSV, ofensivo e em ascensao.",
+          "en": "Left-back at PSV, attack-minded and on the rise.",
+          "es": "Lateral izquierdo en el PSV, ofensivo y en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Sofyan Amrabat",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante incansavel, foi destaque mundial na Copa de 2022.",
+          "en": "Tireless defensive midfielder, a global standout at the 2022 World Cup.",
+          "es": "Mediocampista defensivo incansable, fue figura mundial en la Copa de 2022."
+        }
+      }
+    },
+    {
+      "name": "Azzedine Ounahi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia tecnico que encantou o mundo no Catar.",
+          "en": "Technical midfielder who dazzled the world in Qatar.",
+          "es": "Mediocampista tecnico que encanto al mundo en Catar."
+        }
+      }
+    },
+    {
+      "name": "Bilal El Khannouss",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo do Stuttgart, talento jovem e futuro da selecao.",
+          "en": "Creative Stuttgart midfielder, a young talent and the future of the side.",
+          "es": "Mediocampista creativo del Stuttgart, joven talento y futuro de la seleccion."
+        }
+      }
+    },
+    {
+      "name": "Ismael Saibari",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia box-to-box do PSV, com chegada ao gol.",
+          "en": "Box-to-box PSV midfielder with an eye for goal.",
+          "es": "Mediocampista box-to-box del PSV, con llegada al gol."
+        }
+      }
+    },
+    {
+      "name": "Neil El Aynaoui",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante da Roma, fisico e bom na saida de bola.",
+          "en": "Roma midfielder, physical and good at building from the back.",
+          "es": "Mediocampista de la Roma, fisico y bueno en la salida de balon."
+        }
+      }
+    },
+    {
+      "name": "Brahim Diaz",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-atacante do Real Madrid, optou por defender o Marrocos.",
+          "en": "Real Madrid attacking midfielder, chose to play for Morocco.",
+          "es": "Mediapunta del Real Madrid, opto por defender a Marruecos."
+        }
+      }
+    },
+    {
+      "name": "Ayoub El Kaabi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante artilheiro do Olympiacos, finalizador letal na area.",
+          "en": "Prolific Olympiacos striker, a lethal finisher in the box.",
+          "es": "Delantero centro goleador del Olympiacos, definidor letal en el area."
+        }
+      }
+    },
+    {
+      "name": "Abde Ezzalzouli",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz e habilidoso do Real Betis, revelado no Barcelona.",
+          "en": "Fast, skilful Real Betis winger who came through at Barcelona.",
+          "es": "Extremo veloz y habilidoso del Real Betis, surgido en el Barcelona."
+        }
+      }
+    },
+    {
+      "name": "Soufiane Rahimi",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante do Al Ain, goleador na Asia e na Champions asiatica.",
+          "en": "Al Ain forward, a goalscorer in Asia and the Asian Champions League.",
+          "es": "Delantero del Al Ain, goleador en Asia y en la Champions asiatica."
+        }
+      }
+    },
+    {
+      "name": "Chemsdine Talbi",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta jovem do Sunderland, veloz e em ascensao.",
+          "en": "Young Sunderland winger, fast and on the rise.",
+          "es": "Joven extremo del Sunderland, veloz y en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Reda Tagnaouti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro experiente do futebol marroquino, terceira opcao na meta.",
+          "en": "Experienced goalkeeper from Moroccan football, the third choice in goal.",
+          "es": "Portero experimentado del futbol marroqui, tercera opcion en la porteria."
+        }
+      }
+    },
+    {
+      "name": "Zakaria El Ouahdi",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-direito ofensivo do Genk, eleito melhor africano da liga belga.",
+          "en": "Attacking Genk right-back, named the Belgian league's best African player.",
+          "es": "Lateral derecho ofensivo del Genk, elegido mejor africano de la liga belga."
+        }
+      }
+    },
+    {
+      "name": "Youssef Belammari",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo do Al Ahly, solido e titular no campeao egipcio.",
+          "en": "Al Ahly left-back, solid and a regular for the Egyptian champions.",
+          "es": "Lateral izquierdo del Al Ahly, solido y titular del campeon egipcio."
+        }
+      }
+    },
+    {
+      "name": "Redouane Halhal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Mechelen, jovem promessa da defesa marroquina.",
+          "en": "Mechelen centre-back, a young prospect for the Moroccan defence.",
+          "es": "Central del Mechelen, joven promesa de la defensa marroqui."
+        }
+      }
+    },
+    {
+      "name": "Ayyoub Bouaddi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante jovem do Lille, recordista de precocidade na Ligue 1.",
+          "en": "Young Lille midfielder, a record-breaking debutant in Ligue 1.",
+          "es": "Mediocampista joven del Lille, precoz recordista en la Ligue 1."
+        }
+      }
+    },
+    {
+      "name": "Samir El Mourabet",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante de marcacao do Strasbourg, revelacao na Ligue 1.",
+          "en": "Strasbourg holding midfielder, a Ligue 1 breakout talent.",
+          "es": "Mediocampista de marca del Strasbourg, revelacion en la Ligue 1."
+        }
+      }
+    },
+    {
+      "name": "Gessime Yassine",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz do Strasbourg, brilhou na conquista da Copa da Franca.",
+          "en": "Fast Strasbourg winger who shone in the French Cup triumph.",
+          "es": "Extremo veloz del Strasbourg, brillo en la conquista de la Copa de Francia."
+        }
+      }
+    },
+    {
+      "name": "Ayoube Amaimouni",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante canhoto do Eintracht Frankfurt, driblador e em ascensao.",
+          "en": "Left-footed Eintracht Frankfurt attacker, a dribbler on the rise.",
+          "es": "Atacante zurdo del Eintracht Frankfurt, regateador y en ascenso."
+        }
+      }
+    }
+  ]
+}

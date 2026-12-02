@@ -1,0 +1,240 @@
+{
+  "id": "copaamerica-1955-chile",
+  "year": 1955,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1955",
+    "en": "1955 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1955"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1955.",
+    "en": "This team finished second in the 1955 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1955."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Rodolfo Almeyda",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Álvarez",
+      "no": null,
+      "club": "Universidad Católica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Isaac Carrasco",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramiro Cortés",
+      "no": null,
+      "club": "Audax Italiano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Díaz Carmona",
+      "no": null,
+      "club": "Santiago Morning",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Díaz Zambrano",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Misael Escuti",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Espinoza",
+      "no": null,
+      "club": "Everton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Espinoza",
+      "no": null,
+      "club": "Audax Italiano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Hormazábal",
+      "no": null,
+      "club": "Santiago Morning",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "René Meléndez",
+      "no": null,
+      "club": "Everton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Muñoz",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Ramírez",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Robledo",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Robledo",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hernán Rodríguez",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Valjalo",
+      "no": null,
+      "club": "Colo-Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Vera",
+      "no": null,
+      "club": "Audax Italiano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

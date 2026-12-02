@@ -1,0 +1,363 @@
+{
+  "id": "2014-liverpool",
+  "year": 2014,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da Premier League 2014",
+    "en": "Premier League 2014 runners-up",
+    "es": "Subcampeón de la Premier League 2014"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Brendan Rodgers marcou 101 gols e liderou a disputa do título em 2014 antes do infame escorregão de Steven Gerrard contra o Chelsea ajudar a entregar o troféu ao Manchester City.",
+    "en": "Brendan Rodgers' Liverpool scored 101 goals and led the title race in 2014 before Steven Gerrard's infamous slip against Chelsea helped hand the trophy to Manchester City.",
+    "es": "El Liverpool de Brendan Rodgers marcó 101 goles y lideró la pelea por el título en 2014 antes de que el infame resbalón de Steven Gerrard ante el Chelsea ayudara a entregar el trofeo al Manchester City."
+  },
+  "players": [
+    {
+      "name": "Simon Mignolet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Belgian goalkeeper in his first season as Liverpool's number one"
+      }
+    },
+    {
+      "name": "Brad Jones",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Australian back-up goalkeeper covering through the campaign"
+      }
+    },
+    {
+      "name": "Glen Johnson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England right-back providing width going forward"
+      }
+    },
+    {
+      "name": "Martin Skrtel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "rugged Slovak centre-back who chipped in with set-piece goals"
+      }
+    },
+    {
+      "name": "Mamadou Sakho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful France centre-back signed to add steel to the defence"
+      }
+    },
+    {
+      "name": "Daniel Agger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ball-playing Danish defender in his final season at Anfield"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Ivorian centre-back providing dependable cover"
+      }
+    },
+    {
+      "name": "Jon Flanagan",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown full-back who enjoyed a surprise breakout run in the side"
+      }
+    },
+    {
+      "name": "Aly Cissokho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French left-back on loan providing cover on the flank"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "iconic captain reborn as a deep-lying playmaker in the thrilling title charge"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless England midfielder whose energy powered the team's relentless pressing"
+      }
+    },
+    {
+      "name": "Philippe Coutinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "magical Brazilian playmaker whose late winner against City lit up the run-in"
+      }
+    },
+    {
+      "name": "Joe Allen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "neat Welsh midfielder offering tidy ball retention"
+      }
+    },
+    {
+      "name": "Lucas Leiva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian holding midfielder providing balance in the centre"
+      }
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "electric young English winger whose pace and goals announced his arrival"
+      }
+    },
+    {
+      "name": "Jordon Ibe",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young winger featuring on the fringes"
+      }
+    },
+    {
+      "name": "Luis Suarez",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "sensational Uruguayan whose 31 goals won the Golden Boot and Player of the Year"
+      }
+    },
+    {
+      "name": "Daniel Sturridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "prolific English striker whose partnership with Suarez fired the title bid"
+      }
+    },
+    {
+      "name": "Iago Aspas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish forward who struggled to make an impact after his move"
+      }
+    },
+    {
+      "name": "Victor Moses",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Nigerian winger on loan offering pace and directness"
+      }
+    },
+    {
+      "name": "Luis Alberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Spanish playmaker on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Sebastian Coates",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Uruguayan defender providing depth at the back"
+      }
+    }
+  ]
+}

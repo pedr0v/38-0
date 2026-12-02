@@ -1,0 +1,1648 @@
+/* The Multiplayer lobby outside a room (Direção 1A, 2C): the rooms tab, the Arena tab and the
+   profile tab. The shared frame and card language live in MultiplayerLobbyFrame.css. */
+
+/* The lobby uses the full app width. The room view keeps the narrower multiplayer column. */
+.multiplayer-screen.is-lobby {
+  max-width: none;
+  padding: 0 0 96px;
+}
+
+/* ── rooms tab: the create form on the left, the side column on the right ── */
+
+/* The last row takes the extra height of the form, so the side cards stay together. */
+.mpl-rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-rows: auto auto auto auto auto auto auto 1fr;
+  grid-template-areas:
+    'weekend weekend'
+    'arena arena'
+    'create join'
+    'create board'
+    'create promo'
+    'create note'
+    'create insert'
+    'create .';
+  column-gap: 28px;
+  row-gap: 22px;
+  align-items: start;
+}
+
+.mpl-join { grid-area: join; }
+.mpl-create { grid-area: create; }
+.mpl-board { grid-area: board; }
+.mpl-promo { grid-area: promo; }
+.mpl-footnote { grid-area: note; }
+.mpl-rooms > .mpl-insert { grid-area: insert; }
+
+/* Active seats sit above the tab content, in both lobby tabs. */
+.mpl-frame > .mpl-panel > .mpl-saved { margin-bottom: 22px; }
+
+/* The insert after the main content: a band, clear of the buttons above it. */
+.multiplayer-screen > .mpl-insert-end { margin: 48px auto 0; }
+
+/* ── the create card ── */
+
+.mpl-create {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mpl-create-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 14px 26px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.mpl-create-head h2 {
+  margin: 0;
+  font: 400 30px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-create-as {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 13px/1.3 'Courier Prime', monospace;
+}
+
+.mpl-create-as strong { color: var(--ink); }
+
+/* A phone opens the form from this button (see the 640px rules). A wider screen never shows it,
+   and the wrapper of the form makes no box, so the card lays out as if it were not there. */
+.mpl-create .mpl-create-toggle { display: none; }
+.mpl-create-form { display: contents; }
+
+.mpl-create-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px 26px;
+}
+
+.mpl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* the nickname editor, opened from the head of the create card */
+.mpl-nick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--mpl-rule);
+}
+
+.mpl-nick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mpl-nick-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 18px/1 'Courier Prime', monospace;
+}
+
+.mpl-nick-row input:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.mpl-nick-action {
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.mpl-nick-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--mpl-rule);
+  color: var(--ink-soft);
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mpl-nick-status.is-available {
+  border-color: var(--green);
+  color: var(--mpl-live);
+}
+
+.mpl-nick-status.is-refused {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.mpl-nick-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 01 · who joins */
+.mpl-vis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 3px solid var(--ink);
+}
+
+.mpl-vis-option,
+.mpl-mode-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mpl-vis-option {
+  min-height: 44px;
+  padding: 12px 16px;
+}
+
+.mpl-vis-option b {
+  font: 400 22px/1.05 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-vis-option .mpl-option-note { font-size: 14px; }
+
+.mpl-vis-option.active,
+.mpl-mode-option.active,
+.mpl-comp.active,
+.mpl-chip.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mpl-vis-option:not(.active):hover,
+.mpl-mode-option:not(.active):hover { background: rgba(var(--ink-rgb), 0.07); }
+
+/* 02 · competition. A card needs 160px for its longest name; the grid takes as many columns as fit. */
+.mpl-comps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.mpl-comp {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  min-height: 74px;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mpl-comp:not(.active):hover { background: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+
+/* The name never breaks inside a word: it is at least as wide as its longest word, and a mark (the
+   member star, the Patrono badge) that does not fit beside that word goes to the line below. A
+   hyphen is a place where a line may break, so each word is kept on one line (.mpl-comp-word):
+   without it the longest "word" of SUL-AMERICANA would be AMERICANA, and the name would break at
+   the hyphen beside its badge. */
+.mpl-comp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.mpl-comp-name {
+  flex: 1 1 0;
+  min-width: min-content;
+  font: 400 19px/1.05 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.mpl-comp-word { white-space: nowrap; }
+
+.mpl-comp-seats {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* The member star. It keeps its yellow fill on a dark (selected) card too. */
+.mpl-star {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid var(--ink);
+  background: var(--yellow);
+  color: var(--mpl-on-yellow);
+  font: 700 10px/1.3 'Courier Prime', monospace;
+}
+
+/* The Patrono badge of a competition only a Patrono hosts (the six new leagues, the Copa Sudamericana). */
+.mpl-comp-patron { flex: none; line-height: 1; }
+.mpl-comp-patron .member-badge { margin-left: 0; }
+
+.mpl-variant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mpl-variant-label,
+.mpl-option-label {
+  margin: 0 4px 0 0;
+  color: var(--ink-soft);
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: 700 14px/1.2 'Courier Prime', monospace;
+  cursor: pointer;
+}
+
+.mpl-chip:not(.active):hover { background: rgba(var(--ink-rgb), 0.07); }
+
+.mpl-comp-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* 03 · mode and 04 · seats */
+.mpl-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mpl-mode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+}
+
+.mpl-mode-option {
+  min-height: 58px;
+  padding: 10px 12px;
+}
+
+.mpl-mode-option b { font-size: 16px; }
+
+.mpl-mode-option .mpl-option-note {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.mpl-mode-option.active .mpl-option-note {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* The star mode switch below the Classic/Encyclopedia pair. The whole row is the switch. */
+.mpl-stars {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mpl-stars-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mpl-stars b { font-size: 16px; }
+
+.mpl-stars .mpl-option-note {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.mpl-stars-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.mpl-stars-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.15s ease;
+}
+
+.mpl-stars.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mpl-stars.active .mpl-option-note {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.mpl-stars.active .mpl-stars-switch::after { transform: translateX(16px); }
+.mpl-stars:not(.active):hover { background: rgba(var(--ink-rgb), 0.07); }
+
+.mpl-seats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  text-align: center;
+}
+
+.mpl-seats b { font: 400 22px/1 'Anton', sans-serif; }
+
+.mpl-seats span {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+/* more options */
+.mpl-more {
+  padding-top: 12px;
+  border-top: 2px dashed var(--mpl-rule);
+}
+
+.mpl-more-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mpl-more-toggle:hover .mpl-step { text-decoration: underline; }
+
+.mpl-more-summary {
+  color: var(--ink-soft);
+  font: 13px/1.3 'Courier Prime', monospace;
+}
+
+.mpl-more-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.mpl-option {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mpl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mpl-explainer .daily-ranking-help {
+  margin-left: 0;
+  font-size: 12px;
+}
+
+.mpl-explainer .daily-ranking-help p { font-size: 13px; }
+
+/* the call to action at the foot of the form */
+.mpl-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 26px;
+  border-top: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.mpl-create.is-locked .mpl-cta { background: var(--mpl-lock); }
+
+/* A room asked from mp-api that may exist, or a create that sent nothing (src/mpRoomCreateFlow.ts):
+   AppKit's error card, on a line of its own at the top of the bar. */
+.mpl-cta.has-notice { flex-wrap: wrap; }
+.mpl-create-notice { flex: 1 1 100%; }
+
+.mpl-cta-note {
+  max-width: 440px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* The phone version of a lock reason that is too long for the create bar of a phone. */
+.mpl-cta-reason-short { display: none; }
+
+.mpl-create-cta {
+  flex: none;
+  padding: 14px 28px;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+/* ── side column ── */
+
+.mpl-join {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--mpl-pitch);
+  color: var(--mpl-on-pitch);
+}
+
+.mpl-join-title {
+  margin: 0;
+  font: 400 26px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-join-code { border-color: var(--mpl-on-pitch); }
+
+.mpl-join-code input {
+  font-size: 24px;
+  letter-spacing: 0.2em;
+}
+
+.mpl-join-submit {
+  background: var(--yellow);
+  color: var(--mpl-on-yellow);
+}
+
+.mpl-join-note {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.mpl-join-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mpl-join-offer .mpl-btn {
+  font-size: 16px;
+  padding: 8px 14px;
+}
+
+.mpl-board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+}
+
+.mpl-board-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.mpl-board-head h2 {
+  margin: 0 auto 0 0;
+  font: 400 22px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-board-live {
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mpl-board-refresh {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 700 20px/1 'Courier Prime', monospace;
+  cursor: pointer;
+}
+
+.mpl-board-refresh:hover:not(:disabled) { background: rgba(var(--ink-rgb), 0.07); }
+.mpl-board-refresh:disabled { opacity: 0.45; cursor: progress; }
+
+.mpl-board-sub {
+  margin: 0;
+  padding: 12px 16px 4px;
+  color: var(--ink-soft);
+  font: 700 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-board-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpl-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--mpl-rule);
+}
+
+.mpl-room.member-host-public { background: color-mix(in srgb, var(--yellow) 12%, var(--paper-card)); }
+
+.mpl-room-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mpl-room-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.mpl-room-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-width: 0;
+  color: var(--ink-soft);
+  font: 12px/1.4 'Courier Prime', monospace;
+}
+
+.mpl-room-host {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mpl-room-meta .team-name-label { max-width: 100%; }
+.mpl-room-meta .member-room-star { margin-right: 3px; color: var(--ink); }
+
+/* The member badge of a room takes the yellow star style of the redesign. */
+.mpl-room .member-room-badge {
+  border-width: 1px;
+  background: var(--yellow);
+  color: var(--mpl-on-yellow);
+}
+
+.mpl-room .member-room-badge::before { content: '★ '; }
+
+.mpl-room-timer {
+  color: var(--ink-soft);
+  font: italic 11px/1.3 'Courier Prime', monospace;
+}
+
+.mpl-room-mode {
+  color: var(--ink-soft);
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  text-transform: uppercase;
+}
+
+.mpl-room-action { min-width: 72px; }
+
+.mpl-board-empty {
+  margin: 0;
+  padding: 6px 16px 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.mpl-board-empty strong { color: var(--ink); }
+
+.mpl-board-more {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+:root[data-theme='dark'] .mpl-board-more { color: var(--green-dark); }
+
+.mpl-promo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 3px solid var(--ink);
+  background: var(--mpl-promo);
+  color: var(--ink);
+}
+
+.mpl-promo-kicker {
+  margin: 0;
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-promo h2 {
+  margin: 0;
+  font: 400 24px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-promo p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mpl-promo .mpl-link {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+/* the community note under the leagues card */
+.mpl-footnote {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--ink-soft);
+  font: 12px/1.5 'Courier Prime', monospace;
+  overflow-wrap: anywhere;
+}
+
+.mpl-footnote-kicker {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mpl-footnote a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .mpl-footnote a { color: var(--green-dark); }
+
+/* ── active seats ── */
+
+.mpl-saved {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 22px;
+}
+
+.mpl-saved-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mpl-saved-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mpl-saved h2 {
+  margin: 0;
+  font: 400 28px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-saved-note {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mpl-saved-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpl-saved-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--mpl-rule);
+}
+
+.mpl-saved-room {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mpl-saved-room strong {
+  font: 700 18px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.12em;
+}
+
+.mpl-saved-room span {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.mpl-saved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mpl-saved-actions .mpl-btn:not(.is-flat) {
+  padding: 10px 16px;
+  font-size: 16px;
+}
+
+/* Only a phone folds the card and shortens the button (see the 640px rules). */
+.mpl-saved-toggle,
+.mpl-saved-back-short { display: none; }
+
+/* ── Arena tab ── */
+
+.mpl-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mpl-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.mpl-arena-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 26px;
+}
+
+.mpl-arena-title {
+  margin: 0;
+  font: 400 56px/0.95 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-arena-copy > p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.mpl-arena-copy > p.mpl-arena-small {
+  color: var(--ink-soft);
+  font: 12px/1.45 'Courier Prime', monospace;
+}
+
+.mpl-arena-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mpl-arena-specs span {
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mpl-arena-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+  border-left: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.mpl-arena-attempts {
+  margin: 0;
+  font: 400 30px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-arena-best,
+.mpl-arena-forming {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mpl-arena-window {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 700 13px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mpl-arena-window.is-open { color: var(--mpl-live); }
+
+.mpl-arena-cta {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* the season card of the Arena tab */
+.mpl-season {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 20px 26px;
+}
+
+.mpl-season-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mpl-season h2 {
+  margin: 0;
+  font: 400 30px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-season .mpl-kicker {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.mpl-series-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.mpl-series-ladder-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: 2px solid transparent;
+}
+
+.mpl-series-ladder-step.is-own {
+  border-color: var(--ink);
+  background: rgba(var(--ink-rgb), 0.06);
+}
+
+.mpl-series-ladder-step small {
+  font: 700 11px/1 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mpl-series-rule {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* "Jogar agora": the single queue, the first thing under the lobby title on every tab and width. */
+.mpl-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin: 0 0 22px;
+  padding: 20px 24px;
+  border: 3px solid var(--ink);
+  background: var(--mpl-pitch);
+  color: var(--mpl-on-pitch);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.mpl-quick-copy {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.mpl-quick .mpl-kicker { color: var(--yellow); }
+
+.mpl-quick-title {
+  margin: 4px 0 6px;
+  font: 400 44px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mpl-quick-lede {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.mpl-quick-action {
+  display: flex;
+  flex: 0 1 300px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mpl-quick-status,
+.mpl-quick-patron {
+  margin: 0;
+  font: 700 14px/1.3 'Courier Prime', monospace;
+}
+
+.mpl-quick-patron { font-weight: 400; }
+
+.mpl-quick-cta {
+  min-height: 56px;
+  font-size: 26px;
+}
+
+/* The série of the player, under the lobby title on every tab. */
+.mpl-series-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mpl-series-strip .mp-series-status { flex: 1 1 240px; }
+.mpl-series-strip-link { flex: 0 0 auto; }
+/* Only a phone folds the lines under the série (see the 640px rules). */
+.mpl-series-strip-toggle { display: none; }
+
+.mpl-season-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mpl-season-links .mpl-btn {
+  padding: 10px 16px;
+  font-size: 16px;
+}
+
+/* ── narrow screens: one column, the code box first ── */
+
+@media (max-width: 900px) {
+  .mpl-rooms {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .mpl-arena { grid-template-columns: minmax(0, 1fr); }
+
+  .mpl-arena-action {
+    border-top: 3px solid var(--ink);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The shared mobile rule "overflow-x: hidden" on .app makes .app a scroll container, and a scroll
+     container stops "position: sticky". "clip" cuts the same overflow without a scroll container.
+     A browser without "clip" keeps "hidden", and the call to action then stays at the end of the form. */
+  .app:has(.multiplayer-screen.is-lobby) {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* No button floats over the phone lobby (the chat sits in the bar), so the end of the page
+     reserves no room for one. */
+  .multiplayer-screen.is-lobby { padding: 0 4px 32px; }
+
+  /* The bar stays at the top of the screen while the lobby scrolls, so the back button and the
+     chat stay in reach. It carries the rule that the tabs draw on top of themselves elsewhere, and
+     stacks the room count under the name of the screen, so the name, the count and the chat
+     button fit a 360px phone in every language. */
+  .multiplayer-screen.is-lobby .mpl-bar {
+    position: sticky;
+    top: var(--safe-top);
+    z-index: 35;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+    min-height: 59px;
+    padding-bottom: 4px;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  /* The frame makes no box on a phone, so the bar sticks until the end of the lobby screen (the
+     insert under the tab included), not only until the end of the tab. With the frame as its box,
+     the bar left the screen before the end of the page where the site footer is almost a screen
+     tall: a 320 x 568 phone, or a phone on its side. */
+  .multiplayer-screen.is-lobby > .mpl-frame { display: contents; }
+
+  .multiplayer-screen.is-lobby .mpl-tabs {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  /* The paper of the page behind the bar, from edge to edge of the screen (the app cuts what
+     passes its sides) and up to the top of the screen inside the store app. What scrolls under
+     the bar is out of sight, so the chat button covers nothing. */
+  .multiplayer-screen.is-lobby .mpl-bar::before {
+    content: '';
+    position: absolute;
+    inset: calc(0px - var(--safe-top)) -50vw 0;
+    z-index: -1;
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(var(--ink-rgb), 0.055) 1px, transparent 1px);
+    background-size: 7px 7px;
+  }
+
+  .multiplayer-screen.is-lobby .mpl-back { grid-row: 1 / span 2; }
+  .multiplayer-screen.is-lobby .mpl-crumbs { grid-column: 2; }
+
+  /* The closed chat leaves its floating corner, where it covered the buttons that scrolled under
+     it, and closes the bar. The open panel keeps the place it has in a room. */
+  .mpl-bar > .multiplayer-chat:not(.is-open) {
+    position: static;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  /* The chat sits in the bar but is no part of its line of text: the panel keeps the type of the
+     page, not the capitals of the bar. */
+  .mpl-bar > .multiplayer-chat {
+    font: 400 16px/normal 'Archivo Narrow', system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .mpl-bar > .multiplayer-chat:not(.is-open) .chat-fab {
+    display: block;
+    min-width: 76px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border-width: 3px;
+    box-shadow: none;
+    font-size: 18px;
+  }
+
+  .mpl-bar > .multiplayer-chat:not(.is-open) .chat-unread-dot {
+    top: -4px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+    box-shadow: none;
+  }
+
+  /* A tab, a button or a field that takes the focus scrolls clear of the bar, in the tab and in
+     the insert after it. */
+  .multiplayer-screen.is-lobby :is(a, button, input, select, summary, .mpl-saved) {
+    scroll-margin-top: calc(72px + var(--safe-top));
+  }
+
+  /* The longest name of the screen ("Multijugador", 148px at 26px) reaches the chat button on a
+     320px phone inside the app, where the page margins are wider. */
+  @media (max-width: 350px) {
+    .multiplayer-screen.is-lobby .mpl-crumbs { font-size: 22px; }
+  }
+
+  .multiplayer-screen.is-lobby .mpl-bar-note {
+    grid-column: 2;
+    margin-left: 0;
+  }
+
+  /* A text link of the lobby is a 44px touch target on a phone. Its line grows with it, so two
+     targets never share the same pixels. */
+  .multiplayer-screen.is-lobby .mpl-inline-link,
+  .multiplayer-screen.is-lobby .mpl-footnote a {
+    display: inline-block;
+    min-width: 44px;
+    padding-block: 14px;
+    text-align: center;
+  }
+
+  .multiplayer-screen.is-lobby .mpl-explainer .daily-ranking-help summary { padding-block: 14px; }
+
+  /* The bar above the tabs names the screen on a phone, like the mobile design. */
+  .mpl-lobby-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .mpl-rooms,
+  .mpl-stack { margin-top: 16px; }
+
+  .mpl-rooms { gap: 16px; }
+
+  /* The série of the player in two rows: the série and the place, then the two links. The lines
+     that tell what happens at the season end open from "Detalhes". */
+  .mpl-series-strip {
+    gap: 0 12px;
+    margin: 0;
+    padding: 8px 12px 0;
+  }
+
+  .mpl-series-strip .mp-series-status {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .mpl-series-strip .mp-series-status-name {
+    padding: 3px 7px;
+    font-size: 18px;
+  }
+
+  .mpl-series-strip .mp-series-status-place { font-size: 14px; }
+  .mpl-series-strip .mp-series-status-place strong { font-size: 16px; }
+
+  .mpl-series-strip .mp-series-status-line,
+  .mpl-series-strip .mp-series-status-movement { flex: 1 1 100%; }
+
+  .mpl-series-strip:not(.is-open) .mp-series-status-line,
+  .mpl-series-strip:not(.is-open) .mp-series-status-movement { display: none; }
+
+  .mpl-series-strip-toggle { display: inline-block; }
+  .mpl-series-strip-link { margin-left: auto; }
+
+  /* The Arena notice in one block: the hour and the button side by side, the rule under them. */
+  .mpl-rooms > .mpl-arena-notice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'kicker button'
+      'title button'
+      'rule rule';
+    align-items: center;
+    gap: 2px 12px;
+    padding: 12px 14px;
+  }
+
+  .mpl-rooms > .mpl-arena-notice > div { display: contents; }
+  .mpl-rooms > .mpl-arena-notice .mpl-kicker { grid-area: kicker; }
+
+  .mpl-rooms > .mpl-arena-notice h2 {
+    grid-area: title;
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .mpl-rooms > .mpl-arena-notice p:not(.mpl-kicker) {
+    grid-area: rule;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .mpl-rooms > .mpl-arena-notice .mpl-btn {
+    grid-area: button;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .mpl-frame > .mpl-panel > .mpl-saved {
+    margin: 16px 0 0;
+  }
+
+  .multiplayer-screen > .mpl-insert-end { margin-top: 32px; }
+
+  .mpl-join {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .mpl-join-title {
+    font: 700 12px/1.2 'Courier Prime', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .mpl-join-code input {
+    font-size: 18px;
+    letter-spacing: 0.12em;
+  }
+
+  .mpl-join-note { display: none; }
+
+  /* Create a room is the first thing on the tab. Closed, the card is one button; the button
+     opens the form under it and closes it again from the head of the card. */
+  .mpl-create .mpl-create-toggle { display: inline-flex; }
+
+  .mpl-create:not(.is-open) {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* 4px on the right and below: the room of the button's shadow. */
+  .mpl-create:not(.is-open) .mpl-create-head {
+    padding: 0 4px 4px 0;
+    border: 0;
+  }
+
+  .mpl-create:not(.is-open) .mpl-create-head h2,
+  .mpl-create:not(.is-open) .mpl-create-as,
+  .mpl-create:not(.is-open) .mpl-create-form { display: none; }
+
+  .mpl-create:not(.is-open) .mpl-create-toggle {
+    width: 100%;
+    min-height: 56px;
+    font-size: 24px;
+  }
+
+  .mpl-create-head { padding: 8px 12px 8px 16px; }
+  .mpl-create-head h2 { font-size: 24px; }
+
+  /* The nickname line takes its own row, and its link sits on the line as one piece. */
+  .mpl-create-as {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.6ch;
+  }
+
+  .mpl-create-body {
+    gap: 18px;
+    padding: 16px;
+  }
+
+  .mpl-vis-option {
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 8px;
+    text-align: center;
+  }
+
+  .mpl-vis-option b { font-size: 18px; }
+  .mpl-vis-option .mpl-option-note { display: none; }
+
+  .mpl-comps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mpl-comp {
+    flex-direction: row;
+    align-items: center;
+    min-height: 48px;
+    padding: 4px 10px;
+  }
+
+  .mpl-comp-top {
+    flex: 1;
+    align-items: center;
+  }
+
+  .mpl-comp-name { font-size: 16px; }
+  .mpl-comp-seats { display: none; }
+
+  .mpl-pair {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mpl-mode-option {
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  .mpl-mode-option b { font-size: 14px; }
+  .mpl-mode-option .mpl-option-note { display: none; }
+  .mpl-stars b { font-size: 14px; }
+  .mpl-stars .mpl-option-note { display: none; }
+
+  .mpl-seats { min-height: 48px; }
+  .mpl-seats span { font-size: 10px; }
+
+  /* The call to action stays on screen while the form is in view. It stops at the end of the
+     form, so it never sits next to the insert at the end of the page. */
+  .mpl-cta {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px 12px calc(12px + var(--safe-bottom));
+  }
+
+  .mpl-cta-note {
+    max-width: none;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .mpl-cta-reason { display: none; }
+  .mpl-cta-reason-short { display: inline; }
+
+  .mpl-create-cta {
+    min-height: 56px;
+    padding: 0 10px;
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .mpl-room {
+    min-height: 54px;
+    padding: 8px 12px;
+  }
+
+  .mpl-board-head { padding: 6px 8px 6px 12px; }
+  .mpl-board-sub { padding: 10px 12px 4px; }
+  .mpl-board-empty { padding: 6px 12px 12px; }
+
+  /* Active seats, compact: the title and two seats, each on one line with its two buttons, so
+     "Criar sala" and the code box under the card stay on the first screen of a 360 x 640 phone.
+     "Detalhes" opens the note, the seats after the second and "Limpar salvas". */
+  .mpl-saved {
+    gap: 0;
+    padding: 0 10px 2px;
+  }
+
+  .mpl-saved-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 12px;
+  }
+
+  /* The kicker, the title and the note take their places in the grid of the head. */
+  .mpl-saved-intro { display: contents; }
+
+  .mpl-saved-head .mpl-kicker {
+    grid-column: 1;
+    align-self: end;
+    font-size: 11px;
+  }
+
+  .mpl-saved h2 {
+    grid-column: 1;
+    align-self: start;
+    font-size: 22px;
+  }
+
+  /* One 16px line with 14px above and below: the 44px of the head. */
+  .mpl-saved-toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    line-height: 16px;
+  }
+
+  .mpl-saved-note {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+
+  .mpl-saved-clear {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 44px;
+    margin-bottom: 10px;
+  }
+
+  .mpl-saved:not(.is-open) .mpl-saved-note,
+  .mpl-saved:not(.is-open) .mpl-saved-clear,
+  .mpl-saved:not(.is-open) .mpl-saved-row:nth-child(n + 3) { display: none; }
+
+  .mpl-saved-row {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 1px 0;
+  }
+
+  .mpl-saved-room {
+    flex: 1 1 auto;
+    gap: 0;
+  }
+
+  .mpl-saved-room strong {
+    font-size: 16px;
+    line-height: 1.1;
+  }
+
+  .mpl-saved-room span {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .mpl-saved-actions {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mpl-saved-actions .mpl-btn:not(.is-flat) {
+    padding: 0 8px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* The full label stays for a screen reader; the screen shows the short one. */
+  .mpl-saved-back-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .mpl-saved-back-short { display: inline; }
+
+  /* The two buttons leave too little of the line on the narrowest phones: there the code keeps
+     the line of the buttons and the rest of the room goes under them. */
+  @media (max-width: 350px) {
+    .mpl-saved-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 8px;
+      padding-bottom: 4px;
+    }
+
+    .mpl-saved-room { display: contents; }
+    .mpl-saved-room strong { grid-area: 1 / 1; }
+    .mpl-saved-room span { grid-area: 2 / 1 / 3 / 3; }
+    .mpl-saved-actions { grid-area: 1 / 2; }
+  }
+
+  /* "Abandonar" is a text link beside the green button: both fit the line of the seat. */
+  .mpl-saved-actions .mpl-btn.is-flat {
+    padding: 0 2px;
+    border: 0;
+    color: var(--ink-soft);
+    font: 700 13px/1 'Archivo Narrow', sans-serif;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-transform: none;
+  }
+
+  .mpl-arena-copy { padding: 16px; }
+  .mpl-arena-title { font-size: 40px; }
+  .mpl-arena-action { padding: 16px; }
+
+  .mpl-season { padding: 16px; }
+  .mpl-season h2 { font-size: 24px; }
+  .mpl-season-links { width: 100%; }
+  .mpl-season-links .mpl-btn { flex: 1 1 140px; }
+}
+
+.mpl-arena-notice { grid-area: arena; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 22px; border: 3px solid var(--ink); background: var(--yellow); color: #221c13; }
+.mpl-arena-notice h2 { margin: 5px 0; font: 400 28px/1.2 'Anton', sans-serif; text-transform: uppercase; }
+.mpl-arena-notice p { margin: 0; }
+.mpl-arena-notice .mpl-btn { flex-shrink: 0; background: #221c13; color: #faf3e3; }
+.mpl-series-ladder-step.is-own { background: var(--series-fill); color: #221c13; }
+@media (max-width: 640px) { .mpl-arena-notice { flex-direction: column; align-items: stretch; padding: 16px; gap: 12px; } }
+
+@media (max-width: 640px) {
+  .mpl-quick {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 16px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .mpl-quick-copy,
+  .mpl-quick-action { flex: none; }
+  .mpl-quick-title { font-size: 36px; }
+  .mpl-quick-lede { font-size: 14px; }
+}
+
+/* The formation on the face of Salas (app shell and the desktop rail). */
+.multi-formation { margin-top: 22px; }

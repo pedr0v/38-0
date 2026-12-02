@@ -1,0 +1,318 @@
+{
+  "id": "2004-athletico-pr-vice",
+  "year": 2004,
+  "club": "Athletico Paranaense",
+  "shortName": "CAP",
+  "title": {
+    "pt": "Vice do Brasileirão 2004",
+    "en": "Brasileirão 2004 runners-up",
+    "es": "Subcampeón del Brasileirão 2004"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#CE181E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Furacão de Levir Culpi emplacou 18 jogos de invencibilidade e viu Washington, de volta após cirurgia no coração, bater o recorde com 34 gols, mas o título ficou com o Santos por 3 pontos.",
+    "en": "Levir Culpi's Furacão put together an 18-game unbeaten run and saw Washington, back after heart surgery, break the record with 34 goals, but the title went to Santos by 3 points.",
+    "es": "El Furacão de Levir Culpi encadenó 18 partidos invicto y vio a Washington, de regreso tras una cirugía de corazón, batir el récord con 34 goles, pero el título quedó con Santos por 3 puntos."
+  },
+  "players": [
+    {
+      "name": "Diego",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goleiro seguro da campanha quase perfeita do Furacão"
+      }
+    },
+    {
+      "name": "Tiago Cardoso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Jovem reserva que depois viraria ídolo no Santa Cruz"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão e ala incansável da Arena da Baixada"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reforço defensivo da reformulação que deu certo"
+      }
+    },
+    {
+      "name": "Rogério Corrêa",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Remanescente do título de 2001 firme no vice de 2004"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro da campanha de 25 vitórias do Furacão"
+      }
+    },
+    {
+      "name": "Marcão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experiência e liderança na defesa vice-campeã"
+      }
+    },
+    {
+      "name": "Fabiano",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ala-esquerdo campeão de 2001 ainda decisivo em 2004"
+      }
+    },
+    {
+      "name": "Ronildo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção experiente da faixa esquerda do Furacão"
+      }
+    },
+    {
+      "name": "Alan Bahia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Primeiro volante que dava liberdade a Jadson e Fernandinho"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcação de confiança no meio-campo de Levir Culpi"
+      }
+    },
+    {
+      "name": "William Fabro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Peça de rodízio na campanha da invencibilidade"
+      }
+    },
+    {
+      "name": "Jadson",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bola parada mágica aos 20 anos, vendido ao Shakhtar na sequência"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Garoto de 19 anos que dali saiu para conquistar a Europa com o Manchester City"
+      }
+    },
+    {
+      "name": "Adriano Gabiru",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Driblador do rodízio, futuro herói de Mundial pelo Inter"
+      }
+    },
+    {
+      "name": "Washington",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Coração Valente: voltou de cirurgia cardíaca e cravou o recorde de 34 gols"
+      }
+    },
+    {
+      "name": "Dênis Marques",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Parceiro de ataque de Washington na campanha dos 93 gols"
+      }
+    },
+    {
+      "name": "Dagoberto",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Velocidade e desequilíbrio antes da ida ao São Paulo"
+      }
+    },
+    {
+      "name": "Ilan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Campeão de 2001 no rodízio do ataque recordista"
+      }
+    }
+  ]
+}

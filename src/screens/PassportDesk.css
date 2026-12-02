@@ -1,0 +1,173 @@
+/* The Passaporte tab beside the side rail of a desktop (PassportApp.tsx `desk`; desktop rework, D3):
+   the season card in two columns, the pages of the competitions in a grid of four cards (three below
+   a 1100px window, where the column beside the rail is 896px), and the ranking and the season reward
+   in the column at the right. Every rule hangs on `.app.app-shell-rail`, or on `html.app-shell-rail`
+   for the drawer of a page, which is portaled outside `.app`: with `desktop_shell` off, and in the
+   shell of a phone, none matches. */
+
+.app.app-shell-rail .pass-desk-main,
+.app.app-shell-rail .pass-desk-aside { min-width: 0; }
+
+/* ───────────── the season card ───────────── */
+
+/* The série, its place and the next step at the left; the miles (or the stamps) at the right. */
+.app.app-shell-rail .pass-card.is-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+  gap: 0;
+  margin: 0 4px 0 0;
+  padding: 18px 20px;
+}
+
+.app.app-shell-rail .pass-card-lead {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-right: 24px;
+}
+
+.app.app-shell-rail .pass-card-lead .pass-card-main {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.app.app-shell-rail .pass-card.is-desk .pass-card-headline { font-size: 40px; }
+
+/* The step closes the left column, level with the last line of the right one. */
+.app.app-shell-rail .pass-card-lead .pass-card-step {
+  margin-top: auto;
+  cursor: pointer;
+}
+
+.app.app-shell-rail .pass-card-lead > :nth-last-child(2) { margin-bottom: 14px; }
+
+.app.app-shell-rail .pass-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  border-left: 1px dashed var(--pass-card-rule);
+  padding-left: 24px;
+}
+
+.app.app-shell-rail .pass-card-body:empty { display: none; }
+
+.app.app-shell-rail .pass-card.is-desk .pass-card-miles {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.app.app-shell-rail .pass-card.is-desk .pass-card-bar { margin-top: 6px; }
+
+.app.app-shell-rail .pass-card-step:hover { background: rgba(240, 179, 19, 0.12); }
+
+.app.app-shell-rail .pass-card-info { cursor: pointer; }
+
+/* The visitor's card: one call, as wide as it reads. */
+.app.app-shell-rail .pass-desk .pass-card.is-guest {
+  margin-bottom: 0;
+  padding: 18px 20px 14px;
+}
+
+.app.app-shell-rail .pass-desk .pass-card.is-guest .pass-card-signin {
+  width: auto;
+  min-width: 260px;
+}
+
+.app.app-shell-rail .pass-desk .pass-card.is-guest .pass-card-line { margin-top: 8px; }
+
+/* "Como funciona" under the button, at its left edge. */
+.app.app-shell-rail .pass-desk .pass-card.is-guest .pass-card-info {
+  display: inline-flex;
+  width: auto;
+  margin-left: 2px;
+}
+
+/* The place of the card while it loads: as tall as the card of either season (the série, its place,
+   the zone line and a step of two lines), measured in a browser. */
+.app.app-shell-rail .pass-desk .pass-card-sk.app-sk {
+  height: 228px;
+  margin-bottom: 0;
+}
+
+/* ───────────── Carimbos ───────────── */
+
+.app.app-shell-rail .pass-desk-stamps { margin-top: 26px; }
+
+.app.app-shell-rail .pass-desk-note {
+  color: var(--app-muted);
+  font: 400 11px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.app.app-shell-rail .pass-desk .pass-stamps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.app.app-shell-rail .pass-desk .pass-stamp-open { transition: transform 80ms, box-shadow 80ms; }
+
+.app.app-shell-rail .pass-desk .pass-stamp-open:hover {
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+:root[data-theme='dark'] .app.app-shell-rail .pass-desk .pass-stamp-open:hover { box-shadow: 3px 3px 0 #000; }
+
+.app.app-shell-rail .pass-desk .pass-stamp-open:active {
+  box-shadow: none;
+  transform: translate(1px, 1px);
+}
+
+.app.app-shell-rail .pass-desk .pass-how { margin-top: 18px; }
+
+/* ───────────── the column at the right ───────────── */
+
+/* The season reward, stacked as on a phone: the column is 340px. */
+.app.app-shell-rail .pass-desk-aside .passport-prize {
+  display: block;
+  margin-top: 18px;
+}
+
+.app.app-shell-rail .pass-desk-aside .passport-prize-frame.player-actions-profile-frame.has-equipped-frame {
+  float: left;
+  width: 64px;
+  height: 48px;
+  margin: 12px 14px 4px 12px;
+  border-width: 5px;
+}
+
+.app.app-shell-rail .pass-desk-aside .passport-prize-title { font-size: 20px; }
+
+.app.app-shell-rail .pass-desk-aside .passport-unlock {
+  display: block;
+  width: 100%;
+  clear: both;
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+/* ───────────── the drawer of a page ───────────── */
+
+/* The drawer is as tall as the window: the detail stays at its top, as in the sheet of a phone. */
+html.app-shell-rail .overlay-sheet--drawer .overlay-sheet-panel.passport-stamp-sheet .overlay-sheet-scroll { align-content: start; }
+
+/* A page that may show the anchor ad: the last line of the drawer can scroll above its strip. */
+html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--drawer .overlay-sheet-panel.passport-stamp-sheet .overlay-sheet-scroll {
+  padding-bottom: calc(var(--shell-anchor-zone) + 20px);
+}
+
+/* Below 1100px the column beside the rail is 896px wide, and the left column 536px. */
+@media (max-width: 1099px) {
+  .app.app-shell-rail .pass-desk .pass-stamps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app.app-shell-rail .pass-card.is-desk .pass-card-headline { font-size: 34px; }
+  .app.app-shell-rail .pass-desk .pass-card-sk.app-sk { height: 222px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app.app-shell-rail .pass-desk .pass-stamp-open { transition: none; }
+}

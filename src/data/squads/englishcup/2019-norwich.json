@@ -1,0 +1,238 @@
+{
+  "id": "2019-norwich",
+  "year": 2019,
+  "club": "Norwich City",
+  "shortName": "NOR",
+  "title": {
+    "pt": "Championship 2019",
+    "en": "Championship 2019",
+    "es": "Championship 2019"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#00A650",
+    "secondary": "#FFF200"
+  },
+  "curiosity": {
+    "pt": "O jovem e ofensivo Norwich de Daniel Farke venceu a Championship 2018-19 jogando um estilo de passes ousado com um orçamento modesto.",
+    "en": "Daniel Farke's young, attacking Norwich side won the 2018-19 Championship playing a bold passing style on a modest budget.",
+    "es": "El joven y ofensivo Norwich de Daniel Farke ganó la Championship 2018-19 jugando un estilo de pases audaz con un presupuesto modesto."
+  },
+  "players": [
+    {
+      "name": "Tim Krul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Dutch keeper who rebuilt his career at Carrow Road"
+      }
+    },
+    {
+      "name": "Max Aarons",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "breakthrough right-back named EFL Young Player of the Season"
+      }
+    },
+    {
+      "name": "Ben Godfrey",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic young centre-back who later joined Everton"
+      }
+    },
+    {
+      "name": "Christoph Zimmermann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German centre-back signed from non-league"
+      }
+    },
+    {
+      "name": "Jamal Lewis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking Northern Ireland international left-back"
+      }
+    },
+    {
+      "name": "Alexander Tettey",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced midfield anchor"
+      }
+    },
+    {
+      "name": "Tom Trybull",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy German midfielder in the deeper role"
+      }
+    },
+    {
+      "name": "Emiliano Buendia",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine playmaker and the division's most creative force"
+      }
+    },
+    {
+      "name": "Marco Stiepermann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile attacking midfielder who chipped in with goals"
+      }
+    },
+    {
+      "name": "Onel Hernandez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "explosive Cuban-born winger"
+      }
+    },
+    {
+      "name": "Teemu Pukki",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Finnish striker who fired 29 goals to win the Golden Boot"
+      }
+    },
+    {
+      "name": "Mario Vrancic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bosnian midfielder with a knack for big free-kicks"
+      }
+    },
+    {
+      "name": "Moritz Leitner",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German midfielder who controlled tempo"
+      }
+    },
+    {
+      "name": "Michael McGovern",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Northern Ireland backup keeper"
+      }
+    }
+  ]
+}

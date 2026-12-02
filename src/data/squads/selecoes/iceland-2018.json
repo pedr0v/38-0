@@ -1,0 +1,184 @@
+{
+  "id": "iceland-2018",
+  "year": 2018,
+  "club": "Iceland",
+  "shortName": "ISL",
+  "title": {
+    "pt": "Fase de Grupos 2018",
+    "en": "Group Stage 2018",
+    "es": "Fase de Grupos 2018"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#003897",
+    "secondary": "#D72828"
+  },
+  "curiosity": {
+    "pt": "A menor nação a alcançar uma Copa do Mundo — um país de pouco mais de 330.000 habitantes — segurou um empate de 1-1 com a Argentina de Messi em sua estreia no torneio, com Hannes Halldorsson defendendo um pênalti de Messi diante do estrondoso Viking Clap.",
+    "en": "The smallest nation ever to reach a World Cup — a country of barely 330,000 people — held Messi's Argentina to a 1-1 draw on its tournament debut, with Hannes Halldorsson saving a Messi penalty in front of the thundering Viking Clap.",
+    "es": "La nación más pequeña en llegar a una Copa del Mundo — un país de apenas 330.000 habitantes — le arrancó un empate 1-1 a la Argentina de Messi en su debut en el torneo, con Hannes Halldorsson atajando un penalti de Messi ante el atronador Viking Clap."
+  },
+  "players": [
+    {
+      "name": "Gylfi Sigurdsson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Everton playmaker and the team's star, the creative hub behind every Iceland attack at its first ever World Cup."
+      }
+    },
+    {
+      "name": "Hannes Thor Halldorsson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "The part-time film director who saved Lionel Messi's penalty to preserve the famous 1-1 draw with Argentina."
+      }
+    },
+    {
+      "name": "Aron Gunnarsson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and midfield enforcer whose long throw-ins and leadership defined Iceland's debut campaign."
+      }
+    },
+    {
+      "name": "Birkir Bjarnason",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the historic equaliser against Argentina, Iceland's first ever World Cup goal."
+      }
+    },
+    {
+      "name": "Kari Arnason",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran centre-back and rock of the defence that frustrated Messi for ninety minutes."
+      }
+    },
+    {
+      "name": "Ragnar Sigurdsson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Central defensive partner to Arnason, throwing his body in front of everything Argentina sent in."
+      }
+    },
+    {
+      "name": "Johann Berg Gudmundsson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Burnley winger who whipped in the cross Bjarnason converted for the equaliser against Argentina."
+      }
+    },
+    {
+      "name": "Birkir Mar Saevarsson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Dependable right-back who started all three group matches in Russia."
+      }
+    },
+    {
+      "name": "Hordur Magnusson",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Bristol City defender who manned the left flank throughout Iceland's debut World Cup."
+      }
+    },
+    {
+      "name": "Emil Hallfredsson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced Serie A midfielder who shielded the back four against Argentina."
+      }
+    },
+    {
+      "name": "Alfred Finnbogason",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Lone striker who scored Iceland's equaliser against Argentina, his country's first goal at a World Cup."
+      }
+    },
+    {
+      "name": "Rúrik Gíslason",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wide attacker used off the bench; became an internet sensation during the run in Russia."
+      }
+    },
+    {
+      "name": "Jon Dadi Bodvarsson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Hard-working forward who led the line against Nigeria and Croatia in Russia."
+      }
+    },
+    {
+      "name": "Sverrir Ingi Ingason",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young centre-back providing cover for the resolute defensive partnership at the heart of the team."
+      }
+    }
+  ]
+}

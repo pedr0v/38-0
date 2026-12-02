@@ -1,0 +1,242 @@
+{
+  "id": "2017-plymouth-argyle",
+  "year": 2017,
+  "club": "Plymouth Argyle",
+  "shortName": "PLY",
+  "title": {
+    "pt": "League Two 2017 (vice)",
+    "en": "League Two 2017 (runners-up)",
+    "es": "League Two 2017 (subcampeón)"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003C2D",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Plymouth Argyle conquistou o acesso como vice-campeão da League Two em 2016-17 sob o comando de Derek Adams, um ano após perder a final dos play-offs.",
+    "en": "Plymouth Argyle won promotion as League Two runners-up in 2016-17 under Derek Adams, a year after losing the play-off final.",
+    "es": "El Plymouth Argyle consiguió el ascenso como subcampeón de la League Two en 2016-17 bajo el mando de Derek Adams, un año después de perder la final de los play-offs."
+  },
+  "players": [
+    {
+      "name": "Luke McCormick",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club captain and goalkeeper of the promotion side"
+      }
+    },
+    {
+      "name": "Gary Sawyer",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving local defender"
+      }
+    },
+    {
+      "name": "Sonny Bradley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dominant centre-back and aerial presence"
+      }
+    },
+    {
+      "name": "Yann Songo'o",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful defender who also covered midfield"
+      }
+    },
+    {
+      "name": "Oscar Threlkeld",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right-back getting forward"
+      }
+    },
+    {
+      "name": "David Fox",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deep-lying playmaker dictating from midfield"
+      }
+    },
+    {
+      "name": "Graham Carey",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "creative talisman and the team's standout player"
+      }
+    },
+    {
+      "name": "Antoni Sarcevic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "driving central midfielder and goal threat"
+      }
+    },
+    {
+      "name": "Jake Jervis",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey forward stretching defences"
+      }
+    },
+    {
+      "name": "Ryan Taylor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working target man"
+      }
+    },
+    {
+      "name": "Craig Tanner",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger providing width"
+      }
+    },
+    {
+      "name": "Nathan Blissett",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical striker used as an impact sub"
+      }
+    },
+    {
+      "name": "Gary Miller",
+      "pos": [
+        "LD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish right-back signed from Partick Thistle who was a regular in the promotion season"
+      }
+    },
+    {
+      "name": "Jordan Slew",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad forward adding attacking depth"
+      }
+    }
+  ]
+}

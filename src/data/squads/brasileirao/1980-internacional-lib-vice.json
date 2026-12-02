@@ -1,0 +1,253 @@
+{
+  "id": "1980-internacional-lib-vice",
+  "year": 1980,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice da Libertadores 1980",
+    "en": "Libertadores 1980 runners-up",
+    "es": "Subcampeón de la Libertadores 1980"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Foi a primeira final de Libertadores do Internacional, e a primeira em 18 anos sem um clube argentino. O time de Ênio Andrade terminou à frente do Vasco na fase de grupos e passou invicto por América de Cali e Vélez Sarsfield no triangular semifinal. Depois do 0 a 0 no Beira-Rio, Waldemar Victorino fez o 1 a 0 do Nacional no Centenário, na última partida de Falcão com a camisa colorada.",
+    "en": "It was Internacional's first Libertadores final, and the first in 18 years without an Argentine club. Ênio Andrade's side finished ahead of Vasco da Gama in the group stage and went unbeaten against América de Cali and Vélez Sarsfield in the semi-final group. After a 0-0 draw at the Beira-Rio, Waldemar Victorino scored Nacional's winner at the Centenario, in what was Falcão's last match for the club.",
+    "es": "Fue la primera final de Libertadores de Internacional, y la primera en 18 años sin un club argentino. El equipo de Ênio Andrade terminó por delante de Vasco da Gama en la fase de grupos y pasó invicto ante América de Cali y Vélez Sarsfield en el triangular semifinal. Tras el 0 a 0 en el Beira-Rio, Waldemar Victorino marcó el 1 a 0 de Nacional en el Centenario, en el último partido de Falcão con la camiseta colorada."
+  },
+  "players": [
+    {
+      "name": "Gasperin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goleiro titular nos dois jogos da final contra o Nacional"
+      }
+    },
+    {
+      "name": "Toninho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mauro Pastor",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão do Inter nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Cláudio Mineiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no time no jogo de volta, no Centenário"
+      }
+    },
+    {
+      "name": "André Luís",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular no 0 a 0 do Beira-Rio, o primeiro jogo da final"
+      }
+    },
+    {
+      "name": "Batista",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Depois da final foi emprestado ao Cruzeiro e acabou negociado com o Peñarol"
+      }
+    },
+    {
+      "name": "Beretta",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no lugar de Jair no jogo de volta da final"
+      }
+    },
+    {
+      "name": "Falcão",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "O jogo de volta da final, em Montevidéu, foi sua última partida pelo Internacional"
+      }
+    },
+    {
+      "name": "Mário Sérgio",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Chico Spina",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Adavílson",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no lugar de Chico Spina no primeiro jogo da final"
+      }
+    },
+    {
+      "name": "Tonho Gil",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Vestiu a camisa 9 no primeiro jogo da final, no Beira-Rio"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Vestiu a camisa 9 no jogo de volta da final, em Montevidéu"
+      }
+    }
+  ]
+}

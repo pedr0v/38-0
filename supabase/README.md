@@ -2,7 +2,8 @@
 
 SQL migrations live in `migrations/` and run in file-name order. `npm run db:verify` applies
 every migration to an empty PostgreSQL 17 and then runs the SQL tests in `tests/`
-(`smoke.sql` first). Rollout rules are in `AGENTS.md`.
+(`smoke.sql` first). A pull request never applies a migration to the official database: see
+"No credentials, no deploys" in `AGENTS.md`.
 
 ## Grants convention
 

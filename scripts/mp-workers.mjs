@@ -7,9 +7,10 @@
 //
 //   npm run mp:deploy -- --env <staging|production> [--only <mp-rooms|mp-api>]
 //     Deploys mp-rooms first and mp-api second, then reads /v1/probe of the deployed mp-api.
-//     AGENTS.md, "Deploy & rollout rules", decides who may run it and when. It refuses a dirty
-//     tree, and for production a HEAD that is not origin/main. It needs VITE_SUPABASE_URL (the
-//     variable of the front end build): mp-api verifies Supabase tokens against that project.
+//     A release step, made after the merge and never from a pull request or its CI (AGENTS.md,
+//     "No credentials, no deploys"). It refuses a dirty tree, and for production a HEAD that is
+//     not origin/main. It needs VITE_SUPABASE_URL (the variable of the front end build): mp-api
+//     verifies Supabase tokens against that project.
 //     A deploy of mp-rooms restarts every room: outside the Arena windows and with no live Weekend
 //     room only.
 //
@@ -27,8 +28,8 @@
 //     the R2 bucket of mp-rooms of that environment (REPLAY_POOLS, workers/mp-rooms/wrangler.jsonc),
 //     where RoomDO draws its drafts from (workers/README.md, "Replay pools"). The same files and
 //     paths as the Storage bucket of the Edge Functions: run it with every `replay-pools:upload`
-//     (decision 6 of the plan) and before the first room of an environment. A deploy artifact
-//     (AGENTS.md, "Deploy & rollout rules"): who may run it is who may run mp:deploy.
+//     (decision 6 of the plan) and before the first room of an environment. A deploy artifact:
+//     a release step like mp:deploy, under the same rule (AGENTS.md, "No credentials, no deploys").
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'

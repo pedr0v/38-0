@@ -5,7 +5,8 @@
 //
 // It moves files and nothing else: no git command, no network, no build. From the moment the files
 // are under src/data/squads/ they are inputs of ENGINE_FINGERPRINT, so the PR that runs this is a
-// coordinated rollout (see data-staging/README.md and AGENTS.md).
+// coordinated rollout: followUpSteps() below prints what it has to carry and what ships together
+// (see also data-staging/README.md).
 //
 // It refuses to move anything while scripts/stagedSquads.mjs reports a problem for the chunk.
 
@@ -110,7 +111,7 @@ export function followUpSteps({ chunk, newChunk, identityRefs = [] }) {
         '  add it to CHUNKS, loadSourceChunk() and chunksFor() in src/data/squads.ts, to the `League` union (and any new',
         '  `TitleType`) in src/data/types.ts, and to JSON_BACKED_POOLS in vite.squad-language-pools.ts.',
         'Add the competition itself (modes, src/data/poolStats.ts, tests/harness.ts POOLS) with its invariant in',
-        '  tests/engine.test.ts (AGENTS.md hard rule 2).',
+        '  tests/engine.test.ts (AGENTS.md, "Rules of the code", rule 1).',
       ]
     : [`"${chunk}" is already wired. Update the counts that name it (src/data/poolStats.ts and the tests that pin pool sizes).`]
   return [
@@ -120,14 +121,15 @@ export function followUpSteps({ chunk, newChunk, identityRefs = [] }) {
     '  supabase/functions/_shared/engineBundle.mjs: ENGINE_FINGERPRINT moved, tests/engineBundleDrift.test.ts fails until then.',
     'Replay pools: if the pool manifest (replayPoolGroups in scripts/build-engine-bundle.mjs, REPLAY_POOL_CONFIGS in',
     '  src/engine/dailyReplay.ts) or any exported pool changes, say in the PR that `npm run replay-pools:upload` is part of',
-    '  the rollout (AGENTS.md deploy rule 5; the upload is the owner\'s). A change to a v8 pool fails',
+    '  the rollout (the upload is a release step, never made from the PR). A change to a v8 pool fails',
     '  tests/legacy-catalog-v8-alias.test.ts and the upload refuses it: the v8 alias is pinned to catalog revision A',
     '  (docs/immutable-pool-compat.md), so new v8 squads need a new catalog revision, not a new alias.',
     'Public site: the squad pages of 38nil.fun are built from src/data/squads/** (scripts/site-content/squads.mjs); run',
     '  `npm run site-content:sync` if the page list changes.',
     'Run `npm run check`, `npm run lint` and `npm run functions:check`.',
-    'Rollout, in the order of AGENTS.md: migrations -> edge functions -> front end. A fingerprint change ships the',
-    '  functions, the site and the OTA (`--rollout=100`) together, and never while a store binary is in review.',
+    'Rollout, a release step after the merge and never part of the PR (AGENTS.md, "No credentials, no deploys"), in this',
+    '  order: migrations -> edge functions -> front end. A fingerprint change ships the functions, the site and the OTA',
+    '  (`--rollout=100`) together, and never while a store binary is in review.',
   ]
 }
 

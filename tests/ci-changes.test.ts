@@ -316,13 +316,32 @@ describe('ci-changes: this repository', () => {
 
   it('gives each commit of main its own run, without exporting a token to the changes script', () => {
     const text = readFileSync(resolve(root, WORKFLOW), 'utf8')
-    expect(text).toContain('  group: ci-${{ github.event.pull_request.number || github.sha }}\n')
+    expect(text).toContain("  group: ${{ github.event_name == 'workflow_dispatch' && format('ci-dispatch-{0}', github.run_id) || format('ci-{0}', github.event.pull_request.number || github.sha) }}\n")
     expect(text).toContain("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n")
     const { changes } = workflowJobs()
     expect(text).toMatch(/^permissions:\n {2}contents: read$/m)
     expect(text).not.toMatch(/pull_request_target|GITHUB_TOKEN:|secrets\.|upload-artifact|: write$/m)
     expect(changes).toContain('node scripts/ci-changes.mjs --range HEAD^1 HEAD')
     expect(changes).toContain('"check=true" "functions=true" "db=true"')
+  })
+
+  // A manual run re-runs CI on a branch without a new commit. It must run every job, in a
+  // concurrency group no pull request or push shares, and never write the Deno cache.
+  it('takes a manual run that runs every job, apart from the runs of pull requests and main', () => {
+    const text = readFileSync(resolve(root, WORKFLOW), 'utf8')
+    const on = text.split(/^on:\s*$/m)[1].split(/^\S/m)[0].replace(/^\s*#.*$/gm, '')
+    expect(on.match(/^ {2}\S+:/gm)).toEqual(['  pull_request:', '  push:', '  workflow_dispatch:'])
+    expect(on).toMatch(/\n {2}workflow_dispatch:\s*$/)
+    expect(text).toMatch(/^name: CI$/m)
+    // Only a push reads a range; every other event, a manual run included, asks the script, which
+    // runs every job when the event is not a pull request (see "on a checkout" below).
+    const { changes } = workflowJobs()
+    expect(changes).toContain('if [[ "$GITHUB_EVENT_NAME" != push ]]; then\n            node scripts/ci-changes.mjs\n')
+    // Each concurrency group of a manual run is its own run id: never a PR number or a commit of main.
+    expect(text).toContain("github.event_name == 'workflow_dispatch' && format('ci-dispatch-{0}', github.run_id)")
+    const saves = text.split('\n').flatMap((line, i, lines) => (lines[i + 1]?.includes('actions/cache/save@') ? [line] : []))
+    expect(saves).toHaveLength(2)
+    for (const line of saves) expect(line).toMatch(/^ {6}- if: github\.event_name == 'push' && /)
   })
 })
 

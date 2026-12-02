@@ -7,6 +7,12 @@ on:
     # No branches filter: runs for PRs against main and for stacked PRs.
   push:
     branches: [main]
+  # Runs CI again on a branch without a new commit (an empty commit would void
+  # the review and QA of the head), e.g. once main is green again:
+  # `gh workflow run CI --repo pedr0v/38-0 --ref <branch>`. It tests the branch
+  # head, not its merge with main, and runs every job (scripts/ci-changes.mjs):
+  # to test the merge with the new main, close and reopen the pull request.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,9 +20,11 @@ permissions:
 # A new commit of a pull request cancels the run of the one before it. Each
 # commit of main keeps its own run: in one group for the branch, a third push
 # would drop the run still waiting behind the one in progress, and that commit
-# would end with a cancelled run and no result.
+# would end with a cancelled run and no result. A manual run has a group of its
+# own, so it never cancels, holds back or replaces a run of a pull request or
+# of main.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.event_name == 'workflow_dispatch' && format('ci-dispatch-{0}', github.run_id) || format('ci-{0}', github.event.pull_request.number || github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

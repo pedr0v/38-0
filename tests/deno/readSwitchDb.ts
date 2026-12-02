@@ -424,6 +424,11 @@ const WRAPPED = [
   'public.multiplayer_season_window_at(timestamptz)',
   'public.engine_version_starts_at(integer)',
   'public.award_multiplayer_season_rewards()',
+  // The pg_cron jobs that award medals or seed séries on the real clock (award-multiplayer-daily-arena-champions
+  // at minute 10, award-multiplayer-arena-season-rewards at 15, roll-multiplayer-season-series at 7 and 37).
+  'public.award_multiplayer_daily_arena_champions(date)',
+  'public.award_multiplayer_arena_season_rewards()',
+  'public.roll_multiplayer_season_series()',
 ]
 
 async function savedDefinitions(sql: SqlClient): Promise<Map<string, string>> {
@@ -460,6 +465,20 @@ async function wrapFunctions(sql: SqlClient, saved: Map<string, string>): Promis
   // medals by the real clock, the same way in both, so it stays out of the comparison.
   await sql.unsafe(`
     create or replace function public.award_multiplayer_season_rewards()
+    returns integer language plpgsql security definer set search_path to '' as $$ begin return 0; end $$`)
+  // pg_cron keeps running while the suite reads. A job that commits between the old read and the new
+  // one of a comparison makes them differ: the daily Arena job once gave a player an Arena placement
+  // medal (from the suite's own Arena rooms of a closed day) after the old _multiplayer_profile_row
+  // answered and before the new one did. No read the suite compares calls these functions, so while
+  // they answer 0 the jobs write nothing and every comparison reads the same medals and séries.
+  await sql.unsafe(`
+    create or replace function public.award_multiplayer_daily_arena_champions(p_through_date date default null)
+    returns integer language plpgsql security definer set search_path to '' as $$ begin return 0; end $$`)
+  await sql.unsafe(`
+    create or replace function public.award_multiplayer_arena_season_rewards()
+    returns integer language plpgsql security definer set search_path to '' as $$ begin return 0; end $$`)
+  await sql.unsafe(`
+    create or replace function public.roll_multiplayer_season_series()
     returns integer language plpgsql security definer set search_path to '' as $$ begin return 0; end $$`)
 }
 

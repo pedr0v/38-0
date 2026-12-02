@@ -1,0 +1,421 @@
+{
+  "id": "2025-flamengo",
+  "year": 2025,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Brasileirão 2025",
+    "en": "Brasileirão 2025",
+    "es": "Brasileirão 2025"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Filipe Luís, o Flamengo conquistou o eneacampeonato brasileiro e o tetra da Libertadores na mesma temporada, com Arrascaeta eleito o craque do Brasileirão.",
+    "en": "Under Filipe Luís, Flamengo won its ninth Brazilian title and its fourth Libertadores in the same season, with Arrascaeta named the Brasileirão's best player.",
+    "es": "Bajo el mando de Filipe Luís, el Flamengo conquistó el noveno título brasileño y el tetra de la Libertadores en la misma temporada, con Arrascaeta elegido como el mejor jugador del Brasileirão."
+  },
+  "players": [
+    {
+      "name": "Agustín Rossi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro da seleção do Brasileirão 2025, segurança absoluta"
+      }
+    },
+    {
+      "name": "Matheus Cunha",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do ninho, reserva da campanha do ennea"
+      }
+    },
+    {
+      "name": "Guillermo Varela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "raça uruguaia na lateral direita campeã"
+      }
+    },
+    {
+      "name": "Emerson Royal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou da Europa para brigar pela lateral no ano do ennea"
+      }
+    },
+    {
+      "name": "Léo Ortiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro de elite, saída de bola limpa e vaga na Seleção"
+      }
+    },
+    {
+      "name": "Léo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "na seleção do Brasileirão 2025, melhor fase da carreira"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão da Seleção trouxe liderança à defesa rubro-negra"
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência de Juventus na campanha do ennea"
+      }
+    },
+    {
+      "name": "Ayrton Lucas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pela esquerda no rodízio campeão"
+      }
+    },
+    {
+      "name": "Erick Pulgar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chileno de confiança na base do meio-campo"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão da Champions, cérebro do meio na seleção do Brasileirão"
+      }
+    },
+    {
+      "name": "Saúl Ñíguez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "espanhol que abraçou o projeto e qualificou o meio-campo"
+      }
+    },
+    {
+      "name": "Nicolás de la Cruz",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "talento uruguaio entre lesões e boas atuações"
+      }
+    },
+    {
+      "name": "Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "craque do Brasileirão 2025 com 18 gols, a melhor temporada da vida"
+      }
+    },
+    {
+      "name": "Jorge Carrascal",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "colombiano de dribles desconcertantes no ano do ennea"
+      }
+    },
+    {
+      "name": "Luiz Araújo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "intensidade e gols pelos lados do ataque campeão"
+      }
+    },
+    {
+      "name": "Gonzalo Plata",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "equatoriano decisivo na temporada de ennea e tetra da América"
+      }
+    },
+    {
+      "name": "Samuel Lino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou do Atlético de Madrid e dominou a ponta esquerda"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano da era de ouro ainda decisivo nos jogos grandes"
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "camisa 9 artilheiro mesmo em ano de lesões"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular no primeiro semestre antes da venda à Roma"
+      }
+    },
+    {
+      "name": "Gerson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão no primeiro semestre antes de ir ao Zenit"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de contenção no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "Everton Cebolinha",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta freado por lesões na temporada vitoriosa"
+      }
+    },
+    {
+      "name": "Evertton Araújo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Ninho acionado no rodízio da campanha"
+      }
+    },
+    {
+      "name": "Wallace Yan",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem do Ninho que apareceu no ano do tetra da América"
+      }
+    }
+  ]
+}

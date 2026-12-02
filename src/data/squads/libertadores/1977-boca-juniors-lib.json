@@ -1,0 +1,369 @@
+{
+  "id": "1977-boca-juniors-lib",
+  "year": 1977,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Libertadores 1977",
+    "en": "Libertadores 1977",
+    "es": "Libertadores 1977"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#0A4A9E",
+    "secondary": "#FCD116"
+  },
+  "curiosity": {
+    "pt": "Boca conquistou sua primeira Libertadores na primeira final decidida nos pênaltis: após 0 a 0 com o Cruzeiro no Centenário, o goleiro Hugo Gatti pegou a cobrança de Vanderlei e o time venceu por 5 a 4, com o artilheiro Mastrángelo no ataque.",
+    "en": "Boca won its first Libertadores in the first final ever decided on penalties: after a 0-0 draw with Cruzeiro at the Centenario, goalkeeper Hugo Gatti saved Vanderlei's spot-kick and Boca won the shootout 5-4, with top scorer Mastrángelo up front.",
+    "es": "Boca logró su primera Libertadores en la primera final definida por penales: tras el 0 a 0 con Cruzeiro en el Centenario, el arquero Hugo Gatti le atajó el penal a Vanderlei y el equipo ganó 5 a 4, con el goleador Mastrángelo en ataque."
+  },
+  "players": [
+    {
+      "name": "Hugo Gatti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Osvaldo Santos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Vicente Pernía",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Francisco Sá",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Roberto Mouzo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "José Tesare",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Miguel Ángel Bordón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Alberto Tarantini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "José María Suárez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Rubén Suñé",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Ribolzi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Jorge Benítez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Mario Zanabria",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Héctor Bernabitti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Salinas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Veglio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ernesto Mastrángelo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Darío Felman",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Severiano Pavón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Mario Carballo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Enrique Oviedo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Carlos Ortiz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

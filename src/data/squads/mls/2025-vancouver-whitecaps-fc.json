@@ -1,0 +1,284 @@
+{
+  "id": "2025-vancouver-whitecaps-fc",
+  "year": 2025,
+  "club": "Vancouver Whitecaps FC",
+  "shortName": "VAN",
+  "title": {
+    "pt": "Vice da MLS 2025",
+    "en": "MLS 2025 runners-up",
+    "es": "Subcampeón de la MLS 2025"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#00245e",
+    "secondary": "#9dc2ea"
+  },
+  "curiosity": {
+    "pt": "Jesper Sørensen assumiu o Vancouver em janeiro e levou o time a 63 pontos, recorde do clube na MLS, em 2º na Conferência Oeste. Com Thomas Müller, contratado em agosto, os Whitecaps eliminaram o Los Angeles FC nos pênaltis e o San Diego FC por 3 a 1 e chegaram à sua primeira MLS Cup, perdida por 3 a 1 para o Inter Miami. No mesmo ano, ganharam o Campeonato Canadense e perderam para o Cruz Azul a final da Copa dos Campeões da Concacaf.",
+    "en": "Jesper Sørensen took over in January and led Vancouver to 63 points, an MLS club record, good for second in the Western Conference. With Thomas Müller signed in August, the Whitecaps beat Los Angeles FC on penalties and San Diego 3-1 away to reach their first MLS Cup, lost 3-1 to Inter Miami. They also won the Canadian Championship and lost the CONCACAF Champions Cup final to Cruz Azul.",
+    "es": "Jesper Sørensen asumió en enero y llevó a Vancouver a 63 puntos, récord del club en la MLS, segundo de la Conferencia Oeste. Con Thomas Müller, fichado en agosto, los Whitecaps eliminaron a Los Angeles FC por penales y a San Diego FC por 3 a 1 y llegaron a su primera MLS Cup, perdida 3 a 1 ante Inter Miami. Ese año ganaron el Campeonato Canadiense y perdieron la final de la Copa de Campeones de la Concacaf ante Cruz Azul."
+  },
+  "players": [
+    {
+      "name": "Yohei Takaoka",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathías Laborda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sam Adekugbe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ranko Veselinović",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Belal Halbouni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Édier Ocampo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joedrick Pupe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giuseppe Bovalina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tate Johnson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tristan Blackmon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ralph Priso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thomas Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastian Berhalter",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kenji Cabrera",
+      "pos": [
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés Cubas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ali Ahmed",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ryan Gauld",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "J.C. Ngando",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeevan Badwal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Liam Mackenzie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jayden Nelson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emmanuel Sabbi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Ríos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian White",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelson Pierre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rayan Elloumi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

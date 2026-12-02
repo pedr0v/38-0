@@ -1,0 +1,365 @@
+{
+  "id": "2001-arsenal",
+  "year": 2001,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice-campeão da Premier League 2001",
+    "en": "Premier League Runner-up 2001",
+    "es": "Subcampeón de la Premier League 2001"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O time em evolução de Arsene Wenger terminou como vice-campeão atrás do United e chegou à final da FA Cup, com uma nova geração de estrelas surgindo ao redor de Henry e Bergkamp.",
+    "en": "Arsene Wenger's evolving side finished runners-up to United and reached the FA Cup final, with a new generation of stars rising around Henry and Bergkamp.",
+    "es": "El equipo en evolución de Arsene Wenger terminó como subcampeón tras el United y llegó a la final de la FA Cup, con una nueva generación de estrellas surgiendo en torno a Henry y Bergkamp."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England's veteran number one and a Highbury institution"
+      }
+    },
+    {
+      "name": "Alex Manninger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Austrian deputy keeper providing dependable cover"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran right-back, the last of the famous back four"
+      }
+    },
+    {
+      "name": "Lauren",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Converted Cameroon midfielder establishing himself at right-back"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Legendary captain leading the defence in his veteran years"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive, combative centre-half at the heart of the defence"
+      }
+    },
+    {
+      "name": "Gilles Grimandi",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Frenchman filling in across defence and midfield"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Emerging England left-back with electric pace and attacking flair"
+      }
+    },
+    {
+      "name": "Silvinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Attacking Brazilian left-back competing for the flank"
+      }
+    },
+    {
+      "name": "Oleg Luzhny",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Ukrainian defender providing versatile cover"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Towering French midfielder dominating the centre of the park"
+      }
+    },
+    {
+      "name": "Robert Pires",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Silky France winger whose first season hinted at greatness to come"
+      }
+    },
+    {
+      "name": "Freddie Ljungberg",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Energetic Swedish winger famed for his late runs into the box"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Romford Pele, a tireless engine in midfield"
+      }
+    },
+    {
+      "name": "Edu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Left-footed Brazilian midfielder settling into English football"
+      }
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sublime Dutch playmaker orchestrating the attack with elegance"
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "France talisman blossoming into one of Europe's deadliest forwards"
+      }
+    },
+    {
+      "name": "Sylvain Wiltord",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pacy French forward offering versatility across the front line"
+      }
+    },
+    {
+      "name": "Kanu",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Inventive Nigerian forward with extraordinary close control"
+      }
+    },
+    {
+      "name": "Igors Stepanovs",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Latvian centre-back providing defensive depth"
+      }
+    },
+    {
+      "name": "Tomas Danilevicius",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lithuanian striker on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Stephen Hughes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder offering cover in central areas"
+      }
+    }
+  ]
+}

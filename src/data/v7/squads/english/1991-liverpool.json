@@ -1,0 +1,283 @@
+{
+  "id": "1991-liverpool",
+  "year": 1991,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice-campeão da First Division 1991",
+    "en": "First Division Runner-up 1991",
+    "es": "Subcampeón de la First Division 1991"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A temporada de 1991 do Liverpool foi virada de cabeça para baixo quando Kenny Dalglish renunciou de forma chocante em fevereiro, e o título escapou para o Arsenal enquanto Graeme Souness assumia as rédeas.",
+    "en": "Liverpool's 1991 season was upended when Kenny Dalglish shockingly resigned in February, and the title slipped away to Arsenal as Graeme Souness took the reins.",
+    "es": "La temporada de 1991 del Liverpool quedó patas arriba cuando Kenny Dalglish renunció de forma impactante en febrero, y el título se escapó hacia el Arsenal mientras Graeme Souness tomaba las riendas."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Long-serving, acrobatic keeper still commanding the goal"
+      }
+    },
+    {
+      "name": "Mike Hooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Versatile, dependable Scot equally adept across the back line"
+      }
+    },
+    {
+      "name": "David Burrows",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Tenacious, energetic left-back who owned the position"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran captain in his final season, still reading the game superbly"
+      }
+    },
+    {
+      "name": "Glenn Hysen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Classy Swedish centre-half anchoring the defence"
+      }
+    },
+    {
+      "name": "Gary Ablett",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile local defender providing reliable cover"
+      }
+    },
+    {
+      "name": "Steve Staunton",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Talented young Irishman pushing for regular minutes"
+      }
+    },
+    {
+      "name": "Ronnie Whelan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Tireless Irish midfield workhorse and a leader in the middle"
+      }
+    },
+    {
+      "name": "Steve McMahon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Snarling midfield enforcer who drove the team forward"
+      }
+    },
+    {
+      "name": "Jan Molby",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Danish playmaker with a wand of a left foot and immaculate passing"
+      }
+    },
+    {
+      "name": "Ray Houghton",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Busy, creative Irish wide midfielder full of running"
+      }
+    },
+    {
+      "name": "John Barnes",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Brilliant winger still the team's brightest attacking spark"
+      }
+    },
+    {
+      "name": "Peter Beardsley",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Inventive forward who linked midfield and attack with cunning"
+      }
+    },
+    {
+      "name": "Ian Rush",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Lethal Welsh predator leading the line and the scoring charts"
+      }
+    },
+    {
+      "name": "Ronny Rosenthal",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pacy Israeli forward and a lively option off the bench"
+      }
+    },
+    {
+      "name": "David Speedie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Fiery Scottish striker signed mid-season to add bite up front"
+      }
+    },
+    {
+      "name": "Barry Venison",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Experienced full-back offering steady competition on the right"
+      }
+    },
+    {
+      "name": "Nick Tanner",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mike Marsh",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jimmy Carter",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Don Hutchison",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

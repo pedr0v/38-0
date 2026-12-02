@@ -1,0 +1,279 @@
+{
+  "id": "1950-uruguay",
+  "year": 1950,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeões Mundiais de 1950",
+    "en": "1950 World Champions",
+    "es": "Campeones Mundiales de 1950"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "No Maracanazo, diante de mais de 170 mil pessoas, o Uruguai virou a partida decisiva contra o Brasil por 2 a 1 com gols de Schiaffino e Ghiggia, silenciando o Maracanã e conquistando seu segundo título mundial.",
+    "en": "In the Maracanazo, before more than 170,000 people, Uruguay came from behind to win the decisive match against Brazil 2–1 with goals from Schiaffino and Ghiggia, silencing the Maracanã and claiming their second world title.",
+    "es": "En el Maracanazo, ante más de 170.000 personas, Uruguay remontó el partido decisivo contra Brasil por 2 a 1 con goles de Schiaffino y Ghiggia, silenciando el Maracaná y conquistando su segundo título mundial."
+  },
+  "players": [
+    {
+      "name": "Roque Máspoli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Goalkeeper of the Maracanazo, he made decisive saves against the Brazilian attack and made it into the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Aníbal Paz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "An experienced backup goalkeeper, he defended Uruguay's goal in the opening games of the 1950 campaign."
+      }
+    },
+    {
+      "name": "Matías González",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A solid right-back in the Maracanã final, he held off the attacks of the tournament's highest-scoring side."
+      }
+    },
+    {
+      "name": "Eusebio Tejera",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "A starting defender in the 1950 final, a pillar of the Celeste backline at the Maracanã."
+      }
+    },
+    {
+      "name": "Schubert Gambetta",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A relentless marker in the final, he shut down the Brazilian winger and grabbed the ball at the final whistle of the Maracanazo."
+      }
+    },
+    {
+      "name": "William Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "A young centre-back in the title-winning squad, he would go on to become a mainstay of the Uruguayan defence over the following decade."
+      }
+    },
+    {
+      "name": "Héctor Vilches",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "A defensive backup in the 1950 title-winning squad."
+      }
+    },
+    {
+      "name": "Obdulio Varela",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "El Caudillo: the captain who tucked the ball under his arm after Brazil's goal and led the comeback of the Maracanazo."
+      }
+    },
+    {
+      "name": "Víctor Rodríguez Andrade",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "A tireless defensive midfielder in the 1950 final, nephew of the legendary José Leandro Andrade and master of the Celeste's right flank."
+      }
+    },
+    {
+      "name": "Juan Carlos González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A ball-winning midfielder who featured in the title-winning campaign, a trusted piece in Juan López's setup."
+      }
+    },
+    {
+      "name": "Washington Ortuño",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A midfield backup in the 1950 title-winning squad."
+      }
+    },
+    {
+      "name": "Rodolfo Pini",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "A reserve in the 1950 title-winning squad."
+      }
+    },
+    {
+      "name": "Carlos Romero",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "A reserve in the 1950 title-winning squad."
+      }
+    },
+    {
+      "name": "Juan Alberto Schiaffino",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Pepe Schiaffino scored the equalising goal in the Maracanã final and became the most expensive player in the world when he moved to Milan."
+      }
+    },
+    {
+      "name": "Julio Pérez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Pata Loca: a dribbling right midfielder in the final, he took part in the move that completed Uruguay's comeback at the Maracanã."
+      }
+    },
+    {
+      "name": "Alcides Ghiggia",
+      "pos": [
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Scorer of the goal that silenced the Maracanã in the 79th minute; he scored in every game he played in 1950."
+      }
+    },
+    {
+      "name": "Óscar Míguez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Uruguay's centre-forward and top scorer in 1950 with 5 goals, still the Celeste's all-time leading scorer at World Cups."
+      }
+    },
+    {
+      "name": "Rubén Morán",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He made his international debut in the very Maracanã final, aged 19, as the starting left winger."
+      }
+    },
+    {
+      "name": "Ernesto Vidal",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Left winger in the campaign's early games, he missed the final through injury and made way for Morán."
+      }
+    },
+    {
+      "name": "Julio César Britos",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A backup forward in the title-winning squad, he scored in the rout of Bolivia."
+      }
+    },
+    {
+      "name": "Juan Burgueño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "A reserve in the 1950 title-winning squad."
+      }
+    },
+    {
+      "name": "Luis Rijo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "A reserve in the 1950 title-winning squad."
+      }
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "id": "2021-red-bull-bragantino-sula",
+  "year": 2021,
+  "club": "Red Bull Bragantino",
+  "shortName": "RBB",
+  "title": {
+    "pt": "Vice da Sul-Americana 2021",
+    "en": "Sudamericana 2021 runners-up",
+    "es": "Subcampeón de la Sudamericana 2021"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D0021B"
+  },
+  "curiosity": {
+    "pt": "O Red Bull Bragantino de Maurício Barbieri eliminou Independiente del Valle, Rosario Central e Libertad no mata-mata da Copa Sul-Americana de 2021. A final foi a primeira do torneio entre dois clubes brasileiros: no Estádio Centenário, em Montevidéu, o Athletico Paranaense venceu por 1 a 0, com gol de Nikão aos 29 minutos. O zagueiro Léo Ortiz foi o capitão do Bragantino.",
+    "en": "Maurício Barbieri's Red Bull Bragantino knocked out Independiente del Valle, Rosario Central and Libertad in the 2021 Copa Sudamericana knockout rounds. The final was the first in the tournament between two Brazilian clubs: at the Estadio Centenario in Montevideo, Athletico Paranaense won 1-0 with a Nikão goal in the 29th minute. Centre-back Léo Ortiz captained Bragantino that day.",
+    "es": "El Red Bull Bragantino de Maurício Barbieri eliminó a Independiente del Valle, Rosario Central y Libertad en las rondas finales de la Copa Sudamericana 2021. La final fue la primera del torneo entre dos clubes brasileños: en el Estadio Centenario de Montevideo, Athletico Paranaense ganó 1 a 0 con un gol de Nikão a los 29 minutos. El zaguero Léo Ortiz fue el capitán."
+  },
+  "players": [
+    {
+      "name": "Cleiton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Aderlan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Weverton",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Léo Ortiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fabrício Bruno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Natan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Edimar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luan Cândido",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Guilherme Lopes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jadsom",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Bruno Praxedes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Cristiano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Tomás Cuello",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Artur",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Helinho",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ytalo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alerrandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jan Carlos Hurtado",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Leandrinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gabriel Novaes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Bruno Gonçalves",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

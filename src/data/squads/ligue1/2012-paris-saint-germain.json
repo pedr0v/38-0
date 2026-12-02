@@ -1,0 +1,254 @@
+{
+  "id": "2012-paris-saint-germain",
+  "year": 2012,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Vice da Ligue 1 2012",
+    "en": "Ligue 1 2012 runners-up",
+    "es": "Subcampeón de la Ligue 1 2012"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada sob o controle da Qatar Investment Authority, o PSG contratou Javier Pastore ao Palermo por 39,8 milhões de euros. Antoine Kombouaré saiu em 30 de dezembro de 2011 com o time na liderança, e Carlo Ancelotti assumiu, mas o clube terminou em segundo com 79 pontos, três atrás do Montpellier. Nenê marcou 21 gols e dividiu a artilharia da Ligue 1 com Olivier Giroud.",
+    "en": "In the first season under Qatar Investment Authority ownership, PSG signed Javier Pastore from Palermo for €39.8 million. Antoine Kombouaré left on 30 December 2011 with the team top of the table and Carlo Ancelotti took over, yet the club finished second on 79 points, three behind Montpellier. Nenê scored 21 goals, finishing level with Olivier Giroud at the top of the Ligue 1 scoring chart.",
+    "es": "En la primera temporada bajo el control de la Qatar Investment Authority, el PSG fichó a Javier Pastore del Palermo por 39,8 millones de euros. Antoine Kombouaré se fue el 30 de diciembre de 2011 con el equipo en la cima y llegó Carlo Ancelotti, pero el club terminó segundo con 79 puntos, tres menos que el Montpellier. Nenê marcó 21 goles e igualó a Olivier Giroud como máximo goleador de la Ligue 1."
+  },
+  "players": [
+    {
+      "name": "Ceará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mamadou Sakho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milan Biševac",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Siaka Tiéné",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zoumana Camara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jérémy Ménez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillaume Hoarau",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nenê",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathieu Bodmer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Lugano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Gameiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clément Chantôme",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sylvain Armand",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohamed Sissoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jean-Christophe Bahebeck",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christophe Jallet",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Pastore",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Salvatore Sirigu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mevlüt Erdinç",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "id": "2025-atletico-mg-sula",
+  "year": 2025,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Vice da Sul-Americana 2025",
+    "en": "Sudamericana 2025 runners-up",
+    "es": "Subcampeón de la Sudamericana 2025"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira final de Copa Sul-Americana, o Atlético Mineiro de Jorge Sampaoli chegou depois de passar por Atlético Bucaramanga nos pênaltis, Godoy Cruz, Bolívar e Independiente del Valle. A decisão saiu de Santa Cruz de la Sierra, por atraso nas obras do estádio, e foi para Assunção. Contra o Lanús, 0 a 0 após a prorrogação. Nos pênaltis, Hulk, Biel Teixeira e Vitor Hugo pararam no goleiro Nahuel Losada, e o Lanús venceu por 5 a 4.",
+    "en": "In their first Copa Sudamericana final, Jorge Sampaoli's Atlético Mineiro had come through Atlético Bucaramanga on penalties, Godoy Cruz, Bolívar and Independiente del Valle. The final was taken away from Santa Cruz de la Sierra over delayed stadium works and moved to Asunción. Against Lanús it finished 0-0 after extra time, and goalkeeper Nahuel Losada stopped Hulk, Biel Teixeira and Vitor Hugo as Lanús won the shoot-out 5-4.",
+    "es": "En su primera final de Copa Sudamericana, el Atlético Mineiro de Jorge Sampaoli llegó tras eliminar por penales a Atlético Bucaramanga y después a Godoy Cruz, Bolívar e Independiente del Valle. La final se le quitó a Santa Cruz de la Sierra por demoras en las obras del estadio y pasó a Asunción. Ante Lanús fue 0 a 0 tras la prórroga, y el arquero Nahuel Losada les atajó a Hulk, Biel Teixeira y Vitor Hugo para el 5 a 4 de Lanús."
+  },
+  "players": [
+    {
+      "name": "Everson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gabriel Delfim",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Renzo Saravia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Natanael",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gabriel Menino",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Junior Alonso",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ruan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vitor Hugo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Iván Román",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Guilherme Arana",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Caio Paulista",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alan Franco",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alexsander",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fausto Vera",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Igor Gomes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gustavo Scarpa",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Reinier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Bernard",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Biel Teixeira",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Hulk",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rony",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Cadu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

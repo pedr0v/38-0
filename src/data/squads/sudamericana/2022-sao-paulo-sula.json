@@ -1,0 +1,352 @@
+{
+  "id": "2022-sao-paulo-sula",
+  "year": 2022,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice da Sul-Americana 2022",
+    "en": "Sudamericana 2022 runners-up",
+    "es": "Subcampeón de la Sudamericana 2022"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#FE0000",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O São Paulo de Rogério Ceni passou por Universidad Católica e venceu nos pênaltis Ceará e Atlético Goianiense para chegar à final da Copa Sul-Americana de 2022. O jogo deveria ser em Brasília, mas a CONMEBOL o levou para o Estádio Mario Alberto Kempes, em Córdoba, por causa da eleição brasileira marcada para o dia seguinte. Lá, o Independiente del Valle venceu por 2 a 0, com gols de Lautaro Díaz e Lorenzo Faravelli.",
+    "en": "Rogério Ceni's São Paulo beat Universidad Católica and then won penalty shoot-outs against Ceará and Atlético Goianiense to reach the 2022 Copa Sudamericana final. The match was meant for Brasília, but CONMEBOL moved it to the Estadio Mario Alberto Kempes in Córdoba because Brazil's general election fell on the next day. There, Independiente del Valle won 2-0 with goals from Lautaro Díaz and Lorenzo Faravelli.",
+    "es": "El São Paulo de Rogério Ceni superó a Universidad Católica y luego eliminó por penales a Ceará y Atlético Goianiense para llegar a la final de la Copa Sudamericana 2022. El partido iba a jugarse en Brasilia, pero la CONMEBOL lo llevó al Estadio Mario Alberto Kempes de Córdoba porque las elecciones de Brasil eran al día siguiente. Allí ganó Independiente del Valle por 2 a 0, con goles de Lautaro Díaz y Lorenzo Faravelli."
+  },
+  "players": [
+    {
+      "name": "Felipe Alves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jandrei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Igor Vinícius",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Diego Costa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miranda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nahuel Ferraresi",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Welington",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pablo Maia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rodrigo Nestor",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Andrés Colorado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Talles Costa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alisson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Patrick",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Giuliano Galoppo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Igor Gomes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marcos Guilherme",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jonathan Calleri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Éder",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nahuel Bustos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

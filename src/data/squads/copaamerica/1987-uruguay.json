@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1987-uruguay",
+  "year": 1987,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 1987",
+    "en": "1987 Copa América champions",
+    "es": "Campeón de la Copa América de 1987"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1987.",
+    "en": "This team won the 1987 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1987."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Jorge Seré",
+      "no": "1",
+      "club": "Danubio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Díaz",
+      "no": "2",
+      "club": "Wanderers",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nelson Gutiérrez",
+      "no": "3",
+      "club": "River Plate",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Obdulio Trasante",
+      "no": "4",
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Pintos Saldanha",
+      "no": "5",
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Enrique Peña",
+      "no": "6",
+      "club": "Wanderers",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Alzamendi",
+      "no": "7",
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Matosas",
+      "no": "8",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique Báez",
+      "no": "9",
+      "club": "Wanderers",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Francéscoli",
+      "no": "10",
+      "club": "Racing Club Paris",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ruben Sosa",
+      "no": "11",
+      "club": "Real Zaragoza",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Pereira",
+      "no": "12",
+      "club": "Peñarol",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Óscar Aguirregaray",
+      "no": "13",
+      "club": "Defensor Sporting",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfonso Domínguez",
+      "no": "14",
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Perdomo",
+      "no": "15",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Bengoechea",
+      "no": "16",
+      "club": "Wanderers",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Erardo Cóccaro",
+      "no": "17",
+      "club": "Progreso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauricio Silvera",
+      "no": "18",
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Walter Pelletti",
+      "no": "19",
+      "club": "Wanderers",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustavo Dalto",
+      "no": "20",
+      "club": "Danubio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo da Silva",
+      "no": "21",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Tuja",
+      "no": "22",
+      "club": "Defensor Sporting",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

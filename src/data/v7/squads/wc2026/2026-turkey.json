@@ -1,0 +1,427 @@
+{
+  "id": "2026-turkey",
+  "year": 2026,
+  "club": "Turkey",
+  "shortName": "TUR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#E30A17",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Turquia volta à Copa do Mundo após 24 anos com uma geração talentosa liderada por Arda Güler e Hakan Çalhanoğlu.",
+    "en": "Turkey return to the World Cup after 24 years with a talented generation led by Arda Güler and Hakan Çalhanoğlu.",
+    "es": "Turquía vuelve a la Copa del Mundo tras 24 años con una generación talentosa liderada por Arda Güler y Hakan Çalhanoğlu."
+  },
+  "players": [
+    {
+      "name": "Mert Günok",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular destaque na Eurocopa pelo Beşiktaş",
+          "en": "first-choice goalkeeper who stood out at the Euros with Beşiktaş",
+          "es": "portero titular destacado en la Eurocopa con el Beşiktaş"
+        }
+      }
+    },
+    {
+      "name": "Uğurcan Çakır",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro de reflexos rápidos cobiçado na Europa",
+          "en": "quick-reflex goalkeeper coveted in Europe",
+          "es": "portero de reflejos rápidos codiciado en Europa"
+        }
+      }
+    },
+    {
+      "name": "Altay Bayındır",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do Manchester United, opção segura no banco",
+          "en": "Manchester United goalkeeper, a reliable backup option",
+          "es": "portero del Manchester United, opción segura en el banco"
+        }
+      }
+    },
+    {
+      "name": "Zeki Çelik",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito da Roma",
+          "en": "Roma right-back",
+          "es": "lateral derecho de la Roma"
+        }
+      }
+    },
+    {
+      "name": "Mert Müldür",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito do Fenerbahçe, versátil na defesa",
+          "en": "Fenerbahçe right-back, versatile across the back line",
+          "es": "lateral derecho del Fenerbahçe, versátil en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Merih Demiral",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro forte no jogo aéreo, autor de gols na Euro",
+          "en": "centre-back strong in the air, scorer at the Euros",
+          "es": "central fuerte en el juego aéreo, autor de goles en la Eurocopa"
+        }
+      }
+    },
+    {
+      "name": "Abdülkerim Bardakcı",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro canhoto do Galatasaray",
+          "en": "left-footed centre-back from Galatasaray",
+          "es": "central zurdo del Galatasaray"
+        }
+      }
+    },
+    {
+      "name": "Çağlar Söyüncü",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro com passagem pela Premier League",
+          "en": "centre-back with a spell in the Premier League",
+          "es": "central con paso por la Premier League"
+        }
+      }
+    },
+    {
+      "name": "Ozan Kabak",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro físico do Hoffenheim com experiência alemã",
+          "en": "physical centre-back at Hoffenheim with Bundesliga experience",
+          "es": "central físico del Hoffenheim con experiencia en la Bundesliga"
+        }
+      }
+    },
+    {
+      "name": "Ferdi Kadıoğlu",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo versátil do Brighton",
+          "en": "versatile left-back from Brighton",
+          "es": "lateral izquierdo versátil del Brighton"
+        }
+      }
+    },
+    {
+      "name": "Eren Elmalı",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-esquerdo do Galatasaray com bom apoio ofensivo",
+          "en": "Galatasaray left-back with strong attacking support",
+          "es": "lateral izquierdo del Galatasaray con buen apoyo ofensivo"
+        }
+      }
+    },
+    {
+      "name": "Hakan Çalhanoğlu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e maestro do meio-campo, estrela da Inter de Milão",
+          "en": "captain and midfield maestro, Inter Milan star",
+          "es": "capitán y maestro del mediocampo, estrella del Inter de Milán"
+        }
+      }
+    },
+    {
+      "name": "Salih Özcan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de marcação do Borussia Dortmund",
+          "en": "ball-winning defensive midfielder from Borussia Dortmund",
+          "es": "mediocampista defensivo de marca del Borussia Dortmund"
+        }
+      }
+    },
+    {
+      "name": "Orkun Kökçü",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia-armador do Benfica, bom passe e chute de fora",
+          "en": "Benfica playmaker with vision and a long-range shot",
+          "es": "mediapunta del Benfica con visión y disparo de larga distancia"
+        }
+      }
+    },
+    {
+      "name": "İsmail Yüksek",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante do Fenerbahçe que dá equilíbrio",
+          "en": "Fenerbahçe defensive midfielder who provides balance",
+          "es": "mediocampista defensivo del Fenerbahçe que aporta equilibrio"
+        }
+      }
+    },
+    {
+      "name": "Arda Güler",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "joia criativa do Real Madrid e futuro da seleção",
+          "en": "creative gem from Real Madrid and the future of the national team",
+          "es": "joya creativa del Real Madrid y futuro de la selección"
+        }
+      }
+    },
+    {
+      "name": "İrfan Can Kahveci",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia experiente do Fenerbahçe com chute potente",
+          "en": "experienced Fenerbahçe midfielder with a powerful shot",
+          "es": "mediapunta experimentado del Fenerbahçe con disparo potente"
+        }
+      }
+    },
+    {
+      "name": "Kenan Yıldız",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta-esquerda habilidoso revelação da Juventus",
+          "en": "skilful left winger, a Juventus revelation",
+          "es": "extremo izquierdo habilidoso, revelación de la Juventus"
+        }
+      }
+    },
+    {
+      "name": "Kerem Aktürkoğlu",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta driblador e finalizador",
+          "en": "dribbling winger and finisher",
+          "es": "extremo regateador y finalizador"
+        }
+      }
+    },
+    {
+      "name": "Yunus Akgün",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz do Galatasaray que encara o marcador",
+          "en": "quick Galatasaray winger who takes on his man",
+          "es": "extremo veloz del Galatasaray que encara al marcador"
+        }
+      }
+    },
+    {
+      "name": "Barış Alper Yılmaz",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "atacante veloz do Galatasaray",
+          "en": "fast forward from Galatasaray",
+          "es": "delantero veloz del Galatasaray"
+        }
+      }
+    },
+    {
+      "name": "Samet Akaydın",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro canhoto do Çaykur Rizespor",
+          "en": "left-footed centre-back from Çaykur Rizespor",
+          "es": "central zurdo del Çaykur Rizespor"
+        }
+      }
+    },
+    {
+      "name": "Kaan Ayhan",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante e zagueiro versátil do Galatasaray",
+          "en": "versatile midfielder and centre-back from Galatasaray",
+          "es": "mediocampista y central versátil del Galatasaray"
+        }
+      }
+    },
+    {
+      "name": "Can Uzun",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "jovem talento ofensivo do Eintracht Frankfurt",
+          "en": "young attacking talent at Eintracht Frankfurt",
+          "es": "joven talento ofensivo del Eintracht Frankfurt"
+        }
+      }
+    },
+    {
+      "name": "Deniz Gül",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante jovem em ascensão no Porto",
+          "en": "young rising centre-forward at Porto",
+          "es": "delantero centro joven en ascenso en el Porto"
+        }
+      }
+    },
+    {
+      "name": "Oğuz Aydın",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta-direita veloz do Fenerbahçe",
+          "en": "quick right winger from Fenerbahçe",
+          "es": "extremo derecho veloz del Fenerbahçe"
+        }
+      }
+    }
+  ]
+}

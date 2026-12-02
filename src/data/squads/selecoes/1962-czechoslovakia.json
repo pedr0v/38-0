@@ -1,0 +1,273 @@
+{
+  "id": "1962-czechoslovakia",
+  "year": 1962,
+  "club": "Czechoslovakia",
+  "shortName": "TCH",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1962",
+    "en": "1962 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1962"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#D7141A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Liderada por Masopust, vencedor da Bola de Ouro de 1962, a Tchecoslováquia eliminou Hungria e Iugoslávia e até abriu o placar na final contra o Brasil — mas os erros de Schrojf em Santiago custaram o título, e o time caiu lutando por 3 a 1.",
+    "en": "Led by Masopust, the 1962 Ballon d'Or winner, Czechoslovakia knocked out Hungary and Yugoslavia and even opened the scoring in the final against Brazil — but Schrojf's mistakes in Santiago cost them the title, and the team went down fighting 3–1.",
+    "es": "Liderada por Masopust, ganador del Balón de Oro de 1962, Checoslovaquia eliminó a Hungría y Yugoslavia e incluso abrió el marcador en la final contra Brasil — pero los errores de Schrojf en Santiago les costaron el título, y el equipo cayó luchando por 3 a 1."
+  },
+  "players": [
+    {
+      "name": "Viliam Schrojf",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Hero of the quarter-final and semi-final, named goalkeeper of the tournament — before his fatal mistakes in the final against Brazil."
+      }
+    },
+    {
+      "name": "Jan Lála",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Slavia Prague right-back, a solid starter in the runners-up campaign of '62."
+      }
+    },
+    {
+      "name": "Jiří Tichý",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "A reliable defender who played in the Santiago final, part of the stingiest defence in the tournament."
+      }
+    },
+    {
+      "name": "Ladislav Novák",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and left-back of Dukla Prague, record cap-holder for Czechoslovakia and leader of the '62 runners-up."
+      }
+    },
+    {
+      "name": "Ján Popluhár",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The most celebrated Slovak sweeper in history, later voted Slovak player of the century by the federation — the wall of the defence in '62."
+      }
+    },
+    {
+      "name": "Svatopluk Pluskal",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Dukla defensive midfielder who, with Masopust and Popluhár, formed the iron spine of the runners-up."
+      }
+    },
+    {
+      "name": "Josef Masopust",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "1962 Ballon d'Or: the elegant engine of Dukla opened the scoring in the final against Brazil and took Czechoslovakia to the top of Europe."
+      }
+    },
+    {
+      "name": "Andrej Kvašňák",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Tall, provocative playmaker of Sparta Prague, the attacking brain of the '62 campaign."
+      }
+    },
+    {
+      "name": "Tomáš Pospíchal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick right winger, a starter throughout the run to the Santiago final."
+      }
+    },
+    {
+      "name": "Adolf Scherer",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The campaign's finisher: scored the winning goal against Hungary in the quarter-final and two in the semi-final against Yugoslavia."
+      }
+    },
+    {
+      "name": "Josef Kadraba",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A hard-working centre-forward who scored in the semi-final and battled the Brazilian defence in the final."
+      }
+    },
+    {
+      "name": "Josef Jelínek",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Dukla left winger, a starter in the '62 final against Brazil."
+      }
+    },
+    {
+      "name": "Jozef Štibrányi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored the winning goal against Spain in the opener, a result that paved the way to qualification."
+      }
+    },
+    {
+      "name": "Jozef Adamec",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A 19-year-old gem from Spartak Trnava who would become one of the great Czechoslovak forwards of the decade."
+      }
+    },
+    {
+      "name": "Václav Mašek",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored against Mexico after 15 seconds — for decades the fastest goal in World Cup history."
+      }
+    },
+    {
+      "name": "Pavol Molnár",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Slovan Bratislava attacking midfielder, used in the group stage in Chile."
+      }
+    },
+    {
+      "name": "Titus Buberník",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Slovak midfielder from the 1960 European bronze side, a rotation option in Chile."
+      }
+    },
+    {
+      "name": "Vladimír Kos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaroslav Borovička",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josef Bomba",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "František Schmucker",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pavel Kouba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper in Chile; father of Petr Kouba, goalkeeper of the 1996 European runners-up."
+      }
+    }
+  ]
+}

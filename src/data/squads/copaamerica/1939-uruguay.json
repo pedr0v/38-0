@@ -1,0 +1,240 @@
+{
+  "id": "copaamerica-1939-uruguay",
+  "year": 1939,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1939",
+    "en": "1939 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1939"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1939.",
+    "en": "This team finished second in the 1939 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1939."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Adelaido Camaití",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aníbal Ciocca",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Chirimini",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Fager",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eugenio Galvalisi",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Horacio Granero",
+      "no": null,
+      "club": "Central Español",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Lago",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ernesto Mascheroni",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aníbal Luis Paz",
+      "no": null,
+      "club": "Bella Vista",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Porta",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abdón Reyes",
+      "no": null,
+      "club": "Sud América",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Plácido Rodríguez",
+      "no": null,
+      "club": "Rampla Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Sanguinetti",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Obdulio Varela",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Severino Varela",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "General Viana",
+      "no": null,
+      "club": "Central Español",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Félix Zaccour",
+      "no": null,
+      "club": "Sud América",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erebo Zunino",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

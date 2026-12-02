@@ -1,0 +1,254 @@
+{
+  "id": "2015-columbus-crew",
+  "year": 2015,
+  "club": "Columbus Crew SC",
+  "shortName": "CLB",
+  "title": {
+    "pt": "Vice da MLS 2015",
+    "en": "MLS 2015 runners-up",
+    "es": "Subcampeón de la MLS 2015"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#fedd00",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com 22 gols de Kei Kamara, artilheiro da liga ao lado de Giovinco, o Columbus Crew de Gregg Berhalter foi segundo do Leste com 53 pontos e eliminou o Montreal Impact e o New York Red Bulls, dono do Supporters' Shield. A final em casa, no Mapfre Stadium, começou com o gol mais rápido da história da MLS Cup: Diego Valeri marcou aos 27 segundos após erro do goleiro Steve Clark. Kamara descontou, mas o Portland Timbers venceu por 2 a 1.",
+    "en": "With 22 goals from Kei Kamara, the league's joint top scorer alongside Giovinco, Gregg Berhalter's Columbus Crew finished second in the East with 53 points and knocked out the Montreal Impact and Supporters' Shield winners New York Red Bulls. The home final at Mapfre Stadium began with the fastest goal in MLS Cup history: Diego Valeri scored after 27 seconds following a mistake by goalkeeper Steve Clark. Kamara replied, but Portland won 2-1.",
+    "es": "Con 22 goles de Kei Kamara, goleador de la liga junto a Giovinco, el Columbus Crew de Gregg Berhalter fue segundo del Este con 53 puntos y eliminó al Montreal Impact y al New York Red Bulls, dueño del Supporters' Shield. La final en casa, en el Mapfre Stadium, empezó con el gol más rápido de la historia de la MLS Cup: Diego Valeri anotó a los 27 segundos tras un error del arquero Steve Clark. Kamara descontó, pero el Portland Timbers ganó 2 a 1."
+  },
+  "players": [
+    {
+      "name": "Steve Clark",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tyson Wahl",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Klute",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Michael Parkhurst",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emanuel Pogatetz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tony Tchani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kristinn Steindórsson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mohammed Saeid",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Justin Meram",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Higuaín",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cedrick Mabwati",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevan George",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ethan Finlay",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Waylon Francis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hector Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ben Speas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aaron Schoenfeld",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wil Trapp",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chad Barson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gastón Sauro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kei Kamara",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Harrison Afful",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jack McInerney",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

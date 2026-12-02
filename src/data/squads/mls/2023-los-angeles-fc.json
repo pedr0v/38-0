@@ -1,0 +1,264 @@
+{
+  "id": "2023-los-angeles-fc",
+  "year": 2023,
+  "club": "Los Angeles FC",
+  "shortName": "LAF",
+  "title": {
+    "pt": "Vice da MLS 2023",
+    "en": "MLS 2023 runners-up",
+    "es": "Subcampeón de la MLS 2023"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#c39e6d"
+  },
+  "curiosity": {
+    "pt": "Campeão no ano anterior, o Los Angeles FC de Steve Cherundolo terminou em 3º na Conferência Oeste e voltou à final ao eliminar Vancouver, Seattle e Houston. Em Columbus, perdeu a MLS Cup por 2 a 1 para o Crew, com gol de Denis Bouanga, dono da Chuteira de Ouro com 20 gols na temporada regular. O time também perdeu a final da Liga dos Campeões da Concacaf para o León e fez 53 partidas no ano, recorde de um clube da MLS até então.",
+    "en": "Defending champions Los Angeles FC finished third in the Western Conference under Steve Cherundolo and returned to the final by knocking out Vancouver, Seattle and Houston. In Columbus they lost the MLS Cup 2-1 to the Crew, with a goal from Denis Bouanga, the Golden Boot winner with 20 regular season goals. LAFC also lost the CONCACAF Champions League final to León and played 53 matches that year, a record for an MLS team at the time.",
+    "es": "Campeón el año anterior, Los Angeles FC de Steve Cherundolo terminó tercero en la Conferencia Oeste y volvió a la final tras eliminar a Vancouver, Seattle y Houston. En Columbus perdió la MLS Cup 2 a 1 ante el Crew, con gol de Denis Bouanga, ganador de la Bota de Oro con 20 goles en la temporada regular. También perdió ante León la final de la Liga de Campeones de la Concacaf y jugó 53 partidos, récord de un club de la MLS hasta entonces."
+  },
+  "players": [
+    {
+      "name": "Eldin Jakupović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maxime Crépeau",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John McCarthy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Denil Maldonado",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Murillo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Palacios",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erik Dueñas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ryan Hollingshead",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergi Palencia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aaron Long",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julian Gaines",
+      "pos": [
+        "LD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ilie Sánchez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Timothy Tillman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Crisostomo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mateusz Bogusz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kellyn Acosta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Filip Krastev",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stipe Biuk",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario González",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Vela",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Olivera",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nathan Ordaz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Denis Bouanga",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

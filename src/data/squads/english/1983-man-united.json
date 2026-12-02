@@ -1,0 +1,364 @@
+{
+  "id": "1983-man-united",
+  "year": 1983,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 1983",
+    "en": "FA Cup 1983",
+    "es": "FA Cup 1983"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United de Ron Atkinson venceu a FA Cup numa goleada de desempate sobre o Brighton, com o adolescente Norman Whiteside marcando e o capitão Bryan Robson fazendo dois gols em Wembley.",
+    "en": "Ron Atkinson's United won the FA Cup in a replay rout of Brighton, with teenager Norman Whiteside scoring and captain Bryan Robson bagging a brace at Wembley.",
+    "es": "El United de Ron Atkinson ganó la FA Cup en una goleada de desempate sobre el Brighton, con el adolescente Norman Whiteside marcando y el capitán Bryan Robson firmando un doblete en Wembley."
+  },
+  "players": [
+    {
+      "name": "Gary Bailey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Agile England keeper and last line of the cup-winning side"
+      }
+    },
+    {
+      "name": "Jeff Wealands",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper offering cover"
+      }
+    },
+    {
+      "name": "Mike Duxbury",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile, dependable England right-back"
+      }
+    },
+    {
+      "name": "Arthur Albiston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Consistent Scottish left-back and reliable defender"
+      }
+    },
+    {
+      "name": "Kevin Moran",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Fearless Irish centre-half who threw himself into everything"
+      }
+    },
+    {
+      "name": "Gordon McQueen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering Scottish centre-back, a threat from set pieces"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Captain Marvel, the all-action England skipper who scored twice in the final"
+      }
+    },
+    {
+      "name": "Ray Wilkins",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Composed England midfielder pulling the strings alongside Robson"
+      }
+    },
+    {
+      "name": "Arnold Muhren",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant Dutch passer who scored the clinching penalty in the final"
+      }
+    },
+    {
+      "name": "Steve Coppell",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Flying England winger nearing the end of his career through injury"
+      }
+    },
+    {
+      "name": "Norman Whiteside",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Teenage prodigy who scored in the final and became Wembley's youngest scorer"
+      }
+    },
+    {
+      "name": "Frank Stapleton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Classy Irish centre-forward leading the line with poise"
+      }
+    },
+    {
+      "name": "Ashley Grimes",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Irish utility man covering defence and midfield"
+      }
+    },
+    {
+      "name": "Lou Macari",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Scottish forward in his final United years"
+      }
+    },
+    {
+      "name": "Alan Davies",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Young Welsh winger who deputised superbly in the cup final"
+      }
+    },
+    {
+      "name": "Remi Moses",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative midfielder providing bite in the engine room"
+      }
+    },
+    {
+      "name": "Peter Beardsley",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young forward who made a brief, early stop at Old Trafford"
+      }
+    },
+    {
+      "name": "John Gidman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking full-back providing cover on the right"
+      }
+    },
+    {
+      "name": "Scott McGarvey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young striker on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Nikola Jovanovic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Yugoslav defender in his final season at the club"
+      }
+    },
+    {
+      "name": "Paul McGrath",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gifted young Irish defender in his debut season before stardom"
+      }
+    },
+    {
+      "name": "Mark Dempsey",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder on the fringes of the squad"
+      }
+    }
+  ]
+}

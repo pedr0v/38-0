@@ -1,0 +1,375 @@
+{
+  "id": "2006-liverpool",
+  "year": 2006,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "FA Cup 2006",
+    "en": "FA Cup 2006",
+    "es": "FA Cup 2006"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool venceu a FA Cup de 2006 em uma final lembrada como 'a final do Gerrard', com Steven Gerrard arrastando seu time de uma desvantagem de 3 a 1 e forçando os pênaltis contra o West Ham.",
+    "en": "Liverpool won the 2006 FA Cup in a final remembered as 'the Gerrard final', with Steven Gerrard dragging his side back from 3-1 down and forcing penalties against West Ham.",
+    "es": "El Liverpool ganó la FA Cup de 2006 en una final recordada como 'la final de Gerrard', con Steven Gerrard arrastrando a su equipo desde una desventaja de 3-1 y forzando los penaltis contra el West Ham."
+  },
+  "players": [
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "agile Spanish goalkeeper who saved three penalties in the FA Cup final shoot-out"
+      }
+    },
+    {
+      "name": "Jerzy Dudek",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Polish goalkeeper and 2005 Istanbul hero now deputising at Anfield"
+      }
+    },
+    {
+      "name": "Steve Finnan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "reliable Irish right-back and an underrated cornerstone of the side"
+      }
+    },
+    {
+      "name": "Jamie Carragher",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "one-club England defender whose passion epitomised the team"
+      }
+    },
+    {
+      "name": "Sami Hyypia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "imposing Finnish centre-half and aerial dominator at the back"
+      }
+    },
+    {
+      "name": "Daniel Agger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ball-playing young Dane signed to refresh the defence"
+      }
+    },
+    {
+      "name": "John Arne Riise",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Norwegian left-back famed for his thunderous left-foot strikes"
+      }
+    },
+    {
+      "name": "Djimi Traore",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Malian defender offering cover across the back line"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "talismanic England captain whose stoppage-time stunner defined the FA Cup final"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant Spanish playmaker who sprayed passes from deep with rare precision"
+      }
+    },
+    {
+      "name": "Momo Sissoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "all-action Malian ball-winner who broke up play in midfield"
+      }
+    },
+    {
+      "name": "Luis Garcia",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "clever Spanish forward with a habit of scoring vital goals in big games"
+      }
+    },
+    {
+      "name": "Harry Kewell",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Australian winger whose flair lit up the flanks when fit"
+      }
+    },
+    {
+      "name": "Bolo Zenden",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Dutch wide man adding craft from the bench"
+      }
+    },
+    {
+      "name": "Jermaine Pennant",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky English winger providing pace down the right"
+      }
+    },
+    {
+      "name": "Dietmar Hamann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "shrewd German anchor who scored his penalty in the FA Cup shoot-out"
+      }
+    },
+    {
+      "name": "Peter Crouch",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering England striker with surprising touch leading the line"
+      }
+    },
+    {
+      "name": "Djibril Cisse",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "explosive France striker who opened the scoring in the FA Cup final"
+      }
+    },
+    {
+      "name": "Robbie Fowler",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Anfield icon back at the club for an emotional second spell"
+      }
+    },
+    {
+      "name": "Fernando Morientes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "decorated Spanish striker who never quite settled on Merseyside"
+      }
+    },
+    {
+      "name": "Mark Gonzalez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "speedy Chilean winger on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Jan Kromkamp",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch full-back who arrived in a January swap deal"
+      }
+    },
+    {
+      "name": "Scott Carson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English goalkeeper learning his trade as third choice"
+      }
+    }
+  ]
+}

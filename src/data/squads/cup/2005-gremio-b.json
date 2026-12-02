@@ -1,0 +1,360 @@
+{
+  "id": "2005-gremio-b",
+  "year": 2005,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Série B 2005",
+    "en": "Série B 2005",
+    "es": "Série B 2005"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com um dos elencos mais modestos de sua história, o Grêmio garantiu o acesso e o título na última rodada na 'Batalha dos Aflitos': Galatto pegou um pênalti e Anderson decidiu com o time jogando com seis na linha.",
+    "en": "With one of the most modest squads in its history, Grêmio secured promotion and the title on the final matchday in the 'Battle of the Aflitos': Galatto saved a penalty and Anderson settled it with the team playing with six men on the pitch.",
+    "es": "Con uno de los planteles más modestos de su historia, el Grêmio aseguró el ascenso y el título en la última fecha en la 'Batalla de los Aflitos': Galatto atajó un penal y Anderson la decidió con el equipo jugando con seis en cancha."
+  },
+  "players": [
+    {
+      "name": "Galatto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói da Batalha dos Aflitos, pegou o pênalti que valeu o acesso"
+      }
+    },
+    {
+      "name": "Marcelo Grohe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro da base que viraria ídolo do clube anos depois"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do acesso"
+      }
+    },
+    {
+      "name": "Patrício",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral versátil que cobria os dois lados"
+      }
+    },
+    {
+      "name": "Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de liderança da defesa do acesso"
+      }
+    },
+    {
+      "name": "Domingos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme na Batalha dos Aflitos"
+      }
+    },
+    {
+      "name": "Alejandro Escalona",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco campeão da Série B"
+      }
+    },
+    {
+      "name": "Marcelo Oliveira",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular na conquista do acesso"
+      }
+    },
+    {
+      "name": "Lucas Leiva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante revelado na base, daria a volta ao mundo no futebol europeu"
+      }
+    },
+    {
+      "name": "Glauber",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo do acesso"
+      }
+    },
+    {
+      "name": "Sandro Goiano",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista experiente do elenco de 2005"
+      }
+    },
+    {
+      "name": "Nunes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador da campanha do acesso"
+      }
+    },
+    {
+      "name": "Marcel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação do grupo campeão da Série B"
+      }
+    },
+    {
+      "name": "Marcelo Lipatín",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio que rodava entre meia e ataque"
+      }
+    },
+    {
+      "name": "Jean Beausejour",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta chileno que despontou na campanha do acesso"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita de velocidade do elenco de 2005"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcou o gol do acesso na Batalha dos Aflitos antes de brilhar na Europa"
+      }
+    },
+    {
+      "name": "Eduardo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de referência da campanha do título"
+      }
+    },
+    {
+      "name": "Pedro Junior",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem que somou gols no acesso"
+      }
+    },
+    {
+      "name": "Somália",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "atacante goleador do elenco gremista da Série B 2005"
+      }
+    },
+    {
+      "name": "Bruno Ferraz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do grupo campeão"
+      }
+    },
+    {
+      "name": "Eduardo Allax",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco do acesso de 2005"
+      }
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "copaamerica-2015-chile",
+  "year": 2015,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Campeão da Copa América de 2015",
+    "en": "2015 Copa América champions",
+    "es": "Campeón de la Copa América de 2015"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2015.",
+    "en": "This team won the 2015 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2015."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Claudio Bravo",
+      "no": "1",
+      "club": "Barcelona",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eugenio Mena",
+      "no": "2",
+      "club": "Cruzeiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miiko Albornoz",
+      "no": "3",
+      "club": "Hannover 96",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauricio Isla",
+      "no": "4",
+      "club": "Queens Park Rangers",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Silva",
+      "no": "5",
+      "club": "Club Brugge",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Pedro Fuenzalida",
+      "no": "6",
+      "club": "Boca Juniors",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "no": "7",
+      "club": "Arsenal",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "no": "8",
+      "club": "Juventus",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauricio Pinilla",
+      "no": "9",
+      "club": "Atalanta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Valdivia",
+      "no": "10",
+      "club": "Palmeiras",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eduardo Vargas",
+      "no": "11",
+      "club": "Queens Park Rangers",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo Garcés",
+      "no": "12",
+      "club": "Colo-Colo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Manuel Rojas",
+      "no": "13",
+      "club": "Universidad de Chile",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matías Fernández",
+      "no": "14",
+      "club": "Fiorentina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean Beausejour",
+      "no": "15",
+      "club": "Colo-Colo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Pizarro",
+      "no": "16",
+      "club": "Fiorentina",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gary Medel",
+      "no": "17",
+      "club": "Inter Milan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Jara",
+      "no": "18",
+      "club": "Mainz 05",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felipe Gutiérrez",
+      "no": "19",
+      "club": "Twente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Charles Aránguiz",
+      "no": "20",
+      "club": "Internacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Díaz",
+      "no": "21",
+      "club": "Hamburger SV",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ángelo Henríquez",
+      "no": "22",
+      "club": "Dinamo Zagreb",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Johnny Herrera",
+      "no": "23",
+      "club": "Universidad de Chile",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

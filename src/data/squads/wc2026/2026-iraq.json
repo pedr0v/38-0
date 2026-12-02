@@ -1,0 +1,427 @@
+{
+  "id": "2026-iraq",
+  "year": 2026,
+  "club": "Iraq",
+  "shortName": "IRQ",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#007A3D",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "De volta à Copa pela primeira vez desde 1986, o Iraque chegou a empatar com a Noruega com gol de cabeça de Aymen Hussein, mas perdeu por 4 a 1. Depois foi derrotado pela França por 3 a 0 e pelo Senegal por 5 a 0, e terminou o Mundial na última posição geral, pelo saldo de gols. Caiu na fase de grupos.",
+    "en": "Back at the World Cup for the first time since 1986, Iraq drew level with Norway through an Aymen Hussein header but lost 4-1. Defeats by France (3-0) and Senegal (5-0) followed, and Iraq ended the tournament last overall on goal difference. They went out in the group stage.",
+    "es": "De vuelta en el Mundial por primera vez desde 1986, Irak llegó a empatar ante Noruega con un cabezazo de Aymen Hussein, pero perdió 4 a 1. Luego cayó 3 a 0 con Francia y 5 a 0 con Senegal, y cerró el torneo en el último lugar general por diferencia de goles. Quedó eliminado en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Jalal Hassan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular, seguranca entre as traves dos Leoes.",
+          "en": "Starting goalkeeper, a safe pair of hands between the posts for the Lions.",
+          "es": "Portero titular, seguridad entre los palos de los Leones."
+        }
+      }
+    },
+    {
+      "name": "Fahad Talib",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva, opcao experiente no banco.",
+          "en": "Backup goalkeeper, an experienced option on the bench.",
+          "es": "Portero suplente, opción experimentada en el banquillo."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Basil",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Al-Shorta, terceira opcao confiavel na meta.",
+          "en": "Al-Shorta goalkeeper, a reliable third choice between the posts.",
+          "es": "Portero del Al-Shorta, tercera opción confiable bajo los palos."
+        }
+      }
+    },
+    {
+      "name": "Merchas Doski",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor formado na Europa, versatil pela direita.",
+          "en": "Defender developed in Europe, versatile on the right.",
+          "es": "Defensor formado en Europa, versátil por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Rebin Sulaka",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro da diaspora que reforcou a defesa iraquiana.",
+          "en": "Centre-back from the diaspora who reinforced the Iraqi defence.",
+          "es": "Central de la diáspora que reforzó la defensa iraquí."
+        }
+      }
+    },
+    {
+      "name": "Zaid Tahseen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor solido, presenca constante na zaga.",
+          "en": "Solid defender, a constant presence in the back line.",
+          "es": "Defensor sólido, presencia constante en la zaga."
+        }
+      }
+    },
+    {
+      "name": "Frans Putros",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro experiente da diaspora europeia, atua no Persib da Indonesia e da liderança a defesa.",
+          "en": "Experienced centre-back from the European diaspora, now at Indonesia's Persib, bringing leadership to the defence.",
+          "es": "Central experimentado de la diáspora europea, juega en el Persib de Indonesia y aporta liderazgo a la defensa."
+        }
+      }
+    },
+    {
+      "name": "Hussein Ali",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo de boa subida ao ataque, atua no Pogon Szczecin.",
+          "en": "Left-back with good overlapping runs, plays for Pogon Szczecin.",
+          "es": "Lateral izquierdo con buena proyección, juega en el Pogon Szczecin."
+        }
+      }
+    },
+    {
+      "name": "Manaf Younis",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral do Al-Shorta, opcao versatil pelos dois lados.",
+          "en": "Al-Shorta full-back, a versatile option on either flank.",
+          "es": "Lateral del Al-Shorta, opción versátil por ambas bandas."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Yahya",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Al-Shorta, solido na marcacao e no jogo aereo.",
+          "en": "Al-Shorta centre-back, solid in marking and in the air.",
+          "es": "Central del Al-Shorta, sólido en la marca y en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Mustafa Saadoon",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Defensor do Al-Shorta, reforco de marcacao no setor.",
+          "en": "Al-Shorta defender, a defensive reinforcement in the sector.",
+          "es": "Defensor del Al-Shorta, refuerzo de marca en el sector."
+        }
+      }
+    },
+    {
+      "name": "Akam Hashim",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito do Al-Zawraa, apoia o ataque pela direita.",
+          "en": "Right-back at Al-Zawraa, supports the attack down the right.",
+          "es": "Lateral derecho del Al-Zawraa, apoya el ataque por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Amir Al-Ammari",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista nascido na Suecia, motor do meio-campo.",
+          "en": "Midfielder born in Sweden, the engine of the midfield.",
+          "es": "Mediocampista nacido en Suecia, motor del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Ibrahim Bayesh",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de marcacao e chegada, equilibrio do setor.",
+          "en": "Defensive midfielder who marks and gets forward, the balance of the sector.",
+          "es": "Mediocampista defensivo de marca y llegada, equilibrio del sector."
+        }
+      }
+    },
+    {
+      "name": "Zidane Iqbal",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de qualidade revelado na base do Manchester United, hoje no Utrecht e cerebro do meio-campo iraquiano.",
+          "en": "Quality midfielder developed in Manchester United's academy, now at Utrecht and the brain of the Iraqi midfield.",
+          "es": "Mediocampista de calidad surgido en la cantera del Manchester United, hoy en el Utrecht y cerebro del mediocampo iraquí."
+        }
+      }
+    },
+    {
+      "name": "Kevin Yakob",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista da diaspora sueca, atua no AGF da Dinamarca.",
+          "en": "Midfielder from the Swedish diaspora, plays for Denmark's AGF.",
+          "es": "Mediocampista de la diáspora sueca, juega en el AGF de Dinamarca."
+        }
+      }
+    },
+    {
+      "name": "Aimar Sher",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante nascido na Suecia, atua no Sarpsborg 08 da Noruega.",
+          "en": "Defensive midfielder born in Sweden, plays for Norway's Sarpsborg 08.",
+          "es": "Mediocampista defensivo nacido en Suecia, juega en el Sarpsborg 08 noruego."
+        }
+      }
+    },
+    {
+      "name": "Zaid Ismail",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante do Al-Talaba, opcao de marcacao no meio-campo.",
+          "en": "Al-Talaba holding midfielder, a marking option in midfield.",
+          "es": "Mediocampista del Al-Talaba, opción de marca en el medio."
+        }
+      }
+    },
+    {
+      "name": "Youssef Amyn",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta formado na Alemanha, atua no AEK Larnaca e da velocidade pelas pontas.",
+          "en": "Winger developed in Germany, plays for AEK Larnaca and brings pace down the flanks.",
+          "es": "Extremo formado en Alemania, juega en el AEK Larnaca y aporta velocidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Ahmed Qasem",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-atacante habilidoso que atua no Nashville SC, aposta criativa pelo lado direito.",
+          "en": "Skilful attacking midfielder playing for Nashville SC, a creative outlet on the right.",
+          "es": "Mediapunta habilidoso que juega en el Nashville SC, recurso creativo por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Ali Jasim",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Jovem talento que jogou na Italia, futuro do ataque iraquiano.",
+          "en": "Young talent who played in Italy, the future of the Iraqi attack.",
+          "es": "Joven talento que jugó en Italia, futuro del ataque iraquí."
+        }
+      }
+    },
+    {
+      "name": "Aymen Hussein",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante artilheiro, principal referencia ofensiva.",
+          "en": "Goal-scoring striker, the main attacking reference.",
+          "es": "Delantero centro goleador, principal referencia ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Ali Al-Hamadi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante que se tornou o primeiro iraquiano a jogar na Premier League, pelo Ipswich Town.",
+          "en": "Striker who became the first Iraqi to play in the Premier League, with Ipswich Town.",
+          "es": "Delantero que se convirtió en el primer iraquí en jugar en la Premier League, con el Ipswich Town."
+        }
+      }
+    },
+    {
+      "name": "Mohanad Ali",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante goleador, opcao ofensiva de peso no banco.",
+          "en": "Goal-scoring forward, a heavyweight attacking option off the bench.",
+          "es": "Delantero goleador, opción ofensiva de peso en el banquillo."
+        }
+      }
+    },
+    {
+      "name": "Marko Farji",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta da diaspora noruegues, atua no Venezia da Italia.",
+          "en": "Winger from the Norwegian diaspora, plays for Italy's Venezia.",
+          "es": "Extremo de la diáspora noruega, juega en el Venezia de Italia."
+        }
+      }
+    },
+    {
+      "name": "Ali Yousif",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante do Al-Talaba, jovem com drible pelo lado direito.",
+          "en": "Al-Talaba forward, a young dribbler on the right wing.",
+          "es": "Delantero del Al-Talaba, joven gambeteador por la derecha."
+        }
+      }
+    }
+  ]
+}

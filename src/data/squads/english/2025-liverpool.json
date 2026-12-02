@@ -1,0 +1,364 @@
+{
+  "id": "2025-liverpool",
+  "year": 2025,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Premier League 2025",
+    "en": "Premier League 2025",
+    "es": "Premier League 2025"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Arne Slot, sucessor de Jürgen Klopp, o Liverpool conquistou o 20º título inglês, igualando o recorde do Manchester United, com quatro rodadas de antecedência: a taça veio com um 5 a 1 sobre o Tottenham em Anfield, em 27 de abril de 2025. Terminou com 84 pontos, dez à frente do Arsenal, e Mohamed Salah foi o artilheiro da liga, com 29 gols, e o melhor jogador da temporada.",
+    "en": "In Arne Slot's first season after Jürgen Klopp, Liverpool won a record-equalling 20th English title with four games to spare, sealed by a 5-1 win over Tottenham at Anfield on 27 April 2025. They finished on 84 points, ten clear of Arsenal, and Mohamed Salah took the Golden Boot with 29 league goals as well as the Player of the Season award.",
+    "es": "En la primera temporada de Arne Slot, sucesor de Jürgen Klopp, el Liverpool ganó su 20º título inglés, con lo que igualó el récord del Manchester United, a cuatro fechas del final: lo aseguró con un 5 a 1 sobre el Tottenham en Anfield el 27 de abril de 2025. Terminó con 84 puntos, diez más que el Arsenal, y Mohamed Salah fue el goleador de la liga, con 29 goles, y el mejor jugador de la temporada."
+  },
+  "players": [
+    {
+      "name": "Alisson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "First-choice keeper of Arne Slot's champions: 35 appearances, 28 of them in the league"
+      }
+    },
+    {
+      "name": "Caoimhin Kelleher",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Stood in for Alisson in 20 matches, ten of them in the league"
+      }
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "44 appearances and four goals in the title season"
+      }
+    },
+    {
+      "name": "Conor Bradley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "29 appearances in the title season, 14 of them as a starter"
+      }
+    },
+    {
+      "name": "Virgil van Dijk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Started all 49 of his matches, scored five goals and made the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Ibrahima Konate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "42 appearances and two goals, one of them in the 3-1 Champions League win at Milan"
+      }
+    },
+    {
+      "name": "Joe Gomez",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "17 appearances in the title season, 11 as a starter"
+      }
+    },
+    {
+      "name": "Jarell Quansah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "25 appearances in the title season, 13 as a starter"
+      }
+    },
+    {
+      "name": "Andrew Robertson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "45 appearances in the title season, 38 as a starter"
+      }
+    },
+    {
+      "name": "Kostas Tsimikas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "29 appearances in the title season, 18 as a starter"
+      }
+    },
+    {
+      "name": "Ryan Gravenberch",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Premier League Young Player of the Season: started all 49 of his matches"
+      }
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "PFA Team of the Year: 49 appearances, seven goals, one in the 5-1 title clincher against Tottenham"
+      }
+    },
+    {
+      "name": "Dominik Szoboszlai",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "49 appearances and eight goals in the title season"
+      }
+    },
+    {
+      "name": "Curtis Jones",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "46 appearances and three league goals"
+      }
+    },
+    {
+      "name": "Wataru Endo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "32 appearances, 25 of them from the bench"
+      }
+    },
+    {
+      "name": "Harvey Elliott",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scored the 87th-minute winner away to Paris Saint-Germain in the Champions League round of 16"
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Golden Boot with 29 league goals and Player of the Season: 34 goals in 52 games"
+      }
+    },
+    {
+      "name": "Luis Diaz",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "17 goals, 13 of them in the league, and a Champions League hat-trick against Bayer Leverkusen"
+      }
+    },
+    {
+      "name": "Cody Gakpo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "18 goals in all competitions: ten in the league and five in the EFL Cup"
+      }
+    },
+    {
+      "name": "Diogo Jota",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Nine goals in 37 appearances in what turned out to be his final season"
+      }
+    },
+    {
+      "name": "Darwin Nunez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Two late goals off the bench beat Brentford 2-0 in Liverpool's 6,000th competitive game"
+      }
+    },
+    {
+      "name": "Federico Chiesa",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Juventus for £10 million, scored Liverpool's goal in the EFL Cup final"
+      }
+    }
+  ]
+}

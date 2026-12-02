@@ -1,0 +1,388 @@
+{
+  "id": "2004-santo-andre",
+  "year": 2004,
+  "club": "Santo André",
+  "shortName": "STA",
+  "title": {
+    "pt": "Copa do Brasil 2004",
+    "en": "Copa do Brasil 2004",
+    "es": "Copa do Brasil 2004"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#005BAC",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Ramalhão protagonizou um dos maiores contos de fadas do futebol brasileiro: time da Série B, bateu o Flamengo no Maracanã (2 a 0) e levantou a Copa do Brasil de 2004.",
+    "en": "Ramalhão starred in one of the greatest fairy tales of Brazilian football: a Série B side, it beat Flamengo at the Maracanã (2–0) and lifted the 2004 Copa do Brasil.",
+    "es": "El Ramalhão protagonizó uno de los mayores cuentos de hadas del fútbol brasileño: equipo de la Série B, venció a Flamengo en el Maracaná (2 a 0) y levantó la Copa do Brasil de 2004."
+  },
+  "players": [
+    {
+      "name": "Julio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular do conto de fadas do Ramalhão"
+      }
+    },
+    {
+      "name": "Ângelo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro que teria longa carreira em Inter e Vasco"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito titular da campanha do título inédito"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro central firme na conquista improvável"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dupla de zaga do time da Cinderela de 2004"
+      }
+    },
+    {
+      "name": "Da Guia",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil pela esquerda na campanha campeã"
+      }
+    },
+    {
+      "name": "Dirceu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "âncora do meio-campo no título do Ramalhão"
+      }
+    },
+    {
+      "name": "Ramalho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor do meio-campo e destaque da campanha histórica"
+      }
+    },
+    {
+      "name": "Dodô",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de ligação no time do título inédito"
+      }
+    },
+    {
+      "name": "Élvis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia que marcou na final histórica no Maracanã"
+      }
+    },
+    {
+      "name": "Sandro Gaúcho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "artilheiro do título e símbolo da Cinderela de 2004"
+      }
+    },
+    {
+      "name": "Osmar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de ataque na conquista improvável"
+      }
+    },
+    {
+      "name": "Fumagalli",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criatividade pelos lados, futuro ídolo do Goiás"
+      }
+    },
+    {
+      "name": "Sérgio Soares",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante experiente que depois viraria treinador"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo de rodízio na campanha campeã"
+      }
+    },
+    {
+      "name": "Júnior Acosta",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco da conquista"
+      }
+    },
+    {
+      "name": "Dedimar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de reposição no time do título"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do grupo da Cinderela"
+      }
+    },
+    {
+      "name": "Diego Padilha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor jovem no elenco campeão de 2004"
+      }
+    },
+    {
+      "name": "Romerito",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição na campanha histórica"
+      }
+    },
+    {
+      "name": "Tássio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de meio-campo no grupo do título inédito"
+      }
+    },
+    {
+      "name": "Anderson Careca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do banco na conquista do Ramalhão"
+      }
+    },
+    {
+      "name": "Jean Carlos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de reposição no elenco campeão"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem completando o grupo da Cinderela"
+      }
+    }
+  ]
+}

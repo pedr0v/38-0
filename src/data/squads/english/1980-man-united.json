@@ -1,0 +1,329 @@
+{
+  "id": "1980-man-united",
+  "year": 1980,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Vice da First Division 1980",
+    "en": "First Division 1980 runners-up",
+    "es": "Subcampeón de la First Division 1980"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Manchester United de Dave Sexton pressionou duramente os campeões Liverpool para terminar como vice-campeão da First Division em 1979-80, sua melhor colocação na liga em mais de uma década.",
+    "en": "Dave Sexton's Manchester United pushed champions Liverpool hard to finish First Division runners-up in 1979-80, their best league finish in over a decade.",
+    "es": "El Manchester United de Dave Sexton presionó duramente a los campeones Liverpool para terminar como subcampeón de la First Division en 1979-80, su mejor clasificación en la liga en más de una década."
+  },
+  "players": [
+    {
+      "name": "Gary Bailey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "agile young England goalkeeper and a fine shot-stopper"
+      }
+    },
+    {
+      "name": "Paddy Roche",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish reserve goalkeeper providing cover"
+      }
+    },
+    {
+      "name": "Jimmy Nicholl",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "attacking Northern Ireland right-back and reliable defender"
+      }
+    },
+    {
+      "name": "Stewart Houston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Scottish left-back providing solidity"
+      }
+    },
+    {
+      "name": "Arthur Albiston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "consistent, dependable Scottish left-back and academy graduate"
+      }
+    },
+    {
+      "name": "Gordon McQueen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering, aerially dominant Scottish centre-half and goal threat"
+      }
+    },
+    {
+      "name": "Martin Buchan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cool, classy Scottish captain and elegant defensive organiser"
+      }
+    },
+    {
+      "name": "Kevin Moran",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "brave, blood-and-bandages Irish centre-half and former Gaelic footballer"
+      }
+    },
+    {
+      "name": "Sammy McIlroy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "creative Northern Ireland midfielder, the 'last Busby Babe'"
+      }
+    },
+    {
+      "name": "Lou Macari",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lively, intelligent Scottish forward-midfielder and goal threat"
+      }
+    },
+    {
+      "name": "Steve Coppell",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless, intelligent England winger and a model of consistency"
+      }
+    },
+    {
+      "name": "Mickey Thomas",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic, all-action Welsh winger with boundless running"
+      }
+    },
+    {
+      "name": "Jimmy Greenhoff",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever, unselfish forward and provider for his strike partners"
+      }
+    },
+    {
+      "name": "Joe Jordan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "rugged, fearless Scottish striker and a powerful aerial focal point"
+      }
+    },
+    {
+      "name": "Andy Ritchie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young local striker who scored useful goals in the title race"
+      }
+    },
+    {
+      "name": "Mike Duxbury",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young defender coming through the ranks"
+      }
+    },
+    {
+      "name": "David McCreery",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-running Northern Ireland midfielder and useful super-sub"
+      }
+    },
+    {
+      "name": "Ashley Grimes",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Irish left-sided player providing cover"
+      }
+    },
+    {
+      "name": "Tom Connell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back on the books"
+      }
+    },
+    {
+      "name": "Nikola Jovanovic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Yugoslav defender and United's first foreign signing, arriving mid-season"
+      }
+    }
+  ]
+}

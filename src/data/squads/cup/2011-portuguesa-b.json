@@ -1,0 +1,311 @@
+{
+  "id": "2011-portuguesa-b",
+  "year": 2011,
+  "club": "Portuguesa",
+  "shortName": "POR",
+  "title": {
+    "pt": "Série B 2011",
+    "en": "Série B 2011",
+    "es": "Série B 2011"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "tmUrl": "https://www.transfermarkt.us/associacao-portuguesa-de-desportos-sp-/kader/verein/10247/saison_id/2011/plus/1",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#007A33"
+  },
+  "curiosity": {
+    "pt": "A Lusa foi campeã da Série B de 2011 e retornou à elite após anos longe da primeira divisão.",
+    "en": "The Lusa were champions of the 2011 Série B and returned to the top flight after years away from the first division.",
+    "es": "La Lusa fue campeona de la Série B de 2011 y regresó a la élite tras años lejos de la primera división."
+  },
+  "players": [
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Luis Ricardo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Moisés Moura",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Valdomiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Renato Chaves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Leandro Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcelo Cordeiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Maylson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ferdinando",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Diego Souza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Edno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Bruno Mineiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Léo Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Héverton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Boquita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Marcelinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ricardo Jesus",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Ananias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    },
+    {
+      "name": "Glédson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "id": "2018-cruzeiro-cdb",
+  "year": 2018,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Copa do Brasil 2018",
+    "en": "Copa do Brasil 2018",
+    "es": "Copa do Brasil 2018"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#003DA5",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bicampeão seguido da competição, o Cruzeiro bateu o Corinthians na final e chegou ao sexto título, isolando-se como o maior Rei de Copas do Brasil.",
+    "en": "Back-to-back champions of the competition, Cruzeiro beat Corinthians in the final to reach their sixth title, standing alone as Brazil's greatest King of Cups.",
+    "es": "Bicampeón consecutivo de la competición, el Cruzeiro venció al Corinthians en la final y llegó a su sexto título, destacándose como el mayor Rey de Copas de Brasil."
+  },
+  "players": [
+    {
+      "name": "Fábio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo eterno, chegou a 800 jogos pelo clube no ano do bi"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Cebolinha, lateral direito ofensivo do título"
+      }
+    },
+    {
+      "name": "Ezequiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade no rodízio da lateral direita"
+      }
+    },
+    {
+      "name": "Dedé",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "muralha de volta à grande forma, líder da zaga"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e parceiro de Dedé na defesa do bi"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de bom passe no rodízio celeste"
+      }
+    },
+    {
+      "name": "Manoel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de confiança no rodízio da zaga"
+      }
+    },
+    {
+      "name": "Egídio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo ofensivo titular do título"
+      }
+    },
+    {
+      "name": "Marcelo Hermes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva da conquista"
+      }
+    },
+    {
+      "name": "Henrique",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e cérebro do meio-campo celeste"
+      }
+    },
+    {
+      "name": "Lucas Romero",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino de marcação forte no meio campo"
+      }
+    },
+    {
+      "name": "Ariel Cabral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante argentino de chegada no rodízio"
+      }
+    },
+    {
+      "name": "Lucas Silva",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria celeste de passe limpo, de volta ao clube"
+      }
+    },
+    {
+      "name": "Robinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criação e passe no meio da conquista do bi"
+      }
+    },
+    {
+      "name": "Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio genial, atuações mágicas no título"
+      }
+    },
+    {
+      "name": "Thiago Neves",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talento e bola parada decisivos no bi"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de rodízio pelos lados do ataque"
+      }
+    },
+    {
+      "name": "Fred",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante experiente, reforço de peso do ataque"
+      }
+    },
+    {
+      "name": "Hernán Barcos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Pirata, faro de gol no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Raniel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem de movimentação no título"
+      }
+    },
+    {
+      "name": "Sassá",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área do plantel campeão"
+      }
+    },
+    {
+      "name": "David",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz de rotação no ataque celeste"
+      }
+    },
+    {
+      "name": "Bruno Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rotação no elenco do bi"
+      }
+    }
+  ]
+}

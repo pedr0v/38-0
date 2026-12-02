@@ -1,0 +1,403 @@
+{
+  "id": "1975-internacional",
+  "year": 1975,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Brasileirão 1975",
+    "en": "Brasileirão 1975",
+    "es": "Brasileirão 1975"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No Beira-Rio lotado, Figueroa subiu sob um facho de luz para fazer de cabeça o gol do 1 a 0 sobre o Cruzeiro, dando ao Inter o primeiro título nacional de um clube gaúcho.",
+    "en": "At a packed Beira-Rio, Figueroa rose under a beam of light to head in the goal of the 1-0 win over Cruzeiro, giving Inter the first national title for a club from Rio Grande do Sul.",
+    "es": "En el Beira-Rio repleto, Figueroa saltó bajo un haz de luz para marcar de cabeza el gol del 1 a 0 sobre el Cruzeiro, dándole al Inter el primer título nacional de un club gaúcho."
+  },
+  "players": [
+    {
+      "name": "Manga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lenda do gol brasileiro, aos 38 anos foi o goleiro menos vazado do campeonato"
+      }
+    },
+    {
+      "name": "Ilo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão de 1975"
+      }
+    },
+    {
+      "name": "Cláudio Duarte",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito de ofício na campanha do primeiro título"
+      }
+    },
+    {
+      "name": "Valdir",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular pela direita na decisão contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Figueroa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "zagueiro chileno eleito o melhor da América, autor do gol iluminado do título"
+      }
+    },
+    {
+      "name": "Hermínio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano parceiro de Figueroa na zaga campeã"
+      }
+    },
+    {
+      "name": "Pontes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco campeão de 1975"
+      }
+    },
+    {
+      "name": "Vacaria",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo de confiança de Rubens Minelli na campanha"
+      }
+    },
+    {
+      "name": "Chico Fraga",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem lateral que foi titular na grande decisão de 1975"
+      }
+    },
+    {
+      "name": "Caçapava",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio do meio-campo bicampeão"
+      }
+    },
+    {
+      "name": "Batista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem volante que despontava antes de virar nome de Seleção"
+      }
+    },
+    {
+      "name": "Falcão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aos 21 anos já era o cérebro do time, futuro Rei de Roma"
+      }
+    },
+    {
+      "name": "Carpegiani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia inteligente, peça-chave do time de Rubens Minelli"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão contra o Cruzeiro no Beira-Rio"
+      }
+    },
+    {
+      "name": "Valdomiro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta da Copa de 1974, cruzou para o gol do título de Figueroa"
+      }
+    },
+    {
+      "name": "Flávio Minuano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "artilheiro do campeonato com 16 gols na campanha do título"
+      }
+    },
+    {
+      "name": "Claudiomiro",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ídolo colorado do início dos anos 70, rodízio no ataque campeão"
+      }
+    },
+    {
+      "name": "Lula",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda driblador, titular nas duas conquistas nacionais"
+      }
+    },
+    {
+      "name": "Escurinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de velocidade do elenco campeão"
+      }
+    },
+    {
+      "name": "Schneider",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro do elenco colorado campeão de 1975"
+      }
+    },
+    {
+      "name": "Beretta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva da defesa comandada por Figueroa"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor do grupo campeão do primeiro título nacional gaúcho"
+      }
+    },
+    {
+      "name": "Bolinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do time de Rubens Minelli"
+      }
+    },
+    {
+      "name": "Lino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco campeão de 1975"
+      }
+    },
+    {
+      "name": "Alcione",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de reposição do grupo colorado"
+      }
+    }
+  ]
+}

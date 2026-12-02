@@ -1,0 +1,300 @@
+{
+  "id": "1990-sao-paulo-vice",
+  "year": 1990,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice do Brasileirão 1990",
+    "en": "Brasileirão 1990 runners-up",
+    "es": "Subcampeón del Brasileirão 1990"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "No primeiro ano de Telê Santana, o tricolor perdeu a decisão para o Corinthians com o gol de Tupãzinho no Morumbi; o vice doeu, mas dali nasceu a base do tri de 91 e do bi mundial.",
+    "en": "In Telê Santana's first year, the tricolor lost the final to Corinthians on Tupãzinho's goal at the Morumbi; the runner-up spot hurt, but from there was born the core of the 91 title and the two-time world championship.",
+    "es": "En el primer año de Telê Santana, el tricolor perdió la final ante el Corinthians con el gol de Tupãzinho en el Morumbi; el subcampeonato dolió, pero de ahí nació la base del tricampeonato del 91 y del bicampeonato mundial."
+  },
+  "players": [
+    {
+      "name": "Zetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 90 e assumiu o gol que defenderia na era de ouro de Telê"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "perdeu a vaga para Zetti antes de seguir para o Flamengo"
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o garoto lançado por Telê nas finais de 90 viraria o lateral mais vitorioso do mundo"
+      }
+    },
+    {
+      "name": "Zé Teodoro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na segunda final contra o Corinthians"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular nas duas finais do Majestoso decisivo"
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "voltou da Copa de 90 para reforçar a defesa tricolor"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "improvisou na zaga nas finais contra o Corinthians"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral elegante de 20 anos, futuro campeão mundial em 94"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de 86 ainda à disposição de Telê"
+      }
+    },
+    {
+      "name": "Flávio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante das finais de 90"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular nas duas decisões; seria campeão em 91"
+      }
+    },
+    {
+      "name": "Raí",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o camisa 10 do vice de 90 explodiria como gênio do tri em 91"
+      }
+    },
+    {
+      "name": "Marcelo Conti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou no lugar de Raí na segunda final"
+      }
+    },
+    {
+      "name": "Sidnei",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano do clube no rodízio ofensivo de Telê"
+      }
+    },
+    {
+      "name": "Elivélton",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ala de fôlego infinito titular nas duas finais"
+      }
+    },
+    {
+      "name": "Mário Tilico",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular nas finais de 90; em 91 marcaria o gol do título"
+      }
+    },
+    {
+      "name": "Eliel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante titular do Majestoso que decidiu o Brasileirão"
+      }
+    },
+    {
+      "name": "Alcindo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na primeira final contra o Corinthians"
+      }
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "2018-paris-saint-germain",
+  "year": 2018,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Ligue 1 2018",
+    "en": "Ligue 1 2018",
+    "es": "Ligue 1 2018"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Neymar chegou por 222 milhões de euros, recorde mundial. O Paris Saint-Germain de Unai Emery marcou 108 gols na liga, somou 93 pontos e garantiu o sétimo título francês com cinco rodadas de antecedência ao golear o Monaco por 7 a 1 em 15 de abril de 2018. Edinson Cavani foi o artilheiro do campeonato com 28 gols, e o time ainda ganhou a Copa da França e a Copa da Liga, mas caiu para o Real Madrid nas oitavas da Champions.",
+    "en": "The season opened with the signing of Neymar for a world record fee of €222 million. Unai Emery's Paris Saint-Germain scored 108 league goals, collected 93 points and sealed a seventh French title with five games to spare by thrashing Monaco 7-1 on 15 April 2018. Edinson Cavani topped the league scoring chart with 28 goals, and PSG also won the Coupe de France and the Coupe de la Ligue, but lost to Real Madrid in the Champions League round of 16.",
+    "es": "Neymar llegó por 222 millones de euros, récord mundial. El Paris Saint-Germain de Unai Emery marcó 108 goles en la liga, sumó 93 puntos y aseguró su séptimo título francés con cinco fechas de anticipación al golear 7 a 1 al Mónaco el 15 de abril de 2018. Edinson Cavani fue el goleador del campeonato con 28 tantos, y el equipo ganó además la Copa de Francia y la Copa de la Liga, pero cayó ante el Real Madrid en octavos de la Champions."
+  },
+  "players": [
+    {
+      "name": "Kevin Trapp",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Presnel Kimpembe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Verratti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neymar",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alphonse Areola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yuri Berchiche",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lassana Diarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Layvin Kurzawa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julian Draxler",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christopher Nkunku",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adrien Rabiot",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Pastore",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dani Alves",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

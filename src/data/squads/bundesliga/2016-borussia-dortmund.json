@@ -1,0 +1,244 @@
+{
+  "id": "2016-borussia-dortmund",
+  "year": 2016,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Vice da Bundesliga 2016",
+    "en": "Bundesliga 2016 runners-up",
+    "es": "Subcampeón de la Bundesliga 2016"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Sétimo na temporada anterior, o Dortmund de Thomas Tuchel, sucessor de Jürgen Klopp, somou 78 pontos e ficou em segundo, dez atrás do Bayern, com a maior invencibilidade da liga, de 15 jogos. Pierre-Emerick Aubameyang fez 25 gols na Bundesliga e 39 no total. O time perdeu a final da Copa da Alemanha para o Bayern nos pênaltis, por 4 a 3, após 0 a 0, e caiu nas quartas da Liga Europa diante do Liverpool.",
+    "en": "Seventh the season before, Dortmund under Thomas Tuchel, Jürgen Klopp's successor, finished second on 78 points, ten behind Bayern, with the league's longest unbeaten run of 15 games. Pierre-Emerick Aubameyang scored 25 Bundesliga goals and 39 in all. They lost the DFB-Pokal final to Bayern 4-3 on penalties after a 0-0 draw and went out of the Europa League quarter-finals against Liverpool.",
+    "es": "Séptimo la temporada anterior, el Dortmund de Thomas Tuchel, sucesor de Jürgen Klopp, terminó segundo con 78 puntos, diez menos que el Bayern, y tuvo el invicto más largo de la liga, de 15 partidos. Pierre-Emerick Aubameyang marcó 25 goles en la Bundesliga y 39 en total. Perdió la final de la Copa de Alemania ante el Bayern 4 a 3 en penales tras un 0 a 0 y cayó en cuartos de la Europa League frente al Liverpool."
+  },
+  "players": [
+    {
+      "name": "Roman Weidenfeller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roman Bürki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neven Subotić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sokratis Papastathopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Łukasz Piszczek",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matthias Ginter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Schmelzer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erik Durm",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sven Bender",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "İlkay Gündoğan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Henrikh Mkhitaryan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Moritz Leitner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nuri Şahin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Pulisic",
+      "pos": [
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Shinji Kagawa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Castro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Felix Passlack",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julian Weigl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Reus",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pierre-Emerick Aubameyang",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

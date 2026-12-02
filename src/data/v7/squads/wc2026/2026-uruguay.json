@@ -1,0 +1,420 @@
+{
+  "id": "2026-uruguay",
+  "year": 2026,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#5CBFEB",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Bielsa, o Uruguai mistura a garra histórica da Celeste com uma geração talentosa liderada por Valverde e Núñez na Copa 2026.",
+    "en": "Under Bielsa, Uruguay blend the Celeste's historic grit with a talented generation led by Valverde and Núñez at the Copa 2026.",
+    "es": "Bajo el mando de Bielsa, Uruguay mezcla la garra histórica de la Celeste con una generación talentosa liderada por Valverde y Núñez en la Copa 2026."
+  },
+  "players": [
+    {
+      "name": "Sergio Rochet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular da Celeste, seguro e regular nas Eliminatorias.",
+          "en": "First-choice goalkeeper of the Celeste, reliable and consistent in the qualifiers.",
+          "es": "Portero titular de la Celeste, seguro y regular en las Eliminatorias."
+        }
+      }
+    },
+    {
+      "name": "Santiago Mele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro uruguaio destaque do Junior de Barranquilla",
+          "en": "Uruguayan goalkeeper, a standout for Junior de Barranquilla",
+          "es": "portero uruguayo, figura del Junior de Barranquilla"
+        }
+      }
+    },
+    {
+      "name": "Guillermo Varela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito do Flamengo, experiente e seguro na marcacao e no apoio.",
+          "en": "Flamengo right-back, experienced and reliable in defence and going forward.",
+          "es": "Lateral derecho del Flamengo, experimentado y seguro en la marca y en el apoyo."
+        }
+      }
+    },
+    {
+      "name": "Ronald Araujo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Barcelona, forte na marcacao e no jogo aereo.",
+          "en": "Barcelona centre-back, strong in the tackle and in the air.",
+          "es": "Central del Barcelona, fuerte en la marca y en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Jose Maria Gimenez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor aguerrido do Atletico de Madrid, lider da zaga.",
+          "en": "Battle-hardened defender of Atletico de Madrid, leader of the back line.",
+          "es": "Defensor aguerrido del Atlético de Madrid, líder de la zaga."
+        }
+      }
+    },
+    {
+      "name": "Mathias Olivera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo do Napoli, consistente na defesa e no apoio.",
+          "en": "Napoli left-back, consistent in defence and going forward.",
+          "es": "Lateral izquierdo del Napoli, consistente en la defensa y en el apoyo."
+        }
+      }
+    },
+    {
+      "name": "Joaquin Piquerez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo do Palmeiras, forte fisicamente e com bom apoio ofensivo.",
+          "en": "Palmeiras left-back, physically strong with good attacking support.",
+          "es": "Lateral izquierdo del Palmeiras, fuerte físicamente y con buen apoyo ofensivo."
+        }
+      }
+    },
+    {
+      "name": "Sebastian Caceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do America-MEX, opcao solida e em evolucao na defesa.",
+          "en": "Centre-back of America-MEX, a solid and developing option in defence.",
+          "es": "Central del América-MEX, opción sólida y en evolución en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Manuel Ugarte",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de marcacao incansavel, blindagem do meio uruguaio.",
+          "en": "Tireless ball-winning defensive midfielder, the shield of the Uruguayan midfield.",
+          "es": "Mediocampista defensivo de marca incansable, blindaje del medio uruguayo."
+        }
+      }
+    },
+    {
+      "name": "Federico Valverde",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Estrela do Real Madrid, motor completo do meio-campo e lider da geracao.",
+          "en": "Real Madrid star, a complete midfield engine and leader of the generation.",
+          "es": "Estrella del Real Madrid, motor completo del mediocampo y líder de la generación."
+        }
+      }
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante tecnico do Tottenham, equilibrio entre marcar e construir.",
+          "en": "Technical defensive midfielder of Tottenham, balance between winning the ball and building play.",
+          "es": "Mediocampista defensivo técnico del Tottenham, equilibrio entre marcar y construir."
+        }
+      }
+    },
+    {
+      "name": "Nicolas De La Cruz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo, da o ultimo passe e organiza o ataque.",
+          "en": "Creative midfielder, provides the final pass and organises the attack.",
+          "es": "Mediapunta creativo, da el último pase y organiza el ataque."
+        }
+      }
+    },
+    {
+      "name": "Giorgian De Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-armador do Flamengo, craque tecnico e decisivo na criacao da Celeste.",
+          "en": "Flamengo playmaker, a technical and decisive creative force for the Celeste.",
+          "es": "Mediapunta del Flamengo, crack técnico y decisivo en la creación de la Celeste."
+        }
+      }
+    },
+    {
+      "name": "Facundo Pellistri",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz e driblador, desequilibra pela direita.",
+          "en": "Fast, dribbling winger who unbalances defences down the right.",
+          "es": "Extremo veloz y driblador, desequilibra por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Brian Rodriguez",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz do America-MEX, encara o marcador e leva perigo pelos dois lados.",
+          "en": "Fast winger of America-MEX, takes on his marker and threatens from both flanks.",
+          "es": "Extremo veloz del América-MEX, encara al marcador y genera peligro por ambas bandas."
+        }
+      }
+    },
+    {
+      "name": "Maximiliano Araujo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta-esquerda em ascensao, energia e velocidade pelo lado.",
+          "en": "Rising left winger, energy and speed down the flank.",
+          "es": "Extremo izquierdo en ascenso, energía y velocidad por la banda."
+        }
+      }
+    },
+    {
+      "name": "Darwin Nunez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante potente e veloz, referencia de gols da Celeste.",
+          "en": "Powerful and fast striker, the goalscoring reference of the Celeste.",
+          "es": "Delantero centro potente y veloz, referencia de goles de la Celeste."
+        }
+      }
+    },
+    {
+      "name": "Federico Vinas",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante movel, alterna entre a ponta e o centro do ataque.",
+          "en": "Mobile forward who alternates between the wing and the centre of the attack.",
+          "es": "Atacante móvil, alterna entre el extremo y el centro del ataque."
+        }
+      }
+    },
+    {
+      "name": "Fernando Muslera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Goleiro veterano, volta para disputar sua quinta Copa pela Celeste.",
+          "en": "Veteran goalkeeper, back to play his fifth World Cup for the Celeste.",
+          "es": "Portero veterano, vuelve para disputar su quinta Copa con la Celeste."
+        }
+      }
+    },
+    {
+      "name": "Santiago Bueno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Wolverhampton, forte fisicamente e seguro na marcacao.",
+          "en": "Wolverhampton centre-back, physically strong and reliable in defence.",
+          "es": "Central del Wolverhampton, fuerte físicamente y seguro en la marca."
+        }
+      }
+    },
+    {
+      "name": "Matias Vina",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo do River Plate, bom apoio ofensivo pela ponta.",
+          "en": "River Plate left-back, good attacking support down the flank.",
+          "es": "Lateral izquierdo del River Plate, buen apoyo ofensivo por la banda."
+        }
+      }
+    },
+    {
+      "name": "Emiliano Martinez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Palmeiras, dinamico e com boa chegada ao ataque.",
+          "en": "Palmeiras midfielder, dynamic with good arrival into attack.",
+          "es": "Mediocampista del Palmeiras, dinámico y con buena llegada al ataque."
+        }
+      }
+    },
+    {
+      "name": "Juan Manuel Sanabria",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Versatil pelo lado esquerdo, atua como lateral e como volante.",
+          "en": "Versatile down the left, plays as full-back and as a midfielder.",
+          "es": "Versátil por la izquierda, juega como lateral y como volante."
+        }
+      }
+    },
+    {
+      "name": "Rodrigo Zalazar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia tecnico do Braga, bom pe e chegada ao ataque.",
+          "en": "Technical Braga midfielder, good left foot and arrival into attack.",
+          "es": "Mediapunta técnico del Braga, buen pie y llegada al ataque."
+        }
+      }
+    },
+    {
+      "name": "Agustin Canobbio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta-direita do Fluminense, veloz e trabalhador pela faixa.",
+          "en": "Fluminense right winger, fast and hard-working down the flank.",
+          "es": "Extremo derecho del Fluminense, veloz y trabajador por la banda."
+        }
+      }
+    },
+    {
+      "name": "Rodrigo Aguirre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante goleador do America-MEX, opcao de area.",
+          "en": "Goalscoring centre-forward of America-MEX, a box option.",
+          "es": "Delantero centro goleador del América-MEX, opción de área."
+        }
+      }
+    }
+  ]
+}

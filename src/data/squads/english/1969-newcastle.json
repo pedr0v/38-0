@@ -1,0 +1,365 @@
+{
+  "id": "1969-newcastle",
+  "year": 1969,
+  "club": "Newcastle United",
+  "shortName": "NEW",
+  "title": {
+    "pt": "Fairs Cup 1969",
+    "en": "Fairs Cup 1969",
+    "es": "Fairs Cup 1969"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#241F20",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua estreia europeia, o Newcastle conquistou a Inter-Cities Fairs Cup, batendo o Ujpest Dozsa por 6 a 2 no agregado da final.",
+    "en": "On their European debut Newcastle won the Inter-Cities Fairs Cup, beating Ujpest Dozsa 6-2 on aggregate in the final.",
+    "es": "En su debut europeo, el Newcastle conquistó la Inter-Cities Fairs Cup, venciendo al Ujpest Dozsa por 6 a 2 en el global de la final."
+  },
+  "players": [
+    {
+      "name": "Willie McFaul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "brave Northern Ireland goalkeeper and later Newcastle manager"
+      }
+    },
+    {
+      "name": "Martin Burleigh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve keeper at St James' Park"
+      }
+    },
+    {
+      "name": "David Craig",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "steady Northern Ireland right-back and long-serving club man"
+      }
+    },
+    {
+      "name": "Frank Clark",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back who later won the European Cup with Nottingham Forest"
+      }
+    },
+    {
+      "name": "Ollie Burton",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile Welsh defender and reliable squad leader"
+      }
+    },
+    {
+      "name": "John McNamee",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rugged, no-nonsense Scottish centre-half adored by the Geordie fans"
+      }
+    },
+    {
+      "name": "Bobby Moncur",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the Scottish captain who scored three times in the final, the hero of the European triumph"
+      }
+    },
+    {
+      "name": "Tommy Gibb",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working Scottish midfielder who covered every blade of grass"
+      }
+    },
+    {
+      "name": "Jim Scott",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish wide midfielder offering creativity in the run to glory"
+      }
+    },
+    {
+      "name": "Bryan 'Pop' Robson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "a sharp and prolific local goalscorer who led the line"
+      }
+    },
+    {
+      "name": "Wyn Davies",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Mighty Wyn', a magnificent Welsh target man and aerial powerhouse"
+      }
+    },
+    {
+      "name": "Jackie Sinclair",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish winger who supplied pace and crosses on the flank"
+      }
+    },
+    {
+      "name": "Alan Foggon",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful young forward who scored the clinching goal in the final"
+      }
+    },
+    {
+      "name": "Jim Iley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced wing-half who marshalled the midfield"
+      }
+    },
+    {
+      "name": "Keith Dyson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lively young forward used from the bench during the campaign"
+      }
+    },
+    {
+      "name": "Geoff Allen",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger offering width when called upon"
+      }
+    },
+    {
+      "name": "Arthur Horsfield",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve striker providing cover up front"
+      }
+    },
+    {
+      "name": "John Craggs",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back coming through the ranks"
+      }
+    },
+    {
+      "name": "Ben Arentoft",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the cultured Danish midfielder who added passing quality to the side"
+      }
+    },
+    {
+      "name": "Graham Winstanley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Dave Elliott",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad midfielder offering depth in the engine room"
+      }
+    },
+    {
+      "name": "Albert Bennett",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward providing attacking cover when fit"
+      }
+    }
+  ]
+}

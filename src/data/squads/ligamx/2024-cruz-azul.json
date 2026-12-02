@@ -1,0 +1,194 @@
+{
+  "id": "2024-cruz-azul",
+  "year": 2024,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Vice da Liga MX Clausura 2024",
+    "en": "Liga MX Clausura 2024 runners-up",
+    "es": "Subcampeón de la Liga MX Clausura 2024"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Martín Anselmi chegou em dezembro de 2023 e levou o Cruz Azul ao segundo lugar do Clausura 2024, com 33 pontos. O time eliminou o Pumas UNAM por 4 a 2 no agregado, passou pelo Monterrey após um 2 a 2 graças à melhor campanha e encontrou o América na final: 1 a 1 na ida, com pênalti de Uriel Antuna, e derrota por 1 a 0 no Estádio Azteca, pênalti de Henry Martín aos 77 minutos. Antuna dividiu a artilharia do torneio, com 8 gols.",
+    "en": "Martín Anselmi arrived in December 2023 and took Cruz Azul to second place in the Clausura 2024 with 33 points. They beat Pumas UNAM 4-2 on aggregate, went past Monterrey after a 2-2 tie thanks to their higher seeding and met América in the final: 1-1 in the first leg, with a Uriel Antuna penalty, and a 1-0 defeat at the Estadio Azteca to a Henry Martín penalty in the 77th minute. Antuna shared the tournament's scoring title with 8 goals.",
+    "es": "Martín Anselmi llegó en diciembre de 2023 y llevó a Cruz Azul al segundo lugar del Clausura 2024, con 33 puntos. Eliminó a Pumas UNAM por 4 a 2 en el global, superó a Monterrey tras un 2 a 2 gracias a su mejor posición en la tabla y enfrentó a América en la final: 1 a 1 en la ida, con penal de Uriel Antuna, y derrota por 1 a 0 en el Estadio Azteca, con penal de Henry Martín al minuto 77. Antuna compartió el título de goleo con 8 goles."
+  },
+  "players": [
+    {
+      "name": "Kevin Mier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Guerrero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Salcedo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Willer Ditta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Camilo Cándido",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Vargas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gonzalo Piovi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Érik Lira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Uriel Antuna",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lorenzo Faravelli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexis Gutiérrez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ignacio Rivero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Huescas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Rotondi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Sepúlveda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Fernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

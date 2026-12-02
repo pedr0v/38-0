@@ -1,0 +1,376 @@
+{
+  "id": "2015-palmeiras-cdb",
+  "year": 2015,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Copa do Brasil 2015",
+    "en": "Copa do Brasil 2015",
+    "es": "Copa do Brasil 2015"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na final contra o Santos, o goleiro Fernando Prass defendeu o pênalti de Gustavo Henrique e ainda converteu o decisivo na disputa que deu o título ao Verdão.",
+    "en": "In the final against Santos, goalkeeper Fernando Prass saved Gustavo Henrique's penalty and even converted the decisive one in the shootout that gave Verdão the title.",
+    "es": "En la final contra el Santos, el arquero Fernando Prass atajó el penal de Gustavo Henrique y además convirtió el decisivo en la tanda que le dio el título al Verdão."
+  },
+  "players": [
+    {
+      "name": "Fernando Prass",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói da final, pegou e converteu pênalti no título"
+      }
+    },
+    {
+      "name": "Aranha",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva experiente do elenco"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito da campanha do título"
+      }
+    },
+    {
+      "name": "Lucas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de rodízio na lateral direita"
+      }
+    },
+    {
+      "name": "Vitor Hugo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da zaga, gols importantes na campanha"
+      }
+    },
+    {
+      "name": "Jackson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga na conquista"
+      }
+    },
+    {
+      "name": "Nathan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de confiança no rodízio"
+      }
+    },
+    {
+      "name": "Egídio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo ofensivo titular do título"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano craque, converteu pênalti decisivo na final"
+      }
+    },
+    {
+      "name": "Arouca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de marcação e saída de bola"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de chegada no rodízio do meio"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante jovem de bom passe no título"
+      }
+    },
+    {
+      "name": "Andrei Girotto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rotação no elenco campeão"
+      }
+    },
+    {
+      "name": "Allione",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante argentino do plantel"
+      }
+    },
+    {
+      "name": "Robinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque de dribles, criatividade no ataque verde"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "decisivo na final, marcou no segundo jogo do título"
+      }
+    },
+    {
+      "name": "Cristaldo",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante argentino de boa chegada"
+      }
+    },
+    {
+      "name": "Rafael Marques",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante experiente com gols na campanha"
+      }
+    },
+    {
+      "name": "Mouche",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante argentino do elenco campeão"
+      }
+    },
+    {
+      "name": "Leandro Pereira",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Kelvin",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz do plantel verde"
+      }
+    },
+    {
+      "name": "Thiago Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rotação no elenco de 2015"
+      }
+    },
+    {
+      "name": "Victor Luis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva da conquista"
+      }
+    }
+  ]
+}

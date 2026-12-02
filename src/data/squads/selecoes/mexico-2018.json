@@ -1,0 +1,186 @@
+{
+  "id": "mexico-2018",
+  "year": 2018,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Oitavas de final 2018",
+    "en": "Round of 16 2018",
+    "es": "Octavos de final 2018"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "curiosity": {
+    "pt": "O México surpreendeu a campeã reinante Alemanha por 1-0 em sua partida de estreia com um gol de Hirving Lozano — um resultado tão sísmico que os torcedores pulando para comemorar na Cidade do México teriam sido registrados como um pequeno terremoto.",
+    "en": "Mexico stunned reigning champions Germany 1-0 in their opening match through Hirving Lozano's strike — a result so seismic that fans in Mexico City jumping in celebration reportedly registered as a small earthquake.",
+    "es": "México sorprendió a la campeona vigente Alemania por 1-0 en su partido inaugural con un gol de Hirving Lozano — un resultado tan sísmico que los aficionados saltando para celebrar en la Ciudad de México habrían quedado registrados como un pequeño terremoto."
+  },
+  "players": [
+    {
+      "name": "Hirving Lozano",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "'Chucky' scored the only goal as Mexico shocked world champions Germany in the opening game."
+      }
+    },
+    {
+      "name": "Hector Herrera",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Porto midfielder who controlled the tempo and launched the counter for the winner against Germany."
+      }
+    },
+    {
+      "name": "Guillermo Ochoa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Produced a string of stunning saves to keep Germany at bay and preserve the famous 1-0 win."
+      }
+    },
+    {
+      "name": "Javier Hernandez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "'Chicharito' scored in the win over South Korea, Mexico's all-time leading goalscorer leading the line."
+      }
+    },
+    {
+      "name": "Andres Guardado",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and midfield metronome at his fourth World Cup, the leader of El Tri."
+      }
+    },
+    {
+      "name": "Hector Moreno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced centre-back who anchored the back line that held off Germany."
+      }
+    },
+    {
+      "name": "Carlos Salcedo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative central defender partnering Moreno through the group stage in Russia."
+      }
+    },
+    {
+      "name": "Carlos Vela",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Slick forward who tormented Germany's defence and scored a penalty against South Korea."
+      }
+    },
+    {
+      "name": "Miguel Layun",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile full-back and set-piece threat used across both flanks during the campaign."
+      }
+    },
+    {
+      "name": "Jesus Gallardo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick left-back who started against Germany and provided width going forward."
+      }
+    },
+    {
+      "name": "Edson Alvarez",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Young, versatile defender who featured in the back line against the world champions."
+      }
+    },
+    {
+      "name": "Rafael Marquez",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran captain who became the third player ever to feature at five World Cups, wearing the armband against Germany."
+      }
+    },
+    {
+      "name": "Jonathan dos Santos",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Composed midfielder who provided cover and control off the bench in Russia."
+      }
+    },
+    {
+      "name": "Raul Jimenez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Powerful striker who rotated up front with Chicharito throughout the tournament."
+      }
+    }
+  ]
+}

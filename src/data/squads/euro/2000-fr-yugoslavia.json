@@ -1,0 +1,247 @@
+{
+  "id": "2000-fr-yugoslavia",
+  "year": 2000,
+  "club": "FR Yugoslavia",
+  "shortName": "FRY",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2000",
+    "en": "Historic 2000 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2000"
+  },
+  "titleType": "europarticipant",
+  "league": "euro",
+  "colors": {
+    "primary": "#0C4076",
+    "secondary": "#C6363C"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2000 em uma campanha histórica. O elenco tinha Savo Milošević, um dos artilheiros da edição.",
+    "en": "This team contested the 2000 European Championship in a historic campaign. The squad included Savo Milošević, one of the edition's top scorers.",
+    "es": "Esta selección disputó la Eurocopa de 2000 en una campaña histórica. La plantilla incluía a Savo Milošević, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Milorad Korać",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ivan Dudić",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Goran Đorović",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Slaviša Jokanović",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miroslav Đukić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dejan Stanković",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vladimir Jugović",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Predrag Mijatović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Savo Milošević",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Dragan Stojković",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Siniša Mihajlović",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Željko Cicović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Slobodan Komljenović",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Niša Saveljić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Goran Bunjevčević",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dejan Govedarica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ljubinko Drulović",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darko Kovačević",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jovan Stanković",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mateja Kežman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Albert Nađ",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ivica Kralj",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

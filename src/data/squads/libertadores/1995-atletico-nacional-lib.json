@@ -1,0 +1,224 @@
+{
+  "id": "1995-atletico-nacional-lib",
+  "year": 1995,
+  "club": "Atlético Nacional",
+  "shortName": "NAC",
+  "title": {
+    "pt": "Vice da Libertadores 1995",
+    "en": "Libertadores 1995 runners-up",
+    "es": "Subcampeón de la Libertadores 1995"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#00904A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com René Higuita no gol e Juan José Peláez no comando, o Atlético Nacional despachou o Peñarol com dois 3 a 1, passou pelo Millonarios e eliminou o River Plate nos pênaltis, por 8 a 7, na semifinal. Na final, perdeu por 3 a 1 para o Grêmio no Olímpico, onde Marulanda marcou contra e Juan Pablo Ángel fez o único gol do Nacional, e ficou no 1 a 1 em Medellín: Aristizábal abriu o placar e Dinho empatou de pênalti aos 85 minutos.",
+    "en": "With René Higuita in goal and Juan José Peláez in charge, Atlético Nacional swept Peñarol aside with two 3-1 wins, got past Millonarios and knocked out River Plate 8-7 on penalties in the semi-finals. In the final they lost 3-1 to Grêmio at the Olímpico, where Marulanda scored an own goal and Juan Pablo Ángel got Nacional's only goal, and drew 1-1 in Medellín: Aristizábal opened the scoring and Dinho equalised from the spot in the 85th minute.",
+    "es": "Con René Higuita en el arco y Juan José Peláez al mando, Atlético Nacional despachó a Peñarol con dos 3 a 1, superó a Millonarios y eliminó a River Plate por penales, 8 a 7, en semifinales. En la final perdió 3 a 1 ante Grêmio en el Olímpico, donde Marulanda marcó en contra y Juan Pablo Ángel hizo el único gol de Nacional, y empató 1 a 1 en Medellín: Aristizábal abrió el marcador y Dinho igualó de penal a los 85 minutos."
+  },
+  "players": [
+    {
+      "name": "René Higuita",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Fernando Herrera",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José Santa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Víctor Marulanda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Francisco Foronda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mauricio Serna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Francisco Mosquera",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Gutiérrez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jaime Pabón",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alexis García",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jaime Arango",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Pablo Ángel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Víctor Aristizábal",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "William Matamba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

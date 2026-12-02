@@ -1,0 +1,389 @@
+{
+  "id": "1991-sao-paulo",
+  "year": 1991,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Brasileirão 1991",
+    "en": "Brasileirão 1991",
+    "es": "Brasileirão 1991"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeiro título da era Telê Santana: o gol de Mário Tilico sobre o Bragantino de Parreira deu o tri nacional ao tricolor e abriu o ciclo que conquistaria o mundo em 92 e 93.",
+    "en": "First title of the Telê Santana era: Mário Tilico's goal over Parreira's Bragantino gave the tricolor its third national title and opened the cycle that would conquer the world in 92 and 93.",
+    "es": "Primer título de la era Telê Santana: el gol de Mário Tilico sobre el Bragantino de Parreira le dio el tricampeonato nacional al tricolor y abrió el ciclo que conquistaría el mundo en 92 y 93."
+  },
+  "players": [
+    {
+      "name": "Zetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "muralha do time de Telê e futuro campeão do mundo"
+      }
+    },
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Zé Teodoro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "bicampeão brasileiro pelo clube (86 e 91)"
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "transformado por Telê em ala incansável; futuro capitão do penta"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro forte da final contra o Bragantino"
+      }
+    },
+    {
+      "name": "Ricardo Rocha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "titular da Seleção na Copa de 90, segurança da defesa tricolor"
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro-líbero que esteve na Copa de 90"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral elegante, futuro campeão mundial em 94"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa na lateral esquerda do grupo de Telê"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante veterano, bicampeão em 86 e 91"
+      }
+    },
+    {
+      "name": "Raí",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "irmão de Sócrates e gênio do time de Telê, dono da camisa 10 do tri"
+      }
+    },
+    {
+      "name": "Elivélton",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ala-meia de fôlego do esquema de Telê"
+      }
+    },
+    {
+      "name": "Sidnei",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano do clube presente em mais uma campanha vitoriosa"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ponta veloz de duas Copas, ídolo tricolor"
+      }
+    },
+    {
+      "name": "Macedo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de beirada do time campeão de 91"
+      }
+    },
+    {
+      "name": "Mário Tilico",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "autor do gol do título contra o Bragantino"
+      }
+    },
+    {
+      "name": "Flávio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão em Bragança Paulista"
+      }
+    },
+    {
+      "name": "Alexandre",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro do grupo de Telê"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto que ganharia espaço nas Libertadores seguintes"
+      }
+    },
+    {
+      "name": "Sérgio Baresi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base com apelido de zagueiro italiano"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 91 e viraria o líbero da era das conquistas"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano campeão de 86 ainda no grupo do tri"
+      }
+    },
+    {
+      "name": "Suélio Lacerda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição da campanha de 91"
+      }
+    },
+    {
+      "name": "Doriva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem volante que despontaria no clube"
+      }
+    }
+  ]
+}

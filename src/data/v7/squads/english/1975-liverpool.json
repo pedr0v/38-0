@@ -1,0 +1,348 @@
+{
+  "id": "1975-liverpool",
+  "year": 1975,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice-campeão da First Division 1975",
+    "en": "First Division runners-up 1975",
+    "es": "Subcampeón de la First Division 1975"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Bob Paisley após suceder Shankly, o Liverpool terminou como vice-campeão da First Division em 1974-75, perdendo o título por pouco para o Derby County.",
+    "en": "In Bob Paisley's first season after succeeding Shankly, Liverpool finished First Division runners-up in 1974-75, narrowly missing the title to Derby County.",
+    "es": "En la primera temporada de Bob Paisley tras suceder a Shankly, el Liverpool terminó como subcampeón de la First Division en 1974-75, perdiendo el título por poco ante el Derby County."
+  },
+  "players": [
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "outstanding England goalkeeper and the bedrock of Liverpool's defence"
+      }
+    },
+    {
+      "name": "Peter McDonnell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper understudying Clemence"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'the Anfield Iron', the fearsome and uncompromising veteran"
+      }
+    },
+    {
+      "name": "Alec Lindsay",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured left-back with a fine left foot and excellent distribution"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy, slim centre-half and a future club captain"
+      }
+    },
+    {
+      "name": "Emlyn Hughes",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Crazy Horse', an energetic, inspirational England defender and leader"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "reliable, penalty-taking right-back who became a serial trophy winner"
+      }
+    },
+    {
+      "name": "Joey Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "wholehearted Welsh full-back and cult hero"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless, ever-loyal midfielder and the club's record appearance holder"
+      }
+    },
+    {
+      "name": "Peter Cormack",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever Scottish midfielder who added craft and goals"
+      }
+    },
+    {
+      "name": "Brian Hall",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "studious, hard-working midfielder nicknamed 'Little Bamber'"
+      }
+    },
+    {
+      "name": "Terry McDermott",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "late-running midfielder who would become Footballer of the Year"
+      }
+    },
+    {
+      "name": "Kevin Keegan",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "electric, irrepressible forward and the team's talisman"
+      }
+    },
+    {
+      "name": "John Toshack",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering Welsh target man whose partnership with Keegan was telepathic"
+      }
+    },
+    {
+      "name": "Steve Heighway",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "pacy, university-educated Irish winger with dazzling dribbling"
+      }
+    },
+    {
+      "name": "Jimmy Case",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough local midfielder with a thunderbolt shot emerging into the side"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ex-Arsenal striker being reinvented as a left-sided midfielder"
+      }
+    },
+    {
+      "name": "Phil Boersma",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "useful forward providing attacking cover"
+      }
+    },
+    {
+      "name": "Alan Waddle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall reserve striker on the books"
+      }
+    },
+    {
+      "name": "Derek Brownbill",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder providing depth"
+      }
+    },
+    {
+      "name": "Max Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender coming through the ranks"
+      }
+    }
+  ]
+}

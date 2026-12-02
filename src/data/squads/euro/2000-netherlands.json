@@ -1,0 +1,248 @@
+{
+  "id": "2000-netherlands",
+  "year": 2000,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Campanha histórica na Eurocopa de 2000",
+    "en": "Historic 2000 European Championship campaign",
+    "es": "Campaña histórica en la Eurocopa de 2000"
+  },
+  "titleType": "euroicon",
+  "league": "euro",
+  "colors": {
+    "primary": "#FF7F00",
+    "secondary": "#21468B"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Eurocopa de 2000 em uma campanha histórica. O elenco tinha Patrick Kluivert, um dos artilheiros da edição.",
+    "en": "This team contested the 2000 European Championship in a historic campaign. The squad included Patrick Kluivert, one of the edition's top scorers.",
+    "es": "Esta selección disputó la Eurocopa de 2000 en una campaña histórica. La plantilla incluía a Patrick Kluivert, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Edwin van der Sar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Reiziger",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaap Stam",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Frank de Boer",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Boudewijn Zenden",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clarence Seedorf",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Phillip Cocu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edgar Davids",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrick Kluivert",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marc Overmars",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni van Bronckhorst",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bert Konterman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Peter van Vossen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paul Bosvelt",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronald de Boer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pierre van Hooijdonk",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ed de Goey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arthur Numan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aron Winter",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roy Makaay",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sander Westerveld",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

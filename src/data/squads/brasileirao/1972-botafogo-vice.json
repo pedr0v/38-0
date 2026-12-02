@@ -1,0 +1,270 @@
+{
+  "id": "1972-botafogo-vice",
+  "year": 1972,
+  "club": "Botafogo",
+  "shortName": "BOT",
+  "title": {
+    "pt": "Vice do Brasileirão 1972",
+    "en": "Brasileirão 1972 runners-up",
+    "es": "Subcampeón del Brasileirão 1972"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com Jairzinho decidindo a semifinal contra o Corinthians, o Botafogo de Sebastião Leônidas empatou em 0 a 0 com o Palmeiras no Morumbi, mas o regulamento premiava a melhor campanha e a taça ficou com os paulistas.",
+    "en": "With Jairzinho deciding the semifinal against Corinthians, Sebastião Leônidas's Botafogo drew 0-0 with Palmeiras at the Morumbi, but the rules rewarded the best campaign and the trophy went to the Paulistas.",
+    "es": "Con Jairzinho decidiendo la semifinal contra el Corinthians, el Botafogo de Sebastião Leônidas empató a 0 con el Palmeiras en el Morumbi, pero el reglamento premiaba la mejor campaña y la copa se quedó con los paulistas."
+  },
+  "players": [
+    {
+      "name": "Cao",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Dono do gol alvinegro na decisão do Morumbi"
+      }
+    },
+    {
+      "name": "Wendell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Goleiro histórico do Botafogo dos anos 60, revezou na campanha e jogou a semifinal"
+      }
+    },
+    {
+      "name": "Jair Bragança",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Terceiro goleiro do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Valtencir",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral titular na semifinal e na decisão contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Moreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Lateral-direito do rodízio defensivo de General Severiano"
+      }
+    },
+    {
+      "name": "Brito",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular do tri da Copa de 1970, líder da defesa alvinegra"
+      }
+    },
+    {
+      "name": "Osmar Guarnelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular na decisão; anos depois faria história também no Atlético-MG"
+      }
+    },
+    {
+      "name": "Djalma Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Veterano ex-Seleção dos anos 60, experiência no banco alvinegro"
+      }
+    },
+    {
+      "name": "Marinho Chagas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Lateral loiro de apoio genial, seria titular da Seleção na Copa de 1974"
+      }
+    },
+    {
+      "name": "Nei Conceição",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante titular da campanha do vice de 1972"
+      }
+    },
+    {
+      "name": "Carlos Roberto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Motor da marcação botafoguense na semifinal e na final"
+      }
+    },
+    {
+      "name": "Luizinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meio-campista do elenco vice-campeão de 1972"
+      }
+    },
+    {
+      "name": "Ademir Vicente",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meia titular na decisão contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Dorinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou na semifinal contra o Corinthians no Maracanã"
+      }
+    },
+    {
+      "name": "Zequinha",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta titular do ataque alvinegro na fase final"
+      }
+    },
+    {
+      "name": "Jairzinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "O Furacão da Copa de 70 decidiu a semifinal com dois gols sobre o Corinthians"
+      }
+    },
+    {
+      "name": "Tuca Ferretti",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão; depois faria carreira lendária como técnico no México"
+      }
+    },
+    {
+      "name": "Rodolfo Fischer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "El Lobo, centroavante argentino e referência do ataque de 1972"
+      }
+    },
+    {
+      "name": "Roberto Miranda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Centroavante do grupo campeão mundial de 1970, em rodízio no ataque"
+      }
+    },
+    {
+      "name": "Nilson Dias",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante do elenco vice-campeão de 1972"
+      }
+    }
+  ]
+}

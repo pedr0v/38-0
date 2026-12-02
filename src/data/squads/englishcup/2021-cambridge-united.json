@@ -1,0 +1,242 @@
+{
+  "id": "2021-cambridge-united",
+  "year": 2021,
+  "club": "Cambridge United",
+  "shortName": "CAM",
+  "title": {
+    "pt": "League Two 2021 (vice)",
+    "en": "League Two 2021 (vice)",
+    "es": "League Two 2021 (subcampeón)"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#F5C518",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Cambridge United garantiu o acesso como vice-campeão da League Two na temporada 2020-21 sob o comando de Mark Bonner.",
+    "en": "Cambridge United secured promotion as League Two runners-up in the 2020-21 season under Mark Bonner.",
+    "es": "El Cambridge United aseguró el ascenso como subcampeón de la League Two en la temporada 2020-21 bajo el mando de Mark Bonner."
+  },
+  "players": [
+    {
+      "name": "Dimitar Mitov",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bulgarian keeper who kept several key clean sheets"
+      }
+    },
+    {
+      "name": "Kyle Knoyle",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right-back getting up the flank"
+      }
+    },
+    {
+      "name": "Greg Taylor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back and leader at the back"
+      }
+    },
+    {
+      "name": "Liam O'Neil",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender comfortable in midfield too"
+      }
+    },
+    {
+      "name": "Harrison Dunk",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving left-sided player and a regular in the promotion run"
+      }
+    },
+    {
+      "name": "Paul Digby",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "imposing holding midfielder screening the defence"
+      }
+    },
+    {
+      "name": "Hiram Boateng",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder adding legs to the middle"
+      }
+    },
+    {
+      "name": "Wes Hoolahan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Irish playmaker pulling the strings"
+      }
+    },
+    {
+      "name": "Harvey Knibbs",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-running forward with versatility across the front"
+      }
+    },
+    {
+      "name": "Paul Mullin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "prolific striker who fired in the goals all season"
+      }
+    },
+    {
+      "name": "Joe Ironside",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "target man and useful strike partner"
+      }
+    },
+    {
+      "name": "Adam May",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy midfielder rotating through the centre"
+      }
+    },
+    {
+      "name": "Jack Iredale",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Australian defender deputising at left-back"
+      }
+    },
+    {
+      "name": "Luke Hannant",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile wide midfielder who featured on both flanks all season"
+      }
+    }
+  ]
+}

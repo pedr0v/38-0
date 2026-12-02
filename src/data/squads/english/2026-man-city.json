@@ -1,0 +1,400 @@
+{
+  "id": "2026-man-city",
+  "year": 2026,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "FA Cup 2026",
+    "en": "FA Cup 2026",
+    "es": "FA Cup 2026"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "Na décima e última temporada de Pep Guardiola, o Manchester City levou as duas copas nacionais: a Copa da Liga, com 2 a 0 no Arsenal e dois gols de Nico O'Reilly, e a oitava FA Cup, com 1 a 0 no Chelsea em Wembley, gol de Antoine Semenyo aos 72 minutos após cruzamento de Erling Haaland. Foi também vice-campeão da Premier League, sete pontos atrás do Arsenal, com Haaland artilheiro da liga: 27 gols.",
+    "en": "In Pep Guardiola's tenth and final season, Manchester City won both domestic cups: the EFL Cup with a 2-0 win over Arsenal, both goals from Nico O'Reilly, and an eighth FA Cup by beating Chelsea 1-0 at Wembley, Antoine Semenyo flicking in an Erling Haaland cross in the 72nd minute. They were also Premier League runners-up, seven points behind Arsenal, and Haaland won the Golden Boot with 27 goals.",
+    "es": "En la décima y última temporada de Pep Guardiola, el Manchester City ganó las dos copas nacionales: la Copa de la Liga, con un 2 a 0 al Arsenal y dos goles de Nico O'Reilly, y su octava FA Cup, con un 1 a 0 al Chelsea en Wembley, gol de Antoine Semenyo a los 72 minutos tras un centro de Erling Haaland. Además fue subcampeón de la Premier League, a siete puntos del Arsenal, con Haaland como goleador de la liga: 27 goles."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Donnarumma",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Paris Saint-Germain for £26 million to succeed Ederson: 34 league appearances"
+      }
+    },
+    {
+      "name": "James Trafford",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Burnley, kept goal in both domestic cups, the FA Cup final against Chelsea included"
+      }
+    },
+    {
+      "name": "Matheus Nunes",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "35 league appearances and right-back in the FA Cup final"
+      }
+    },
+    {
+      "name": "Rico Lewis",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "22 appearances, with two goals in the 10-1 FA Cup win over Exeter City"
+      }
+    },
+    {
+      "name": "Ruben Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "27 league appearances and two league goals"
+      }
+    },
+    {
+      "name": "Abdukodir Khusanov",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "37 appearances and a start at centre-back in the FA Cup final"
+      }
+    },
+    {
+      "name": "Marc Guéhi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Crystal Palace in January for a reported £20 million, started the FA Cup final"
+      }
+    },
+    {
+      "name": "Josko Gvardiol",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "18 league appearances and two goals in a season cut by a long-term injury in January"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "18 appearances in his final season at the club"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "19 league appearances"
+      }
+    },
+    {
+      "name": "Nico O'Reilly",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Premier League Young Player of the Season, scored both goals of the EFL Cup final against Arsenal"
+      }
+    },
+    {
+      "name": "Rayan Aït-Nouri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Wolverhampton Wanderers: 18 league appearances"
+      }
+    },
+    {
+      "name": "Rodri",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "22 league appearances and a start in the FA Cup final"
+      }
+    },
+    {
+      "name": "Nico González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scored the 87th-minute winner against Southampton in the FA Cup semi-final"
+      }
+    },
+    {
+      "name": "Mateo Kovacic",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Six league appearances, came on for Rodri in the FA Cup final"
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Captain in his final season at the club, played all 38 league matches"
+      }
+    },
+    {
+      "name": "Tijjani Reijnders",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from AC Milan, scored on his Premier League debut at Wolves: five league goals"
+      }
+    },
+    {
+      "name": "Rayan Cherki",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Lyon, PFA Team of the Year, scored in the 2-1 league win over Arsenal in April"
+      }
+    },
+    {
+      "name": "Phil Foden",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "33 league appearances and seven league goals"
+      }
+    },
+    {
+      "name": "Jeremy Doku",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Five league goals and the equaliser against Southampton in the FA Cup semi-final"
+      }
+    },
+    {
+      "name": "Savinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "25 league appearances and a goal in the FA Cup fifth-round win at Newcastle"
+      }
+    },
+    {
+      "name": "Antoine Semenyo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Bournemouth in January, scored the only goal of the FA Cup final against Chelsea"
+      }
+    },
+    {
+      "name": "Omar Marmoush",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Two goals in the FA Cup fifth-round win at Newcastle and a start in the final"
+      }
+    },
+    {
+      "name": "Erling Haaland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Golden Boot with 27 league goals, crossed for Semenyo's winner in the FA Cup final"
+      }
+    }
+  ]
+}

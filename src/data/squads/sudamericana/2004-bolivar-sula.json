@@ -1,0 +1,227 @@
+{
+  "id": "2004-bolivar-sula",
+  "year": 2004,
+  "club": "Bolívar",
+  "shortName": "BOL",
+  "title": {
+    "pt": "Vice da Sul-Americana 2004",
+    "en": "Sudamericana 2004 runners-up",
+    "es": "Subcampeón de la Sudamericana 2004"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#79C3FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Dirigido por Vladimir Soria, oito vezes campeão nacional como jogador do clube, o Bolívar passou por Aurora, Universidad de Concepción, Arsenal de Sarandí e LDU de Quito até a decisão da Copa Sul-Americana. Em La Paz, o argentino Horacio Chiorazzo, artilheiro do torneio com 5 gols, fez o 1 a 0 sobre o Boca Juniors aos 75 minutos. Na Bombonera, Palermo e Tevez marcaram antes da meia hora e o Boca ficou com a taça.",
+    "en": "Coached by Vladimir Soria, an eight-time national champion with the club as a player, Bolívar got past Aurora, Universidad de Concepción, Arsenal de Sarandí and LDU Quito on the way to the Copa Sudamericana final. In La Paz, the Argentine Horacio Chiorazzo, the tournament's top scorer with 5 goals, made it 1-0 against Boca Juniors in the 75th minute. At La Bombonera, Palermo and Tevez both scored inside half an hour and Boca took the trophy.",
+    "es": "Dirigido por Vladimir Soria, ocho veces campeón nacional como jugador del club, Bolívar dejó en el camino a Aurora, Universidad de Concepción, Arsenal de Sarandí y Liga de Quito hasta la final de la Copa Sudamericana. En La Paz, el argentino Horacio Chiorazzo, goleador del torneo con 5 tantos, marcó el 1 a 0 sobre Boca Juniors a los 75 minutos. En la Bombonera, Palermo y Tevez anotaron antes de la media hora y Boca se quedó con la copa."
+  },
+  "players": [
+    {
+      "name": "Mauro Machado",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Óscar Sánchez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marco Sandy",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Percy Colque",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gonzalo Galindo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rubén Tufiño",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ronald García",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Limbert Pizarro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pedro Guiberguis",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Daner Pachi",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Limberg Gutiérrez",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Horacio Chiorazzo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Roger Suárez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1999-uruguay",
+  "year": 1999,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1999",
+    "en": "1999 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1999"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1999.",
+    "en": "This team finished second in the 1999 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1999."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Fabián Carini",
+      "no": "1",
+      "club": "Danubio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego López",
+      "no": "2",
+      "club": "Cagliari",
+      "pos": [
+        "LD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Picun",
+      "no": "3",
+      "club": "Defensor Sporting",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonel Pilipauskas",
+      "no": "4",
+      "club": "Bella Vista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés Fleurquin",
+      "no": "5",
+      "club": "Defensor Sporting",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gianni Guigou",
+      "no": "6",
+      "club": "Nacional",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fabián Coelho",
+      "no": "7",
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Líber Vespa",
+      "no": "8",
+      "club": "Rosario Central",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Zalayeta",
+      "no": "9",
+      "club": "Empoli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Magallanes",
+      "no": "10",
+      "club": "Racing de Santander",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Álvez",
+      "no": "11",
+      "club": "Nacional",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álvaro Núñez",
+      "no": "12",
+      "club": "Rentistas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Inti Podestá",
+      "no": "13",
+      "club": "Danubio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Lembo",
+      "no": "14",
+      "club": "Bella Vista",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Pumar",
+      "no": "15",
+      "club": "Bella Vista",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Romero",
+      "no": "16",
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martín del Campo",
+      "no": "17",
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo García",
+      "no": "18",
+      "club": "Atlético Madrid",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Alonso",
+      "no": "19",
+      "club": "Bella Vista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Callejas",
+      "no": "20",
+      "club": "Danubio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Pacheco",
+      "no": "21",
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Bergara",
+      "no": "22",
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

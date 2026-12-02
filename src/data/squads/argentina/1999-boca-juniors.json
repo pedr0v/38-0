@@ -1,0 +1,276 @@
+{
+  "id": "1999-boca-juniors",
+  "year": 1999,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Campeonato Argentino Apertura 1998 e Clausura 1999",
+    "en": "Argentine Primera División Apertura 1998 and Clausura 1999",
+    "es": "Campeonato Argentino Apertura 1998 y Clausura 1999"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003F87",
+    "secondary": "#FFD100"
+  },
+  "curiosity": {
+    "pt": "Carlos Bianchi chegou em 1998 e o Boca ganhou os dois torneios da temporada 1998–99. O Apertura 1998 veio invicto, com 13 vitórias e seis empates, nove pontos à frente do Gimnasia de La Plata e 20 gols de Martín Palermo em 19 jogos. No Clausura 1999, o time chegou a 40 partidas seguidas sem perder na primeira divisão, recorde do profissionalismo, antes de cair por 4 a 0 para o Independiente, e terminou sete pontos à frente do River.",
+    "en": "Carlos Bianchi arrived in 1998 and Boca won both tournaments of the 1998–99 season. The 1998 Apertura was taken unbeaten, with 13 wins and six draws, nine points clear of Gimnasia La Plata and with 20 goals from Martín Palermo in 19 matches. In the 1999 Clausura the team reached 40 consecutive top-flight matches without defeat, a record for the professional era, before losing 4-0 at Independiente, and finished seven points ahead of River Plate.",
+    "es": "Carlos Bianchi llegó en 1998 y Boca ganó los dos torneos de la temporada 1998–99. El Apertura 1998 lo consiguió invicto, con 13 victorias y seis empates, nueve puntos por encima de Gimnasia de La Plata y con 20 goles de Martín Palermo en 19 partidos. En el Clausura 1999 el equipo llegó a 40 partidos seguidos sin perder en primera, récord del profesionalismo, antes de caer 4 a 0 con Independiente, y terminó siete puntos por delante de River."
+  },
+  "players": [
+    {
+      "name": "Oscar Córdoba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Bermúdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodolfo Arruabarrena",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Ibarra",
+      "pos": [
+        "LD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauricio Serna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Samuel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Barros Schelotto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Cagna",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Palermo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Román Riquelme",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Navas",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Roberto Abbondanzieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Traverso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Anibal Matellán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ariel Rosada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gustavo Barros Schelotto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Basualdo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César La Paglia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emiliano Rey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Giménez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Pereda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Antonio Barijho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ariel Carreño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrián Guillermo",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Ortiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

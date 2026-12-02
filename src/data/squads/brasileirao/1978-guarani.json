@@ -1,0 +1,282 @@
+{
+  "id": "1978-guarani",
+  "year": 1978,
+  "club": "Guarani",
+  "shortName": "GUA",
+  "title": {
+    "pt": "Brasileirão 1978",
+    "en": "Brasileirão 1978",
+    "es": "Brasileirão 1978"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006B3F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Comandado por Carlos Alberto Silva, o Guarani foi o primeiro clube do interior a vencer o Brasileirão, batendo o Palmeiras duas vezes por 1 a 0 na final, com gol do título marcado por Careca, de apenas 18 anos.",
+    "en": "Led by Carlos Alberto Silva, Guarani was the first club from the interior to win the Brasileirão, beating Palmeiras twice 1-0 in the final, with the title-winning goal scored by Careca, just 18 years old.",
+    "es": "Dirigido por Carlos Alberto Silva, el Guarani fue el primer club del interior en ganar el Brasileirão, venciendo al Palmeiras dos veces por 1 a 0 en la final, con el gol del título marcado por Careca, de apenas 18 años."
+  },
+  "players": [
+    {
+      "name": "Neneca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Ficou 778 minutos sem sofrer gols, recorde histórico do Guarani"
+      }
+    },
+    {
+      "name": "João Roberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexandre",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gomes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Silveira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miranda",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cuca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Cão de guarda do meio-campo bugrino"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zenon",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Maestro do time campeão, depois chegaria à Seleção Brasileira"
+      }
+    },
+    {
+      "name": "Manguinha",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Capitão",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gersinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Careca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Aos 18 anos marcou o gol do título; futuro artilheiro da Seleção"
+      }
+    },
+    {
+      "name": "Adriano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bozó",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Macedo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Zagueiro do Bugre que esteve na Copa do Mundo de 1978"
+      }
+    },
+    {
+      "name": "Tadeu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osnir",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ladeira",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "id": "2014-atletico-nacional-sula",
+  "year": 2014,
+  "club": "Atlético Nacional",
+  "shortName": "NAC",
+  "title": {
+    "pt": "Vice da Sul-Americana 2014",
+    "en": "Sudamericana 2014 runners-up",
+    "es": "Subcampeón de la Sudamericana 2014"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#00904A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Tricampeão colombiano em sequência, o Atlético Nacional de Juan Carlos Osorio chegou à sua segunda final de Copa Sul-Americana no sufoco: passou pelo General Díaz nos gols fora e eliminou o São Paulo nos pênaltis, 4 a 1, no Morumbi. Em Medellín, Orlando Berrío abriu o placar e Pisculichi empatou em 1 a 1. No Monumental, dois gols de cabeça do River Plate em quatro minutos fecharam a decisão em 2 a 0.",
+    "en": "Winners of three straight Colombian league titles, Juan Carlos Osorio's Atlético Nacional scraped their way to a second Copa Sudamericana final: past General Díaz on away goals, past São Paulo 4-1 on penalties at the Morumbi. In Medellín, Orlando Berrío put them ahead before Pisculichi equalised for 1-1. At the Monumental, two River Plate headers in the space of four minutes settled the second leg 2-0.",
+    "es": "Tricampeón colombiano de forma consecutiva, el Atlético Nacional de Juan Carlos Osorio llegó con lo justo a su segunda final de Copa Sudamericana: superó a General Díaz por los goles de visitante y eliminó a São Paulo por penales, 4 a 1, en el Morumbi. En Medellín, Orlando Berrío abrió el marcador y Pisculichi empató 1 a 1. En el Monumental, dos cabezazos de River Plate en cuatro minutos cerraron la serie con un 2 a 0."
+  },
+  "players": [
+    {
+      "name": "Franco Armani",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Neco Martínez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Daniel Bocanegra",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alexis Henríquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Óscar Murillo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Francisco Najera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan David Valencia",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Farid Diaz",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alexander Mejía",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alejandro Bernal",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Sebastian Perez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Edwin Cardona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alejandro Guerra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Sherman Cardenas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Orlando Berrio",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Wilder Guisao",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jonathan Copete",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Carlos Ruiz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Pablo Ángel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

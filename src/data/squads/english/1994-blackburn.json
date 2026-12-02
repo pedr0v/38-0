@@ -1,0 +1,283 @@
+{
+  "id": "1994-blackburn",
+  "year": 1994,
+  "club": "Blackburn Rovers",
+  "shortName": "BLA",
+  "title": {
+    "pt": "Vice da Premier League 1994",
+    "en": "Premier League 1994 runners-up",
+    "es": "Subcampeón de la Premier League 1994"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#009EE0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Financiado por Jack Walker e construído em torno dos gols de Alan Shearer, o Blackburn de Kenny Dalglish terminou em um apertado segundo lugar atrás do United e lançou as bases para o título um ano depois.",
+    "en": "Bankrolled by Jack Walker and built around Alan Shearer's goals, Kenny Dalglish's Blackburn finished a close second to United and laid the platform for the title a year later.",
+    "es": "Financiado por Jack Walker y construido en torno a los goles de Alan Shearer, el Blackburn de Kenny Dalglish terminó en un ajustado segundo lugar tras el United y sentó las bases para el título un año después."
+  },
+  "players": [
+    {
+      "name": "Tim Flowers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Brave, agile England keeper and a costly, commanding presence in goal"
+      }
+    },
+    {
+      "name": "Bobby Mimms",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Henning Berg",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Composed, versatile Norwegian defender excellent at full-back or centre-half"
+      }
+    },
+    {
+      "name": "Graeme Le Saux",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Cultured, attacking left-back with a superb left foot"
+      }
+    },
+    {
+      "name": "Colin Hendry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Braveheart, the heart-and-soul Scottish centre-half who led the defence"
+      }
+    },
+    {
+      "name": "Kevin Moran",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Veteran Irish warrior who brought experience and bite to the back line"
+      }
+    },
+    {
+      "name": "David May",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Reliable young defender comfortable across the back"
+      }
+    },
+    {
+      "name": "Marlon Broomes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tim Sherwood",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Driving, commanding midfielder and inspirational captain"
+      }
+    },
+    {
+      "name": "Mark Atkins",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Honest, hard-running midfielder who chipped in important goals"
+      }
+    },
+    {
+      "name": "Stuart Ripley",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Quick, direct winger whose crosses fed the strikers"
+      }
+    },
+    {
+      "name": "Jason Wilcox",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Pacey left winger who supplied a steady stream of crosses"
+      }
+    },
+    {
+      "name": "David Batty",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tenacious, tigerish ball-winner signed to shore up the midfield"
+      }
+    },
+    {
+      "name": "Kevin Gallacher",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Sharp, mobile Scottish forward who supported Shearer with pace"
+      }
+    },
+    {
+      "name": "Alan Shearer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "The complete English centre-forward, a relentless and powerful goal machine"
+      }
+    },
+    {
+      "name": "Mike Newell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative striker and willing runner who complemented Shearer"
+      }
+    },
+    {
+      "name": "Paul Warhurst",
+      "pos": [
+        "CA",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile player used as both forward and defender"
+      }
+    },
+    {
+      "name": "Jeff Kenna",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Steady Irish full-back offering competition on the right"
+      }
+    },
+    {
+      "name": "Nicky Marker",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ian Pearce",
+      "pos": [
+        "ZAG",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrik Andersson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Cultured Swedish defender adding composure to the back line"
+      }
+    },
+    {
+      "name": "Alan Wright",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Diminutive, energetic left-back providing cover on the flank"
+      }
+    }
+  ]
+}

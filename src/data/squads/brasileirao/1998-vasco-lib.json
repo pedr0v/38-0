@@ -1,0 +1,394 @@
+{
+  "id": "1998-vasco-lib",
+  "year": 1998,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Libertadores 1998",
+    "en": "Libertadores 1998",
+    "es": "Libertadores 1998"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No ano do centenário, o Vasco conquistou sua primeira Libertadores vencendo o Barcelona-EQU nos dois jogos da final, com a dupla Luizão e Donizete decidindo em Guayaquil.",
+    "en": "In its centenary year, Vasco won its first Libertadores by beating Barcelona-EQU in both legs of the final, with the duo Luizão and Donizete deciding it in Guayaquil.",
+    "es": "En el año del centenario, el Vasco conquistó su primera Libertadores venciendo al Barcelona-EQU en los dos partidos de la final, con la dupla Luizão y Donizete decidiendo en Guayaquil."
+  },
+  "players": [
+    {
+      "name": "Carlos Germano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro da América no ano do centenário vascaíno"
+      }
+    },
+    {
+      "name": "Márcio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da meta na campanha continental"
+      }
+    },
+    {
+      "name": "Vágner",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular da lateral nas duas finais contra o Barcelona-EQU"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "VOL",
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "curinga que entrou na final de Guayaquil"
+      }
+    },
+    {
+      "name": "Odvan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro de Seleção na campanha da primeira América"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e líbero de duas Copas erguendo a taça da América"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da zaga campeã continental"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da Colina, dono da esquerda na conquista da América"
+      }
+    },
+    {
+      "name": "Luisinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante da campanha invicta em casa na Libertadores"
+      }
+    },
+    {
+      "name": "Nasa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "guarda-costas do meio-campo campeão da América"
+      }
+    },
+    {
+      "name": "Válber",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência de bicampeão da América no banco vascaíno"
+      }
+    },
+    {
+      "name": "Juninho Pernambucano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o cérebro da primeira Libertadores do Vasco, bolas paradas históricas"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dribles desconcertantes pela direita na campanha continental"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou nas finais e deu cadência ao time de Antônio Lopes"
+      }
+    },
+    {
+      "name": "Donizete",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Pantera: gols nas duas finais contra o Barcelona-EQU"
+      }
+    },
+    {
+      "name": "Luizão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Libertadores 98 e autor de gol em cada final"
+      }
+    },
+    {
+      "name": "César Prates",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revezou na lateral direita ao longo da campanha continental"
+      }
+    },
+    {
+      "name": "Maricá",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de apoio no elenco do centenário"
+      }
+    },
+    {
+      "name": "Geder",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro do elenco campeão da América"
+      }
+    },
+    {
+      "name": "Fabiano Eller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro em formação que anos depois venceria outra Libertadores"
+      }
+    },
+    {
+      "name": "Nélson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação no banco vascaíno"
+      }
+    },
+    {
+      "name": "Luiz Cláudio",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante versátil do elenco do centenário"
+      }
+    },
+    {
+      "name": "Mauricinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de velocidade que entrou na campanha da América"
+      }
+    },
+    {
+      "name": "Sorato",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "remanescente do título brasileiro de 97 no grupo campeão"
+      }
+    }
+  ]
+}

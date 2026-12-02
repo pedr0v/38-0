@@ -1,0 +1,364 @@
+{
+  "id": "2011-nautico-b",
+  "year": 2011,
+  "club": "Náutico",
+  "shortName": "NAU",
+  "title": {
+    "pt": "Série B 2011",
+    "en": "Série B 2011",
+    "es": "Série B 2011"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Náutico foi vice-campeão da Série B de 2011 e garantiu o acesso à elite, embalado pelos gols de Kieza, artilheiro da competição com 21 gols.",
+    "en": "Náutico were runners-up in the 2011 Série B and secured promotion to the top flight, driven by the goals of Kieza, the competition's top scorer with 21 goals.",
+    "es": "El Náutico fue subcampeón de la Série B de 2011 y aseguró el ascenso a la élite, impulsado por los goles de Kieza, goleador de la competición con 21 goles."
+  },
+  "players": [
+    {
+      "name": "Glédson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e experiente do acesso alvirrubro"
+      }
+    },
+    {
+      "name": "Gideão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Diego Bispo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do vice"
+      }
+    },
+    {
+      "name": "Ronaldo Alves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Jorge Fellipe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da dupla titular timbu"
+      }
+    },
+    {
+      "name": "Marlon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco alvirrubro"
+      }
+    },
+    {
+      "name": "Diego Heffner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha de 2011"
+      }
+    },
+    {
+      "name": "Jeff Silva",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral polivalente do elenco do acesso"
+      }
+    },
+    {
+      "name": "Elicarlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação e equilíbrio do meio-campo"
+      }
+    },
+    {
+      "name": "Wescley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de saída de bola do vice-campeão"
+      }
+    },
+    {
+      "name": "Ramirez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio do meio-campo timbu"
+      }
+    },
+    {
+      "name": "Eduardo Ramos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador e referência criativa do acesso"
+      }
+    },
+    {
+      "name": "Derley",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de chegada e gols na campanha"
+      }
+    },
+    {
+      "name": "Helder",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia ofensivo do elenco do acesso"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade pelo lado direito"
+      }
+    },
+    {
+      "name": "Joélson",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante pelos lados do elenco alvirrubro"
+      }
+    },
+    {
+      "name": "Kieza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e artilheiro da Série B de 2011 com 21 gols"
+      }
+    },
+    {
+      "name": "Bruno Meneghel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área parceiro de Kieza no ataque"
+      }
+    },
+    {
+      "name": "Ricardo Xavier",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de rodízio do elenco do acesso"
+      }
+    },
+    {
+      "name": "Elton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do meio-campo timbu"
+      }
+    },
+    {
+      "name": "Airton",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do elenco campeão do acesso"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do elenco alvirrubro de 2011"
+      }
+    }
+  ]
+}

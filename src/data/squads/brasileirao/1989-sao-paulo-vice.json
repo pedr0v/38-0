@@ -1,0 +1,372 @@
+{
+  "id": "1989-sao-paulo-vice",
+  "year": 1989,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice do Brasileirão 1989",
+    "en": "Brasileirão 1989 runners-up",
+    "es": "Subcampeón del Brasileirão 1989"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O time de Carlos Alberto Silva perdeu a final única por 1 a 0 para o Vasco, campeão pela melhor campanha, mesmo com Ricardo Rocha eleito o melhor jogador do Brasileirão de 89.",
+    "en": "Carlos Alberto Silva's team lost the single final 1-0 to Vasco, champions on the best campaign, even with Ricardo Rocha named the best player of the 1989 Brasileirão.",
+    "es": "El equipo de Carlos Alberto Silva perdió la final única por 1 a 0 ante el Vasco, campeón por la mejor campaña, aun con Ricardo Rocha elegido el mejor jugador del Brasileirão de 89."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gilmar Rinaldi levou a Bola de Prata de goleiro na campanha do vice"
+      }
+    },
+    {
+      "name": "Rojas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o chileno teve a carreira encerrada em 89 pela farsa do sinalizador no Maracanã"
+      }
+    },
+    {
+      "name": "Netinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular na final contra o Vasco"
+      }
+    },
+    {
+      "name": "Zé Teodoro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão de 86 que seguia firme na rotação da lateral"
+      }
+    },
+    {
+      "name": "Ricardo Rocha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "eleito o melhor jogador do Brasileirão 89, muralha do vice tricolor"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular na decisão contra o Vasco"
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro-líbero que iria à Copa de 90"
+      }
+    },
+    {
+      "name": "Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de reposição na campanha de 89"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo veterano, titular na final do vice"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa na esquerda que seguiria para o tri de 91"
+      }
+    },
+    {
+      "name": "Flávio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação titular na decisão de 89"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano campeão de 86 no rodízio do meio-campo"
+      }
+    },
+    {
+      "name": "Vizolli",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de apoio do grupo tricolor"
+      }
+    },
+    {
+      "name": "Raí",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Bola de Prata em 89: o irmão de Sócrates começava a virar o dono do Morumbi"
+      }
+    },
+    {
+      "name": "Bobô",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói do Bahia em 88, chegou e foi Bola de Prata também no Morumbi"
+      }
+    },
+    {
+      "name": "Benê",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de ligação do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Renatinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista do grupo de Carlos Alberto Silva"
+      }
+    },
+    {
+      "name": "Ney Bala",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pura no ataque da final de 89"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão contra o Vasco em São Januário"
+      }
+    },
+    {
+      "name": "Edivaldo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda titular na final única"
+      }
+    },
+    {
+      "name": "Mazinho Loiola",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de beirada do elenco de 89"
+      }
+    },
+    {
+      "name": "Mário Tilico",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "referência do ataque no vice; dois anos depois faria o gol do tri"
+      }
+    },
+    {
+      "name": "Aritana",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do grupo de apoio na campanha de 89"
+      }
+    }
+  ]
+}

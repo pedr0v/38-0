@@ -1,0 +1,389 @@
+{
+  "id": "2023-fluminense-lib",
+  "year": 2023,
+  "club": "Fluminense",
+  "shortName": "FLU",
+  "title": {
+    "pt": "Libertadores 2023",
+    "en": "Libertadores 2023",
+    "es": "Libertadores 2023"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#870A28",
+    "secondary": "#00613C"
+  },
+  "curiosity": {
+    "pt": "Primeira Libertadores da história do Fluminense: com o futebol-arte de Diniz, o Tricolor venceu o Boca Juniors no Maracanã com gol antológico de John Kennedy na prorrogação.",
+    "en": "Fluminense's first ever Libertadores: with Diniz's beautiful football, the Tricolor beat Boca Juniors at the Maracanã thanks to John Kennedy's memorable goal in extra time.",
+    "es": "Primera Libertadores de la historia del Fluminense: con el fútbol-arte de Diniz, el Tricolor venció a Boca Juniors en el Maracaná con un gol antológico de John Kennedy en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Fábio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aos 43 anos, paredão da primeira Liberta tricolor"
+      }
+    },
+    {
+      "name": "Vitor Eudes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da meta na campanha histórica"
+      }
+    },
+    {
+      "name": "Samuel Xavier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "peça-chave na construção do jogo apoiado de Diniz"
+      }
+    },
+    {
+      "name": "Guga",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio aplicado na lateral direita campeã"
+      }
+    },
+    {
+      "name": "Nino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão da conquista, ergueu a taça e foi à Seleção"
+      }
+    },
+    {
+      "name": "Felipe Melo",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "guerreiro veterano, alma da campanha continental"
+      }
+    },
+    {
+      "name": "Manoel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio sólido na zaga campeã da América"
+      }
+    },
+    {
+      "name": "David Braz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência no elenco da Liberta inédita"
+      }
+    },
+    {
+      "name": "Marcelo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou da Europa para ser campeão da América no Maraca"
+      }
+    },
+    {
+      "name": "Diogo Barbosa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio confiável pela esquerda tricolor"
+      }
+    },
+    {
+      "name": "André",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "coração do dinizismo, melhor volante do país no ano"
+      }
+    },
+    {
+      "name": "Martinelli",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria de Xerém fundamental no meio campeão"
+      }
+    },
+    {
+      "name": "Alexsander",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem versátil de Xerém na campanha histórica"
+      }
+    },
+    {
+      "name": "Ganso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "a pausa e o passe que regeram o futebol-arte de Diniz"
+      }
+    },
+    {
+      "name": "Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols e movimentação inteligente na campanha"
+      }
+    },
+    {
+      "name": "Jhon Arias",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "colombiano incansável, melhor jogador da campanha"
+      }
+    },
+    {
+      "name": "Keno",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e gols na primeira Liberta tricolor"
+      }
+    },
+    {
+      "name": "John Kennedy",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "saiu do banco e fez o gol do título contra o Boca na prorrogação"
+      }
+    },
+    {
+      "name": "Germán Cano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Libertadores 2023, máquina argentina de gols"
+      }
+    },
+    {
+      "name": "Lelê",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de ataque no elenco campeão da América"
+      }
+    },
+    {
+      "name": "Leo Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia uruguaio com 20 jogos antes de voltar ao Toluca"
+      }
+    },
+    {
+      "name": "Yago Felipe",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "soldado da era Diniz, saiu no meio do ano"
+      }
+    },
+    {
+      "name": "Marlon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro canhoto, opção na defesa antes de ir à MLS"
+      }
+    },
+    {
+      "name": "Vitor Mendes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro emprestado pelo Atlético-MG no elenco campeão"
+      }
+    }
+  ]
+}

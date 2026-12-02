@@ -1,0 +1,306 @@
+{
+  "id": "2002-river-plate",
+  "year": 2002,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Campeonato Argentino Clausura 2002, vice do Apertura 2001",
+    "en": "Argentine Primera División Clausura 2002, Apertura 2001 runners-up",
+    "es": "Campeonato Argentino Clausura 2002, subcampeón del Apertura 2001"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "No Apertura 2001 o River de Ramón Díaz teve o melhor ataque e a melhor defesa, com 51 gols em 19 jogos, 17 deles de Martín Cardetti, artilheiro do torneio, e mesmo assim ficou um ponto atrás do Racing, 42 a 41. A resposta veio no Clausura 2002: campeão com 43 pontos, seis a mais que o Gimnasia de La Plata, só 13 gols sofridos e Fernando Cavenaghi artilheiro com 15. Na Libertadores de 2002, o time caiu nas oitavas para o Grêmio.",
+    "en": "In the 2001 Apertura Ramón Díaz's River had the best attack and the best defence, with 51 goals in 19 matches, 17 of them from tournament top scorer Martín Cardetti, and still finished a point behind Racing, 42 to 41. The answer came in the 2002 Clausura: champions with 43 points, six more than Gimnasia La Plata, 13 goals conceded and Fernando Cavenaghi top scorer with 15. In the 2002 Copa Libertadores they lost to Grêmio in the round of 16.",
+    "es": "En el Apertura 2001 el River de Ramón Díaz tuvo el mejor ataque y la mejor defensa, con 51 goles en 19 partidos, 17 de Martín Cardetti, goleador del torneo, y aun así quedó un punto detrás de Racing, 42 a 41. La revancha llegó en el Clausura 2002: campeón con 43 puntos, seis más que Gimnasia de La Plata, apenas 13 goles en contra y Fernando Cavenaghi goleador con 15. En la Libertadores 2002 cayó en octavos con Grêmio."
+  },
+  "players": [
+    {
+      "name": "Celso Ayala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matías Lequi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Lombardi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Astrada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Yepes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxi López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eduardo Coudet",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Cardetti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ariel Ortega",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andres D'Alessandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Comizzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ariel Garcé",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Pereyra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pedro Sarabia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Damian Álvarez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Esteban Cambiasso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Rojas",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Victor Zapata",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Ledesma",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nelson Cuevas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Escalona",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martin Demichelis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcelo Escudero",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Cavenaghi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Germán Lux",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudio Husain",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Esnáider",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alejandro Domínguez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

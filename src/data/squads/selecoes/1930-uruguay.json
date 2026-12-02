@@ -1,0 +1,272 @@
+{
+  "id": "1930-uruguay",
+  "year": 1930,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeã Mundial de 1930",
+    "en": "1930 World Champions",
+    "es": "Campeona Mundial de 1930"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Em casa, no recém-construído Estadio Centenario, o Uruguai virou o jogo para vencer a Argentina por 4–2 na final e se tornou o primeiro campeão mundial da história. O dia seguinte foi declarado feriado nacional.",
+    "en": "At home in the newly built Estadio Centenario, Uruguay came from behind to beat Argentina 4–2 in the final and became the first world champions in history. The following day was declared a national holiday.",
+    "es": "En casa, en el recién construido Estadio Centenario, Uruguay remontó para vencer a Argentina 4–2 en la final y se convirtió en el primer campeón mundial de la historia. El día siguiente fue declarado feriado nacional."
+  },
+  "players": [
+    {
+      "name": "Enrique Ballestrero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice goalkeeper of the first world title run, he held off the Argentine pressure in the Centenario final."
+      }
+    },
+    {
+      "name": "Miguel Capuccini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Nasazzi",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The 'Great Marshal': captain of the first world title and retrospectively regarded as the best player of the 1930 World Cup."
+      }
+    },
+    {
+      "name": "Ernesto Mascheroni",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "He owned the left-back spot from the second match onward and started in the historic Centenario final."
+      }
+    },
+    {
+      "name": "Domingo Tejera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A defensive veteran, he partnered Nasazzi in the opening match against Peru."
+      }
+    },
+    {
+      "name": "Emilio Recoba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Leandro Andrade",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The 'Black Marvel', a two-time Olympic champion ranked as the third-best player of the 1930 World Cup — the first black idol of world football."
+      }
+    },
+    {
+      "name": "Lorenzo Fernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Centre-half of the legendary 'costilla metálica' alongside Andrade and Gestido, the engine of the title-winning campaign."
+      }
+    },
+    {
+      "name": "Álvaro Gestido",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "An elegant left-half of the 'costilla metálica', Olympic champion in 1928 and a pillar of the 1930 side."
+      }
+    },
+    {
+      "name": "Ángel Melogno",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Conduelo Píriz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Riolfo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Dorado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the first goal in the 1930 final, opening the path to the comeback over Argentina."
+      }
+    },
+    {
+      "name": "Santos Urdinarán",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A winger who won Olympic gold in 1924, he started in the opening match against Peru."
+      }
+    },
+    {
+      "name": "Héctor Scarone",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "'The Magician', the greatest Uruguayan star of the 1920s, a two-time Olympic champion and for decades the all-time top scorer for La Celeste."
+      }
+    },
+    {
+      "name": "Pedro Cea",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "He scored the equalising goal in the final and finished as the World Cup's second-top scorer with 5 goals — finding the net in every knockout match."
+      }
+    },
+    {
+      "name": "Héctor Castro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "'El Divino Manco', who lost part of his arm in childhood, scored Uruguay's first goal in the World Cup and sealed the final in the 89th minute."
+      }
+    },
+    {
+      "name": "Pedro Petrone",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "'El Artillero', an Olympic legend of 1924, played the opening match against Peru at the end of his cycle with La Celeste."
+      }
+    },
+    {
+      "name": "Peregrino Anselmo",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He scored three goals in the campaign, two of them in the semi-final rout of Yugoslavia, but fell ill and missed the final."
+      }
+    },
+    {
+      "name": "Juan Carlos Calvo",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santos Iriarte",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "'The Cannon': he scored in the semi-final and netted the third goal of the comeback in the final against Argentina."
+      }
+    },
+    {
+      "name": "Zoilo Saldombide",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

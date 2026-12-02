@@ -1,0 +1,389 @@
+{
+  "id": "2005-sao-paulo-lib",
+  "year": 2005,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Libertadores 2005",
+    "en": "Libertadores 2005",
+    "es": "Libertadores 2005"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na primeira final de Libertadores entre dois brasileiros, o tricolor de Paulo Autuori fechou o tri sul-americano com 4 a 0 sobre o Athletico-PR diante de mais de 71 mil no Morumbi.",
+    "en": "In the first Libertadores final between two Brazilian sides, Paulo Autuori's tricolor sealed its third South American title with a 4–0 win over Athletico-PR in front of more than 71,000 at the Morumbi.",
+    "es": "En la primera final de Libertadores entre dos brasileños, el tricolor de Paulo Autuori cerró el tricampeonato sudamericano con un 4 a 0 sobre el Athletico-PR ante más de 71 mil en el Morumbi."
+  },
+  "players": [
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Capitão eterno, ergueu a taça no Morumbi e é o maior goleiro-artilheiro da história"
+      }
+    },
+    {
+      "name": "Bosco",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva de confiança na campanha do tri continental"
+      }
+    },
+    {
+      "name": "Cicinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Lateral-atacante revelação de 2005, vendido ao Real Madrid no fim do ano"
+      }
+    },
+    {
+      "name": "Fabão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro-artilheiro, marcou de cabeça na goleada da final"
+      }
+    },
+    {
+      "name": "Lugano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Guerreiro uruguaio, símbolo de raça do tri da América"
+      }
+    },
+    {
+      "name": "Edcarlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem zagueiro da base no elenco tricampeão"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Veterano ex-Parma, segurança pela esquerda na campanha"
+      }
+    },
+    {
+      "name": "Fábio Santos",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cria de Cotia que cobria as duas laterais"
+      }
+    },
+    {
+      "name": "Mineiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Incansável dono do meio-campo, depois herói do Mundial de 2005"
+      }
+    },
+    {
+      "name": "Josué",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Primeiro volante da campanha, futuro capitão do Wolfsburg e Seleção"
+      }
+    },
+    {
+      "name": "Renan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reposição no meio-campo do elenco tricampeão"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cérebro do time de 2005, garçom da campanha do tri"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia-atacante de velocidade no rodízio tricolor"
+      }
+    },
+    {
+      "name": "Amoroso",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ex-artilheiro da Bundesliga, abriu o placar na final e brilhou no Mundial"
+      }
+    },
+    {
+      "name": "Luizão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Campeão do mundo em 2002, fez o terceiro gol da final no Morumbi"
+      }
+    },
+    {
+      "name": "Grafite",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Decisivo no início da campanha antes de partir para a França"
+      }
+    },
+    {
+      "name": "Diego Tardelli",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Garoto da base que fechou a goleada de 4 a 0 na final"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro que ficou à disposição no banco das duas finais"
+      }
+    },
+    {
+      "name": "Rodrigo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro de reposição na campanha do tri da América"
+      }
+    },
+    {
+      "name": "Alê",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem defensor relacionado para o banco nas finais"
+      }
+    },
+    {
+      "name": "Flávio Donizete",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante do banco no elenco tricampeão da América"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia de criação como opção no grupo campeão"
+      }
+    },
+    {
+      "name": "Christian",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante experiente no rodízio ofensivo tricolor"
+      }
+    },
+    {
+      "name": "Thiago Ribeiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem do ataque no elenco do tri continental"
+      }
+    }
+  ]
+}

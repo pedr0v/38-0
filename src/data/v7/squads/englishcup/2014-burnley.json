@@ -1,0 +1,241 @@
+{
+  "id": "2014-burnley",
+  "year": 2014,
+  "club": "Burnley",
+  "shortName": "BUR",
+  "title": {
+    "pt": "Championship 2014 (vice)",
+    "en": "Championship 2014 (vice)",
+    "es": "Championship 2014 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#6A003A",
+    "secondary": "#99D6EA"
+  },
+  "curiosity": {
+    "pt": "O Burnley terminou em segundo atrás do Leicester em 2013-14, com a dupla de ataque Vokes-Ings disparando o time de Sean Dyche rumo à Premier League.",
+    "en": "Burnley finished second to Leicester in 2013-14, with the Vokes-Ings strike pair firing Sean Dyche's side to the Premier League.",
+    "es": "El Burnley terminó segundo por detrás del Leicester en 2013-14, con la dupla de ataque Vokes-Ings impulsando al equipo de Sean Dyche hacia la Premier League."
+  },
+  "players": [
+    {
+      "name": "Tom Heaton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and goalkeeper of the promotion-winning side"
+      }
+    },
+    {
+      "name": "Kieran Trippier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marauding right-back who later became an England regular"
+      }
+    },
+    {
+      "name": "Jason Shackell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back and leader of a mean defence"
+      }
+    },
+    {
+      "name": "Michael Duff",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran defender steadying the back line"
+      }
+    },
+    {
+      "name": "Ben Mee",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided defender and long-serving Claret"
+      }
+    },
+    {
+      "name": "David Jones",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy central midfielder controlling games"
+      }
+    },
+    {
+      "name": "Dean Marney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious midfield shield"
+      }
+    },
+    {
+      "name": "Scott Arfield",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box runner with an eye for goal"
+      }
+    },
+    {
+      "name": "Junior Stanislas",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker stretching defences"
+      }
+    },
+    {
+      "name": "Danny Ings",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific young striker and the breakout star of the season"
+      }
+    },
+    {
+      "name": "Sam Vokes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh target man who formed a deadly partnership up top"
+      }
+    },
+    {
+      "name": "Kightly Michael",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing depth on the flanks"
+      }
+    },
+    {
+      "name": "Ross Wallace",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "set-piece threat and rotation option"
+      }
+    },
+    {
+      "name": "Kevin Long",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish centre-back providing cover"
+      }
+    }
+  ]
+}

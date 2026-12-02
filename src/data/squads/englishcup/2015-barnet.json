@@ -1,0 +1,240 @@
+{
+  "id": "2015-barnet",
+  "year": 2015,
+  "club": "Barnet",
+  "shortName": "BAR",
+  "title": {
+    "pt": "Conference Premier 2015",
+    "en": "Conference Premier 2015",
+    "es": "Conference Premier 2015"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#F36F21",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Barnet de Martin Allen foi campeão da Conference em 2014-15 e voltou à Football League após duas temporadas fora, com 31 gols de John Akinde na liga.",
+    "en": "Martin Allen's Barnet won the Conference in 2014-15, returning to the Football League after two seasons away, with John Akinde scoring 31 league goals.",
+    "es": "El Barnet de Martin Allen fue campeón de la Conference en 2014-15 y regresó a la Football League tras dos temporadas fuera, con 31 goles de John Akinde en la liga."
+  },
+  "players": [
+    {
+      "name": "Graham Stack",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper and a steady last line"
+      }
+    },
+    {
+      "name": "Bondz N'Gala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back at the back"
+      }
+    },
+    {
+      "name": "Elliott Johnson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender holding his own in the title run"
+      }
+    },
+    {
+      "name": "Jack Saville",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defender who covered at centre-back and left-back"
+      }
+    },
+    {
+      "name": "David Stephens",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back who started 37 league games of the title season"
+      }
+    },
+    {
+      "name": "Curtis Weston",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield metronome controlling the tempo"
+      }
+    },
+    {
+      "name": "Andy Yiadom",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic right-sided player who later played in the Championship"
+      }
+    },
+    {
+      "name": "Sam Togwell",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative holding midfielder"
+      }
+    },
+    {
+      "name": "Mauro Vilhete",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger providing flair out wide"
+      }
+    },
+    {
+      "name": "John Akinde",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "powerful striker and the side's leading scorer"
+      }
+    },
+    {
+      "name": "Luisma",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish attacking midfielder and the side's second top scorer with 13 league goals"
+      }
+    },
+    {
+      "name": "Charlie MacDonald",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced striker who scored eight league goals"
+      }
+    },
+    {
+      "name": "Luke Gambin",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "diminutive playmaker adding spark from the bench"
+      }
+    },
+    {
+      "name": "Raphael Spiegel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 54,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "back-up keeper on loan from West Ham"
+      }
+    }
+  ]
+}

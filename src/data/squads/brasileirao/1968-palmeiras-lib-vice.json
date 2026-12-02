@@ -1,0 +1,201 @@
+{
+  "id": "1968-palmeiras-lib-vice",
+  "year": 1968,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice da Libertadores 1968",
+    "en": "Libertadores 1968 runners-up",
+    "es": "Subcampeón de la Libertadores 1968"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Tupãzinho foi o artilheiro da Libertadores de 1968 com 11 gols, três deles na semifinal contra o Peñarol, que havia batido o Palmeiras na final de 1961. Na decisão, o time de Alfredo González vencia em La Plata até os 38 do segundo tempo e levou a virada do Estudiantes por 2 a 1. Devolveu com 3 a 1 no Pacaembu, mas perdeu o desempate por 2 a 0 no Centenário, em Montevidéu.",
+    "en": "Tupãzinho finished as top scorer of the 1968 Libertadores with 11 goals, three of them in the semi-final against Peñarol, the side that had beaten Palmeiras in the 1961 final. In the decider, Alfredo González's team led in La Plata until the 83rd minute before Estudiantes turned it around to win 2-1. Palmeiras answered 3-1 at the Pacaembu, then lost the play-off 2-0 at the Centenario in Montevideo.",
+    "es": "Tupãzinho fue el goleador de la Libertadores de 1968 con 11 tantos, tres de ellos en la semifinal contra Peñarol, que había vencido a Palmeiras en la final de 1961. En la definición, el equipo de Alfredo González ganaba en La Plata hasta los 38 del segundo tiempo y Estudiantes lo dio vuelta 2 a 1. Respondió con un 3 a 1 en el Pacaembu, pero perdió el desempate 2 a 0 en el Centenario de Montevideo."
+  },
+  "players": [
+    {
+      "name": "Valdir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular nos três jogos da final, sete anos depois da decisão de 1961"
+      }
+    },
+    {
+      "name": "Geraldo Scalera",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Baldocchi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Osmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ferrari",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol da vitória por 1 a 0 sobre a Universidad Católica em Santiago"
+      }
+    },
+    {
+      "name": "Ademir da Guia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou quatro gols na fase de grupos, dois deles no 3 a 1 sobre o Náutico no Recife"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no lugar de Servílio no segundo jogo e no desempate da final"
+      }
+    },
+    {
+      "name": "Suingue",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rinaldo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 3 a 1 do Pacaembu, a segunda partida da final"
+      }
+    },
+    {
+      "name": "Tupãzinho",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "Artilheiro da Libertadores com 11 gols, fez dois no 3 a 1 sobre o Estudiantes"
+      }
+    },
+    {
+      "name": "Servílio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Abriu o placar no primeiro jogo da final, em La Plata, e fez 5 gols no torneio"
+      }
+    }
+  ]
+}

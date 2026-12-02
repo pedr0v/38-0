@@ -1,0 +1,274 @@
+{
+  "id": "croatia-1998",
+  "year": 1998,
+  "club": "Croatia",
+  "shortName": "CRO",
+  "title": {
+    "pt": "Terceiro lugar 1998",
+    "en": "Third Place 1998",
+    "es": "Tercer lugar 1998"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#171796"
+  },
+  "curiosity": {
+    "pt": "Em sua primeiríssima Copa do Mundo como nação independente, a Croácia surpreendeu o mundo ao demolir a Alemanha por 3 a 0 nas quartas de final e terminar em terceiro lugar — com os seis gols de Davor Šuker conquistando a Chuteira de Ouro.",
+    "en": "In their very first World Cup as an independent nation, Croatia stunned the world by demolishing Germany 3-0 in the quarter-finals and finishing third — with Davor Šuker's six goals winning the Golden Boot.",
+    "es": "En su primera Copa del Mundo como nación independiente, Croacia sorprendió al mundo al demoler a Alemania por 3-0 en los cuartos de final y terminar en tercer lugar — con los seis goles de Davor Šuker conquistando la Bota de Oro."
+  },
+  "players": [
+    {
+      "name": "Davor Šuker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "Golden Boot winner with six goals in France, the Real Madrid striker whose left foot carried a debutant nation to third place."
+      }
+    },
+    {
+      "name": "Zvonimir Boban",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "AC Milan's elegant captain who led independent Croatia's first World Cup march all the way to the bronze."
+      }
+    },
+    {
+      "name": "Robert Prosinečki",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored against Jamaica and the Netherlands to become the first player ever to score at World Cups for two different nations."
+      }
+    },
+    {
+      "name": "Robert Jarni",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "His thunderbolt just before half-time opened the famous 3-0 demolition of Germany in the quarter-finals."
+      }
+    },
+    {
+      "name": "Aljoša Asanović",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "The left-footed conductor of Blažević's midfield, spraying the passes that fed Šuker all tournament."
+      }
+    },
+    {
+      "name": "Slaven Bilić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Everton's combative centre-back, ever-present in the bronze run and central to the semi-final flashpoint that saw Laurent Blanc sent off."
+      }
+    },
+    {
+      "name": "Dražen Ladić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Croatia Zagreb's veteran goalkeeper who kept clean sheets against Japan, Romania and Germany on the road to third place."
+      }
+    },
+    {
+      "name": "Igor Štimac",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Derby County's hard-nosed stopper who anchored the back three that shut out Germany."
+      }
+    },
+    {
+      "name": "Zvonimir Soldo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Stuttgart's unsung destroyer who screened the defence and freed Boban and Asanović to create."
+      }
+    },
+    {
+      "name": "Mario Stanić",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Parma's tireless right wing-back who scored Croatia's first ever World Cup goal, against Jamaica."
+      }
+    },
+    {
+      "name": "Dario Šimić",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Just 22 in France, the composed young defender who started six of Croatia's seven matches in the bronze campaign."
+      }
+    },
+    {
+      "name": "Goran Vlaović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Valencia's striker who raced clear to make it 2-0 against Germany in the quarter-final rout."
+      }
+    },
+    {
+      "name": "Igor Tudor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hajduk Split's 20-year-old defender soon bound for Juventus, blooded as a knockout-round substitute against Romania and the Netherlands."
+      }
+    },
+    {
+      "name": "Krunoslav Jurčić",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Croatia Zagreb's midfield workhorse, trusted by Blažević for the gritty minutes."
+      }
+    },
+    {
+      "name": "Silvio Marić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Croatia Zagreb's creative prospect used off the bench to spell Boban and Prosinečki."
+      }
+    },
+    {
+      "name": "Marijan Mrmić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Beşiktaş's reliable backup keeper behind the veteran Ladić."
+      }
+    },
+    {
+      "name": "Zoran Mamić",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bochum's versatile defensive option, cover across the back line and midfield."
+      }
+    },
+    {
+      "name": "Goran Jurić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Croatia Zagreb centre-back providing depth behind the first-choice back three."
+      }
+    },
+    {
+      "name": "Anthony Šerić",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Australian-born teenager from Hajduk Split, at 19 the baby of the bronze squad."
+      }
+    },
+    {
+      "name": "Petar Krpan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Osijek's young striker whose only World Cup minutes came as a late substitute in the round-of-16 win over Romania."
+      }
+    },
+    {
+      "name": "Ardian Kozniku",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bastia forward and squad utility man in attack for Blažević's history-makers."
+      }
+    },
+    {
+      "name": "Vladimir Vasilj",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Hrvatski Dragovoljac's third-choice goalkeeper along for the historic ride in France."
+      }
+    }
+  ]
+}

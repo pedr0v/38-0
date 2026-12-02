@@ -1,0 +1,363 @@
+{
+  "id": "2020-arsenal",
+  "year": 2020,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "FA Cup 2020",
+    "en": "FA Cup 2020",
+    "es": "FA Cup 2020"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Mikel Arteta venceu a FA Cup em sua primeira meia temporada, com dois gols de Pierre-Emerick Aubameyang batendo o Chelsea por 2 a 1 na final de estádio vazio da retomada da pandemia.",
+    "en": "Mikel Arteta won the FA Cup in his first half-season, two Pierre-Emerick Aubameyang goals beating Chelsea 2-1 in the empty-stadium final of the pandemic restart.",
+    "es": "Mikel Arteta ganó la FA Cup en su primera media temporada, con dos goles de Pierre-Emerick Aubameyang venciendo al Chelsea por 2 a 1 en la final a estadio vacío de la reanudación de la pandemia."
+  },
+  "players": [
+    {
+      "name": "Emiliano Martinez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine keeper who seized his chance and starred in the cup run"
+      }
+    },
+    {
+      "name": "Bernd Leno",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German number one whose injury opened the door for Martinez"
+      }
+    },
+    {
+      "name": "Hector Bellerin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish right-back returning to form after his cruciate injury"
+      }
+    },
+    {
+      "name": "David Luiz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Brazilian whose passing helped build from the back"
+      }
+    },
+    {
+      "name": "Shkodran Mustafi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German defender who improved markedly under Arteta"
+      }
+    },
+    {
+      "name": "Rob Holding",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Englishman providing committed cover at centre-back"
+      }
+    },
+    {
+      "name": "Sokratis Papastathopoulos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Rugged Greek defender adding steel at the back"
+      }
+    },
+    {
+      "name": "Kieran Tierney",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tenacious Scottish left-back whose energy suited Arteta's system"
+      }
+    },
+    {
+      "name": "Sead Kolasinac",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful Bosnian providing physicality on the flank"
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swiss midfielder who rebuilt his standing under the new manager"
+      }
+    },
+    {
+      "name": "Dani Ceballos",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Loanee Spaniard who excelled in midfield during the restart"
+      }
+    },
+    {
+      "name": "Lucas Torreira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Uruguayan adding bite at the base of midfield"
+      }
+    },
+    {
+      "name": "Mesut Ozil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Creative number ten whose role dwindled before the restart"
+      }
+    },
+    {
+      "name": "Nicolas Pepe",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Record signing whose dribbling produced moments of brilliance"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile teenager who burst through covering wing and full-back"
+      }
+    },
+    {
+      "name": "Pierre-Emerick Aubameyang",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Captain and talisman who scored both goals in the FA Cup final"
+      }
+    },
+    {
+      "name": "Alexandre Lacazette",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Clever French striker linking and finishing up front"
+      }
+    },
+    {
+      "name": "Eddie Nketiah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young academy striker providing energy off the bench"
+      }
+    },
+    {
+      "name": "Joe Willock",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown midfielder offering box-to-box running"
+      }
+    },
+    {
+      "name": "Ainsley Maitland-Niles",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile player who featured at wing-back in the final"
+      }
+    },
+    {
+      "name": "Reiss Nelson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Quick young winger providing depth in attack"
+      }
+    },
+    {
+      "name": "Cedric Soares",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Portuguese full-back signed on loan in January for cover"
+      }
+    }
+  ]
+}

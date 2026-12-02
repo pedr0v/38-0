@@ -1,0 +1,389 @@
+{
+  "id": "2001-athletico-pr",
+  "year": 2001,
+  "club": "Athletico Paranaense",
+  "shortName": "CAP",
+  "title": {
+    "pt": "Brasileirão 2001",
+    "en": "Brasileirão 2001",
+    "es": "Brasileirão 2001"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#CE181E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeiro campeão brasileiro do milênio: o Furacão de Kléberson e Alex Mineiro bateu o São Caetano na final e ergueu a taça na Arena da Baixada.",
+    "en": "First Brazilian champion of the millennium: the Furacão of Kléberson and Alex Mineiro beat São Caetano in the final and lifted the trophy at Arena da Baixada.",
+    "es": "Primer campeón brasileño del milenio: el Furacão de Kléberson y Alex Mineiro venció a São Caetano en la final y levantó la copa en la Arena da Baixada."
+  },
+  "players": [
+    {
+      "name": "Flávio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Contratado do CSA em 95, virou símbolo do clube e do título de 2001"
+      }
+    },
+    {
+      "name": "Carlos Nicola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro uruguaio que dava cobertura a Flávio no elenco campeão"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala-direito incansável, futuro capitão do Corinthians"
+      }
+    },
+    {
+      "name": "Rogério Corrêa",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Defensor do trio de aço do Furacão campeão"
+      }
+    },
+    {
+      "name": "Gustavo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Bola de Prata de 2001, líder da defesa rubro-negra"
+      }
+    },
+    {
+      "name": "Nem",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro experiente, segurança no miolo do tricampeonato paranaense e do Brasileirão"
+      }
+    },
+    {
+      "name": "Igor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrou na final e ajudou a fechar a defesa campeã"
+      }
+    },
+    {
+      "name": "Fabiano",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala-esquerdo do time-base do primeiro título nacional do Furacão"
+      }
+    },
+    {
+      "name": "Evaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem da base que compunha o elenco campeão"
+      }
+    },
+    {
+      "name": "Cocito",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante de jogo duro, guarda-costas do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Pires",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Peça de rodízio na cabeça de área do Furacão"
+      }
+    },
+    {
+      "name": "Kléberson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Bola de Prata de 2001, em um ano viraria campeão do mundo e jogador do Manchester United"
+      }
+    },
+    {
+      "name": "Adriano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia de chegada que armava o ataque mais eficiente de 2001"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrou nos jogos da decisão contra o São Caetano"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "17 gols na campanha, dupla letal com Alex Mineiro"
+      }
+    },
+    {
+      "name": "Alex Mineiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Herói da final com dois gols e 17 na campanha, melhor jogador do Brasileirão 2001"
+      }
+    },
+    {
+      "name": "Ilan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante de mobilidade que revezava no comando do ataque"
+      }
+    },
+    {
+      "name": "Émerson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro que compunha o grupo campeão na Baixada"
+      }
+    },
+    {
+      "name": "Luisinho Netto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Opção da lateral direita no elenco do Furacão"
+      }
+    },
+    {
+      "name": "Milton do Ó",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro de reposição no grupo campeão de 2001"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cobertura da ala esquerda no primeiro título nacional"
+      }
+    },
+    {
+      "name": "Rodriguinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante do rodízio do elenco campeão"
+      }
+    },
+    {
+      "name": "Adauto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante que revezava com a dupla Alex Mineiro e Kléber"
+      }
+    },
+    {
+      "name": "Zé Afonso",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante do banco na campanha histórica do Furacão"
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "id": "2014-ponte-preta-b",
+  "year": 2014,
+  "club": "Ponte Preta",
+  "shortName": "PON",
+  "title": {
+    "pt": "Série B 2014",
+    "en": "Série B 2014",
+    "es": "Série B 2014"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Macaca terminou a Série B de 2014 na vice-liderança e garantiu o retorno à elite nacional.",
+    "en": "Macaca finished the 2014 Série B as runners-up and secured their return to the national top flight.",
+    "es": "La Macaca terminó la Série B de 2014 como subcampeón y garantizó el retorno a la élite nacional."
+  },
+  "players": [
+    {
+      "name": "Aranha",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro experiente e destaque do acesso de 2014"
+      }
+    },
+    {
+      "name": "Ivan Pegoraro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha alvinegra"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da Macaca em 2014"
+      }
+    },
+    {
+      "name": "Renato Chaves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco alvinegro"
+      }
+    },
+    {
+      "name": "Júnior César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo experiente do acesso de 2014"
+      }
+    },
+    {
+      "name": "Diego Sacomam",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da lateral esquerda da Macaca"
+      }
+    },
+    {
+      "name": "Wendell",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo do acesso"
+      }
+    },
+    {
+      "name": "Renato Cajá",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador e maestro da campanha alvinegra"
+      }
+    },
+    {
+      "name": "Élton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio do elenco da Macaca"
+      }
+    },
+    {
+      "name": "Adrianinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia ofensivo do elenco do acesso"
+      }
+    },
+    {
+      "name": "Léo Artur",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade pelo lado direito"
+      }
+    },
+    {
+      "name": "William Pottker",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem em ascensão na campanha de 2014"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante e principal artilheiro do acesso"
+      }
+    },
+    {
+      "name": "Bergson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área do elenco alvinegro"
+      }
+    },
+    {
+      "name": "Biahino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda de drible da Macaca"
+      }
+    },
+    {
+      "name": "Lucca",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante pelos lados do título de acesso"
+      }
+    },
+    {
+      "name": "Adílson Goiano",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral polivalente do elenco alvinegro"
+      }
+    },
+    {
+      "name": "Felipe Saraiva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do acesso de 2014"
+      }
+    },
+    {
+      "name": "Felipe Azevedo",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva da campanha da Macaca"
+      }
+    },
+    {
+      "name": "Léo Costa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem do banco em 2014"
+      }
+    }
+  ]
+}

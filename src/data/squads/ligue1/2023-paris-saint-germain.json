@@ -1,0 +1,264 @@
+{
+  "id": "2023-paris-saint-germain",
+  "year": 2023,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Ligue 1 2023",
+    "en": "Ligue 1 2023",
+    "es": "Ligue 1 2023"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Christophe Galtier substituiu Mauricio Pochettino e começou goleando o Nantes por 4 a 0 no Trophée des Champions. Na liga, o Paris Saint-Germain perdeu sete vezes e terminou um ponto à frente do Lens, garantindo o 11º título francês, um recorde, com um empate por 1 a 1 em Estrasburgo em 27 de maio de 2023, a uma rodada do fim. Kylian Mbappé fez 29 gols no campeonato, e o Bayern de Munique eliminou o time nas oitavas da Champions League.",
+    "en": "Christophe Galtier replaced Mauricio Pochettino and started by beating Nantes 4-0 in the Trophée des Champions. In the league Paris Saint-Germain lost seven times and finished one point ahead of Lens, sealing a record eleventh French title with a 1-1 draw at Strasbourg on 27 May 2023, with one match left. Kylian Mbappé scored 29 league goals, and Bayern Munich knocked PSG out in the Champions League round of 16.",
+    "es": "Christophe Galtier reemplazó a Mauricio Pochettino y empezó goleando 4 a 0 al Nantes en el Trophée des Champions. En la liga, el Paris Saint-Germain perdió siete veces y terminó un punto por encima del Lens, y aseguró su 11º título francés, un récord, con un empate 1 a 1 en Estrasburgo el 27 de mayo de 2023, a una fecha del final. Kylian Mbappé marcó 29 goles en la liga, y el Bayern Múnich eliminó al equipo en octavos de la Champions League."
+  },
+  "players": [
+    {
+      "name": "Achraf Hakimi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Presnel Kimpembe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sergio Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Verratti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Ruiz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Neymar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Bernat",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danilo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vitinha",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato Sanches",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nuno Mendes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nordi Mukiele",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Soler",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Timothée Pembélé",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lionel Messi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hugo Ekitike",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexandre Letellier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "El Chadaille Bitshiabu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Warren Zaïre-Emery",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ismaël Gharbi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ilyes Housni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

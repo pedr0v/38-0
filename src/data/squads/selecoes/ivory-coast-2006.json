@@ -1,0 +1,186 @@
+{
+  "id": "ivory-coast-2006",
+  "year": 2006,
+  "club": "Ivory Coast",
+  "shortName": "CIV",
+  "title": {
+    "pt": "Fase de grupos 2006",
+    "en": "Group stage 2006",
+    "es": "Fase de grupos 2006"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#F77F00",
+    "secondary": "#009E60"
+  },
+  "curiosity": {
+    "pt": "A geração de ouro de Drogba chegou à sua primeira Copa do Mundo, mas caiu no brutal 'Grupo da Morte' com Argentina, Holanda e Sérvia; apesar de duas derrotas logo no início, despediu-se com uma emocionante virada por 3–2 sobre a Sérvia e Montenegro.",
+    "en": "Drogba's golden generation reached their first-ever World Cup but drew the brutal 'Group of Death' with Argentina, the Netherlands and Serbia; despite two early defeats they signed off with a stirring 3–2 comeback win over Serbia & Montenegro.",
+    "es": "La generación dorada de Drogba llegó a su primera Copa del Mundo, pero cayó en el brutal 'Grupo de la Muerte' con Argentina, los Países Bajos y Serbia; pese a dos derrotas tempranas, se despidió con una emocionante remontada por 3–2 sobre Serbia y Montenegro."
+  },
+  "players": [
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain, talisman and the man whose qualification had helped pause a civil war; scored the Elephants' first-ever World Cup goal against Argentina."
+      }
+    },
+    {
+      "name": "Kolo Touré",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Arsenal Invincible who marshalled the defence against the firepower of the Group of Death."
+      }
+    },
+    {
+      "name": "Didier Zokora",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant, all-action midfield engine nicknamed 'Maestro' who patrolled the centre of the park."
+      }
+    },
+    {
+      "name": "Aruna Dindane",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored both goals in the 3–2 comeback win over Serbia & Montenegro that gave the Elephants their first World Cup victory."
+      }
+    },
+    {
+      "name": "Emmanuel Eboué",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Marauding Arsenal right-back whose overlapping runs gave the Ivorian attack constant width."
+      }
+    },
+    {
+      "name": "Yaya Touré",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "The younger Touré, a powerful box-to-box force who would go on to dominate European midfields."
+      }
+    },
+    {
+      "name": "Bonaventure Kalou",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Converted the penalty that completed the famous comeback against Serbia & Montenegro."
+      }
+    },
+    {
+      "name": "Arthur Boka",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Reliable Strasbourg left-back who held down the flank in the Elephants' debut."
+      }
+    },
+    {
+      "name": "Bakari Koné",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Lightning-quick winger whose pace stretched defences across the group stage."
+      }
+    },
+    {
+      "name": "Abdoulaye Méïté",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Strong centre-back who partnered Kolo Touré at the heart of the defence."
+      }
+    },
+    {
+      "name": "Jean-Jacques Tizié",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice goalkeeper who faced Argentina and the Netherlands in the Group of Death."
+      }
+    },
+    {
+      "name": "Kader Keïta",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Direct, dribbling winger who gave the attack an extra dimension off the bench."
+      }
+    },
+    {
+      "name": "Emerse Faé",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Tidy Nantes midfielder providing depth in the engine room; later coached the Elephants to the 2023 AFCON title."
+      }
+    },
+    {
+      "name": "Marco Né",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile defender who offered cover across the back line in Germany."
+      }
+    }
+  ]
+}

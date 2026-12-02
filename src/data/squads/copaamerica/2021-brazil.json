@@ -1,0 +1,329 @@
+{
+  "id": "copaamerica-2021-brazil",
+  "year": 2021,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2021",
+    "en": "2021 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2021"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2021.",
+    "en": "This team finished second in the 2021 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2021."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Alisson",
+      "no": "1",
+      "club": "Liverpool",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danilo",
+      "no": "2",
+      "club": "Juventus",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "no": "3",
+      "club": "Chelsea",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "no": "4",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "no": "5",
+      "club": "Real Madrid",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "no": "6",
+      "club": "Juventus",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richarlison",
+      "no": "7",
+      "club": "Everton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fred",
+      "no": "8",
+      "club": "Manchester United",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "no": "9",
+      "club": "Manchester City",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neymar",
+      "no": "10",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Éverton Ribeiro",
+      "no": "11",
+      "club": "Flamengo",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Weverton",
+      "no": "12",
+      "club": "Palmeiras",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emerson Royal",
+      "no": "13",
+      "club": "Real Betis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Éder Militão",
+      "no": "14",
+      "club": "Real Madrid",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "no": "15",
+      "club": "Liverpool",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renan Lodi",
+      "no": "16",
+      "club": "Atlético Madrid",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Paquetá",
+      "no": "17",
+      "club": "Lyon",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vinícius Júnior",
+      "no": "18",
+      "club": "Real Madrid",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Everton",
+      "no": "19",
+      "club": "Benfica",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Firmino",
+      "no": "20",
+      "club": "Liverpool",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Barbosa",
+      "no": "21",
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Felipe",
+      "no": "22",
+      "club": "Atlético Madrid",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Léo Ortiz",
+      "no": "22",
+      "club": "Red Bull Bragantino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ederson",
+      "no": "23",
+      "club": "Manchester City",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Douglas Luiz",
+      "no": "25",
+      "club": "Aston Villa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

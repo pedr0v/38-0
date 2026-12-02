@@ -1,0 +1,245 @@
+{
+  "id": "2019-racing-club",
+  "year": 2019,
+  "club": "Racing Club",
+  "shortName": "RAC",
+  "title": {
+    "pt": "Campeonato Argentino 2019",
+    "en": "Argentine Primera División 2019",
+    "es": "Campeonato Argentino 2019"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#0a3d91",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Racing de Eduardo Coudet foi campeão de 2018–19 com o melhor ataque e a melhor defesa: 43 gols marcados e 16 sofridos em 25 jogos, com 17 vitórias e só duas derrotas. O título, o 18º do clube, veio com uma rodada de antecedência, em 31 de março de 2019, num empate em 1 a 1 com o Tigre, e a vantagem final sobre o Defensa y Justicia foi de quatro pontos, 57 a 53. Lisandro López foi o artilheiro do campeonato, com 17 gols.",
+    "en": "Eduardo Coudet's Racing won the 2018–19 league with both the best attack and the best defence: 43 goals scored and 16 conceded in 25 matches, with 17 wins and only two defeats. The title, the club's 18th, came with a round to spare on 31 March 2019 in a 1-1 draw at Tigre, and the final margin over Defensa y Justicia was four points, 57 to 53. Lisandro López was the league's top scorer with 17 goals.",
+    "es": "El Racing de Eduardo Coudet fue campeón de 2018–19 con el mejor ataque y la mejor defensa: 43 goles a favor y 16 en contra en 25 partidos, con 17 victorias y apenas dos derrotas. El título, el número 18 del club, llegó con una fecha de anticipación, el 31 de marzo de 2019, con un empate 1 a 1 ante Tigre de visitante, y la ventaja final sobre Defensa y Justicia fue de cuatro puntos, 57 a 53. Lisandro López fue el goleador del campeonato, con 17."
+  },
+  "players": [
+    {
+      "name": "Gabriel Arias",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Donatti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Soto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Iván Pillud",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eugenio Mena",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Orbán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Guillermo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonatan Cristaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Centurión",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andrés Ríos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier García",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodrigo Schlegel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lisandro López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Augusto Solari",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neri Cardozo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Darío Cvitanich",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcelo Díaz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nery Domínguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julián López",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renzo Saravia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Zaracho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Sigali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

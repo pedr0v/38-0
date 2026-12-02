@@ -1,0 +1,25 @@
+/* The Daily rematch on the final paper of a campaign: the entry under a ranked Daily and the
+   outcome under a rematch run (DailyRematchEntry.tsx, DailyRematchOutcome.tsx). */
+.daily-rematch-entry,
+.daily-rematch-final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+.daily-rematch-entry p,
+.daily-rematch-final p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.daily-rematch-entry .member-badge { margin: 0 8px 0 0; }
+.daily-rematch-entry .btn,
+.daily-rematch-final .btn { min-height: 44px; }
+.daily-rematch-final strong.is-won { color: var(--green); }
+.daily-rematch-final strong.is-lost { color: var(--red); }
+:root[data-theme='dark'] .daily-rematch-final strong.is-won { color: var(--green-dark); }

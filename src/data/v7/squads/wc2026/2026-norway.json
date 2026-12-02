@@ -1,0 +1,425 @@
+{
+  "id": "2026-norway",
+  "year": 2026,
+  "club": "Norway",
+  "shortName": "NOR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#BA0C2F",
+    "secondary": "#00205B"
+  },
+  "curiosity": {
+    "pt": "A Noruega retorna à Copa do Mundo após 28 anos carregada de estrelas: Erling Haaland e Martin Ødegaard lideram a maior geração da história norueguesa.",
+    "en": "Norway return to the World Cup after 28 years loaded with stars: Erling Haaland and Martin Ødegaard lead the greatest generation in Norwegian history.",
+    "es": "Noruega regresa a la Copa del Mundo tras 28 años cargada de estrellas: Erling Haaland y Martin Ødegaard lideran la mayor generación de la historia noruega."
+  },
+  "players": [
+    {
+      "name": "Ørjan Nyland",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro experiente com passagem pelo Sevilla",
+          "en": "experienced goalkeeper with a spell at Sevilla",
+          "es": "portero experimentado con paso por el Sevilla"
+        }
+      }
+    },
+    {
+      "name": "Egil Selvik",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva da seleção norueguesa",
+          "en": "backup goalkeeper for the Norwegian national team",
+          "es": "portero suplente de la selección noruega"
+        }
+      }
+    },
+    {
+      "name": "Sander Tangvik",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro jovem do Hamburgo, terceira opção da seleção",
+          "en": "young goalkeeper of Hamburg, Norway's third choice",
+          "es": "joven portero del Hamburgo, tercera opción de la selección"
+        }
+      }
+    },
+    {
+      "name": "Julian Ryerson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral versátil do Borussia Dortmund",
+          "en": "versatile full-back of Borussia Dortmund",
+          "es": "lateral versátil del Borussia Dortmund"
+        }
+      }
+    },
+    {
+      "name": "Marcus Holmgren Pedersen",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito do Torino, opção pela direita da seleção",
+          "en": "right-back of Torino, an option down the right for Norway",
+          "es": "lateral derecho del Torino, opción por la banda derecha de la selección"
+        }
+      }
+    },
+    {
+      "name": "Kristoffer Ajer",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro alto e veloz do Brentford",
+          "en": "tall and fast centre-back of Brentford",
+          "es": "central alto y veloz del Brentford"
+        }
+      }
+    },
+    {
+      "name": "Leo Østigård",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro combativo do Genoa",
+          "en": "combative centre-back of Genoa",
+          "es": "central combativo del Genoa"
+        }
+      }
+    },
+    {
+      "name": "David Møller Wolfe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo ofensivo do AZ Alkmaar",
+          "en": "attacking left-back of AZ Alkmaar",
+          "es": "lateral izquierdo ofensivo del AZ Alkmaar"
+        }
+      }
+    },
+    {
+      "name": "Fredrik Bjørkan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-esquerdo campeão norueguês pelo Bodø/Glimt",
+          "en": "left-back and Norwegian champion with Bodø/Glimt",
+          "es": "lateral izquierdo campeón noruego con el Bodø/Glimt"
+        }
+      }
+    },
+    {
+      "name": "Torbjørn Heggem",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro do Bologna que se firmou no futebol italiano",
+          "en": "centre-back of Bologna who established himself in Italian football",
+          "es": "central del Bologna afianzado en el fútbol italiano"
+        }
+      }
+    },
+    {
+      "name": "Sondre Langås",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do Derby County, opção defensiva da seleção",
+          "en": "centre-back of Derby County, a defensive option for Norway",
+          "es": "central del Derby County, opción defensiva de la selección"
+        }
+      }
+    },
+    {
+      "name": "Henrik Falchener",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-direito do Viking formado no futebol norueguês",
+          "en": "right-back of Viking developed in Norwegian football",
+          "es": "lateral derecho del Viking formado en el fútbol noruego"
+        }
+      }
+    },
+    {
+      "name": "Sander Berge",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante alto e técnico do Fulham",
+          "en": "tall and technical defensive midfielder of Fulham",
+          "es": "mediocampista defensivo alto y técnico del Fulham"
+        }
+      }
+    },
+    {
+      "name": "Patrick Berg",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante de marcação capitão do Bodø/Glimt",
+          "en": "ball-winning defensive midfielder and captain of Bodø/Glimt",
+          "es": "mediocampista defensivo de marca y capitán del Bodø/Glimt"
+        }
+      }
+    },
+    {
+      "name": "Kristian Thorstvedt",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meio-campista box-to-box do Sassuolo com chegada à área",
+          "en": "box-to-box midfielder of Sassuolo with a knack for arriving in the box",
+          "es": "mediocampista box-to-box del Sassuolo con llegada al área"
+        }
+      }
+    },
+    {
+      "name": "Fredrik Aursnes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista versátil e incansável do Benfica",
+          "en": "versatile and tireless midfielder of Benfica",
+          "es": "mediocampista versátil e incansable del Benfica"
+        }
+      }
+    },
+    {
+      "name": "Morten Thorsby",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante batalhador do Cremonese e ativista ambiental",
+          "en": "hard-running midfielder of Cremonese and environmental activist",
+          "es": "mediocampista batallador del Cremonese y activista ambiental"
+        }
+      }
+    },
+    {
+      "name": "Thelo Aasgaard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia ofensivo do Rangers com chegada ao gol",
+          "en": "attacking midfielder of Rangers with an eye for goal",
+          "es": "mediapunta del Rangers con llegada al gol"
+        }
+      }
+    },
+    {
+      "name": "Martin Ødegaard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e cérebro da seleção, craque do Arsenal",
+          "en": "captain and brain of the national team, Arsenal star",
+          "es": "capitán y cerebro de la selección, crack del Arsenal"
+        }
+      }
+    },
+    {
+      "name": "Antonio Nusa",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta driblador revelação do RB Leipzig",
+          "en": "dribbling winger and breakout star of RB Leipzig",
+          "es": "extremo regateador, revelación del RB Leipzig"
+        }
+      }
+    },
+    {
+      "name": "Oscar Bobb",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta habilidoso formado no Manchester City, hoje no Fulham",
+          "en": "skilful winger developed at Manchester City, now at Fulham",
+          "es": "extremo habilidoso formado en el Manchester City, hoy en el Fulham"
+        }
+      }
+    },
+    {
+      "name": "Andreas Schjelderup",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta-esquerda veloz do Benfica",
+          "en": "quick left winger of Benfica",
+          "es": "extremo izquierdo veloz del Benfica"
+        }
+      }
+    },
+    {
+      "name": "Jens Petter Hauge",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta canhoto campeão norueguês pelo Bodø/Glimt, ex-Milan",
+          "en": "left-footed winger and Norwegian champion with Bodø/Glimt, ex-Milan",
+          "es": "extremo zurdo campeón noruego con el Bodø/Glimt, ex-Milan"
+        }
+      }
+    },
+    {
+      "name": "Erling Haaland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante artilheiro do Manchester City e maior estrela norueguesa",
+          "en": "goalscoring striker of Manchester City and Norway's biggest star",
+          "es": "delantero centro goleador del Manchester City y la mayor estrella noruega"
+        }
+      }
+    },
+    {
+      "name": "Alexander Sørloth",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante de área e finalizador do Atlético de Madrid",
+          "en": "box striker and finisher of Atlético de Madrid",
+          "es": "delantero centro de área y finalizador del Atlético de Madrid"
+        }
+      }
+    },
+    {
+      "name": "Jørgen Strand Larsen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante de referência do Crystal Palace",
+          "en": "target-man striker of Crystal Palace",
+          "es": "delantero centro de referencia del Crystal Palace"
+        }
+      }
+    }
+  ]
+}

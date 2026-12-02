@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1939-peru",
+  "year": 1939,
+  "club": "Peru",
+  "shortName": "PER",
+  "title": {
+    "pt": "Campeão da Copa América de 1939",
+    "en": "1939 Copa América champions",
+    "es": "Campeón de la Copa América de 1939"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1939.",
+    "en": "This team won the 1939 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1939."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D91023"
+  },
+  "players": [
+    {
+      "name": "Jorge Alcalde",
+      "no": null,
+      "club": "Sport Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Teodoro Alcalde",
+      "no": null,
+      "club": "Sport Boys",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto Baldovino",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Víctor Bielich",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Segundo Castillo",
+      "no": null,
+      "club": "Sport Boys",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Chappell",
+      "no": null,
+      "club": "Sport Boys",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Fernández",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Teodoro Fernández",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Honores",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Ibáñez",
+      "no": null,
+      "club": "Sport Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael León",
+      "no": null,
+      "club": "Atlético Chalaco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Feder Larios",
+      "no": null,
+      "club": "Alfonso Ugarte",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adelfo Magallanes",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Paredes",
+      "no": null,
+      "club": "Sport Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Parró",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Pasache",
+      "no": null,
+      "club": "Deportivo Municipal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Perales",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Quispe",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Reyes",
+      "no": null,
+      "club": "Santiago Barranco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César Socarraz",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Tovar",
+      "no": null,
+      "club": "Universitario de Deportes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Humberto Valdivieso",
+      "no": null,
+      "club": "Alianza Lima",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

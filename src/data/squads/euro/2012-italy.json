@@ -1,0 +1,259 @@
+{
+  "id": "2012-italy",
+  "year": 2012,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 2012",
+    "en": "2012 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 2012"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#0066B2",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 2012. O elenco tinha Mario Balotelli, um dos artilheiros da edição.",
+    "en": "This team finished as runners-up at the 2012 European Championship. The squad included Mario Balotelli, one of the edition's top scorers.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 2012. La plantilla incluía a Mario Balotelli, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Maggio",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Angelo Ogbonna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Balzaretti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignazio Abate",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudio Marchisio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Balotelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Antonio Cassano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Di Natale",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Salvatore Sirigu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emanuele Giaccherini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Morgan De Sanctis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Barzagli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele De Rossi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabio Borini",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Riccardo Montolivo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Bonucci",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastian Giovinco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Pirlo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Diamanti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Nocerino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

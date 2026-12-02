@@ -1,0 +1,365 @@
+{
+  "id": "2009-vasco-b",
+  "year": 2009,
+  "club": "Vasco",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Série B 2009",
+    "en": "Série B 2009",
+    "es": "Série B 2009"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Comandado por Dorival Júnior, o Vasco conquistou o título no Maracanã lotado e viu nascer um garoto chamado Philippe Coutinho, que estreou ainda menor de idade na campanha do acesso.",
+    "en": "Managed by Dorival Júnior, Vasco claimed the title at a packed Maracanã and saw the emergence of a kid named Philippe Coutinho, who debuted while still a minor during the promotion campaign.",
+    "es": "Dirigido por Dorival Júnior, el Vasco conquistó el título en el Maracanã repleto y vio nacer a un chico llamado Philippe Coutinho, que debutó siendo aún menor de edad en la campaña del ascenso."
+  },
+  "players": [
+    {
+      "name": "Fernando Prass",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro contratado no ano, um dos pilares da conquista"
+      }
+    },
+    {
+      "name": "Cássio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão de 2009"
+      }
+    },
+    {
+      "name": "Fágner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral revelado na base, depois titular da Seleção pelo Corinthians"
+      }
+    },
+    {
+      "name": "Paulo Sérgio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular boa parte da campanha do acesso"
+      }
+    },
+    {
+      "name": "Nilton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da dupla de zaga do título de 2009"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de raça, parceiro firme na zaga vascaína"
+      }
+    },
+    {
+      "name": "Vilson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do grupo campeão"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo cria de São Januário no acesso"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral versátil de cobertura no elenco de 2009"
+      }
+    },
+    {
+      "name": "Nilton Mendes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que protegeu a defesa cruzmaltina"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de saída de bola do meio-campo do título"
+      }
+    },
+    {
+      "name": "Bruno Gallo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista jovem do grupo do acesso"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador da campanha campeã de 2009"
+      }
+    },
+    {
+      "name": "Léo Lima",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia criativo de variação do elenco vascaíno"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque herói da Libertadores de 2004, camisa 10 do acesso"
+      }
+    },
+    {
+      "name": "Philippe Coutinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base que estreou ainda menor, depois estrela mundial"
+      }
+    },
+    {
+      "name": "Alex Teixeira",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto da base de muito futuro, depois vendido à Ucrânia"
+      }
+    },
+    {
+      "name": "Élton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante artilheiro do título com 17 gols na Série B"
+      }
+    },
+    {
+      "name": "Alan Kardec",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem que se popularizou na campanha do acesso"
+      }
+    },
+    {
+      "name": "Magno",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita de velocidade do elenco campeão"
+      }
+    },
+    {
+      "name": "Rodrigo Pimpão",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de lado revelado na base de 2009"
+      }
+    },
+    {
+      "name": "Aloísio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de reposição do grupo do título"
+      }
+    }
+  ]
+}

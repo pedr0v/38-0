@@ -1,0 +1,215 @@
+{
+  "id": "2013-cruz-azul",
+  "year": 2013,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Vice da Liga MX Clausura 2013",
+    "en": "Liga MX Clausura 2013 runners-up",
+    "es": "Subcampeón de la Liga MX Clausura 2013"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Cruz Azul de Guillermo Vázquez foi o quinto do Clausura 2013, com 29 pontos, e eliminou Morelia e Santos Laguna. Na final contra o América, venceu a ida por 1 a 0 no Estádio Azul, gol de Christian Giménez, e abriu 2 a 0 no agregado no Estádio Azteca com Teófilo Gutiérrez, diante de um rival com dez desde os 14 minutos. Aquivaldo Mosquera e Moisés Muñoz empataram nos minutos finais e o América venceu por 4 a 2 nos pênaltis.",
+    "en": "Guillermo Vázquez's Cruz Azul finished fifth in the Clausura 2013 with 29 points, then beat Morelia and Santos Laguna. In the final they won the first leg 1-0 at the Estadio Azul through Christian Giménez and went 2-0 up on aggregate at the Estadio Azteca through Teófilo Gutiérrez, with América a man down from the 14th minute. Aquivaldo Mosquera and Moisés Muñoz levelled in the final minutes and América won 4-2 on penalties.",
+    "es": "El Cruz Azul de Guillermo Vázquez fue quinto en el Clausura 2013, con 29 puntos, y eliminó a Morelia y a Santos Laguna. En la final contra América ganó la ida 1 a 0 en el Estadio Azul, con gol de Christian Giménez, y se puso 2 a 0 en el global en el Estadio Azteca con Teófilo Gutiérrez, ante un rival con diez desde el minuto 14. Aquivaldo Mosquera y Moisés Muñoz empataron en los minutos finales y América ganó 4 a 2 en penales."
+  },
+  "players": [
+    {
+      "name": "José de Jesús Corona",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Néstor Araujo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julio César Domínguez",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Castro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Torrado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Aquino",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Israel Castro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Giménez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Vela",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Amaranto Perea",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Flores",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jair Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Barrera",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mariano Pavone",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Gutiérrez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yosgart Gutiérrez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Orozco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rogelio Chávez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Teófilo Gutiérrez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "2011-lille",
+  "year": 2011,
+  "club": "Lille",
+  "shortName": "LOS",
+  "title": {
+    "pt": "Ligue 1 2011",
+    "en": "Ligue 1 2011",
+    "es": "Ligue 1 2011"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#e01e13",
+    "secondary": "#20325f"
+  },
+  "curiosity": {
+    "pt": "O Lille de Rudi Garcia garantiu o título em 21 de maio de 2011, com uma rodada de antecedência, ao empatar por 2 a 2 com o Paris Saint-Germain no Parc des Princes. Foi o terceiro título do clube e o primeiro em mais de 57 anos, com 76 pontos, oito a mais que o Marseille. Uma semana antes, venceu o mesmo PSG por 1 a 0 na final da Coupe de France, e Moussa Sow foi o artilheiro da liga com 25 gols.",
+    "en": "Rudi Garcia's Lille sealed the title on 21 May 2011 with a match to spare, drawing 2-2 with Paris Saint-Germain at the Parc des Princes. It was the club's third league title and the first in over 57 years, won with 76 points, eight more than Marseille. A week earlier they had beaten the same PSG 1-0 in the Coupe de France final, and Moussa Sow was the league's top scorer with 25 goals.",
+    "es": "El Lille de Rudi Garcia aseguró el título el 21 de mayo de 2011, con una fecha de anticipación, al empatar 2 a 2 con el Paris Saint-Germain en el Parc des Princes. Fue el tercer título liguero del club y el primero en más de 57 años, con 76 puntos, ocho más que el Olympique de Marsella. Una semana antes le había ganado 1 a 0 al mismo PSG en la final de la Coupe de France, y Moussa Sow fue el goleador de la liga con 25 tantos."
+  },
+  "players": [
+    {
+      "name": "Mickaël Landreau",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathieu Debuchy",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jerry Vandam",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Florent Balmont",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Idrissa Gueye",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pape Souaré",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yohan Cabaye",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Moussa Sow",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Túlio de Melo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ludovic Obraniak",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Rozehnal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pierre-Alain Frau",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franck Béria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aurélien Chedjou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adil Rami",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rio Mavuba",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eden Hazard",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gervinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emil Lyng",
+      "pos": [
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stéphane Dumont",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Omar Wade",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

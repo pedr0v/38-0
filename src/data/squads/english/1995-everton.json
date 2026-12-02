@@ -1,0 +1,362 @@
+{
+  "id": "1995-everton",
+  "year": 1995,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "FA Cup 1995",
+    "en": "FA Cup 1995",
+    "es": "FA Cup 1995"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Os Dogs of War de Joe Royle venceram o grande favorito Manchester United por 1 a 0 em Wembley para levantar a FA Cup de 1995, com o cabeceio de Paul Rideout e as defesas heroicas de Neville Southall selando a zebra.",
+    "en": "Joe Royle's Dogs of War beat hot favourites Manchester United 1-0 at Wembley to lift the 1995 FA Cup, with Paul Rideout's header and Neville Southall's heroics sealing the upset.",
+    "es": "Los Dogs of War de Joe Royle vencieron al gran favorito Manchester United por 1 a 0 en Wembley para levantar la FA Cup de 1995, con el cabezazo de Paul Rideout y las heroicas atajadas de Neville Southall sellando la sorpresa."
+  },
+  "players": [
+    {
+      "name": "Neville Southall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Legendary Welsh keeper whose match-winning saves secured the cup"
+      }
+    },
+    {
+      "name": "Jason Kearton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Australian understudy keeper in the cup-winning squad"
+      }
+    },
+    {
+      "name": "Matt Jackson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Steady right-back in the FA Cup-winning back line"
+      }
+    },
+    {
+      "name": "Dave Watson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Inspirational captain who lifted the trophy at Wembley"
+      }
+    },
+    {
+      "name": "Gary Ablett",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed defender, an FA Cup winner with both Merseyside clubs"
+      }
+    },
+    {
+      "name": "Dave Unsworth",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful young homegrown defender in the cup-winning side"
+      }
+    },
+    {
+      "name": "Andy Hinchcliffe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Left-back with a famed left foot and a dangerous delivery"
+      }
+    },
+    {
+      "name": "Earl Barrett",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Quick, versatile defender covering the back line"
+      }
+    },
+    {
+      "name": "Joe Parkinson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless midfield terrier, a key cog in the Dogs of War"
+      }
+    },
+    {
+      "name": "Barry Horne",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Welsh midfielder anchoring the engine room"
+      }
+    },
+    {
+      "name": "John Ebbrell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hardworking homegrown midfielder in the cup run"
+      }
+    },
+    {
+      "name": "Anders Limpar",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial Swedish winger whose flair unlocked defences"
+      }
+    },
+    {
+      "name": "Vinny Samways",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Neat passing midfielder adding control in the middle"
+      }
+    },
+    {
+      "name": "Graham Stuart",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Diamond, the lively attacking midfielder who set up the winning goal"
+      }
+    },
+    {
+      "name": "Paul Rideout",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Match-winner whose header at Wembley brought the cup to Goodison"
+      }
+    },
+    {
+      "name": "Duncan Ferguson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Big Dunc, the fearsome target man and instant Goodison cult hero"
+      }
+    },
+    {
+      "name": "Daniel Amokachi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bull, the Nigerian striker whose semi-final cameo brace booked Wembley"
+      }
+    },
+    {
+      "name": "Stuart Barlow",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy squad forward providing attacking cover"
+      }
+    },
+    {
+      "name": "Gary Rowett",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender on the fringes of the cup squad"
+      }
+    },
+    {
+      "name": "Tony Grant",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown midfielder offering depth in the middle"
+      }
+    },
+    {
+      "name": "Iain Durrant",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Loan midfielder lending experience during the run-in"
+      }
+    },
+    {
+      "name": "Craig Short",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tall centre-half providing defensive cover in the cup-winning group"
+      }
+    }
+  ]
+}

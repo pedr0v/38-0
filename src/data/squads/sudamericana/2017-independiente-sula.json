@@ -1,0 +1,296 @@
+{
+  "id": "2017-independiente-sula",
+  "year": 2017,
+  "club": "Independiente",
+  "shortName": "IND",
+  "title": {
+    "pt": "Sul-Americana 2017",
+    "en": "Sudamericana 2017",
+    "es": "Sudamericana 2017"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#E2231A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Ariel Holan, o Independiente ganhou sua segunda Copa Sul-Americana depois de passar por Alianza Lima, Deportes Iquique, Atlético Tucumán, o Nacional paraguaio (4 a 1 fora de casa) e Libertad. Na final contra o Flamengo, saiu atrás em Avellaneda e virou para 2 a 1 com Gigliotti e Meza. No Maracanã, diante de mais de 62 mil pessoas, Barco empatou de pênalti em 1 a 1 e garantiu a taça.",
+    "en": "Under Ariel Holan, Independiente won their second Copa Sudamericana after getting past Alianza Lima, Deportes Iquique, Atlético Tucumán, Paraguay's Nacional (4-1 away) and Libertad. In the final against Flamengo they fell behind in Avellaneda and came back to win 2-1 through Gigliotti and Meza. At the Maracanã, in front of more than 62,000 fans, Barco converted a penalty for a 1-1 draw that sealed the title.",
+    "es": "Con Ariel Holan como entrenador, Independiente ganó su segunda Copa Sudamericana tras superar a Alianza Lima, Deportes Iquique, Atlético Tucumán, Nacional de Paraguay (4 a 1 de visitante) y Libertad. En la final contra Flamengo empezó perdiendo en Avellaneda y lo dio vuelta 2 a 1 con goles de Gigliotti y Meza. En el Maracaná, ante más de 62 mil personas, Barco empató 1 a 1 de penal y aseguró el título."
+  },
+  "players": [
+    {
+      "name": "Martín Campaña",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Damian Albil",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fabricio Bustos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alan Franco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gastón Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fernando Amorebieta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Diego Rodríguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Sánchez Miño",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nicolás Domingo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nery Domínguez",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Walter Erviti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Maximiliano Meza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Martín Benítez",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ezequiel Barco",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Emmanuel Gigliotti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Manuel Martínez",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucas Albertengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Leandro Fernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

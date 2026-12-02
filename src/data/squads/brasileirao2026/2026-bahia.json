@@ -1,0 +1,416 @@
+{
+  "id": "2026-bahia",
+  "year": 2026,
+  "club": "Bahia",
+  "shortName": "BAH",
+  "title": {
+    "pt": "Brasileirão 2026",
+    "en": "Brasileirão 2026",
+    "es": "Brasileirão 2026"
+  },
+  "titleType": "brasileirao",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#005CA9",
+    "secondary": "#E2231A"
+  },
+  "curiosity": {
+    "pt": "No corte de 22 de agosto, o Bahia ocupava o 6º lugar após 23 jogos no Brasileirão 2026.",
+    "en": "At the August 22 snapshot, Bahia sat 6th after 23 matches in the 2026 Brasileirão.",
+    "es": "En el corte del 22 de agosto, Bahia ocupaba el 6.º lugar tras 23 partidos en el Brasileirão 2026."
+  },
+  "players": [
+    {
+      "name": "Guido Herrera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Léo Vieira",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Santiago Ramos Mingo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Kanu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "David Duarte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Marcos Victor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Marco Moreno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Luciano Juba",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Zé Guilherme",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Román Gómez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Jean Lucas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Caio Alexandre",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Rodrigo Nestor",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Nicolás Acevedo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Erick",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Erick Pulga",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Ruan Pablo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Mateo Sanabria",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Cristian Olivera",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Michel Araújo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Alejo Veliz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "titular do elenco registrado pela CBF em agosto de 2026",
+          "en": "starter in the squad registered by the CBF in August 2026",
+          "es": "titular del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Dell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Willian José",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "peça de rotação do elenco registrado pela CBF em agosto de 2026",
+          "en": "rotation player in the squad registered by the CBF in August 2026",
+          "es": "jugador de rotación del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    },
+    {
+      "name": "Everaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "opção de profundidade do elenco registrado pela CBF em agosto de 2026",
+          "en": "depth option in the squad registered by the CBF in August 2026",
+          "es": "opción de profundidad del plantel registrado por la CBF en agosto de 2026"
+        }
+      }
+    }
+  ]
+}

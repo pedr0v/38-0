@@ -1,0 +1,365 @@
+{
+  "id": "1985-liverpool",
+  "year": 1985,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da Copa dos Campeões da Europa 1985",
+    "en": "European Cup 1985 runners-up",
+    "es": "Subcampeón de la Copa de Europa 1985"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool terminou como vice-campeão em casa e chegou à final da Copa dos Campeões da Europa em Bruxelas, uma noite para sempre marcada pela tragédia de Heysel, que matou 39 torcedores.",
+    "en": "Liverpool finished runners-up at home and reached the European Cup final in Brussels, a night forever overshadowed by the Heysel disaster that killed 39 supporters.",
+    "es": "El Liverpool terminó como subcampeón en casa y llegó a la final de la Copa de Europa en Bruselas, una noche para siempre ensombrecida por la tragedia de Heysel, que mató a 39 aficionados."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Agile, daring keeper at the peak of his powers"
+      }
+    },
+    {
+      "name": "Bob Bolder",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper offering cover"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran England right-back in his final season at the club"
+      }
+    },
+    {
+      "name": "Jim Beglin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed young Irish left-back establishing himself"
+      }
+    },
+    {
+      "name": "Mark Lawrenson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant defender equally superb at the back or in midfield"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ball-playing Scottish defender of immense composure"
+      }
+    },
+    {
+      "name": "Gary Gillespie",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cultured centre-back providing classy cover"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile, hugely talented Scot deployed all across the side"
+      }
+    },
+    {
+      "name": "Ronnie Whelan",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Irish midfielder with a knack for big goals"
+      }
+    },
+    {
+      "name": "Jan Molby",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cultured Danish midfielder with a thunderous shot and sublime passing"
+      }
+    },
+    {
+      "name": "John Wark",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Goalscoring midfielder who arrived from Ipswich and kept finding the net"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic England midfielder providing experience"
+      }
+    },
+    {
+      "name": "Craig Johnston",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Restless, energetic runner adding power to the midfield"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "King Kenny, still magical as he prepared to become player-manager"
+      }
+    },
+    {
+      "name": "Ian Rush",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Europe's deadliest finisher and the team's relentless goal machine"
+      }
+    },
+    {
+      "name": "Paul Walsh",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Lively, skilful forward signed to partner Rush"
+      }
+    },
+    {
+      "name": "Kevin MacDonald",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hard-running midfielder offering cover"
+      }
+    },
+    {
+      "name": "Michael Robinson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Republic of Ireland striker in his final Anfield season"
+      }
+    },
+    {
+      "name": "David Hodgson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Forward providing attacking depth"
+      }
+    },
+    {
+      "name": "Alan Irvine",
+      "pos": [
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve winger on the fringes"
+      }
+    },
+    {
+      "name": "Ken De Mange",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Irish midfielder in the reserves"
+      }
+    },
+    {
+      "name": "John Durnin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Youth forward learning his trade"
+      }
+    }
+  ]
+}

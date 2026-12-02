@@ -1,0 +1,229 @@
+{
+  "id": "copaamerica-1927-uruguay",
+  "year": 1927,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1927",
+    "en": "1927 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1927"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1927.",
+    "en": "This team finished second in the 1927 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1927."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Miguel Cappuccini",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés Mazali",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Venancio Bartibás",
+      "no": null,
+      "club": "Central Español",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Bucetta",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adhemar Canavessi",
+      "no": null,
+      "club": "Bella Vista",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Domingo Tejera",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Andrade",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lorenzo Fernández",
+      "no": null,
+      "club": "Capurro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Vanzzino",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Anselmo",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Pedro Arremón",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hector Castro",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Celsi",
+      "no": null,
+      "club": "Defensor Sporting",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Figueroa",
+      "no": null,
+      "club": "Montevideo Wanderers",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Petrone",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Sacco",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Scarone",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

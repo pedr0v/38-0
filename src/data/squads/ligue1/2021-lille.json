@@ -1,0 +1,230 @@
+{
+  "id": "2021-lille",
+  "year": 2021,
+  "club": "Lille",
+  "shortName": "LOS",
+  "title": {
+    "pt": "Ligue 1 2021",
+    "en": "Ligue 1 2021",
+    "es": "Ligue 1 2021"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#e01e13",
+    "secondary": "#20325f"
+  },
+  "curiosity": {
+    "pt": "O Lille foi campeão em 23 de maio de 2021, ao vencer o Angers por 2 a 1 fora de casa na última rodada, um ponto à frente do Paris Saint-Germain, que buscava o quarto título seguido. O time de Christophe Galtier perdeu só três jogos, sofreu apenas 23 gols, a melhor defesa da liga, e somou 83 pontos, a maior pontuação da história do clube. Foi o primeiro título desde 2010–11, com Burak Yılmaz como artilheiro da equipe, com 16 gols no campeonato.",
+    "en": "Lille were crowned champions on 23 May 2021 with a 2-1 win at Angers on the final day, one point clear of Paris Saint-Germain, who had been chasing a fourth title in a row. Christophe Galtier's team lost only three league matches, conceded just 23 goals, the fewest in the league, and reached 83 points, the best total in the club's history. It was Lille's first title since 2010–11, and Burak Yılmaz led their scoring with 16 league goals.",
+    "es": "El Lille se coronó campeón el 23 de mayo de 2021, al ganar 2 a 1 en Angers en la última fecha, un punto por encima del Paris Saint-Germain, que buscaba su cuarto título seguido. El equipo de Christophe Galtier perdió solo tres partidos, recibió 23 goles, la cifra más baja de la liga, y sumó 83 puntos, la mejor marca de su historia. Fue su primer título desde 2010–11, con Burak Yılmaz como goleador del equipo, con 16 tantos en la liga."
+  },
+  "players": [
+    {
+      "name": "Zeki Çelik",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tiago Djaló",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sven Botman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Fonte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Bamba",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Xeka",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan David",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Ikoné",
+      "pos": [
+        "PD",
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luiz Araújo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yusuf Yazıcı",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mike Maignan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Burak Yılmaz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato Sanches",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Isaac Lihadji",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benjamin André",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Timothy Weah",
+      "pos": [
+        "CA",
+        "PE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Boubakary Soumaré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jérémy Pied",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Reinildo Mandava",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Domagoj Bradarić",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

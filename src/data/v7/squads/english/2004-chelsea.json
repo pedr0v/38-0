@@ -1,0 +1,365 @@
+{
+  "id": "2004-chelsea",
+  "year": 2004,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Vice-campeão da Premier League 2004",
+    "en": "Premier League Runner-up 2004",
+    "es": "Subcampeón de la Premier League 2004"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bancado pelos milhões de Roman Abramovich, o Chelsea remodelado de Claudio Ranieri terminou como vice-campeão e alcançou as semifinais da Champions League, lançando as bases para glórias futuras.",
+    "en": "Backed by Roman Abramovich's millions, Claudio Ranieri's reshaped Chelsea finished runners-up and reached the Champions League semi-finals, laying the foundations for future glory.",
+    "es": "Respaldado por los millones de Roman Abramovich, el Chelsea remodelado de Claudio Ranieri terminó como subcampeón y alcanzó las semifinales de la Champions League, sentando las bases para glorias futuras."
+  },
+  "players": [
+    {
+      "name": "Carlo Cudicini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Agile Italian goalkeeper and the club's player of the year"
+      }
+    },
+    {
+      "name": "Marco Ambrosio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian deputy keeper offering experienced cover"
+      }
+    },
+    {
+      "name": "Mario Melchiot",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutch right-back, dependable and athletic"
+      }
+    },
+    {
+      "name": "Wayne Bridge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic England left-back who attacked relentlessly"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Inspirational homegrown defender emerging as the heart of the club"
+      }
+    },
+    {
+      "name": "Marcel Desailly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran French World Cup winner marshalling the defence"
+      }
+    },
+    {
+      "name": "William Gallas",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick, versatile French defender comfortable across the back line"
+      }
+    },
+    {
+      "name": "Robert Huth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Powerful young German centre-back providing cover"
+      }
+    },
+    {
+      "name": "Glen Johnson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Attacking young England right-back signed for the future"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Goal-scoring midfielder who became the team's relentless driving force"
+      }
+    },
+    {
+      "name": "Claude Makelele",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Peerless French holding midfielder who redefined the role"
+      }
+    },
+    {
+      "name": "Juan Sebastian Veron",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Argentine playmaker with a sublime range of passing"
+      }
+    },
+    {
+      "name": "Scott Parker",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic English midfielder who arrived in January"
+      }
+    },
+    {
+      "name": "Damien Duff",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tricky Irish winger who tormented full-backs with his dribbling"
+      }
+    },
+    {
+      "name": "Jesper Gronkjaer",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pacy Danish winger offering width and directness"
+      }
+    },
+    {
+      "name": "Joe Cole",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Gifted England playmaker with flair and imagination"
+      }
+    },
+    {
+      "name": "Geremi",
+      "pos": [
+        "PD",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Cameroon international with a fierce free-kick"
+      }
+    },
+    {
+      "name": "Hernan Crespo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Clinical Argentine striker with a poacher's instinct"
+      }
+    },
+    {
+      "name": "Adrian Mutu",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Talented Romanian forward who started the season brightly"
+      }
+    },
+    {
+      "name": "Eidur Gudjohnsen",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Clever Icelandic forward who linked play and finished with class"
+      }
+    },
+    {
+      "name": "Jimmy Floyd Hasselbaink",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Dutch striker with a ferocious shot"
+      }
+    },
+    {
+      "name": "Neil Sullivan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Scottish goalkeeper providing back-up"
+      }
+    }
+  ]
+}

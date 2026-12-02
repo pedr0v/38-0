@@ -1,0 +1,392 @@
+{
+  "id": "2021-palmeiras-lib",
+  "year": 2021,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Libertadores 2021",
+    "en": "Libertadores 2021",
+    "es": "Libertadores 2021"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bicampeonato seguido da América: na final contra o Flamengo em Montevidéu, Deyverson aproveitou o vacilo de Andreas Pereira e decidiu na prorrogação.",
+    "en": "Back-to-back continental titles: in the final against Flamengo in Montevideo, Deyverson pounced on Andreas Pereira's blunder and settled it in extra time.",
+    "es": "Bicampeonato seguido de América: en la final contra el Flamengo en Montevideo, Deyverson aprovechó el error de Andreas Pereira y la decidió en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gigante na final de Montevidéu e em toda a campanha"
+      }
+    },
+    {
+      "name": "Jailson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de confiança no banco do bi"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência e regularidade na lateral do bicampeão"
+      }
+    },
+    {
+      "name": "Mayke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rodízio de alto nível pela direita"
+      }
+    },
+    {
+      "name": "Gabriel Menino",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatilidade da base a serviço de Abel"
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão bicampeão da América, líder absoluto da defesa"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceria sólida com Gómez nas duas conquistas"
+      }
+    },
+    {
+      "name": "Benjamín Kuscevic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro chileno do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Matías Viña",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fez a primeira metade da campanha antes de ir à Roma"
+      }
+    },
+    {
+      "name": "Jorge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou no meio do ano para a reta final vitoriosa"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dono do meio-campo aos 20 anos no bi da América"
+      }
+    },
+    {
+      "name": "Zé Rafael",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pressão e intensidade na engrenagem de Abel"
+      }
+    },
+    {
+      "name": "Felipe Melo",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "liderança e cascudice no segundo caneco seguido"
+      }
+    },
+    {
+      "name": "Raphael Veiga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "abriu o placar na final e confirmou status de decisivo"
+      }
+    },
+    {
+      "name": "Gustavo Scarpa",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assistências e bolas paradas afiadas na campanha"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo que voltou do Catar para ser bicampeão da América"
+      }
+    },
+    {
+      "name": "Rony",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols de bicicleta e entrega total na campanha do bi"
+      }
+    },
+    {
+      "name": "Breno Lopes",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herói de 2020 seguiu como arma do banco"
+      }
+    },
+    {
+      "name": "Deyverson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o gol do título na prorrogação contra o Flamengo"
+      }
+    },
+    {
+      "name": "Luiz Adriano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante experiente na campanha do tri da América"
+      }
+    },
+    {
+      "name": "Patrick de Paula",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante da base com minutos na campanha do tri"
+      }
+    },
+    {
+      "name": "Gabriel Veron",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base, opção ofensiva no banco"
+      }
+    },
+    {
+      "name": "Wesley",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem acionado na campanha continental"
+      }
+    },
+    {
+      "name": "Renan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base na campanha do tricampeonato"
+      }
+    }
+  ]
+}

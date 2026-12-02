@@ -1,0 +1,902 @@
+/* The app shell (mobile rework, phase 1): the header, the tab bar, the profile hub and the screen
+   transitions, and the side rail of a desktop (desktop rework, D1). Everything here applies only
+   while the shell is on (`html.app-shell`, `html.app-shell-rail`, `.app.app-shell-on`): with the
+   flags off the sizes below are the only thing this file sets. */
+
+:root {
+  --shell-header-h: 48px;
+  --shell-tabbar-h: 56px;
+  --shell-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Desktop: the strip at the bottom of the window where the anchor ad of AdSense shows (measured
+     up to 129px). Nothing of the rail and no end of a page sits in it. */
+  --shell-anchor-zone: 136px;
+}
+
+html.app-shell {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ───────────── header ───────────── */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding-top: var(--safe-top);
+  background: var(--paper);
+  transition: box-shadow 160ms;
+  view-transition-name: app-shell-header;
+}
+
+.app-header.is-scrolled { box-shadow: 0 1.5px 0 var(--ink); }
+
+.app-header-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  max-width: 1180px;
+  height: var(--shell-header-h);
+  margin: 0 auto;
+  padding: 0 max(6px, var(--safe-right)) 0 max(6px, var(--safe-left));
+}
+
+.app-header-left { display: flex; justify-self: start; min-width: 0; max-width: 100%; }
+.app-header-right { display: flex; justify-self: end; gap: 2px; }
+
+.app-header-title {
+  max-width: 58vw;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms, transform 160ms;
+}
+
+.app-header.is-scrolled .app-header-title,
+.app-header.is-compact .app-header-title {
+  opacity: 1;
+  transform: none;
+}
+
+.app-header-back {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  max-width: 100%;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0 8px 0 2px;
+  color: var(--green-dark);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .app-header-back { color: #5fc886; }
+
+.app-header-back svg { flex: 0 0 auto; width: 22px; height: 22px; }
+
+.app-header-back span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-header-back.is-close {
+  justify-content: center;
+  padding: 0;
+  color: var(--ink);
+}
+
+.app-header-icon {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.app-header-icon svg { width: 24px; height: 24px; }
+
+.app-header-back:active,
+.app-header-icon:active { background: rgba(var(--ink-rgb), 0.08); }
+
+.app-header-back:focus-visible,
+.app-header-icon:focus-visible,
+.app-tab:focus-visible,
+.app-rail-skip:focus-visible,
+.app-rail-logo:focus-visible,
+.app-rail-item:focus-visible,
+.app-rail-signin:focus-visible,
+.app-rail-account:focus-visible,
+.app-page-back:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.app-shell-badge {
+  position: absolute;
+  top: 5px;
+  right: 3px;
+  min-width: 18px;
+  height: 18px;
+  border: 2px solid var(--paper);
+  border-radius: 9px;
+  background: var(--red);
+  padding: 0 4px;
+  color: #fff;
+  font: 700 11px/14px 'Archivo Narrow', sans-serif;
+  text-align: center;
+}
+
+.app-shell-badge.is-inline {
+  position: static;
+  flex: 0 0 auto;
+  border: 0;
+  line-height: 18px;
+}
+
+/* ───────────── large title ───────────── */
+
+.app-large-title { padding: 2px 0 12px; }
+
+.app-large-title h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.app-large-title.is-logo {
+  margin-bottom: 12px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 6px;
+}
+
+.app-large-title.is-logo h1 { font-size: 44px; line-height: 0.9; }
+
+.app-shell-logo { white-space: nowrap; }
+
+/* ───────────── tab bar ───────────── */
+
+.app-tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--ink);
+  background: var(--paper-card);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  view-transition-name: app-shell-tabbar;
+}
+
+.app-tab {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  color: rgba(var(--ink-rgb), 0.62);
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.app-tab[aria-current='page'] { color: var(--ink); }
+
+.app-tab-icon { position: relative; display: flex; }
+.app-tab-icon svg { width: 26px; height: 26px; }
+.app-tab-fill { fill: none; }
+.app-tab[aria-current='page'] .app-tab-fill { fill: var(--yellow); }
+
+.app-tab-icon .app-shell-badge {
+  top: -4px;
+  right: -11px;
+  min-width: 16px;
+  height: 16px;
+  border-color: var(--paper-card);
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.app-tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ───────────── the page under the shell ───────────── */
+
+/* The header owns the top of the screen (the status bar area included). What sticks to the top of
+   a page sticks under it. */
+.app.app-shell-on {
+  --shell-top: calc(var(--safe-top) + var(--shell-header-h));
+}
+
+.app.app-shell-on,
+.native-app .app.app-shell-on {
+  padding-top: 6px;
+}
+
+html.app-shell {
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--shell-header-h));
+}
+
+.app.app-shell-on .multiplayer-screen.is-lobby .mpl-bar,
+.app.app-shell-on .live-draft-head,
+.app.app-shell-on .club-section-tabs {
+  top: var(--shell-top);
+}
+
+.app.app-shell-on .lineup-panel,
+.app.app-shell-on .draft-screen .lineup-panel {
+  top: calc(14px + var(--shell-top));
+}
+
+.app.app-shell-on .live-draft-xi { top: calc(12px + var(--shell-top)); }
+
+/* The tab bar owns the bottom of the screen (the home indicator area included). The page ends
+   above it, and what a screen fixes to the bottom sits on top of it. */
+.app.has-app-tabbar {
+  --shell-bottom: calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px));
+}
+
+.app.has-app-tabbar,
+.native-app .app.has-app-tabbar {
+  padding-bottom: calc(var(--shell-bottom) + 28px);
+}
+
+/* A screen with a fixed bar of its own keeps the room for it above the tab bar. */
+.app.has-app-tabbar:has(.passport-mobile-bar, .ranking-mobile-bar, .club-savebar),
+.native-app .app.has-app-tabbar:has(.passport-mobile-bar, .ranking-mobile-bar, .club-savebar) {
+  padding-bottom: calc(var(--shell-bottom) + 124px);
+}
+
+body .app.has-app-tabbar:has(.multiplayer-screen) {
+  padding-bottom: calc(var(--shell-bottom) + 20px);
+}
+
+.app.has-app-tabbar .passport-mobile-bar,
+.app.has-app-tabbar .ranking-mobile-bar,
+.app.has-app-tabbar .club-savebar {
+  bottom: var(--shell-bottom);
+  padding-bottom: 10px;
+}
+
+.app.has-app-tabbar .multiplayer-chat { bottom: calc(12px + var(--shell-bottom)); }
+.app.has-app-tabbar .multiplayer-msg { bottom: calc(18px + var(--shell-bottom)); }
+
+/* What became chrome of the shell leaves the screens: the back bar of the lobby (the header has
+   Back) and, in the store apps, the footer of the Home (its links are in Perfil). The site keeps
+   the folded row of guides and game modes on the Home, which search engines read. */
+.app.app-shell-on .mpl-back,
+.app.app-shell-on .mpl-crumbs,
+.app.app-shell-on:not(.app-shell-rail) .h1a-footer-site,
+.native-app .app.app-shell-on .h1a-footer {
+  display: none;
+}
+
+/* ───────────── desktop: the side rail and its page ─────────────
+   The same tabs as the tab bar, from 1024px, in a shell of --shell-max. The page scrolls as a
+   document and the rail follows it (`sticky`): no panel has a scroll of its own, so the anchor,
+   the vignette and the side rails of AdSense behave as on the site of today.
+
+   index.html paints the same boxes before the bundle: its critical CSS repeats the block between
+   the two `first-paint` marks, rule for rule (tests/desktop-shell-first-paint.test.tsx compares the
+   two). Change both. */
+
+/* first-paint:start */
+html.app-shell-rail {
+  --shell-max: 1280px;
+  --rail-w: 208px;
+  --rail-gap: 28px;
+  --rail-pad: 20px;
+  --rail-logo: 54px;
+  --rail-item-flow: row;
+  --rail-item-justify: flex-start;
+  --rail-item-gap: 12px;
+  --rail-item-h: 50px;
+  --rail-item-pad: 0 10px;
+  --rail-label: 18px;
+  --rail-label-spacing: 0.05em;
+  --rail-badge-position: static;
+  --rail-text: flex;
+  --rail-account-justify: flex-start;
+  scroll-padding-top: 0;
+}
+
+/* The rail as icons with a small label, below 1280px. */
+@media (max-width: 1279px) {
+  html.app-shell-rail {
+    --rail-w: 76px;
+    --rail-gap: 20px;
+    --rail-pad: 10px;
+    --rail-logo: 27px;
+    --rail-item-flow: column;
+    --rail-item-justify: center;
+    --rail-item-gap: 3px;
+    --rail-item-h: 62px;
+    --rail-item-pad: 6px 0;
+    --rail-label: 10px;
+    --rail-label-spacing: 0.02em;
+    --rail-badge-position: absolute;
+    --rail-text: none;
+    --rail-account-justify: center;
+  }
+}
+
+html.app-shell-rail #root {
+  display: grid;
+  grid-template-columns:
+    minmax(16px, 1fr)
+    var(--rail-w)
+    var(--rail-gap)
+    minmax(0, calc(var(--shell-max) - 32px - var(--rail-w) - var(--rail-gap)))
+    minmax(16px, 1fr);
+  align-items: start;
+}
+
+/* What is above the shell (the announcement bar, a notice) takes the whole width. */
+html.app-shell-rail #root > * { grid-column: 1 / -1; }
+html.app-shell-rail #root > .app-rail { grid-column: 2; }
+
+/* The page beside the rail: the grid gives it its width. */
+html.app-shell-rail #root > .app {
+  grid-column: 4;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 22px 0 100px;
+}
+
+.app-rail {
+  position: sticky;
+  top: var(--rail-top, 0px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: calc(100vh - var(--rail-top, 0px));
+  height: calc(100dvh - var(--rail-top, 0px));
+  border-right: 1.5px solid var(--ink);
+  padding: 20px var(--rail-pad) 20px 0;
+}
+
+.app-rail-logo {
+  align-self: flex-start;
+  color: var(--ink);
+  font: 400 var(--rail-logo)/0.9 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+.app-rail-item {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: var(--rail-item-flow);
+  align-items: center;
+  justify-content: var(--rail-item-justify);
+  gap: var(--rail-item-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--rail-item-h);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  padding: var(--rail-item-pad);
+  color: var(--ink-soft);
+  font: 700 var(--rail-label)/1.1 'Archivo Narrow', system-ui, sans-serif;
+  letter-spacing: var(--rail-label-spacing);
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 100ms;
+}
+
+.app-rail-item svg { flex: none; width: 26px; height: 26px; }
+
+.app-rail-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-rail-item[aria-current='page'] {
+  border-color: var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+:root[data-theme='dark'] .app-rail-item[aria-current='page'] { box-shadow: 3px 3px 0 #000; }
+
+.app-rail-item[aria-current='page'] .app-tab-fill { fill: var(--yellow); }
+
+.app-rail-rule {
+  height: 1px;
+  margin: 10px 0;
+  background: rgba(var(--ink-rgb), 0.16);
+}
+/* first-paint:end */
+
+/* An immersive screen (a campaign, a room) folds the rail to its icons at any width: the values of
+   the block above for a window below 1280px. */
+html.app-shell-rail.app-shell-rail-compact {
+  --rail-w: 76px;
+  --rail-gap: 20px;
+  --rail-pad: 10px;
+  --rail-logo: 27px;
+  --rail-item-flow: column;
+  --rail-item-justify: center;
+  --rail-item-gap: 3px;
+  --rail-item-h: 62px;
+  --rail-item-pad: 6px 0;
+  --rail-label: 10px;
+  --rail-label-spacing: 0.02em;
+  --rail-badge-position: absolute;
+  --rail-text: none;
+  --rail-account-justify: center;
+}
+
+/* The announcement bar sticks to the top of the window: the rail, and what a page sticks to its
+   top, stay under it. */
+.announce-bar ~ .app-rail { --rail-top: 38px; }
+html.app-shell-rail #root > .app { --shell-top: 0px; outline: none; }
+html.app-shell-rail #root > .announce-bar ~ .app { --shell-top: 38px; }
+
+/* What a screen fixes to the bottom of the window (the save bar of the club editor) starts at the
+   edge of the rail and lines up with the page, instead of covering the account of the rail. */
+html.app-shell-rail {
+  --shell-side: max(16px, calc((100vw - var(--shell-max)) / 2 + 16px));
+}
+
+.app.app-shell-rail .club-savebar {
+  left: calc(var(--shell-side) + var(--rail-w));
+  padding-right: var(--shell-side);
+  padding-left: var(--rail-gap);
+}
+
+/* A page that may show the anchor ad: the rail and the page end above its strip. */
+.app-rail.has-anchor-zone { padding-bottom: calc(var(--shell-anchor-zone) + 8px); }
+
+html.app-shell-rail #root > .app-rail.has-anchor-zone ~ .app {
+  padding-bottom: calc(var(--shell-anchor-zone) + 40px);
+}
+
+/* "Avisos" opens beside the rail (OverlaySheet, `popover`), and ends above the same strip. */
+html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
+  --overlay-popover-bottom: var(--shell-anchor-zone);
+}
+
+/* A window too short for the rail: it scrolls rather than lose its last items. */
+@media (max-height: 520px) {
+  .app-rail { overflow-y: auto; }
+}
+
+.app-rail-skip {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  padding: 8px 6px;
+  color: #221c13;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-rail-skip:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.app-rail-item:hover,
+.app-rail-item[aria-expanded='true'] {
+  background: rgba(var(--ink-rgb), 0.07);
+  color: var(--ink);
+}
+
+.app-rail-item[aria-current='page']:hover { background: var(--paper-card); }
+
+.app-shell-badge.app-rail-badge {
+  position: var(--rail-badge-position);
+  top: 4px;
+  right: 6px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  border: 0;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.app-rail-foot { margin-top: auto; padding-top: 12px; }
+
+.app-rail-signin {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: transparent;
+  padding: 6px 4px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-rail-signin:hover { background: var(--paper-card); }
+
+.app-rail-account {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: var(--rail-account-justify);
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 54px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  padding: 6px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.app-rail-account:hover { box-shadow: 3px 3px 0 var(--ink); }
+:root[data-theme='dark'] .app-rail-account:hover { box-shadow: 3px 3px 0 #000; }
+
+.app-rail-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: var(--paper-card);
+  font: 400 17px/1 'Anton', sans-serif;
+}
+
+:root[data-theme='dark'] .app-rail-avatar {
+  background: var(--green);
+  color: var(--ink);
+}
+
+/* The ring of the tier, as the account button of the site header wears it (SiteHeader.css): gold
+   for a member, the pink of the patron palette for a Patrono. */
+.app-rail-account.is-member .app-rail-avatar { border-color: var(--yellow); }
+.app-rail-account.is-patron .app-rail-avatar { border-color: #d42fa2; }
+
+.app-rail-account-text {
+  display: var(--rail-text);
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.app-rail-account-text b {
+  overflow: hidden;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-rail-account-text .app-rail-tier {
+  color: var(--ink-soft);
+  font: 700 11px/1.3 'Courier Prime', monospace;
+}
+
+.app-rail-account.is-member .app-rail-account-text .app-rail-tier { color: var(--green-dark); }
+:root[data-theme='dark'] .app-rail-account.is-member .app-rail-account-text .app-rail-tier { color: #5fc886; }
+
+.app-rail-account-text .member-badge.app-rail-tier {
+  align-self: flex-start;
+  margin: 2px 0 0;
+  font-size: 9px;
+}
+
+/* The head of a page: the way back, with the name of the screen it goes to. */
+.app-page-head { margin: -6px 0 8px; }
+
+.app-page-back {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+  margin-left: -5px;
+  border: 0;
+  background: transparent;
+  padding: 0 8px 0 0;
+  color: var(--green-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+:root[data-theme='dark'] .app-page-back { color: #5fc886; }
+
+.app-page-back svg { flex: 0 0 auto; width: 20px; height: 20px; }
+
+.app-page-back:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The lobby bar held the back link and the path, which the shell took: on a desktop nothing is
+   left in it. */
+.app.app-shell-rail .mpl-bar { display: none; }
+.app.app-shell-rail .mpl-tabs { margin-top: 0; }
+
+/* The ranking: the column beside the rail is narrower than the page of the site, and the name
+   column of the board is what is left of it. The summary and the number columns give some back. */
+.app.app-shell-rail .ranking-layout {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+}
+
+.app.app-shell-rail .ranking-list col[data-col] { width: 96px; }
+.app.app-shell-rail .ranking-list col[data-col='score'] { width: 120px; }
+
+/* Below 1100px that is still not enough for a name: the summary goes under the board, as on the
+   site up to 960px (Ranking.css), which is the same width of page. */
+@media (max-width: 1099px) {
+  .app.app-shell-rail .ranking-layout { grid-template-columns: minmax(0, 1fr); }
+  .app.app-shell-rail .ranking-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .app.app-shell-rail .ranking-side > .ranking-cta-row { grid-column: 1 / -1; }
+}
+
+/* The profile hub starts at the edge of the page. */
+.app.app-shell-rail .app-hub { margin: 0; }
+
+/* The immersive screens in two columns (desktop rework, D2): what a phone shows in a bar fixed to
+   the bottom, in a sheet or in a segment sits in a column beside the page, which follows the
+   scroll. A screen lays out its own grid with these measures. */
+.app.app-shell-rail {
+  --shell-aside-w: 340px;
+  --shell-cols-gap: 20px;
+  --shell-aside-top: calc(var(--shell-top) + 16px);
+}
+
+/* AppBottomBar under the rail: a card in the flow of the page. The strip at the bottom of the
+   window is the anchor ad's, so nothing of a screen is fixed there. */
+.app.app-shell-rail .app-bottombar.is-docked {
+  position: static;
+  z-index: auto;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  padding: 12px 14px;
+  view-transition-name: none;
+}
+
+.app.app-shell-rail .app-bottombar.is-docked .app-bottombar-inner { max-width: none; }
+
+/* ───────────── immersive screens (phase 2) ───────────── */
+
+/* What the screen on view puts in the header (AppHeaderActions). */
+.app-header-slot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app-header-slot:empty { display: none; }
+
+.app-header-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: transparent;
+  padding: 0 10px;
+  color: var(--ink);
+  font: 700 13px/1 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* The segmented control: Lances · Tabela · Escalação, Sala · Elenco. */
+.app-seg {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+  margin: 10px 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  padding: 3px;
+}
+
+.app-seg [role='tab'] {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 38px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  padding: 0 6px;
+  color: var(--ink-soft);
+  font: 700 15px/1.1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.app-seg [role='tab'][aria-selected='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* A segment is 38px tall as drawn: its touch area takes the padding and the border of the control. */
+.app-seg [role='tab'] { position: relative; }
+
+.app-seg [role='tab']::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+.app-seg [role='tab']:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* The bar an immersive screen fixes to the bottom edge (AppBottomBar): no tab bar is under it. */
+.app-bottombar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 55;
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  view-transition-name: app-shell-bottombar;
+}
+
+.app-bottombar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.app-bottombar-inner > .btn { flex: 1 1 0; min-height: 46px; margin: 0; }
+
+/* The page ends above the bar. The bar publishes its height; 76px holds until it has measured. */
+.app.app-shell-on:has(.app-bottombar),
+.native-app .app.app-shell-on:has(.app-bottombar) {
+  padding-bottom: calc(var(--shell-bottombar-h, 76px) + 24px);
+}
+
+/* ───────────── profile hub ───────────── */
+
+.app-hub {
+  --site-menu-rule: rgba(var(--ink-rgb), 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.app-hub .app-large-title { padding-bottom: 0; }
+
+.app-hub-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 11.5px/1.4 'Courier Prime', monospace;
+  text-align: center;
+}
+
+/* ───────────── transitions (View Transitions API) ───────────── */
+
+@keyframes app-shell-in-right { from { transform: translateX(100%); } }
+@keyframes app-shell-out-left { to { transform: translateX(-28%); } }
+@keyframes app-shell-in-left { from { transform: translateX(-28%); } }
+@keyframes app-shell-out-right { to { transform: translateX(100%); } }
+@keyframes app-shell-fade-in { from { opacity: 0; } }
+@keyframes app-shell-fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-shell-transition]::view-transition-old(root),
+  html[data-shell-transition]::view-transition-new(root) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--shell-ease);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+  }
+
+  /* A push: the new screen comes in from the right, over the old one. */
+  html[data-shell-transition='push']::view-transition-old(root) { animation-name: app-shell-out-left; }
+  html[data-shell-transition='push']::view-transition-new(root) { animation-name: app-shell-in-right; }
+
+  /* A pop: the old screen leaves to the right, over the one coming back. */
+  html[data-shell-transition='pop']::view-transition-old(root) { z-index: 1; animation-name: app-shell-out-right; }
+  html[data-shell-transition='pop']::view-transition-new(root) { animation-name: app-shell-in-left; }
+
+  html[data-shell-transition='tab']::view-transition-old(root) {
+    animation-name: app-shell-fade-out;
+    animation-duration: 120ms;
+    animation-timing-function: ease-out;
+  }
+  html[data-shell-transition='tab']::view-transition-new(root) {
+    animation-name: app-shell-fade-in;
+    animation-duration: 180ms;
+    animation-timing-function: ease-in;
+  }
+}
+
+/* Reduced motion never starts a transition (src/appShellTransition.ts). If one runs anyway, it
+   shows the new screen at once. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-shell-transition]::view-transition-group(*),
+  html[data-shell-transition]::view-transition-old(*),
+  html[data-shell-transition]::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .app-header,
+  .app-header-title,
+  .app-rail-item { transition: none; }
+}

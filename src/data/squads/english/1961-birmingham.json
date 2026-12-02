@@ -1,0 +1,363 @@
+{
+  "id": "1961-birmingham",
+  "year": 1961,
+  "club": "Birmingham City",
+  "shortName": "BIR",
+  "title": {
+    "pt": "Vice da Inter-Cities Fairs Cup 1961",
+    "en": "Inter-Cities Fairs Cup 1961 runners-up",
+    "es": "Subcampeón de la Inter-Cities Fairs Cup 1961"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#0000AB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Birmingham chegou a uma segunda final consecutiva da Inter-Cities Fairs Cup, perdendo a final de 1960-61 para a Roma após um empate em 2 a 2 em casa e uma derrota por 2 a 0 em Roma.",
+    "en": "Birmingham reached a second straight Inter-Cities Fairs Cup final, losing the 1960-61 final to Roma after a 2-2 home draw and a 2-0 defeat in Rome.",
+    "es": "El Birmingham alcanzó una segunda final consecutiva de la Inter-Cities Fairs Cup, perdiendo la final de 1960-61 ante la Roma tras un empate por 2 a 2 en casa y una derrota por 2 a 0 en Roma."
+  },
+  "players": [
+    {
+      "name": "Johnny Schofield",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goalkeeper who guarded the goal in a second consecutive European final"
+      }
+    },
+    {
+      "name": "Colin Withers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve keeper at St Andrew's"
+      }
+    },
+    {
+      "name": "Jeff Hall",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England right-back of the side during the European campaign"
+      }
+    },
+    {
+      "name": "Colin Green",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh left-back of the Fairs Cup finalists"
+      }
+    },
+    {
+      "name": "Trevor Smith",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England centre-half and captain, the rock of the defence"
+      }
+    },
+    {
+      "name": "Terry Hennessey",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Welsh wing-half and a key man in midfield"
+      }
+    },
+    {
+      "name": "Dick Neal",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-half providing balance in midfield"
+      }
+    },
+    {
+      "name": "Mike Hellawell",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England right winger and creator of chances"
+      }
+    },
+    {
+      "name": "Bryan Orritt",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh inside-forward who featured in the European final"
+      }
+    },
+    {
+      "name": "Jimmy Harris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centre-forward and leading scorer of the side"
+      }
+    },
+    {
+      "name": "Jimmy Bloomfield",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative inside-forward and the schemer of the team"
+      }
+    },
+    {
+      "name": "Bunny Larkin",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward who scored important goals in the Fairs Cup run"
+      }
+    },
+    {
+      "name": "Johnny Gordon",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward providing attacking cover"
+      }
+    },
+    {
+      "name": "Brian Farmer",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "right-back deputising in defence"
+      }
+    },
+    {
+      "name": "Johnny Watts",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Stan Lynn",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking full-back known for his shooting"
+      }
+    },
+    {
+      "name": "Robin Stubbs",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward providing cover up front"
+      }
+    },
+    {
+      "name": "Malcolm Beard",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic young wing-half emerging into the side"
+      }
+    },
+    {
+      "name": "Ken Leek",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh centre-forward in the wider squad"
+      }
+    },
+    {
+      "name": "Bertie Auld",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fiery Scottish winger, later a Celtic 'Lisbon Lion'"
+      }
+    },
+    {
+      "name": "Geoff Vowden",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward developing into the side"
+      }
+    },
+    {
+      "name": "Jimmy Singer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward in the squad"
+      }
+    }
+  ]
+}

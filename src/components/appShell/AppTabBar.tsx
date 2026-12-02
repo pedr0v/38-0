@@ -1,0 +1,51 @@
+import { appTabLabel } from '../../appShell'
+import { haptic } from '../../haptics'
+import { fmtNum, L } from '../../i18n'
+import { APP_TABS, type AppTab } from '../../shellEvents'
+import { AppTabIcon } from './AppNavIcon'
+import './AppShell.css'
+
+export interface AppTabBarProps {
+  tab: AppTab
+  onSelect: (tab: AppTab) => void
+  /** What waits for the player in a tab (friend requests, unread messages). */
+  badges?: Partial<Record<AppTab, number>>
+}
+
+/**
+ * The tab bar of the app shell: Jogar, Multi, Passaporte, Perfil. A tap on the tab on view goes
+ * back to its first screen, and from there to the top of the page (the caller decides).
+ */
+export function AppTabBar({ tab, onSelect, badges = {} }: AppTabBarProps) {
+  return (
+    <nav className="app-tabbar" aria-label={L('Navegação principal', 'Main navigation', 'Navegación principal')}>
+      {APP_TABS.map((id) => {
+        const label = appTabLabel(id)
+        const badge = badges[id] ?? 0
+        const selected = id === tab
+        return (
+          <button
+            key={id}
+            type="button"
+            className="app-tab"
+            data-tab={id}
+            aria-current={selected ? 'page' : undefined}
+            aria-label={badge > 0
+              ? L(`${label}, ${fmtNum(badge)} novidades`, `${label}, ${fmtNum(badge)} new`, `${label}, ${fmtNum(badge)} novedades`)
+              : label}
+            onClick={() => {
+              haptic('tab')
+              onSelect(id)
+            }}
+          >
+            <span className="app-tab-icon">
+              <AppTabIcon tab={id} />
+              {badge > 0 && <span className="app-shell-badge" aria-hidden="true">{fmtNum(Math.min(badge, 99))}</span>}
+            </span>
+            <span className="app-tab-label" aria-hidden="true">{label}</span>
+          </button>
+        )
+      })}
+    </nav>
+  )
+}

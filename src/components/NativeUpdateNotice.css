@@ -1,0 +1,25 @@
+.native-update-notice {
+  margin: 8px 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #173d2d;
+  background: #edf3e8;
+  border: 1px solid #173d2d;
+  border-left-width: 4px;
+}
+
+.native-update-notice p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+}
+
+.native-update-notice .chip {
+  min-height: 44px;
+  color: #fff;
+  background: #173d2d;
+  white-space: nowrap;
+}

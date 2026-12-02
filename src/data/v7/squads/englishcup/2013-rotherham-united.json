@@ -1,0 +1,242 @@
+{
+  "id": "2013-rotherham-united",
+  "year": 2013,
+  "club": "Rotherham United",
+  "shortName": "ROT",
+  "title": {
+    "pt": "League Two 2013 (vice)",
+    "en": "League Two 2013 (vice)",
+    "es": "League Two 2013 (subcampeón)"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D2122E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Rotherham conquistou o acesso automático em sua primeira temporada completa no New York Stadium, terminando como vice-campeão da League Two sob o comando de Steve Evans.",
+    "en": "Rotherham won automatic promotion in their first full season at the New York Stadium, finishing as League Two runners-up under Steve Evans.",
+    "es": "El Rotherham logró el ascenso automático en su primera temporada completa en el New York Stadium, terminando como subcampeón de la League Two bajo el mando de Steve Evans."
+  },
+  "players": [
+    {
+      "name": "Adam Collin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "regular goalkeeper during the promotion campaign"
+      }
+    },
+    {
+      "name": "Kári Árnason",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Icelandic international and commanding centre-back"
+      }
+    },
+    {
+      "name": "Craig Morgan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced defender at the heart of the back line"
+      }
+    },
+    {
+      "name": "Joe Skarz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back"
+      }
+    },
+    {
+      "name": "Tom Newey",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile full-back covering both flanks"
+      }
+    },
+    {
+      "name": "Ben Pringle",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative wide midfielder and key provider"
+      }
+    },
+    {
+      "name": "Lee Frecklington",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder and goal threat"
+      }
+    },
+    {
+      "name": "Michael O'Connor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield anchor who broke up play"
+      }
+    },
+    {
+      "name": "Daniel Nardiello",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced forward with an eye for goal"
+      }
+    },
+    {
+      "name": "Alex Revell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical target man leading the line"
+      }
+    },
+    {
+      "name": "Kieran Agard",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey striker and top scorer for the side"
+      }
+    },
+    {
+      "name": "James Tavernier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back on loan from Newcastle"
+      }
+    },
+    {
+      "name": "Rob Milsom",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "utility man covering defence and midfield"
+      }
+    },
+    {
+      "name": "Daniel Burn",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall young centre-back on loan from Fulham"
+      }
+    }
+  ]
+}

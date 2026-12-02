@@ -1,0 +1,301 @@
+{
+  "id": "copaamerica-1916-argentina",
+  "year": 1916,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1916",
+    "en": "1916 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1916"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1916.",
+    "en": "This team finished second in the 1916 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1916."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Gerónimo Badaracco",
+      "no": null,
+      "club": "San Isidro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Bincaz",
+      "no": null,
+      "club": "San Isidro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Cabano",
+      "no": null,
+      "club": "Argentino de Quilmes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Domingo Brown",
+      "no": null,
+      "club": "Quilmes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Chiappe",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zenón Díaz",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cándido García",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Guidi",
+      "no": null,
+      "club": "Tiro Federal",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ennis Hayes",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Enrique Hayes",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adolfo Heisinger",
+      "no": null,
+      "club": "Tigre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Hospital",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Isola",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Durand Laguna",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Marcovecchio",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Martínez",
+      "no": null,
+      "club": "Huracán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Naón",
+      "no": null,
+      "club": "Gimnasia y Esgrima (LP)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Ohaco",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Olazar",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Perinetti",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Armando Reyes",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan José Rithner",
+      "no": null,
+      "club": "Porteño",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Wilson",
+      "no": null,
+      "club": "San Isidro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

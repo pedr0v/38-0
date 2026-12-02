@@ -1,0 +1,245 @@
+{
+  "id": "2021-cruz-azul",
+  "year": 2021,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Liga MX Guardianes 2021",
+    "en": "Liga MX Guardianes 2021",
+    "es": "Liga MX Guardianes 2021"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Juan Reynoso assumiu o Cruz Azul em janeiro de 2021 e fez do time o líder do Guardianes 2021, com 41 pontos em 17 jogos e 12 vitórias seguidas, marca que igualou o recorde do León nos torneios curtos. Na final contra o Santos Laguna, Luis Romo deu a vitória por 1 a 0 em Torreón e Jonathan Rodríguez empatou a volta em 1 a 1 no Estadio Azteca. Era o nono título do clube, o primeiro depois de 23 anos e meio sem ganhar o campeonato.",
+    "en": "Juan Reynoso took charge of Cruz Azul in January 2021 and made them Guardianes 2021 leaders, with 41 points from 17 games and 12 straight wins, equalling León's record for the short tournaments. In the final against Santos Laguna, Luis Romo earned a 1-0 win in Torreón and Jonathan Rodríguez levelled the second leg at 1-1 at the Estadio Azteca. It was the club's ninth title and their first after 23 and a half years without a league crown.",
+    "es": "Juan Reynoso asumió en Cruz Azul en enero de 2021 y lo convirtió en el líder del Guardianes 2021, con 41 puntos en 17 partidos y 12 victorias consecutivas, marca que igualó el récord de León en los torneos cortos. En la final ante Santos Laguna, Luis Romo dio el triunfo por 1 a 0 en Torreón y Jonathan Rodríguez empató la vuelta 1 a 1 en el Estadio Azteca. Fue el noveno título del club, el primero tras 23 años y medio sin ganar el campeonato."
+  },
+  "players": [
+    {
+      "name": "José de Jesús Corona",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaiber Jiménez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio César Domínguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Romo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Montoya",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Elías Hernández",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Joaquín Martínez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Misael Domínguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ignacio Rivero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián Aldrete",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brayan Angulo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yoshimar Yotún",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexis Gutiérrez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonathan Rodríguez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Baca",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Aguilar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Escobar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Alvarado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Giménez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Orbelín Pineda",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Jurado",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

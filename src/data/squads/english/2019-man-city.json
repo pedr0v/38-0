@@ -1,0 +1,347 @@
+{
+  "id": "2019-man-city",
+  "year": 2019,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Premier League 2019",
+    "en": "Premier League 2019",
+    "es": "Premier League 2019"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "O City de Pep Guardiola tornou-se o primeiro time masculino a conquistar a tríplice coroa nacional na Inglaterra, mantendo a Premier League com 98 pontos antes de faturar a FA Cup e a League Cup.",
+    "en": "Pep Guardiola's City became the first men's team to win the domestic treble in England, retaining the Premier League with 98 points before sweeping the FA Cup and League Cup.",
+    "es": "El City de Pep Guardiola se convirtió en el primer equipo masculino en ganar el triplete nacional en Inglaterra, reteniendo la Premier League con 98 puntos antes de arrasar en la FA Cup y la League Cup."
+  },
+  "players": [
+    {
+      "name": "Ederson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sweeper-keeper whose distribution underpinned the unprecedented clean sweep"
+      }
+    },
+    {
+      "name": "Claudio Bravo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Chilean cup keeper, hero of the League Cup final shoot-out"
+      }
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Rapid England right-back whose recovery pace let City defend high all season"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Brazilian full-back covering both flanks"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Ball-playing England defender comfortable building from the back"
+      }
+    },
+    {
+      "name": "Aymeric Laporte",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Outstanding French centre-back who became the defensive bedrock of the treble"
+      }
+    },
+    {
+      "name": "Nicolas Otamendi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Aggressive Argentine defender providing rotation in the centre"
+      }
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Captain whose thunderbolt against Leicester all but sealed the title in his farewell"
+      }
+    },
+    {
+      "name": "Benjamin Mendy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Marauding French left-back limited by injury during the campaign"
+      }
+    },
+    {
+      "name": "Oleksandr Zinchenko",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Midfielder converted to left-back who excelled in the run-in"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irreplaceable Brazilian anchor who screened the defence flawlessly"
+      }
+    },
+    {
+      "name": "Ilkay Gundogan",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Intelligent German midfielder who covered the holding role superbly"
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "El Mago whose guile pulled the strings through the treble season"
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World-class playmaker whose season was disrupted by injuries"
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Tireless Portuguese who became the team's most relentless creator"
+      }
+    },
+    {
+      "name": "Leroy Sane",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Electric German winger providing pace and goals"
+      }
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "FWA Footballer of the Year whose goals and runs were decisive all season"
+      }
+    },
+    {
+      "name": "Riyad Mahrez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Algerian magician whose late winner at Burnley kept the title race on track"
+      }
+    },
+    {
+      "name": "Sergio Aguero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Prolific Argentine whose goals powered the treble charge"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Young Brazilian striker whose cup goals proved vital to the clean sweep"
+      }
+    },
+    {
+      "name": "Phil Foden",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Rising academy star earning his place in the treble-winning squad"
+      }
+    }
+  ]
+}

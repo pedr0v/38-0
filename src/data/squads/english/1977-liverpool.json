@@ -1,0 +1,365 @@
+{
+  "id": "1977-liverpool",
+  "year": 1977,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "European Cup 1977",
+    "en": "European Cup 1977",
+    "es": "European Cup 1977"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Bob Paisley venceu o Borussia Monchengladbach por 3 a 1 em Roma para conquistar sua primeira European Cup, dias após reter o título da First Division na temporada de despedida de Keegan.",
+    "en": "Bob Paisley's Liverpool beat Borussia Monchengladbach 3-1 in Rome to win their first European Cup, days after retaining the First Division title in Keegan's farewell season.",
+    "es": "El Liverpool de Bob Paisley venció al Borussia Monchengladbach por 3 a 1 en Roma para conquistar su primera European Cup, días después de retener el título de la First Division en la temporada de despedida de Keegan."
+  },
+  "players": [
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England goalkeeper and one of the finest of his generation between the posts"
+      }
+    },
+    {
+      "name": "Steve Ogrizovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve goalkeeper behind the great Ray Clemence"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England right-back who coolly scored the clinching penalty in the Rome final"
+      }
+    },
+    {
+      "name": "Tommy Smith",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the Anfield Iron who headed a goal in the European Cup final on his farewell"
+      }
+    },
+    {
+      "name": "Emlyn Hughes",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Crazy Horse', England captain who lifted the first European Cup as skipper"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "converted striker turned cultured left-sided midfielder of the great side"
+      }
+    },
+    {
+      "name": "Joey Jones",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative Welsh left-back immortalised by the 'Joey ate the Frogs' banner"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant England centre-half and future captain of the club"
+      }
+    },
+    {
+      "name": "Alec Lindsay",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured left-back providing depth on the flank"
+      }
+    },
+    {
+      "name": "Jimmy Case",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fierce midfielder with a thunderous shot who scored in the Rome final"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "record-appearance servant who anchored midfield in the European triumph"
+      }
+    },
+    {
+      "name": "Terry McDermott",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "running midfielder who opened the scoring with a fine finish in Rome"
+      }
+    },
+    {
+      "name": "Kevin Keegan",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Mighty Mouse, talisman who tormented Monchengladbach in his Anfield farewell"
+      }
+    },
+    {
+      "name": "John Toshack",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "towering Welsh striker and Keegan's famed aerial partner up front"
+      }
+    },
+    {
+      "name": "David Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England forward providing firepower and depth in attack"
+      }
+    },
+    {
+      "name": "Steve Heighway",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "university-educated winger whose run set up the second goal in Rome"
+      }
+    },
+    {
+      "name": "David Fairclough",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Supersub' whose goals rescued countless games off the bench"
+      }
+    },
+    {
+      "name": "Brian Kettle",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing cover in the European Cup squad"
+      }
+    },
+    {
+      "name": "Alan Waddle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall reserve striker on the books during the historic campaign"
+      }
+    },
+    {
+      "name": "Joey Doig",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing depth in the European Cup year"
+      }
+    },
+    {
+      "name": "Colin Irwin",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back coming through the ranks at Anfield"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy midfielder who would star for Liverpool and England in the 1980s"
+      }
+    }
+  ]
+}

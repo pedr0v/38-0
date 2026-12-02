@@ -1,0 +1,216 @@
+{
+  "id": "copaamerica-1929-paraguay",
+  "year": 1929,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1929",
+    "en": "1929 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1929"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1929.",
+    "en": "This team finished second in the 1929 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1929."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Francisco Aguirre",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Delfín Benítez Cáceres",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Abdón Benítez Casco",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Brunetti",
+      "no": null,
+      "club": null,
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eusebio Díaz",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diógenes Domínguez",
+      "no": null,
+      "club": "Sportivo Luqueño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Romildo Etcheverry",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salvador Flores",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Fretes",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aurelio González",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lino Nessi",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Quiterio Olmedo",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Santacruz",
+      "no": null,
+      "club": null,
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Porfirio Sosa Lagos",
+      "no": null,
+      "club": null,
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pasiano Urbieta Sosa",
+      "no": null,
+      "club": null,
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramón Viccini",
+      "no": null,
+      "club": null,
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

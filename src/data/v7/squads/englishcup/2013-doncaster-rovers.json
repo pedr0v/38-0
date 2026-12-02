@@ -1,0 +1,241 @@
+{
+  "id": "2013-doncaster-rovers",
+  "year": 2013,
+  "club": "Doncaster Rovers",
+  "shortName": "DON",
+  "title": {
+    "pt": "League One 2013",
+    "en": "League One 2013",
+    "es": "League One 2013"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D2122E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Doncaster superou o Bournemouth no título no último dia quando James Coppinger marcou nos acréscimos contra o Brentford.",
+    "en": "Doncaster pipped Bournemouth to the title on the final day when James Coppinger scored in stoppage time against Brentford.",
+    "es": "El Doncaster superó al Bournemouth en el título en el último día cuando James Coppinger marcó en el tiempo de descuento contra el Brentford."
+  },
+  "players": [
+    {
+      "name": "Ross Turnbull",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper on loan during the run-in"
+      }
+    },
+    {
+      "name": "Rob Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "towering centre-back and captain"
+      }
+    },
+    {
+      "name": "Luke McCullough",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender breaking through"
+      }
+    },
+    {
+      "name": "Paul Quinn",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender in the back line"
+      }
+    },
+    {
+      "name": "James Husband",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacking left-back"
+      }
+    },
+    {
+      "name": "George Friend",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-back who featured before moving on"
+      }
+    },
+    {
+      "name": "James Coppinger",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club legend whose last-gasp goal sealed the title"
+      }
+    },
+    {
+      "name": "David Cotterill",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide man with quality delivery, Wales international"
+      }
+    },
+    {
+      "name": "Dean Furman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative holding midfielder"
+      }
+    },
+    {
+      "name": "Kyle Bennett",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative spark off the bench"
+      }
+    },
+    {
+      "name": "Billy Paynter",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "target-man striker leading the line"
+      }
+    },
+    {
+      "name": "Chris Brown",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical forward and key goalscorer"
+      }
+    },
+    {
+      "name": "James Baxendale",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker in the squad"
+      }
+    },
+    {
+      "name": "Mark Duffy",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder providing depth"
+      }
+    }
+  ]
+}

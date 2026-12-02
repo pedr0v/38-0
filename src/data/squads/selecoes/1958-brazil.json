@@ -1,0 +1,277 @@
+{
+  "id": "1958-brazil",
+  "year": 1958,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeões Mundiais de 1958",
+    "en": "1958 World Champions",
+    "es": "Campeones Mundiales de 1958"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "curiosity": {
+    "pt": "Com um Pelé de 17 anos marcando seis gols e um Garrincha endiabrado atormentando os zagueiros pela ponta, o Brasil goleou os anfitriões suecos por 5 a 2 na final para conquistar o primeiro de seus títulos mundiais, enterrando o fantasma de 1950.",
+    "en": "With a 17-year-old Pelé scoring six goals and a devilish Garrincha tormenting defenders down the wing, Brazil thrashed hosts Sweden 5–2 in the final to claim the first of their world titles, burying the ghost of 1950.",
+    "es": "Con un Pelé de 17 años marcando seis goles y un Garrincha endiablado atormentando a los defensas por la banda, Brasil goleó a los anfitriones suecos por 5 a 2 en la final para conquistar el primero de sus títulos mundiales, enterrando el fantasma de 1950."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper of the first world title, beaten only in the semi-final and the final — absolute security between the posts."
+      }
+    },
+    {
+      "name": "Castilho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Fluminense idol on his fourth straight World Cup call-up, Gilmar's immediate backup in 1958."
+      }
+    },
+    {
+      "name": "Djalma Santos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Came straight into the final against Sweden, shut down winger Skoglund and was still voted into the Team of the Tournament."
+      }
+    },
+    {
+      "name": "De Sordi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Right-back in five matches of the 1958 campaign, he missed the final through injury."
+      }
+    },
+    {
+      "name": "Nílton Santos",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Encyclopedia of Football: a left-back who invented attacking down the flank, voted into the 1958 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Bellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain of the first title and creator of the timeless gesture: he raised the trophy above his head for the photographers to see."
+      }
+    },
+    {
+      "name": "Orlando",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting centre-back in every match of the 1958 campaign, Bellini's partner in the champion defence."
+      }
+    },
+    {
+      "name": "Mauro Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "A reserve in 1958, he would be the captain who lifted the trophy for the second title in 1962."
+      }
+    },
+    {
+      "name": "Zózimo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A reserve centre-back in the champion squad, he would also be in the group for the second title in 1962."
+      }
+    },
+    {
+      "name": "Oreco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve left-back in the 1958 champion squad."
+      }
+    },
+    {
+      "name": "Zito",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Santos defensive midfielder who took over the midfield from the match against the Soviet Union onward and brought balance to the champion side."
+      }
+    },
+    {
+      "name": "Dino Sani",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A starter in the first two matches of the campaign before Zito came in."
+      }
+    },
+    {
+      "name": "Moacir",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve midfielder in the 1958 champion squad."
+      }
+    },
+    {
+      "name": "Didi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Voted the best player of the 1958 World Cup: the maestro of the dead-leaf free kick who set the tempo in every match of the title run."
+      }
+    },
+    {
+      "name": "Pelé",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "At 17 he scored 6 goals, with a hat-trick in the semi-final and two in the final — the birth of the King of Football."
+      }
+    },
+    {
+      "name": "Garrincha",
+      "pos": [
+        "PD"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Came in against the Soviet Union and changed the World Cup: in the final, he left the Swedish defence behind and set up Vavá twice."
+      }
+    },
+    {
+      "name": "Vavá",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Chest of Steel: 5 goals in the campaign, two of them in the final against Sweden."
+      }
+    },
+    {
+      "name": "Zagallo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The Little Ant: a hardworking left winger who scored in the 1958 final and began his unique collection of World Cups."
+      }
+    },
+    {
+      "name": "Mazzola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "José Altafini scored two goals on debut against Austria before losing his spot to the Pelé-Garrincha hurricane."
+      }
+    },
+    {
+      "name": "Joel",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Right winger in the first two matches, he made way for Garrincha's arrival."
+      }
+    },
+    {
+      "name": "Pepe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "The Cannon of Vila Belmiro was kept out of the matches by injury, but was part of the 1958 champion squad."
+      }
+    },
+    {
+      "name": "Dida",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve forward in the 1958 champion squad."
+      }
+    }
+  ]
+}

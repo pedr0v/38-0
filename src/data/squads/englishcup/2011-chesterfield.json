@@ -1,0 +1,240 @@
+{
+  "id": "2011-chesterfield",
+  "year": 2011,
+  "club": "Chesterfield",
+  "shortName": "CHE",
+  "title": {
+    "pt": "League Two 2011",
+    "en": "League Two 2011",
+    "es": "League Two 2011"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chesterfield venceu o título da League Two em 2010-11, na primeira temporada em seu novo b2net Stadium após deixar o Saltergate.",
+    "en": "Chesterfield won the League Two title in 2010-11, the first season in their new b2net Stadium after leaving Saltergate.",
+    "es": "El Chesterfield ganó el título de la League Two en 2010-11, en la primera temporada en su nuevo b2net Stadium tras dejar el Saltergate."
+  },
+  "players": [
+    {
+      "name": "Tommy Lee",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable goalkeeper of the title-winning team"
+      }
+    },
+    {
+      "name": "Ian Breckin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back marshalling the defence"
+      }
+    },
+    {
+      "name": "Simon Ford",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back and a regular at the heart of the defence"
+      }
+    },
+    {
+      "name": "Jack Hunt",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "on loan from Huddersfield, energetic right-back in the first half of the season"
+      }
+    },
+    {
+      "name": "Danny Whitaker",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder pulling the strings"
+      }
+    },
+    {
+      "name": "Gregor Robertson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back overlapping down the flank"
+      }
+    },
+    {
+      "name": "Jack Lester",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talismanic forward and second top scorer of the title side"
+      }
+    },
+    {
+      "name": "Craig Davies",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "powerful striker leading the line with goals"
+      }
+    },
+    {
+      "name": "Dwayne Mattis",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy holding midfielder in rotation"
+      }
+    },
+    {
+      "name": "Deane Smalley",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lively forward offering pace off the bench"
+      }
+    },
+    {
+      "name": "Jordan Bowery",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker breaking through in the campaign"
+      }
+    },
+    {
+      "name": "Scott Boden",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy-produced attacker adding squad depth"
+      }
+    },
+    {
+      "name": "Mark Allott",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working wide midfielder"
+      }
+    },
+    {
+      "name": "Drew Talbot",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile flank player covering wing and full-back"
+      }
+    }
+  ]
+}

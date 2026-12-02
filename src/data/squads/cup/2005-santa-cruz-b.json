@@ -1,0 +1,362 @@
+{
+  "id": "2005-santa-cruz-b",
+  "year": 2005,
+  "club": "Santa Cruz",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Série B 2005",
+    "en": "Série B 2005",
+    "es": "Série B 2005"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Tricolor do Arruda liderou a Série B do começo ao fim e, embalado pela torcida mais fanática do país, conquistou o vice e o acesso à elite com Reinaldo cravando o título de artilheiro da competição.",
+    "en": "The Tricolor do Arruda led the Série B from start to finish and, spurred on by the most fanatical fanbase in the country, claimed the runners-up spot and promotion to the top flight, with Reinaldo clinching the competition's top scorer title.",
+    "es": "El Tricolor do Arruda lideró la Série B de principio a fin y, impulsado por la afición más fanática del país, conquistó el subcampeonato y el ascenso a la élite, con Reinaldo coronándose máximo goleador de la competición."
+  },
+  "players": [
+    {
+      "name": "Cléber",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular da campanha do acesso coral"
+      }
+    },
+    {
+      "name": "Marcelo Veiga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Osmar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular do time de guerreiros de 2005"
+      }
+    },
+    {
+      "name": "Peris",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo da defesa do acesso"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de liderança da defesa coral"
+      }
+    },
+    {
+      "name": "Roberto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme no vice-campeonato"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco do Arruda"
+      }
+    },
+    {
+      "name": "Edu Sales",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo de 2005"
+      }
+    },
+    {
+      "name": "Neto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo coral"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cérebro do meio-campo da campanha do acesso"
+      }
+    },
+    {
+      "name": "Zada",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador do time vice-campeão"
+      }
+    },
+    {
+      "name": "Rozembrick",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação do elenco do Arruda"
+      }
+    },
+    {
+      "name": "Otacílio",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista que entrava para dar equilíbrio"
+      }
+    },
+    {
+      "name": "Carlinhos Bala",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo coral, driblador querido da torcida tricolor"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade do ataque coral"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Série B 2005 com 16 gols, motor do acesso coral"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que fez 4 gols na campanha do vice e acesso"
+      }
+    },
+    {
+      "name": "Marcelo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante experiente do elenco de 2005"
+      }
+    },
+    {
+      "name": "Gérson",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante reserva do time de guerreiros"
+      }
+    },
+    {
+      "name": "Taílson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do grupo vice-campeão"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco coral de 2005"
+      }
+    },
+    {
+      "name": "Cleydson",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva da campanha do acesso"
+      }
+    }
+  ]
+}

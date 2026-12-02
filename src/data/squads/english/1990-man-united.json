@@ -1,0 +1,282 @@
+{
+  "id": "1990-man-united",
+  "year": 1990,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 1990",
+    "en": "FA Cup 1990",
+    "es": "FA Cup 1990"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "A FA Cup de 1990, conquistada em uma partida de desempate sobre o Crystal Palace com gol de Lee Martin, é frequentemente creditada por salvar o emprego de Alex Ferguson e lançar a era de ouro do United.",
+    "en": "The 1990 FA Cup, won in a replay over Crystal Palace with Lee Martin's goal, is often credited with saving Alex Ferguson's job and launching United's golden era.",
+    "es": "La FA Cup de 1990, conquistada en un partido de desempate sobre el Crystal Palace con gol de Lee Martin, suele ser acreditada por salvar el empleo de Alex Ferguson y lanzar la era dorada del United."
+  },
+  "players": [
+    {
+      "name": "Jim Leighton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Scottish keeper dropped for the cup final replay in a ruthless Ferguson call"
+      }
+    },
+    {
+      "name": "Les Sealey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Borrowed keeper who seized his chance to play and win the final replay"
+      }
+    },
+    {
+      "name": "Paul Ince",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Combative, driving midfielder who would become the self-styled Guv'nor"
+      }
+    },
+    {
+      "name": "Steve Bruce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Brave, goal-scoring centre-half and a born leader at the back"
+      }
+    },
+    {
+      "name": "Gary Pallister",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Elegant, athletic defender forming a celebrated partnership with Bruce"
+      }
+    },
+    {
+      "name": "Mike Phelan",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile, unfussy utility man who covered several roles"
+      }
+    },
+    {
+      "name": "Lee Martin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Local full-back who scored the unlikely winning goal in the cup final replay"
+      }
+    },
+    {
+      "name": "Paul Parker",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Quick, tenacious defender excellent at man-marking"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Captain Marvel, the inspirational all-action midfielder and talismanic leader"
+      }
+    },
+    {
+      "name": "Neil Webb",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Cultured passer whose season was wrecked by an achilles injury"
+      }
+    },
+    {
+      "name": "Clayton Blackmore",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Welsh utility man with a fierce shot, handy across the pitch"
+      }
+    },
+    {
+      "name": "Danny Wallace",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Nippy, tricky winger who added pace down the flank"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Ferocious, spectacular Welsh striker who held up play and scored stunners"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Intelligent, hard-working Scot who scored goals and ran the channels selflessly"
+      }
+    },
+    {
+      "name": "Mark Robins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "artilheiro": false,
+        "legado": "Young striker whose cup goals are credited with saving Ferguson's job"
+      }
+    },
+    {
+      "name": "Russell Beardsmore",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mal Donaghy",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Experienced Northern Irish defender providing dependable cover"
+      }
+    },
+    {
+      "name": "Lee Sharpe",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Exciting teenage winger bursting onto the scene"
+      }
+    },
+    {
+      "name": "Colin Gibson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ralph Milne",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gary Walsh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jules Maiorana",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

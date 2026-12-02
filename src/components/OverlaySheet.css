@@ -1,0 +1,195 @@
+/* OverlaySheet: a centered modal, a right drawer or a popover on a desktop, a bottom sheet at 640px
+   and below.
+   The shell reads only the theme tokens, so it works in the light and the dark theme. A caller
+   sets --overlay-sheet-width on its className to change the modal width.
+   z-index 240 is the layer of the older modals. The favorite club prompt (250) stays on top. */
+
+.overlay-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, var(--safe-top)) max(24px, var(--safe-right)) max(24px, var(--safe-bottom)) max(24px, var(--safe-left));
+  background: rgba(var(--ink-rgb), 0.6);
+  animation: overlay-sheet-fade 160ms ease-out;
+}
+
+:root[data-theme='dark'] .overlay-sheet {
+  background: color-mix(in srgb, var(--paper-dark) 82%, transparent);
+}
+
+.overlay-sheet-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--overlay-sheet-width, 620px), 100%);
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper-card);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  outline: none;
+  animation: overlay-sheet-pop 180ms ease-out;
+}
+
+.overlay-sheet-panel:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: -3px;
+}
+
+.overlay-sheet-handle {
+  display: none;
+}
+
+.overlay-sheet-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.overlay-sheet-footer {
+  flex: none;
+}
+
+/* Drawer: a full-height panel on the right edge. */
+.overlay-sheet.overlay-sheet--drawer {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.overlay-sheet--drawer .overlay-sheet-panel {
+  width: min(480px, 100%);
+  height: 100%;
+  max-height: none;
+  border-width: 0 0 0 4px;
+  box-shadow: none;
+  padding: var(--safe-top) var(--safe-right) 0 0;
+  animation: overlay-sheet-from-right 220ms ease-out;
+}
+
+/* Popover: a panel beside the control that opened it (--overlay-popover-left/top, set by the
+   shell), with no backdrop. The page behind stays in view; a click on it closes the panel. The
+   shell starts at the right edge of the anchor, so what is beside the anchor (the rail) is not
+   covered: a click there closes the panel too, and reaches what was clicked (OverlaySheet.tsx).
+   A low anchor does not squeeze the panel: it moves up until --overlay-popover-height fits above
+   --overlay-popover-bottom (the strip a caller keeps free at the bottom of the window). */
+@media (min-width: 641px) {
+  .overlay-sheet.overlay-sheet--popover {
+    left: var(--overlay-popover-left, 12px);
+    display: block;
+    padding: 0;
+    background: transparent;
+    animation: none;
+  }
+
+  .overlay-sheet--popover .overlay-sheet-panel {
+    --overlay-popover-y: max(12px, min(var(--overlay-popover-top, 12px), calc(100% - var(--overlay-popover-bottom, 12px) - var(--overlay-popover-height, 560px))));
+    position: absolute;
+    top: var(--overlay-popover-y);
+    left: 12px;
+    width: min(var(--overlay-sheet-width, 400px), calc(100% - 24px));
+    max-height: calc(100% - var(--overlay-popover-y) - var(--overlay-popover-bottom, 12px));
+    border-width: 2.5px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 0 var(--ink);
+    animation: overlay-sheet-fade 120ms ease-out;
+  }
+
+  :root[data-theme='dark'] .overlay-sheet--popover .overlay-sheet-panel { box-shadow: 5px 5px 0 #000; }
+
+  /* The dark theme gives every sheet its backdrop with a longer selector than the rule above:
+     the popover has no backdrop there either. */
+  :root[data-theme='dark'] .overlay-sheet.overlay-sheet--popover { background: transparent; }
+}
+
+/* Without a footer, the scroll area keeps the content above the home indicator. */
+.overlay-sheet-panel:not(.overlay-sheet-panel--footer) .overlay-sheet-scroll {
+  padding-bottom: var(--safe-bottom);
+}
+
+@media (max-width: 640px) {
+  .overlay-sheet.overlay-sheet--drawer,
+  .overlay-sheet.overlay-sheet--modal,
+  .overlay-sheet.overlay-sheet--popover {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: calc(var(--overlay-sheet-top, 70px) + var(--safe-top)) 0 0;
+  }
+
+  .overlay-sheet--drawer .overlay-sheet-panel,
+  .overlay-sheet--modal .overlay-sheet-panel,
+  .overlay-sheet--popover .overlay-sheet-panel {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border-width: 3px 0 0;
+    border-radius: 18px 18px 0 0;
+    box-shadow: none;
+    padding: 0 var(--safe-right) 0 var(--safe-left);
+    animation: overlay-sheet-from-bottom 220ms ease-out;
+    transition: transform 180ms ease-out;
+  }
+
+  .overlay-sheet.overlay-sheet--full {
+    padding: 0;
+  }
+
+  .overlay-sheet--full .overlay-sheet-panel {
+    border-width: 0;
+    border-radius: 0;
+    padding-top: var(--safe-top);
+  }
+
+  /* The visible bar is 44×5 px. The strip around it gives the finger a larger drag area. */
+  .overlay-sheet-handle {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    height: 22px;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .overlay-sheet-handle::before {
+    content: '';
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink);
+    opacity: 0.4;
+  }
+}
+
+@keyframes overlay-sheet-fade {
+  from { opacity: 0; }
+}
+
+@keyframes overlay-sheet-pop {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes overlay-sheet-from-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes overlay-sheet-from-bottom {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-sheet,
+  .overlay-sheet .overlay-sheet-panel {
+    animation: none;
+    transition: none;
+  }
+}

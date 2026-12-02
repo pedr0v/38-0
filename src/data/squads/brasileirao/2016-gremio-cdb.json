@@ -1,0 +1,390 @@
+{
+  "id": "2016-gremio-cdb",
+  "year": 2016,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Copa do Brasil 2016",
+    "en": "Copa do Brasil 2016",
+    "es": "Copa do Brasil 2016"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Comandado por Renato Portaluppi, o Grêmio bateu o Atlético-MG por 4 a 2 no agregado e quebrou um jejum de 15 anos sem títulos nacionais.",
+    "en": "Led by Renato Portaluppi, Grêmio beat Atlético-MG 4-2 on aggregate and ended a 15-year drought without national titles.",
+    "es": "Comandado por Renato Portaluppi, el Grêmio venció al Atlético-MG por 4 a 2 en el global y rompió una sequía de 15 años sin títulos nacionales."
+  },
+  "players": [
+    {
+      "name": "Marcelo Grohe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro seguro e ídolo, peça-chave da conquista"
+      }
+    },
+    {
+      "name": "Tiago",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Cebolinha lateral, ofensivo na direita do título"
+      }
+    },
+    {
+      "name": "Léo Moura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano experiente no rodízio da direita"
+      }
+    },
+    {
+      "name": "Geromel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder e muralha da zaga gremista"
+      }
+    },
+    {
+      "name": "Kannemann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino raçudo, parceria sólida com Geromel"
+      }
+    },
+    {
+      "name": "Rafael Thyere",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de confiança no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Marcelo Oliveira",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo titular da campanha do título"
+      }
+    },
+    {
+      "name": "Bruno Rodrigo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de rotação na lateral esquerda"
+      }
+    },
+    {
+      "name": "Walace",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de chegada forte, motor do meio-campo"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante experiente e líder do título"
+      }
+    },
+    {
+      "name": "Ramiro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de marcação e chegada na área"
+      }
+    },
+    {
+      "name": "Jailson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rotação no meio gremista"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro do meio-campo, criação do título"
+      }
+    },
+    {
+      "name": "Giuliano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque e capitão antes de sair para o futebol russo"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "estrela da campanha, talento e gols decisivos"
+      }
+    },
+    {
+      "name": "Everton Cebolinha",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta cria da base que explodiu pela velocidade"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem de movimentação no ataque"
+      }
+    },
+    {
+      "name": "Miller Bolaños",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equatoriano de drible no plantel campeão"
+      }
+    },
+    {
+      "name": "Bobô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Henrique Almeida",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz de rotação no ataque gremista"
+      }
+    },
+    {
+      "name": "Wallace Oliveira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva da campanha do título"
+      }
+    },
+    {
+      "name": "Beto da Silva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem atacante peruano do elenco de 2016"
+      }
+    }
+  ]
+}

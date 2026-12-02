@@ -1,0 +1,264 @@
+{
+  "id": "2010-fc-dallas",
+  "year": 2010,
+  "club": "FC Dallas",
+  "shortName": "DAL",
+  "title": {
+    "pt": "Vice da MLS 2010",
+    "en": "MLS 2010 runners-up",
+    "es": "Subcampeón de la MLS 2010"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#e81f3e",
+    "secondary": "#2a4076"
+  },
+  "curiosity": {
+    "pt": "O FC Dallas de Schellas Hyndman, eleito o Técnico do Ano, ficou 19 jogos sem perder, recorde da liga em uma única temporada, e terminou em 3º na Conferência Oeste. David Ferreira, com 8 gols e 13 assistências, foi o MVP da MLS. No mata-mata, eliminou o Real Salt Lake, então campeão, e fez 3 a 0 no LA Galaxy. Na final em Toronto, Ferreira abriu o placar, mas o Colorado Rapids venceu por 2 a 1 na prorrogação com gol contra de George John.",
+    "en": "Schellas Hyndman, named Coach of the Year, led FC Dallas on a 19-match unbeaten run, a league record within a single season, and to third place in the Western Conference. David Ferreira, with 8 goals and 13 assists, was the MLS MVP. Dallas knocked out defending champions Real Salt Lake and beat the LA Galaxy 3-0. In the final in Toronto, Ferreira scored first but the Colorado Rapids won 2-1 in extra time on a George John own goal.",
+    "es": "El FC Dallas de Schellas Hyndman, elegido Entrenador del Año, estuvo 19 partidos sin perder, récord de la liga en una sola temporada, y fue tercero en la Conferencia Oeste. David Ferreira, con 8 goles y 13 asistencias, fue el MVP de la MLS. En los playoffs eliminó al campeón Real Salt Lake y goleó 3 a 0 al LA Galaxy. En la final de Toronto, Ferreira marcó primero, pero Colorado Rapids ganó 2 a 1 en la prórroga con autogol de George John."
+  },
+  "players": [
+    {
+      "name": "Kevin Hartman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Hernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ugo Ihemelu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Heath Pearce",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jair Benítez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jackson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milton Rodriguez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bruno Guarda",
+      "pos": [
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jeff Cunningham",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Ferreira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eric Avila",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dax McCarty",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "George John",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kyle Davies",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Atiba Harris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marvin Chávez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zach Loyd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brek Shea",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bryan Leyva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eric Alexander",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Anthony Wallace",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edson Edward",
+      "pos": [
+        "LD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jason Yeisley",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darío Sala",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

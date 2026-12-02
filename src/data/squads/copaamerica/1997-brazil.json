@@ -1,0 +1,292 @@
+{
+  "id": "copaamerica-1997-brazil",
+  "year": 1997,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeão da Copa América de 1997",
+    "en": "1997 Copa América champions",
+    "es": "Campeón de la Copa América de 1997"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1997.",
+    "en": "This team won the 1997 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1997."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Cláudio Taffarel",
+      "no": "1",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cafu",
+      "no": "2",
+      "club": "Palmeiras",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aldair",
+      "no": "3",
+      "club": "Roma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Márcio Santos",
+      "no": "4",
+      "club": "Atlético Mineiro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauro Silva",
+      "no": "5",
+      "club": "Deportivo de La Coruña",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Carlos",
+      "no": "6",
+      "club": "Real Madrid",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni",
+      "no": "7",
+      "club": "Barcelona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dunga",
+      "no": "8",
+      "club": "Júbilo Iwata",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "no": "9",
+      "club": "Barcelona",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo",
+      "no": "10",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "LE",
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Romário",
+      "no": "11",
+      "club": "Flamengo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Germano",
+      "no": "12",
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Djalminha",
+      "no": "13",
+      "club": "Palmeiras",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "no": "14",
+      "club": "Parma",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Célio Silva",
+      "no": "15",
+      "club": "Corinthians",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Gonçalves",
+      "no": "16",
+      "club": "Botafogo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "no": "17",
+      "club": "Real Madrid",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César Sampaio",
+      "no": "18",
+      "club": "Yokohama Flügels",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Flávio Conceição",
+      "no": "19",
+      "club": "Deportivo de La Coruña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Denílson",
+      "no": "20",
+      "club": "São Paulo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "no": "21",
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paulo Nunes",
+      "no": "22",
+      "club": "Grêmio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "2017-boca-juniors",
+  "year": 2017,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Campeonato Argentino 2017",
+    "en": "Argentine Primera División 2017",
+    "es": "Campeonato Argentino 2017"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003F87",
+    "secondary": "#FFD100"
+  },
+  "curiosity": {
+    "pt": "Com 62 gols em 30 jogos e Darío Benedetto artilheiro do campeonato com 21, o Boca de Guillermo Barros Schelotto ganhou o título de 2016–17 com 63 pontos, sete a mais que River e Estudiantes. A taça veio sem entrar em campo, em 20 de junho de 2017, quando o San Lorenzo venceu o Banfield por 1 a 0. Em dezembro de 2016 o time tinha batido o River por 4 a 2 no Superclásico, pouco antes de Carlos Tevez sair para o Shanghai Shenhua.",
+    "en": "With 62 goals in 30 matches and Darío Benedetto the league's top scorer on 21, Guillermo Barros Schelotto's Boca won the 2016–17 title with 63 points, seven more than River Plate and Estudiantes. It was confirmed without Boca playing, on 20 June 2017, when San Lorenzo beat Banfield 1-0. In December 2016 the team had beaten River 4-2 in the Superclásico, shortly before Carlos Tevez left for Shanghai Shenhua.",
+    "es": "Con 62 goles en 30 partidos y Darío Benedetto goleador del campeonato con 21, el Boca de Guillermo Barros Schelotto ganó el título de 2016–17 con 63 puntos, siete más que River y Estudiantes. La consagración llegó sin jugar, el 20 de junio de 2017, cuando San Lorenzo le ganó 1 a 0 a Banfield. En diciembre de 2016 el equipo le había ganado 4 a 2 a River en el Superclásico, poco antes de que Carlos Tevez se fuera a Shanghai Shenhua."
+  },
+  "players": [
+    {
+      "name": "Guillermo Sara",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Agustín Rossi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Axel Werner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Tobio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Silva",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gino Peruzzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lisandro Magallán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Frank Fabra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Manuel Insaurralde",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Vergini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Gago",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pablo Pérez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Centurión",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Zuqui",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wílmar Barrios",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gonzalo Maroni",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Jara",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Pavón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Benedetto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nazareno Solís",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Walter Bou",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Benítez",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

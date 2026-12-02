@@ -1,0 +1,284 @@
+{
+  "id": "2020-columbus-crew",
+  "year": 2020,
+  "club": "Columbus Crew SC",
+  "shortName": "CLB",
+  "title": {
+    "pt": "MLS 2020",
+    "en": "MLS 2020",
+    "es": "MLS 2020"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#fedd00",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Segundo título da MLS do Columbus Crew, o primeiro desde 2008. O time de Caleb Porter ficou em 3º na Conferência Leste e jogou todo o mata-mata em casa: passou por New York Red Bulls, Nashville, na prorrogação, e New England Revolution antes de fazer 3 a 0 no Seattle Sounders, campeão do ano anterior. Lucas Zelarayán marcou dois gols, deu o passe para o de Derrick Etienne e foi o MVP da final. Gyasi Zardes fez 12 gols na liga.",
+    "en": "The Columbus Crew's second MLS Cup, their first since 2008. Caleb Porter's side finished third in the Eastern Conference and played the whole postseason at home, beating the New York Red Bulls, Nashville in extra time and the New England Revolution before a 3-0 win over defending champions Seattle Sounders. Lucas Zelarayán scored twice, set up Derrick Etienne's goal and was named MVP of the final. Gyasi Zardes scored 12 league goals.",
+    "es": "Segundo título de la MLS para el Columbus Crew, el primero desde 2008. El equipo de Caleb Porter terminó tercero en la Conferencia Este y jugó todos los playoffs en casa: superó a New York Red Bulls, a Nashville en la prórroga y a New England Revolution antes de golear 3 a 0 al Seattle Sounders, campeón del año anterior. Lucas Zelarayán marcó dos goles, asistió a Derrick Etienne y fue el MVP de la final. Gyasi Zardes hizo 12 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Eloy Room",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Cadden",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Josh Williams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Mensah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vito Wormgoor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darlington Nagbe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pedro Santos",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Artur",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fanendo Adi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lucas Zelarayán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gyasi Zardes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Díaz",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrew Tarbell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Waylon Francis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hector Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordan Hamilton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastian Berhalter",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milton Valenzuela",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emmanuel Boateng",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aidan Morris",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Derrick Etienne Jr.",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Harrison Afful",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fatai Alashe",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Krisztián Németh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aboubacar Keita",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Youness Mokhtar",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

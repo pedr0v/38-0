@@ -1,0 +1,254 @@
+{
+  "id": "clubworldcup-2016-kashima-antlers",
+  "year": 2016,
+  "club": "Kashima Antlers",
+  "shortName": "KAS",
+  "title": {
+    "pt": "Vice-campeão do Mundial de Clubes 2016",
+    "en": "2016 Club World Cup runners-up",
+    "es": "Subcampeón del Mundial de Clubes 2016"
+  },
+  "titleType": "championsrunnerup",
+  "league": "clubworldcup",
+  "colors": {
+    "primary": "#B7192E",
+    "secondary": "#002B5C"
+  },
+  "curiosity": {
+    "pt": "O Kashima foi o primeiro clube asiático a chegar à final e levou o Real Madrid à prorrogação; Gaku Shibasaki marcou os dois gols japoneses na derrota por 4 a 2.",
+    "en": "Kashima became the first Asian club to reach the final and took Real Madrid to extra time; Gaku Shibasaki scored both Japanese goals in the 4-2 defeat.",
+    "es": "Kashima fue el primer club asiático en llegar a la final y llevó al Real Madrid a la prórroga; Gaku Shibasaki marcó los dos goles japoneses en la derrota por 4-2."
+  },
+  "players": [
+    {
+      "name": "Masatoshi Kushibiki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gen Shoji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ryota Nagaki",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shoma Doi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gaku Shibasaki",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabrício",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Atsutaka Nakamura",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hwang Seok-ho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Shuto Yamamoto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bueno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Shuhei Akasaki",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kento Misao",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hitoshi Sogahata",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daigo Nishi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Naomichi Ueda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yukitoshi Ito",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yasushi Endo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shinichiro Kawamata",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Taro Sugimoto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mu Kanazaki",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yuma Suzuki",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Taiki Hirato",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mitsuo Ogasawara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

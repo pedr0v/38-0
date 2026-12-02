@@ -1,0 +1,22 @@
+-- Recount of the multiplayer career counters, part B: the first recount (v1).
+--
+-- 0176 added trophy_room.career_recount, the recount function and the guard that keeps the column
+-- server-only, and wrote no data. This migration runs the function once, as version 1: every account
+-- whose multiplayer keys hold more rooms than it played gets the record
+--   {"version": 1, "at": ..., "byComp": {"multiplayer|<league>|<mode>": {"played": {base, fix}, "titles": {base, fix}}}}
+-- and nothing else is written: trophy_room.career and trophy_room.records are only read, so a client
+-- pushing its career at the same moment loses nothing. The trophy room shows
+-- fix + max(0, raw - base) from the next sync of each device on.
+--
+-- It waited for the room-key dedupe of the trophy room (PR #46) to reach the clients: a client from
+-- before it keeps counting a reopened room after the base, and that excess would show until a v2.
+--
+-- Running it again writes nothing: the function never writes a row that already holds version 1 or
+-- a newer one. On a database with no multiplayer rooms (a fresh local one, db:verify) it writes
+-- nothing either.
+--
+-- Rollback (through a migration, 0176): give every row that holds a record the empty record of a
+-- higher version, {"version": 2, "at": ..., "byComp": {}}. Never null the column: devices keep the
+-- newest version they saw, so only a newer record undoes this one.
+
+select * from public.recount_trophy_room_multiplayer(1, false);

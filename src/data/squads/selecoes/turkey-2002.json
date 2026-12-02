@@ -1,0 +1,292 @@
+{
+  "id": "turkey-2002",
+  "year": 2002,
+  "club": "Turkey",
+  "shortName": "TUR",
+  "title": {
+    "pt": "Terceiro Lugar 2002",
+    "en": "Third Place 2002",
+    "es": "Tercer Lugar 2002"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#E30A17",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira Copa desde 1954, a Turquia surpreendeu a todos ao terminar em terceiro: as façanhas de Rüştü, o gol de ouro de İlhan Mansız contra o Senegal e o gol de Hakan Şükür aos 11 segundos — o mais rápido da história das Copas — garantiram o bronze contra os coanfitriões da Coreia do Sul.",
+    "en": "In their first World Cup since 1954, Turkey stunned everyone by finishing third: Rüştü's heroics, İlhan Mansız's golden goal against Senegal and Hakan Şükür's 11-second strike — the fastest goal in World Cup history — sealed the bronze against co-hosts South Korea.",
+    "es": "En su primer Mundial desde 1954, Turquía sorprendió a todos al terminar tercera: las hazañas de Rüştü, el gol de oro de İlhan Mansız contra Senegal y el gol de Hakan Şükür a los 11 segundos — el más rápido de la historia de los Mundiales — aseguraron el bronce contra los coanfitriones de Corea del Sur."
+  },
+  "players": [
+    {
+      "name": "Rüştü Reçber",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Ponytail and black war paint under the eyes: his saves carried Turkey to the semi-finals and put him in the 2002 All-Star team alongside Oliver Kahn."
+      }
+    },
+    {
+      "name": "Hakan Şükür",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "The Bull of the Bosphorus captained the side, went goalless all tournament, then scored after 11 seconds of the third-place match — still the fastest goal in World Cup history."
+      }
+    },
+    {
+      "name": "Yıldıray Baştürk",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Turkey's creative hub, fresh from reaching the Champions League final with Leverkusen weeks before the tournament."
+      }
+    },
+    {
+      "name": "Alpay Özalan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Aggressive centre-back voted into the 2002 World Cup All-Star team, the rock of Turkey's bronze-medal defence."
+      }
+    },
+    {
+      "name": "Hasan Şaş",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Fearless dribbler who scored against Brazil in the opener and earned a place in the 2002 All-Star team."
+      }
+    },
+    {
+      "name": "Bülent Korkmaz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Galatasaray one-club legend whose experience marshalled the defence as Turkey returned to the World Cup after 48 years and left with bronze."
+      }
+    },
+    {
+      "name": "Ümit Davala",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "The mohawk of the tournament: his header beat Japan 1-0 in the round of 16 in Miyagi."
+      }
+    },
+    {
+      "name": "İlhan Mansız",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Super-sub who struck the golden goal against Senegal in the quarter-final and added two more in the third-place win."
+      }
+    },
+    {
+      "name": "Nihat Kahveci",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Quick Real Sociedad forward who shared striking duties with Şükür and İlhan throughout the bronze run."
+      }
+    },
+    {
+      "name": "Tugay Kerimoğlu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Blackburn's elegant veteran who dictated tempo from the base of Şenol Güneş's midfield."
+      }
+    },
+    {
+      "name": "Emre Belözoğlu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Fiery 21-year-old Inter midfielder who scored Turkey's goal in the 1-1 group-stage draw with Costa Rica."
+      }
+    },
+    {
+      "name": "Fatih Akyel",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice right-back of Turkey's historic bronze-medal campaign."
+      }
+    },
+    {
+      "name": "Hakan Ünsal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Left-back forever tied to the opener against Brazil: sent off after Rivaldo collapsed clutching his face when the ball hit his leg."
+      }
+    },
+    {
+      "name": "Okan Buruk",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Inter midfielder and Galatasaray UEFA Cup winner whose injury limited him to a late cameo in the third-place win over South Korea."
+      }
+    },
+    {
+      "name": "Ümit Özat",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile Fenerbahçe defender who covered the left side of Turkey's back line when called upon."
+      }
+    },
+    {
+      "name": "Ergün Penbe",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Galatasaray utility man from the 2000 UEFA Cup win, plugged into either flank by Şenol Güneş."
+      }
+    },
+    {
+      "name": "Emre Aşık",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the group games against Costa Rica and China before a second yellow card ruled him out of the knockout rounds."
+      }
+    },
+    {
+      "name": "Muzzy Izzet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "London-born Leicester City midfielder who chose Turkey and made his World Cup bow in 2002."
+      }
+    },
+    {
+      "name": "Arif Erdem",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Galatasaray forward from the 2000 UEFA Cup-winning side, an experienced option off the bench."
+      }
+    },
+    {
+      "name": "Tayfur Havutçu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Beşiktaş midfield veteran providing depth behind Tugay and Emre."
+      }
+    },
+    {
+      "name": "Abdullah Ercan",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced left-sided player from the Euro 96 and Euro 2000 generations rounding out the squad."
+      }
+    },
+    {
+      "name": "Ömer Çatkıç",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Gaziantepspor goalkeeper trusted as Rüştü's understudy throughout the campaign."
+      }
+    },
+    {
+      "name": "Zafer Özgültekin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper of the 2002 bronze-medal squad."
+      }
+    }
+  ]
+}

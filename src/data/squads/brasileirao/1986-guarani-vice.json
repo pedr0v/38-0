@@ -1,0 +1,298 @@
+{
+  "id": "1986-guarani-vice",
+  "year": 1986,
+  "club": "Guarani",
+  "shortName": "GUA",
+  "title": {
+    "pt": "Vice do Brasileirão 1986",
+    "en": "Brasileirão 1986 runners-up",
+    "es": "Subcampeón del Brasileirão 1986"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006B3F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No Brinco de Ouro, o Bugre empatou as duas finais com o São Paulo, levou a decisão à prorrogação e caiu nos pênaltis por 4 a 3, com Boiadeiro e João Paulo desperdiçando suas cobranças.",
+    "en": "At the Brinco de Ouro, the Bugre drew both finals with São Paulo, took the decider to extra time and fell on penalties 4-3, with Boiadeiro and João Paulo missing their spot-kicks.",
+    "es": "En el Brinco de Ouro, el Bugre empató las dos finales con el São Paulo, llevó la definición a la prórroga y cayó en los penales por 4 a 3, con Boiadeiro y João Paulo desperdiciando sus lanzamientos."
+  },
+  "players": [
+    {
+      "name": "Sérgio Neri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defendeu pênalti na decisão contra o São Paulo"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva no banco da final de 86"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do vice"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ficou no banco da decisão e seria titular nas finais de 87"
+      }
+    },
+    {
+      "name": "Ricardo Rocha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro revelado em Campinas, dali sairia para Seleção e São Paulo"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro do time base da primeira fase"
+      }
+    },
+    {
+      "name": "Valdir Carioca",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jogou a final e converteu sua cobrança nos pênaltis"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro do grupo campineiro, titular nas finais de 87"
+      }
+    },
+    {
+      "name": "Zé Mario",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular na decisão do Brinco de Ouro"
+      }
+    },
+    {
+      "name": "Albéris",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral canhoto do elenco, titular nas finais do ano seguinte"
+      }
+    },
+    {
+      "name": "Tosin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante do Bugre, converteu pênalti na decisão"
+      }
+    },
+    {
+      "name": "Tite",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o futuro técnico campeão de tudo era o meia de marcação do vice de 86"
+      }
+    },
+    {
+      "name": "Boiadeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcou na prorrogação da final, mas parou no pênalti decisivo"
+      }
+    },
+    {
+      "name": "Catatau",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a segunda final antes de dar lugar a Chiquinho Carioca"
+      }
+    },
+    {
+      "name": "Chiquinho Carioca",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "habilidade no rodízio ofensivo do vice de 86"
+      }
+    },
+    {
+      "name": "Vágner",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão no lugar de Tite"
+      }
+    },
+    {
+      "name": "Evair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem matador: marcou nos dois jogos da final antes de virar ídolo do Palmeiras"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque do Bugre: gol de cabeça na prorrogação, mas pênalti perdido na decisão"
+      }
+    }
+  ]
+}

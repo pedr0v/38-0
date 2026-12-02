@@ -1,0 +1,259 @@
+{
+  "id": "2016-france",
+  "year": 2016,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 2016",
+    "en": "2016 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 2016"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#002395",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 2016. O elenco tinha Antoine Griezmann, um dos artilheiros da edição.",
+    "en": "This team finished as runners-up at the 2016 European Championship. The squad included Antoine Griezmann, one of the edition's top scorers.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 2016. La plantilla incluía a Antoine Griezmann, uno de los máximos goleadores de la edición."
+  },
+  "players": [
+    {
+      "name": "Hugo Lloris",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christophe Jallet",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrice Evra",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adil Rami",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "N'Golo Kanté",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yohan Cabaye",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antoine Griezmann",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    },
+    {
+      "name": "Dimitri Payet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André-Pierre Gignac",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anthony Martial",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Morgan Schneiderlin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eliaquim Mangala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paul Pogba",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Digne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Moussa Sissoko",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bacary Sagna",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kingsley Coman",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Laurent Koscielny",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Samuel Umtiti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Benoît Costil",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

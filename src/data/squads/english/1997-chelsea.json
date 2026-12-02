@@ -1,0 +1,365 @@
+{
+  "id": "1997-chelsea",
+  "year": 1997,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "FA Cup 1997",
+    "en": "FA Cup 1997",
+    "es": "FA Cup 1997"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O cosmopolita time de Ruud Gullit levantou o primeiro grande troféu do Chelsea em 26 anos, vencendo o Middlesbrough em Wembley com Roberto Di Matteo marcando após apenas 42 segundos.",
+    "en": "Ruud Gullit's cosmopolitan side lifted Chelsea's first major trophy in 26 years, beating Middlesbrough at Wembley with Roberto Di Matteo scoring after just 42 seconds.",
+    "es": "El cosmopolita equipo de Ruud Gullit levantó el primer gran trofeo del Chelsea en 26 años, venciendo al Middlesbrough en Wembley con Roberto Di Matteo marcando tras apenas 42 segundos."
+  },
+  "players": [
+    {
+      "name": "Frode Grodas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Norwegian keeper who guarded the goal through the cup run"
+      }
+    },
+    {
+      "name": "Kevin Hitchcock",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Long-serving understudy goalkeeper at Stamford Bridge"
+      }
+    },
+    {
+      "name": "Dan Petrescu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Marauding Romanian wing-back who bombed forward relentlessly"
+      }
+    },
+    {
+      "name": "Steve Clarke",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Scottish defender and loyal servant of the club"
+      }
+    },
+    {
+      "name": "Frank Leboeuf",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant ball-playing Frenchman who anchored the defence"
+      }
+    },
+    {
+      "name": "Michael Duberry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown centre-half with pace and composure"
+      }
+    },
+    {
+      "name": "Scott Minto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking left-back who provided width down the flank"
+      }
+    },
+    {
+      "name": "Andy Myers",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile defender offering cover on the left"
+      }
+    },
+    {
+      "name": "Roberto Di Matteo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Italian midfielder whose 42-second final goal stunned Wembley"
+      }
+    },
+    {
+      "name": "Eddie Newton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless holding midfielder who sealed the final with a late goal"
+      }
+    },
+    {
+      "name": "Dennis Wise",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Fiery captain and the heartbeat of the trophy-winning side"
+      }
+    },
+    {
+      "name": "Craig Burley",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic Scottish midfielder adding bite and goals"
+      }
+    },
+    {
+      "name": "Gianfranco Zola",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Magical Sardinian who became an instant idol and Footballer of the Year"
+      }
+    },
+    {
+      "name": "Gianluca Vialli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Charismatic Italian striker who brought European pedigree to the front line"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Battle-hardened Welsh forward who bullied defences in the cup run"
+      }
+    },
+    {
+      "name": "Gianfranco Bianco",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fringe midfielder filling out the squad"
+      }
+    },
+    {
+      "name": "Erland Johnsen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Sturdy Norwegian centre-back providing defensive depth"
+      }
+    },
+    {
+      "name": "Gavin Peacock",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hard-working attacking midfielder and useful squad option"
+      }
+    },
+    {
+      "name": "Paul Hughes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy midfielder who featured during the campaign"
+      }
+    },
+    {
+      "name": "Jody Morris",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Diminutive young midfielder emerging from the academy"
+      }
+    },
+    {
+      "name": "Mark Nicholls",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young forward providing attacking cover off the bench"
+      }
+    },
+    {
+      "name": "Bernard Lambourde",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French defender adding versatility to the back line"
+      }
+    }
+  ]
+}

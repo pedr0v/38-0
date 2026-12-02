@@ -1,0 +1,424 @@
+{
+  "id": "2026-panama",
+  "year": 2026,
+  "club": "Panama",
+  "shortName": "PAN",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#DA121A",
+    "secondary": "#072357"
+  },
+  "curiosity": {
+    "pt": "O Panamá perdeu os três jogos do Grupo L sem marcar: 1 a 0 para Gana, com gol aos 95 minutos, 1 a 0 para a Croácia e 2 a 0 para a Inglaterra. Foi a primeira seleção a passar uma Copa sem fazer gol desde Argélia e Honduras em 2010, e somou seis derrotas em suas duas participações. Caiu na fase de grupos.",
+    "en": "Panama lost all three Group L games without scoring: 1-0 to Ghana to a 95th-minute goal, 1-0 to Croatia and 2-0 to England. They were the first team to go through a World Cup without a goal since Algeria and Honduras in 2010, and now have six defeats in two appearances. They went out in the group stage.",
+    "es": "Panamá perdió sus tres partidos del Grupo L sin marcar: 1 a 0 con Ghana, con un gol en el minuto 95, 1 a 0 con Croacia y 2 a 0 con Inglaterra. Fue la primera selección en pasar por un Mundial sin anotar desde Argelia y Honduras en 2010, y suma seis derrotas en sus dos participaciones. Quedó eliminada en la fase de grupos."
+  },
+  "players": [
+    {
+      "name": "Orlando Mosquera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular e seguro da seleção panamenha.",
+          "en": "First-choice and dependable goalkeeper of the Panama national team.",
+          "es": "Portero titular y seguro de la selección panameña."
+        }
+      }
+    },
+    {
+      "name": "Luis Mejia",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva experiente.",
+          "en": "Experienced backup goalkeeper.",
+          "es": "Portero suplente experimentado."
+        }
+      }
+    },
+    {
+      "name": "Cesar Blackman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito veloz com vocação ofensiva.",
+          "en": "Fast right-back with an attacking flair.",
+          "es": "Lateral derecho veloz con vocación ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Michael Murillo",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral ofensivo com passagem por clubes europeus.",
+          "en": "Attacking full-back with a spell at European clubs.",
+          "es": "Lateral ofensivo con paso por clubes europeos."
+        }
+      }
+    },
+    {
+      "name": "Jose Cordoba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Norwich City, melhor defensor panamenho e referência da geração.",
+          "en": "Norwich City centre-back, Panama's best defender and a leader of the generation.",
+          "es": "Central del Norwich City, el mejor defensa panameño y referente de la generación."
+        }
+      }
+    },
+    {
+      "name": "Andres Andrade",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro de boa saída de bola.",
+          "en": "Centre-back with good ball distribution.",
+          "es": "Central con buena salida de balón."
+        }
+      }
+    },
+    {
+      "name": "Edgardo Fariña",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro de marcação consistente.",
+          "en": "Centre-back with consistent marking.",
+          "es": "Central de marca consistente."
+        }
+      }
+    },
+    {
+      "name": "Fidel Escobar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro experiente do Saprissa, forte no jogo aéreo.",
+          "en": "Experienced Saprissa centre-back, strong in the air.",
+          "es": "Central experimentado del Saprissa, fuerte en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Eric Davis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo experiente e perigoso nas bolas paradas.",
+          "en": "Experienced left-back, dangerous on set pieces.",
+          "es": "Lateral izquierdo experimentado y peligroso en el balón parado."
+        }
+      }
+    },
+    {
+      "name": "Aníbal Godoy",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante capitão e maestro do meio-campo panamenho.",
+          "en": "Defensive midfielder, captain and maestro of the Panamanian midfield.",
+          "es": "Mediocampista defensivo, capitán y maestro del mediocampo panameño."
+        }
+      }
+    },
+    {
+      "name": "Adalberto Carrasquilla",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista box-to-box, motor da seleção.",
+          "en": "Box-to-box midfielder, the engine of the national team.",
+          "es": "Mediocampista box-to-box, motor de la selección."
+        }
+      }
+    },
+    {
+      "name": "Carlos Harvey",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante de marcação do Minnesota United, forte na recomposição.",
+          "en": "Ball-winning midfielder at Minnesota United, strong at covering ground.",
+          "es": "Mediocampista de marca del Minnesota United, fuerte en la recuperación."
+        }
+      }
+    },
+    {
+      "name": "Cristian Martinez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia de chegada à área e qualidade no passe.",
+          "en": "Midfielder who arrives in the box with quality on the pass.",
+          "es": "Mediocampista con llegada al área y calidad en el pase."
+        }
+      }
+    },
+    {
+      "name": "Yoel Barcenas",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-atacante criativo com passagem pela Espanha, drible e passe.",
+          "en": "Creative attacking midfielder who played in Spain, with dribbling and passing.",
+          "es": "Mediapunta creativo con paso por España, regate y pase."
+        }
+      }
+    },
+    {
+      "name": "Jose Fajardo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante artilheiro nas Eliminatórias da Concacaf.",
+          "en": "Striker, top scorer in the Concacaf qualifiers.",
+          "es": "Delantero centro, goleador en las Eliminatorias de la Concacaf."
+        }
+      }
+    },
+    {
+      "name": "Ismael Diaz",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta habilidoso e finalizador, destaque ofensivo.",
+          "en": "Skilful winger and finisher, the attacking standout.",
+          "es": "Extremo habilidoso y finalizador, destacado ofensivo."
+        }
+      }
+    },
+    {
+      "name": "Jose Luis Rodriguez",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz apelidado de 'Puma', driblador pelos lados.",
+          "en": "Fast winger nicknamed 'Puma', a dribbler down the flanks.",
+          "es": "Extremo veloz apodado 'Puma', regateador por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Alberto Quintero",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta experiente, peça de profundidade no ataque.",
+          "en": "Experienced winger, an attacking depth option.",
+          "es": "Extremo experimentado, opción de profundidad en el ataque."
+        }
+      }
+    },
+    {
+      "name": "Cecilio Waterman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante decisivo vindo do banco.",
+          "en": "Decisive striker coming off the bench.",
+          "es": "Delantero centro decisivo viniendo del banco."
+        }
+      }
+    },
+    {
+      "name": "Cesar Samudio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Terceiro goleiro convocado para a Copa de 2026.",
+          "en": "Third-choice goalkeeper called up for the 2026 World Cup.",
+          "es": "Tercer portero convocado para la Copa de 2026."
+        }
+      }
+    },
+    {
+      "name": "Jorge Gutierrez",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor versatil, atua na zaga e na lateral-direita.",
+          "en": "Versatile defender, plays at centre-back and right-back.",
+          "es": "Defensor versatil, juega de central y lateral derecho."
+        }
+      }
+    },
+    {
+      "name": "Jiovany Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro forte fisicamente e seguro na marcacao.",
+          "en": "Physically strong centre-back, solid in marking.",
+          "es": "Central fuerte fisicamente y seguro en la marca."
+        }
+      }
+    },
+    {
+      "name": "Roderick Miller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro experiente com passagem pelo futebol europeu.",
+          "en": "Experienced centre-back with a spell in European football.",
+          "es": "Central experimentado con paso por el futbol europeo."
+        }
+      }
+    },
+    {
+      "name": "Cesar Yanis",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia-atacante criativo com boa visao de jogo.",
+          "en": "Creative attacking midfielder with good vision.",
+          "es": "Mediapunta creativo con buena vision de juego."
+        }
+      }
+    },
+    {
+      "name": "Azarias Londono",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meio-campista jovem de bom volume fisico.",
+          "en": "Young midfielder with a good physical engine.",
+          "es": "Mediocampista joven de buen volumen fisico."
+        }
+      }
+    },
+    {
+      "name": "Tomas Rodriguez",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante jovem revelado no Saprissa.",
+          "en": "Young forward developed at Saprissa.",
+          "es": "Delantero joven formado en el Saprissa."
+        }
+      }
+    }
+  ]
+}

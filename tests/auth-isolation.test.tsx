@@ -1,0 +1,605 @@
+// @vitest-environment jsdom
+import './dom-setup'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useState } from 'react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Session } from '@supabase/supabase-js'
+
+const mocks = vi.hoisted(() => ({
+  getSupabase: vi.fn(),
+  syncTrophyRoom: vi.fn(async () => ({ ok: true })),
+  pushTrophyRoom: vi.fn(async () => {}),
+  nativeAppBuild: false,
+  loadAdSense: vi.fn(async () => 'loaded'),
+}))
+
+vi.mock('../src/ads', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/ads')>(),
+  loadAdSense: mocks.loadAdSense,
+}))
+
+vi.mock('../src/lib/supabase', () => ({ cloudEnabled: true, getSupabase: mocks.getSupabase }))
+vi.mock('../src/cloud', () => ({ syncTrophyRoom: mocks.syncTrophyRoom, pushTrophyRoom: mocks.pushTrophyRoom }))
+vi.mock('../src/native', () => ({
+  isNativeApp: () => false,
+  isNativeExperience: () => false,
+  nativeStoreProvider: () => null,
+  get NATIVE_APP_BUILD() { return mocks.nativeAppBuild },
+  NATIVE_AUTH_REDIRECT: 'zero38://auth/callback',
+}))
+vi.mock('../src/nativeBilling', () => ({
+  NATIVE_PURCHASE_SYNCED: 'native-purchase-synced',
+  nativeBillingConfigured: () => false,
+  setNativeStoreUserId: vi.fn(),
+  syncNativePurchases: vi.fn(async () => {}),
+}))
+
+import { AuthProvider } from '../src/auth'
+import { useAuth } from '../src/authContext'
+import { PaperInsert } from '../src/components/PaperInsert'
+import { AD_SLOTS } from '../src/ads'
+import { rememberManualReferral } from '../src/referrals'
+
+function session(userId: string): Session {
+  return { user: { id: userId, email: `${userId}@test.local` } } as Session
+}
+
+function deferred<T>() {
+  let resolve!: (value: T) => void
+  const promise = new Promise<T>((done) => { resolve = done })
+  return { promise, resolve }
+}
+
+function AuthProbe() {
+  const auth = useAuth()
+  return <div data-testid="auth-state">{auth.userId ?? 'none'}|{auth.displayName ?? 'none'}|{auth.paid ? 'paid' : 'free'}</div>
+}
+
+function MembershipProbe() {
+  const auth = useAuth()
+  return <>
+    <span data-testid="membership-state">{String(auth.membershipReady)}|{String(auth.paid)}</span>
+    <button onClick={() => void auth.refreshProfile()}>refresh</button>
+    <PaperInsert slot={AD_SLOTS.footer} />
+  </>
+}
+
+function OAuthProbe() {
+  const auth = useAuth()
+  const [result, setResult] = useState('idle')
+  const signIn = async (provider: 'apple' | 'google') => {
+    const next = provider === 'apple' ? await auth.signInWithApple() : await auth.signInWithGoogle()
+    setResult(`${provider}:${next.ok ? 'ok' : next.error ?? 'error'}`)
+  }
+  return (
+    <>
+      <button onClick={() => void signIn('apple')}>apple</button>
+      <button onClick={() => void signIn('google')}>google</button>
+      <span data-testid="oauth-result">{result}</span>
+    </>
+  )
+}
+
+function EmailCredentialProbe({ token, email = 'review@38zero.com.br' }: { token: string; email?: string }) {
+  const auth = useAuth()
+  const [result, setResult] = useState('idle')
+  return (
+    <>
+      <button onClick={() => void auth.verifyEmailCode(email, token).then((next) => {
+        setResult(next.ok ? 'ok' : next.error ?? 'error')
+      })}>verify</button>
+      <span data-testid="email-credential-result">{result}</span>
+    </>
+  )
+}
+
+function SendEmailProbe() {
+  const auth = useAuth()
+  const [result, setResult] = useState('idle')
+  return (
+    <>
+      <button onClick={() => void auth.signInWithEmail(' REVIEW@38ZERO.COM.BR ').then((next) => {
+        setResult(next.ok ? 'ok' : next.error ?? 'error')
+      })}>send</button>
+      <span data-testid="send-email-result">{result}</span>
+    </>
+  )
+}
+
+function ReferralSignupProbe() {
+  const auth = useAuth()
+  return <>
+    <button onClick={() => void auth.signInWithEmail('new@example.com')}>email signup</button>
+    <button onClick={() => void auth.signInWithGoogle()}>google signup</button>
+    <button onClick={() => void auth.signInWithApple()}>apple signup</button>
+  </>
+}
+
+describe('AuthProvider identity isolation', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    localStorage.setItem('sb-test-auth-token', '{}')
+    vi.clearAllMocks()
+    mocks.nativeAppBuild = false
+  })
+
+  it('issues an intent before email OTP and both OAuth starts, binding the email token to signup metadata', async () => {
+    rememberManualReferral('CREATOR-7')
+    const rpc = vi.fn(async (_name: string, input: { p_flow: string }) => ({
+      data: { status: 'issued', token: `${input.p_flow}-intent`, expires_at: new Date(Date.now() + 60_000).toISOString() }, error: null,
+    }))
+    const signInWithOtp = vi.fn(async (_input: unknown) => ({ error: null }))
+    const signInWithOAuth = vi.fn(async (_input: unknown) => ({ data: { url: 'https://auth.example' }, error: null }))
+    mocks.getSupabase.mockResolvedValue({
+      rpc,
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: null } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        signInWithOtp, signInWithOAuth,
+      },
+    })
+    render(<AuthProvider><ReferralSignupProbe /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'email signup' }))
+    await waitFor(() => expect(signInWithOtp).toHaveBeenCalledOnce())
+    expect(rpc).toHaveBeenCalledWith('referral_begin_signup', {
+      p_code: 'CREATOR-7', p_source: 'manual', p_flow: 'email', p_email: 'new@example.com',
+    })
+    expect(signInWithOtp.mock.calls[0][0]).toMatchObject({
+      email: 'new@example.com', options: { shouldCreateUser: true, data: { referral_signup_intent: 'email-intent' } },
+    })
+    expect(rpc.mock.invocationCallOrder[0]).toBeLessThan(signInWithOtp.mock.invocationCallOrder[0])
+    for (const provider of ['google', 'apple'] as const) {
+      fireEvent.click(screen.getByRole('button', { name: `${provider} signup` }))
+      await waitFor(() => expect(signInWithOAuth).toHaveBeenCalledTimes(provider === 'google' ? 1 : 2))
+      expect(rpc).toHaveBeenCalledWith('referral_begin_signup', {
+        p_code: 'CREATOR-7', p_source: 'manual', p_flow: provider, p_email: null,
+      })
+      expect(signInWithOAuth).toHaveBeenLastCalledWith({
+        provider,
+        options: { redirectTo: `${window.location.origin}?referral_signup_intent=${provider}-intent` },
+      })
+    }
+  })
+
+  it('claims the stored intent after an OAuth redirect resolves the new session', async () => {
+    rememberManualReferral('CREATOR-7')
+    let callback: ((event: string, session: Session | null) => void) | null = null
+    let currentSession: Session | null = null
+    const rpc = vi.fn(async (name: string) => name === 'referral_begin_signup'
+      ? { data: { status: 'issued', token: '33333333-3333-4333-8333-333333333333', expires_at: new Date(Date.now() + 60_000).toISOString() }, error: null }
+      : { data: { status: 'applied', code: 'CREATOR-7' }, error: null })
+    mocks.getSupabase.mockResolvedValue({
+      rpc,
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: currentSession } })),
+        onAuthStateChange: vi.fn((listener: (event: string, session: Session | null) => void) => {
+          callback = listener
+          return { data: { subscription: { unsubscribe: vi.fn() } } }
+        }),
+        signInWithOAuth: vi.fn(async () => ({ data: { url: 'https://auth.example' }, error: null })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { paid: false }, error: null }) }) }) })),
+    })
+    render(<AuthProvider><ReferralSignupProbe /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'google signup' }))
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('referral_begin_signup', expect.objectContaining({ p_flow: 'google' })))
+    await waitFor(() => expect(callback).not.toBeNull())
+    currentSession = session('new-google-user')
+    act(() => { callback?.('SIGNED_IN', currentSession) })
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('referral_claim_signup', {
+      p_token: '33333333-3333-4333-8333-333333333333',
+    }))
+  })
+
+  it('puts the signup token in the native OAuth callback before Apple starts', async () => {
+    mocks.nativeAppBuild = true
+    rememberManualReferral('CREATOR-7')
+    const rpc = vi.fn(async () => ({
+      data: { status: 'issued', token: 'apple-intent', expires_at: new Date(Date.now() + 60_000).toISOString() }, error: null,
+    }))
+    const signInWithOAuth = vi.fn(async () => ({ data: { url: null }, error: null }))
+    mocks.getSupabase.mockResolvedValue({
+      rpc,
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: null } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        signInWithOAuth,
+      },
+    })
+    render(<AuthProvider><ReferralSignupProbe /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'apple signup' }))
+    await waitFor(() => expect(signInWithOAuth).toHaveBeenCalledOnce())
+    expect(signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'apple',
+      options: { redirectTo: 'zero38://auth/callback?referral_signup_intent=apple-intent', skipBrowserRedirect: true },
+    })
+  })
+
+  it('blocks ads until membership resolves and preserves membership after a failed refresh', async () => {
+    const profile = deferred<{ data: Record<string, unknown> }>()
+    const maybeSingle = vi.fn().mockReturnValueOnce(profile.promise)
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('member') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    const view = render(<AuthProvider><MembershipProbe /></AuthProvider>)
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledOnce())
+    expect(screen.getByTestId('membership-state').textContent).toBe('false|false')
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(mocks.loadAdSense).not.toHaveBeenCalled()
+
+    await act(async () => { profile.resolve({ data: { paid: true } }) })
+    expect(screen.getByTestId('membership-state').textContent).toBe('true|true')
+    maybeSingle.mockResolvedValueOnce({ data: null, error: { code: 'network-error' } })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledTimes(2))
+    expect(screen.getByTestId('membership-state').textContent).toBe('true|true')
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(mocks.loadAdSense).not.toHaveBeenCalled()
+  })
+
+  it('keeps ads blocked after a missing profile and releases them after a confirmed free profile', async () => {
+    const maybeSingle = vi.fn().mockResolvedValueOnce({ data: null, error: null })
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('unknown') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    const view = render(<AuthProvider><MembershipProbe /></AuthProvider>)
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledOnce())
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(mocks.loadAdSense).not.toHaveBeenCalled()
+    maybeSingle.mockResolvedValueOnce({ data: { paid: false }, error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('membership-state').textContent).toBe('true|false'))
+    expect(view.container.querySelector('.ad-slot')).not.toBeNull()
+    await waitFor(() => expect(mocks.loadAdSense).toHaveBeenCalledOnce())
+  })
+
+  it('blocks ads when a stored session cannot be resolved', async () => {
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => { throw new Error('offline') }),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+    })
+    const view = render(<AuthProvider><MembershipProbe /></AuthProvider>)
+    await act(async () => { await Promise.resolve() })
+    expect(screen.getByTestId('membership-state').textContent).toBe('false|false')
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(mocks.loadAdSense).not.toHaveBeenCalled()
+  })
+
+  it('ignores an older free profile response after a purchase refresh confirms membership', async () => {
+    const oldProfile = deferred<{ data: Record<string, unknown> }>()
+    const maybeSingle = vi.fn().mockReturnValueOnce(oldProfile.promise)
+      .mockResolvedValueOnce({ data: { paid: true }, error: null })
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('member') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    const view = render(<AuthProvider><MembershipProbe /></AuthProvider>)
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledOnce())
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('membership-state').textContent).toBe('true|true'))
+    await act(async () => { oldProfile.resolve({ data: { paid: false } }) })
+    expect(screen.getByTestId('membership-state').textContent).toBe('true|true')
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(mocks.loadAdSense).not.toHaveBeenCalled()
+  })
+
+  it('accepts a valid pending member response after a newer refresh fails', async () => {
+    const pendingProfile = deferred<{ data: Record<string, unknown> }>()
+    const maybeSingle = vi.fn().mockReturnValueOnce(pendingProfile.promise)
+      .mockResolvedValueOnce({ data: null, error: { code: 'offline' } })
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('member') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    const view = render(<AuthProvider><MembershipProbe /></AuthProvider>)
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledOnce())
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledTimes(2))
+    await act(async () => { pendingProfile.resolve({ data: { paid: true } }) })
+    expect(screen.getByTestId('membership-state').textContent).toBe('true|true')
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(mocks.loadAdSense).not.toHaveBeenCalled()
+  })
+
+  it('ignores account A profile data when its delayed request finishes after account B', async () => {
+    const profiles = new Map<string, ReturnType<typeof deferred<{ data: Record<string, unknown> }>>>()
+    let authChanged: ((event: string, next: Session | null) => void) | null = null
+    const supabase = {
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('user-a') } })),
+        onAuthStateChange: vi.fn((callback: typeof authChanged) => {
+          authChanged = callback
+          return { data: { subscription: { unsubscribe: vi.fn() } } }
+        }),
+      },
+      from: vi.fn(() => ({
+        select: vi.fn(() => ({
+          eq: vi.fn((_field: string, userId: string) => ({
+            maybeSingle: vi.fn(() => {
+              const pending = deferred<{ data: Record<string, unknown> }>()
+              profiles.set(userId, pending)
+              return pending.promise
+            }),
+          })),
+        })),
+      })),
+    }
+    mocks.getSupabase.mockResolvedValue(supabase)
+
+    render(<AuthProvider><AuthProbe /></AuthProvider>)
+    await waitFor(() => expect(profiles.has('user-a')).toBe(true))
+
+    act(() => authChanged?.('SIGNED_IN', session('user-b')))
+    await waitFor(() => expect(profiles.has('user-b')).toBe(true))
+    await act(async () => {
+      profiles.get('user-b')!.resolve({ data: { display_name: 'Profile B', paid: false } })
+      await Promise.resolve()
+    })
+    expect(screen.getByTestId('auth-state').textContent).toBe('user-b|Profile B|free')
+
+    await act(async () => {
+      profiles.get('user-a')!.resolve({ data: { display_name: 'Profile A', paid: true } })
+      await Promise.resolve()
+    })
+    expect(screen.getByTestId('auth-state').textContent).toBe('user-b|Profile B|free')
+  })
+
+  it('reads the profile again when the tab comes back, once per return, so a card paid in another tab shows (QA 11/11)', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const setVisibility = (state: 'visible' | 'hidden') => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state })
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => state === 'hidden' })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }
+    try {
+      const maybeSingle = vi.fn(async (): Promise<{ data: Record<string, unknown>; error: null }> => ({ data: { paid: false }, error: null }))
+      mocks.getSupabase.mockResolvedValue({
+        auth: {
+          getSession: vi.fn(async () => ({ data: { session: session('member') } })),
+          onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        },
+        from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+      })
+      render(<AuthProvider><MembershipProbe /></AuthProvider>)
+      await waitFor(() => expect(screen.getByTestId('membership-state').textContent).toBe('true|false'))
+      expect(maybeSingle).toHaveBeenCalledOnce()
+      // Nothing reads the profile on a timer while the tab stays put.
+      await act(async () => { vi.advanceTimersByTime(10 * 60_000) })
+      expect(maybeSingle).toHaveBeenCalledOnce()
+
+      // The card is paid in another tab. This tab comes back: visibilitychange and focus, one read.
+      maybeSingle.mockResolvedValue({ data: { paid: true, paid_until: new Date(Date.now() + 370 * 86_400_000).toISOString() }, error: null })
+      setVisibility('hidden')
+      setVisibility('visible')
+      window.dispatchEvent(new Event('focus'))
+      await act(async () => { vi.advanceTimersByTime(1_000) })
+      await waitFor(() => expect(screen.getByTestId('membership-state').textContent).toBe('true|true'))
+      expect(maybeSingle).toHaveBeenCalledTimes(2)
+
+      // A return the player leaves at once reads nothing.
+      setVisibility('hidden')
+      setVisibility('visible')
+      setVisibility('hidden')
+      await act(async () => { vi.advanceTimersByTime(5_000) })
+      expect(maybeSingle).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.useRealTimers()
+      delete (document as { visibilityState?: unknown }).visibilityState
+      delete (document as { hidden?: unknown }).hidden
+    }
+  })
+
+  it('tells the screens when the account pays a store subscription that may still charge (0184)', async () => {
+    const later = new Date(Date.now() + 20 * 86_400_000).toISOString()
+    const storeProfile = {
+      paid: true, paid_until: later, apple_original_transaction_id: 'tx-1', native_store_platform: 'apple',
+      native_subscription_status: 'active', native_subscription_expires_at: later, native_subscription_renews: null,
+    }
+    const maybeSingle = vi.fn(async (): Promise<{ data: Record<string, unknown>; error: null }> => ({ data: storeProfile, error: null }))
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('store-member') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    function StoreProbe() {
+      const auth = useAuth()
+      return <>
+        <span data-testid="store-state">{String(auth.paid)}|{auth.provider ?? 'none'}|{String(auth.storeSubscriptionRenews)}</span>
+        <button onClick={() => void auth.refreshProfile()}>refresh</button>
+      </>
+    }
+    render(<AuthProvider><StoreProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('store-state').textContent).toBe('true|apple|true'))
+
+    // Apple refunds the purchase: the webhook writes the revoke (and the player may still pay on the website).
+    maybeSingle.mockResolvedValue({ data: { ...storeProfile, native_subscription_status: 'revoked', native_subscription_renews: false }, error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('store-state').textContent).toBe('true|apple|false'))
+  })
+
+  it('tells the screens which Patrono period the App Store sold, and none for a store Member plan', async () => {
+    const later = new Date(Date.now() + 20 * 86_400_000).toISOString()
+    const storeProfile = {
+      paid: true, paid_until: later, patron_until: later, apple_original_transaction_id: 'tx-1', native_store_platform: 'apple',
+      native_subscription_product_id: 'ios_patron_monthly', native_subscription_status: 'active',
+      native_subscription_expires_at: later, native_subscription_renews: null,
+    }
+    const maybeSingle = vi.fn(async (): Promise<{ data: Record<string, unknown>; error: null }> => ({ data: storeProfile, error: null }))
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('store-patron') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    function StoreProbe() {
+      const auth = useAuth()
+      return <>
+        <span data-testid="store-patron">{String(auth.patron)}|{String(auth.storePatronUntil)}</span>
+        <button onClick={() => void auth.refreshProfile()}>refresh</button>
+      </>
+    }
+    render(<AuthProvider><StoreProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('store-patron').textContent).toBe(`true|${later}`))
+
+    // The player moves to the Member plan of the store: the Patrono clock stays, and the store no longer sells it.
+    maybeSingle.mockResolvedValue({ data: { ...storeProfile, native_subscription_product_id: 'ios_member_monthly' }, error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('store-patron').textContent).toBe('true|null'))
+  })
+
+  it('runs the initial trophy sync again after signing out and back into the same account', async () => {
+    let authChanged: ((event: string, next: Session | null) => void) | null = null
+    const supabase = {
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('user-a') } })),
+        onAuthStateChange: vi.fn((callback: typeof authChanged) => {
+          authChanged = callback
+          return { data: { subscription: { unsubscribe: vi.fn() } } }
+        }),
+      },
+      from: vi.fn(() => ({
+        select: vi.fn(() => ({
+          eq: vi.fn(() => ({
+            maybeSingle: vi.fn(async () => ({ data: { display_name: 'Profile A', paid: false } })),
+          })),
+        })),
+      })),
+    }
+    mocks.getSupabase.mockResolvedValue(supabase)
+
+    render(<AuthProvider><AuthProbe /></AuthProvider>)
+    await waitFor(() => expect(mocks.syncTrophyRoom).toHaveBeenCalledTimes(1))
+
+    act(() => authChanged?.('SIGNED_OUT', null))
+    await waitFor(() => expect(screen.getByTestId('auth-state').textContent).toBe('none|none|free'))
+
+    act(() => authChanged?.('SIGNED_IN', session('user-a')))
+    await waitFor(() => expect(mocks.syncTrophyRoom).toHaveBeenCalledTimes(2))
+  })
+
+  it('starts Apple and Google OAuth through the auth context', async () => {
+    const signInWithOAuth = vi.fn(async () => ({ data: { url: null }, error: null }))
+    const supabase = {
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: null } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        signInWithOAuth,
+      },
+    }
+    mocks.getSupabase.mockResolvedValue(supabase)
+
+    render(<AuthProvider><OAuthProbe /></AuthProvider>)
+
+    fireEvent.click(screen.getByRole('button', { name: 'apple' }))
+    await waitFor(() => expect(screen.getByTestId('oauth-result').textContent).toBe('apple:ok'))
+    expect(signInWithOAuth).toHaveBeenLastCalledWith({
+      provider: 'apple',
+      options: { redirectTo: window.location.origin },
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'google' }))
+    await waitFor(() => expect(screen.getByTestId('oauth-result').textContent).toBe('google:ok'))
+    expect(signInWithOAuth).toHaveBeenLastCalledWith({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    })
+  })
+
+  it.each(['123456', '12345678'])('verifies a regular account email OTP %s without the reviewer endpoint', async (token) => {
+    const verifyOtp = vi.fn(async () => ({ data: { session: null }, error: null }))
+    const invoke = vi.fn(async () => ({ data: null, error: { message: 'Invalid review credentials' } }))
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: null } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        verifyOtp,
+      },
+      functions: { invoke },
+    })
+
+    render(<AuthProvider><EmailCredentialProbe email="player@example.com" token={token} /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'verify' }))
+
+    await waitFor(() => expect(screen.getByTestId('email-credential-result').textContent).toBe('ok'))
+    expect(verifyOtp).toHaveBeenCalledWith({ email: 'player@example.com', token, type: 'email' })
+    expect(invoke).not.toHaveBeenCalled()
+  })
+
+  it('keeps six-digit email OTPs while exchanging a longer reviewer credential server-side', async () => {
+    const verifyOtp = vi.fn(async () => ({ data: { session: session('otp-user') }, error: null }))
+    const invoke = vi.fn(async () => ({ data: { token_hash: 'server-generated-token' }, error: null }))
+    const supabase = {
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: null } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        verifyOtp,
+      },
+      functions: { invoke },
+      from: vi.fn(() => ({
+        select: vi.fn(() => ({
+          eq: vi.fn(() => ({
+            maybeSingle: vi.fn(async () => ({ data: { display_name: 'Reviewer', paid: true } })),
+          })),
+        })),
+      })),
+    }
+    mocks.getSupabase.mockResolvedValue(supabase)
+
+    const view = render(<AuthProvider><EmailCredentialProbe token="12345678" /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'verify' }))
+    await waitFor(() => expect(screen.getByTestId('email-credential-result').textContent).toBe('ok'))
+    expect(invoke).toHaveBeenCalledWith('review-login', {
+      body: { email: 'review@38zero.com.br', code: '12345678' },
+    })
+    expect(verifyOtp).toHaveBeenCalledWith({
+      token_hash: 'server-generated-token',
+      type: 'email',
+    })
+
+    view.rerender(<AuthProvider><EmailCredentialProbe token="123456" /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'verify' }))
+    await waitFor(() => expect(verifyOtp).toHaveBeenCalledWith({
+      email: 'review@38zero.com.br',
+      token: '123456',
+      type: 'email',
+    }))
+    expect(invoke).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets the native reviewer account reach the fixed-code step without inbox access', async () => {
+    mocks.nativeAppBuild = true
+    const signInWithOtp = vi.fn()
+    const supabase = {
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: null } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+        signInWithOtp,
+      },
+    }
+    mocks.getSupabase.mockResolvedValue(supabase)
+
+    render(<AuthProvider><SendEmailProbe /></AuthProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'send' }))
+    await waitFor(() => expect(screen.getByTestId('send-email-result').textContent).toBe('ok'))
+    expect(signInWithOtp).not.toHaveBeenCalled()
+  })
+})

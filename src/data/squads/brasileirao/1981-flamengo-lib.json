@@ -1,0 +1,291 @@
+{
+  "id": "1981-flamengo-lib",
+  "year": 1981,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Libertadores 1981",
+    "en": "Libertadores 1981",
+    "es": "Libertadores 1981"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeira Libertadores do Flamengo, com Zico no auge decidindo o jogo de desempate contra o Cobreloa em Montevidéu com dois gols, sob o comando de Paulo César Carpegiani.",
+    "en": "Flamengo's first Libertadores, with Zico at his peak deciding the play-off match against Cobreloa in Montevideo with two goals, under the command of Paulo César Carpegiani.",
+    "es": "Primera Libertadores del Flamengo, con Zico en su mejor momento decidiendo el partido de desempate contra el Cobreloa en Montevideo con dos goles, bajo el mando de Paulo César Carpegiani."
+  },
+  "players": [
+    {
+      "name": "Raul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Goleiro da campanha continental e do Mundial contra o Liverpool"
+      }
+    },
+    {
+      "name": "Cantarele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Elegância e técnica raras para um lateral"
+      }
+    },
+    {
+      "name": "Nei Dias",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Entrou no jogo de desempate da final"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mozer",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Jovem xerife que ainda brilharia no Benfica e no Olympique de Marseille"
+      }
+    },
+    {
+      "name": "Figueiredo",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Um dos maiores laterais da história do futebol brasileiro"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Equilíbrio silencioso do meio-campo campeão da América"
+      }
+    },
+    {
+      "name": "Adílio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Sócio de Zico na armação do time campeão de tudo"
+      }
+    },
+    {
+      "name": "Zico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 97,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Galinho de Quintino no auge: artilheiro da Libertadores com 11 gols e dois gols na decisão contra o Cobreloa"
+      }
+    },
+    {
+      "name": "Tita",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lico",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Ponta veloz do time campeão da América e do mundo"
+      }
+    },
+    {
+      "name": "Baroninho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Entrou no jogo de ida da final"
+      }
+    },
+    {
+      "name": "Nunes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "O Artilheiro das Decisões, dois gols no Mundial contra o Liverpool meses depois"
+      }
+    },
+    {
+      "name": "Anselmo",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luiz Alberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Goleiro experiente do banco rubro-negro"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rondinelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "O Deus da Raça, herói de 1978, já sem espaço entre os titulares"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Volante do grupo, seria titular no tri de 1983"
+      }
+    },
+    {
+      "name": "Lino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Peu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chiquinho Carioca",
+      "pos": [
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

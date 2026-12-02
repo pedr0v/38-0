@@ -1,0 +1,234 @@
+{
+  "id": "2012-montpellier",
+  "year": 2012,
+  "club": "Montpellier",
+  "shortName": "MHS",
+  "title": {
+    "pt": "Ligue 1 2012",
+    "en": "Ligue 1 2012",
+    "es": "Ligue 1 2012"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#f57f20",
+    "secondary": "#003a70"
+  },
+  "curiosity": {
+    "pt": "O Montpellier de René Girard conquistou o primeiro título nacional da sua história na última rodada, em 20 de maio de 2012, ao vencer o Auxerre por 2 a 1 fora de casa com dois gols de John Utaka, num jogo interrompido por violência na torcida. Terminou com 82 pontos, três à frente do Paris Saint-Germain. Olivier Giroud fez 21 gols e foi o artilheiro da Ligue 1, empatado com Nenê.",
+    "en": "René Girard's Montpellier won the first league title in the club's history on the final day, 20 May 2012, beating Auxerre 2-1 away with two goals from John Utaka in a match interrupted by crowd trouble. They finished on 82 points, three ahead of Paris Saint-Germain. Olivier Giroud scored 21 goals and was named Ligue 1's top scorer, level on goals with Nenê.",
+    "es": "El Montpellier de René Girard ganó el primer título de liga de su historia en la última fecha, el 20 de mayo de 2012, al vencer 2 a 1 de visitante al Auxerre con dos goles de John Utaka, en un partido interrumpido por incidentes en la tribuna. Terminó con 82 puntos, tres más que el Paris Saint-Germain. Olivier Giroud marcó 21 goles y fue el goleador de la Ligue 1, igualado con Nenê."
+  },
+  "players": [
+    {
+      "name": "Laurent Pionnier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Garry Bocaly",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mapou Yanga-Mbiwa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hilton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Henri Bedimo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joris Marveaux",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "John Utaka",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Younès Belhanda",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Geoffrey Dernis",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Estrada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Romain Pitau",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Tinhan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Geoffrey Jourdren",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Karim Aït-Fana",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Souleymane Camara",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rémy Cabella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Abdel El Kaoutari",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benjamin Stambouli",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jamel Saihi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cyril Jeunechamp",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

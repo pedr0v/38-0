@@ -1,0 +1,244 @@
+{
+  "id": "2020-marseille",
+  "year": 2020,
+  "club": "Marseille",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Vice da Ligue 1 2020",
+    "en": "Ligue 1 2020 runners-up",
+    "es": "Subcampeón de la Ligue 1 2020"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#2faee0",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "A temporada parou depois de 28 jogos: a Ligue 1 foi suspensa em 13 de março de 2020 por causa da pandemia de COVID-19 e cancelada em 28 de abril. O Olympique de Marseille de André Villas-Boas era o segundo, com 56 pontos e só quatro derrotas, 12 atrás do Paris Saint-Germain, e ficou com uma vaga na Champions League por essa classificação. Darío Benedetto foi o artilheiro do clube na liga, com 11 gols.",
+    "en": "The season stopped after 28 matches: Ligue 1 was suspended on 13 March 2020 because of the COVID-19 pandemic and cancelled on 28 April. André Villas-Boas's Marseille were second at the time, with 56 points and only four defeats, 12 behind Paris Saint-Germain, and were awarded a Champions League place on that ranking. Darío Benedetto was the club's top league scorer with 11 goals.",
+    "es": "La temporada se detuvo tras 28 partidos: la Ligue 1 fue suspendida el 13 de marzo de 2020 por la pandemia de COVID-19 y cancelada el 28 de abril. El Olympique de Marsella de André Villas-Boas era segundo, con 56 puntos y solo cuatro derrotas, 12 menos que el Paris Saint-Germain, y recibió un cupo en la Champions League por esa clasificación. Darío Benedetto fue el goleador del club en la liga, con 11 tantos."
+  },
+  "players": [
+    {
+      "name": "Hiroki Sakai",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Álvaro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Boubacar Kamara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nemanja Radonjić",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Morgan Sanson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Benedetto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dimitri Payet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Strootman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Duje Ćaleta-Car",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yohann Pelé",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bouna Sarr",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordan Amavi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Valentin Rongier",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Saîf-Eddine Khaoui",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Florian Thauvin",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maxime Lopez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Valère Germain",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Florian Chabrolle",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Perrin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marley Aké",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Isaac Lihadji",
+      "pos": [
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

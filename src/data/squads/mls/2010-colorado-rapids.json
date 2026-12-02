@@ -1,0 +1,245 @@
+{
+  "id": "2010-colorado-rapids",
+  "year": 2010,
+  "club": "Colorado Rapids",
+  "shortName": "COL",
+  "title": {
+    "pt": "MLS 2010",
+    "en": "MLS 2010",
+    "es": "MLS 2010"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#960a2c",
+    "secondary": "#9cc2ea"
+  },
+  "curiosity": {
+    "pt": "Quinto do Oeste com 46 pontos e encaixado na chave do Leste, o Colorado Rapids de Gary Smith eliminou o Columbus Crew nos pênaltis, bateu o San Jose Earthquakes por 1 a 0 e ganhou sua primeira MLS Cup em Toronto, no BMO Field. O FC Dallas saiu na frente, Conor Casey, o MVP, empatou aos 57 minutos e o 2 a 1 veio na prorrogação, num chute de Kandji desviado por George John contra o próprio gol. Casey e Omar Cummings somaram 27 gols na liga.",
+    "en": "Fifth in the West with 46 points and seeded into the Eastern bracket, Gary Smith's Colorado Rapids knocked out the Columbus Crew on penalties, beat the San Jose Earthquakes 1-0 and won their first MLS Cup at BMO Field in Toronto. FC Dallas scored first, MVP Conor Casey equalised in the 57th minute and the 2-1 winner came in extra time, when George John deflected a Kandji shot into his own net. Casey and Omar Cummings combined for 27 league goals.",
+    "es": "Quinto del Oeste con 46 puntos y ubicado en la llave del Este, el Colorado Rapids de Gary Smith eliminó al Columbus Crew por penales, venció 1 a 0 al San Jose Earthquakes y ganó su primera MLS Cup en Toronto, en el BMO Field. FC Dallas se adelantó, Conor Casey, el MVP, empató a los 57 minutos y el 2 a 1 llegó en tiempo extra, con un remate de Kandji que George John desvió contra su arco. Casey y Omar Cummings sumaron 27 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Danny Earls",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Drew Moor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jeff Larentowicz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anthony Wallace",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Conor Casey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Macoumba Kandji",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Mullan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Quincy Amarikwa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Omar Cummings",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wells Thompson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ross LaBauex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ian Joyce",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matt Pickens",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andre Akpan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jamie Smith",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julien Baudet",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marvell Wynne",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Mastroeni",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kosuke Kimura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Scott Palguta",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mehdi Ballouchy",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "id": "1993-vitoria-vice",
+  "year": 1993,
+  "club": "Vitória",
+  "shortName": "VIT",
+  "title": {
+    "pt": "Vice do Brasileirão 1993",
+    "en": "Brasileirão 1993 runners-up",
+    "es": "Subcampeón del Brasileirão 1993"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O time jovem de Fito Neves eliminou Santos, Corinthians e Flamengo e revelou Dida, Vampeta, Rodrigo e Alex Alves, mas perdeu as duas finais para o esquadrão Parmalat do Palmeiras.",
+    "en": "Fito Neves's young team eliminated Santos, Corinthians and Flamengo and revealed Dida, Vampeta, Rodrigo and Alex Alves, but lost both finals to the Parmalat squad of Palmeiras.",
+    "es": "El equipo joven de Fito Neves eliminó a Santos, Corinthians y Flamengo y reveló a Dida, Vampeta, Rodrigo y Alex Alves, pero perdió las dos finales ante el escuadrón Parmalat del Palmeiras."
+  },
+  "players": [
+    {
+      "name": "Dida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "aos 19 anos, campeão mundial sub-20, já era o dono do gol rumo à Seleção e ao Milan"
+      }
+    },
+    {
+      "name": "Borges",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano que perdeu a vaga para o jovem Dida"
+      }
+    },
+    {
+      "name": "Rodrigo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral revelado na campanha do vice de 93"
+      }
+    },
+    {
+      "name": "Vampeta",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "garoto da Toca do Leão que seria penta em 2002"
+      }
+    },
+    {
+      "name": "João Marcelo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "campeão pelo Bahia em 88, líder da zaga rubro-negra em 93"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "parceiro de João Marcelo nas finais contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Édson Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reposição da defesa na campanha histórica"
+      }
+    },
+    {
+      "name": "Renato Martins",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral-esquerdo titular nas duas finais de 93"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva em 93, ganharia destaque no Leão a partir de 94"
+      }
+    },
+    {
+      "name": "Gil Sergipano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante campeão pelo Bahia em 88 guardando o meio do rival"
+      }
+    },
+    {
+      "name": "Roberto Cavalo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "raça e marcação nas finais contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Dourado",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "revezava com Roberto Cavalo no meio-campo"
+      }
+    },
+    {
+      "name": "Paulo Isidoro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "aos 40 anos, o veterano da Copa de 82 comandou o vice na sua despedida de luxo"
+      }
+    },
+    {
+      "name": "Giuliano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia do grupo de apoio da campanha de 93"
+      }
+    },
+    {
+      "name": "Betinho",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "opção ofensiva do banco rubro-negro"
+      }
+    },
+    {
+      "name": "Pichetti",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "vice em 92 com o Botafogo, repetiu a dose em 93 na Toca do Leão"
+      }
+    },
+    {
+      "name": "Alex Alves",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "artilheiro revelação da campanha; faria a Alemanha pagar caro por ele"
+      }
+    },
+    {
+      "name": "Claudinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante titular nas duas finais contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Dão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante de reposição do elenco vice-campeão"
+      }
+    }
+  ]
+}

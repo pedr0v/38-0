@@ -1,0 +1,274 @@
+{
+  "id": "2026-napoli",
+  "year": 2026,
+  "club": "Napoli",
+  "shortName": "NAP",
+  "title": {
+    "pt": "Vice da Serie A 2026",
+    "en": "Serie A 2026 runners-up",
+    "es": "Subcampeón de la Serie A 2026"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#12a0d7",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Atual campeão e comandado por Antonio Conte, o Napoli terminou em segundo lugar com 76 pontos, 11 atrás da Inter, mesmo tendo vencido a futura campeã por 3 a 1 em casa em outubro de 2025. A taça da temporada veio em dezembro: a Supercopa da Itália, com 2 a 0 sobre o Bologna na final e dois gols de David Neres. Rasmus Højlund foi o artilheiro do time com 12 gols no campeonato.",
+    "en": "The defending champions, coached by Antonio Conte, finished second on 76 points, 11 behind Inter, even though they beat the eventual champions 3-1 at home in October 2025. Their trophy came in December: the Supercoppa Italiana, won 2-0 against Bologna in the final with two goals from David Neres. Rasmus Højlund was the team's top scorer with 12 league goals.",
+    "es": "Defensor del título y dirigido por Antonio Conte, el Napoli terminó segundo con 76 puntos, 11 menos que el Inter, pese a haberle ganado 3 a 1 en casa al futuro campeón en octubre de 2025. El trofeo de la temporada llegó en diciembre: la Supercopa de Italia, con un 2 a 0 sobre el Bologna en la final y dos goles de David Neres. Rasmus Højlund fue el goleador del equipo con 12 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Alex Meret",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Gutiérrez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alessandro Buongiorno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Jesus",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Billy Gilmour",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Neres",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Scott McTominay",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Amir Rrahmani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nikita Contini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathías Olivera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rasmus Højlund",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eljif Elmas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matteo Politano",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni Di Lorenzo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Antonio Vergara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alisson Santos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pasquale Mazzocchi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sam Beukema",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vanja Milinković-Savić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Spinazzola",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stanislav Lobotka",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André-Frank Zambo Anguissa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

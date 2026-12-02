@@ -1,0 +1,254 @@
+{
+  "id": "2019-paris-saint-germain",
+  "year": 2019,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Ligue 1 2019",
+    "en": "Ligue 1 2019",
+    "es": "Ligue 1 2019"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "O Paris Saint-Germain de Thomas Tuchel marcou 105 gols na liga e foi campeão com 91 pontos, 16 à frente do Lille, com o título confirmado em 21 de abril de 2019, quando o Lille empatou por 0 a 0 em Toulouse. Kylian Mbappé foi o artilheiro do campeonato com 33 gols, e a maior vitória foi um 9 a 0 no Guingamp. O Rennes ganhou a final da Copa da França nos pênaltis e o Manchester United eliminou o PSG nas oitavas da Champions League.",
+    "en": "Thomas Tuchel's Paris Saint-Germain scored 105 league goals and took the title with 91 points, 16 clear of Lille, confirming it on 21 April 2019 when Lille drew 0-0 at Toulouse. Kylian Mbappé was the league's top scorer with 33 goals, and the biggest win was a 9-0 against Guingamp. In the cups, Rennes won the Coupe de France final on penalties and Manchester United knocked PSG out in the Champions League round of 16.",
+    "es": "El Paris Saint-Germain de Thomas Tuchel marcó 105 goles en la liga y fue campeón con 91 puntos, 16 más que el Lille, con el título confirmado el 21 de abril de 2019, cuando el Lille empató 0 a 0 en Toulouse. Kylian Mbappé fue el goleador del campeonato con 33 tantos, y la mayor victoria fue un 9 a 0 al Guingamp. El Rennes ganó la final de la Copa de Francia por penales y el Manchester United eliminó al equipo en octavos de la Champions League."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Presnel Kimpembe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thilo Kehrer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Verratti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Neymar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Meunier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dani Alves",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Bernat",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alphonse Areola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eric Maxim Choupo-Moting",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Layvin Kurzawa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julian Draxler",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christopher Nkunku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adrien Rabiot",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Moussa Diaby",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Colin Dagba",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stanley N'Soki",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

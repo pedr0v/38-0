@@ -1,0 +1,397 @@
+{
+  "id": "2006-man-united",
+  "year": 2006,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Vice da Premier League 2006",
+    "en": "Premier League 2006 runners-up",
+    "es": "Subcampeón de la Premier League 2006"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFE500"
+  },
+  "curiosity": {
+    "pt": "O United terminou em segundo atrás do Chelsea em 2006, mas este time em reconstrução, com um jovem Cristiano Ronaldo, foi a base da equipe que dominaria as três temporadas seguintes.",
+    "en": "United finished second to Chelsea in 2006 but this rebuilding side, with a teenage Cristiano Ronaldo, was the foundation of the team that would dominate the next three seasons.",
+    "es": "El United terminó segundo por detrás del Chelsea en 2006, pero este equipo en reconstrucción, con un joven Cristiano Ronaldo, fue la base del equipo que dominaría las tres temporadas siguientes."
+  },
+  "players": [
+    {
+      "name": "Edwin van der Sar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Dutch goalkeeper who brought calm authority after years of instability in goal"
+      }
+    },
+    {
+      "name": "Tim Howard",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "American back-up goalkeeper covering during the campaign"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "club captain and England right-back, the loyal heartbeat of the dressing room"
+      }
+    },
+    {
+      "name": "Rio Ferdinand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ball-playing England centre-back at the core of United's renewal"
+      }
+    },
+    {
+      "name": "Nemanja Vidic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uncompromising Serbian signed in January to add steel at the back"
+      }
+    },
+    {
+      "name": "Wes Brown",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Mikael Silvestre",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced France defender comfortable at centre-back or full-back"
+      }
+    },
+    {
+      "name": "Gabriel Heinze",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "combative Argentine left-back adored for his ferocious commitment"
+      }
+    },
+    {
+      "name": "Patrice Evra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "January signing from Monaco settling in as the long-term left-back"
+      }
+    },
+    {
+      "name": "John O'Shea",
+      "pos": [
+        "LD",
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish utility man able to fill almost any role when called upon"
+      }
+    },
+    {
+      "name": "Roy Keane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "iconic Irish captain whose final months at the club closed an era"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England maestro whose passing range dictated United's play"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh legend still gliding down the left after a decade of trophies"
+      }
+    },
+    {
+      "name": "Darren Fletcher",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless Scotland midfielder growing into a dependable squad man"
+      }
+    },
+    {
+      "name": "Alan Smith",
+      "pos": [
+        "VOL",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "wholehearted England forward reinvented as a holding midfielder"
+      }
+    },
+    {
+      "name": "Park Ji-sung",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless South Korea winger signed in the summer for his relentless running"
+      }
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dazzling young Portuguese winger whose trickery hinted at the superstar to come"
+      }
+    },
+    {
+      "name": "Wayne Rooney",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England prodigy whose power and flair made him the team's focal point"
+      }
+    },
+    {
+      "name": "Ruud van Nistelrooy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "ruthless Dutch goal machine in his final, prolific season at the club"
+      }
+    },
+    {
+      "name": "Louis Saha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "pacey France striker offering a different threat off the bench"
+      }
+    },
+    {
+      "name": "Ole Gunnar Solskjaer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "beloved Norwegian super-sub returning from injury late in the season"
+      }
+    },
+    {
+      "name": "Kieran Richardson",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English midfielder featuring in rotation before moving on"
+      }
+    },
+    {
+      "name": "Ryan Shawcross",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy centre-back on the fringes before building a career elsewhere"
+      }
+    },
+    {
+      "name": "Giuseppe Rossi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gifted Italian-American striker emerging from the youth ranks"
+      }
+    }
+  ]
+}

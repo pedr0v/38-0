@@ -1,0 +1,368 @@
+{
+  "id": "1997-man-united",
+  "year": 1997,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 1997",
+    "en": "Premier League 1997",
+    "es": "Premier League 1997"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O time de Alex Ferguson reconquistou o título com a emergente Class of '92 amadurecendo ao lado de Eric Cantona, que se aposentou como campeão ao final da temporada.",
+    "en": "Alex Ferguson's side reclaimed the title with the emerging Class of '92 maturing alongside Eric Cantona, who retired as champion at the season's end.",
+    "es": "El equipo de Alex Ferguson reconquistó el título con la emergente Class of '92 madurando junto a Eric Cantona, que se retiró como campeón al final de la temporada."
+  },
+  "players": [
+    {
+      "name": "Peter Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Towering Danish goalkeeper widely regarded as the finest of his era"
+      }
+    },
+    {
+      "name": "Raimond van der Gouw",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable Dutch deputy keeper offering experienced cover"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Combative homegrown right-back and a Class of '92 cornerstone"
+      }
+    },
+    {
+      "name": "Denis Irwin",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ultra-consistent Irish full-back and a Ferguson favourite"
+      }
+    },
+    {
+      "name": "Gary Pallister",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Commanding centre-half who marshalled the title-winning defence"
+      }
+    },
+    {
+      "name": "Ronny Johnsen",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Norwegian defender comfortable in the back line or midfield"
+      }
+    },
+    {
+      "name": "David May",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable centre-back providing valuable defensive depth"
+      }
+    },
+    {
+      "name": "Phil Neville",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile younger Neville able to cover both flanks"
+      }
+    },
+    {
+      "name": "Roy Keane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Relentless Irish driving force in the centre of midfield"
+      }
+    },
+    {
+      "name": "Nicky Butt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tough-tackling academy graduate anchoring the midfield"
+      }
+    },
+    {
+      "name": "David Beckham",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Right-sided wizard whose crossing and free-kicks were already world-class"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial Welsh winger who terrorised defences down the left"
+      }
+    },
+    {
+      "name": "Karel Poborsky",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech winger famed for his pace and trickery out wide"
+      }
+    },
+    {
+      "name": "Jordi Cruyff",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile attacker and son of the great Johan Cruyff"
+      }
+    },
+    {
+      "name": "Eric Cantona",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Enigmatic French captain and talisman who retired as champion"
+      }
+    },
+    {
+      "name": "Andy Cole",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sharp, prolific finisher leading the line at Old Trafford"
+      }
+    },
+    {
+      "name": "Ole Gunnar Solskjaer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Baby-Faced Assassin who fired 18 league goals in his debut season"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ginger genius with a sublime range of passing and an eye for goal"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Scottish forward offering reliable squad depth"
+      }
+    },
+    {
+      "name": "Teddy Sheringham",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Intelligent England striker who would soon arrive to lead the line"
+      }
+    },
+    {
+      "name": "Michael Clegg",
+      "pos": [
+        "LD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy right-back on the fringes of the title squad"
+      }
+    },
+    {
+      "name": "John Curtis",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young defender providing back-line cover"
+      }
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "id": "2005-corinthians",
+  "year": 2005,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Brasileirão 2005",
+    "en": "Brasileirão 2005",
+    "es": "Brasileirão 2005"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No ano do escândalo da arbitragem, com 11 jogos anulados e remarcados, o time da era MSI conquistou o tetra puxado pelos 20 gols de Tevez, eleito o craque do campeonato.",
+    "en": "In the year of the refereeing scandal, with 11 matches annulled and rescheduled, the MSI-era side won its fourth title led by Tevez's 20 goals, voted player of the tournament.",
+    "es": "En el año del escándalo del arbitraje, con 11 partidos anulados y reprogramados, el equipo de la era MSI conquistó el tetra impulsado por los 20 goles de Tevez, elegido el crack del campeonato."
+  },
+  "players": [
+    {
+      "name": "Fábio Costa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Bola de Prata de 2005, defesas decisivas na reta final do tetra"
+      }
+    },
+    {
+      "name": "Marcelo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva imediato no elenco tetracampeão"
+      }
+    },
+    {
+      "name": "Coelho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cria da base, titular da lateral direita na rodada do título"
+      }
+    },
+    {
+      "name": "Eduardo Ratinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem ala da base no elenco do tetra"
+      }
+    },
+    {
+      "name": "Betão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro formado no Parque São Jorge, pilar da defesa campeã"
+      }
+    },
+    {
+      "name": "Sebastián Domínguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Argentino trazido pela MSI para reforçar a zaga do tetra"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Em campo na rodada que confirmou o tetracampeonato"
+      }
+    },
+    {
+      "name": "Gustavo Nery",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Chegou no meio do ano e entrou na seleção do campeonato pela CBF"
+      }
+    },
+    {
+      "name": "Fininho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cobertura da lateral esquerda no elenco do tetra"
+      }
+    },
+    {
+      "name": "Mascherano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Contratação estelar da MSI, futuro gigante de Liverpool e Barcelona"
+      }
+    },
+    {
+      "name": "Marcelo Mattos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Prata de 2005, motor de marcação do tetra"
+      }
+    },
+    {
+      "name": "Bruno Octávio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante que jogou a rodada decisiva do título"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Peça de rodízio no meio-campo tetracampeão"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Campeão da Champions pelo Porto, chegou no meio do ano e decidiu jogos do tetra"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Craque do primeiro turno, entrou na seleção do campeonato pela CBF"
+      }
+    },
+    {
+      "name": "Rosinei",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Intensidade pelos lados na campanha do tetra"
+      }
+    },
+    {
+      "name": "Tevez",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Apache, 20 gols e a alma do tetra; considerado o melhor estrangeiro da história do Brasileirão"
+      }
+    },
+    {
+      "name": "Nilmar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Parceiro de Tevez na reta final, gols decisivos no tetra"
+      }
+    },
+    {
+      "name": "Jô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Menino da base artilheiro no início do ano, vendido ao CSKA"
+      }
+    },
+    {
+      "name": "Marcus Vinícius",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro de reposição no elenco da era MSI"
+      }
+    },
+    {
+      "name": "Hugo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva de luxo do meio-campo do tetra"
+      }
+    },
+    {
+      "name": "Dinelson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem que saiu do banco para decidir jogos da campanha"
+      }
+    },
+    {
+      "name": "Ji-Paraná",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Garoto da base no grupo tetracampeão"
+      }
+    },
+    {
+      "name": "Bobô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cria do Terrão com gols importantes antes de brilhar na Turquia"
+      }
+    }
+  ]
+}

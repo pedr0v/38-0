@@ -1,0 +1,204 @@
+{
+  "id": "copaamerica-1922-paraguay",
+  "year": 1922,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1922",
+    "en": "1922 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1922"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1922.",
+    "en": "This team finished second in the 1922 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1922."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Isidoro Benítez Casco",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luciano Capdevila",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roque Centurión Miranda",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Modesto Denis",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Elizeche",
+      "no": null,
+      "club": "Atlántida",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Erico",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Fleitas Solich",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Fretes",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramón González",
+      "no": null,
+      "club": null,
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ildefonso López",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Mena Porta",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Venancio Paredes",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Ramírez",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerardo Rivas",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Schaerer",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

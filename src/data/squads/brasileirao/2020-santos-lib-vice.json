@@ -1,0 +1,367 @@
+{
+  "id": "2020-santos-lib-vice",
+  "year": 2020,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice da Libertadores 2020",
+    "en": "Libertadores 2020 runners-up",
+    "es": "Subcampeón de la Libertadores 2020"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com Cuca no banco, o Santos passou invicto pela fase de grupos, eliminou a LDU pelo gol fora de casa, goleou o Grêmio por 4 a 1 e fez 3 a 0 no Boca Juniors na semifinal. A final contra o Palmeiras, adiada pela pandemia para 30 de janeiro de 2021, teve público limitado a 5 mil pessoas no Maracanã. Cuca foi expulso aos 51 do segundo tempo e, três minutos depois, Breno Lopes decidiu de cabeça: 1 a 0.",
+    "en": "Under Cuca, Santos went through the group stage unbeaten, edged LDU Quito on away goals, thrashed Grêmio 4-1 and beat Boca Juniors 3-0 in the semi-final. The final against Palmeiras, pushed back by the pandemic to 30 January 2021, was played before a crowd limited to 5,000 at the Maracanã. Cuca was sent off in the sixth minute of stoppage time and, three minutes later, Breno Lopes headed the only goal.",
+    "es": "Con Cuca en el banco, Santos pasó invicto la fase de grupos, eliminó a Liga de Quito por el gol de visitante, goleó 4 a 1 a Grêmio y le ganó 3 a 0 a Boca Juniors en la semifinal. La final contra Palmeiras, aplazada por la pandemia al 30 de enero de 2021, se jugó con público limitado a 5 mil personas en el Maracaná. Cuca fue expulsado a los 51 del segundo tiempo y, tres minutos después, Breno Lopes definió de cabeza: 1 a 0."
+  },
+  "players": [
+    {
+      "name": "John",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Escolhido como titular para a final no Maracanã"
+      }
+    },
+    {
+      "name": "João Paulo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Estreou na Libertadores em setembro de 2020, no 0 a 0 com o Olimpia"
+      }
+    },
+    {
+      "name": "Vladimir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Madson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou nos acréscimos da final contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Lucas Veríssimo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Eleito para a seleção do torneio, jogou a final já vendido ao Benfica"
+      }
+    },
+    {
+      "name": "Luan Peres",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Teve o empréstimo estendido até o fim da Libertadores para disputar a reta final"
+      }
+    },
+    {
+      "name": "Luiz Felipe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Laércio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 4 a 1 sobre o Grêmio, na volta das quartas de final"
+      }
+    },
+    {
+      "name": "Wellington Tim",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Estreou na Libertadores na própria final, no lugar de Felipe Jonatan"
+      }
+    },
+    {
+      "name": "Felipe Jonatan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alison",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão do Santos na final do Maracanã"
+      }
+    },
+    {
+      "name": "Sandry",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Diego Pituca",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Abriu o placar no 3 a 0 sobre o Boca e seguiu para o Kashima Antlers depois da final"
+      }
+    },
+    {
+      "name": "Guilherme Nunes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vinícius Balieiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jean Mota",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Eleito o melhor jogador da Libertadores de 2020"
+      }
+    },
+    {
+      "name": "Soteldo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Na seleção do torneio, marcou contra LDU e Boca Juniors no mata-mata"
+      }
+    },
+    {
+      "name": "Lucas Braga",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o terceiro gol do 3 a 0 sobre o Boca Juniors na semifinal"
+      }
+    },
+    {
+      "name": "Arthur Gomes",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Kaio Jorge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez 5 gols no torneio, três deles nas quartas de final contra o Grêmio"
+      }
+    },
+    {
+      "name": "Bruno Marques",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou nos acréscimos da final, no lugar de Pará"
+      }
+    }
+  ]
+}

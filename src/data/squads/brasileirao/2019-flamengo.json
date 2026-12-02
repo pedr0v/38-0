@@ -1,0 +1,402 @@
+{
+  "id": "2019-flamengo",
+  "year": 2019,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Brasileirão 2019",
+    "en": "Brasileirão 2019",
+    "es": "Brasileirão 2019"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O time de Jorge Jesus fez a campanha mais dominante da era dos pontos corridos até então, com 90 pontos, e venceu Brasileirão e Libertadores no mesmo fim de semana.",
+    "en": "Jorge Jesus's side put together the most dominant campaign of the round-robin era up to that point, with 90 points, and won the Brasileirão and the Libertadores on the same weekend.",
+    "es": "El equipo de Jorge Jesus hizo la campaña más dominante de la era de los puntos corridos hasta entonces, con 90 puntos, y ganó el Brasileirão y la Libertadores el mismo fin de semana."
+  },
+  "players": [
+    {
+      "name": "Diego Alves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pegador de pênaltis e segurança do time de Jorge Jesus"
+      }
+    },
+    {
+      "name": "César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato na campanha histórica"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veio do Bayern e elevou o padrão da lateral direita"
+      }
+    },
+    {
+      "name": "Rodinei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e entrega no rodízio da direita"
+      }
+    },
+    {
+      "name": "Rodrigo Caio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro técnico, a melhor temporada da carreira"
+      }
+    },
+    {
+      "name": "Pablo Marí",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "espanhol que saiu do anonimato para a história rubro-negra"
+      }
+    },
+    {
+      "name": "Léo Duarte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou o ano como titular antes de ir ao Milan"
+      }
+    },
+    {
+      "name": "Matheus Thuler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do ninho no elenco do ano mágico"
+      }
+    },
+    {
+      "name": "Filipe Luís",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "chegou do Atlético de Madrid e deu aula de posicionamento"
+      }
+    },
+    {
+      "name": "Renê",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral aplicado que segurou a posição quando chamado"
+      }
+    },
+    {
+      "name": "Gerson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Coringa, motor do meio-campo de Jorge Jesus"
+      }
+    },
+    {
+      "name": "Willian Arão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante cerebral do time histórico"
+      }
+    },
+    {
+      "name": "Gustavo Cuéllar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "colombiano que começou o ano antes de sair para a Arábia"
+      }
+    },
+    {
+      "name": "Arrascaeta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "uruguaio genial, melhor meia do futebol brasileiro da era"
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "drible curto e elegância no time dos sonhos"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão experiente, liderança do vestiário campeão"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "imparável em 2019, dono dos clássicos e da velocidade"
+      }
+    },
+    {
+      "name": "Vitinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "12º jogador do esquadrão de Jorge Jesus"
+      }
+    },
+    {
+      "name": "Berrío",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocista colombiano do elenco campeão de tudo"
+      }
+    },
+    {
+      "name": "Gabigol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "artilheiro do Brasileirão com 25 gols no ano mágico"
+      }
+    },
+    {
+      "name": "Reinier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia do Ninho com gols importantes antes do Real Madrid"
+      }
+    },
+    {
+      "name": "Rhodolfo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro experiente do elenco do bi da América"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de confiança no banco do ano mágico"
+      }
+    },
+    {
+      "name": "Piris da Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante paraguaio do elenco campeão de tudo"
+      }
+    },
+    {
+      "name": "Lincoln",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem centroavante do Ninho no elenco de 2019"
+      }
+    }
+  ]
+}

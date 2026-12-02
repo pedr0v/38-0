@@ -1,0 +1,424 @@
+{
+  "id": "2026-argentina",
+  "year": 2026,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Argentina de Scaloni venceu os três jogos do Grupo J, e Messi passou os 16 gols de Miroslav Klose em Copas, um recorde que terminou o torneio com Kylian Mbappé. Passou por Cabo Verde e Suíça na prorrogação, virou um 0 a 2 contra o Egito e eliminou a Inglaterra por 2 a 1 na semifinal. Foi vice-campeã: perdeu a final por 1 a 0 para a Espanha, gol de Ferran Torres na prorrogação, e Messi levou a Bola de Prata.",
+    "en": "Scaloni's Argentina won all three Group J games, and Messi went past Miroslav Klose's 16 World Cup goals, a record that Kylian Mbappé held by the end of the tournament. They beat Cape Verde and Switzerland in extra time, came back from 2-0 down against Egypt and edged England 2-1 in the semi-finals. They finished as runners-up, losing the final 1-0 to Spain to a Ferran Torres goal in extra time, with Messi taking the Silver Ball.",
+    "es": "La Argentina de Scaloni ganó sus tres partidos del Grupo J, y Messi superó los 16 goles de Miroslav Klose en Mundiales, un récord que al final del torneo quedó en manos de Kylian Mbappé. Eliminó a Cabo Verde y a Suiza en el alargue, remontó un 0 a 2 ante Egipto y venció 2 a 1 a Inglaterra en semifinales. Fue subcampeona: perdió la final 1 a 0 con España, gol de Ferran Torres en la prórroga, y Messi ganó el Balón de Plata."
+  },
+  "players": [
+    {
+      "name": "Emiliano Martínez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "herói nos pênaltis do título de 2022, vencedor do Prêmio Yashin",
+          "en": "penalty-shootout hero of the 2022 title, winner of the Yashin Trophy",
+          "es": "héroe en los penales del título de 2022, ganador del Premio Yashin"
+        }
+      }
+    },
+    {
+      "name": "Gerónimo Rulli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva experiente no futebol europeu",
+          "en": "experienced backup goalkeeper in European football",
+          "es": "portero suplente con experiencia en el fútbol europeo"
+        }
+      }
+    },
+    {
+      "name": "Juan Musso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "terceiro goleiro, com experiência no Atlético de Madrid",
+          "en": "third-choice goalkeeper, with experience at Atlético Madrid",
+          "es": "tercer portero, con experiencia en el Atlético de Madrid"
+        }
+      }
+    },
+    {
+      "name": "Nahuel Molina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito titular campeão do mundo em 2022",
+          "en": "starting right-back and 2022 world champion",
+          "es": "lateral derecho titular campeón del mundo en 2022"
+        }
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito que marcou o pênalti decisivo do título de 2022, hoje no River Plate",
+          "en": "right-back who scored the decisive penalty of the 2022 title, now at River Plate",
+          "es": "lateral derecho que marcó el penal decisivo del título de 2022, hoy en River Plate"
+        }
+      }
+    },
+    {
+      "name": "Cristian Romero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro líder da defesa campeã, vencedor da Champions com o Tottenham",
+          "en": "centre-back leader of the champion defence, Champions League winner with Tottenham",
+          "es": "central líder de la defensa campeona, ganador de la Champions con el Tottenham"
+        }
+      }
+    },
+    {
+      "name": "Lisandro Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro canhoto agressivo, peça da conquista mundial",
+          "en": "aggressive left-footed centre-back, key part of the world title",
+          "es": "central zurdo agresivo, pieza de la conquista mundial"
+        }
+      }
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "capitão veterano da defesa, recordista de jogos pela seleção",
+          "en": "veteran captain of the defence, record holder for appearances with the national team",
+          "es": "capitán veterano de la defensa, recordista de partidos con la selección"
+        }
+      }
+    },
+    {
+      "name": "Leonardo Balerdi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro capitão do Olympique de Marseille, opção jovem para a defesa",
+          "en": "centre-back and captain of Olympique Marseille, a young option for the defence",
+          "es": "central y capitán del Olympique de Marsella, opción joven para la defensa"
+        }
+      }
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo titular do título de 2022",
+          "en": "starting left-back of the 2022 title",
+          "es": "lateral izquierdo titular del título de 2022"
+        }
+      }
+    },
+    {
+      "name": "Facundo Medina",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro versátil do Olympique de Marseille, também atua na lateral-esquerda",
+          "en": "versatile centre-back at Olympique Marseille who can also play left-back",
+          "es": "central versátil del Olympique de Marsella, también juega de lateral izquierdo"
+        }
+      }
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "motor do meio-campo e braço direito de Messi",
+          "en": "engine of the midfield and Messi's right-hand man",
+          "es": "motor del mediocampo y brazo derecho de Messi"
+        }
+      }
+    },
+    {
+      "name": "Enzo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "melhor jovem da Copa de 2022, cérebro do meio do Chelsea",
+          "en": "best young player of the 2022 World Cup, brains of Chelsea's midfield",
+          "es": "mejor jugador joven del Mundial de 2022, cerebro del mediocampo del Chelsea"
+        }
+      }
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista decisivo na conquista mundial, campeão da Champions pelo Liverpool",
+          "en": "decisive midfielder in the world title, Champions League winner with Liverpool",
+          "es": "mediocampista decisivo en la conquista mundial, campeón de la Champions con el Liverpool"
+        }
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante experiente campeão do mundo em 2022, hoje no Boca Juniors",
+          "en": "experienced defensive midfielder and 2022 world champion, now at Boca Juniors",
+          "es": "volante experimentado campeón del mundo en 2022, hoy en Boca Juniors"
+        }
+      }
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia criativo do Real Betis, opção de qualidade no meio-campo",
+          "en": "creative midfielder at Real Betis, a quality midfield option",
+          "es": "mediapunta creativo del Real Betis, opción de calidad en el mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante campeão mundial em 2022 e da Bundesliga pelo Bayer Leverkusen",
+          "en": "defensive midfielder, 2022 world champion and Bundesliga winner with Bayer Leverkusen",
+          "es": "volante campeón del mundo en 2022 y de la Bundesliga con el Bayer Leverkusen"
+        }
+      }
+    },
+    {
+      "name": "Valentín Barco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-esquerdo jovem do Strasbourg, opção de futuro para a posição",
+          "en": "young left-back at Strasbourg, a future option for the position",
+          "es": "lateral izquierdo joven del Estrasburgo, opción de futuro para la posición"
+        }
+      }
+    },
+    {
+      "name": "Lionel Messi",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e maior ídolo, campeão mundial de 2022 e oito vezes Bola de Ouro",
+          "en": "captain and greatest idol, 2022 world champion and eight-time Ballon d'Or winner",
+          "es": "capitán y máximo ídolo, campeón mundial de 2022 y ocho veces Balón de Oro"
+        }
+      }
+    },
+    {
+      "name": "Nico Paz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia jovem revelação do Como, grande promessa do meio-campo argentino",
+          "en": "young breakout attacking midfielder at Como, a big promise of the Argentine midfield",
+          "es": "joven revelación del Como, gran promesa del mediocampo argentino"
+        }
+      }
+    },
+    {
+      "name": "Nicolás González",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz e potente da Juventus, opção ofensiva pelos lados",
+          "en": "fast and powerful winger at Juventus, an attacking option out wide",
+          "es": "extremo veloz y potente de la Juventus, opción ofensiva por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Thiago Almada",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia-atacante criativo, campeão mundial em 2022 ainda muito jovem",
+          "en": "creative attacking midfielder, a 2022 world champion while still very young",
+          "es": "mediapunta creativo, campeón del mundo en 2022 siendo muy joven"
+        }
+      }
+    },
+    {
+      "name": "Giuliano Simeone",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta incansável do Atlético de Madrid, filho de Diego Simeone",
+          "en": "tireless winger at Atlético Madrid, son of Diego Simeone",
+          "es": "extremo incansable del Atlético de Madrid, hijo de Diego Simeone"
+        }
+      }
+    },
+    {
+      "name": "Julián Álvarez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante artilheiro campeão do mundo e da Champions",
+          "en": "prolific striker, world and Champions League champion",
+          "es": "delantero centro goleador campeón del mundo y de la Champions"
+        }
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "artilheiro da Inter, capitão alternativo e grande finalizador",
+          "en": "Inter's top scorer, alternate captain and great finisher",
+          "es": "goleador del Inter, capitán alterno y gran finalizador"
+        }
+      }
+    },
+    {
+      "name": "José Manuel López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante artilheiro do Palmeiras, opção de área no ataque",
+          "en": "prolific striker at Palmeiras, a box option in attack",
+          "es": "delantero centro goleador del Palmeiras, opción de área en el ataque"
+        }
+      }
+    }
+  ]
+}

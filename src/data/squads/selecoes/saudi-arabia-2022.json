@@ -1,0 +1,184 @@
+{
+  "id": "saudi-arabia-2022",
+  "year": 2022,
+  "club": "Saudi Arabia",
+  "shortName": "KSA",
+  "title": {
+    "pt": "Fase de Grupos 2022",
+    "en": "Group Stage 2022",
+    "es": "Fase de Grupos 2022"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#006C35",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em uma das maiores zebras da história das Copas, a Arábia Saudita virou e venceu a Argentina, futura campeã, por 2 a 1 na partida de estreia, uma vitória tão celebrada que o Rei decretou feriado nacional.",
+    "en": "In one of the greatest upsets in World Cup history, Saudi Arabia came from behind to beat eventual champions Argentina 2-1 in the opening match, a victory so celebrated that the King declared a national holiday.",
+    "es": "En una de las mayores sorpresas de la historia de los Mundiales, Arabia Saudita remontó y venció a Argentina, futura campeona, por 2 a 1 en el partido inaugural, una victoria tan celebrada que el Rey declaró feriado nacional."
+  },
+  "players": [
+    {
+      "name": "Salem Al-Dawsari",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Curled in the stunning winning goal against Argentina, the strike that shocked the football world."
+      }
+    },
+    {
+      "name": "Mohammed Al-Owais",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper whose brave goalmouth interventions helped hold off Argentina's relentless second-half pressure."
+      }
+    },
+    {
+      "name": "Saleh Al-Shehri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the equaliser that began the comeback against Argentina, slotting home after a clever turn."
+      }
+    },
+    {
+      "name": "Salman Al-Faraj",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and midfield organiser who led the team out for the historic upset before injury cut his game short."
+      }
+    },
+    {
+      "name": "Ali Al-Bulaihi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Fearless centre-back who got under the skin of Messi and Argentina's forwards all afternoon."
+      }
+    },
+    {
+      "name": "Hassan Al-Tambakti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Young central defender who held firm in the heroic high defensive line against Argentina."
+      }
+    },
+    {
+      "name": "Mohammed Al-Burayk",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking right-back who pushed forward in support during the famous victory."
+      }
+    },
+    {
+      "name": "Yasser Al-Shahrani",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Left-back who suffered a sickening facial injury in a late collision while defending the lead against Argentina."
+      }
+    },
+    {
+      "name": "Abdulelah Al-Malki",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Industrious midfielder who helped execute the daring offside trap that frustrated Argentina."
+      }
+    },
+    {
+      "name": "Mohamed Kanno",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Defensive midfielder who screened the back line through the famous opening upset."
+      }
+    },
+    {
+      "name": "Firas Al-Buraikan",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Mobile forward who ran the channels and stretched Argentina's defence in the shock win."
+      }
+    },
+    {
+      "name": "Sami Al-Najei",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Attacking midfielder who came off the bench to help see out the historic result against Argentina."
+      }
+    },
+    {
+      "name": "Nawaf Al-Abed",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced creative midfielder used as a substitute during the group campaign in Qatar."
+      }
+    },
+    {
+      "name": "Abdullah Al-Maiouf",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran reserve goalkeeper backing up Al-Owais throughout the tournament."
+      }
+    }
+  ]
+}

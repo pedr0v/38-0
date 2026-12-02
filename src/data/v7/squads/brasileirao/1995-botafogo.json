@@ -1,0 +1,389 @@
+{
+  "id": "1995-botafogo",
+  "year": 1995,
+  "club": "Botafogo",
+  "shortName": "BOT",
+  "title": {
+    "pt": "Brasileirão 1995",
+    "en": "Brasileirão 1995",
+    "es": "Brasileirão 1995"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O título contra o Santos encerrou um jejum de 27 anos sem conquista nacional, com Túlio Maravilha artilheiro isolado com 23 gols.",
+    "en": "The title against Santos ended a 27-year drought without a national trophy, with Túlio Maravilha the outright top scorer with 23 goals.",
+    "es": "El título contra el Santos puso fin a una sequía de 27 años sin conquista nacional, con Túlio Maravilha como goleador absoluto con 23 goles."
+  },
+  "players": [
+    {
+      "name": "Wágner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "melhor goleiro do Brasileirão 95 e um dos recordistas de jogos pelo clube"
+      }
+    },
+    {
+      "name": "Carlão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva imediato de Wágner na campanha de 95"
+      }
+    },
+    {
+      "name": "Wilson Goiano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "regularidade e bons cruzamentos na lateral campeã"
+      }
+    },
+    {
+      "name": "Wilson Mineiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva da lateral direita no título de 95"
+      }
+    },
+    {
+      "name": "Gonçalves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro de Seleção, dupla lendária com Gottardo"
+      }
+    },
+    {
+      "name": "Wilson Gottardo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "capitão e dono da área, gol decisivo na final do Maracanã"
+      }
+    },
+    {
+      "name": "Grotto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva da zaga campeã de 95"
+      }
+    },
+    {
+      "name": "André Silva",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral-esquerdo titular nas finais contra o Santos"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "entrou na final do Pacaembu e fechou a campanha do título"
+      }
+    },
+    {
+      "name": "Leandro Ávila",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante da seleção do campeonato em 95"
+      }
+    },
+    {
+      "name": "Jamir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "marcação de aço no meio-campo alvinegro"
+      }
+    },
+    {
+      "name": "Beto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cérebro do meio-campo campeão de 95"
+      }
+    },
+    {
+      "name": "Sérgio Manoel",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia de chegada e raça no time de Paulo Autuori"
+      }
+    },
+    {
+      "name": "Iranildo",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "canhoto habilidoso do elenco campeão"
+      }
+    },
+    {
+      "name": "Túlio",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Túlio Maravilha: 23 gols, Bola de Ouro e o gol do título de 95"
+      }
+    },
+    {
+      "name": "Donizete",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o Pantera: dupla de ataque devastadora com Túlio"
+      }
+    },
+    {
+      "name": "Dauri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante reserva da campanha de 95"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "terceiro goleiro do elenco campeão"
+      }
+    },
+    {
+      "name": "Luís Carlos Winck",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano bicampeão pelo Vasco, experiência no grupo de 95"
+      }
+    },
+    {
+      "name": "Gérson Gottardo",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "defensor canhoto do elenco alvinegro"
+      }
+    },
+    {
+      "name": "Eliomar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro de reposição da campanha de 95"
+      }
+    },
+    {
+      "name": "Cláudio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia do grupo comandado por Paulo Autuori"
+      }
+    },
+    {
+      "name": "Perivaldo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante que completava a rotação do meio-campo"
+      }
+    },
+    {
+      "name": "Narcízio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante do banco na campanha do título"
+      }
+    }
+  ]
+}

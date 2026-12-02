@@ -1,0 +1,254 @@
+{
+  "id": "2008-bayern-munich",
+  "year": 2008,
+  "club": "Bayern Munich",
+  "shortName": "BAY",
+  "title": {
+    "pt": "Bundesliga 2008",
+    "en": "Bundesliga 2008",
+    "es": "Bundesliga 2008"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dc052d",
+    "secondary": "#0066b2"
+  },
+  "curiosity": {
+    "pt": "Com um elenco reformulado, o Bayern de Ottmar Hitzfeld levou seu 21º título com um 0 a 0 em Wolfsburg, em 4 de maio de 2008, e terminou com 76 pontos, dez a mais que o Werder, sofrendo só 21 gols. Luca Toni foi o artilheiro da liga, com 24, e Franck Ribéry, o jogador do ano. O 2 a 1 sobre o Dortmund na prorrogação da final da Copa fechou a tríplice coroa nacional, na última temporada de Oliver Kahn.",
+    "en": "With an overhauled squad, Ottmar Hitzfeld's Bayern clinched their 21st title with a 0-0 draw at Wolfsburg on 4 May 2008 and finished on 76 points, ten ahead of Werder Bremen, conceding only 21 goals. Luca Toni was the league's top scorer with 24 and Franck Ribéry was Player of the Year. A 2-1 extra-time win over Dortmund in the DFB-Pokal final completed a domestic treble in Oliver Kahn's last season.",
+    "es": "Con un plantel renovado, el Bayern de Ottmar Hitzfeld ganó su 21.º título con un 0 a 0 en Wolfsburgo el 4 de mayo de 2008 y terminó con 76 puntos, diez más que el Werder Bremen, recibiendo solo 21 goles. Luca Toni fue el goleador de la liga con 24 y Franck Ribéry, el jugador del año. El 2 a 1 al Dortmund en la prórroga de la final de la Copa cerró el triplete nacional, en la última temporada de Oliver Kahn."
+  },
+  "players": [
+    {
+      "name": "Oliver Kahn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michael Rensing",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Willy Sagnol",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lúcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Van Buyten",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martín Demichelis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Philipp Lahm",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcell Jansen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Lell",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Breno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Franck Ribéry",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hamit Altıntop",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andreas Ottl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mark van Bommel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Sosa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bastian Schweinsteiger",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Toni Kroos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luca Toni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lukas Podolski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miroslav Klose",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jan Schlaudraff",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sandro Wagner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

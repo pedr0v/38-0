@@ -1,0 +1,4 @@
+.subscription-disclosure { margin-top: 18px; font-size: 13px; line-height: 1.5; }
+.subscription-disclosure p { margin: 8px 0; }
+.subscription-disclosure nav { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.subscription-disclosure a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }

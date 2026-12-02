@@ -1,0 +1,235 @@
+{
+  "id": "2003-san-jose-earthquakes",
+  "year": 2003,
+  "club": "San Jose Earthquakes",
+  "shortName": "SJE",
+  "title": {
+    "pt": "MLS 2003",
+    "en": "MLS 2003",
+    "es": "MLS 2003"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#0067b1",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Segundo título da MLS do San Jose Earthquakes em três anos. O time de Frank Yallop venceu a Conferência Oeste com 51 pontos e, contra o Los Angeles Galaxy, saiu de 4 a 0 atrás no placar agregado para vencer por 5 a 4 com gol de ouro de Rodrigo Faria. Landon Donovan, artilheiro do time com 12 gols, fez o gol de ouro contra o Kansas City Wizards e marcou duas vezes nos 4 a 2 sobre o Chicago Fire em Carson, final da qual foi o MVP.",
+    "en": "The San Jose Earthquakes' second MLS Cup in three years. Frank Yallop's team won the Western Conference with 51 points and, against the Los Angeles Galaxy, came back from 4-0 down on aggregate to win 5-4 with a Rodrigo Faria golden goal. Landon Donovan, the team's top scorer with 12 goals, hit the golden goal against the Kansas City Wizards and scored twice in the 4-2 win over the Chicago Fire in Carson, and was named the final's MVP.",
+    "es": "Segundo título de la MLS para el San Jose Earthquakes en tres años. El equipo de Frank Yallop ganó la Conferencia Oeste con 51 puntos y, ante el Los Angeles Galaxy, remontó un 4 a 0 en contra en el global para ganar 5 a 4 con gol de oro de Rodrigo Faria. Landon Donovan, goleador del equipo con 12 tantos, hizo el gol de oro ante el Kansas City Wizards y marcó dos veces en el 4 a 2 sobre el Chicago Fire en Carson, final de la que fue el MVP."
+  },
+  "players": [
+    {
+      "name": "Jon Conway",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eddie Robinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Roner",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ramiro Corrales",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ronnie Ekelund",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ian Russell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Richard Mulrooney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Mullan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manny Lagos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jeff Agoos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jamil Walker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dwayne De Rosario",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Roger Levesque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Craig Waibel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Todd Dunivant",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pat Onstad",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Troy Dayak",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Faria",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Ching",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arturo Alvarez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

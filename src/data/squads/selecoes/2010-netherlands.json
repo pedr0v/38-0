@@ -1,0 +1,284 @@
+{
+  "id": "2010-netherlands",
+  "year": 2010,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 2010",
+    "en": "2010 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 2010"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FF7F00",
+    "secondary": "#21468B"
+  },
+  "curiosity": {
+    "pt": "A Holanda venceu seus seis primeiros jogos, virou para eliminar o Brasil e levou a final à prorrogação, mas esbarrou em Iniesta e amargou o terceiro vice de sua história — em uma partida marcada pela voadora de De Jong e pelos 14 cartões de Howard Webb.",
+    "en": "The Netherlands won their first six matches, came from behind to knock out Brazil and took the final to extra time, but ran into Iniesta and suffered the third runners-up finish in their history — in a match defined by De Jong's flying kick and Howard Webb's 14 cards.",
+    "es": "Países Bajos ganó sus seis primeros partidos, remontó para eliminar a Brasil y llevó la final a la prórroga, pero se topó con Iniesta y sufrió el tercer subcampeonato de su historia — en un partido marcado por la patada voladora de De Jong y las 14 tarjetas de Howard Webb."
+  },
+  "players": [
+    {
+      "name": "Maarten Stekelenburg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "A dependable starter throughout the campaign, with a great save from a Kaká shot in the comeback win over Brazil."
+      }
+    },
+    {
+      "name": "Gregory van der Wiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting right full-back at 22 in the runners-up campaign."
+      }
+    },
+    {
+      "name": "John Heitinga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Sent off in extra time of the final, minutes before Iniesta's goal."
+      }
+    },
+    {
+      "name": "Joris Mathijsen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting centre-back throughout the campaign on the road to Soccer City."
+      }
+    },
+    {
+      "name": "Giovanni van Bronckhorst",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and scorer of the 40-metre screamer in the semifinal against Uruguay, in the final act of his career."
+      }
+    },
+    {
+      "name": "Mark van Bommel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The wall (and the fouls) of the Oranje midfield in the runners-up campaign."
+      }
+    },
+    {
+      "name": "Dirk Kuyt",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless workhorse on the wings: a starter in all seven matches, with a goal and assists in the campaign."
+      }
+    },
+    {
+      "name": "Nigel de Jong",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "The flying kick to Xabi Alonso's chest became the symbol of the most violent final in history."
+      }
+    },
+    {
+      "name": "Robin van Persie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting centre-forward in every match of the runners-up campaign; an Arsenal star at the time."
+      }
+    },
+    {
+      "name": "Wesley Sneijder",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Silver Ball of the tournament with five goals — two in the comeback over Brazil — in the year of the treble with Inter. Team of the Tournament."
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "German Footballer of the Year in 2010: scored the goal that booked their place in the semifinal and had the title at his feet, but Casillas saved it with the tip of his boot."
+      }
+    },
+    {
+      "name": "Khalid Boulahrouz",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Replaced the suspended Van der Wiel in the semifinal against Uruguay."
+      }
+    },
+    {
+      "name": "André Ooijer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A two-World-Cup veteran as backup in the Oranje defence."
+      }
+    },
+    {
+      "name": "Demy de Zeeuw",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the semifinal in place of the suspended De Jong; took a kick to the face against Uruguay."
+      }
+    },
+    {
+      "name": "Edson Braafheid",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup left full-back in the runners-up squad."
+      }
+    },
+    {
+      "name": "Michel Vorm",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Second-choice goalkeeper of the 2010 runners-up squad."
+      }
+    },
+    {
+      "name": "Eljero Elia",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pace off the bench in almost every match of the campaign."
+      }
+    },
+    {
+      "name": "Stijn Schaars",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "AZ defensive midfielder on the bench in the runners-up campaign."
+      }
+    },
+    {
+      "name": "Ryan Babel",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Liverpool forward as an attacking option off the bench."
+      }
+    },
+    {
+      "name": "Ibrahim Afellay",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "PSV gem used as a substitute during the campaign."
+      }
+    },
+    {
+      "name": "Klaas-Jan Huntelaar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": "A natural goalscorer as an alternative to Van Persie up front."
+      }
+    },
+    {
+      "name": "Sander Boschker",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Called up at 39 as the third-choice goalkeeper, a Dutch champion with Twente."
+      }
+    },
+    {
+      "name": "Rafael van der Vaart",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A luxury rotation option in midfield: a starter when Demy de Zeeuw and company needed a rest."
+      }
+    }
+  ]
+}

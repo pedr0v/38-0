@@ -1,0 +1,366 @@
+{
+  "id": "2020-chapecoense-b",
+  "year": 2020,
+  "club": "Chapecoense",
+  "shortName": "CHA",
+  "title": {
+    "pt": "Série B 2020",
+    "en": "Série B 2020",
+    "es": "Série B 2020"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#007A33",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com Umberto Louzer no comando, a Chape foi campeã da Série B pela primeira vez na história e selou o retorno à elite com um gol nos acréscimos da última rodada contra o Confiança.",
+    "en": "With Umberto Louzer in charge, Chape were champions of the Série B for the first time in their history and sealed their return to the top flight with a stoppage-time goal on the final matchday against Confiança.",
+    "es": "Con Umberto Louzer al mando, el Chape fue campeón de la Série B por primera vez en su historia y selló el regreso a la élite con un gol en el tiempo añadido de la última fecha ante el Confiança."
+  },
+  "players": [
+    {
+      "name": "João Ricardo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e seguro do acesso de 2020"
+      }
+    },
+    {
+      "name": "Tiepo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da meta verde na campanha do título"
+      }
+    },
+    {
+      "name": "Matheus Ribeiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular e apoiador do acesso"
+      }
+    },
+    {
+      "name": "Busanello",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de rodízio na lateral e na zaga"
+      }
+    },
+    {
+      "name": "Felipe Santana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiente zagueiro líder da defesa campeã"
+      }
+    },
+    {
+      "name": "Luiz Otávio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de força e marcação no título de 2020"
+      }
+    },
+    {
+      "name": "Bruno Pacheco",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do grupo do acesso"
+      }
+    },
+    {
+      "name": "Alan Ruschel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "símbolo de resiliência, lateral-esquerdo titular do título"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção pela esquerda no elenco campeão"
+      }
+    },
+    {
+      "name": "Willian Oliveira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de marcação da equipe campeã"
+      }
+    },
+    {
+      "name": "Anderson Leite",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de saída de bola no meio-campo do acesso"
+      }
+    },
+    {
+      "name": "Moisés Ribeiro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio na Série B de 2020"
+      }
+    },
+    {
+      "name": "Denner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "armador criativo do meio-campo verde"
+      }
+    },
+    {
+      "name": "Ravanelli",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva da campanha do título"
+      }
+    },
+    {
+      "name": "Mike",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz e desequilibrante pelo lado direito"
+      }
+    },
+    {
+      "name": "Aylon",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de beirada decisivo no acesso de 2020"
+      }
+    },
+    {
+      "name": "Kadowaki",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Anselmo Ramon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro e maior referência do ataque campeão da Série B"
+      }
+    },
+    {
+      "name": "Foguinho",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de rodízio na campanha do título"
+      }
+    },
+    {
+      "name": "Marcos Vinícius",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio no grupo do acesso"
+      }
+    },
+    {
+      "name": "Derlan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva revelado na base verde"
+      }
+    },
+    {
+      "name": "Rafael Bilu",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do elenco campeão de 2020"
+      }
+    }
+  ]
+}

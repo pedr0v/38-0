@@ -1,0 +1,274 @@
+{
+  "id": "yugoslavia-1990",
+  "year": 1990,
+  "club": "Yugoslavia",
+  "shortName": "YUG",
+  "title": {
+    "pt": "Quartas de final 1990",
+    "en": "Quarter-finalists 1990",
+    "es": "Cuartos de final 1990"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#003893",
+    "secondary": "#C8102E"
+  },
+  "curiosity": {
+    "pt": "A última grande seleção da Iugoslávia antes da dissolução: a geração de ouro de Osim venceu a Espanha na prorrogação e segurou a Argentina por 120 minutos com 10 homens, caindo apenas nos pênaltis nas quartas de final.",
+    "en": "The last great Yugoslavia side before the breakup: Osim's golden generation beat Spain in extra time and held Argentina for 120 minutes with 10 men, falling only on penalties in the quarter-final.",
+    "es": "La última gran selección de Yugoslavia antes de la disolución: la generación de oro de Osim venció a España en la prórroga y aguantó a Argentina durante 120 minutos con 10 hombres, cayendo solo en los penales en los cuartos de final."
+  },
+  "players": [
+    {
+      "name": "Dragan Stojković",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Piksi was the star of the run: both goals against Spain in the round of 16 and a place in the 1990 World Cup All-Star Team."
+      }
+    },
+    {
+      "name": "Dejan Savićević",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Il Genio dribbled past everyone in Italy; within four years he had won European Cups with both Red Star and Milan."
+      }
+    },
+    {
+      "name": "Robert Prosinečki",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored against the UAE at 21 and was named Best Young Player of the 1990 World Cup."
+      }
+    },
+    {
+      "name": "Darko Pančev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "The Cobra scored against the UAE; a year later he won the European Golden Boot and the European Cup with Red Star."
+      }
+    },
+    {
+      "name": "Safet Sušić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Paris Saint-Germain's veteran magician opened the scoring against the UAE at 35, still pulling the strings."
+      }
+    },
+    {
+      "name": "Zlatko Vujović",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain of the last great Yugoslavia: the tireless PSG forward led the line in all five matches in Italy."
+      }
+    },
+    {
+      "name": "Srečko Katanec",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Sampdoria's midfield destroyer; he later coached independent Slovenia to its first European Championship and World Cup."
+      }
+    },
+    {
+      "name": "Faruk Hadžibegić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Rock of the defence whose missed penalty against Argentina was the final kick of Yugoslavia's last World Cup run."
+      }
+    },
+    {
+      "name": "Davor Jozić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "The Cesena defender scored the only goal in the 1-0 group-stage win over Colombia."
+      }
+    },
+    {
+      "name": "Tomislav Ivković",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved Maradona's feeble penalty in the quarter-final shootout, though Yugoslavia still went out 3-2."
+      }
+    },
+    {
+      "name": "Predrag Spasić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Given the job of man-marking Maradona in the quarter-final and barely gave him a metre for 120 minutes."
+      }
+    },
+    {
+      "name": "Zoran Vulić",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Mallorca's hard-tackling defender who anchored the left side of Osim's back line."
+      }
+    },
+    {
+      "name": "Davor Šuker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Unused 22-year-old reserve in Italy; eight years later he won the World Cup Golden Boot with Croatia."
+      }
+    },
+    {
+      "name": "Vujadin Stanojković",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Partizan's dependable right-back, a quiet starter in the run to the quarter-finals."
+      }
+    },
+    {
+      "name": "Dragoljub Brnović",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Metz's Montenegrin midfielder who covered the flanks and carried water for the playmakers."
+      }
+    },
+    {
+      "name": "Refik Šabanadžović",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Sent off after half an hour of the quarter-final, forcing Yugoslavia to defy Argentina with 10 men."
+      }
+    },
+    {
+      "name": "Robert Jarni",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A 21-year-old flying left flank from Hajduk Split; he returned as a World Cup star with Croatia in 1998."
+      }
+    },
+    {
+      "name": "Alen Bokšić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "A 20-year-old reserve striker who would lift the Champions League with Marseille in 1993."
+      }
+    },
+    {
+      "name": "Mirsad Baljić",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Sion's Bosnian left-sided defender, depth on the flank of Osim's squad."
+      }
+    },
+    {
+      "name": "Fahrudin Omerović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Partizan's goalkeeper, the loyal backup to Ivković throughout the campaign."
+      }
+    },
+    {
+      "name": "Andrej Panadić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "A 21-year-old Dinamo Zagreb defender taken to Italy as a bet on the future."
+      }
+    },
+    {
+      "name": "Dragoje Leković",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper from Budućnost Titograd in the last Yugoslavia World Cup squad."
+      }
+    }
+  ]
+}

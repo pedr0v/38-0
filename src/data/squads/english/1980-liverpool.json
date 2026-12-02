@@ -1,0 +1,335 @@
+{
+  "id": "1980-liverpool",
+  "year": 1980,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "First Division 1980",
+    "en": "First Division 1980",
+    "es": "First Division 1980"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Bob Paisley recuperou o título da liga em 1979-80, com sua implacável consistência construída sobre o brilho de Dalglish e uma defesa famosamente avara.",
+    "en": "Bob Paisley's Liverpool reclaimed the league title in 1979-80, their relentless consistency built on the brilliance of Dalglish and a famously miserly defence.",
+    "es": "El Liverpool de Bob Paisley recuperó el título de la liga en 1979-80, con su implacable consistencia construida sobre el brillo de Dalglish y una defensa famosamente avara."
+  },
+  "players": [
+    {
+      "name": "Ray Clemence",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "outstanding England goalkeeper and the bedrock of Liverpool's defence"
+      }
+    },
+    {
+      "name": "Steve Ogrizovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "towering young reserve goalkeeper understudying Clemence"
+      }
+    },
+    {
+      "name": "Phil Neal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "reliable, penalty-taking right-back and the club's most-decorated player"
+      }
+    },
+    {
+      "name": "Alan Kennedy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "buccaneering attacking left-back nicknamed 'Barney Rubble'"
+      }
+    },
+    {
+      "name": "Phil Thompson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy, slim centre-half and the club captain"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "supremely elegant, ball-playing Scottish centre-half"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ex-striker brilliantly reinvented as a goal-scoring left midfielder"
+      }
+    },
+    {
+      "name": "Graeme Souness",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the imperious, ferociously gifted Scottish midfield general"
+      }
+    },
+    {
+      "name": "Terry McDermott",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "late-running midfielder and recent PFA Player of the Year"
+      }
+    },
+    {
+      "name": "Jimmy Case",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough local midfielder with a ferocious long-range shot"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic, diminutive local midfielder establishing himself"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the magnificent 'King Kenny', the finest forward in British football"
+      }
+    },
+    {
+      "name": "David Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England striker who forged a fine partnership with Dalglish"
+      }
+    },
+    {
+      "name": "David Fairclough",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Supersub', whose late goals from the bench became legendary"
+      }
+    },
+    {
+      "name": "Steve Heighway",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Irish winger in the final season of a fine career"
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "evergreen veteran and the club's record appearance holder"
+      }
+    },
+    {
+      "name": "Colin Irwin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at centre-half"
+      }
+    },
+    {
+      "name": "Avi Cohen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Israeli defender whose goal helped clinch the title"
+      }
+    },
+    {
+      "name": "Kevin Sheedy",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gifted young left-footed midfielder who later starred for Everton"
+      }
+    },
+    {
+      "name": "Richard Money",
+      "pos": [
+        "LD",
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile reserve defender on the books"
+      }
+    }
+  ]
+}

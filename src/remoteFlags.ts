@@ -1,0 +1,570 @@
+// Remote flags of the mobile rework: PostHog feature flags, read without the SDK.
+//
+// - A flag is off until PostHog answers that it is on for this device, except the app and site
+//   shells in FLAG_DEFAULT_ON. Each shell is on within its own surface when there is no answer
+//   (no key, slow or blocked request, or opt-out). `false`, `control`, and a complete answer that
+//   omits the flag still turn it off.
+// - The request is one small POST to the same proxy as the events (/ingest/flags/). The slim SDK
+//   has no flags extension and loads late; the shell of the app has to know its flags before the
+//   first screen, so the last answer is kept in localStorage and read synchronously at boot.
+// - A value does not change under the player: the first read of a flag in a page load pins it. A
+//   newer answer is stored and used by the next page load.
+// - The cut by platform is made in PostHog, on the properties of the request (`platform`, `layout`,
+//   `locale`, `env`, `site_host`). FLAG_SURFACE is the hard limit of the client: a flag never turns
+//   on outside its surface, whatever the project answers.
+// - Identity: the request carries the id this device sends to PostHog with its events. A new device
+//   makes that id at its first boot (the SDK then starts with it, see setPosthogBootstrapId), so its
+//   first request goes out at once and can reach its first screen. A build that sends no events (the Android app) sends
+//   no id: its request is evaluated as NO_ID_DISTINCT_ID and carries `platform_no_id` in place of
+//   `platform`, so a condition on `platform` never matches it. See ANALYTICS.md, "Remote flags".
+// - A visitor who opted out of usage statistics asks nothing and keeps no answer: every flag is
+//   off, except those of FLAG_DEFAULT_ON, which are on.
+// - PostHog bills each request: a device asks at most once in REMOTE_FLAGS_REFRESH_AFTER_MS,
+//   whatever happens in between (a reload, another tab, a sign-in).
+// - The exposure of a flag ($feature_flag_called) is owed until the SDK has it: a page that goes
+//   away before its SDK loaded leaves it on the device, and the next page load sends it, once.
+// - Fail-open: nothing here throws into the app.
+
+import {
+  analyticsOptedOut,
+  capturePosthog,
+  onPosthogDistinctId,
+  posthogApiHost,
+  posthogConfigured,
+  posthogKey,
+  posthogStoredDistinctId,
+  posthogSuperProperties,
+  setPosthogBootstrapId,
+  setPosthogExtraProperties,
+} from './posthog'
+import { isNativeExperience } from './native'
+import { storageGet, storageSet } from './posthogCommon'
+import type { PosthogProperties } from './posthogEvents'
+
+export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do'] as const
+export type RemoteFlagKey = (typeof REMOTE_FLAG_KEYS)[number]
+// true / false, or the variant key of a multivariate flag (an A/B test).
+export type RemoteFlagValue = boolean | string
+
+// Where a flag may be on. `app` is the store app (and its screenshot build), `web` is the site.
+const FLAG_SURFACE: Record<RemoteFlagKey, 'app' | 'web' | 'any'> = {
+  app_shell: 'app',
+  onboarding_v1: 'any',
+  mobile_web_shell: 'web',
+  desktop_shell: 'web',
+  // The A/B test of the member offer at the end of a lost Daily Challenge (`control` / `v2`,
+  // src/memberOffer.ts). The site and the store apps follow the same flag.
+  daily_retry_offer_v2: 'any',
+  // Custom rooms on Durable Objects (src/mpRoomApi.ts): this device may ask mp-api for a new room.
+  // mp-api decides who gets one (MP_ROOM_RUNTIME); off, every new room is a legacy room.
+  mp_room_do: 'any',
+}
+
+// The current layouts: a device with no answer uses its own surface's shell. An explicit `false`
+// (or a complete answer that leaves the flag out, see applyAnswer) or `control` is the kill switch.
+// index.html mirrors this rule for the two web shells only; the store app decides under its boot loader.
+const FLAG_DEFAULT_ON: ReadonlySet<RemoteFlagKey> = new Set(['app_shell', 'mobile_web_shell', 'desktop_shell'])
+
+// v2 (24/11): a new key makes every device ask once now, so a flag turned on in PostHog reaches
+// the players who asked less than REMOTE_FLAGS_REFRESH_AFTER_MS ago (the shells on the site).
+export const REMOTE_FLAGS_CACHE_KEY = '38-0:flags:v2'
+// The PostHog id of this device, copied here when the SDK is ready so the next boot can ask for
+// its flags before the SDK loads. Removed when the visitor opts out of usage statistics.
+export const REMOTE_FLAGS_ID_KEY = '38-0:flags:id:v1'
+// QA and development: {"app_shell": true} turns a flag on for this device only, inside its surface.
+export const REMOTE_FLAGS_OVERRIDE_KEY = '38-0:flags:override:v1'
+// The exposures this device still owes PostHog: {"onboarding_v1": "test"}. A flag enters when its
+// exposure is asked for and leaves when the SDK has the event. The SDK loads late (the first
+// interaction, or seconds after the load), so a page that reloads or closes before that leaves its
+// exposures here, and the next page load sends them. Removed when the visitor opts out.
+export const REMOTE_FLAGS_EXPOSURE_KEY = '38-0:flags:exposure:v1'
+export const NO_ID_DISTINCT_ID = 'no-id'
+
+// A new answer is asked for at boot and when the page comes back to the front, at most this often
+// per device: the time of the last request is kept with the answer, so a reload, a second tab or a
+// new id does not ask again before it.
+export const REMOTE_FLAGS_REFRESH_AFTER_MS = 12 * 60 * 60_000
+// A request that got no answer is tried again by a later page load, after this long. The page
+// load that sent it does not try again.
+export const REMOTE_FLAGS_RETRY_AFTER_MS = 60 * 60_000
+const REQUEST_TIMEOUT_MS = 5000
+const PHONE_QUERY = '(max-width: 640px)'
+
+type Snapshot = Partial<Record<RemoteFlagKey, RemoteFlagValue>>
+
+let loaded = false
+let current: Snapshot = {}
+let overrides: Snapshot = {}
+// When PostHog last answered, and when this device last asked (both kept in the cache).
+let cachedAt = 0
+let askedAt = 0
+// This page load sent the request of `askedAt`.
+let askedHere = false
+let inFlight: Promise<void> | null = null
+let settled = false
+let installed = false
+const pinned = new Map<RemoteFlagKey, RemoteFlagValue | undefined>()
+// The flags this page load already told PostHog about (or had nothing to tell about).
+const exposed = new Set<RemoteFlagKey>()
+// The exposures an earlier page load owed, sent again by this one: a read of the same value in
+// this page load is that same exposure, not a second one.
+const resent = new Map<RemoteFlagKey, RemoteFlagValue>()
+const settleWaiters: (() => void)[] = []
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function surfaceAllows(key: RemoteFlagKey): boolean {
+  const surface = FLAG_SURFACE[key]
+  if (surface === 'any') return true
+  return isNativeExperience() ? surface === 'app' : surface === 'web'
+}
+
+// Known keys, valid values, and only inside the surface of each flag.
+function cleanSnapshot(raw: unknown): Snapshot {
+  const clean: Snapshot = {}
+  if (!isRecord(raw)) return clean
+  for (const key of REMOTE_FLAG_KEYS) {
+    const value = raw[key]
+    const valid = typeof value === 'boolean' || (typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value))
+    if (valid && surfaceAllows(key)) clean[key] = value
+  }
+  return clean
+}
+
+function parseJson(raw: string | null): unknown {
+  if (!raw) return null
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return null
+  }
+}
+
+function timeOf(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0
+}
+
+// The kept answer, when it is at least as new as what this page has: its own at boot, and the
+// one another tab of this device got since.
+function readCache(): void {
+  const cache = parseJson(storageGet(REMOTE_FLAGS_CACHE_KEY))
+  if (!isRecord(cache) || cache.v !== 1) return
+  const at = timeOf(cache.at)
+  const asked = Math.max(timeOf(cache.asked), at)
+  if (asked < askedAt) return
+  if (asked > askedAt) askedHere = false
+  current = cleanSnapshot(cache.flags)
+  cachedAt = at
+  askedAt = asked
+}
+
+function writeCache(): void {
+  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, asked: askedAt, flags: current }))
+}
+
+// Every flag back to off, and nothing kept: the visitor opted out of usage statistics.
+function forget(): void {
+  current = {}
+  cachedAt = 0
+  askedAt = 0
+  askedHere = false
+  storageSet(REMOTE_FLAGS_CACHE_KEY, null)
+  storageSet(REMOTE_FLAGS_ID_KEY, null)
+  storageSet(REMOTE_FLAGS_EXPOSURE_KEY, null)
+}
+
+function owedExposures(): Snapshot {
+  const kept = parseJson(storageGet(REMOTE_FLAGS_EXPOSURE_KEY))
+  return isRecord(kept) && kept.v === 1 ? cleanSnapshot(kept.flags) : {}
+}
+
+function keepOwedExposures(owed: Snapshot): void {
+  storageSet(REMOTE_FLAGS_EXPOSURE_KEY, Object.keys(owed).length > 0 ? JSON.stringify({ v: 1, flags: owed }) : null)
+}
+
+// The exposure event of a flag ($feature_flag_called). It is owed until the SDK has it: from then
+// on the SDK sends it, at the latest when the page goes away (its own pagehide beacon). A build
+// that sends no events owes nothing.
+function sendExposure(key: RemoteFlagKey, value: RemoteFlagValue): void {
+  if (!posthogConfigured() || analyticsOptedOut()) return
+  keepOwedExposures({ ...owedExposures(), [key]: value })
+  capturePosthog('$feature_flag_called', { $feature_flag: key, $feature_flag_response: value }, () => {
+    // Read again: another exposure may have been asked for, or paid, since.
+    const owed = owedExposures()
+    if (owed[key] !== value) return
+    keepOwedExposures(Object.fromEntries(Object.entries(owed).filter(([name]) => name !== key)))
+  })
+}
+
+// What an earlier page load owed (it reloaded or closed before its SDK loaded) goes out now, with
+// the value that page load read, whoever the device is by now: a visitor counted when the first-open
+// flow started is not a candidate of it any more, and would never be counted.
+function resendOwedExposures(): void {
+  try {
+    if (!posthogConfigured()) {
+      storageSet(REMOTE_FLAGS_EXPOSURE_KEY, null)
+      return
+    }
+    const owed = owedExposures()
+    for (const key of REMOTE_FLAG_KEYS) {
+      const value = owed[key]
+      if (value === undefined) continue
+      resent.set(key, value)
+      sendExposure(key, value)
+    }
+  } catch {
+    // Fail-open: the flags are read all the same.
+  }
+}
+
+function load(): void {
+  if (loaded) return
+  loaded = true
+  if (analyticsOptedOut()) forget()
+  else readCache()
+  overrides = cleanSnapshot(parseJson(storageGet(REMOTE_FLAGS_OVERRIDE_KEY)))
+  resendOwedExposures()
+}
+
+function valueOf(key: RemoteFlagKey): RemoteFlagValue | undefined {
+  load()
+  if (pinned.has(key)) return pinned.get(key)
+  return key in overrides ? overrides[key] : current[key]
+}
+
+// The first read of a flag in a page load: the value stays until the next page load, and PostHog
+// hears which value this device got ($feature_flag_called, the exposure event of its experiments),
+// once per page load. A flag the project did not answer about (off for everyone, or not created)
+// sends nothing. A read with `expose` off pins the value the same way and tells PostHog nothing.
+// A page load that sent again what an earlier one owed (resendOwedExposures) already told PostHog
+// this value: its own read adds no second event.
+function read(key: RemoteFlagKey, expose = true): RemoteFlagValue | undefined {
+  const value = valueOf(key)
+  pinned.set(key, value)
+  if (expose && !exposed.has(key)) {
+    exposed.add(key)
+    if (value !== undefined && !(key in overrides) && resent.get(key) !== value) sendExposure(key, value)
+  }
+  return value
+}
+
+// On for the screen: an answer that says so, or, with no answer, the default of the flag (on for a
+// flag of FLAG_DEFAULT_ON inside its surface, off for every other).
+function isOn(key: RemoteFlagKey, value: RemoteFlagValue | undefined): boolean {
+  if (value === undefined) return defaultOn(key)
+  return value === true || (typeof value === 'string' && value !== 'control')
+}
+
+/**
+ * True when the flag is on for this device. The `control` variant of an A/B test counts as off. A
+ * flag of FLAG_DEFAULT_ON is on, inside its surface, while PostHog has not answered about it.
+ */
+export function remoteFlag(key: RemoteFlagKey): boolean {
+  try {
+    return isOn(key, read(key))
+  } catch {
+    return false
+  }
+}
+
+/**
+ * The same answer as remoteFlag (the default of a flag of FLAG_DEFAULT_ON included), with no
+ * exposure event: for a device that is outside the experiment of the flag (it cannot get what the
+ * experiment measures) and whose screen follows the flag all the same. The value is pinned like
+ * any read; a remoteFlag of the same page load still sends the exposure.
+ */
+export function remoteFlagUnexposed(key: RemoteFlagKey): boolean {
+  try {
+    return isOn(key, read(key, false))
+  } catch {
+    return false
+  }
+}
+
+function defaultOn(key: RemoteFlagKey): boolean {
+  return FLAG_DEFAULT_ON.has(key) && surfaceAllows(key)
+}
+
+/** The variant of a multivariate flag (`control`, `test`...), or null when the flag has none. */
+export function remoteFlagVariant(key: RemoteFlagKey): string | null {
+  try {
+    const value = read(key)
+    return typeof value === 'string' ? value : null
+  } catch {
+    return null
+  }
+}
+
+// `$feature/<key>` on every PostHog event of a device the project answered about, false included,
+// so a retention or funnel insight splits by flag without joining on the exposure event. A flag
+// forced by the QA override is left out, like its exposure event.
+function flagEventProperties(): PosthogProperties {
+  const properties: PosthogProperties = {}
+  for (const key of REMOTE_FLAG_KEYS) {
+    const value = valueOf(key)
+    if (value !== undefined && !(key in overrides)) properties[`$feature/${key}`] = value
+  }
+  return properties
+}
+
+function phoneLayout(): boolean {
+  try {
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(PHONE_QUERY).matches
+  } catch {
+    return false
+  }
+}
+
+type FlagsRequest = { token: string; distinct_id: string; person_properties: Record<string, string> }
+
+// A random id in the format of the SDK's own (UUID v7: the time in ms, then random bits).
+function newEventsId(now = Date.now()): string | null {
+  try {
+    const random = globalThis.crypto
+    if (!random || typeof random.getRandomValues !== 'function') return null
+    const bytes = random.getRandomValues(new Uint8Array(16))
+    let time = Math.max(0, Math.floor(now))
+    for (let i = 5; i >= 0; i--) {
+      bytes[i] = time % 256
+      time = Math.floor(time / 256)
+    }
+    bytes[6] = (bytes[6] & 0x0f) | 0x70
+    bytes[8] = (bytes[8] & 0x3f) | 0x80
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+  } catch {
+    return null
+  }
+}
+
+// The id is sent only by a build that sends events (PostHog on for this build and platform). A
+// copy left by an earlier build does not outlive that. A device that has none yet takes the one
+// its SDK kept, or, on its first boot, a new one that the SDK will start with: no request waits for
+// the SDK.
+function eventsId(): string | null {
+  if (!posthogConfigured()) {
+    storageSet(REMOTE_FLAGS_ID_KEY, null)
+    return null
+  }
+  const kept = storageGet(REMOTE_FLAGS_ID_KEY)
+  if (kept || analyticsOptedOut()) return kept
+  const id = posthogStoredDistinctId() ?? newEventsId()
+  if (id) storageSet(REMOTE_FLAGS_ID_KEY, id)
+  return id
+}
+
+// A device that sends events asks with their id: one whose id could not be made (no crypto, or
+// storage refused it) asks nothing until the SDK reports its own, so its one request carries it.
+function awaitsEventsId(): boolean {
+  return posthogConfigured() && !analyticsOptedOut() && !eventsId()
+}
+
+// Null when this device asks nothing: no project key, a visitor who opted out of usage statistics,
+// a device still waiting for its id. A build that sends no events asks as NO_ID_DISTINCT_ID, with
+// `platform_no_id` instead of `platform`.
+export function remoteFlagsRequest(): FlagsRequest | null {
+  const token = posthogKey()
+  if (!token || analyticsOptedOut() || awaitsEventsId()) return null
+  const base = posthogSuperProperties()
+  const platform = String(base.platform)
+  const id = eventsId()
+  return {
+    token,
+    distinct_id: id || NO_ID_DISTINCT_ID,
+    person_properties: {
+      ...(id ? { platform } : { platform_no_id: platform }),
+      layout: phoneLayout() ? 'phone' : 'desktop',
+      locale: String(base.locale),
+      env: String(base.env),
+      site_host: String(base.site_host),
+    },
+  }
+}
+
+// /flags?v=2 answers { flags: { <key>: { enabled, variant, failed? } }, errorsWhileComputingFlags,
+// quotaLimited? }. A flag that is not active in the project is absent. The last value of a flag
+// stays when the answer does not really say: a flag marked `failed`, a flag missing from a partial
+// answer (errorsWhileComputingFlags), and every flag when the project is over its flags quota
+// (PostHog then answers with no flags at all, which must not read as "everything off"; it is
+// still an answer, so the device waits the full REMOTE_FLAGS_REFRESH_AFTER_MS before asking again).
+function applyAnswer(payload: unknown, now: number): boolean {
+  if (!isRecord(payload) || !isRecord(payload.flags) || analyticsOptedOut()) return false
+  if (Array.isArray(payload.quotaLimited) && payload.quotaLimited.includes('feature_flags')) {
+    cachedAt = now
+    writeCache()
+    return true
+  }
+  const values: Record<string, unknown> = {}
+  let partial = payload.errorsWhileComputingFlags === true
+  const absent: RemoteFlagKey[] = []
+  for (const key of REMOTE_FLAG_KEYS) {
+    const entry = payload.flags[key]
+    if (entry === undefined) absent.push(key)
+    if (!isRecord(entry) || typeof entry.enabled !== 'boolean') continue
+    if (entry.failed === true) {
+      partial = true
+      continue
+    }
+    values[key] = entry.enabled && typeof entry.variant === 'string' && entry.variant ? entry.variant : entry.enabled
+  }
+  // A complete answer that leaves out a flag of FLAG_DEFAULT_ON says it is disabled (or deleted)
+  // in the project: off, as it was before the flag defaulted to on, so disabling it stays a kill switch.
+  if (!partial) for (const key of absent) if (FLAG_DEFAULT_ON.has(key)) values[key] = false
+  const answered = cleanSnapshot(values)
+  current = partial ? { ...current, ...answered } : answered
+  cachedAt = now
+  writeCache()
+  return true
+}
+
+function settle(): void {
+  settled = true
+  for (const resolve of settleWaiters.splice(0)) resolve()
+}
+
+async function request(body: FlagsRequest): Promise<void> {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null
+  const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : undefined
+  try {
+    const response = await fetch(`${posthogApiHost()}/flags/?v=2`, {
+      method: 'POST',
+      // text/plain keeps the request "simple": the app's WebView posts from another origin, and a
+      // JSON content type would add a preflight round trip before the first screen.
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(body),
+      credentials: 'omit',
+      signal: controller?.signal,
+    })
+    if (response.ok) applyAnswer(await response.json(), Date.now())
+  } catch {
+    // Offline, blocked, proxy not deployed yet: the last answer (or off) stays.
+  } finally {
+    if (timer !== undefined) clearTimeout(timer)
+  }
+}
+
+// True when this device may ask now: REMOTE_FLAGS_REFRESH_AFTER_MS after its last request, or
+// REMOTE_FLAGS_RETRY_AFTER_MS after one that got no answer and was sent by an earlier page load.
+function due(now: number): boolean {
+  if (askedAt <= 0) return true
+  if (askedHere) return now - askedAt >= REMOTE_FLAGS_REFRESH_AFTER_MS
+  // A time in the future is a clock that was wrong when it was kept.
+  if (now < askedAt) return true
+  return now - askedAt >= (cachedAt >= askedAt ? REMOTE_FLAGS_REFRESH_AFTER_MS : REMOTE_FLAGS_RETRY_AFTER_MS)
+}
+
+/**
+ * Asks PostHog for the flags of this device, when it is time: at most one request per device in
+ * REMOTE_FLAGS_REFRESH_AFTER_MS, and none for a visitor who opted out of usage statistics. Never
+ * throws; the answer is for the next page load, or for a flag nobody read yet in this one.
+ */
+export function refreshRemoteFlags(): Promise<void> {
+  try {
+    load()
+    if (inFlight) return inFlight
+    readCache()
+    const now = Date.now()
+    const body = due(now) && typeof fetch === 'function' ? remoteFlagsRequest() : null
+    if (!body) {
+      settle()
+      return Promise.resolve()
+    }
+    askedAt = now
+    askedHere = true
+    writeCache()
+    inFlight = request(body).finally(() => {
+      inFlight = null
+      settle()
+    })
+    return inFlight
+  } catch {
+    settle()
+    return Promise.resolve()
+  }
+}
+
+/**
+ * Resolves when the first request of this page load answered (or was not needed), or after
+ * `timeoutMs`. For a first screen that must not flip: wait for it, then read the flag. A new device
+ * asks at its first boot too (the app at once, the site after its load event), with the id it made
+ * for its events, so the first screen of a new install can follow a flag. A screen that reads a flag
+ * before the answer (it did not wait, or the wait ran out) reads it as off, a flag of
+ * FLAG_DEFAULT_ON as on, and keeps that value for the page load.
+ */
+export function remoteFlagsReady(timeoutMs = 1500): Promise<void> {
+  if (settled) return Promise.resolve()
+  return new Promise((resolve) => {
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      resolve()
+    }
+    const timer = setTimeout(finish, timeoutMs)
+    settleWaiters.push(finish)
+  })
+}
+
+// The SDK is ready, the account changed, or the visitor opted out (null). A new id asks only when
+// a request is due: the first one of a new device, which was waiting for it. After a sign-in or a
+// sign-out the device keeps its answer until the next request, with the new id.
+function onDistinctId(id: string | null): void {
+  try {
+    load()
+    if (analyticsOptedOut()) {
+      forget()
+      settle()
+      return
+    }
+    const next = id && posthogConfigured() ? id : null
+    if (next === storageGet(REMOTE_FLAGS_ID_KEY)) return
+    storageSet(REMOTE_FLAGS_ID_KEY, next)
+    void refreshRemoteFlags()
+  } catch {
+    // Fail-open.
+  }
+}
+
+export function installRemoteFlags(): void {
+  try {
+    if (installed || typeof window === 'undefined') return
+    installed = true
+    // Before load(): what it sends again (resendOwedExposures) carries `$feature/<key>` like any event.
+    setPosthogExtraProperties(flagEventProperties)
+    load()
+    // A new device: the id made for its first request is the one its SDK starts with.
+    setPosthogBootstrapId(() => (analyticsOptedOut() ? null : storageGet(REMOTE_FLAGS_ID_KEY)))
+    onPosthogDistinctId(onDistinctId)
+    // The app asks at once (the answer may arrive before its first screen needs it). The site
+    // waits for the load event, like every other analytics request, to stay out of the LCP. Both
+    // only when a request is due (refreshRemoteFlags).
+    const start = () => { void refreshRemoteFlags() }
+    if (isNativeExperience() || document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') start()
+    })
+  } catch {
+    // Fail-open: every flag stays off.
+  }
+}
+
+// Test helper.
+export function resetRemoteFlagsForTests(): void {
+  loaded = false
+  current = {}
+  overrides = {}
+  cachedAt = 0
+  askedAt = 0
+  askedHere = false
+  inFlight = null
+  settled = false
+  installed = false
+  pinned.clear()
+  exposed.clear()
+  resent.clear()
+  settleWaiters.length = 0
+}

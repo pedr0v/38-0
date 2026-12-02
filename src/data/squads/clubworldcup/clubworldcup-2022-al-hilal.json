@@ -1,0 +1,254 @@
+{
+  "id": "clubworldcup-2022-al-hilal",
+  "year": 2022,
+  "club": "Al-Hilal",
+  "shortName": "HIL",
+  "title": {
+    "pt": "Vice-campeão do Mundial de Clubes 2022",
+    "en": "2022 Club World Cup runners-up",
+    "es": "Subcampeón del Mundial de Clubes 2022"
+  },
+  "titleType": "championsrunnerup",
+  "league": "clubworldcup",
+  "colors": {
+    "primary": "#005BAC",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Al-Hilal venceu o Flamengo por 3 a 2 na semifinal e marcou três vezes contra o Real Madrid na final de maior placar da história do torneio, perdida por 5 a 3.",
+    "en": "Al-Hilal beat Flamengo 3-2 in the semi-final and scored three times against Real Madrid in the highest-scoring final in tournament history, a 5-3 defeat.",
+    "es": "Al-Hilal venció 3-2 al Flamengo en la semifinal y marcó tres goles contra el Real Madrid en la final con más goles de la historia del torneo, perdida por 5-3."
+  },
+  "players": [
+    {
+      "name": "Abdullah Al-Mayouf",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Khalifah Al-Dawsari",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ali Al-Bulaihi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Cuéllar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Abdullah Otayf",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Odion Ighalo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luciano Vietto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Saleh Al-Shehri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abdullah Al-Hamdan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nasser Al-Dawsari",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Moussa Marega",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André Carrillo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jang Hyun-soo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohammed Al-Owais",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mohamed Kanno",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Salem Al-Dawsari",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Habib Al-Wotayan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Muath Faqihi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Musab Al-Juwayr",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Saud Abdulhamid",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohammed Al-Khaibari",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mohammed Jahfali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michael",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

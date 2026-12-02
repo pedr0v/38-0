@@ -1,0 +1,274 @@
+{
+  "id": "2021-inter-milan",
+  "year": 2021,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Serie A 2021",
+    "en": "Serie A 2021",
+    "es": "Serie A 2021"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A Inter encerrou a sequência de nove títulos seguidos da Juventus e voltou a ganhar o campeonato pela primeira vez desde 2009–10. O título veio em 2 de maio de 2021, a quatro rodadas do fim, com o empate da Atalanta com o Sassuolo, e o time de Antonio Conte somou 91 pontos, 12 a mais que o Milan, com uma série de 11 vitórias seguidas. Romelu Lukaku fez 24 gols na liga, e Conte deixou o clube em comum acordo em 26 de maio de 2021.",
+    "en": "Inter ended Juventus's run of nine straight titles and won the league for the first time since 2009–10. The title was confirmed on 2 May 2021, with four rounds left, when Atalanta drew with Sassuolo, and Antonio Conte's team finished on 91 points, 12 ahead of Milan, with a run of 11 consecutive wins along the way. Romelu Lukaku scored 24 league goals, and Conte left the club by mutual consent on 26 May 2021.",
+    "es": "El Inter cortó la racha de nueve títulos seguidos de la Juventus y volvió a ganar la liga por primera vez desde 2009–10. El título llegó el 2 de mayo de 2021, a cuatro fechas del final, con el empate de la Atalanta ante el Sassuolo, y el equipo de Antonio Conte sumó 91 puntos, 12 más que el Milan, con una racha de 11 triunfos seguidos. Romelu Lukaku hizo 24 goles en la liga, y Conte dejó el club de mutuo acuerdo el 26 de mayo de 2021."
+  },
+  "players": [
+    {
+      "name": "Samir Handanović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele Padelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ionuț Radu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefan de Vrij",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Ranocchia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danilo D'Ambrosio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Darmian",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milan Škriniar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Achraf Hakimi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Gagliardini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matías Vecino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefano Sensi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ivan Perišić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ashley Young",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolò Barella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Eriksen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcelo Brozović",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrea Pinamonti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Radja Nainggolan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

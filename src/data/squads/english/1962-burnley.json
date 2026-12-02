@@ -1,0 +1,363 @@
+{
+  "id": "1962-burnley",
+  "year": 1962,
+  "club": "Burnley",
+  "shortName": "BUR",
+  "title": {
+    "pt": "Vice da First Division 1962",
+    "en": "First Division 1962 runners-up",
+    "es": "Subcampeón de la First Division 1962"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6C1D45",
+    "secondary": "#99D6EA"
+  },
+  "curiosity": {
+    "pt": "O Burnley liderou a disputa pelo título durante grande parte da temporada, mas caiu de produção no fim para terminar como vice-campeão atrás do Ipswich, e também perdeu a final da FA Cup, perdendo por pouco a Dobradinha.",
+    "en": "Burnley led the title race for much of the season but faded late to finish runners-up to Ipswich, and also lost the FA Cup final, narrowly missing a Double.",
+    "es": "El Burnley lideró la disputa por el título durante gran parte de la temporada, pero bajó su rendimiento al final para terminar como subcampeón por detrás del Ipswich, y también perdió la final de la FA Cup, quedándose cerca del Doblete."
+  },
+  "players": [
+    {
+      "name": "Adam Blacklaw",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Scottish goalkeeper and a key man in the great Burnley side"
+      }
+    },
+    {
+      "name": "Jim Furnell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover at Turf Moor"
+      }
+    },
+    {
+      "name": "John Angus",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant, cultured England right-back and one of the finest of his era"
+      }
+    },
+    {
+      "name": "Alex Elder",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "polished Northern Ireland left-back of the runners-up team"
+      }
+    },
+    {
+      "name": "Tommy Cummings",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving centre-half anchoring the defence"
+      }
+    },
+    {
+      "name": "Jimmy Adamson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Footballer of the Year and inspirational captain, the brain of the team"
+      }
+    },
+    {
+      "name": "Brian Miller",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-working England wing-half and engine of the side"
+      }
+    },
+    {
+      "name": "John Connelly",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "brilliant England right winger and goalscorer, later a 1966 World Cup winner"
+      }
+    },
+    {
+      "name": "Gordon Harris",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "strong, direct left winger of the side"
+      }
+    },
+    {
+      "name": "Ray Pointer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "blond, tireless England centre-forward and the team's top scorer"
+      }
+    },
+    {
+      "name": "Jimmy Robson",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward who scored a goal in the 1962 FA Cup final"
+      }
+    },
+    {
+      "name": "Jimmy McIlroy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "majestic Northern Ireland inside-forward and the creative genius of the great Burnley team"
+      }
+    },
+    {
+      "name": "Trevor Meredith",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing wide cover"
+      }
+    },
+    {
+      "name": "Brian Pilkington",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "speedy England left winger and squad regular"
+      }
+    },
+    {
+      "name": "Walter Joyce",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-half and full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Brian O'Neil",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young half-back breaking into the side"
+      }
+    },
+    {
+      "name": "John Talbut",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-half providing cover at the back"
+      }
+    },
+    {
+      "name": "Ian Towers",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward squad option at Turf Moor"
+      }
+    },
+    {
+      "name": "Jimmy Smith",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing cover"
+      }
+    },
+    {
+      "name": "Andy Lochhead",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful young centre-forward emerging into the team"
+      }
+    },
+    {
+      "name": "Gordon Cummings",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young wing-half in the wider squad"
+      }
+    },
+    {
+      "name": "Bobby Seith",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Scottish wing-half providing midfield depth"
+      }
+    }
+  ]
+}

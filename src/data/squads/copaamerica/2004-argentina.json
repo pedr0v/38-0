@@ -1,0 +1,295 @@
+{
+  "id": "copaamerica-2004-argentina",
+  "year": 2004,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2004",
+    "en": "2004 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2004"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2004.",
+    "en": "This team finished second in the 2004 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2004."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Roberto Abbondanzieri",
+      "no": "1",
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Ayala",
+      "no": "2",
+      "club": "Valencia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Pablo Sorín",
+      "no": "3",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Facundo Quiroga",
+      "no": "4",
+      "club": "Sporting CP",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Mascherano",
+      "no": "5",
+      "club": "River Plate",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabriel Heinze",
+      "no": "6",
+      "club": "Paris Saint-Germain",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Saviola",
+      "no": "7",
+      "club": "Barcelona",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Zanetti",
+      "no": "8",
+      "club": "Inter Milan",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luciano Figueroa",
+      "no": "9",
+      "club": "Cruz Azul",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés D'Alessandro",
+      "no": "10",
+      "club": "VfL Wolfsburg",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "no": "11",
+      "club": "Boca Juniors",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo Cavallero",
+      "no": "12",
+      "club": "Celta Vigo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Placente",
+      "no": "13",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clemente Rodríguez",
+      "no": "14",
+      "club": "Boca Juniors",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro Fernández",
+      "no": "15",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucho González",
+      "no": "16",
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mariano González",
+      "no": "17",
+      "club": "Racing Club",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kily González",
+      "no": "18",
+      "club": "Inter Milan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César Delgado",
+      "no": "19",
+      "club": "Cruz Azul",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Medina",
+      "no": "20",
+      "club": "Leganés",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauro Rosales",
+      "no": "21",
+      "club": "Newell's Old Boys",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fabricio Coloccini",
+      "no": "22",
+      "club": "Villareal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

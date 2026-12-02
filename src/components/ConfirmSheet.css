@@ -1,0 +1,24 @@
+/* The confirmation sheet of the app shell (ConfirmSheet.tsx). Only the shell renders it. */
+.confirm-sheet { --overlay-sheet-width: 420px; }
+/* Over the bottom padding OverlaySheet gives a panel without a footer (the safe area alone). */
+.overlay-sheet .overlay-sheet-panel.confirm-sheet .overlay-sheet-scroll { padding: 18px 20px max(20px, calc(var(--safe-bottom) + 12px)); }
+.confirm-sheet-body { display: grid; gap: 10px; }
+.confirm-sheet-body h2 {
+  margin: 0;
+  font: 400 clamp(22px, 6.2vw, 28px)/1.08 'Anton', sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.confirm-sheet-body p { margin: 0; font: 400 16px/1.45 'Archivo Narrow', sans-serif; }
+.confirm-sheet-actions { display: grid; gap: 10px; margin-top: 8px; }
+.confirm-sheet .btn { width: 100%; min-height: 50px; white-space: normal; }
+
+@media (max-width: 640px) {
+  /* As tall as its question, at the bottom of the screen. */
+  .overlay-sheet .overlay-sheet-panel.confirm-sheet { flex: 0 1 auto; }
+}
+
+/* Night theme: the light text of `.btn.red` reads 2.8:1 on the lighter red of that theme. The
+   button that drops something takes the dark text of the other buttons (4.9:1). */
+:root[data-theme='dark'] .confirm-sheet .btn.red { color: #1a160e; }

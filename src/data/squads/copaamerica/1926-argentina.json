@@ -1,0 +1,192 @@
+{
+  "id": "copaamerica-1926-argentina",
+  "year": 1926,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1926",
+    "en": "1926 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1926"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1926.",
+    "en": "This team finished second in the 1926 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1926."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Octavio Díaz",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ludovico Bidoglio",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Cochrane",
+      "no": null,
+      "club": "Tiro Federal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Médici",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Muttis",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Silvestre Conti",
+      "no": null,
+      "club": "Nacional (R)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Fortunato",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gabino Sosa",
+      "no": null,
+      "club": "Central Córdoba (R)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Vaccaro",
+      "no": null,
+      "club": "Argentinos Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Cherro",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio De Miguel",
+      "no": null,
+      "club": "Tiro Federal",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benjamín Delgado",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Feliciano Perducca",
+      "no": null,
+      "club": "Temperly",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Domingo Tarasconi",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

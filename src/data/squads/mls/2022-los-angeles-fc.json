@@ -1,0 +1,257 @@
+{
+  "id": "2022-los-angeles-fc",
+  "year": 2022,
+  "club": "Los Angeles FC",
+  "shortName": "LAF",
+  "title": {
+    "pt": "MLS 2022",
+    "en": "MLS 2022",
+    "es": "MLS 2022"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#c39e6d"
+  },
+  "curiosity": {
+    "pt": "No primeiro ano de Steve Cherundolo como técnico, o Los Angeles FC somou 67 pontos, levou o Supporters' Shield e fechou a dobradinha com sua primeira MLS Cup. A final contra o Philadelphia Union, em casa, terminou 3 a 3: Gareth Bale empatou aos 120+8 minutos, depois de Acosta e Murillo terem marcado. Nos pênaltis deu LAFC por 3 a 0, com duas defesas do goleiro reserva John McCarthy, que entrou após a expulsão de Crépeau e foi eleito o MVP.",
+    "en": "In Steve Cherundolo's first year as head coach, Los Angeles FC collected 67 points, took the Supporters' Shield and completed the double with their first MLS Cup. The final at home to the Philadelphia Union ended 3-3: Gareth Bale equalised in the 128th minute after Acosta and Murillo had scored earlier. LAFC won the shootout 3-0 with two saves from backup goalkeeper John McCarthy, who came on after Crépeau was sent off and was named MVP.",
+    "es": "En el primer año de Steve Cherundolo como entrenador, Los Angeles FC sumó 67 puntos, se quedó con el Supporters' Shield y completó el doblete con su primera MLS Cup. La final en casa ante el Philadelphia Union terminó 3 a 3: Gareth Bale empató a los 120+8 minutos, después de los goles de Acosta y Murillo. En los penales ganó LAFC 3 a 0, con dos atajadas del arquero suplente John McCarthy, que entró tras la expulsión de Crépeau y fue elegido MVP."
+  },
+  "players": [
+    {
+      "name": "Maxime Crépeau",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John McCarthy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Franco Escobar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Murillo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eddie Segura",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Palacios",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ryan Hollingshead",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastien Ibeagha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ilie Sánchez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Latif Blessing",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Ginella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Cifuentes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kellyn Acosta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danny Trejo",
+      "pos": [
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastian Méndez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Arango",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Vela",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gareth Bale",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kwadwo Opoku",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cal Jennings",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Tello",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Denis Bouanga",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

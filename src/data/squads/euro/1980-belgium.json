@@ -1,0 +1,246 @@
+{
+  "id": "1980-belgium",
+  "year": 1980,
+  "club": "Belgium",
+  "shortName": "BEL",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 1980",
+    "en": "1980 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 1980"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#ED2939",
+    "secondary": "#FDDA24"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 1980. O elenco incluía Wilfried Van Moer, que chegou ao torneio com 41 jogos pela seleção.",
+    "en": "This team finished as runners-up at the 1980 European Championship. The squad included Wilfried Van Moer, who entered the tournament with 41 international caps.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 1980. La plantilla incluía a Wilfried Van Moer, que llegó al torneo con 41 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Theo Custers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eric Gerets",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luc Millecamps",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Meeuws",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michel Renquin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julien Cools",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "René Vandereycken",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wilfried Van Moer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "François Van der Elst",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erwin Vandenbergh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jan Ceulemans",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jean-Marie Pfaff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maurice Martens",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerard Plessers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "René Verheyen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marc Millecamps",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raymond Mommens",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guy Dardenne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Willy Wellens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michel Preud'homme",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jos Heyligen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronny Martens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

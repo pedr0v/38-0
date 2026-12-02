@@ -1,0 +1,74 @@
+/* The "sem conexão" bar of the app shell of a phone (mobile rework, phase 5): a strip under the
+   header while the device is offline. Only the shell renders it, and every rule hangs on
+   `html.app-shell`. Ink and paper swap in the dark theme, so the strip keeps its contrast there. */
+
+html.app-shell {
+  --shell-offline-h: 52px;
+}
+
+html.app-shell .app-offline-bar {
+  position: sticky;
+  top: calc(var(--safe-top) + var(--shell-header-h));
+  /* Under the header (60), over the page; the sheets (240) cover it. */
+  z-index: 59;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: var(--shell-offline-h);
+  padding: 4px max(10px, var(--safe-right)) 4px max(16px, var(--safe-left));
+  background: var(--ink);
+  color: var(--paper);
+  view-transition-name: app-shell-offline;
+}
+
+html.app-shell .app-offline-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--paper);
+  font: 700 14px/1.25 'Archivo Narrow', system-ui, sans-serif;
+}
+
+html.app-shell .app-offline-retry {
+  appearance: none;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  border: 2px solid #221c13;
+  border-radius: 6px;
+  background: var(--yellow);
+  padding: 0 14px;
+  color: #221c13;
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+html.app-shell .app-offline-retry:active { transform: translate(1px, 1px); }
+
+/* "Ainda sem conexão": the same button, in the paper of the strip's text, for a moment. */
+html.app-shell .app-offline-retry.is-still {
+  border-color: var(--paper);
+  background: transparent;
+  color: var(--paper);
+  font-family: 'Archivo Narrow', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* What sticks to the top of a page sticks under the bar, and a jump to an anchor clears it. */
+html.app-shell .app-offline-bar ~ .app.app-shell-on {
+  --shell-top: calc(var(--safe-top) + var(--shell-header-h) + var(--shell-offline-h));
+}
+
+html.app-shell:has(.app-offline-bar) {
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h));
+}

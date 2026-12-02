@@ -1,0 +1,361 @@
+{
+  "id": "2012-man-city",
+  "year": 2012,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Premier League 2012",
+    "en": "Premier League 2012",
+    "es": "Premier League 2012"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "O gol de Sergio Aguero aos 93:20 contra o QPR arrancou o título do Manchester United no saldo de gols, encerrando a espera de 44 anos do City por uma coroa de liga.",
+    "en": "Sergio Aguero's stoppage-time goal at 93:20 against QPR snatched the title from Manchester United on goal difference, ending City's 44-year wait for a league crown.",
+    "es": "El gol de Sergio Aguero a los 93:20 contra el QPR le arrebató el título al Manchester United por diferencia de goles, poniendo fin a la espera de 44 años del City por una corona de liga."
+  },
+  "players": [
+    {
+      "name": "Joe Hart",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England's number one who kept a division-high tally of clean sheets in the title win"
+      }
+    },
+    {
+      "name": "Costel Pantilimon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Towering Romanian deputy keeper in the championship squad"
+      }
+    },
+    {
+      "name": "Pablo Zabaleta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless, combative right-back and a cult hero of the Etihad"
+      }
+    },
+    {
+      "name": "Micah Richards",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful, athletic England defender who rotated across the right and centre"
+      }
+    },
+    {
+      "name": "Vincent Kompany",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Commanding captain whose header against United proved decisive in the run-in"
+      }
+    },
+    {
+      "name": "Joleon Lescott",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable England centre-half who partnered Kompany in the title defence"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Ivorian centre-back providing leadership and cover"
+      }
+    },
+    {
+      "name": "Gael Clichy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick, dependable French left-back signed from Arsenal"
+      }
+    },
+    {
+      "name": "Aleksandar Kolarov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Serbian left-back with a thunderous free-kick and set-piece threat"
+      }
+    },
+    {
+      "name": "Yaya Toure",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Imperious box-to-box force whose power and goals drove City to the title"
+      }
+    },
+    {
+      "name": "Gareth Barry",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Disciplined holding midfielder who gave the side balance and control"
+      }
+    },
+    {
+      "name": "Nigel de Jong",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Dutch destroyer who shielded the back four"
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sublime Spanish playmaker whose vision and passing lit up the championship season"
+      }
+    },
+    {
+      "name": "Samir Nasri",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Skilful French creator who added flair on the flanks and through the middle"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile, relentless England midfielder valued for his work-rate"
+      }
+    },
+    {
+      "name": "Adam Johnson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tricky English winger offering pace and trickery off the bench"
+      }
+    },
+    {
+      "name": "Sergio Aguero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Scorer of the most iconic goal in Premier League history at 93:20 to win the title"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Fiery Argentine striker who returned to fire crucial goals in the run-in"
+      }
+    },
+    {
+      "name": "Mario Balotelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Unpredictable Italian whose assist for Aguero's winner sealed the title"
+      }
+    },
+    {
+      "name": "Edin Dzeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Bosnian target man whose late equaliser against QPR set up the dramatic finale"
+      }
+    },
+    {
+      "name": "Stefan Savic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Young Montenegrin centre-back providing defensive depth"
+      }
+    },
+    {
+      "name": "Owen Hargreaves",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced England midfielder hampered by injuries during the campaign"
+      }
+    }
+  ]
+}

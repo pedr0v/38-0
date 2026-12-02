@@ -1,0 +1,244 @@
+{
+  "id": "2019-borussia-dortmund",
+  "year": 2019,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Vice da Bundesliga 2019",
+    "en": "Bundesliga 2019 runners-up",
+    "es": "Subcampeón de la Bundesliga 2019"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A primeira temporada de Lucien Favre no Dortmund começou com 15 jogos de invencibilidade na Bundesliga, algo que nenhum técnico do clube tinha conseguido antes. O título foi decidido na última rodada e o time terminou com 76 pontos, dois atrás do Bayern de Munique. O Dortmund venceu o Bayern por 3 a 2 em casa, mas perdeu por 5 a 0 em Munique. Paco Alcácer marcou 18 gols na liga e Marco Reus fez 21 na temporada.",
+    "en": "Lucien Favre's first season at Dortmund began with 15 Bundesliga matches unbeaten, the first Dortmund coach ever to do so. The title went to the final matchday and Dortmund finished on 76 points, two behind Bayern Munich. They beat Bayern 3-2 at home but lost 5-0 in Munich. Paco Alcácer scored 18 league goals and Marco Reus 21 in all competitions.",
+    "es": "La primera temporada de Lucien Favre en el Dortmund empezó con 15 partidos invicto en la Bundesliga, algo que ningún entrenador del club había logrado antes. El título se definió en la última jornada y el equipo terminó con 76 puntos, a dos del Bayern Múnich. El Dortmund le ganó 3 a 2 al Bayern en casa, pero perdió 5 a 0 en Múnich. Paco Alcácer marcó 18 goles en la liga y Marco Reus hizo 21 en la temporada."
+  },
+  "players": [
+    {
+      "name": "Roman Bürki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dan-Axel Zagadou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Abdou Diallo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Achraf Hakimi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Delaney",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jadon Sancho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paco Alcácer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Götze",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Reus",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raphaël Guerreiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mahmoud Dahoud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maximilian Philipp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Pulisic",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Łukasz Piszczek",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marius Wolf",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Axel Witsel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Schmelzer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julian Weigl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jacob Bruun Larsen",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marwin Hitz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ömer Toprak",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

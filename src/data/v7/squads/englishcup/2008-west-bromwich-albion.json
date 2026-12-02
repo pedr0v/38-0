@@ -1,0 +1,242 @@
+{
+  "id": "2008-west-bromwich-albion",
+  "year": 2008,
+  "club": "West Bromwich Albion",
+  "shortName": "WBA",
+  "title": {
+    "pt": "Championship 2008",
+    "en": "Championship 2008",
+    "es": "Championship 2008"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#091453",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O West Brom venceu a Championship 2007-08 jogando um atraente futebol de passes sob o comando de Tony Mowbray.",
+    "en": "West Brom won the 2007-08 Championship playing attractive passing football under Tony Mowbray.",
+    "es": "El West Brom ganó la Championship 2007-08 jugando un atractivo fútbol de pases bajo el mando de Tony Mowbray."
+  },
+  "players": [
+    {
+      "name": "Dean Kiely",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper who steadied the promotion-winning side"
+      }
+    },
+    {
+      "name": "Carl Hoefkens",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Belgian right-back who started most of the title campaign"
+      }
+    },
+    {
+      "name": "Jonathan Greening",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and creative hub of the championship side"
+      }
+    },
+    {
+      "name": "Neil Clement",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving defender and set-piece threat"
+      }
+    },
+    {
+      "name": "Paul Robinson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative left-back who marauded forward"
+      }
+    },
+    {
+      "name": "Leon Barnett",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-half anchoring the back line"
+      }
+    },
+    {
+      "name": "Robert Koren",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Slovenian playmaker with an eye for goal"
+      }
+    },
+    {
+      "name": "Chris Brunt",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided midfielder with a thunderous left foot"
+      }
+    },
+    {
+      "name": "Zoltan Gera",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hungarian attacking midfielder and fan favourite"
+      }
+    },
+    {
+      "name": "Kevin Phillips",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran goal poacher who fired the side to the title"
+      }
+    },
+    {
+      "name": "Ishmael Miller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful young striker and goal threat"
+      }
+    },
+    {
+      "name": "Roman Bednar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Czech forward providing scoring depth"
+      }
+    },
+    {
+      "name": "Jonathan Phillips",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield cover for the title-winning squad"
+      }
+    },
+    {
+      "name": "Pele",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Portuguese-Bissau-Guinean midfielder adding bite in the middle"
+      }
+    }
+  ]
+}

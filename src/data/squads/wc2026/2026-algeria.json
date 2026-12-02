@@ -1,0 +1,424 @@
+{
+  "id": "2026-algeria",
+  "year": 2026,
+  "club": "Algeria",
+  "shortName": "ALG",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#007A3D",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "De volta à Copa pela primeira vez desde 2014, a Argélia de Vladimir Petković estreou levando 3 a 0 da Argentina, com hat-trick de Messi. Reagiu com uma virada por 2 a 1 sobre a Jordânia e um 3 a 3 frenético com a Áustria, com dois gols de Mahrez, e passou como uma das melhores terceiras. Parou nos 16 avos de final, derrotada por 2 a 0 pela Suíça em Vancouver.",
+    "en": "Back at the World Cup for the first time since 2014, Vladimir Petković's Algeria opened with a 3-0 loss to Argentina and a Messi hat-trick. They came from behind to beat Jordan 2-1, drew a frantic 3-3 with Austria thanks to two Mahrez goals and went through as one of the best third-placed teams. They went out in the round of 32, beaten 2-0 by Switzerland in Vancouver.",
+    "es": "De vuelta en un Mundial por primera vez desde 2014, la Argelia de Vladimir Petković debutó con un 3 a 0 ante Argentina y triplete de Messi. Remontó para ganarle 2 a 1 a Jordania, empató 3 a 3 con Austria con dos goles de Mahrez y avanzó como uno de los mejores terceros. Quedó fuera en los dieciseisavos de final, al caer 2 a 0 ante Suiza en Vancouver."
+  },
+  "players": [
+    {
+      "name": "Riyad Mahrez",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão, campeão da Premier League e da Champions, craque histórico da Argélia.",
+          "en": "Captain, Premier League and Champions League winner, a historic star for Algeria.",
+          "es": "Capitán, campeón de la Premier League y de la Champions, crack histórico de Argelia."
+        }
+      }
+    },
+    {
+      "name": "Amine Gouiri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante de mobilidade, artilheiro da nova geração argelina.",
+          "en": "Mobile striker, top scorer of the new Algerian generation.",
+          "es": "Delantero centro con movilidad, goleador de la nueva generación argelina."
+        }
+      }
+    },
+    {
+      "name": "Houssem Aouar",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia técnico ex-Lyon, optou por representar a Argélia.",
+          "en": "Technical midfielder formerly at Lyon, chose to represent Algeria.",
+          "es": "Mediocampista técnico ex-Lyon, optó por representar a Argelia."
+        }
+      }
+    },
+    {
+      "name": "Ramy Bensebaïni",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo do Borussia Dortmund, forte na marcação e no jogo aéreo.",
+          "en": "Borussia Dortmund left-back, strong in marking and in the air.",
+          "es": "Lateral izquierdo del Borussia Dortmund, fuerte en la marca y en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Mohamed Amoura",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante explosivo destaque do Wolfsburg na Bundesliga.",
+          "en": "Explosive forward, a standout for Wolfsburg in the Bundesliga.",
+          "es": "Atacante explosivo, destacado del Wolfsburg en la Bundesliga."
+        }
+      }
+    },
+    {
+      "name": "Rayan Aït-Nouri",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo do Manchester City, ofensivo e veloz pelo corredor.",
+          "en": "Manchester City left-back, attacking and quick down the flank.",
+          "es": "Lateral izquierdo del Manchester City, ofensivo y veloz por la banda."
+        }
+      }
+    },
+    {
+      "name": "Aïssa Mandi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro mais experiente e capitão da defesa, recordista de jogos pela Argélia.",
+          "en": "Most experienced centre-back and defensive leader, Algeria's record cap holder.",
+          "es": "Central más experimentado y líder de la defensa, recordista de partidos por Argelia."
+        }
+      }
+    },
+    {
+      "name": "Ibrahim Maza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia-atacante jovem do Bayer Leverkusen, talento da nova geração argelina.",
+          "en": "Young attacking midfielder at Bayer Leverkusen, a talent of the new Algerian generation.",
+          "es": "Mediapunta joven del Bayer Leverkusen, talento de la nueva generación argelina."
+        }
+      }
+    },
+    {
+      "name": "Farès Chaïbi",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia do Eintracht Frankfurt, dinâmico e versátil no meio-campo.",
+          "en": "Eintracht Frankfurt midfielder, dynamic and versatile in the middle.",
+          "es": "Mediocampista del Eintracht Frankfurt, dinámico y versátil en el centro."
+        }
+      }
+    },
+    {
+      "name": "Anis Hadj Moussa",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta-direita do Feyenoord, drible e gols pela banda na Eredivisie.",
+          "en": "Feyenoord right winger, dribbling and goals on the flank in the Eredivisie.",
+          "es": "Extremo derecho del Feyenoord, regate y goles por la banda en la Eredivisie."
+        }
+      }
+    },
+    {
+      "name": "Hicham Boudaoui",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Nice, intenso na marcação e na recuperação de bolas.",
+          "en": "Nice defensive midfielder, intense in pressing and ball recovery.",
+          "es": "Mediocampista defensivo del Niza, intenso en la marca y la recuperación."
+        }
+      }
+    },
+    {
+      "name": "Nabil Bentaleb",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de equilíbrio, retorno consistente ao meio-campo dos Fennecs.",
+          "en": "Balancing defensive midfielder, a consistent return to the Fennecs' midfield.",
+          "es": "Mediocampista defensivo de equilibrio, regreso consistente al mediocampo de los Fennecs."
+        }
+      }
+    },
+    {
+      "name": "Rafik Belghali",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-direito do Hellas Verona, energia e apoio ofensivo pela direita.",
+          "en": "Hellas Verona right-back, energy and attacking support down the right.",
+          "es": "Lateral derecho del Hellas Verona, energía y apoyo ofensivo por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Mohamed Amine Tougaï",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Espérance de Tunis, sólido na marcação e no jogo aéreo.",
+          "en": "Espérance de Tunis centre-back, solid in marking and in the air.",
+          "es": "Central del Espérance de Túnez, sólido en la marca y en el juego aéreo."
+        }
+      }
+    },
+    {
+      "name": "Luca Zidane",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro do Granada e filho de Zinedine Zidane, titular na nova era da Argélia.",
+          "en": "Granada goalkeeper and son of Zinedine Zidane, starter in Algeria's new era.",
+          "es": "Portero del Granada e hijo de Zinedine Zidane, titular en la nueva era de Argelia."
+        }
+      }
+    },
+    {
+      "name": "Jaouen Hadjam",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo do Young Boys, opção de renovação na lateral.",
+          "en": "Young Boys left-back, an option to refresh the full-back position.",
+          "es": "Lateral izquierdo del Young Boys, opción de renovación en el lateral."
+        }
+      }
+    },
+    {
+      "name": "Oussama Benbot",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do USM Alger, reserva oriundo do futebol argelino.",
+          "en": "USM Alger goalkeeper, a reserve from the domestic Algerian league.",
+          "es": "Portero del USM Argel, suplente proveniente del fútbol argelino."
+        }
+      }
+    },
+    {
+      "name": "Melvin Mastil",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Stade Nyonnais, terceiro arqueiro da convocação.",
+          "en": "Stade Nyonnais goalkeeper, third choice in the call-up.",
+          "es": "Portero del Stade Nyonnais, tercer arquero de la convocatoria."
+        }
+      }
+    },
+    {
+      "name": "Ramiz Zerrouki",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante do Feyenoord, motor de recuperação e distribuição no meio.",
+          "en": "Feyenoord defensive midfielder, an engine of ball recovery and distribution.",
+          "es": "Mediocampista defensivo del Feyenoord, motor de recuperación y distribución."
+        }
+      }
+    },
+    {
+      "name": "Yacine Titraoui",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Charleroi, opção de equilíbrio e passe no setor.",
+          "en": "Charleroi midfielder, an option for balance and passing in the middle.",
+          "es": "Mediocampista del Charleroi, opción de equilibrio y pase en el sector."
+        }
+      }
+    },
+    {
+      "name": "Samir Chergui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Red Star, jovem reforço para a linha defensiva dos Fennecs.",
+          "en": "Red Star centre-back, a young addition to the Fennecs' back line.",
+          "es": "Central del Red Star, joven refuerzo para la línea defensiva de los Fennecs."
+        }
+      }
+    },
+    {
+      "name": "Zineddine Belaïd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do JS Kabylie, representante do campeonato argelino na defesa.",
+          "en": "JS Kabylie centre-back, a domestic-league representative in defence.",
+          "es": "Central del JS Kabylie, representante de la liga argelina en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Achref Abada",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito do USM Alger, opção defensiva da liga local.",
+          "en": "USM Alger right-back, a defensive option from the domestic league.",
+          "es": "Lateral derecho del USM Argel, opción defensiva de la liga local."
+        }
+      }
+    },
+    {
+      "name": "Adil Boulbina",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Al-Duhail, drible e criatividade vindo do futebol do Catar.",
+          "en": "Al-Duhail winger, dribbling and creativity coming from Qatari football.",
+          "es": "Extremo del Al-Duhail, regate y creatividad procedente del fútbol catarí."
+        }
+      }
+    },
+    {
+      "name": "Nadhir Benbouali",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante do Győr, opção de área e referência na frente.",
+          "en": "Győr centre-forward, a penalty-box option and focal point up front.",
+          "es": "Delantero centro del Győr, opción de área y referencia en ataque."
+        }
+      }
+    },
+    {
+      "name": "Farès Ghedjemis",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Frosinone, velocidade e profundidade pelas pontas na Itália.",
+          "en": "Frosinone winger, pace and depth out wide in Italian football.",
+          "es": "Extremo del Frosinone, velocidad y profundidad por las bandas en Italia."
+        }
+      }
+    }
+  ]
+}

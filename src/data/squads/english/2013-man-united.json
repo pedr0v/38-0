@@ -1,0 +1,380 @@
+{
+  "id": "2013-man-united",
+  "year": 2013,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 2013",
+    "en": "Premier League 2013",
+    "es": "Premier League 2013"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFE500"
+  },
+  "curiosity": {
+    "pt": "O United reconquistou o título em 2013 com um 20º campeonato inglês, uma despedida à altura na última temporada de Sir Alex Ferguson após quase 27 anos no comando.",
+    "en": "United regained the title in 2013 with a 20th English championship, a fitting send-off in Sir Alex Ferguson's final season after nearly 27 years in charge.",
+    "es": "El United reconquistó el título en 2013 con un 20º campeonato inglés, una despedida a la altura en la última temporada de Sir Alex Ferguson tras casi 27 años al mando."
+  },
+  "players": [
+    {
+      "name": "David de Gea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish goalkeeper who silenced the doubters with a string of brilliant displays"
+      }
+    },
+    {
+      "name": "Anders Lindegaard",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Danish back-up goalkeeper covering through the campaign"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic Brazilian full-back enjoying his most consistent season"
+      }
+    },
+    {
+      "name": "Patrice Evra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "experienced France left-back and a reliable attacking outlet"
+      }
+    },
+    {
+      "name": "Rio Ferdinand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran England centre-back whose reading of the game remained elite"
+      }
+    },
+    {
+      "name": "Nemanja Vidic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "warrior Serbian captain returning to lead the defence after injury"
+      }
+    },
+    {
+      "name": "Jonny Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed Northern Irish centre-back enjoying an excellent campaign"
+      }
+    },
+    {
+      "name": "Phil Jones",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile young Englishman used across defence and midfield"
+      }
+    },
+    {
+      "name": "Chris Smalling",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young English defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Alexander Buttner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch left-back offering attacking depth"
+      }
+    },
+    {
+      "name": "Michael Carrick",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed England passer enjoying one of his finest seasons orchestrating play"
+      }
+    },
+    {
+      "name": "Tom Cleverley",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tidy young English midfielder offering energy in the centre"
+      }
+    },
+    {
+      "name": "Nick Powell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English midfielder providing depth in the engine room"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "evergreen Welsh great still influential as he approached 40"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian midfielder now on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Antonio Valencia",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Ecuadorian winger providing width and crosses down the right"
+      }
+    },
+    {
+      "name": "Nani",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Portuguese winger offering flair from the bench"
+      }
+    },
+    {
+      "name": "Ashley Young",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England winger adding pace and delivery from wide areas"
+      }
+    },
+    {
+      "name": "Shinji Kagawa",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "gifted Japanese playmaker who scored a memorable hat-trick during the title run"
+      }
+    },
+    {
+      "name": "Robin van Persie",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Dutch striker whose 26 goals, including a stunning hat-trick, won the title"
+      }
+    },
+    {
+      "name": "Wayne Rooney",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England talisman whose creativity and goals underpinned the attack"
+      }
+    },
+    {
+      "name": "Javier Hernandez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Mexican 'Chicharito' whose instinctive finishing brought vital goals"
+      }
+    },
+    {
+      "name": "Danny Welbeck",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic young English forward offering pace and versatility"
+      }
+    }
+  ]
+}

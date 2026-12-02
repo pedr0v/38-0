@@ -1,0 +1,389 @@
+{
+  "id": "2000-cruzeiro-cdb",
+  "year": 2000,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Copa do Brasil 2000",
+    "en": "Copa do Brasil 2000",
+    "es": "Copa do Brasil 2000"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Invicta na competição, a Raposa fez história ao bater o São Paulo na final e levantar sua terceira Copa do Brasil, com Oséas (10 gols) cravado como artilheiro do torneio.",
+    "en": "Unbeaten in the competition, the Raposa made history by beating São Paulo in the final and lifting its third Copa do Brasil, with Oséas (10 goals) confirmed as the tournament's top scorer.",
+    "es": "Invicta en la competición, la Raposa hizo historia al vencer al São Paulo en la final y levantar su tercera Copa do Brasil, con Oséas (10 goles) consagrado como goleador del torneo."
+  },
+  "players": [
+    {
+      "name": "André",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular da campanha do tricampeonato"
+      }
+    },
+    {
+      "name": "Jefferson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Rodrigo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito titular na campanha invicta"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção na lateral direita do time campeão"
+      }
+    },
+    {
+      "name": "Cris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro elegante que viraria ídolo do Lyon na França"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "firmeza na zaga celeste do tricampeonato"
+      }
+    },
+    {
+      "name": "Luisão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro que se tornaria lenda do Benfica"
+      }
+    },
+    {
+      "name": "Juan Pablo Sorín",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral argentino de raça, futuro capitão da Argentina"
+      }
+    },
+    {
+      "name": "Alexander Viveros",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor colombiano versátil do elenco campeão"
+      }
+    },
+    {
+      "name": "Donizete Oliveira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do meio-campo tricampeão"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "craque da Seleção e maestro do meio-campo celeste"
+      }
+    },
+    {
+      "name": "Marcos Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de ligação no time da terceira Copa"
+      }
+    },
+    {
+      "name": "Geovanni",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talento decisivo que brilharia em Benfica e Manchester City"
+      }
+    },
+    {
+      "name": "Jackson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pela direita na campanha do título"
+      }
+    },
+    {
+      "name": "Oséas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Copa do Brasil 2000 com 10 gols"
+      }
+    },
+    {
+      "name": "Fábio Júnior",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ex-Roma, marcou na final contra o São Paulo"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano craque da Seleção dando categoria ao ataque"
+      }
+    },
+    {
+      "name": "Alex Mineiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que se firmaria como goleador na década"
+      }
+    },
+    {
+      "name": "Marcelo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "a Bola de Canhão como opção no ataque celeste"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição no elenco campeão"
+      }
+    },
+    {
+      "name": "Mancuso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem completando o grupo do tricampeonato"
+      }
+    },
+    {
+      "name": "Sérgio Manoel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção de meio-campo no elenco celeste"
+      }
+    },
+    {
+      "name": "Alonso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva da campanha campeã"
+      }
+    },
+    {
+      "name": "Marcelo Djian",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição no grupo do título"
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "id": "chile-1962",
+  "year": 1962,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Terceiro lugar 1962",
+    "en": "Third Place 1962",
+    "es": "Tercer lugar 1962"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "curiosity": {
+    "pt": "Os anfitriões, apoiados na equipe coesa de Fernando Riera, conquistaram o bronze, sua melhor campanha em Copas do Mundo, com Leonel Sánchez dividindo a artilharia com quatro gols. Mesmo assim, a campanha é mais lembrada pela Batalha de Santiago — uma vitória por 2 a 0 sobre a Itália tão violenta que a BBC a chamou de 'a mais estúpida, terrível, repugnante e vergonhosa exibição de futebol da história do esporte'.",
+    "en": "The hosts rode Fernando Riera's tight-knit side to bronze, their best World Cup ever, with Leonel Sánchez sharing the top-scorer honours on four goals. Yet the campaign is remembered most for the Battle of Santiago — a 2-0 win over Italy so violent the BBC called it 'the most stupid, appalling, disgusting and disgraceful exhibition of football in the history of the game'.",
+    "es": "Los anfitriones, apoyados en el cohesionado equipo de Fernando Riera, conquistaron el bronce, su mejor campaña en Copas del Mundo, con Leonel Sánchez compartiendo el título de goleador con cuatro goles. Aun así, la campaña se recuerda sobre todo por la Batalla de Santiago — una victoria por 2-0 sobre Italia tan violenta que la BBC la llamó 'la exhibición de fútbol más estúpida, atroz, repugnante y vergonzosa de la historia del deporte'."
+  },
+  "players": [
+    {
+      "name": "Leonel Sánchez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Joint top scorer of 1962 with four goals — his ferocious left foot (and the infamous left hook he threw unpunished in the Battle of Santiago) defined the hosts' run."
+      }
+    },
+    {
+      "name": "Jorge Toro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Chile's 23-year-old midfield conductor: sealed the Battle of Santiago win over Italy and curled a famous free-kick past Gilmar in the semi-final against Brazil."
+      }
+    },
+    {
+      "name": "Eladio Rojas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Box-to-box hero of the knockouts: drilled the winner past Yashin in the quarter-final, then struck in the last minute against Yugoslavia to clinch the bronze."
+      }
+    },
+    {
+      "name": "Luis Eyzaguirre",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Universidad de Chile's elegant right-back, rated among the world's best in his position after playing every minute of the bronze campaign."
+      }
+    },
+    {
+      "name": "Misael Escuti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Colo-Colo's 35-year-old keeper who guarded the hosts' goal in five of their six matches, standing down only for the bronze-medal decider."
+      }
+    },
+    {
+      "name": "Raúl Sánchez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Santiago Wanderers stopper who anchored the back line through the bruising group stage and the run to bronze."
+      }
+    },
+    {
+      "name": "Jaime Ramírez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran winger who scored in the opening win over Switzerland and broke the deadlock in the Battle of Santiago."
+      }
+    },
+    {
+      "name": "Sergio Navarro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and left-back who led the hosts out for the Battle of Santiago and kept a fractious campaign pointed at bronze."
+      }
+    },
+    {
+      "name": "Alberto Fouilloux",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Universidad Católica's quick 21-year-old inside-forward, the youthful spark in Riera's forward line."
+      }
+    },
+    {
+      "name": "Carlos Contreras",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Universidad de Chile's destroyer who did the dirty work in front of the back four all tournament."
+      }
+    },
+    {
+      "name": "Honorino Landa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Unión Española's first-choice centre-forward, sent off in the semi-final against Brazil on the same afternoon Garrincha saw red."
+      }
+    },
+    {
+      "name": "Armando Tobar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Universidad Católica forward who stepped into the knockout matches of the bronze run."
+      }
+    },
+    {
+      "name": "Carlos Campos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Universidad de Chile's prolific 'Tanque', a feared league goalscorer waiting his turn behind Landa."
+      }
+    },
+    {
+      "name": "Mario Moreno",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Colo-Colo's right winger, the alternative to Ramírez on the hosts' flank."
+      }
+    },
+    {
+      "name": "Humberto Cruz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young Santiago Morning defender who would return as a mainstay of Chile's 1966 side."
+      }
+    },
+    {
+      "name": "Mario Ortiz",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Colo-Colo midfielder who deputised in the engine room when Riera rotated."
+      }
+    },
+    {
+      "name": "Manuel Rodríguez",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Unión Española defender providing cover on the left of the hosts' back line."
+      }
+    },
+    {
+      "name": "Braulio Musso",
+      "pos": [
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Universidad de Chile veteran back at a World Cup twelve years after playing in 1950."
+      }
+    },
+    {
+      "name": "Adán Godoy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Santiago Morning's keeper who made his Chile debut in the 1-0 third-place win over Yugoslavia, keeping a clean sheet in the bronze-medal match."
+      }
+    },
+    {
+      "name": "Sergio Valdés",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Universidad Católica defender held in reserve behind Eyzaguirre and the first-choice back line."
+      }
+    },
+    {
+      "name": "Hugo Lepe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Santiago Morning centre-half on standby for the hosts' bronze-medal campaign."
+      }
+    },
+    {
+      "name": "Manuel Astorga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Universidad de Chile's young third-choice goalkeeper in the squad of '62."
+      }
+    }
+  ]
+}

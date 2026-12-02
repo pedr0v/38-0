@@ -1,0 +1,272 @@
+{
+  "id": "england-1990",
+  "year": 1990,
+  "club": "England",
+  "shortName": "ENG",
+  "title": {
+    "pt": "Quarto lugar 1990",
+    "en": "Fourth Place 1990",
+    "es": "Cuarto lugar 1990"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#CF081F"
+  },
+  "curiosity": {
+    "pt": "Bobby Robson mudou para um esquema com líbero no meio do torneio e a Inglaterra, apoiada no voleio de última hora de Platt e na frieza de Lineker, foi até a semifinal contra a Alemanha Ocidental — perdida nos pênaltis enquanto as lágrimas de Gazza, Pearce, Waddle e o Nessun Dorma viravam folclore nacional, ainda a melhor campanha da Inglaterra em solo estrangeiro.",
+    "en": "Bobby Robson switched to a sweeper system mid-tournament and England rode Platt's last-minute volley and Lineker's nerve all the way to a semi-final against West Germany — lost on penalties as Gazza's tears, Pearce, Waddle and Nessun Dorma became national folklore, still England's best finish on foreign soil.",
+    "es": "Bobby Robson cambió a un sistema con líbero a mitad del torneo e Inglaterra, apoyada en la volea de último minuto de Platt y la sangre fría de Lineker, llegó hasta la semifinal contra Alemania Occidental — perdida en los penales mientras las lágrimas de Gazza, Pearce, Waddle y el Nessun Dorma se volvían folclore nacional, todavía la mejor campaña de Inglaterra en suelo extranjero."
+  },
+  "players": [
+    {
+      "name": "Gary Lineker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Four goals in Italy, including the ice-cold equaliser against West Germany — and the 'have a word with him' gesture as Gazza's tears fell."
+      }
+    },
+    {
+      "name": "Paul Gascoigne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The breakout star of Italia '90, named in FIFA's All-Star team — his tears at the booking that would have kept him out of the final defined a World Cup."
+      }
+    },
+    {
+      "name": "Peter Shilton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "At 40, bowed out in the third-place match with a world-record 125th cap after keeping England in the semi-final to the very end."
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain Marvel's third World Cup ended two games in when injury sent him home, the armband passing to Butcher as Platt seized his place."
+      }
+    },
+    {
+      "name": "Des Walker",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "'You'll never beat Des Walker' — the recovery pace that made England's back line believable for seven matches."
+      }
+    },
+    {
+      "name": "Stuart Pearce",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Psycho's thunderous free kicks drove England forward all tournament — then his shootout penalty was blocked by Illgner's legs."
+      }
+    },
+    {
+      "name": "Chris Waddle",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Hit the post in extra time of the semi-final, then blazed the decisive penalty over the bar in Turin."
+      }
+    },
+    {
+      "name": "David Platt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Swivelled onto Gascoigne's free kick in the 119th minute to beat Belgium — the volley that launched a career and replaced Robson in the XI."
+      }
+    },
+    {
+      "name": "Terry Butcher",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Took the armband when Robson went home and anchored the new three-man defence until his substitution in the semi-final."
+      }
+    },
+    {
+      "name": "John Barnes",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "England's most gifted winger started the run but had a goal ruled out against Belgium before injury cut his tournament short."
+      }
+    },
+    {
+      "name": "Peter Beardsley",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lineker's clever foil of the late eighties, a starter early in Italy before Bobby Robson reshaped the attack around Platt and Gascoigne."
+      }
+    },
+    {
+      "name": "Mark Wright",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "The sweeper who made the new system work — and headed the winner against Egypt from Gascoigne's free kick."
+      }
+    },
+    {
+      "name": "Paul Parker",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "QPR's quick wing-back won the right flank mid-tournament; his cruel deflection looped Brehme's free kick over Shilton in the semi-final."
+      }
+    },
+    {
+      "name": "Trevor Steven",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Rangers' tidy wide man sent on for Butcher in extra time of the semi-final as England chased the game."
+      }
+    },
+    {
+      "name": "Steve McMahon",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Liverpool's enforcer, the bite off the bench whenever England's midfield needed protecting."
+      }
+    },
+    {
+      "name": "Gary Stevens",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the group stage on the right before Paul Parker claimed the flank in the sweeper switch."
+      }
+    },
+    {
+      "name": "Neil Webb",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Fought back from a ruptured Achilles just to make the plane, a passing option from the bench."
+      }
+    },
+    {
+      "name": "Steve Bull",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Wolves' lower-division folk hero who bullied World Cup defences off the bench without ever playing top-flight football."
+      }
+    },
+    {
+      "name": "Steve Hodge",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Owner of Maradona's 'Hand of God' shirt from '86, this time a squad man watching from the fringes in Italy."
+      }
+    },
+    {
+      "name": "Chris Woods",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rangers' number one in waiting, eternal understudy to Shilton's record-breaking gloves."
+      }
+    },
+    {
+      "name": "Tony Dorigo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Pearce's elegant understudy who got his World Cup minutes in the third-place match against Italy."
+      }
+    },
+    {
+      "name": "Dave Beasant",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wimbledon's FA Cup penalty-saving giant, flown out late as cover when David Seaman broke a thumb."
+      }
+    }
+  ]
+}

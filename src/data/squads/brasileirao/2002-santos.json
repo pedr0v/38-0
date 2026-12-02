@@ -1,0 +1,392 @@
+{
+  "id": "2002-santos",
+  "year": 2002,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Brasileirão 2002",
+    "en": "Brasileirão 2002",
+    "es": "Brasileirão 2002"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Leão apostou nos meninos da Vila e o Santos de Robinho e Diego, oitavo colocado na primeira fase, atropelou o Corinthians na final com direito às pedaladas históricas de Robinho.",
+    "en": "Leão bet on the Vila boys and the Santos of Robinho and Diego, eighth-placed in the first phase, ran over Corinthians in the final, complete with Robinho's historic stepovers.",
+    "es": "Leão apostó por los chicos de la Vila y el Santos de Robinho y Diego, octavo colocado en la primera fase, arrolló a Corinthians en la final con derecho a las bicicletas históricas de Robinho."
+  },
+  "players": [
+    {
+      "name": "Fábio Costa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Goleiro seguro e de personalidade, base da campanha do título de 2002"
+      }
+    },
+    {
+      "name": "Júlio Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva contratado a custo baixo, depois fez carreira na Roma"
+      }
+    },
+    {
+      "name": "Maurinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Contratação modesta que virou titular da lateral direita campeã"
+      }
+    },
+    {
+      "name": "Michel",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versátil, foi titular na decisão contra o Corinthians"
+      }
+    },
+    {
+      "name": "André Luís",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro de imposição física na campanha do tri santista"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro técnico revelado na Vila, futuro gigante de PSV e Chelsea"
+      }
+    },
+    {
+      "name": "Preto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular na final, raça e entrega na zaga alvinegra"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral-artilheiro de apoio constante, ídolo da arquibancada da Vila"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opção da base para a lateral esquerda no elenco campeão"
+      }
+    },
+    {
+      "name": "Paulo Almeida",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Primeiro volante que dava liberdade aos meninos da Vila"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Box-to-box do título, chegaria à Seleção e à longa carreira no Sevilla"
+      }
+    },
+    {
+      "name": "Robert",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Meia experiente do rodízio do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Elano",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Menino da Vila de chegada e chute forte, futuro Manchester City e Seleção"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gênio de 17 anos, maestro do título e revelação do campeonato"
+      }
+    },
+    {
+      "name": "Robinho",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "As pedaladas na final contra o Corinthians eternizaram o menino da Vila"
+      }
+    },
+    {
+      "name": "Alberto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Contratação barata que fez gol e história na decisão"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Atacante de referência no time-base da campanha"
+      }
+    },
+    {
+      "name": "Adiel",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Velocista do banco que ajudou na arrancada do título"
+      }
+    },
+    {
+      "name": "Odvan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Campeão da América pelo Vasco somando experiência na zaga"
+      }
+    },
+    {
+      "name": "Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro de reposição no elenco que encerrou o jejum"
+      }
+    },
+    {
+      "name": "Canindé",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Meia do rodízio no grupo dos meninos da Vila"
+      }
+    },
+    {
+      "name": "Wellington",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Meia do banco na campanha do tri santista"
+      }
+    },
+    {
+      "name": "Fabiano Souza",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ponta de velocidade no grupo campeão de 2002"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Atacante do elenco que devolveu o Santos ao topo"
+      }
+    }
+  ]
+}

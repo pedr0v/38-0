@@ -1,0 +1,224 @@
+{
+  "id": "2011-marseille",
+  "year": 2011,
+  "club": "Marseille",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Vice da Ligue 1 2011",
+    "en": "Ligue 1 2011 runners-up",
+    "es": "Subcampeón de la Ligue 1 2011"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#2faee0",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Campeão defensor, o Marseille de Didier Deschamps começou perdendo para o recém-promovido Caen e terminou em segundo com 68 pontos, oito atrás do Lille. Levou o Trophée des Champions nos pênaltis contra o PSG e a Coupe de la Ligue (1 a 0 no Montpellier, gol de Taye Taiwo). Na Champions League, venceu o Žilina por 7 a 0 fora de casa e caiu nas oitavas para o Manchester United. Loïc Rémy fez 14 gols na liga.",
+    "en": "The defending champions opened with a defeat to newly promoted Caen, and Didier Deschamps' Marseille finished second on 68 points, eight behind Lille. They won the Trophée des Champions on penalties against PSG and the Coupe de la Ligue (1-0 against Montpellier, a Taye Taiwo goal). In the Champions League they won 7-0 at Žilina before Manchester United knocked them out in the round of 16. Loïc Rémy scored 14 league goals.",
+    "es": "Campeón defensor, el Olympique de Marsella de Didier Deschamps debutó con una derrota ante el recién ascendido Caen y terminó segundo con 68 puntos, ocho menos que el Lille. Ganó el Trophée des Champions por penales ante el PSG y la Copa de la Liga francesa (1 a 0 al Montpellier, gol de Taye Taiwo). En la Champions League goleó 7 a 0 al Žilina de visitante y cayó en octavos ante el Manchester United. Loïc Rémy marcó 14 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "César Azpilicueta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Taye Taiwo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hilton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édouard Cissé",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benoît Cheyrou",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucho González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brandão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André-Pierre Gignac",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Loïc Rémy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Charles Kaboré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leyti N'Diaye",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jordan Ayew",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stéphane Mbia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fabrice Abriel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gabriel Heinze",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André Ayew",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Souleymane Diawara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rod Fanni",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mathieu Valbuena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

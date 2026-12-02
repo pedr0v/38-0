@@ -1,0 +1,264 @@
+{
+  "id": "copaamerica-1987-colombia",
+  "year": 1987,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1987",
+    "en": "Historic 1987 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1987"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1987.",
+    "en": "This team competed in the 1987 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1987."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "players": [
+    {
+      "name": "René Higuita",
+      "no": "1",
+      "club": "Atlético Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Carlos Perea",
+      "no": "2",
+      "club": "Atlético Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nolberto Molina",
+      "no": "3",
+      "club": "Atlético Nacional",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Fernando Herrera",
+      "no": "4",
+      "club": "Atlético Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Hoyos",
+      "no": "5",
+      "club": "Deportivo Cali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Pérez",
+      "no": "6",
+      "club": "Atlético Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antony de Ávila",
+      "no": "7",
+      "club": "América de Cali",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonel Álvarez",
+      "no": "8",
+      "club": "Atlético Nacional",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Jairo Galeano",
+      "no": "9",
+      "club": "Atlético Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Valderrama",
+      "no": "10",
+      "club": "Deportivo Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bernardo Redín",
+      "no": "11",
+      "club": "Deportivo Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Jiménez",
+      "no": "12",
+      "club": "Deportes Quindío",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Jairo Trellez",
+      "no": "13",
+      "club": "Atlético Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Mendoza",
+      "no": "14",
+      "club": "Atlético Junior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Angulo",
+      "no": "15",
+      "club": "Deportivo Cali",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Porras",
+      "no": "16",
+      "club": "América de Cali",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Coll",
+      "no": "17",
+      "club": "Atlético Junior",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Gómez",
+      "no": "18",
+      "club": "Millonarios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arnoldo Iguarán",
+      "no": "19",
+      "club": "Millonarios",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Álex Escobar",
+      "no": "20",
+      "club": "América de Cali",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

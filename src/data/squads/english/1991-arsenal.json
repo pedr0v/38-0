@@ -1,0 +1,281 @@
+{
+  "id": "1991-arsenal",
+  "year": 1991,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "First Division 1991",
+    "en": "First Division 1991",
+    "es": "First Division 1991"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de George Graham conquistou o título de 1991 perdendo apenas um jogo da liga em toda a temporada, apesar de uma dedução de dois pontos por uma briga generalizada em Old Trafford.",
+    "en": "George Graham's Arsenal won the 1991 title losing just one league game all season, despite a two-point deduction for a mass brawl at Old Trafford.",
+    "es": "El Arsenal de George Graham conquistó el título de 1991 perdiendo apenas un partido de la liga en toda la temporada, a pesar de una deducción de dos puntos por una pelea generalizada en Old Trafford."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Magnificent keeper who conceded a record-low 18 goals in the title season"
+      }
+    },
+    {
+      "name": "Alan Miller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Overlapping right-back and a pillar of the legendary back four"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative, tireless left-back, the other flank of the famous defence"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Inspirational captain and colossus, the heart of an impregnable defence"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Towering, dominant centre-half who barely gave strikers a kick"
+      }
+    },
+    {
+      "name": "David O'Leary",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Veteran, ball-playing defender and the club's record appearance-holder"
+      }
+    },
+    {
+      "name": "Andy Linighan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Big, dependable defensive cover signed to deepen the squad"
+      }
+    },
+    {
+      "name": "Michael Thomas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Energetic box-to-box midfielder, scorer of the 1989 title-winning goal"
+      }
+    },
+    {
+      "name": "David Rocastle",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Rocky, the gifted, beloved midfielder with grace and grit in equal measure"
+      }
+    },
+    {
+      "name": "Paul Davis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant deep-lying playmaker who dictated the rhythm"
+      }
+    },
+    {
+      "name": "Anders Limpar",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Dazzling Swedish winger whose flair and goals lit up the title win"
+      }
+    },
+    {
+      "name": "Alan Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Intelligent target man and the First Division's top scorer with 22 goals"
+      }
+    },
+    {
+      "name": "Paul Merson",
+      "pos": [
+        "CA",
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Mercurial, instinctive attacker brimming with creativity and goals"
+      }
+    },
+    {
+      "name": "Kevin Campbell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Powerful young striker whose burst of goals helped seal the title run-in"
+      }
+    },
+    {
+      "name": "Perry Groves",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Flame-haired cult-hero winger and effective impact substitute"
+      }
+    },
+    {
+      "name": "David Hillier",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Combative young holding midfielder breaking into the side"
+      }
+    },
+    {
+      "name": "Colin Pates",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Siggi Jonsson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pal Lydersen",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gus Caesar",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Niall Quinn",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Tall Irish target man before his move to Manchester City"
+      }
+    }
+  ]
+}

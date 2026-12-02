@@ -1,0 +1,365 @@
+{
+  "id": "2008-corinthians-b",
+  "year": 2008,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Série B 2008",
+    "en": "Série B 2008",
+    "es": "Série B 2008"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Após o trauma do rebaixamento de 2007, o Timão fez a melhor campanha da história da Série B, com 85 pontos, e garantiu o título goleando o Criciúma diante de uma multidão no Pacaembu.",
+    "en": "After the trauma of the 2007 relegation, Timão put together the best campaign in Série B history, with 85 points, and secured the title by thrashing Criciúma in front of a huge crowd at the Pacaembu.",
+    "es": "Tras el trauma del descenso de 2007, el Timão hizo la mejor campaña de la historia de la Série B, con 85 puntos, y aseguró el título goleando al Criciúma ante una multitud en el Pacaembu."
+  },
+  "players": [
+    {
+      "name": "Felipe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro menos vazado da competição, pilar do acesso"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão de 2008"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e lateral-direito experiente do acesso"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil do grupo campeão"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder da defesa do acesso"
+      }
+    },
+    {
+      "name": "Diego Sacomam",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme na campanha de 2008"
+      }
+    },
+    {
+      "name": "Diego Rincón",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor colombiano do elenco campeão"
+      }
+    },
+    {
+      "name": "André Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo ofensivo, depois convocado para a Seleção"
+      }
+    },
+    {
+      "name": "Morais",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção defensiva na lateral durante o acesso"
+      }
+    },
+    {
+      "name": "Cristian",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que segurou o meio-campo"
+      }
+    },
+    {
+      "name": "Bebeto",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição do grupo de 2008"
+      }
+    },
+    {
+      "name": "Elias",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base que explodiu na Série B e depois foi à Seleção"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia habilidoso, herói da Libertadores de 2004 pelo Porto"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia criativo do elenco do acesso"
+      }
+    },
+    {
+      "name": "Wellington Saci",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista jovem do grupo campeão"
+      }
+    },
+    {
+      "name": "Lulinha",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base, grande promessa da temporada"
+      }
+    },
+    {
+      "name": "Dentinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante da base, um dos artilheiros do time com 14 gols"
+      }
+    },
+    {
+      "name": "Herrera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante uruguaio, artilheiro do acesso com 14 gols"
+      }
+    },
+    {
+      "name": "Finazzi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de ofício que ajudou no setor ofensivo"
+      }
+    },
+    {
+      "name": "Mosquito",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz do elenco campeão"
+      }
+    },
+    {
+      "name": "Wendel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de apoio na campanha de 2008"
+      }
+    },
+    {
+      "name": "Diego Souza",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de variação do banco campeão"
+      }
+    }
+  ]
+}

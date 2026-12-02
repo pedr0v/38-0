@@ -1,0 +1,240 @@
+{
+  "id": "2017-rb-leipzig",
+  "year": 2017,
+  "club": "RB Leipzig",
+  "shortName": "RBL",
+  "title": {
+    "pt": "Vice da Bundesliga 2017",
+    "en": "Bundesliga 2017 runners-up",
+    "es": "Subcampeón de la Bundesliga 2017"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dd0741",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Na estreia na Bundesliga, o RB Leipzig de Ralph Hasenhüttl ficou em segundo, com 67 pontos, 15 atrás do Bayern, e garantiu vaga na Champions. A maior sequência de vitórias da liga foi dele, com oito, e o 2 a 1 sobre o Schalke em 3 de dezembro de 2016 manteve o time na liderança. Timo Werner fez 21 gols. Na Copa da Alemanha, caiu logo na primeira fase, nos pênaltis contra o Dynamo Dresden.",
+    "en": "In their first Bundesliga season, Ralph Hasenhüttl's RB Leipzig finished second on 67 points, 15 behind Bayern, and qualified for the Champions League. Their eight straight wins were the longest run in the league, and a 2-1 home win over Schalke on 3 December 2016 kept them top of the table. Timo Werner scored 21 goals. In the DFB-Pokal they went out in the first round on penalties to Dynamo Dresden.",
+    "es": "En su debut en la Bundesliga, el RB Leipzig de Ralph Hasenhüttl terminó segundo con 67 puntos, 15 menos que el Bayern, y se clasificó a la Champions. Sus ocho triunfos seguidos fueron la mejor racha de la liga, y el 2 a 1 al Schalke del 3 de diciembre de 2016 lo mantuvo en la cima. Timo Werner marcó 21 goles. En la Copa de Alemania cayó en la primera ronda, por penales ante el Dynamo Dresden."
+  },
+  "players": [
+    {
+      "name": "Fabio Coltorti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Willi Orbán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rani Khedira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcel Sabitzer",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Naby Keïta",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yussuf Poulsen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emil Forsberg",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Timo Werner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefan Ilsanker",
+      "pos": [
+        "VOL",
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lukas Klostermann",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dayot Upamecano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Oliver Burke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benno Schmitz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Halstenberg",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dominik Kaiser",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Davie Selke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Demme",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Péter Gulácsi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marvin Compper",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Palacios Martínez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

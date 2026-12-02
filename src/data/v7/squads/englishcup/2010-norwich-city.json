@@ -1,0 +1,240 @@
+{
+  "id": "2010-norwich-city",
+  "year": 2010,
+  "club": "Norwich City",
+  "shortName": "NOR",
+  "title": {
+    "pt": "League One 2010",
+    "en": "League One 2010",
+    "es": "League One 2010"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#00A650",
+    "secondary": "#FFF200"
+  },
+  "curiosity": {
+    "pt": "O Norwich de Paul Lambert venceu a League One apesar de perder a estreia por 7 a 1 em casa para o Colchester, e depois contratou o homem que os derrotou.",
+    "en": "Paul Lambert's Norwich won League One despite losing the opener 7-1 at home to Colchester, then hired the man who beat them.",
+    "es": "El Norwich de Paul Lambert ganó la League One a pesar de perder el debut por 7 a 1 en casa ante el Colchester, y después contrató al hombre que los derrotó."
+  },
+  "players": [
+    {
+      "name": "Fraser Forster",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "imposing keeper on loan who later played for England"
+      }
+    },
+    {
+      "name": "Russell Martin",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender and future club captain"
+      }
+    },
+    {
+      "name": "Gary Doherty",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-half marshalling the defence"
+      }
+    },
+    {
+      "name": "Adam Drury",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving left-back and club stalwart"
+      }
+    },
+    {
+      "name": "Jon Otsemobor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right-back"
+      }
+    },
+    {
+      "name": "Korey Smith",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder coming through the ranks"
+      }
+    },
+    {
+      "name": "Wes Hoolahan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative playmaker and the side's most gifted player"
+      }
+    },
+    {
+      "name": "David Fox",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "passing midfielder who dictated tempo"
+      }
+    },
+    {
+      "name": "Grant Holt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talismanic striker and the focal point of the attack"
+      }
+    },
+    {
+      "name": "Chris Martin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker who chipped in with key goals"
+      }
+    },
+    {
+      "name": "Stephen Hughes",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide midfielder providing width on the left"
+      }
+    },
+    {
+      "name": "Simon Lappin",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided option in defence and midfield"
+      }
+    },
+    {
+      "name": "Stephen Elliott",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward used from the bench"
+      }
+    },
+    {
+      "name": "Oli Johnson",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey attacker offering a different option"
+      }
+    }
+  ]
+}

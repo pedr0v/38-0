@@ -1,0 +1,254 @@
+{
+  "id": "2024-bayer-leverkusen",
+  "year": 2024,
+  "club": "Bayer Leverkusen",
+  "shortName": "LEV",
+  "title": {
+    "pt": "Bundesliga 2024",
+    "en": "Bundesliga 2024",
+    "es": "Bundesliga 2024"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#e32221",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O primeiro título do Leverkusen na Bundesliga veio sem derrotas: 28 vitórias e seis empates, 90 pontos, 17 a mais que o Stuttgart. O time de Xabi Alonso confirmou a conquista em 14 de abril de 2024, com um 5 a 0 sobre o Werder Bremen, e encerrou a série de onze títulos seguidos do Bayern de Munique. Levou ainda a Copa da Alemanha, 1 a 0 no Kaiserslautern, e só perdeu um dos 53 jogos da temporada, a final da Liga Europa, 3 a 0 para a Atalanta.",
+    "en": "Leverkusen's first Bundesliga title came without a single defeat: 28 wins and six draws, 90 points, 17 more than VfB Stuttgart. Xabi Alonso's team clinched it on 14 April 2024 with a 5-0 win over Werder Bremen, ending Bayern Munich's run of eleven straight titles. They added the DFB-Pokal with a 1-0 win over Kaiserslautern, and their only loss in 53 matches all season was the Europa League final, 3-0 to Atalanta.",
+    "es": "El primer título del Leverkusen en la Bundesliga llegó sin una sola derrota: 28 victorias y seis empates, 90 puntos, 17 más que el Stuttgart. El equipo de Xabi Alonso lo aseguró el 14 de abril de 2024 con un 5 a 0 sobre el Werder Bremen y cortó la serie de once títulos seguidos del Bayern Múnich. Sumó la Copa de Alemania, 1 a 0 al Kaiserslautern, y solo perdió uno de sus 53 partidos, la final de la Europa League, 3 a 0 ante el Atalanta."
+  },
+  "players": [
+    {
+      "name": "Lukas Hradecky",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josip Stanišić",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Piero Hincapié",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Tah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Odilon Kossounou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonas Hofmann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robert Andrich",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Borja Iglesias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Florian Wirtz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edmond Tapsoba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arthur",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patrik Schick",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matěj Kovář",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Noah Mbamba",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nathan Tella",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Álex Grimaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amine Adli",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Victor Boniface",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adam Hložek",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeremie Frimpong",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gustavo Puerta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

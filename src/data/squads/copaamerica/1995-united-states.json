@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1995-united-states",
+  "year": 1995,
+  "club": "United States",
+  "shortName": "USA",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1995",
+    "en": "Historic 1995 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1995"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1995.",
+    "en": "This team competed in the 1995 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1995."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#002868"
+  },
+  "players": [
+    {
+      "name": "Brad Friedel",
+      "no": "1",
+      "club": "Brøndby IF",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Lapper",
+      "no": "2",
+      "club": "VfL Wolfsburg",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Bliss",
+      "no": "3",
+      "club": "FC Carl Zeiss Jena",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Burns",
+      "no": "4",
+      "club": "US Soccer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thomas Dooley",
+      "no": "5",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "John Harkes",
+      "no": "6",
+      "club": "Derby County",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joe-Max Moore",
+      "no": "7",
+      "club": "FC Saarbrücken",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Earnie Stewart",
+      "no": "8",
+      "club": "Willem II",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tab Ramos",
+      "no": "9",
+      "club": "Tigres UANL",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Sorber",
+      "no": "10",
+      "club": "UNAM Pumas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eric Wynalda",
+      "no": "11",
+      "club": "VfL Bochum",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juergen Sommer",
+      "no": "12",
+      "club": "Luton Town",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cobi Jones",
+      "no": "13",
+      "club": "Coventry City",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Frank Klopas",
+      "no": "14",
+      "club": "Apollon Athens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jovan Kirovski",
+      "no": "15",
+      "club": "Manchester United",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gregg Berhalter",
+      "no": "16",
+      "club": "FC Zwolle",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Balboa",
+      "no": "17",
+      "club": "Club León",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kasey Keller",
+      "no": "18",
+      "club": "Millwall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Kerr",
+      "no": "19",
+      "club": "Millwall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Caligiuri",
+      "no": "20",
+      "club": "Los Angeles Salsa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Claudio Reyna",
+      "no": "21",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexi Lalas",
+      "no": "22",
+      "club": "Padova",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

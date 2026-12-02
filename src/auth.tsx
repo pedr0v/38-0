@@ -1,0 +1,627 @@
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { App as CapacitorApp } from '@capacitor/app'
+import { Browser } from '@capacitor/browser'
+import { cloudEnabled, getSupabase } from './lib/supabase'
+import { syncTrophyRoom, pushTrophyRoom } from './cloud'
+import { RECORDS_CHANGED } from './records'
+import { AuthCtx, type AuthValue } from './authContext'
+import type { BillingProvider } from './billing'
+import { getLang } from './i18n'
+import { isNativeApp, NATIVE_APP_BUILD, NATIVE_AUTH_REDIRECT } from './native'
+import { setOtaHold } from './ota'
+import { NATIVE_PURCHASE_SYNCED, nativeBillingConfigured, setNativeStoreUserId, syncNativePurchases } from './nativeBilling'
+import { setActiveStorageUser } from './storageScope'
+import { claimAnonymousGameProgress } from './persistence'
+import { billingStateFromProfile } from './profileBilling'
+import { storePatronPeriodEnd, storeSubscriptionRenews } from './storeSubscription'
+import { isLifetimeUntil } from './membershipTiers'
+import { saveFavoriteClub } from './favoriteClub'
+import { claimPendingReferral, clearPendingReferral, prepareReferralSignup } from './referrals'
+import { forgetPushDevice } from './pushNotifications'
+import { ANALYTICS_OPT_OUT_KEY } from './posthog'
+import { syncAnalyticsOptOut } from './analyticsOptOutSync'
+import { clearPendingOAuth, isNewAccount, rememberPendingOAuth, trackOAuthCompletedOnce } from './analytics'
+import { onTabReturn } from './tabReturn'
+
+// The email is not a secret; only the fixed reviewer code is. Native builds skip the inbox send for
+// this account because App Review cannot access our mailbox. The longer code is verified server-side.
+const STORE_REVIEW_EMAIL = 'review@38zero.com.br'
+
+function paramsFromUrl(url: string): URLSearchParams {
+  const u = new URL(url)
+  return new URLSearchParams(u.search)
+}
+
+function isNativeAuthRedirectUrl(url: string): boolean {
+  try {
+    const received = new URL(url)
+    const expected = new URL(NATIVE_AUTH_REDIRECT)
+    return received.protocol === expected.protocol &&
+      received.host === expected.host &&
+      received.pathname === expected.pathname
+  } catch {
+    return false
+  }
+}
+
+function supabaseProjectRef(): string | null {
+  try {
+    const raw = import.meta.env.VITE_SUPABASE_URL
+    return raw ? new URL(raw).hostname.split('.')[0] || null : null
+  } catch {
+    return null
+  }
+}
+
+function hasStoredAuthSession(): boolean {
+  if (!cloudEnabled || typeof localStorage === 'undefined') return false
+  try {
+    const ref = supabaseProjectRef()
+    const exact = ref ? `sb-${ref}-auth-token` : null
+    if (exact && localStorage.getItem(exact)) return true
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i)
+      if (key?.startsWith('sb-') && key.endsWith('-auth-token') && localStorage.getItem(key)) return true
+    }
+  } catch {
+    return false
+  }
+  return false
+}
+
+function shouldBootAuthNow(): boolean {
+  if (!cloudEnabled) return false
+  if (hasStoredAuthSession() || isNativeApp()) return true
+  if (typeof location === 'undefined') return false
+  const path = location.pathname.replace(/\/+$/, '')
+  const params = new URLSearchParams(location.search)
+  return path === '/admin/members' ||
+    params.has('paid') ||
+    params.has('account') ||
+    params.has('discord') ||
+    params.has('code')
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  // With no Supabase configured, or no saved auth session, the app can boot localStorage-only.
+  // Real Auth starts lazily when the user logs in or when a saved session exists.
+  const initialAuthBoot = shouldBootAuthNow()
+  const [authBootRequested, setAuthBootRequested] = useState(initialAuthBoot)
+  const [ready, setReady] = useState(!cloudEnabled || !initialAuthBoot)
+  const [session, setSession] = useState<Session | null>(null)
+  const [sessionResolved, setSessionResolved] = useState(!initialAuthBoot)
+  const [paid, setPaid] = useState(false)
+  const [paidResolved, setPaidResolved] = useState(false)
+  const [membershipReady, setMembershipReady] = useState(false)
+  const paidRef = useRef(false)
+  const profileRequestRef = useRef(0)
+  const appliedProfileRequestRef = useRef(0)
+  const [renewsAt, setRenewsAt] = useState<string | null>(null)
+  const [paidUntil, setPaidUntil] = useState<string | null>(null)
+  const [patron, setPatron] = useState(false)
+  const [patronUntil, setPatronUntil] = useState<string | null>(null)
+  const [provider, setProvider] = useState<BillingProvider | null>(null)
+  const [subscriptionActive, setSubscriptionActive] = useState(false)
+  const [subscriptionCanceled, setSubscriptionCanceled] = useState(false)
+  const [subscriptionReactivatable, setSubscriptionReactivatable] = useState(false)
+  const [storeRenews, setStoreRenews] = useState(false)
+  const [storePatronUntil, setStorePatronUntil] = useState<string | null>(null)
+  const [discordId, setDiscordId] = useState<string | null>(null)
+  const [displayName, setDisplayName] = useState<string | null>(null)
+  const [displayNameChangedAt, setDisplayNameChangedAt] = useState<string | null>(null)
+  const [favoriteClub, setFavoriteClubState] = useState<string | null>(null)
+  // True until a loaded profile proves the player never answered, so the prompt never flashes.
+  const [favoriteClubPrompted, setFavoriteClubPrompted] = useState(true)
+  // A local answer wins over a slower profile read that started before the RPC.
+  const favoriteClubAnsweredRef = useRef(false)
+  const userId = session?.user?.id ?? null
+  useEffect(() => {
+    if (userId) void claimPendingReferral().catch((error) => console.warn('[referral] claim failed', error))
+  }, [userId])
+  const identityRef = useRef<string | null>(null)
+  const profileGenerationRef = useRef(0)
+  // profiles.analytics_opt_out of the signed-in account (0172); undefined until a profile read.
+  const analyticsOptOutRef = useRef<boolean | undefined>(undefined)
+  const analyticsOptOutSyncRef = useRef<Promise<void>>(Promise.resolve())
+
+  // Copies this browser's "do not send usage statistics" choice to the account, so the PostHog
+  // events the server sends about it (memberships, divisions) honor it too. Runs after the first
+  // profile read of each sign-in or page load, and when the privacy page changes the choice in
+  // another tab. Chained: two runs never write the same account at once.
+  const syncAnalyticsChoice = useCallback((uid: string) => {
+    analyticsOptOutSyncRef.current = analyticsOptOutSyncRef.current.then(async () => {
+      if (identityRef.current !== uid) return
+      const accountOptOut = await syncAnalyticsOptOut(uid, analyticsOptOutRef.current)
+      if (identityRef.current === uid) analyticsOptOutRef.current = accountOptOut
+    }).catch((e) => console.warn('[auth] analytics opt-out sync failed:', e))
+  }, [])
+
+  const clearProfileState = useCallback(() => {
+    setPaid(false)
+    setPaidResolved(false)
+    paidRef.current = false
+    setMembershipReady(false)
+    setRenewsAt(null)
+    setPaidUntil(null)
+    setPatron(false)
+    setPatronUntil(null)
+    setProvider(null)
+    setSubscriptionActive(false)
+    setSubscriptionCanceled(false)
+    setSubscriptionReactivatable(false)
+    setStoreRenews(false)
+    setStorePatronUntil(null)
+    setDiscordId(null)
+    setDisplayName(null)
+    setDisplayNameChangedAt(null)
+    setFavoriteClubState(null)
+    setFavoriteClubPrompted(true)
+    favoriteClubAnsweredRef.current = false
+    analyticsOptOutRef.current = undefined
+  }, [])
+
+  const adoptSession = useCallback((next: Session | null) => {
+    const nextUserId = next?.user?.id ?? null
+    if (identityRef.current !== nextUserId) {
+      if (identityRef.current === null && nextUserId) claimAnonymousGameProgress(nextUserId)
+      identityRef.current = nextUserId
+      profileGenerationRef.current += 1
+      setActiveStorageUser(nextUserId)
+      clearProfileState()
+    }
+    setSessionResolved(true)
+    setSession(next)
+    // Apple / Google sign-in started before the redirect: auth_completed once the session is back.
+    trackOAuthCompletedOnce(next?.user)
+  }, [clearProfileState])
+
+  const wakeAuth = useCallback(() => {
+    if (!cloudEnabled) return
+    setAuthBootRequested((requested) => {
+      if (!requested) {
+        setReady(false)
+        setSessionResolved(false)
+      }
+      return true
+    })
+  }, [])
+
+  // Profiles are created by the auth.users database trigger. Browser clients only read their row;
+  // allowing them to insert it would let a new account choose privileged membership columns.
+  // select('*') so it still works if the renews_at column hasn't been added yet (degrades to null).
+  const loadProfile = async (uid: string): Promise<boolean> => {
+    if (identityRef.current !== uid) return false
+    const generation = profileGenerationRef.current
+    const request = ++profileRequestRef.current
+    const supabase = await getSupabase()
+    if (!supabase) return false
+    const { data, error } = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle()
+    // Never let a slow request for account A commit profile/entitlement data after account B signs in.
+    if (identityRef.current !== uid || profileGenerationRef.current !== generation || request < appliedProfileRequestRef.current) return false
+    setPaidResolved(true)
+    if (error || !data) {
+      console.warn('[auth] profile unavailable:', error?.code ?? 'missing-profile')
+      return paidRef.current
+    }
+    // Membership is time-boxed (paid_until): a member only counts as paid while it's in the future.
+    // Stripe members have no paid_until (null → never expires here), so they're unaffected.
+    appliedProfileRequestRef.current = request
+    // Before migration 0172 the column does not exist: unknown.
+    analyticsOptOutRef.current = typeof data.analytics_opt_out === 'boolean' ? data.analytics_opt_out : undefined
+    const until = (data?.paid_until as string | null) ?? null
+    const isPaid = !!data?.paid && (!until || new Date(until).getTime() > Date.now())
+    setPaid(isPaid)
+    paidRef.current = isPaid
+    setMembershipReady(true)
+    setRenewsAt((data?.renews_at as string | null) ?? until)
+    setPaidUntil(until)
+    // Patrono is a second, additive clock: active only while patron_until is in the future.
+    const patronAt = (data?.patron_until as string | null) ?? null
+    const isPatron = isPaid && !!patronAt && new Date(patronAt).getTime() > Date.now()
+    setPatron(isPatron)
+    setPatronUntil(patronAt)
+    setDiscordId((data?.discord_id as string | null) ?? null)
+    setDisplayName((data?.display_name as string | null) ?? null)
+    setDisplayNameChangedAt((data?.display_name_changed_at as string | null) ?? null)
+    // Before migration 0120 the columns do not exist. Then the app does not ask.
+    if (!favoriteClubAnsweredRef.current) {
+      setFavoriteClubState((data?.favorite_club as string | null) ?? null)
+      setFavoriteClubPrompted(!('favorite_club_prompted_at' in data) || !!data.favorite_club_prompted_at)
+    }
+    const billing = billingStateFromProfile(
+      data as Record<string, unknown>,
+      isPaid,
+      data?.native_subscription_renews !== false,
+    )
+    setProvider(billing.provider)
+    setSubscriptionActive(billing.subscriptionActive)
+    setSubscriptionCanceled(billing.subscriptionCanceled)
+    setSubscriptionReactivatable(billing.subscriptionReactivatable)
+    setStoreRenews(storeSubscriptionRenews(data as Record<string, unknown>, isPaid))
+    setStorePatronUntil(storePatronPeriodEnd(data as Record<string, unknown>))
+    return isPaid
+  }
+
+  const refreshProfile = async (): Promise<boolean> => {
+    if (userId) return loadProfile(userId)
+    const supabase = await getSupabase()
+    if (!supabase) return false
+    const { data } = await supabase.auth.getSession()
+    const s = data.session
+    if (!s?.user?.id) return false
+    adoptSession(s)
+    return loadProfile(s.user.id)
+  }
+
+  // Boot: resolve the current session, then keep it in sync.
+  useEffect(() => {
+    if (!cloudEnabled) return
+    if (!authBootRequested) {
+      setReady(true)
+      return
+    }
+    let active = true
+    let unsubscribe: (() => void) | null = null
+    let removeUrlListener: (() => void) | null = null
+    void getSupabase().then((supabase) => {
+      if (!active) return
+      if (!supabase) {
+        setReady(true)
+        return
+      }
+      const handleAuthUrl = async (url: string) => {
+        try {
+          if (!isNativeAuthRedirectUrl(url)) return
+          const params = paramsFromUrl(url)
+          const error = params.get('error') ?? params.get('error_code')
+          if (error) throw new Error(error)
+          const code = params.get('code')
+          if (!code) return
+          await supabase.auth.exchangeCodeForSession(code)
+          if (isNativeApp()) await Browser.close().catch(() => {})
+        } catch (e) {
+          console.error('[auth] native callback failed:', e)
+        } finally {
+          // Released on every outcome, including a rejected or malformed callback: a sign-in the
+          // user abandoned must not leave the device unable to take updates.
+          setOtaHold('auth', false)
+        }
+      }
+      void supabase.auth.getSession()
+        .then(({ data }) => {
+          if (!active) return
+          adoptSession(data.session)
+          setReady(true)
+        })
+        .catch((e) => {
+          if (!active) return
+          console.warn('[auth] session boot failed:', e)
+          setReady(true)
+        })
+      const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+        adoptSession(s)
+        setReady(true)
+      })
+      unsubscribe = () => sub.subscription.unsubscribe()
+      if (isNativeApp()) {
+        void CapacitorApp.addListener('appUrlOpen', ({ url }) => { void handleAuthUrl(url) })
+          .then((h) => {
+            if (!active) {
+              void h.remove()
+              return
+            }
+            removeUrlListener = () => { void h.remove() }
+          })
+        void CapacitorApp.getLaunchUrl()
+          .then((launch) => {
+            if (!active || !launch?.url) return
+            void handleAuthUrl(launch.url)
+          })
+      }
+    }).catch((e) => {
+      if (!active) return
+      console.warn('[auth] supabase boot failed:', e)
+      setReady(true)
+    })
+    return () => {
+      if (!active) return
+      active = false
+      unsubscribe?.()
+      removeUrlListener?.()
+    }
+  }, [authBootRequested, adoptSession])
+
+  // When a user appears: load their profile and merge the trophy room once per user id.
+  const trophySyncState = useRef(new Map<string, 'syncing' | 'complete'>())
+  const nativeForegroundSyncing = useRef(false)
+  useEffect(() => {
+    setNativeStoreUserId(userId)
+    if (!userId) { trophySyncState.current.clear(); return }
+    let cancelled = false
+    queueMicrotask(() => {
+      if (cancelled) return
+      void (async () => {
+        await loadProfile(userId)
+        if (!cancelled) syncAnalyticsChoice(userId)
+        if (!cancelled && nativeBillingConfigured()) {
+          await syncNativePurchases(userId).catch((e) => console.warn('[auth] native purchase sync failed:', e))
+          if (!cancelled) await loadProfile(userId)
+        }
+      })().catch((e) => console.warn('[auth] profile load failed:', e))
+    })
+    if (!trophySyncState.current.has(userId)) {
+      trophySyncState.current.set(userId, 'syncing')
+      void syncTrophyRoom(userId)
+        .then((result) => {
+          if (result?.ok) trophySyncState.current.set(userId, 'complete')
+          else trophySyncState.current.delete(userId)
+        })
+        .catch((e) => {
+          trophySyncState.current.delete(userId)
+          console.warn('[auth] trophy room sync failed:', e)
+        })
+    }
+    return () => { cancelled = true }
+  }, [userId, syncAnalyticsChoice])
+
+  useEffect(() => {
+    if (!userId || !nativeBillingConfigured()) return
+    const onNativePurchaseSynced = () => {
+      void loadProfile(userId).catch((e) => console.warn('[auth] profile load failed:', e))
+    }
+    window.addEventListener(NATIVE_PURCHASE_SYNCED, onNativePurchaseSynced)
+    return () => window.removeEventListener(NATIVE_PURCHASE_SYNCED, onNativePurchaseSynced)
+  }, [userId])
+
+  // A purchase made in another tab or on another device (a card paid in a second tab, for example)
+  // reaches this tab when it comes back to the foreground: one profile read per return, debounced,
+  // never on a timer (src/tabReturn.ts). The native store build reads it on every foreground below.
+  useEffect(() => {
+    if (!userId || (isNativeApp() && nativeBillingConfigured())) return
+    return onTabReturn(() => {
+      void loadProfile(userId).catch((e) => console.warn('[auth] profile load failed:', e))
+    })
+  }, [userId])
+
+  // The privacy page (another tab, or the in-app legal page) changed the choice: copy it now.
+  // A null key is a localStorage.clear() in another tab.
+  useEffect(() => {
+    if (!userId) return
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === ANALYTICS_OPT_OUT_KEY || event.key === null) syncAnalyticsChoice(userId)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [userId, syncAnalyticsChoice])
+
+  useEffect(() => {
+    if (!userId || !isNativeApp() || !nativeBillingConfigured()) return
+    let active = true
+    let removeStateListener: (() => void) | null = null
+    const syncOnForeground = async () => {
+      if (!active || nativeForegroundSyncing.current) return
+      nativeForegroundSyncing.current = true
+      try {
+        await syncNativePurchases(userId)
+        if (active) await loadProfile(userId)
+      } catch (e) {
+        console.warn('[auth] native foreground purchase sync failed:', e)
+      } finally {
+        nativeForegroundSyncing.current = false
+      }
+    }
+    void CapacitorApp.addListener('appStateChange', (state) => {
+      if (!state.isActive) return
+      void syncOnForeground()
+    }).then((h) => {
+      if (!active) {
+        void h.remove()
+        return
+      }
+      removeStateListener = () => { void h.remove() }
+    })
+    return () => {
+      active = false
+      removeStateListener?.()
+    }
+  }, [userId])
+
+  // While signed in, push the trophy room up whenever it changes locally (debounced).
+  useEffect(() => {
+    if (!userId) return
+    let t: ReturnType<typeof setTimeout> | null = null
+    const onChange = () => {
+      if (t) clearTimeout(t)
+      t = setTimeout(() => {
+        if (trophySyncState.current.get(userId) !== 'complete') return
+        void pushTrophyRoom(userId).catch((e) => console.warn('[auth] trophy room push failed:', e))
+      }, 1500)
+    }
+    window.addEventListener(RECORDS_CHANGED, onChange)
+    return () => { window.removeEventListener(RECORDS_CHANGED, onChange); if (t) clearTimeout(t) }
+  }, [userId])
+
+  // Sends a 6-digit code to the email (no magic link). Requires the Supabase "Magic Link" email
+  // template to include {{ .Token }} so the code is visible — see SETUP_MONETIZACAO.md.
+  const signInWithEmail = async (email: string, captchaToken?: string) => {
+    wakeAuth()
+    const supabase = await getSupabase()
+    if (!supabase) return { ok: false, error: 'cloud-disabled' }
+    if (NATIVE_APP_BUILD && email.trim().toLowerCase() === STORE_REVIEW_EMAIL) {
+      return { ok: true }
+    }
+    const referralIntent = await prepareReferralSignup('email', email)
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: true, captchaToken, data: {
+        language: getLang(), ...(referralIntent ? { referral_signup_intent: referralIntent } : {}),
+      } },
+    })
+    if (error) {
+      console.error('[auth] signInWithOtp failed:', error) // expand this in DevTools for the real cause
+      const detail = error.message && error.message !== '{}'
+        ? error.message
+        : `${error.name ?? 'error'}${'status' in error && error.status ? ` (${error.status})` : ''}`
+      return { ok: false, error: detail }
+    }
+    return { ok: true }
+  }
+
+  const verifyEmailCode = async (email: string, token: string) => {
+    wakeAuth()
+    const supabase = await getSupabase()
+    if (!supabase) return { ok: false, error: 'cloud-disabled' }
+    const credential = token.trim()
+    // Email OTP length is configurable in Supabase. Only the dedicated store-review account
+    // may exchange a longer reviewer credential through review-login. That account cannot access
+    // our test inbox, so its review credential is exchanged by the review-login
+    // function for a short-lived email token. The fixed credential stays in server secrets and
+    // App Store Connect; it is never compiled into the app or persisted on the device.
+    let data: { session: Session | null }
+    let error: { message: string } | null
+    const isReviewCredential = email.trim().toLowerCase() === STORE_REVIEW_EMAIL && credential.length > 6
+    if (!isReviewCredential) {
+      ({ data, error } = await supabase.auth.verifyOtp({ email, token: credential, type: 'email' }))
+    } else {
+      const review = await supabase.functions.invoke<{ token_hash?: string }>('review-login', {
+        body: { email, code: credential },
+      })
+      const tokenHash = review.data?.token_hash
+      if (review.error || !tokenHash) {
+        return { ok: false, error: review.error?.message ?? 'review-login-unavailable' }
+      }
+      ({ data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'email' }))
+    }
+    if (error) return { ok: false, error: error.message }
+    adoptSession(data.session)
+    setReady(true)
+    return { ok: true, isNewAccount: isNewAccount(data.session?.user, 'email_code', Date.now() - 5 * 60 * 1000) }
+  }
+
+  const signInWithOAuth = async (provider: 'apple' | 'google') => {
+    wakeAuth()
+    const supabase = await getSupabase()
+    if (!supabase) return { ok: false, error: 'cloud-disabled' }
+    try {
+      const referralIntent = await prepareReferralSignup(provider)
+      const redirect = NATIVE_APP_BUILD ? NATIVE_AUTH_REDIRECT : window.location.origin
+      const redirectTo = referralIntent
+        ? `${redirect}${redirect.includes('?') ? '&' : '?'}referral_signup_intent=${encodeURIComponent(referralIntent)}`
+        : redirect
+      rememberPendingOAuth(provider)
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: NATIVE_APP_BUILD
+          ? { redirectTo, skipBrowserRedirect: true }
+          : { redirectTo },
+      })
+      if (error) {
+        clearPendingOAuth()
+        return { ok: false, error: error.message }
+      }
+      if (NATIVE_APP_BUILD) {
+        if (!data.url) return { ok: false, error: 'oauth-url-missing' }
+        // From here the app is parked on an external browser waiting for the zero38://auth/callback
+        // deep link. Swapping the bundle now reloads the webview and the returning callback lands
+        // in an app that has forgotten it asked — the hold is released in handleAuthUrl.
+        setOtaHold('auth', true)
+        await Browser.open({ url: data.url })
+      }
+      return { ok: true }
+    } catch (e) {
+      clearPendingOAuth()
+      return { ok: false, error: e instanceof Error ? e.message : 'oauth-failed' }
+    }
+  }
+
+  const signInWithGoogle = async () => signInWithOAuth('google')
+  const signInWithApple = async () => signInWithOAuth('apple')
+
+  const signOut = async () => {
+    const supabase = await getSupabase()
+    // While the session is still valid: this device stops receiving the account's pushes.
+    await forgetPushDevice(identityRef.current)
+    if (supabase) await supabase.auth.signOut()
+    clearPendingReferral()
+    adoptSession(null)
+    setNativeStoreUserId(null)
+  }
+
+  const deleteAccount = async () => {
+    const supabase = await getSupabase()
+    if (!supabase) return { ok: false, error: 'cloud-disabled' }
+    const { error } = await supabase.functions.invoke('delete-account', { body: {} })
+    if (error) return { ok: false, error: error.message }
+    await signOut()
+    return { ok: true }
+  }
+
+  const updateDisplayName = async (nextDisplayName: string) => {
+    const supabase = await getSupabase()
+    if (!supabase) return { ok: false, error: 'cloud-disabled' }
+    const { data, error } = await supabase.functions.invoke('profile-name', { body: { displayName: nextDisplayName } })
+    if (error) return { ok: false, error: error.message }
+    const payload = (data && typeof data === 'object') ? data as {
+      ok?: boolean
+      error?: string
+      displayName?: string
+      displayNameChangedAt?: string | null
+      nextDisplayNameChangeAt?: string | null
+    } : {}
+    if (!payload.ok) return { ok: false, error: payload.error ?? 'display-name-failed', nextDisplayNameChangeAt: payload.nextDisplayNameChangeAt }
+    setDisplayName(payload.displayName ?? nextDisplayName)
+    setDisplayNameChangedAt(payload.displayNameChangedAt ?? null)
+    return { ok: true, nextDisplayNameChangeAt: payload.nextDisplayNameChangeAt }
+  }
+
+  const setFavoriteClub = async (clubId: string | null) => {
+    const uid = identityRef.current
+    const result = await saveFavoriteClub(clubId)
+    if (!result.ok || identityRef.current !== uid) return result
+    favoriteClubAnsweredRef.current = true
+    setFavoriteClubState(clubId)
+    setFavoriteClubPrompted(true)
+    return { ok: true }
+  }
+
+  const value: AuthValue = {
+    ready,
+    paidResolved: !userId || paidResolved,
+    membershipReady: ready && sessionResolved && (!userId || membershipReady),
+    session,
+    userId,
+    email: session?.user?.email ?? null,
+    isRegistered: !!session?.user && !session.user.is_anonymous,
+    paid: userId ? paid : false,
+    renewsAt: userId ? renewsAt : null,
+    paidUntil: userId ? paidUntil : null,
+    patron: userId ? patron : false,
+    patronUntil: userId ? patronUntil : null,
+    lifetimeMember: !!userId && paid && isLifetimeUntil(paidUntil),
+    lifetimePatron: !!userId && patron && isLifetimeUntil(patronUntil),
+    provider: userId ? provider : null,
+    subscriptionActive: userId ? subscriptionActive : false,
+    subscriptionCanceled: userId ? subscriptionCanceled : false,
+    subscriptionReactivatable: userId ? subscriptionReactivatable : false,
+    storeSubscriptionRenews: userId ? storeRenews : false,
+    storePatronUntil: userId ? storePatronUntil : null,
+    discordId: userId ? discordId : null,
+    displayName: userId ? displayName : null,
+    displayNameChangedAt: userId ? displayNameChangedAt : null,
+    favoriteClub: userId ? favoriteClub : null,
+    favoriteClubPrompted: userId ? favoriteClubPrompted : true,
+    cloudEnabled,
+    wakeAuth,
+    signInWithEmail,
+    verifyEmailCode,
+    signInWithGoogle,
+    signInWithApple,
+    signOut,
+    deleteAccount,
+    refreshProfile,
+    updateDisplayName,
+    setFavoriteClub,
+  }
+  return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>
+}

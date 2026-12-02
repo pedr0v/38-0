@@ -1,0 +1,269 @@
+{
+  "id": "1984-vasco-vice",
+  "year": 1984,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Vice do Brasileirão 1984",
+    "en": "Brasileirão 1984 runners-up",
+    "es": "Subcampeón del Brasileirão 1984"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Na primeira final entre dois cariocas, o Vasco de Roberto Costa, Bola de Ouro mesmo no vice, perdeu por 1 a 0 para o Fluminense com gol de Romerito e empatou sem gols a volta diante de quase 130 mil pessoas no Maracanã.",
+    "en": "In the first final between two Rio clubs, Vasco of Roberto Costa, Bola de Ouro winner even as runners-up, lost 1-0 to Fluminense to a goal by Romerito and drew the return leg goalless in front of nearly 130,000 people at the Maracanã.",
+    "es": "En la primera final entre dos cariocas, el Vasco de Roberto Costa, Balón de Oro incluso siendo subcampeón, perdió por 1 a 0 ante el Fluminense con gol de Romerito y empató sin goles la vuelta ante casi 130 mil personas en el Maracaná."
+  },
+  "players": [
+    {
+      "name": "Roberto Costa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "bolaDeOuro": true,
+        "legado": "Bola de Ouro de 1984, eleito o melhor do campeonato mesmo com o vice"
+      }
+    },
+    {
+      "name": "Acácio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Reserva que logo assumiria o gol e viraria ídolo campeão em 1989"
+      }
+    },
+    {
+      "name": "Edevaldo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral da Seleção na Copa de 1982, titular nas duas finais"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva do elenco vice-campeão de 1984"
+      }
+    },
+    {
+      "name": "Ivan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Remanescente da decisão de 1979, titular da zaga cruzmaltina"
+      }
+    },
+    {
+      "name": "Daniel González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular nas duas partidas da final contra o Fluminense"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Defensor de reposição da campanha de 1984"
+      }
+    },
+    {
+      "name": "Aírton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular na decisão do Maracanã"
+      }
+    },
+    {
+      "name": "Pires",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Primeiro volante do meio-campo vascaíno nas finais"
+      }
+    },
+    {
+      "name": "Vilson Tadei",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Veterano campeão brasileiro de 1981 pelo Grêmio"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meio-campista do elenco vice-campeão de 1984"
+      }
+    },
+    {
+      "name": "Arturzinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Cérebro do meio-campo do Vasco na campanha de 1984"
+      }
+    },
+    {
+      "name": "Mário",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular nas duas partidas da decisão contra o Fluminense"
+      }
+    },
+    {
+      "name": "Geovani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Jovem que entrou na final; logo seria o craque da Geração de 86"
+      }
+    },
+    {
+      "name": "Mauricinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita titular nas finais de 1984"
+      }
+    },
+    {
+      "name": "Jussiê",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão no lugar de Mauricinho"
+      }
+    },
+    {
+      "name": "Roberto Dinamite",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "artilheiro": true,
+        "legado": "Artilheiro do Brasileirão de 1984: dez anos após o título de 74, seguia decidindo"
+      }
+    },
+    {
+      "name": "Marcelo Vita",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante reserva do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Marquinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Marquinho Carioca, ponta-esquerda titular nas duas finais"
+      }
+    },
+    {
+      "name": "Silvinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante do grupo vice-campeão de 1984"
+      }
+    }
+  ]
+}

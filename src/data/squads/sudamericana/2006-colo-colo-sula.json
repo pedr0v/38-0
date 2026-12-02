@@ -1,0 +1,223 @@
+{
+  "id": "2006-colo-colo-sula",
+  "year": 2006,
+  "club": "Colo-Colo",
+  "shortName": "COL",
+  "title": {
+    "pt": "Vice da Sul-Americana 2006",
+    "en": "Sudamericana 2006 runners-up",
+    "es": "Subcampeón de la Sudamericana 2006"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Colo-Colo de Claudio Borghi fez 11 a 2 no agregado sobre o Alajuelense, eliminou Gimnasia de La Plata e Toluca e foi o primeiro clube chileno em uma final de Copa Sul-Americana. Humberto Suazo, artilheiro do torneio com 10 gols, marcou nos dois jogos da decisão, mas o Pachuca virou em Santiago e venceu por 2 a 1 depois do 1 a 1 no México. Ao lado dele jogavam Matías Fernández, Arturo Vidal, de 19 anos, e Alexis Sánchez, de 17.",
+    "en": "Claudio Borghi's Colo-Colo beat Alajuelense 11-2 on aggregate, knocked out Gimnasia de La Plata and Toluca and became the first Chilean club to reach a Copa Sudamericana final. Humberto Suazo, the tournament's top scorer with 10 goals, scored in both legs, but Pachuca came from behind in Santiago to win 2-1 after a 1-1 draw in Mexico. Alongside him played Matías Fernández, a 19-year-old Arturo Vidal and a 17-year-old Alexis Sánchez.",
+    "es": "El Colo-Colo de Claudio Borghi goleó 11 a 2 en el global a Alajuelense, eliminó a Gimnasia de La Plata y a Toluca y fue el primer club chileno en una final de Copa Sudamericana. Humberto Suazo, goleador del torneo con 10 tantos, marcó en los dos partidos de la definición, pero Pachuca lo dio vuelta en Santiago y ganó 2 a 1 tras el 1 a 1 en México. A su lado jugaban Matías Fernández, Arturo Vidal, de 19 años, y Alexis Sánchez, de 17."
+  },
+  "players": [
+    {
+      "name": "Sebastián Cejas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Álvaro Ormeño",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Riffo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "David Henríquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Andrés González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rodrigo Meléndez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Arturo Sanhueza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gonzalo Fierro",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Matías Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Caneo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Humberto Suazo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mario Cáceres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

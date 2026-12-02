@@ -1,0 +1,301 @@
+{
+  "id": "copaamerica-1959-argentina-argentina",
+  "year": 1959,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 1959 (Argentina)",
+    "en": "1959 (Argentina) Copa América champions",
+    "es": "Campeón de la Copa América de 1959 (Argentina)"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1959 (Argentina).",
+    "en": "This team won the 1959 (Argentina) Copa América.",
+    "es": "Esta selección ganó la Copa América de 1959 (Argentina)."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Raúl Belén",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Bertoldi",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Brookes",
+      "no": null,
+      "club": "Chacarita Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Callá",
+      "no": null,
+      "club": "Argentinos Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vladislao Cap",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Raúl Cardoso",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Néstor Cardoso",
+      "no": null,
+      "club": "Rosario Central",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oreste Corbatta",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Griffa",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Griguol",
+      "no": null,
+      "club": "Atlanta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo Güenzatti",
+      "no": null,
+      "club": "Atlanta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Francisco Lombardo",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Manfredini",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eliseo Mouriño",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Murúa",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Osvaldo Nardiello",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Negri",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Alberto Nuín",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan José Pizzuti",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan José Rodríguez",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carmelo Simeone",
+      "no": null,
+      "club": "Vélez Sarsfield",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubén Sosa",
+      "no": null,
+      "club": "Racing Club",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Varacka",
+      "no": null,
+      "club": "Independiente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

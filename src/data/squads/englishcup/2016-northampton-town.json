@@ -1,0 +1,242 @@
+{
+  "id": "2016-northampton-town",
+  "year": 2016,
+  "club": "Northampton Town",
+  "shortName": "NOR",
+  "title": {
+    "pt": "League Two 2016",
+    "en": "League Two 2016",
+    "es": "League Two 2016"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#73172D",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Northampton Town arrasou na conquista do título da League Two 2015-16 com 99 pontos, na mesma temporada em que o clube recebeu um pedido de falência por impostos atrasados.",
+    "en": "Northampton Town stormed to the 2015-16 League Two title with 99 points, in the same season the club faced a winding-up petition over unpaid taxes.",
+    "es": "El Northampton Town arrasó en la conquista del título de la League Two 2015-16 con 99 puntos, en la misma temporada en que el club recibió una petición de liquidación por impuestos impagos."
+  },
+  "players": [
+    {
+      "name": "Adam Smith",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable keeper behind the record-breaking title side"
+      }
+    },
+    {
+      "name": "Rod McDonald",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back signed from AFC Telford who started 21 league games and scored three goals"
+      }
+    },
+    {
+      "name": "Zander Diamond",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding defender and aerial threat"
+      }
+    },
+    {
+      "name": "Brendan Moloney",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistent right-back throughout the campaign"
+      }
+    },
+    {
+      "name": "David Buchanan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present left-back of the title-winning side"
+      }
+    },
+    {
+      "name": "John-Joe O'Toole",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "all-action midfielder who chipped in with vital goals"
+      }
+    },
+    {
+      "name": "Joel Byrom",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy midfielder controlling the tempo"
+      }
+    },
+    {
+      "name": "Nicky Adams",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide creator supplying chances from the flank"
+      }
+    },
+    {
+      "name": "Danny Rose",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative midfielder in rotation"
+      }
+    },
+    {
+      "name": "Ricky Holmes",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful winger offering attacking width"
+      }
+    },
+    {
+      "name": "Marc Richards",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "captain-fantastic striker and top scorer of the title win"
+      }
+    },
+    {
+      "name": "Sam Hoskins",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick forward stretching defences"
+      }
+    },
+    {
+      "name": "James Collins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lively striker contributing goals off the bench"
+      }
+    },
+    {
+      "name": "Lawson D'Ath",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking midfielder adding squad depth"
+      }
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "id": "2026-austria",
+  "year": 2026,
+  "club": "Austria",
+  "shortName": "AUT",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#ED2939",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Áustria volta a uma Copa do Mundo após 28 anos, liderada pela estrela David Alaba e pela geração de Marko Arnautovic e Christoph Baumgartner.",
+    "en": "Austria return to a World Cup after 28 years, led by star David Alaba and the generation of Marko Arnautovic and Christoph Baumgartner.",
+    "es": "Austria vuelve a una Copa del Mundo tras 28 años, liderada por la estrella David Alaba y por la generación de Marko Arnautovic y Christoph Baumgartner."
+  },
+  "players": [
+    {
+      "name": "Patrick Pentz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular formado no Austria Viena e atuante no exterior",
+          "en": "first-choice goalkeeper who came through Austria Wien and now plays abroad",
+          "es": "portero titular formado en el Austria Viena y que juega en el extranjero"
+        }
+      }
+    },
+    {
+      "name": "Alexander Schlager",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "goleiro do Red Bull Salzburg que disputa a meta da seleção",
+          "en": "Red Bull Salzburg goalkeeper challenging for the national number one spot",
+          "es": "portero del Red Bull Salzburgo que disputa la portería de la selección"
+        }
+      }
+    },
+    {
+      "name": "Stefan Posch",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito versátil que atua no futebol alemão",
+          "en": "versatile right-back who plays in German football",
+          "es": "lateral derecho versátil que juega en el fútbol alemán"
+        }
+      }
+    },
+    {
+      "name": "David Alaba",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "maior estrela da seleção e zagueiro do Real Madrid",
+          "en": "the national team's biggest star and a Real Madrid centre-back",
+          "es": "la mayor estrella de la selección y central del Real Madrid"
+        }
+      }
+    },
+    {
+      "name": "Kevin Danso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro forte no jogo aéreo que atua na Premier League",
+          "en": "centre-back strong in the air who plays in the Premier League",
+          "es": "central fuerte en el juego aéreo que juega en la Premier League"
+        }
+      }
+    },
+    {
+      "name": "Philipp Lienhart",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro confiável do Freiburg, sólido na marcação",
+          "en": "reliable Freiburg centre-back, solid in defensive duels",
+          "es": "central fiable del Friburgo, sólido en la marca"
+        }
+      }
+    },
+    {
+      "name": "Marco Friedl",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão do Werder Bremen, zagueiro canhoto que também joga de lateral",
+          "en": "Werder Bremen captain, a left-footed centre-back who also plays at full-back",
+          "es": "capitán del Werder Bremen, central zurdo que también juega de lateral"
+        }
+      }
+    },
+    {
+      "name": "Phillipp Mwene",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo de origem queniana radicado na Áustria",
+          "en": "left-back of Kenyan origin settled in Austria",
+          "es": "lateral izquierdo de origen keniano radicado en Austria"
+        }
+      }
+    },
+    {
+      "name": "Konrad Laimer",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante intenso do Bayern de Munique",
+          "en": "intense defensive midfielder for Bayern Munich",
+          "es": "mediocampista defensivo intenso del Bayern de Múnich"
+        }
+      }
+    },
+    {
+      "name": "Nicolas Seiwald",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de organização do RB Leipzig",
+          "en": "deep-lying playmaking midfielder for RB Leipzig",
+          "es": "mediocampista defensivo de organización del RB Leipzig"
+        }
+      }
+    },
+    {
+      "name": "Xaver Schlager",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante combativo do RB Leipzig que cobre muito campo",
+          "en": "combative RB Leipzig midfielder who covers plenty of ground",
+          "es": "mediocampista combativo del RB Leipzig que cubre mucho campo"
+        }
+      }
+    },
+    {
+      "name": "Marcel Sabitzer",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia box-to-box com passagens por Bayern e Dortmund",
+          "en": "box-to-box midfielder with spells at Bayern and Dortmund",
+          "es": "centrocampista box-to-box con pasos por Bayern y Dortmund"
+        }
+      }
+    },
+    {
+      "name": "Christoph Baumgartner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia-atacante criativo do RB Leipzig",
+          "en": "creative attacking midfielder for RB Leipzig",
+          "es": "mediapunta creativo del RB Leipzig"
+        }
+      }
+    },
+    {
+      "name": "Paul Wanner",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "jovem meia talentoso do PSV Eindhoven, revelação da nova geração austríaca",
+          "en": "talented young PSV Eindhoven playmaker, a rising star of Austria's new generation",
+          "es": "joven mediapunta talentoso del PSV Eindhoven, revelación de la nueva generación austriaca"
+        }
+      }
+    },
+    {
+      "name": "Patrick Wimmer",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz do futebol alemão",
+          "en": "fast winger from German football",
+          "es": "extremo veloz del fútbol alemán"
+        }
+      }
+    },
+    {
+      "name": "Marko Arnautovic",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "experiente centroavante e maior artilheiro da história da seleção",
+          "en": "experienced striker and the national team's all-time top scorer",
+          "es": "delantero centro experimentado y máximo goleador histórico de la selección"
+        }
+      }
+    },
+    {
+      "name": "Michael Gregoritsch",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante de área que atua na Bundesliga",
+          "en": "penalty-box striker who plays in the Bundesliga",
+          "es": "delantero centro de área que juega en la Bundesliga"
+        }
+      }
+    },
+    {
+      "name": "Sasa Kalajdzic",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante alto e forte de cabeça, opção de área pelo LASK",
+          "en": "tall striker strong in the air, a target-man option from LASK",
+          "es": "delantero alto y fuerte de cabeza, opción de área desde el LASK"
+        }
+      }
+    },
+    {
+      "name": "Florian Wiegele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "terceiro goleiro da seleção, opção jovem na meta",
+          "en": "third-choice goalkeeper, a young option between the posts",
+          "es": "tercer portero de la selección, opción joven en la portería"
+        }
+      }
+    },
+    {
+      "name": "David Affengruber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro sólido que atua no futebol espanhol pelo Elche",
+          "en": "solid centre-back playing in Spain for Elche",
+          "es": "central sólido que juega en el fútbol español con el Elche"
+        }
+      }
+    },
+    {
+      "name": "Alexander Prass",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-esquerdo trabalhador da Bundesliga, também atua no meio",
+          "en": "hard-working Bundesliga left-back who also plays in midfield",
+          "es": "lateral izquierdo trabajador de la Bundesliga que también juega en el medio"
+        }
+      }
+    },
+    {
+      "name": "Michael Svoboda",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro canhoto que atua na Itália pelo Venezia",
+          "en": "left-footed centre-back playing in Italy for Venezia",
+          "es": "central zurdo que juega en Italia con el Venezia"
+        }
+      }
+    },
+    {
+      "name": "Florian Grillitsch",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante de saída de bola experiente, atua em Portugal pelo Braga",
+          "en": "experienced deep-lying midfielder playing in Portugal for Braga",
+          "es": "mediocampista de salida experimentado que juega en Portugal con el Braga"
+        }
+      }
+    },
+    {
+      "name": "Carney Chukwuemeka",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia jovem do Borussia Dortmund que optou pela seleção austríaca",
+          "en": "young Borussia Dortmund midfielder who committed to Austria",
+          "es": "joven mediocampista del Borussia Dortmund que eligió a Austria"
+        }
+      }
+    },
+    {
+      "name": "Romano Schmid",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia criativo do Werder Bremen com bom passe",
+          "en": "creative Werder Bremen midfielder with sharp passing",
+          "es": "mediapunta creativo del Werder Bremen con buen pase"
+        }
+      }
+    },
+    {
+      "name": "Alessandro Schopf",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia experiente que atua no Wolfsberger AC, opção de banco",
+          "en": "experienced midfielder at Wolfsberger AC, a bench option",
+          "es": "mediocampista experimentado del Wolfsberger AC, opción de banco"
+        }
+      }
+    }
+  ]
+}

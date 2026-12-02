@@ -1,0 +1,342 @@
+{
+  "id": "2011-vasco-vice",
+  "year": 2011,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Vice do Brasileirão 2011",
+    "en": "Brasileirão 2011 runners-up",
+    "es": "Subcampeón del Brasileirão 2011"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeão da Copa do Brasil no mesmo ano, o Vasco de Juninho e Dedé brigou com o Corinthians até a última rodada e ficou a dois pontos do título, em campanha marcada pelo AVC do técnico Ricardo Gomes.",
+    "en": "Copa do Brasil champion that same year, Juninho and Dedé's Vasco fought Corinthians until the final round and finished two points off the title, in a campaign marked by coach Ricardo Gomes's stroke.",
+    "es": "Campeón de la Copa do Brasil ese mismo año, el Vasco de Juninho y Dedé peleó con el Corinthians hasta la última fecha y quedó a dos puntos del título, en una campaña marcada por el ACV del técnico Ricardo Gomes."
+  },
+  "players": [
+    {
+      "name": "Fernando Prass",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Defesas decisivas no ano mais vitorioso do Vasco recente"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reserva de Prass no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Fagner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Lateral de ida e volta antes da longa carreira no Corinthians e na Seleção"
+      }
+    },
+    {
+      "name": "Dedé",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Prata e convocado: o muro da Colina no quase-título"
+      }
+    },
+    {
+      "name": "Anderson Martins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Parceiro ideal de Dedé na zaga cruz-maltina"
+      }
+    },
+    {
+      "name": "Renato Silva",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reposição da zaga na campanha de 69 pontos"
+      }
+    },
+    {
+      "name": "Márcio Careca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Revezou na lateral esquerda do vice-campeão"
+      }
+    },
+    {
+      "name": "Julinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Opção da faixa esquerda no ano de duas frentes"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Revelação do meio-campo, logo olímpico e vendido ao Spartak"
+      }
+    },
+    {
+      "name": "Nilton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Chute de longe e combate na campanha do vice"
+      }
+    },
+    {
+      "name": "Fellipe Bastos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante do rodízio campeão da Copa do Brasil"
+      }
+    },
+    {
+      "name": "Eduardo Costa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Veterano de contenção no elenco de 2011"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Garoto da Colina que depois brilharia em Napoli"
+      }
+    },
+    {
+      "name": "Juninho Pernambucano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "De volta à Colina, faltas indefensáveis e liderança no quase-título"
+      }
+    },
+    {
+      "name": "Diego Souza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Força e gols como camisa 10 do grande ano cruz-maltino"
+      }
+    },
+    {
+      "name": "Felipe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ídolo de volta para fechar a carreira com a Copa do Brasil"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Drible agudo pela esquerda nas duas campanhas de 2011"
+      }
+    },
+    {
+      "name": "Éder Luís",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Arrancadas fulminantes e gols decisivos na temporada"
+      }
+    },
+    {
+      "name": "William Barbio",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Velocidade saindo do banco na reta final"
+      }
+    },
+    {
+      "name": "Alecsandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Referência de área e artilheiro do time no Brasileirão"
+      }
+    },
+    {
+      "name": "Elton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Força física no rodízio ofensivo cruz-maltino"
+      }
+    }
+  ]
+}

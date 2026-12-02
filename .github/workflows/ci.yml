@@ -1,0 +1,227 @@
+# Public snapshot CI: no environment bindings, deployment, or production credentials.
+# Change routing is local. Do not reuse check results or upload build artifacts.
+name: CI
+
+on:
+  pull_request:
+    # No branches filter: runs for PRs against main and for stacked PRs.
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new commit of a pull request cancels the run of the one before it. Each
+# commit of main keeps its own run: in one group for the branch, a third push
+# would drop the run still waiting behind the one in progress, and that commit
+# would end with a cancelled run and no result.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: changes
+    # A few seconds of git and Node: the 1-CPU runner, a third of the price.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      check: ${{ steps.decide.outputs.check }}
+      functions: ${{ steps.decide.outputs.functions }}
+      db: ${{ steps.decide.outputs.db }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # A pull request is checked out as its merge commit, whose first parent
+          # is the base, and a push as the commit on top of what main had: two
+          # commits deep is enough to list what it changes.
+          fetch-depth: 2
+
+      # Route PRs from their merge commits. An ordinary push uses the local
+      # first-parent diff without querying Actions. If the range is unavailable
+      # or the push is not a single first-parent commit, run all jobs.
+      - id: decide
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+            node scripts/ci-changes.mjs
+          elif [[ -n "$PUSH_BEFORE" && "$(git rev-parse --verify HEAD^1 2>/dev/null)" == "$PUSH_BEFORE" ]]; then
+            node scripts/ci-changes.mjs --range HEAD^1 HEAD
+          else
+            printf "%s\n" "Push range is not a single first-parent commit; running all jobs."
+            printf "%s\n" "check=true" "functions=true" "db=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  check:
+    name: check
+    needs: changes
+    if: needs.changes.outputs.check == 'true'
+    # The arm64 runner has 2 cores, so the suite runs in 2 workers (see the
+    # step); the 2 CPUs of the x64 runner are the 2 threads of one core, where
+    # a second worker only makes each test take twice as long. It also costs
+    # less a minute.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - run: npm ci --no-audit --no-fund
+
+      # Pre-existing violations are frozen in eslint-suppressions.json; any new
+      # error fails the job. Fixing a suppressed one requires
+      # `npx eslint . --prune-suppressions` in the same PR.
+      - run: npm run lint
+
+      # tests/native-app.test.ts reads Android files that `cap sync` generates
+      # and git ignores (android/capacitor-cordova-android-plugins/...).
+      # `cap sync android` needs no Android SDK, only a web dir to copy, so it
+      # gets a throwaway index.html that is deleted right after.
+      - name: Generate Capacitor Android files for tests
+        run: |
+          mkdir -p dist
+          printf '<!doctype html><title>ci</title>\n' > dist/index.html
+          npx cap sync android
+          rm -rf dist
+          test -f android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml
+
+      # Vitest keeps one CPU for itself by default, which on 2 CPUs is a single
+      # worker: 2 workers use both cores.
+      - run: npm run check
+        env:
+          VITEST_MAX_WORKERS: 2
+
+      # Exercise the configured build and dist checks with a reserved hostname
+      # and a dummy value. Keep this environment scoped to the build step.
+      - name: Build with public CI fixtures
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://public-ci.invalid
+          VITE_SUPABASE_ANON_KEY: public-ci-fixture-not-a-credential
+
+  functions:
+    name: functions
+    needs: changes
+    if: needs.changes.outputs.functions == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # The repo has a package.json, so deno check resolves npm types (e.g.
+      # @types/node) from node_modules and needs it installed. The Deno
+      # commands below also read supabase-js from there instead of esm.sh
+      # (scripts/deno-import-map.json, scripts/denoModules.mjs).
+      - run: npm ci --no-audit --no-fund
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: 2.9.8
+
+      # Prefer cached remote Deno modules: esm.sh does not always serve the
+      # bytes pinned in deno.lock. Verify missing modules against the lockfile.
+      # Only pushes to main populate the cache; PRs can restore it but do not
+      # save it. To start from an empty cache, change v1 in the keys.
+      - id: deno-dir
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/deno
+          key: deno-dir-v1-functions-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: deno-dir-v1-functions-${{ runner.os }}-${{ runner.arch }}-
+
+      # deno check --frozen --lock deno.lock: fails if the lockfile is stale.
+      # It reads the types of the remote modules, not their code.
+      - id: functions-check
+        run: npm run functions:check
+
+      # The code of the remote modules that the two functions of the test step
+      # below run.
+      - id: harness-modules
+        run: npm run deno:cache -- tests/deno/multiplayer-room-harness.ts tests/deno/daily-challenge-submit-harness.ts
+
+      - if: github.event_name == 'push' && (steps.functions-check.outputs.downloaded == 'true' || steps.harness-modules.outputs.downloaded == 'true')
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/deno
+          key: ${{ steps.deno-dir.outputs.cache-primary-key }}
+
+      # The behaviour tests of multiplayer-room and of daily-challenge-submit run
+      # the real functions under Deno (tests/deno/multiplayer-room-harness.ts,
+      # tests/deno/daily-challenge-submit-harness.ts). The check job has no Deno,
+      # so Vitest skips them there; they run here, with --cached-only, on the
+      # modules of the steps above. REQUIRE_DENO fails the run instead of
+      # skipping it if Deno is missing.
+      # tests/mp-standings-compare-diagnostic.test.ts runs the real entry point
+      # of the nightly standings compare the same way, with a fake postgres.js
+      # in place of the remote one (--no-remote: it downloads nothing).
+      - run: npx vitest run tests/multiplayer-room-behavior.test.ts tests/daily-challenge-submit-behavior.test.ts tests/mp-standings-compare-diagnostic.test.ts
+        env:
+          REQUIRE_DENO: '1'
+
+  db:
+    name: db
+    needs: changes
+    if: needs.changes.outputs.db == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # After the migrations, db:verify also checks the mp-scoring port with
+      # Vitest (tests/mp-scoring.test.ts) and the settlement writer with Deno
+      # (tests/deno/mpSettlementDb.ts) against the fresh database.
+      - run: npm ci --no-audit --no-fund
+
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: 2.9.8
+
+      # The remote modules of the Deno suites of db:verify, the *Db.ts files of
+      # tests/deno, come from the Actions cache like the ones of the functions
+      # job (see there). Only a push to main saves missing modules, after the
+      # downloads pass the deno.lock checks.
+      - id: deno-dir
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/deno
+          key: deno-dir-v1-db-${{ runner.os }}-${{ runner.arch }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: deno-dir-v1-db-${{ runner.os }}-${{ runner.arch }}-
+
+      - id: deno-modules
+        run: npm run deno:cache -- tests/deno/*Db.ts
+
+      - if: github.event_name == 'push' && steps.deno-modules.outputs.downloaded == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/deno
+          key: ${{ steps.deno-dir.outputs.cache-primary-key }}
+
+      - uses: supabase/setup-cli@45a513f8c64c0bc8e0e3dfe572b5c95be85f6359 # v3.0.1
+        with:
+          version: 2.122.0
+
+      # Starts a local Supabase Postgres 17 in Docker, applies every migration
+      # from scratch, and runs the SQL smoke tests in supabase/tests/.
+      - run: npm run db:verify

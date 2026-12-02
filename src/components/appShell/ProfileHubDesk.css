@@ -1,0 +1,59 @@
+/* The Perfil tab beside the side rail of a desktop (desktop rework, D3): the blocks of the phone tab
+   (ProfileHubPhone.css) in two columns, as the desktop prototype draws them. Every rule hangs on
+   `.app.app-shell-rail` and on a class of this tab (`perfil-`): with `desktop_shell` off, and in the
+   shell of a phone, none matches. */
+
+/* ───────────── the club, at the left ───────────── */
+
+/* The crest is the size of the "Meu jogador" page (ClubProfileIdentity.css, 60x72), in its frame. */
+.app.app-shell-rail .perfil-desk .perfil-head {
+  gap: 18px;
+  min-height: 108px;
+  padding: 0;
+}
+
+.app.app-shell-rail .perfil-desk .perfil-head .perfil-crest .club-crest { width: 60px; height: 72px; }
+
+.app.app-shell-rail .perfil-desk .perfil-name { font-size: 36px; }
+
+.app.app-shell-rail .perfil-desk .perfil-handle { font-size: 16px; }
+
+.app.app-shell-rail .perfil-desk .perfil-stats { margin-top: 16px; }
+
+.app.app-shell-rail .perfil-desk .perfil-stats > div { padding: 12px 6px; }
+
+.app.app-shell-rail .perfil-desk .perfil-stats dd { font-size: 28px; }
+
+.app.app-shell-rail .perfil-desk .perfil-stats dt { font-size: 11px; }
+
+/* A visitor: the sign-in card is as wide as the column, its button is not. */
+.app.app-shell-rail .perfil-desk .perfil-signin .app-btn {
+  width: auto;
+  padding-inline: 22px;
+}
+
+/* ───────────── settings, help and the way out, at the right ───────────── */
+
+.app.app-shell-rail .perfil-desk-aside > .app-section + .app-section { margin-top: 18px; }
+
+/* The help links are one line each, a mouse row: shorter than the 56px a finger needs. */
+.app.app-shell-rail .perfil-desk-aside .app-group:not(.perfil-settings) > .app-row.is-link {
+  min-height: 46px;
+  padding-block: 8px;
+}
+
+.app.app-shell-rail .perfil-desk-aside .app-group:not(.perfil-settings) > .app-row.is-link .app-row-title { font-weight: 600; }
+
+.app.app-shell-rail .perfil-desk .perfil-miniseg button { cursor: pointer; }
+
+.app.app-shell-rail .perfil-desk .perfil-miniseg button[aria-pressed='false']:hover { background: rgba(var(--ink-rgb), 0.08); }
+
+/* The way out under the help, at the start of the column, as the prototype's "Sair da conta". */
+.app.app-shell-rail .perfil-desk .perfil-leave {
+  justify-items: start;
+  margin-top: 12px;
+}
+
+.app.app-shell-rail .perfil-desk .perfil-leave-error { text-align: left; }
+
+.app.app-shell-rail .perfil-desk-customize { white-space: nowrap; }

@@ -1,0 +1,264 @@
+{
+  "id": "2026-borussia-dortmund",
+  "year": 2026,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Vice da Bundesliga 2026",
+    "en": "Bundesliga 2026 runners-up",
+    "es": "Subcampeón de la Bundesliga 2026"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Nenhum time da Bundesliga 2025–26 sofreu menos gols que o Dortmund de Niko Kovač: foram 34, em uma campanha de 73 pontos que terminou 16 atrás do Bayern de Munique. O time perdeu os dois jogos da liga contra o campeão, 3 a 2 em casa e 2 a 1 em Munique. Serhou Guirassy marcou 17 gols no campeonato. Na Champions League, a vitória por 2 a 0 sobre a Atalanta na ida dos playoffs foi revertida por uma derrota por 4 a 1 na volta.",
+    "en": "No team in the 2025–26 Bundesliga conceded fewer goals than Niko Kovač's Dortmund, who let in 34 and finished second with 73 points, 16 behind Bayern Munich. They lost both league meetings with the champions, 3-2 at home and 2-1 in Munich. Serhou Guirassy scored 17 league goals. In the Champions League knockout play-offs, a 2-0 first-leg win over Atalanta was overturned by a 4-1 defeat in the return.",
+    "es": "Ningún equipo de la Bundesliga 2025–26 recibió menos goles que el Dortmund de Niko Kovač: fueron 34, en una campaña de 73 puntos que terminó a 16 del Bayern Múnich. Perdió los dos partidos de liga contra el campeón, 3 a 2 en casa y 2 a 1 en Múnich. Serhou Guirassy marcó 17 goles en el torneo. En la Champions League, el 2 a 0 sobre el Atalanta en la ida de los playoffs quedó anulado por una derrota por 4 a 1 en la vuelta."
+  },
+  "players": [
+    {
+      "name": "Gregor Kobel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yan Couto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Waldemar Anton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nico Schlotterbeck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramy Bensebaini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Salih Özcan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jobe Bellingham",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felix Nmecha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Serhou Guirassy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julian Brandt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maximilian Beier",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carney Chukwuemeka",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcel Sabitzer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fábio Silva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emre Can",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Svensson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Niklas Süle",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julian Ryerson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Karim Adeyemi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Filippo Mané",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Samuele Inacio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathis Albert",
+      "pos": [
+        "PE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Almugera Kabar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luca Reggiani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

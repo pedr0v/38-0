@@ -1,0 +1,362 @@
+{
+  "id": "2010-figueirense-b",
+  "year": 2010,
+  "club": "Figueirense",
+  "shortName": "FIG",
+  "title": {
+    "pt": "Série B 2010",
+    "en": "Série B 2010",
+    "es": "Série B 2010"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Após apenas 363 dias na Série B, o Furacão do Estreito conquistou o vice-campeonato batendo o Paraná por 4 a 2 no Orlando Scarpelli e voltou à elite do futebol nacional.",
+    "en": "After just 363 days in the Série B, the Furacão do Estreito claimed the runners-up spot by beating Paraná 4-2 at the Orlando Scarpelli and returned to the top flight of national football.",
+    "es": "Tras apenas 363 días en la Série B, el Furacão do Estreito conquistó el subcampeonato venciendo al Paraná por 4 a 2 en el Orlando Scarpelli y volvió a la élite del fútbol nacional."
+  },
+  "players": [
+    {
+      "name": "Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro veterano e referência, pilar do acesso de 2010"
+      }
+    },
+    {
+      "name": "Eduardo Allax",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Pablo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do vice-campeonato"
+      }
+    },
+    {
+      "name": "Édson Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da zaga do Furacão no acesso de 2010"
+      }
+    },
+    {
+      "name": "Roger Carvalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme do vice-campeonato"
+      }
+    },
+    {
+      "name": "Renato Chaves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro jovem de rodízio do elenco do acesso"
+      }
+    },
+    {
+      "name": "Hélder",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha de 2010"
+      }
+    },
+    {
+      "name": "Juninho",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de cobertura do grupo do acesso"
+      }
+    },
+    {
+      "name": "Túlio Guerreiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que protegeu a defesa no acesso"
+      }
+    },
+    {
+      "name": "Ygor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio do elenco do vice"
+      }
+    },
+    {
+      "name": "Washington",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de chegada do grupo de 2010"
+      }
+    },
+    {
+      "name": "Joílson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia central da campanha do acesso"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de ligação do elenco do vice-campeonato"
+      }
+    },
+    {
+      "name": "Elias",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de variação do grupo de 2010"
+      }
+    },
+    {
+      "name": "Túlio",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano experiente, faro de gol no apoio ao ataque"
+      }
+    },
+    {
+      "name": "Léo Rodrigues",
+      "pos": [
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-direita de velocidade do elenco do acesso"
+      }
+    },
+    {
+      "name": "Fernandes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "ídolo máximo e maior artilheiro da história do clube"
+      }
+    },
+    {
+      "name": "Aloísio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de força que liderou o ataque do acesso"
+      }
+    },
+    {
+      "name": "Somália",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de movimentação do grupo do vice"
+      }
+    },
+    {
+      "name": "Wellington Tanque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área de reposição do elenco"
+      }
+    },
+    {
+      "name": "Julio César",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do grupo do acesso de 2010"
+      }
+    },
+    {
+      "name": "Sandro",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do Furacão do Estreito em 2010"
+      }
+    }
+  ]
+}

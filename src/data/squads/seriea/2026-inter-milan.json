@@ -1,0 +1,274 @@
+{
+  "id": "2026-inter-milan",
+  "year": 2026,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Serie A 2026",
+    "en": "Serie A 2026",
+    "es": "Serie A 2026"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Cristian Chivu, contratado em junho de 2025, ganhou a dobradinha logo na primeira temporada na Inter. O 21º título italiano foi confirmado em 3 de maio de 2026, com um 2 a 0 em casa sobre o Parma a três rodadas do fim, e o time terminou com 87 pontos, 11 à frente do Napoli. Lautaro Martínez foi o artilheiro do campeonato com 17 gols e ainda marcou no 2 a 0 sobre a Lazio na final da Copa da Itália.",
+    "en": "Cristian Chivu, appointed in June 2025, won the double in his first season at Inter. The 21st league title was sealed on 3 May 2026 with a 2-0 home win over Parma, three matches before the end, and the team finished on 87 points, 11 clear of Napoli. Lautaro Martínez was the league's top scorer with 17 goals and also scored in the 2-0 win over Lazio in the Coppa Italia final.",
+    "es": "Cristian Chivu, contratado en junio de 2025, ganó el doblete en su primera temporada en el Inter. El 21.º título de liga se aseguró el 3 de mayo de 2026 con un 2 a 0 en casa ante el Parma, a tres fechas del final, y el equipo terminó con 87 puntos, 11 más que el Napoli. Lautaro Martínez fue el goleador del campeonato con 17 goles y también anotó en el 2 a 0 sobre la Lazio en la final de la Copa Italia."
+  },
+  "players": [
+    {
+      "name": "Yann Sommer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raffaele Di Gennaro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josep Martínez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Denzel Dumfries",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefan de Vrij",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francesco Acerbi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Augusto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yann Aurel Bisseck",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Dimarco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matteo Darmian",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Piotr Zieliński",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Petar Sučić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Henrique",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Davide Frattesi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andy Diouf",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hakan Çalhanoğlu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Henrikh Mkhitaryan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolò Barella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcus Thuram",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ange-Yoan Bonny",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pio Esposito",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benjamin Pavard",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

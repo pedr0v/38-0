@@ -1,0 +1,254 @@
+{
+  "id": "2024-vfb-stuttgart",
+  "year": 2024,
+  "club": "VfB Stuttgart",
+  "shortName": "VFB",
+  "title": {
+    "pt": "Vice da Bundesliga 2024",
+    "en": "Bundesliga 2024 runners-up",
+    "es": "Subcampeón de la Bundesliga 2024"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#e32219",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Sebastian Hoeneß levou o Stuttgart ao segundo lugar com 73 pontos, um a mais que o Bayern de Munique, na melhor campanha do clube desde o título de 2007. O time passou a maior parte da temporada em terceiro e só subiu na última rodada, quando goleou o Borussia Mönchengladbach por 4 a 0. Serhou Guirassy marcou 28 gols na liga, atrás apenas de Harry Kane, e o clube voltou à Champions League pela primeira vez desde 2009–10.",
+    "en": "Sebastian Hoeneß took Stuttgart to second place with 73 points, one more than Bayern Munich, the club's best finish since the 2007 title. They spent most of the season in third and only moved up on the final matchday, when they beat Borussia Mönchengladbach 4-0. Serhou Guirassy scored 28 league goals, second only to Harry Kane, and Stuttgart returned to the Champions League for the first time since 2009–10.",
+    "es": "Sebastian Hoeneß llevó al Stuttgart al segundo lugar con 73 puntos, uno más que el Bayern Múnich, en la mejor campaña del club desde el título de 2007. El equipo pasó la mayor parte de la temporada en el tercer puesto y recién subió en la última jornada, cuando goleó 4 a 0 al Borussia Mönchengladbach. Serhou Guirassy marcó 28 goles en la liga, solo por detrás de Harry Kane, y el club volvió a la Champions League por primera vez desde 2009–10."
+  },
+  "players": [
+    {
+      "name": "Fabian Bredlow",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Waldemar Anton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josha Vagnoman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mahmoud Dahoud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Angelo Stiller",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maximilian Mittelstädt",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Millot",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Serhou Guirassy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jeong Woo-yeong",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Silas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pascal Stenzel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Atakan Karazor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Genki Haraguchi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jamie Leweling",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonidas Stergiou",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hiroki Ito",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dan-Axel Zagadou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lilian Egloff",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Deniz Undav",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Führich",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Anthony Rouault",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Roberto Massimo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexander Nübel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

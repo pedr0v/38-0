@@ -1,0 +1,395 @@
+{
+  "id": "2008-sao-paulo",
+  "year": 2008,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Brasileirão 2008",
+    "en": "Brasileirão 2008",
+    "es": "Brasileirão 2008"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeiro tricampeonato consecutivo da era dos pontos corridos, selado com gol de Borges sobre o Goiás no Bezerrão, em Gama (DF).",
+    "en": "The first three-in-a-row title run of the round-robin era, sealed with a Borges goal against Goiás at the Bezerrão, in Gama (DF).",
+    "es": "Primer tricampeonato consecutivo de la era de los puntos corridos, sellado con un gol de Borges ante el Goiás en el Bezerrão, en Gama (DF)."
+  },
+  "players": [
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Bola de Ouro de 2008, símbolo do hexa e do tri seguido"
+      }
+    },
+    {
+      "name": "Bosco",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva de luxo nos três títulos seguidos"
+      }
+    },
+    {
+      "name": "Joilson",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ala direito titular no jogo do hexa"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "polivalente que viraria lateral titular nos anos seguintes"
+      }
+    },
+    {
+      "name": "Rodrigo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro presente na escalação do jogo do título"
+      }
+    },
+    {
+      "name": "André Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "pilar da defesa do tri, futuro campeão pela Lazio"
+      }
+    },
+    {
+      "name": "Miranda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "líder da defesa do tri, futuro zagueiro da Inter de Milão e da Seleção"
+      }
+    },
+    {
+      "name": "Alex Silva",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "voltou do Hamburgo no meio do ano para reforçar o tri"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano dos três títulos seguidos do Tricolor"
+      }
+    },
+    {
+      "name": "Richarlyson",
+      "pos": [
+        "VOL",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "coringa de Muricy, titular no jogo do hexa"
+      }
+    },
+    {
+      "name": "Hernanes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "eleito o melhor jogador do Brasileirão 2008, estreou na Seleção"
+      }
+    },
+    {
+      "name": "Zé Luís",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de rodízio no elenco do tri"
+      }
+    },
+    {
+      "name": "Jorge Wagner",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "canhota das bolas paradas do hexa"
+      }
+    },
+    {
+      "name": "Hugo",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "14 gols na campanha do hexa, melhor ano da carreira"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "remanescente dos três títulos consecutivos"
+      }
+    },
+    {
+      "name": "Borges",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "16 gols no campeonato, incluindo o gol do título sobre o Goiás"
+      }
+    },
+    {
+      "name": "Dagoberto",
+      "pos": [
+        "PD",
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "velocidade decisiva no ataque do tricampeonato"
+      }
+    },
+    {
+      "name": "André Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "centroavante que entrou no jogo do título"
+      }
+    },
+    {
+      "name": "Jancarlos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem lateral da base no elenco do tri"
+      }
+    },
+    {
+      "name": "Fábio Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cria de Cotia de volta ao clube no ano do tri"
+      }
+    },
+    {
+      "name": "Wellington",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem volante da base lançado na temporada do hexa"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "campeão da Champions pelo Porto como reforço do elenco"
+      }
+    },
+    {
+      "name": "Roni",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante de beirada no grupo tricampeão"
+      }
+    },
+    {
+      "name": "Éder Luís",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "velocista que depois brilharia no Vasco"
+      }
+    }
+  ]
+}

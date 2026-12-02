@@ -1,0 +1,264 @@
+{
+  "id": "2026-tigres-uanl",
+  "year": 2026,
+  "club": "Tigres UANL",
+  "shortName": "TIG",
+  "title": {
+    "pt": "Vice da Liga MX Apertura 2025",
+    "en": "Liga MX Apertura 2025 runners-up",
+    "es": "Subcampeón de la Liga MX Apertura 2025"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#F4C300",
+    "secondary": "#003B70"
+  },
+  "curiosity": {
+    "pt": "Segundo colocado da fase regular do Apertura 2025 com 36 pontos e uma só derrota em 17 jogos, o Tigres de Guido Pizarro virou as quartas contra o Tijuana com um 5 a 0 em casa depois de perder a ida por 3 a 0. Na final, venceu o Toluca por 1 a 0 no Estadio Universitario, gol de Ángel Correa, perdeu por 2 a 1 no Nemesio Díez e caiu nos pênaltis por 9 a 8, com as cobranças de Nahuel Guzmán e de Correa defendidas no fim.",
+    "en": "Second in the Apertura 2025 regular phase with 36 points and a single defeat in 17 games, Guido Pizarro's Tigres overturned a 3-0 first-leg loss to Tijuana with a 5-0 home win in the quarter-finals. In the final they beat Toluca 1-0 at the Estadio Universitario through Ángel Correa, lost 2-1 at the Nemesio Díez and went down 9-8 on penalties, with the kicks of Nahuel Guzmán and Correa saved at the end.",
+    "es": "Segundo de la fase regular del Apertura 2025 con 36 puntos y una sola derrota en 17 partidos, el Tigres de Guido Pizarro remontó los cuartos de final ante Tijuana con un 5 a 0 en casa tras perder la ida por 3 a 0. En la final venció a Toluca por 1 a 0 en el Estadio Universitario con gol de Ángel Correa, perdió por 2 a 1 en el Nemesio Díez y cayó en los penales por 9 a 8, con los cobros de Nahuel Guzmán y de Correa atajados al final."
+  },
+  "players": [
+    {
+      "name": "Nahuel Guzmán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joaquim",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juanjo Purata",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Vigón",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fernando Gorriarán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Ibáñez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "André-Pierre Gignac",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Brunetta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Garza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Lainez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Córdova",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Javier Aquino",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Uriel Antuna",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Flores",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Alberto Angulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vladimir Loroña",
+      "pos": [
+        "LD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Guerrero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bernardo Parra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo Rodríguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ozziel Herrera",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ángel Correa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iván López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marco Farfán",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

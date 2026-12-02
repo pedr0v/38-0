@@ -1,0 +1,282 @@
+{
+  "id": "1980-nottm-forest",
+  "year": 1980,
+  "club": "Nottingham Forest",
+  "shortName": "NFO",
+  "title": {
+    "pt": "European Cup 1980",
+    "en": "European Cup 1980",
+    "es": "European Cup 1980"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DD0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Nottingham Forest de Brian Clough reteve a European Cup em 1980, vencendo o Hamburg por 1 a 0 em Madri com o gol de John Robertson, um notável bicampeonato consecutivo para um clube que havia conquistado a promoção apenas alguns anos antes.",
+    "en": "Brian Clough's Nottingham Forest retained the European Cup in 1980, beating Hamburg 1-0 in Madrid through John Robertson's goal, a remarkable back-to-back triumph for a club that had only just won promotion a few years earlier.",
+    "es": "El Nottingham Forest de Brian Clough retuvo la European Cup en 1980, venciendo al Hamburg por 1 a 0 en Madrid con el gol de John Robertson, un notable bicampeonato consecutivo para un club que había logrado el ascenso apenas unos años antes."
+  },
+  "players": [
+    {
+      "name": "Peter Shilton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "One of the greatest goalkeepers ever, the foundation of Forest's European glory"
+      }
+    },
+    {
+      "name": "Chris Woods",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young understudy who would become an England keeper in his own right"
+      }
+    },
+    {
+      "name": "Viv Anderson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Pioneer who became the first black player to play for England"
+      }
+    },
+    {
+      "name": "Frank Gray",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Scottish left-back signed to add European nous"
+      }
+    },
+    {
+      "name": "Kenny Burns",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Converted striker turned ferocious centre-half, a Clough masterstroke"
+      }
+    },
+    {
+      "name": "Larry Lloyd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Imposing, fearsome centre-back and aerial dominator"
+      }
+    },
+    {
+      "name": "David Needham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bryn Gunn",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John McGovern",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Understated captain who lifted the European Cup twice, Clough's on-field general"
+      }
+    },
+    {
+      "name": "Ian Bowyer",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile, reliable midfielder whose semi-final goal sent Forest to the final"
+      }
+    },
+    {
+      "name": "Martin O'Neill",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Clever, articulate wide midfielder who later became a celebrated manager"
+      }
+    },
+    {
+      "name": "John Robertson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "The genius on the left wing who scored the winning goal in the 1980 final"
+      }
+    },
+    {
+      "name": "Garry Birtles",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Non-league signing turned European Cup-winning striker, a fairytale rise"
+      }
+    },
+    {
+      "name": "Tony Woodcock",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Sharp England forward who left mid-season for Germany"
+      }
+    },
+    {
+      "name": "Trevor Francis",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Britain's first million-pound player, scorer of the 1979 final winner"
+      }
+    },
+    {
+      "name": "Stan Bowles",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Maverick entertainer enjoying a late-career spell under Clough"
+      }
+    },
+    {
+      "name": "Gary Mills",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Teenage prospect who featured in the European campaign"
+      }
+    },
+    {
+      "name": "John O'Hare",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Trusted Clough veteran from the Derby days"
+      }
+    },
+    {
+      "name": "Colin Barrett",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Archie Gemmill",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Fiery Scottish midfielder famed for his wonder goal at the 1978 World Cup"
+      }
+    },
+    {
+      "name": "Frank Clark",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jurgen Rober",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

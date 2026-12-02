@@ -1,0 +1,227 @@
+{
+  "id": "1970-penarol-lib",
+  "year": 1970,
+  "club": "Peñarol",
+  "shortName": "PEN",
+  "title": {
+    "pt": "Vice da Libertadores 1970",
+    "en": "Libertadores 1970 runners-up",
+    "es": "Subcampeón de la Libertadores 1970"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FFD700",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com Osvaldo Brandão no banco e o chileno Elías Figueroa na zaga, o Peñarol passou invicto pela primeira fase, venceu sua chave na segunda e tirou a Universidad de Chile na semifinal, depois de um 2 a 2 no jogo de desempate em Avellaneda. Na decisão, o Estudiantes ganhou por 1 a 0 em La Plata, gol de Togneri aos 87 minutos, e segurou o 0 a 0 no Centenario para ficar com o terceiro título seguido.",
+    "en": "With Osvaldo Brandão on the bench and Chilean centre-back Elías Figueroa in defence, Peñarol went through the first phase unbeaten, won their second-phase group and got past Universidad de Chile in the semi-finals after a 2-2 draw in the play-off in Avellaneda. In the final, Estudiantes won 1-0 in La Plata with a Togneri goal in the 87th minute and held on for a 0-0 draw at the Centenario to claim a third straight title.",
+    "es": "Con Osvaldo Brandão en el banco y el chileno Elías Figueroa en la zaga, Peñarol pasó invicto la primera fase, ganó su zona en la segunda y dejó en el camino a Universidad de Chile en semifinales, tras un 2 a 2 en el desempate jugado en Avellaneda. En la final, Estudiantes ganó 1 a 0 en La Plata con gol de Togneri a los 87 minutos y aguantó el 0 a 0 en el Centenario para quedarse con su tercer título seguido."
+  },
+  "players": [
+    {
+      "name": "Ariel Pintos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ricardo Soria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Elías Figueroa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jorge Peralta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alberto Martínez",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mario González",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Néstor Gonçalves",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Milton Viera",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alfredo Lamas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ermindo Onega",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nilo Acuña",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Lamberck",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Waldemar Cáceres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luis Speranza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

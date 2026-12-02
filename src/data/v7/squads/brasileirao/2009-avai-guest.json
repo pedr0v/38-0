@@ -1,0 +1,359 @@
+{
+  "id": "2009-avai-guest",
+  "year": 2009,
+  "club": "Avaí",
+  "shortName": "AVA",
+  "title": {
+    "pt": "Brasileirão 2009 — 6º lugar",
+    "en": "Brasileirão 2009 — 6th place",
+    "es": "Brasileirão 2009 — 6º lugar"
+  },
+  "titleType": "guest",
+  "colors": {
+    "primary": "#0066b3",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Lanterna na 10ª rodada, o Leão da Ilha de Silas engatou 11 jogos de invencibilidade, terminou em 6º com 57 pontos — melhor campanha catarinense da história — e ainda viu o treinador levar a Bola de Prata de melhor técnico.",
+    "en": "Bottom of the table at round 10, Silas's Leão da Ilha put together an 11-match unbeaten run, finished 6th with 57 points — the best campaign ever by a Santa Catarina club — and saw their coach win the Bola de Prata for best manager.",
+    "es": "Colista en la 10ª fecha, el Leão da Ilha de Silas encadenó 11 partidos invicto, terminó 6º con 57 puntos — la mejor campaña catarinense de la historia — y además vio a su entrenador llevarse la Bola de Prata al mejor técnico."
+  },
+  "players": [
+    {
+      "name": "Eduardo Martini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ídolo da Ressacada, dono do gol na arrancada histórica de 2009"
+      }
+    },
+    {
+      "name": "Paes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro de cobertura na volta do Avaí à elite após 30 anos"
+      }
+    },
+    {
+      "name": "Gustavo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dono da lateral direita na campanha do 6º lugar"
+      }
+    },
+    {
+      "name": "Medina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Opção da lateral direita no elenco de 2009"
+      }
+    },
+    {
+      "name": "Émerson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro-artilheiro: cinco gols na campanha dos 57 pontos"
+      }
+    },
+    {
+      "name": "André Turatto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Parceiro de Émerson no miolo da melhor defesa azurra da elite"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reposição de confiança no sistema defensivo de Silas"
+      }
+    },
+    {
+      "name": "Leandro Bambu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro alto de reposição no elenco de 2009"
+      }
+    },
+    {
+      "name": "Eltinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Lateral de bola parada afiada: cinco gols no Brasileirão de 2009"
+      }
+    },
+    {
+      "name": "Uendel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem da esquerda que depois brilharia em Corinthians e Inter"
+      }
+    },
+    {
+      "name": "Marcus Winícius",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Primeiro combate do meio-campo na arrancada do Leão"
+      }
+    },
+    {
+      "name": "Léo Gago",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante de chegada: cinco gols na campanha do 6º lugar"
+      }
+    },
+    {
+      "name": "Ferdinando",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Versatilidade entre o meio e a lateral no time de Silas"
+      }
+    },
+    {
+      "name": "Bruno",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Peça de rodízio no meio-campo da campanha histórica"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Capitão e camisa 10: Parreira o chamou de melhor meia-esquerda do Brasil em 2009"
+      }
+    },
+    {
+      "name": "Caio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cérebro da armação ao lado de Marquinhos na arrancada azurra"
+      }
+    },
+    {
+      "name": "Muriqui",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Nove gols na campanha antes de virar rei da Ásia no Guangzhou"
+      }
+    },
+    {
+      "name": "Thomaz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia de criação no rodízio ofensivo de 2009"
+      }
+    },
+    {
+      "name": "Davi",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Opção de velocidade pelos lados no elenco do 6º lugar"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Artilheiro do Leão no Brasileirão 2009 com 13 gols"
+      }
+    },
+    {
+      "name": "Evando",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Marcou o primeiro gol do Avaí na volta à elite e saiu em junho rumo à Ponte Preta"
+      }
+    },
+    {
+      "name": "Lima",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Centroavante de reposição na campanha dos 57 pontos"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon of the push notifications (AndroidManifest default_notification_icon): the
+     "38" of the app icon, white on transparent. Android draws notification icons from the alpha
+     channel only, so the launcher icon would show as a solid square. Same glyph contours and
+     placement as scripts/native-assets.mjs (faviconDigitPaths, faviconGeometry). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group
+        android:translateX="12.2344"
+        android:translateY="45.5"
+        android:scaleX="0.0195312"
+        android:scaleY="-0.0195312">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M484 -20Q251 -20 145 103Q39 226 39 474V658H400V473Q400 403 417.5 354.5Q435 306 496 306Q558 306 575 358.5Q592 411 592 530V574Q592 665 561.5 733Q531 801 442 801Q431 801 422.5 800.5Q414 800 408 799V1115Q499 1115 547 1155.5Q595 1196 595 1291Q595 1440 509 1440Q453 1440 433.5 1396.5Q414 1353 414 1286V1233H50Q49 1245 48.5 1262Q48 1279 48 1295Q48 1537 161 1650Q274 1763 507 1763Q957 1763 957 1295Q957 1165 922 1080.5Q887 996 792 962Q867 926 903 870Q939 814 950 731Q961 648 961 530Q961 266 850.5 123Q740 -20 484 -20Z" />
+    </group>
+    <group
+        android:translateX="32"
+        android:translateY="45.5"
+        android:scaleX="0.0195312"
+        android:scaleY="-0.0195312">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M506 -19Q258 -19 152 123Q46 265 46 525V642Q46 776 78 859Q110 942 196 986Q115 1019 81 1096.5Q47 1174 47 1289V1335Q47 1569 164.5 1675.5Q282 1782 506 1782Q736 1782 850 1672.5Q964 1563 964 1321Q964 1194 934 1108Q904 1022 815 984Q910 935 938 855.5Q966 776 966 642V525Q966 265 860 123Q754 -19 506 -19ZM506 1134Q599 1134 599 1302Q599 1358 579.5 1408Q560 1458 506 1458Q452 1458 432.5 1408Q413 1358 413 1302Q413 1134 506 1134ZM506 329Q602 329 602 484V645Q602 725 580.5 770Q559 815 506 815Q451 815 431 770Q411 725 411 645V484Q411 329 506 329Z" />
+    </group>
+</vector>

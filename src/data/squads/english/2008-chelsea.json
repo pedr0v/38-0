@@ -1,0 +1,389 @@
+{
+  "id": "2008-chelsea",
+  "year": 2008,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Vice da Champions League 2008",
+    "en": "Champions League 2008 runners-up",
+    "es": "Subcampeón de la Champions League 2008"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chelsea chegou à sua primeira final de Champions League em 2008, mas perdeu nos pênaltis para o Manchester United em Moscou, onde John Terry escorregou ao cobrar a penalidade que poderia ter dado o título.",
+    "en": "Chelsea reached their first Champions League final in 2008 but lost on penalties to Manchester United in Moscow, where John Terry slipped while taking the kick that could have won it.",
+    "es": "El Chelsea llegó a su primera final de Champions League en 2008, pero perdió en los penales ante el Manchester United en Moscú, donde John Terry resbaló al cobrar el penal que podría haberles dado el título."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "outstanding Czech goalkeeper and one of the finest in the world in his prime"
+      }
+    },
+    {
+      "name": "Carlo Cudicini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving Italian deputy goalkeeper trusted in cup ties"
+      }
+    },
+    {
+      "name": "Paulo Ferreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "disciplined Portuguese right-back valued for his reliability"
+      }
+    },
+    {
+      "name": "Jose Bosingwa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking Portuguese full-back who overlapped relentlessly down the right"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England captain whose slip on the wet Moscow turf denied Chelsea the trophy"
+      }
+    },
+    {
+      "name": "Ricardo Carvalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy Portuguese defender whose composure underpinned the back line"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Brazilian centre-back with a cannon of a free-kick"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England left-back regarded as the best in the world in his position"
+      }
+    },
+    {
+      "name": "Wayne Bridge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England full-back offering dependable cover on the left"
+      }
+    },
+    {
+      "name": "Tal Ben Haim",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Israeli defender adding depth at the back"
+      }
+    },
+    {
+      "name": "Claude Makelele",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "peerless French anchor in his final season screening the defence"
+      }
+    },
+    {
+      "name": "Michael Essien",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dynamic Ghanaian 'Bison' deployed everywhere from midfield to right-back"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England midfielder who scored in the final hours after his mother's death"
+      }
+    },
+    {
+      "name": "Michael Ballack",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Germany captain bringing aerial power and leadership to midfield"
+      }
+    },
+    {
+      "name": "Mikel John Obi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young Nigerian holding midfielder maturing into a key squad role"
+      }
+    },
+    {
+      "name": "Joe Cole",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "inventive England playmaker bringing creativity from the left"
+      }
+    },
+    {
+      "name": "Florent Malouda",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France winger adding pace and end product down the flank"
+      }
+    },
+    {
+      "name": "Salomon Kalou",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Ivorian forward stretching defences across the front"
+      }
+    },
+    {
+      "name": "Shaun Wright-Phillips",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick English winger used as an impact substitute"
+      }
+    },
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "imperious Ivorian striker sent off in extra time of the Moscow final"
+      }
+    },
+    {
+      "name": "Nicolas Anelka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cool France striker whose missed penalty ended the final in United's favour"
+      }
+    },
+    {
+      "name": "Andriy Shevchenko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ukrainian great still searching for his best form in London"
+      }
+    },
+    {
+      "name": "Steve Sidwell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English midfielder providing depth in the engine room"
+      }
+    },
+    {
+      "name": "Juliano Belletti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian full-back offering attacking cover on the right"
+      }
+    }
+  ]
+}

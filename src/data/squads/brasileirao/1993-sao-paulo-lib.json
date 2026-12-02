@@ -1,0 +1,393 @@
+{
+  "id": "1993-sao-paulo-lib",
+  "year": 1993,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Libertadores 1993",
+    "en": "Libertadores 1993",
+    "es": "Libertadores 1993"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#D40000",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Bi da América com goleada de 5 a 1 sobre a Universidad Católica no Morumbi, na despedida de Raí antes de partir rumo ao PSG.",
+    "en": "Two-time champions of the Americas with a 5-1 thrashing of Universidad Católica at the Morumbi, in Raí's farewell before leaving for PSG.",
+    "es": "Bicampeón de América con goleada de 5 a 1 sobre la Universidad Católica en el Morumbi, en la despedida de Raí antes de partir rumbo al PSG."
+  },
+  "players": [
+    {
+      "name": "Zetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro do bi da América e reserva de Taffarel na Seleção"
+      }
+    },
+    {
+      "name": "Gilberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 12 inscrito na campanha continental de 93"
+      }
+    },
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do bi, viraria o maior ídolo da história do clube"
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "subia como um ala completo, eleito melhor da América em 94"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcou na goleada de 5 a 1 da final de 93"
+      }
+    },
+    {
+      "name": "Válber",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente da defesa na final contra a Católica"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro que marcou na goleada da decisão de 93"
+      }
+    },
+    {
+      "name": "Ronaldão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "xerife bicampeão da América e campeão mundial"
+      }
+    },
+    {
+      "name": "Ronaldo Luís",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular pela esquerda na final do bi"
+      }
+    },
+    {
+      "name": "André Luiz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão de 93 no Morumbi"
+      }
+    },
+    {
+      "name": "Pintado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação implacável nas duas Libertadores"
+      }
+    },
+    {
+      "name": "Dinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de chegada que segurou o meio na final de 93"
+      }
+    },
+    {
+      "name": "Toninho Cerezo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano elegante, classe pura no bi da América e no Mundial"
+      }
+    },
+    {
+      "name": "Raí",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "gol na final e adeus em alta: vendido ao PSG como melhor do continente"
+      }
+    },
+    {
+      "name": "Catê",
+      "pos": [
+        "MEI",
+        "PE",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na final do bi e deixou sua marca na campanha"
+      }
+    },
+    {
+      "name": "Elivélton",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta veloz das campanhas continentais de Telê"
+      }
+    },
+    {
+      "name": "Jamelli",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem meia-atacante do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gol na final de 93 e protagonismo nas três finais da era"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "referência de área do bicampeonato continental"
+      }
+    },
+    {
+      "name": "Juninho Paulista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "recém-chegado do Ituano, logo brilharia no Morumbi"
+      }
+    },
+    {
+      "name": "Doriva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante da base do grupo bicampeão"
+      }
+    },
+    {
+      "name": "Macedo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta das campanhas da era Telê"
+      }
+    },
+    {
+      "name": "Valdeir",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante veloz do elenco continental de 93"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem atacante que completava o grupo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "2022-bournemouth",
+  "year": 2022,
+  "club": "Bournemouth",
+  "shortName": "BOU",
+  "title": {
+    "pt": "Championship 2022 (vice)",
+    "en": "Championship 2022 (vice)",
+    "es": "Championship 2022 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Bournemouth garantiu o acesso automático como vice-campeão atrás do Fulham em 2021-22 sob o comando de Scott Parker, voltando à Premier League após duas temporadas.",
+    "en": "Bournemouth secured automatic promotion as runners-up to Fulham in 2021-22 under Scott Parker, returning to the Premier League after two seasons.",
+    "es": "El Bournemouth aseguró el ascenso automático como subcampeón por detrás del Fulham en 2021-22 bajo el mando de Scott Parker, regresando a la Premier League tras dos temporadas."
+  },
+  "players": [
+    {
+      "name": "Mark Travers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Irish keeper who held down the number one shirt"
+      }
+    },
+    {
+      "name": "Adam Smith",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving right-back and dressing-room leader"
+      }
+    },
+    {
+      "name": "Lloyd Kelly",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic defender comfortable in the back line"
+      }
+    },
+    {
+      "name": "Chris Mepham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh centre-back partner in defence"
+      }
+    },
+    {
+      "name": "Jordan Zemura",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back who broke through that season"
+      }
+    },
+    {
+      "name": "Jefferson Lerma",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Colombian midfield enforcer anchoring the side"
+      }
+    },
+    {
+      "name": "Philip Billing",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall Danish midfielder driving from box to box"
+      }
+    },
+    {
+      "name": "Ryan Christie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish playmaker adding creativity"
+      }
+    },
+    {
+      "name": "David Brooks",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh winger whose return inspired the run-in"
+      }
+    },
+    {
+      "name": "Dominic Solanke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific striker and the division's standout marksman"
+      }
+    },
+    {
+      "name": "Emiliano Marcondes",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Danish attacking midfielder adding rotation"
+      }
+    },
+    {
+      "name": "Jaidon Anthony",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy winger who emerged as a regular"
+      }
+    },
+    {
+      "name": "Jack Stacey",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "right-back providing cover and rotation"
+      }
+    },
+    {
+      "name": "Gavin Kilkenny",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder offering depth in the centre"
+      }
+    }
+  ]
+}

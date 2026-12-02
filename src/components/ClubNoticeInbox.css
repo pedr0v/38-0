@@ -1,0 +1,21 @@
+/* The unread items of Notificações in the app shell (ClubNoticeInbox.tsx). Only the shell renders the mark. */
+.club-notice-new {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px 1px;
+  background: var(--red);
+  color: var(--paper-card);
+  font: 700 10px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  vertical-align: 1px;
+}
+/* The site marks an unread line too (NotificationCenter.css: the green frame of the Passport miles), so the
+   shell's mark hangs on `html.app-shell` (the sheet is portaled outside `.app`) and sets longhands only. In the
+   shell an unread item is the one of the prototype (#229): the plain ink frame of a read item with a thick red
+   edge, the red of the NOVO mark and of the bell count, in both themes. The site keeps its green frame. */
+html.app-shell .notification-center article.is-unread {
+  border-color: var(--ink);
+  border-left-color: var(--red);
+  border-left-width: 7px;
+  box-shadow: none;
+}

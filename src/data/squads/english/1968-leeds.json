@@ -1,0 +1,367 @@
+{
+  "id": "1968-leeds",
+  "year": 1968,
+  "club": "Leeds United",
+  "shortName": "LEE",
+  "title": {
+    "pt": "Fairs Cup 1968",
+    "en": "Fairs Cup 1968",
+    "es": "Fairs Cup 1968"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1D428A"
+  },
+  "curiosity": {
+    "pt": "O Leeds conquistou seu primeiro grande troféu europeu, batendo o Ferencvaros por 1 a 0 no agregado para vencer a Inter-Cities Fairs Cup, tendo já erguido a League Cup naquela temporada.",
+    "en": "Leeds claimed their first major European trophy, beating Ferencvaros 1-0 on aggregate to win the Inter-Cities Fairs Cup, having already lifted the League Cup that season.",
+    "es": "El Leeds conquistó su primer gran trofeo europeo, venciendo al Ferencvaros por 1 a 0 en el global para ganar la Inter-Cities Fairs Cup, habiendo ya levantado la League Cup esa temporada."
+  },
+  "players": [
+    {
+      "name": "Gary Sprake",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "agile Welsh international goalkeeper of the Revie machine"
+      }
+    },
+    {
+      "name": "David Harvey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young keeper biding his time as understudy to Sprake"
+      }
+    },
+    {
+      "name": "Paul Reaney",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lightning-quick right-back who marked the best wingers out of games"
+      }
+    },
+    {
+      "name": "Terry Cooper",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the overlapping attacking England left-back, among the finest in the world"
+      }
+    },
+    {
+      "name": "Jack Charlton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the towering England centre-half and World Cup winner"
+      }
+    },
+    {
+      "name": "Norman Hunter",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'Bites Yer Legs', a feared ball-winning defender and England squad man"
+      }
+    },
+    {
+      "name": "Billy Bremner",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the fiery, inspirational Scottish captain and heartbeat of Leeds"
+      }
+    },
+    {
+      "name": "Johnny Giles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the masterful Irish playmaker who orchestrated everything in midfield"
+      }
+    },
+    {
+      "name": "Paul Madeley",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the supremely versatile 'Mr Versatile' who excelled wherever he played"
+      }
+    },
+    {
+      "name": "Mike O'Grady",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful England winger who supplied width and goals"
+      }
+    },
+    {
+      "name": "Peter Lorimer",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "'hotshot' Lorimer, possessor of one of the hardest shots in football"
+      }
+    },
+    {
+      "name": "Eddie Gray",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the gifted, graceful Scottish winger and brilliant dribbler"
+      }
+    },
+    {
+      "name": "Mick Jones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the selfless, hard-running England centre-forward who led the line"
+      }
+    },
+    {
+      "name": "Jimmy Greenhoff",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever forward who shared attacking duties before moving on"
+      }
+    },
+    {
+      "name": "Rod Belfitt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "useful target man and dependable squad striker"
+      }
+    },
+    {
+      "name": "Mick Bates",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable squad midfielder who deputised seamlessly for the stars"
+      }
+    },
+    {
+      "name": "Terry Hibbitt",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured left-footed midfielder pushing for a regular place"
+      }
+    },
+    {
+      "name": "Willie Bell",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable Scottish defender providing full-back cover"
+      }
+    },
+    {
+      "name": "Albert Johanneson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the pioneering South African winger nearing the end of his Leeds career"
+      }
+    },
+    {
+      "name": "Nigel Davey",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Jimmy Lumsden",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "youth-team defender coming through the ranks"
+      }
+    },
+    {
+      "name": "Rod Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward on the fringes of the squad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "id": "2014-scunthorpe-united",
+  "year": 2014,
+  "club": "Scunthorpe United",
+  "shortName": "SCU",
+  "title": {
+    "pt": "League Two 2014 (vice)",
+    "en": "League Two 2014 (vice)",
+    "es": "League Two 2014 (subcampeón)"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#9C1A2E",
+    "secondary": "#87CEEB"
+  },
+  "curiosity": {
+    "pt": "O Scunthorpe voltou de imediato à League One, terminando como vice-campeão da League Two em 2013-14 sob o comando de Russ Wilcox.",
+    "en": "Scunthorpe bounced straight back to League One, finishing runners-up in League Two in 2013-14 under Russ Wilcox.",
+    "es": "El Scunthorpe regresó de inmediato a la League One, terminando como subcampeón de la League Two en 2013-14 bajo el mando de Russ Wilcox."
+  },
+  "players": [
+    {
+      "name": "Sam Slocombe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable shot-stopper through the promotion run"
+      }
+    },
+    {
+      "name": "Eddie Nolan",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish defender and dressing-room leader"
+      }
+    },
+    {
+      "name": "David Mirfin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "no-nonsense centre-back and aerial threat"
+      }
+    },
+    {
+      "name": "Marcus Williams",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back who overlapped well"
+      }
+    },
+    {
+      "name": "Andrew Boyce",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender covering the back four"
+      }
+    },
+    {
+      "name": "Connor Jennings",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide forward with a knack for goals"
+      }
+    },
+    {
+      "name": "Michael Collins",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy central midfielder controlling tempo"
+      }
+    },
+    {
+      "name": "Bobby Grant",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic attacker linking midfield and attack"
+      }
+    },
+    {
+      "name": "Marcus Maddison",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talented winger on loan from Newcastle"
+      }
+    },
+    {
+      "name": "Sam Winnall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific striker and the side's main marksman"
+      }
+    },
+    {
+      "name": "Deon Burton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced forward providing veteran know-how"
+      }
+    },
+    {
+      "name": "Niall Canavan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back partnering Mirfin"
+      }
+    },
+    {
+      "name": "Karl Hawley",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-running forward off the bench"
+      }
+    },
+    {
+      "name": "Lee Thompson",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy-produced midfielder"
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "id": "2005-liverpool",
+  "year": 2005,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Champions League 2005",
+    "en": "Champions League 2005",
+    "es": "Champions League 2005"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool de Rafael Benitez voltou de uma desvantagem de 3 a 0 no intervalo contra o AC Milan em Istambul para vencer a Champions League nos pênaltis no 'Milagre de Istambul'.",
+    "en": "Rafael Benitez's Liverpool came back from 3-0 down at half-time against AC Milan in Istanbul to win the Champions League on penalties in the 'Miracle of Istanbul'.",
+    "es": "El Liverpool de Rafael Benitez remontó una desventaja de 3-0 al descanso contra el AC Milan en Estambul para ganar la Champions League en los penaltis en el 'Milagro de Estambul'."
+  },
+  "players": [
+    {
+      "name": "Jerzy Dudek",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Polish goalkeeper whose double save and spaghetti-legs penalties won Istanbul"
+      }
+    },
+    {
+      "name": "Chris Kirkland",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "England-capped goalkeeper providing back-up in the European run"
+      }
+    },
+    {
+      "name": "Steve Finnan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "consistent Ireland right-back and a quietly vital part of the European run"
+      }
+    },
+    {
+      "name": "Jamie Carragher",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "heart-and-soul England defender who threw his body in the way all night in Istanbul"
+      }
+    },
+    {
+      "name": "Sami Hyypia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding Finnish centre-back and a calm leader at the back"
+      }
+    },
+    {
+      "name": "Djimi Traore",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mali defender who cleared off the line in the Istanbul comeback"
+      }
+    },
+    {
+      "name": "John Arne Riise",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Norway left-back with a thunderous left foot down the flank"
+      }
+    },
+    {
+      "name": "Stephane Henchoz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Swiss centre-back offering steel and cover in defence"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "inspirational captain whose header sparked the Istanbul comeback he dragged Liverpool to"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish passing master who scored the rebound for Liverpool's third in Istanbul"
+      }
+    },
+    {
+      "name": "Didi Hamann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German anchor whose half-time introduction transformed the Milan final"
+      }
+    },
+    {
+      "name": "Luis Garcia",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish forward whose 'ghost goal' against Chelsea sent Liverpool to the final"
+      }
+    },
+    {
+      "name": "Harry Kewell",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Australia winger whose injury in the final forced a tactical reshuffle"
+      }
+    },
+    {
+      "name": "Igor Biscan",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Croatian who covered midfield and defence in the run"
+      }
+    },
+    {
+      "name": "Vladimir Smicer",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech substitute who scored the second goal and a penalty in Istanbul"
+      }
+    },
+    {
+      "name": "Milan Baros",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Czech striker fresh from a Euro 2004 Golden Boot leading the line"
+      }
+    },
+    {
+      "name": "Djibril Cisse",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France striker who scored his penalty in the Istanbul shoot-out"
+      }
+    },
+    {
+      "name": "Antonio Nunez",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish winger offering attacking depth on the bench"
+      }
+    },
+    {
+      "name": "Josemi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish full-back who shared right-back duties early in the season"
+      }
+    },
+    {
+      "name": "Mauricio Pellegrino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Argentine defender adding cover at centre-back"
+      }
+    },
+    {
+      "name": "Scott Carson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English goalkeeper on the books during the European glory"
+      }
+    },
+    {
+      "name": "Florent Sinama-Pongolle",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French forward who scored a key European goal at Anfield"
+      }
+    }
+  ]
+}

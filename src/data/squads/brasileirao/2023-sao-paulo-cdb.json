@@ -1,0 +1,375 @@
+{
+  "id": "2023-sao-paulo-cdb",
+  "year": 2023,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Copa do Brasil 2023",
+    "en": "Copa do Brasil 2023",
+    "es": "Copa do Brasil 2023"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#FE0000",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Único título nacional de mata-mata que faltava na galeria do clube: o São Paulo de Dorival Júnior bateu o Flamengo e enfim levantou a inédita Copa do Brasil.",
+    "en": "The only national knockout title missing from the club's collection: Dorival Júnior's São Paulo beat Flamengo and finally lifted its first ever Copa do Brasil.",
+    "es": "El único título nacional de eliminatorias que faltaba en la galería del club: el São Paulo de Dorival Júnior venció al Flamengo y por fin levantó la inédita Copa do Brasil."
+  },
+  "players": [
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro seguro e decisivo na campanha do título inédito"
+      }
+    },
+    {
+      "name": "Jandrei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de Bayern e seleção, experiência na direita"
+      }
+    },
+    {
+      "name": "Nathan Mendes",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito reserva da conquista"
+      }
+    },
+    {
+      "name": "Arboleda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equatoriano líder e muralha da zaga tricolor"
+      }
+    },
+    {
+      "name": "Lucas Beraldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base que explodiu antes de ir ao PSG"
+      }
+    },
+    {
+      "name": "Diego Costa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de confiança no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Alan Franco",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equatoriano versátil entre zaga e meio"
+      }
+    },
+    {
+      "name": "Caio Paulista",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo improvisado que rendeu no título"
+      }
+    },
+    {
+      "name": "Welington",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria de Cotia no rodízio da lateral esquerda"
+      }
+    },
+    {
+      "name": "Pablo Maia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante revelação de Cotia, motor do meio-campo"
+      }
+    },
+    {
+      "name": "Alisson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação e chegada no meio-campo do título"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rotação no meio tricolor"
+      }
+    },
+    {
+      "name": "Rodrigo Nestor",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcou o gol do título inédito no Morumbi"
+      }
+    },
+    {
+      "name": "Wellington Rato",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "criação e bola parada no ataque tricolor"
+      }
+    },
+    {
+      "name": "Michel Araújo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio de passe no rodízio do meio"
+      }
+    },
+    {
+      "name": "James Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque colombiano que deu lampejos na campanha"
+      }
+    },
+    {
+      "name": "Lucas Moura",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo de volta a casa, drible e velocidade no título"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de movimentação e gols na campanha"
+      }
+    },
+    {
+      "name": "Calleri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante argentino, goleador e gol no Maracanã"
+      }
+    },
+    {
+      "name": "Juan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante jovem do elenco campeão"
+      }
+    },
+    {
+      "name": "David",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de drible do plantel tricolor"
+      }
+    },
+    {
+      "name": "Ferraresi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro venezuelano reserva da conquista"
+      }
+    }
+  ]
+}

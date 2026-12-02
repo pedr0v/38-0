@@ -1,0 +1,186 @@
+{
+  "id": "saudi-arabia-1994",
+  "year": 1994,
+  "club": "Saudi Arabia",
+  "shortName": "KSA",
+  "title": {
+    "pt": "Oitavas de final 1994",
+    "en": "Round of 16 1994",
+    "es": "Octavos de final 1994"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#006C35",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua estreia em Copa do Mundo, os Falcões Verdes chegaram às oitavas de final, iluminados pelo hipnotizante gol solitário de Saeed Al-Owairan contra a Bélgica — uma corrida de 70 metros passando por meio time, frequentemente classificada entre os maiores gols da história das Copas.",
+    "en": "On their World Cup debut the Green Falcons reached the round of 16, lit up by Saeed Al-Owairan's mesmerising solo goal against Belgium — a 70-metre run past half the team often ranked among the greatest goals in World Cup history.",
+    "es": "En su debut en la Copa del Mundo, los Halcones Verdes llegaron a los octavos de final, iluminados por el hipnotizante gol en solitario de Saeed Al-Owairan contra Bélgica — una carrera de 70 metros superando a medio equipo, a menudo clasificada entre los mejores goles de la historia de los Mundiales."
+  },
+  "players": [
+    {
+      "name": "Saeed Al-Owairan",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "His slaloming 70-metre solo goal beat Belgium 1–0 and sent Saudi Arabia into the knockout rounds; named Asian Footballer of the Year for it."
+      }
+    },
+    {
+      "name": "Sami Al-Jaber",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the penalty that beat Morocco and became the Falcons' record scorer across four World Cups."
+      }
+    },
+    {
+      "name": "Fuad Amin",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the opener against Morocco in the 2–1 win that sealed qualification to the second round."
+      }
+    },
+    {
+      "name": "Mohamed Al-Deayea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Towering goalkeeper at his first of four World Cups; went on to win over 170 caps as a Saudi legend."
+      }
+    },
+    {
+      "name": "Fahad Al-Bishi",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the winner against the Netherlands' group rivals and provided the spark on the left flank."
+      }
+    },
+    {
+      "name": "Khalid Al-Muwallid",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Creative midfielder who set the tempo and netted in the group stage of the debut campaign."
+      }
+    },
+    {
+      "name": "Abdullah Zubromawi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Composed central defender who anchored the back line through the run to the last 16."
+      }
+    },
+    {
+      "name": "Mohammed Al-Jawad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced stopper who partnered Zubromawi at the heart of the defence."
+      }
+    },
+    {
+      "name": "Mohammed Al-Khilaiwi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Reliable right-sided defender who started every match of the historic tournament."
+      }
+    },
+    {
+      "name": "Ahmed Madani",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking full-back who patrolled the left flank throughout the campaign."
+      }
+    },
+    {
+      "name": "Saleh Al-Naeimah",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless holding midfielder who shielded the back four in the knockout-stage run."
+      }
+    },
+    {
+      "name": "Hamzah Saleh",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Forward option who offered an alternative threat alongside Al-Jaber up front."
+      }
+    },
+    {
+      "name": "Abdullah Al-Dosari",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wide attacker used to stretch defences off the bench during the debut run."
+      }
+    },
+    {
+      "name": "Saad Al-Dosari",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Midfield squad player who added depth to Jorge Solari's engine room in the United States."
+      }
+    }
+  ]
+}

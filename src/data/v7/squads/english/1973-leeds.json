@@ -1,0 +1,365 @@
+{
+  "id": "1973-leeds",
+  "year": 1973,
+  "club": "Leeds United",
+  "shortName": "LEE",
+  "title": {
+    "pt": "Final da Cup Winners' Cup 1973",
+    "en": "Cup Winners' Cup final 1973",
+    "es": "Final de la Cup Winners' Cup 1973"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1D428A"
+  },
+  "curiosity": {
+    "pt": "O Leeds chegou à final da Cup Winners' Cup de 1973, mas perdeu para o AC Milan em uma partida notoriamente mal arbitrada em Salônica, encerrando uma temporada de agonizantes quase-acertos.",
+    "en": "Leeds reached the 1973 Cup Winners' Cup final but lost to AC Milan in a notoriously poorly-refereed match in Salonika, capping a season of agonising near-misses.",
+    "es": "El Leeds llegó a la final de la Cup Winners' Cup de 1973, pero perdió ante el AC Milan en un partido notoriamente mal arbitrado en Salónica, cerrando una temporada de agonizantes oportunidades perdidas por poco."
+  },
+  "players": [
+    {
+      "name": "David Harvey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland goalkeeper soon to be voted best at the 1974 World Cup"
+      }
+    },
+    {
+      "name": "Gary Sprake",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international keeper and long-serving squad member"
+      }
+    },
+    {
+      "name": "Paul Reaney",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fast, reliable England right-back of the Revie machine"
+      }
+    },
+    {
+      "name": "Trevor Cherry",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England defender, tough and dependable across the back line"
+      }
+    },
+    {
+      "name": "Jack Charlton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "World Cup winner and towering one-club centre-half, 'the Giraffe'"
+      }
+    },
+    {
+      "name": "Norman Hunter",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Bites Yer Legs', the fearsome England defender and ball-winner"
+      }
+    },
+    {
+      "name": "Paul Madeley",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the ultimate utility man who played every outfield position superbly"
+      }
+    },
+    {
+      "name": "Terry Cooper",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England left-back, a pioneer of the overlapping role"
+      }
+    },
+    {
+      "name": "Billy Bremner",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fiery Scottish captain and the indomitable heartbeat of the Revie era"
+      }
+    },
+    {
+      "name": "Johnny Giles",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "masterful Irish playmaker who dictated the rhythm of the side"
+      }
+    },
+    {
+      "name": "Peter Lorimer",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "'Hot Shot', owner of the club's record goals tally and a thunderous strike"
+      }
+    },
+    {
+      "name": "Allan Clarke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Sniffer', a clinical England striker with deadly finishing in the box"
+      }
+    },
+    {
+      "name": "Mick Jones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "selfless, hard-running centre-forward and Clarke's perfect foil"
+      }
+    },
+    {
+      "name": "Eddie Gray",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "mesmerising Scottish winger renowned for his dazzling dribbling"
+      }
+    },
+    {
+      "name": "Mick Bates",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "valued squad midfielder, a reliable deputy in central areas"
+      }
+    },
+    {
+      "name": "Joe Jordan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "rugged young Scottish striker breaking into the side"
+      }
+    },
+    {
+      "name": "Terry Yorath",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative Welsh midfielder providing energetic cover"
+      }
+    },
+    {
+      "name": "Frank Gray",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emerging Scottish full-back, brother of Eddie, breaking through"
+      }
+    },
+    {
+      "name": "Gordon McQueen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall young Scottish centre-half signed as Charlton's successor"
+      }
+    },
+    {
+      "name": "Roy Ellam",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve central defender providing depth"
+      }
+    },
+    {
+      "name": "Chris Galvin",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Glan Letheran",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "third-choice goalkeeper in Revie's squad"
+      }
+    }
+  ]
+}

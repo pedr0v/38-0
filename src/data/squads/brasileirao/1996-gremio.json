@@ -1,0 +1,393 @@
+{
+  "id": "1996-gremio",
+  "year": 1996,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Brasileirão 1996",
+    "en": "Brasileirão 1996",
+    "es": "Brasileirão 1996"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Depois de perder por 2 a 0 da Portuguesa no Morumbi, o Grêmio devolveu o placar no Olímpico e ficou com o bi nacional pela melhor campanha.",
+    "en": "After losing 2-0 to Portuguesa at the Morumbi, Grêmio returned the scoreline at the Olímpico and claimed a second national title on the back of the better campaign.",
+    "es": "Tras perder por 2 a 0 ante la Portuguesa en el Morumbi, el Grêmio devolvió el marcador en el Olímpico y se quedó con el bicampeonato nacional por la mejor campaña."
+  },
+  "players": [
+    {
+      "name": "Danrlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "segurança nas finais e ídolo eterno da torcida tricolor"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do bicampeonato nacional"
+      }
+    },
+    {
+      "name": "Arce",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "melhor lateral do país na época, titular do Paraguai"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jogou a primeira final contra a Portuguesa"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão símbolo da era Felipão"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de duas Copas dando aula de posicionamento no bi"
+      }
+    },
+    {
+      "name": "Rivarola",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio que começou a final decisiva no Olímpico"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na final do título de 96"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral do bi que décadas depois comandaria o clube"
+      }
+    },
+    {
+      "name": "André Silva",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção da esquerda no elenco bicampeão"
+      }
+    },
+    {
+      "name": "Dinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão de guerra do meio-campo de Felipão"
+      }
+    },
+    {
+      "name": "Goiano",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de confiança nas duas finais de 96"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o jovem Puliça: dali sairia para a Seleção e a Europa"
+      }
+    },
+    {
+      "name": "Carlos Miguel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "armador do bicampeonato brasileiro de 96"
+      }
+    },
+    {
+      "name": "Ailton",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "saiu do banco e marcou o gol do título contra a Portuguesa"
+      }
+    },
+    {
+      "name": "Zé Afonso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou em campo na decisão do Olímpico"
+      }
+    },
+    {
+      "name": "Paulo Nunes",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro do Brasileirão 96 e pesadelo das defesas"
+      }
+    },
+    {
+      "name": "Zé Alcino",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular nas finais após a saída de Jardel para o Porto"
+      }
+    },
+    {
+      "name": "Sílvio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro veterano do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Scheidt",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro que despontava no Olímpico"
+      }
+    },
+    {
+      "name": "Wágner Fernandes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição de confiança na zaga de Felipão"
+      }
+    },
+    {
+      "name": "Tinga",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto da base; viraria ídolo tricolor nos anos 2000"
+      }
+    },
+    {
+      "name": "Rodrigo Mendes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do grupo campeão de 96"
+      }
+    },
+    {
+      "name": "Rodrigo Gral",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante da base no elenco do bi"
+      }
+    }
+  ]
+}

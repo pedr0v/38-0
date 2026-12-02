@@ -1,0 +1,288 @@
+{
+  "id": "1982-flamengo",
+  "year": 1982,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Brasileirão 1982",
+    "en": "Brasileirão 1982",
+    "es": "Brasileirão 1982"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O bicampeonato veio com vitória por 1 a 0 sobre o Grêmio no Olímpico, gol de Nunes após passe de Zico, consagrando o time 'campeão de tudo' da era de ouro.",
+    "en": "The back-to-back title came with a 1-0 win over Grêmio at the Olímpico, a goal by Nunes after a pass from Zico, crowning the 'champions of everything' team of the golden era.",
+    "es": "El bicampeonato llegó con una victoria por 1 a 0 sobre el Grêmio en el Olímpico, gol de Nunes tras un pase de Zico, consagrando al equipo 'campeón de todo' de la era dorada."
+  },
+  "players": [
+    {
+      "name": "Raul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Segurança da era mais vitoriosa do clube"
+      }
+    },
+    {
+      "name": "Cantarele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Lateral da Seleção de 82, eleito para a seleção do campeonato"
+      }
+    },
+    {
+      "name": "Antunes",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Entrou na final contra o Grêmio"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Figueiredo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mozer",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Lateral-esquerdo da Seleção de 82, símbolo de classe"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Entrou na final do bi no Olímpico"
+      }
+    },
+    {
+      "name": "Adílio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Craque discreto do meio-campo campeão de tudo"
+      }
+    },
+    {
+      "name": "Zico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 97,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Melhor jogador do mundo na época: Bola de Ouro e artilheiro do Brasileirão com 21 gols"
+      }
+    },
+    {
+      "name": "Tita",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Baroninho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lico",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nunes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Gol do bicampeonato contra o Grêmio no Olímpico"
+      }
+    },
+    {
+      "name": "Luiz Alberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Goleiro experiente do banco rubro-negro"
+      }
+    },
+    {
+      "name": "Djalma Braga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Peu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Ponta canhoto do elenco campeão de tudo"
+      }
+    },
+    {
+      "name": "Chiquinho Carioca",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wilsinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zezé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Popéia",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "2019-america",
+  "year": 2019,
+  "club": "América",
+  "shortName": "AME",
+  "title": {
+    "pt": "Liga MX Apertura 2018",
+    "en": "Liga MX Apertura 2018",
+    "es": "Liga MX Apertura 2018"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffe600",
+    "secondary": "#002d62"
+  },
+  "curiosity": {
+    "pt": "Segundo no Apertura 2018, com 33 pontos e o melhor ataque do torneio (33 gols), o América de Miguel Herrera eliminou o Toluca por 5 a 4 no agregado e goleou o Pumas UNAM por 6 a 1 na volta da semifinal. A final contra o líder Cruz Azul foi toda no Estádio Azteca: 0 a 0 em 13 de dezembro de 2018 e 2 a 0 três dias depois, com dois gols de Edson Álvarez. O zagueiro Bruno Valdez foi o artilheiro do clube no torneio, com 7 gols.",
+    "en": "Second in the Apertura 2018 with 33 points and the tournament's best attack (33 goals), Miguel Herrera's América beat Toluca 5-4 on aggregate and thrashed Pumas UNAM 6-1 in the second leg of the semi-final. The final against the leaders Cruz Azul was played entirely at the Estadio Azteca: 0-0 on 13 December 2018 and 2-0 three days later, with both goals from Edson Álvarez. Defender Bruno Valdez was the club's top scorer in the tournament with 7.",
+    "es": "Segundo en el Apertura 2018, con 33 puntos y la mejor ofensiva del torneo (33 goles), el América de Miguel Herrera eliminó a Toluca por 5 a 4 en el global y goleó 6 a 1 a Pumas UNAM en la vuelta de la semifinal. La final contra el líder Cruz Azul se jugó en el Estadio Azteca: 0 a 0 el 13 de diciembre de 2018 y 2 a 0 tres días después, con dos goles de Edson Álvarez. El defensa Bruno Valdez fue el goleador del club en el torneo, con 7 goles."
+  },
+  "players": [
+    {
+      "name": "Agustín Marchesín",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Vargas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jorge Sánchez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edson Álvarez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guido Rodríguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mateus Uribe",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roger Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cecilio Domínguez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andrés Ibargüen",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Reyes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joe Corona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Insaurralde",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bruno Valdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emanuel Aguilera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Lainez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Henry Martín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paul Aguilar",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio López",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oribe Peralta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Renato Ibarra",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "id": "1982-gremio-vice",
+  "year": 1982,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Vice do Brasileirão 1982",
+    "en": "Brasileirão 1982 runners-up",
+    "es": "Subcampeón del Brasileirão 1982"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Campeão em 1981, o Grêmio de Ênio Andrade levou a decisão de 1982 para três jogos contra o Flamengo — 1 a 1 no Maracanã e 0 a 0 em Porto Alegre —, mas caiu no desempate no Olímpico com gol de Nunes.",
+    "en": "Champions in 1981, Ênio Andrade's Grêmio took the 1982 final to three matches against Flamengo — 1-1 at the Maracanã and 0-0 in Porto Alegre —, but fell in the play-off at the Olímpico to a goal by Nunes.",
+    "es": "Campeón en 1981, el Grêmio de Ênio Andrade llevó la final de 1982 a tres partidos contra el Flamengo — 1 a 1 en el Maracaná y 0 a 0 en Porto Alegre —, pero cayó en el desempate en el Olímpico con gol de Nunes."
+  },
+  "players": [
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Capitão e muralha do tricolor, convocado para a Copa de 1982"
+      }
+    },
+    {
+      "name": "Beto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Jovem goleiro que seguiria no grupo campeão da América em 1983"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-direito titular nos três jogos da decisão"
+      }
+    },
+    {
+      "name": "Uchôa",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Lateral versátil do bicampeonato de finais seguidas"
+      }
+    },
+    {
+      "name": "Newmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular dos vice-campeões de 1982"
+      }
+    },
+    {
+      "name": "De León",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Caudilho uruguaio, líder absoluto da defesa que seria campeã do mundo em 1983"
+      }
+    },
+    {
+      "name": "Baidek",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Zagueiro de reposição do elenco de 1982"
+      }
+    },
+    {
+      "name": "Paulo César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Paulo César Magalhães, titular da esquerda na decisão"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Lateral campeão brasileiro de 1981 pelo tricolor"
+      }
+    },
+    {
+      "name": "Batista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante titular nos três jogos contra o Flamengo"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Remanescente do título de 1981, pegador do meio-campo"
+      }
+    },
+    {
+      "name": "Vilson Tadei",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meio-campista titular nas finais de 1981 e 1982"
+      }
+    },
+    {
+      "name": "Paulo Isidoro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 1981 e convocado para a Copa de 82, cérebro do time"
+      }
+    },
+    {
+      "name": "Osvaldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meia do rodízio na temporada de 1982"
+      }
+    },
+    {
+      "name": "Jorge Leandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meia reserva remanescente do título de 1981"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Jovem em ascensão, titular na decisão; um ano depois seria herói mundial em Tóquio"
+      }
+    },
+    {
+      "name": "Tarciso",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Ídolo de uma década no ataque tricolor"
+      }
+    },
+    {
+      "name": "Baltazar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "O Artilheiro de Deus, autor do gol do título de 81, referência nas três finais de 82"
+      }
+    },
+    {
+      "name": "Tonho Gil",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Ganhou espaço no ataque e foi titular na decisão"
+      }
+    },
+    {
+      "name": "Odair",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Ponta-esquerda campeão de 1981, no rodízio ofensivo de 1982"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou em campo na decisão contra o Flamengo"
+      }
+    }
+  ]
+}

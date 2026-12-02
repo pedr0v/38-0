@@ -1,0 +1,671 @@
+/* Passport, Direção 1A: the stamp count and the season card, one page per competition with three
+   stamps, and the reward band. A phone shows two pages per row and a fixed "next stamp" button. */
+
+.passport-screen {
+  --passport-shadow: var(--ink);
+  --passport-rule: rgba(var(--ink-rgb), 0.2);
+  --passport-empty: rgba(var(--ink-rgb), 0.32);
+  --passport-done-wash: color-mix(in srgb, var(--green) 14%, var(--paper-card));
+  --passport-gold: #9a6d00;
+  padding: 4px 0 48px;
+}
+:root[data-theme='dark'] .passport-screen {
+  --passport-shadow: rgba(0, 0, 0, 0.72);
+  --passport-gold: var(--yellow);
+}
+.passport-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.passport-back { display: inline-block; margin-bottom: 4px; }
+
+/* ───────────── hero ───────────── */
+.passport-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  align-items: end;
+  gap: 24px 36px;
+  padding: 20px 0 28px;
+}
+.passport-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.passport-kicker {
+  margin: 0;
+  color: var(--red);
+  font: 700 14px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.passport-title {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 84px);
+  line-height: 0.9;
+}
+.passport-lead {
+  max-width: 640px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.passport-signin { margin-top: 8px; }
+
+.passport-status-card {
+  --status-ink: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 3px solid var(--ink);
+  background: var(--green-dark);
+  color: var(--status-ink);
+  box-shadow: 6px 6px 0 var(--passport-shadow);
+  padding: 18px 20px;
+}
+:root[data-theme='dark'] .passport-status-card {
+  --status-ink: var(--ink);
+  background: color-mix(in srgb, var(--green) 42%, var(--paper));
+}
+.passport-status-top,
+.passport-status-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.passport-status-points { font: 400 28px/1 'Anton', sans-serif; }
+.passport-status-bottom { font-size: 14px; }
+.passport-stamp-bar {
+  display: flex;
+  height: 10px;
+  background: color-mix(in srgb, var(--status-ink) 24%, transparent);
+}
+.passport-stamp-bar > span { background: var(--yellow); }
+
+.passport-note { margin: 0 0 18px; }
+
+/* ───────────── pages ───────────── */
+.passport-pages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.passport-page {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 230px;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 5px 5px 0 var(--passport-shadow);
+}
+.passport-page.is-mastered {
+  border-color: var(--green);
+  box-shadow: 5px 5px 0 var(--green);
+}
+.passport-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 2px dashed var(--ink);
+  padding: 14px 16px 10px;
+}
+.passport-page-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.passport-page-number {
+  color: var(--ink-soft);
+  font: 700 11px/1 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.passport-page-name {
+  margin: 0;
+  font: 400 24px/1 'Anton', sans-serif;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.passport-page-mark {
+  flex: none;
+  color: var(--red);
+  font: 400 26px/1 'Anton', sans-serif;
+}
+.passport-page.is-mastered .passport-page-mark {
+  background: var(--red);
+  color: var(--paper-card);
+  padding: 4px 8px;
+}
+
+.passport-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 14px 12px;
+}
+.passport-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.passport-stamp-seal {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 2px dashed var(--passport-empty);
+  border-radius: 50%;
+  color: var(--passport-empty);
+  font: 400 20px/1 'Anton', sans-serif;
+}
+.passport-stamp.is-stamped .passport-stamp-seal {
+  border: 3px double var(--red);
+  background: color-mix(in srgb, var(--red) 7%, transparent);
+  color: var(--red);
+}
+.passport-stamp.is-normal.is-stamped .passport-stamp-seal { transform: rotate(-8deg); }
+.passport-stamp.is-encyclopedia.is-stamped .passport-stamp-seal { transform: rotate(6deg); }
+.passport-stamp.is-stars.is-stamped .passport-stamp-seal { transform: rotate(-4deg); }
+.passport-stamp-name {
+  max-width: 100%;
+  overflow: hidden;
+  font: 700 10px/1 'Courier Prime', monospace;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.passport-page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  border-top: 1px solid var(--passport-rule);
+  padding: 0 16px;
+  min-height: 44px;
+}
+.passport-page.is-mastered .passport-page-foot { background: var(--passport-done-wash); }
+.passport-page-status {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.passport-page-play {
+  flex: none;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  padding: 0;
+  font: 400 15px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:root[data-theme='dark'] .passport-page-play { color: var(--green-dark); }
+.passport-page-play.is-locked,
+:root[data-theme='dark'] .passport-page-play.is-locked { color: var(--passport-gold); }
+.passport-page-play:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.passport-page-done {
+  color: var(--green);
+  font: 400 18px/1 'Anton', sans-serif;
+}
+:root[data-theme='dark'] .passport-page-done { color: var(--green-dark); }
+.passport-legend {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.passport-legend > span[aria-hidden] { color: var(--passport-gold); }
+/* Two legends, one under the other: the member star and the Patrono badge. */
+.passport-legend:has(+ .passport-legend) { margin-bottom: 6px; }
+/* The Patrono badge marks a page whose room only a Patrono creates now: on the page button and in
+   the legend. It has no margin of its own, and it is raised until its middle meets the middle of
+   the capitals beside it (an inline block sits on the baseline of its text). */
+.passport-patron-mark.member-badge {
+  margin: 0;
+  vertical-align: 0.34em;
+}
+
+/* ───────────── reward band ───────────── */
+/* A visitor has no frame preview, so the text takes the first column and the one-line unlock
+   button the middle one. The middle column never gets narrower than what it holds: the text
+   wraps instead of the button label leaving the button and the page scrolling sideways. */
+.passport-prize {
+  display: grid;
+  grid-template-columns: auto minmax(min-content, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  padding: 18px 22px;
+}
+/* PlayerFrame paints the season frame. These rules only size the preview. */
+.passport-prize-frame.player-actions-profile-frame.has-equipped-frame {
+  width: 88px;
+  max-width: none;
+  height: 64px;
+  margin: 12px 0 0 12px;
+  border-width: 6px;
+  padding: 0;
+}
+.passport-prize-frame .player-seat-frame-icon {
+  top: -14px;
+  right: auto;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  font: 700 11px/1 'Courier Prime', monospace;
+}
+.passport-prize-copy { min-width: 0; }
+.passport-prize-title {
+  margin: 0 0 4px;
+  font: 400 24px/1.05 'Anton', sans-serif;
+  text-transform: uppercase;
+  /* A title of two lines never leaves the letter of the série alone on the second one. */
+  text-wrap: balance;
+}
+.passport-prize-copy p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.passport-prize-copy p + p { margin-top: 6px; }
+.passport-unlock {
+  min-height: 48px;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--passport-shadow);
+  padding: 12px 22px;
+  font: 400 20px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:root[data-theme='dark'] .passport-unlock { color: var(--paper); }
+.passport-unlock:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ───────────── miles (season 7 on) ───────────── */
+/* The level bar of the season card, the trail of 30 levels in three legs, the week goal beside the
+   "Passaporte completo" seal, and the rule. They come above the pages of the competitions. */
+.passport-miles-bonus {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.passport-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+}
+.passport-section-title {
+  margin: 0;
+  font: 400 28px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.passport-section-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 700 13px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.passport-pages-head { margin-top: 32px; }
+
+.passport-trail { margin-bottom: 28px; }
+.passport-trail-legs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.passport-leg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 5px 5px 0 var(--passport-shadow);
+  padding: 14px 16px;
+}
+.passport-leg.is-reached {
+  border-color: var(--green);
+  box-shadow: 5px 5px 0 var(--green);
+}
+.passport-leg-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 6px 14px;
+}
+/* PlayerFrame paints the Passport frame of the mark. These rules only size the preview. */
+.passport-leg-frame.player-actions-profile-frame.has-equipped-frame {
+  width: 60px;
+  max-width: none;
+  height: 44px;
+  margin: 10px 0 0 10px;
+  border-width: 5px;
+  padding: 0;
+}
+.passport-leg-frame .player-seat-frame-icon {
+  top: -12px;
+  right: auto;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  font: 700 10px/1 'Courier Prime', monospace;
+}
+.passport-leg-copy { min-width: 0; }
+.passport-leg-title {
+  margin: 0 0 4px;
+  font: 400 24px/1.05 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.passport-leg-level {
+  color: var(--ink-soft);
+  font-size: 0.7em;
+  white-space: nowrap;
+}
+.passport-leg-prize {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.passport-leg-state {
+  grid-column: 1 / -1;
+  color: var(--red);
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.passport-leg.is-reached .passport-leg-state { color: var(--green); }
+:root[data-theme='dark'] .passport-leg.is-reached .passport-leg-state { color: var(--green-dark); }
+.passport-leg-steps {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+}
+.passport-step {
+  display: grid;
+  min-width: 0;
+  height: 30px;
+  place-items: center;
+  border: 2px dashed var(--passport-empty);
+  color: var(--passport-empty);
+  font: 400 13px/1 'Anton', sans-serif;
+}
+.passport-step.is-reached {
+  border: 2px solid var(--green);
+  background: var(--green);
+  color: var(--paper-card);
+}
+.passport-step.is-next {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+.passport-step.is-mark:not(.is-reached) {
+  border-color: var(--passport-gold);
+  color: var(--passport-gold);
+}
+.passport-leg-cost {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.passport-goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.passport-goal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  padding: 14px 16px;
+}
+.passport-goal.is-done { background: var(--passport-done-wash); }
+.passport-goal-title {
+  margin: 0;
+  font: 400 22px/1.05 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.passport-goal-bar {
+  display: flex;
+  height: 10px;
+  background: rgba(var(--ink-rgb), 0.16);
+}
+.passport-goal-bar > span { background: var(--green); }
+.passport-goal.is-done .passport-goal-bar > span { background: var(--passport-gold); }
+.passport-goal-line,
+.passport-goal-missing {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.passport-goal-line strong {
+  color: var(--ink);
+  font: 400 20px/1 'Anton', sans-serif;
+}
+.passport-goal-missing { font-size: 14px; }
+
+.passport-rules { margin-bottom: 4px; }
+.passport-rules-list {
+  list-style: none;
+  margin: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  padding: 4px 16px;
+}
+.passport-rule {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 0;
+}
+.passport-rule + .passport-rule { border-top: 1px solid var(--passport-rule); }
+.passport-rule-miles {
+  color: var(--red);
+  font: 400 22px/1 'Anton', sans-serif;
+}
+.passport-rule.is-competition .passport-rule-miles,
+.passport-rule.is-complete .passport-rule-miles { color: var(--passport-gold); }
+.passport-rule-label {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.passport-rule.is-competition .passport-rule-label,
+.passport-rule.is-complete .passport-rule-label { font-weight: 700; }
+.passport-rule-earned {
+  color: var(--ink-soft);
+  font: 700 14px/1 'Courier Prime', monospace;
+  white-space: nowrap;
+}
+
+.passport-mobile-bar { display: none; }
+
+@media (max-width: 1100px) {
+  .passport-pages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .passport-hero { grid-template-columns: minmax(0, 1fr); }
+  .passport-trail-legs { grid-template-columns: minmax(0, 1fr); }
+  .passport-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .passport-prize { grid-template-columns: auto minmax(0, 1fr); }
+  .passport-unlock {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .passport-screen { padding-top: 0; }
+  .passport-hero {
+    gap: 14px;
+    padding: 8px 0 16px;
+  }
+  .passport-title { font-size: 40px; }
+  .passport-lead { font-size: 15px; }
+  .passport-status-card {
+    box-shadow: none;
+    padding: 12px 14px;
+  }
+  .passport-status-points { font-size: 22px; }
+  .passport-pages { gap: 10px; }
+  .passport-page,
+  .passport-page.is-mastered {
+    min-height: 0;
+    border-width: 2px;
+    box-shadow: none;
+  }
+  .passport-page-head {
+    align-items: center;
+    padding: 8px 10px;
+  }
+  .passport-page-number { display: none; }
+  .passport-page-name { font-size: 15px; }
+  .passport-page-mark,
+  .passport-page.is-mastered .passport-page-mark {
+    font-size: 15px;
+    padding: 2px 5px;
+  }
+  .passport-page:not(.is-mastered) .passport-page-mark { padding: 0; }
+  .passport-stamps {
+    gap: 2px;
+    padding: 8px 6px;
+  }
+  .passport-stamp-seal {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+  .passport-stamp-name { display: none; }
+  .passport-page-foot { padding: 0 10px; }
+  .passport-page-status { display: none; }
+  .passport-page-play,
+  .passport-page-done { margin-left: auto; }
+  .passport-legend { font-size: 13px; }
+  .passport-section-head { margin-bottom: 8px; }
+  .passport-section-title { font-size: 22px; }
+  .passport-section-note { font-size: 12px; }
+  .passport-pages-head { margin-top: 22px; }
+  .passport-trail,
+  .passport-goals { margin-bottom: 20px; }
+  .passport-trail-legs,
+  .passport-goals { gap: 10px; }
+  .passport-goals { grid-template-columns: minmax(0, 1fr); }
+  .passport-leg,
+  .passport-leg.is-reached,
+  .passport-goal {
+    border-width: 2px;
+    box-shadow: none;
+    padding: 12px;
+  }
+  .passport-leg-title { font-size: 20px; }
+  .passport-leg-steps { gap: 3px; }
+  .passport-step {
+    height: 26px;
+    font-size: 11px;
+  }
+  .passport-goal-title { font-size: 19px; }
+  .passport-goal-line { font-size: 14px; }
+  .passport-rules-list {
+    border-width: 2px;
+    padding: 2px 12px;
+  }
+  .passport-rule {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    padding: 8px 0;
+  }
+  .passport-rule-miles { font-size: 18px; }
+  .passport-rule-label { font-size: 14px; }
+  /* On a phone the text flows around the frame preview and takes the whole band below it.
+     In a column beside the frame it had 212 px at 360 and ran to eleven lines. */
+  .passport-prize {
+    display: block;
+    margin-top: 20px;
+    padding: 16px 14px;
+  }
+  .passport-prize-frame.player-actions-profile-frame.has-equipped-frame {
+    float: left;
+    width: 64px;
+    height: 48px;
+    margin: 12px 14px 4px 12px;
+    border-width: 5px;
+  }
+  .passport-prize-title { font-size: 20px; }
+  .passport-unlock {
+    display: block;
+    width: 100%;
+    clear: both;
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  /* The app keeps free space under the page for a fixed bar. */
+  .passport-mobile-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: block;
+    border-top: 3px solid var(--ink);
+    background: var(--paper);
+    padding: 10px max(16px, var(--safe-right)) max(12px, calc(var(--safe-bottom) + 8px)) max(16px, var(--safe-left));
+  }
+  .passport-next {
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 12px;
+    font-size: 16px;
+    line-height: 1.15;
+    box-shadow: none;
+    text-wrap: balance;
+  }
+}

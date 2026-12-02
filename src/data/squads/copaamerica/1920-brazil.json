@@ -1,0 +1,228 @@
+{
+  "id": "copaamerica-1920-brazil",
+  "year": 1920,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1920",
+    "en": "Historic 1920 Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1920"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1920.",
+    "en": "This team competed in the 1920 Copa América.",
+    "es": "Esta selección disputó la Copa América de 1920."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Adhemar",
+      "no": null,
+      "club": "América (RJ)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alvariza",
+      "no": null,
+      "club": "Brasil (RS)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ayrton",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Castelhano",
+      "no": null,
+      "club": "Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudionor",
+      "no": null,
+      "club": "Bangu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Constantino",
+      "no": null,
+      "club": "Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "De María",
+      "no": null,
+      "club": "Andarahy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fortès",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Japonês",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Junqueira",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kuntz",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martins",
+      "no": null,
+      "club": "São Cristóvão",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nonô",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rodrigo",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sisson",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Telefone",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zezé I",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

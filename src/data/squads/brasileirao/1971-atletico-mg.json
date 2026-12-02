@@ -1,0 +1,405 @@
+{
+  "id": "1971-atletico-mg",
+  "year": 1971,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Brasileirão 1971",
+    "en": "Brasileirão 1971",
+    "es": "Brasileirão 1971"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Comandado por Telê Santana, o Galo venceu o Botafogo por 1 a 0 no Maracanã, com gol de Dadá Maravilha, e se tornou o primeiro campeão brasileiro da história.",
+    "en": "Led by Telê Santana, Galo beat Botafogo 1-0 at the Maracanã, with a goal from Dadá Maravilha, and became the first Brazilian champion in history.",
+    "es": "Dirigido por Telê Santana, el Galo venció al Botafogo por 1 a 0 en el Maracanã, con gol de Dadá Maravilha, y se convirtió en el primer campeón brasileño de la historia."
+  },
+  "players": [
+    {
+      "name": "Renato",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro seguro e elástico, decisivo nas partidas finais do título de 1971"
+      }
+    },
+    {
+      "name": "Mussula",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva e figura histórica do clube, parte do elenco campeão de 1971"
+      }
+    },
+    {
+      "name": "Humberto Monteiro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular do primeiro campeão brasileiro"
+      }
+    },
+    {
+      "name": "Grapete",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pilar da zaga que sustentou a campanha do título nacional"
+      }
+    },
+    {
+      "name": "Vantuir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "comandante da defesa alvinegra, um dos destaques da conquista"
+      }
+    },
+    {
+      "name": "Cincunegui",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor uruguaio versátil, atuou em 18 jogos da campanha"
+      }
+    },
+    {
+      "name": "Oldair",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo de chegada ofensiva, fez 7 gols na campanha do título"
+      }
+    },
+    {
+      "name": "Vanderlei Paiva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "recordista de jogos pelo Galo, motor do meio-campo pegador de 1971"
+      }
+    },
+    {
+      "name": "Humberto Ramos",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deu a assistência para o gol do título no Maracanã"
+      }
+    },
+    {
+      "name": "Lola",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de boa chegada, marcou 4 gols na campanha"
+      }
+    },
+    {
+      "name": "Spencer",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "participou de 15 partidas na campanha do primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de velocidade do trio ofensivo letal do Galo de 71"
+      }
+    },
+    {
+      "name": "Tião",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda titular do ataque mais positivo do campeonato"
+      }
+    },
+    {
+      "name": "Romeu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Romeu Cambalhota, fez 3 gols e revezava na ponta esquerda"
+      }
+    },
+    {
+      "name": "Beto",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atuou em 16 dos 28 jogos da campanha do título"
+      }
+    },
+    {
+      "name": "Dario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Dadá Maravilha, artilheiro do campeonato com 15 gols e autor do gol do título"
+      }
+    },
+    {
+      "name": "Careca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva da campanha pioneira de 1971"
+      }
+    },
+    {
+      "name": "Antenor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção para a lateral-direita no grupo campeão"
+      }
+    },
+    {
+      "name": "Normandes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro que perdeu espaço no time após lesão durante a campanha"
+      }
+    },
+    {
+      "name": "Raul Fernandes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor reserva do elenco campeão de 1971"
+      }
+    },
+    {
+      "name": "Danival",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do grupo do primeiro título nacional"
+      }
+    },
+    {
+      "name": "Ângelo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista do elenco campeão brasileiro de 1971"
+      }
+    },
+    {
+      "name": "Lacy",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do grupo campeão do primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Pedrilho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante reserva atrás de Dadá Maravilha na hierarquia"
+      }
+    }
+  ]
+}

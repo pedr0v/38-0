@@ -1,0 +1,286 @@
+{
+  "id": "1995-arsenal",
+  "year": 1995,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice-campeão da Recopa Europeia 1995",
+    "en": "Cup Winners' Cup Runner-up 1995",
+    "es": "Subcampeón de la Recopa de Europa 1995"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Defendendo o título, o Arsenal chegou à final de 1995 apenas para perder para o Real Zaragoza nos segundos finais da prorrogação, derrotado pelo espantoso chute de cobertura de Nayim de quase 50 metros por cima de David Seaman.",
+    "en": "Defending the trophy, Arsenal reached the 1995 final only to lose to Real Zaragoza in the dying seconds of extra time, undone by Nayim's astonishing 50-yard lob over David Seaman.",
+    "es": "Defendiendo el trofeo, el Arsenal llegó a la final de 1995 solo para perder ante el Real Zaragoza en los últimos segundos de la prórroga, derrotado por el asombroso disparo de vaselina de Nayim desde casi 50 metros por encima de David Seaman."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "England's number one, beaten only by Nayim's freakish long-range lob in the final"
+      }
+    },
+    {
+      "name": "Vince Bartram",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Dependable, overlapping right-back and a fixture of the famous defence"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless, combative left-back completing the legendary back four"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Mr Arsenal, the inspirational captain organising the defence"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Towering, dominant centre-half and a rock at the back"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tenacious, athletic marker excellent at shutting down opponents"
+      }
+    },
+    {
+      "name": "Andy Linighan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Big, reliable defender providing dependable cover"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Energetic, all-action midfielder establishing himself as a regular"
+      }
+    },
+    {
+      "name": "John Jensen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Industrious Danish ball-winner shielding the defence"
+      }
+    },
+    {
+      "name": "Stefan Schwarz",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Classy Swedish midfielder with a fierce shot and a fine left foot"
+      }
+    },
+    {
+      "name": "Paul Merson",
+      "pos": [
+        "MEI",
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Gifted creator who returned from troubles to spark the attack"
+      }
+    },
+    {
+      "name": "Eddie McGoldrick",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Versatile Irish wide player and full-back used across the squad"
+      }
+    },
+    {
+      "name": "David Hillier",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Combative holding midfielder used to break up play"
+      }
+    },
+    {
+      "name": "Ian Selley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young midfielder whose progress was halted by a serious leg break"
+      }
+    },
+    {
+      "name": "Ian Wright",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Irrepressible goalscorer whose goals dragged Arsenal back to the final"
+      }
+    },
+    {
+      "name": "Kevin Campbell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Powerful, willing striker who partnered Wright up front"
+      }
+    },
+    {
+      "name": "Glenn Helder",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Skilful Dutch winger signed to add width and trickery"
+      }
+    },
+    {
+      "name": "John Hartson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Big, bustling young Welsh striker arriving as a powerful target man"
+      }
+    },
+    {
+      "name": "Chris Kiwomya",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jimmy Carter",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Morrow",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Defensive utility man offering cover in defence and midfield"
+      }
+    }
+  ]
+}

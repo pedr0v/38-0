@@ -1,0 +1,284 @@
+{
+  "id": "2015-bayern-munich",
+  "year": 2015,
+  "club": "Bayern Munich",
+  "shortName": "BAY",
+  "title": {
+    "pt": "Bundesliga 2015",
+    "en": "Bundesliga 2015",
+    "es": "Bundesliga 2015"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dc052d",
+    "secondary": "#0066b2"
+  },
+  "curiosity": {
+    "pt": "O terceiro título seguido do Bayern de Pep Guardiola foi confirmado em 26 de abril de 2015 sem jogar, quando o Mönchengladbach venceu o Wolfsburg por 1 a 0. A campanha terminou com 79 pontos, dez a mais que o Wolfsburg, e Robert Lewandowski e Arjen Robben fizeram 17 gols cada. O time caiu nas semifinais da Copa da Alemanha, nos pênaltis contra o Dortmund, e da Champions, diante do Barcelona.",
+    "en": "Pep Guardiola's Bayern had their third title in a row confirmed on 26 April 2015 without playing, when Borussia Mönchengladbach beat Wolfsburg 1-0. They finished on 79 points, ten ahead of Wolfsburg, with Robert Lewandowski and Arjen Robben on 17 league goals each. The run ended in two semi-finals: a penalty shoot-out loss to Dortmund in the DFB-Pokal and defeat to Barcelona in the Champions League.",
+    "es": "El tercer título seguido del Bayern de Pep Guardiola se confirmó el 26 de abril de 2015 sin jugar, cuando el Mönchengladbach le ganó 1 a 0 al Wolfsburg. Terminó con 79 puntos, diez más que el Wolfsburg, y Robert Lewandowski y Arjen Robben marcaron 17 goles cada uno en la liga. Cayó en dos semifinales: por penales ante el Dortmund en la Copa de Alemania y frente al Barcelona en la Champions."
+  },
+  "players": [
+    {
+      "name": "Manuel Neuer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dante",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Medhi Benatia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Javi Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jérôme Boateng",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Bernat",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Philipp Lahm",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Alaba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Holger Badstuber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Franck Ribéry",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gianluca Gaudino",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Götze",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastian Rode",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thomas Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mitchell Weiser",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bastian Schweinsteiger",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robert Lewandowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Pizarro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sinan Kurt",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Xherdan Shaqiri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pierre-Emile Højbjerg",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

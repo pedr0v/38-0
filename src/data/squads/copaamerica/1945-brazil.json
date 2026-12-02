@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1945-brazil",
+  "year": 1945,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1945",
+    "en": "1945 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1945"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1945.",
+    "en": "This team finished second in the 1945 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1945."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Ademir",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfredo",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Begliomini",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Biguá",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Da Guia",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danilo",
+      "no": null,
+      "club": "America-RJ",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Djalma",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Heleno",
+      "no": null,
+      "club": "Botafogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime de Almeida",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jair",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "no": null,
+      "club": "America-RJ",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jurandir",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Newton",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Norival",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oberdan",
+      "no": null,
+      "club": "Palmeiras",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pedro Amorim",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rui Campos",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Servilio",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tesourinha",
+      "no": null,
+      "club": "Internacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vevé",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zezé Procopio",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zizinho",
+      "no": null,
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

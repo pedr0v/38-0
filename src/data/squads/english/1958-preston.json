@@ -1,0 +1,364 @@
+{
+  "id": "1958-preston",
+  "year": 1958,
+  "club": "Preston North End",
+  "shortName": "PNE",
+  "title": {
+    "pt": "Vice da First Division 1958",
+    "en": "First Division 1958 runners-up",
+    "es": "Subcampeón de la First Division 1958"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1B1F6B"
+  },
+  "curiosity": {
+    "pt": "Inspirado pelo grande Tom Finney, o Preston terminou como vice-campeão da First Division atrás do Wolves, sua melhor colocação na liga no pós-guerra.",
+    "en": "Inspired by the great Tom Finney, Preston finished First Division runners-up to Wolves, their best post-war league finish.",
+    "es": "Inspirado por el gran Tom Finney, el Preston terminó como subcampeón de la First Division por detrás del Wolves, su mejor clasificación en la liga en la posguerra."
+  },
+  "players": [
+    {
+      "name": "Fred Else",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistent goalkeeper and ever-present in the runners-up season"
+      }
+    },
+    {
+      "name": "John Barton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper at Deepdale"
+      }
+    },
+    {
+      "name": "Willie Cunningham",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland right-back and captain of the side"
+      }
+    },
+    {
+      "name": "Joe Walton",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back of the runners-up team"
+      }
+    },
+    {
+      "name": "Joe Dunn",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady centre-half anchoring the defence"
+      }
+    },
+    {
+      "name": "Tommy Docherty",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fiery Scotland wing-half and future manager, the team's driving force"
+      }
+    },
+    {
+      "name": "Jimmy Baxter",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-half providing balance in midfield"
+      }
+    },
+    {
+      "name": "Tom Finney",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the 'Preston Plumber', a one-club legend and twice Footballer of the Year, one of England's greatest ever"
+      }
+    },
+    {
+      "name": "Sammy Taylor",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky left winger and provider for the forwards"
+      }
+    },
+    {
+      "name": "Tom Thompson",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "sharp England inside-forward and prolific scorer alongside Finney"
+      }
+    },
+    {
+      "name": "Derek Mayers",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward who contributed goals across the campaign"
+      }
+    },
+    {
+      "name": "Les Dagger",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger deputising on the flanks"
+      }
+    },
+    {
+      "name": "Frank O'Farrell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Republic of Ireland wing-half and future Manchester United manager"
+      }
+    },
+    {
+      "name": "Dennis Hatsell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward providing cover up front"
+      }
+    },
+    {
+      "name": "Gordon Milne",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young half-back who later won the title with Liverpool"
+      }
+    },
+    {
+      "name": "Tony Singleton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half providing cover at the back"
+      }
+    },
+    {
+      "name": "George Lambert",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the squad"
+      }
+    },
+    {
+      "name": "Cliff Thompson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward at Deepdale"
+      }
+    },
+    {
+      "name": "Alec Farrall",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward squad option"
+      }
+    },
+    {
+      "name": "Brian Hickson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back in the wider squad"
+      }
+    },
+    {
+      "name": "Ken Knighton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young wing-half developing at the club"
+      }
+    },
+    {
+      "name": "Peter Thompson",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage winger on the verge of stardom, later a Liverpool great"
+      }
+    }
+  ]
+}

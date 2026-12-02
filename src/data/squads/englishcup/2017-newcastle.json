@@ -1,0 +1,241 @@
+{
+  "id": "2017-newcastle",
+  "year": 2017,
+  "club": "Newcastle United",
+  "shortName": "NEW",
+  "title": {
+    "pt": "Championship 2017",
+    "en": "Championship 2017",
+    "es": "Championship 2017"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#241F20",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Rafael Benitez levou o Newcastle ao título da Championship 2016-17 na primeira tentativa, superando o Brighton na liderança na rodada final.",
+    "en": "Rafael Benitez led Newcastle to the 2016-17 Championship title at the first attempt, edging Brighton to top spot on the final day.",
+    "es": "Rafael Benitez llevó al Newcastle al título de la Championship 2016-17 en el primer intento, superando al Brighton en el liderato en la última jornada."
+  },
+  "players": [
+    {
+      "name": "Karl Darlow",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "first-choice keeper for much of the title run"
+      }
+    },
+    {
+      "name": "DeAndre Yedlin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacy USA international right-back"
+      }
+    },
+    {
+      "name": "Jamaal Lascelles",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young captain and commanding centre-back"
+      }
+    },
+    {
+      "name": "Ciaran Clark",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ireland international centre-back"
+      }
+    },
+    {
+      "name": "Paul Dummett",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown left-back"
+      }
+    },
+    {
+      "name": "Jonjo Shelvey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfield metronome and the team's standout passer"
+      }
+    },
+    {
+      "name": "Isaac Hayden",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young holding midfielder"
+      }
+    },
+    {
+      "name": "Matt Ritchie",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger who chipped in with goals and assists all season"
+      }
+    },
+    {
+      "name": "Christian Atsu",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky Ghanaian winger on loan from Chelsea"
+      }
+    },
+    {
+      "name": "Dwight Gayle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "23-goal striker and the division's most clinical finisher"
+      }
+    },
+    {
+      "name": "Ayoze Perez",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish forward who offered an alternative up top"
+      }
+    },
+    {
+      "name": "Mohamed Diame",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful box-to-box midfielder"
+      }
+    },
+    {
+      "name": "Vurnon Anita",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile Dutch utility man"
+      }
+    },
+    {
+      "name": "Rob Elliot",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced backup goalkeeper"
+      }
+    }
+  ]
+}

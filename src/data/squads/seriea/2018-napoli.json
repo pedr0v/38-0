@@ -1,0 +1,254 @@
+{
+  "id": "2018-napoli",
+  "year": 2018,
+  "club": "Napoli",
+  "shortName": "NAP",
+  "title": {
+    "pt": "Vice da Serie A 2018",
+    "en": "Serie A 2018 runners-up",
+    "es": "Subcampeón de la Serie A 2018"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#12a0d7",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Napoli bateu seu recorde de pontos numa Serie A, com 91, e mesmo assim ficou em segundo, quatro atrás da campeã Juventus, que somou 95. Dries Mertens voltou a ser o artilheiro do clube na liga, com 18 gols, e fez 22 na temporada, a terceira e última de Maurizio Sarri no comando. Na Europa, o time terminou em terceiro no grupo da Champions e caiu para o RB Leipzig nos gols fora de casa na Liga Europa.",
+    "en": "Napoli set a club record of 91 points in a Serie A season and still finished second, four behind champions Juventus on 95. Dries Mertens was again the club's top league scorer with 18 goals, 22 in all competitions, in Maurizio Sarri's third and final season in charge. In Europe the team finished third in its Champions League group and then went out to RB Leipzig on away goals in the Europa League.",
+    "es": "El Napoli batió su récord de puntos en una Serie A, con 91, y aun así terminó segundo, cuatro por detrás de la campeona Juventus, que sumó 95. Dries Mertens volvió a ser el goleador del club en la liga, con 18 goles, y llegó a 22 en la temporada, la tercera y última de Maurizio Sarri en el banco. En Europa, el equipo fue tercero en su grupo de la Champions y luego cayó ante el RB Leipzig por goles de visitante en la Europa League."
+  },
+  "players": [
+    {
+      "name": "Luigi Sepe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mário Rui",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Maggio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vlad Chiricheș",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Elseid Hysaj",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kalidou Koulibaly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Faouzi Ghoulam",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Raúl Albiol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lorenzo Tonelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marek Hamšík",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Piotr Zieliński",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marko Rog",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Adam Ounas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amadou Diawara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Callejón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dries Mertens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lorenzo Insigne",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arkadiusz Milik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Emanuele Giaccherini",
+      "pos": [
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nikola Maksimović",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "2013-paris-saint-germain",
+  "year": 2013,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Ligue 1 2013",
+    "en": "Ligue 1 2013",
+    "es": "Ligue 1 2013"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Com Carlo Ancelotti, o PSG voltou a ser campeão francês depois de 19 anos: o título veio com um 1 a 0 sobre o Lyon, fora de casa, em 12 de maio de 2013, gol de Jérémy Ménez. O time somou 83 pontos, 12 a mais que o Marseille, e Zlatan Ibrahimović foi o artilheiro da Ligue 1 com 30 gols. Na Champions League, caiu nas quartas para o Barcelona pelo critério do gol fora. A temporada marcou ainda a despedida de David Beckham.",
+    "en": "Carlo Ancelotti's PSG ended a 19-year wait for the French title with a 1-0 win at Lyon on 12 May 2013, Jérémy Ménez scoring the goal. They finished on 83 points, 12 ahead of Marseille, and Zlatan Ibrahimović was Ligue 1's top scorer with 30 goals. In the Champions League they went out to Barcelona in the quarter-finals on away goals. The season also brought the last match of David Beckham's playing career.",
+    "es": "El PSG de Carlo Ancelotti volvió a ser campeón de Francia tras 19 años con un 1 a 0 de visitante ante el Lyon, el 12 de mayo de 2013, gol de Jérémy Ménez. Sumó 83 puntos, 12 más que el Olympique de Marsella, y Zlatan Ibrahimović fue el goleador de la Ligue 1 con 30 tantos. En la Champions League cayó en cuartos ante el Barcelona por los goles de visitante. La temporada también marcó el retiro de David Beckham."
+  },
+  "players": [
+    {
+      "name": "Nicolas Douchez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Thiago Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mamadou Sakho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Siaka Tiéné",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zoumana Camara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jérémy Ménez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zlatan Ibrahimović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ezequiel Lavezzi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alphonse Areola",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maxwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Gameiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clément Chantôme",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sylvain Armand",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gregory van der Wiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Verratti",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christophe Jallet",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Pastore",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Thiago Motta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Moura",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salvatore Sirigu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Beckham",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronan Le Crom",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillaume Hoarau",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nenê",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

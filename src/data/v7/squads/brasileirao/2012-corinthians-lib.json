@@ -1,0 +1,391 @@
+{
+  "id": "2012-corinthians-lib",
+  "year": 2012,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Libertadores 2012",
+    "en": "Libertadores 2012",
+    "es": "Libertadores 2012"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Primeira Libertadores do Corinthians, conquistada de forma invicta com Cássio gigante e 2 a 0 sobre o Boca Juniors na final lotada do Pacaembu.",
+    "en": "Corinthians's first Libertadores, won unbeaten with a giant Cássio and a 2-0 win over Boca Juniors in the packed Pacaembu final.",
+    "es": "Primera Libertadores del Corinthians, conquistada de forma invicta con un Cássio gigante y un 2 a 0 sobre el Boca Juniors en la final repleta del Pacaembu."
+  },
+  "players": [
+    {
+      "name": "Cássio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "muralha da final contra o Boca, herói eterno da invicta"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "começou a campanha como titular antes de Cássio assumir"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "capitão que ergueu a taça inédita"
+      }
+    },
+    {
+      "name": "Edenílson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "jovem polivalente do elenco campeão"
+      }
+    },
+    {
+      "name": "Leandro Castán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro impecável, vendido à Roma após o título"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "gol de cabeça contra o Boca na final do Pacaembu"
+      }
+    },
+    {
+      "name": "Paulo André",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "terceiro zagueiro de total confiança de Tite"
+      }
+    },
+    {
+      "name": "Fábio Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral cobrador de pênaltis da era de ouro"
+      }
+    },
+    {
+      "name": "Ralf",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cão de guarda do meio-campo invicto"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "gols decisivos na campanha, vendido ao Tottenham como craque"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "gol antológico contra o Vasco rumo à semifinal"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "cérebro do time na campanha continental"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "canhoto de ofício saindo do banco"
+      }
+    },
+    {
+      "name": "Luis Ramírez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "peruano de gol crucial na reta decisiva"
+      }
+    },
+    {
+      "name": "Jorge Henrique",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "raça e marcação alta nos dois lados do ataque"
+      }
+    },
+    {
+      "name": "Emerson Sheik",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "dois gols na final contra o Boca, melhor jogador da Libertadores"
+      }
+    },
+    {
+      "name": "Romarinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "saiu do banco para marcar contra o Boca na Bombonera"
+      }
+    },
+    {
+      "name": "Liedson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "centroavante experiente da campanha invicta"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "Bigode atuou em oito jogos da campanha invicta"
+      }
+    },
+    {
+      "name": "Wallace",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "volante acionado em jogos da campanha invicta"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "joia da base herdou a camisa 10 nas oitavas, futuro PSG"
+      }
+    },
+    {
+      "name": "Willian Arão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "garoto da base no elenco campeão da América"
+      }
+    },
+    {
+      "name": "Danilo Fernandes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "goleiro reserva do elenco invicto"
+      }
+    },
+    {
+      "name": "Ramon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": false,
+        "legado": "opção da lateral esquerda na campanha continental"
+      }
+    }
+  ]
+}

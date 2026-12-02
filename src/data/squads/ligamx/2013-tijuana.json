@@ -1,0 +1,234 @@
+{
+  "id": "2013-tijuana",
+  "year": 2013,
+  "club": "Tijuana",
+  "shortName": "TIJ",
+  "title": {
+    "pt": "Liga MX Apertura 2012",
+    "en": "Liga MX Apertura 2012",
+    "es": "Liga MX Apertura 2012"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#c8102e",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Dezoito meses depois de subir à primeira divisão, o Tijuana de Antonio Mohamed virou o clube mais jovem a ganhar o título mexicano. Segundo colocado da fase regular do Apertura 2012 com 34 pontos, eliminou o Monterrey e depois o León, com um 3 a 0 em casa após perder a ida por 2 a 0. Na final, venceu o Toluca por 2 a 1 no Estadio Caliente e por 2 a 0 no Nemesio Díez, com gols de Richard Ruiz e Duvier Riascos.",
+    "en": "Eighteen months after winning promotion, Antonio Mohamed's Tijuana became the youngest club to win the Mexican title. Second in the Apertura 2012 regular phase with 34 points, they knocked out Monterrey and then León, with a 3-0 home win after losing the first leg 2-0. In the final they beat Toluca 2-1 at the Estadio Caliente and 2-0 at the Nemesio Díez, with goals from Richard Ruiz and Duvier Riascos.",
+    "es": "Dieciocho meses después de ascender a primera división, el Tijuana de Antonio Mohamed se convirtió en el club más joven en ganar el título mexicano. Segundo de la fase regular del Apertura 2012 con 34 puntos, eliminó a Monterrey y luego a León, con un 3 a 0 en casa tras perder la ida por 2 a 0. En la final venció a Toluca por 2 a 1 en el Estadio Caliente y por 2 a 0 en el Nemesio Díez, con goles de Richard Ruiz y Duvier Riascos."
+  },
+  "players": [
+    {
+      "name": "Édgar Castillo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Gandolfi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joshua Abrego",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pablo Aguilar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro Augusto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fernando Arce",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfredo Moreno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Enríquez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fidel Martínez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cirilo Saucedo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfredo González Tahuilán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joe Corona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristian Pellerano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Hernández",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Duvier Riascos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Núñez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richard Ruíz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Greg Garza",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Olsina",
+      "pos": [
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Madueña",
+      "pos": [
+        "LD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Nava",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

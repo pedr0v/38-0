@@ -1,0 +1,204 @@
+{
+  "id": "1984-gremio-lib-vice",
+  "year": 1984,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Vice da Libertadores 1984",
+    "en": "Libertadores 1984 runners-up",
+    "es": "Subcampeón de la Libertadores 1984"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Campeão de 1983, o Grêmio de Carlos Froner entrou na semifinal e fez 5 a 1 no Flamengo e 6 a 1 na Universidad de Los Andes. Empatado em pontos com os cariocas, segurou o 0 a 0 no jogo extra e avançou pelo saldo de gols do grupo. Na final, Burruchaga marcou aos 24 minutos no Olímpico, o Independiente venceu por 1 a 0 e garantiu a taça com o 0 a 0 em Avellaneda.",
+    "en": "As holders, Carlos Froner's Grêmio entered at the semi-final stage and beat Flamengo 5-1 and Universidad de Los Andes 6-1. Level on points with the Rio club, they drew the extra match 0-0 and went through on the goal difference of the group. In the final Jorge Burruchaga scored after 24 minutes at the Olímpico, Independiente won 1-0 and a goalless draw in Avellaneda gave them the cup.",
+    "es": "Campeón de 1983, el Grêmio de Carlos Froner entró en la semifinal y le hizo 5 a 1 a Flamengo y 6 a 1 a Universidad de Los Andes. Igualado en puntos con los cariocas, sostuvo el 0 a 0 en el partido extra y avanzó por la diferencia de gol del grupo. En la final, Burruchaga marcó a los 24 minutos en el Olímpico, Independiente ganó 1 a 0 y aseguró la copa con el 0 a 0 en Avellaneda."
+  },
+  "players": [
+    {
+      "name": "João Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goleiro titular nos dois jogos da final, defendeu a Seleção em 1984"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Baidek",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez sua única partida pela Seleção em junho de 1984, um mês antes da final"
+      }
+    },
+    {
+      "name": "De León",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão gremista nos dois jogos da final contra o Independiente"
+      }
+    },
+    {
+      "name": "Paulo César Magalhães",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "China",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Osvaldo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luís Carlos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Campeão da Libertadores e do Mundial em 1983, foi titular nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Tarciso",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Centroavante titular nos dois jogos, deu lugar a Gilson Gênio na ida"
+      }
+    },
+    {
+      "name": "Gilson Gênio",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no segundo tempo do primeiro jogo da final, no Olímpico"
+      }
+    }
+  ]
+}

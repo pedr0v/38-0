@@ -1,0 +1,389 @@
+{
+  "id": "1990-corinthians",
+  "year": 1990,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Brasileirão 1990",
+    "en": "Brasileirão 1990",
+    "es": "Brasileirão 1990"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Time de raça apontado como 'sem estrelas' além de Neto, bateu o rival São Paulo por 1 a 0 no Morumbi, com gol de Tupãzinho, e conquistou o primeiro Brasileirão da história da Fiel.",
+    "en": "A gritty team labeled 'starless' beyond Neto, it beat rivals São Paulo 1-0 at the Morumbi, with a goal from Tupãzinho, and won the first Brasileirão in the history of the Fiel.",
+    "es": "Equipo de garra señalado como 'sin estrellas' más allá de Neto, venció al rival São Paulo por 1 a 0 en el Morumbi, con gol de Tupãzinho, y conquistó el primer Brasileirão en la historia de la Fiel."
+  },
+  "players": [
+    {
+      "name": "Ronaldo Giovanelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo da Fiel, segurança da campanha do primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco de 90"
+      }
+    },
+    {
+      "name": "Giba",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito do time base de Nelsinho Baptista"
+      }
+    },
+    {
+      "name": "Pardal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição na lateral direita"
+      }
+    },
+    {
+      "name": "Marcelo Djian",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro técnico, líder da defesa campeã"
+      }
+    },
+    {
+      "name": "Guinei",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Djian na zaga do título"
+      }
+    },
+    {
+      "name": "Moretti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro do grupo campeão de 90"
+      }
+    },
+    {
+      "name": "Jacenir",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo do time base"
+      }
+    },
+    {
+      "name": "Gérson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção na lateral esquerda"
+      }
+    },
+    {
+      "name": "Wilson Mano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante raçudo, símbolo da entrega do time de 90"
+      }
+    },
+    {
+      "name": "Márcio Bittencourt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cérebro da marcação e voz de comando do meio-campo"
+      }
+    },
+    {
+      "name": "Ezequiel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "substituto imediato de Neto e dos volantes"
+      }
+    },
+    {
+      "name": "Neto",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "craque e símbolo do primeiro Brasileirão corintiano, dono da camisa 10 e das bolas paradas"
+      }
+    },
+    {
+      "name": "Tupãzinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "autor do gol do título sobre o São Paulo no Morumbi"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de movimentação do time base"
+      }
+    },
+    {
+      "name": "Mauro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "referência de área na campanha de 90"
+      }
+    },
+    {
+      "name": "Dinei",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante festeiro do elenco campeão"
+      }
+    },
+    {
+      "name": "Paulo Sérgio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem ponta que despontaria para a Seleção e o futebol alemão"
+      }
+    },
+    {
+      "name": "Viola",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto do elenco de 90, futuro artilheiro do clube"
+      }
+    },
+    {
+      "name": "Dagoberto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco do primeiro Brasileirão"
+      }
+    },
+    {
+      "name": "Jairo Scheid",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição do grupo de Nelsinho"
+      }
+    },
+    {
+      "name": "Ari Bazão",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem meia do elenco campeão de 90"
+      }
+    },
+    {
+      "name": "Eduardo Lobinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente que completava o grupo"
+      }
+    },
+    {
+      "name": "Guina",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante rodado, opção ofensiva do banco alvinegro"
+      }
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "id": "2026-egypt",
+  "year": 2026,
+  "club": "Egypt",
+  "shortName": "EGY",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Egito de Hossam Hassan conquistou a primeira vitória de sua história em Copas ao bater a Nova Zelândia por 3 a 1, com gol de Salah, e ficou em segundo no Grupo G. Nos 16 avos, eliminou a Austrália nos pênaltis, sua primeira vitória num mata-mata de Copa. Parou nas oitavas de final: abriu 2 a 0 sobre a Argentina, com Shobeir defendendo pênalti de Messi, mas levou a virada por 3 a 2.",
+    "en": "Hossam Hassan's Egypt earned the first World Cup win in their history, 3-1 over New Zealand with a goal from Salah, and finished second in Group G. In the round of 32 they knocked out Australia on penalties, their first ever knockout win at a World Cup. They went out in the round of 16: they led Argentina 2-0, with Shobeir saving a Messi penalty, but lost 3-2.",
+    "es": "El Egipto de Hossam Hassan logró la primera victoria mundialista de su historia al vencer 3 a 1 a Nueva Zelanda, con gol de Salah, y terminó segundo del Grupo G. En dieciseisavos eliminó a Australia en los penales, su primer triunfo en una eliminatoria de un Mundial. Cayó en octavos de final: se puso 2 a 0 arriba ante Argentina, con un penal de Messi atajado por Shobeir, pero perdió 3 a 2."
+  },
+  "players": [
+    {
+      "name": "Mohamed El Shenawy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro veterano e líder defensivo da seleção egípcia",
+          "en": "veteran goalkeeper and defensive leader of the Egyptian national team",
+          "es": "portero veterano y líder defensivo de la selección egipcia"
+        }
+      }
+    },
+    {
+      "name": "Mostafa Shobeir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva do Al Ahly",
+          "en": "backup goalkeeper at Al Ahly",
+          "es": "portero suplente del Al Ahly"
+        }
+      }
+    },
+    {
+      "name": "El Mahdy Soliman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do Zamalek, opção jovem entre as traves",
+          "en": "Zamalek goalkeeper, a young option between the posts",
+          "es": "portero del Zamalek, opción joven bajo los tres palos"
+        }
+      }
+    },
+    {
+      "name": "Mohamed Alaa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro do El Gouna, terceira opção da seleção",
+          "en": "El Gouna goalkeeper, the national team's third choice",
+          "es": "portero del El Gouna, tercera opción de la selección"
+        }
+      }
+    },
+    {
+      "name": "Mohamed Hany",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito de apoio ofensivo titular dos Faraós",
+          "en": "attacking right-back, starter for the Pharaohs",
+          "es": "lateral derecho de apoyo ofensivo, titular de los Faraones"
+        }
+      }
+    },
+    {
+      "name": "Mohamed Abdelmonem",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro do OGC Nice, referência defensiva do Egito",
+          "en": "OGC Nice centre-back, Egypt's defensive reference",
+          "es": "central del OGC Nice, referente defensivo de Egipto"
+        }
+      }
+    },
+    {
+      "name": "Yasser Ibrahim",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro experiente do Al Ahly e parceiro de zaga titular",
+          "en": "experienced Al Ahly centre-back and starting central-defence partner",
+          "es": "central experimentado del Al Ahly y compañero de zaga titular"
+        }
+      }
+    },
+    {
+      "name": "Rami Rabia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro experiente de cobertura na defesa",
+          "en": "experienced centre-back providing cover in defence",
+          "es": "central experimentado de cobertura en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Ahmed Fattouh",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo titular do Zamalek",
+          "en": "starting left-back at Zamalek",
+          "es": "lateral izquierdo titular del Zamalek"
+        }
+      }
+    },
+    {
+      "name": "Karim Hafez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-esquerdo do Pyramids, opção de revezamento na defesa",
+          "en": "Pyramids left-back, a rotation option in defence",
+          "es": "lateral izquierdo del Pyramids, opción de rotación en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Hossam Abdelmaguid",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro versátil do Zamalek, joga também pela esquerda",
+          "en": "versatile Zamalek centre-back who also covers the left",
+          "es": "central versátil del Zamalek que también juega por la izquierda"
+        }
+      }
+    },
+    {
+      "name": "Tarek Alaa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do ZED FC, jovem opção de cobertura na defesa",
+          "en": "ZED FC centre-back, a young cover option in defence",
+          "es": "central del ZED FC, joven opción de cobertura en la defensa"
+        }
+      }
+    },
+    {
+      "name": "Hamdi Fathy",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de marcação e bom passe no meio egípcio",
+          "en": "ball-winning defensive midfielder with good passing in the Egyptian midfield",
+          "es": "mediocampista defensivo de marca y buen pase en el mediocampo egipcio"
+        }
+      }
+    },
+    {
+      "name": "Marwan Attia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Al Ahly, equilíbrio e marcação no meio-campo",
+          "en": "Al Ahly defensive midfielder providing balance and tackling in midfield",
+          "es": "mediocampista defensivo del Al Ahly, equilibrio y marca en el mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Mohanad Lasheen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meio-campista box-to-box do Pyramids, energia no meio",
+          "en": "box-to-box midfielder at Pyramids, energy in the middle",
+          "es": "centrocampista box-to-box del Pyramids, energía en el medio"
+        }
+      }
+    },
+    {
+      "name": "Nabil Emad",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante apelidado de Dunga, marcação e recuperação de bola",
+          "en": "defensive midfielder nicknamed Dunga, tackling and ball recovery",
+          "es": "mediocampista defensivo apodado Dunga, marca y recuperación"
+        }
+      }
+    },
+    {
+      "name": "Mahmoud Saber",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia do ZED FC, jovem opção criativa no meio-campo",
+          "en": "ZED FC midfielder, a young creative option in midfield",
+          "es": "mediocampista del ZED FC, joven opción creativa en el medio"
+        }
+      }
+    },
+    {
+      "name": "Emam Ashour",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia criativo do Al Ahly e cérebro ofensivo da seleção",
+          "en": "creative midfielder at Al Ahly and the national team's attacking brain",
+          "es": "mediapunta creativo del Al Ahly y cerebro ofensivo de la selección"
+        }
+      }
+    },
+    {
+      "name": "Zizo",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta e armador do Al Ahly, criatividade e assistências pelo lado",
+          "en": "Al Ahly winger and playmaker, creativity and assists from the flank",
+          "es": "extremo y armador del Al Ahly, creatividad y asistencias por la banda"
+        }
+      }
+    },
+    {
+      "name": "Mostafa Ziko",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta-esquerda do Pyramids, opção de velocidade pelo flanco",
+          "en": "Pyramids left winger, a pacey option down the flank",
+          "es": "extremo izquierdo del Pyramids, opción de velocidad por la banda"
+        }
+      }
+    },
+    {
+      "name": "Ibrahim Adel",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta-direita driblador atuando no Nordsjaelland",
+          "en": "dribbling right winger playing at Nordsjaelland",
+          "es": "extremo derecho regateador que juega en el Nordsjaelland"
+        }
+      }
+    },
+    {
+      "name": "Mahmoud Trezeguet",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta veloz e finalizador, dupla de ataque com Salah",
+          "en": "fast, clinical winger, attacking partner of Salah",
+          "es": "extremo veloz y finalizador, dupla de ataque con Salah"
+        }
+      }
+    },
+    {
+      "name": "Omar Marmoush",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "atacante do Manchester City, em grande fase pela seleção",
+          "en": "Manchester City forward, in great form for the national team",
+          "es": "delantero del Manchester City, en gran momento con la selección"
+        }
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Faraó, estrela do Liverpool e maior craque da história egípcia",
+          "en": "the Pharaoh, Liverpool star and the greatest player in Egyptian history",
+          "es": "el Faraón, estrella del Liverpool y el mayor crack de la historia egipcia"
+        }
+      }
+    },
+    {
+      "name": "Haissem Hassan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta do Real Oviedo, drible e profundidade pelos lados",
+          "en": "Real Oviedo winger, dribbling and depth on the flanks",
+          "es": "extremo del Real Oviedo, regate y profundidad por las bandas"
+        }
+      }
+    },
+    {
+      "name": "Hamza Abdelkarim",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem centroavante revelado no Barcelona B, promessa de ataque",
+          "en": "young centre-forward developed at Barcelona B, an attacking prospect",
+          "es": "joven delantero centro formado en el Barcelona B, promesa de ataque"
+        }
+      }
+    }
+  ]
+}

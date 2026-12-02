@@ -1,0 +1,274 @@
+{
+  "id": "2012-juventus",
+  "year": 2012,
+  "club": "Juventus",
+  "shortName": "JUV",
+  "title": {
+    "pt": "Serie A 2012",
+    "en": "Serie A 2012",
+    "es": "Serie A 2012"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Antonio Conte e do novo Juventus Stadium, a Juventus foi campeã sem perder: 23 vitórias e 15 empates, 84 pontos, quatro à frente do Milan, a primeira campanha invicta num campeonato italiano de 38 rodadas. O título veio com um 2 a 0 fora de casa sobre o Cagliari na penúltima rodada. A única derrota do ano foi o 2 a 0 para o Napoli na final da Copa da Itália, último jogo de Alessandro Del Piero pelo clube.",
+    "en": "In the first season of Antonio Conte and the new Juventus Stadium, Juventus won the title without a defeat: 23 wins and 15 draws for 84 points, four ahead of Milan, the first unbeaten run through a 38-game season in Italy. The title was sealed by a 2-0 away win over Cagliari in the penultimate round. Their only loss of the season was 2-0 to Napoli in the Coppa Italia final, Alessandro Del Piero's last match for the club.",
+    "es": "En la primera temporada de Antonio Conte y del nuevo Juventus Stadium, la Juventus fue campeona sin perder: 23 victorias y 15 empates, 84 puntos, cuatro más que el Milan, la primera campaña invicta en un torneo italiano de 38 fechas. El título llegó con un 2 a 0 de visitante ante el Cagliari en la penúltima fecha. Su única derrota del año fue el 2 a 0 ante el Napoli en la final de la Copa Italia, último partido de Alessandro Del Piero en el club."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Storari",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Cáceres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fabio Grosso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paolo De Ceglie",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andrea Barzagli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Bonucci",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stephan Lichtsteiner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simone Pepe",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Marchisio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eljero Elia",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Simone Padoin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrea Pirlo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emanuele Giaccherini",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miloš Krasić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Estigarribia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luca Marrone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alessandro Del Piero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mirko Vučinić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabio Quagliarella",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Borriello",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alessandro Matri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Michele Pazienza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

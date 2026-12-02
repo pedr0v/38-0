@@ -1,0 +1,240 @@
+{
+  "id": "2011-norwich-city",
+  "year": 2011,
+  "club": "Norwich City",
+  "shortName": "NOR",
+  "title": {
+    "pt": "Championship 2011 (vice)",
+    "en": "Championship 2011 (vice)",
+    "es": "Championship 2011 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#00A14E",
+    "secondary": "#FFF200"
+  },
+  "curiosity": {
+    "pt": "O Norwich conquistou acessos consecutivos, terminando em segundo na Championship de 2010-11 sob o comando de Paul Lambert para chegar à Premier League.",
+    "en": "Norwich earned back-to-back promotions, finishing second in the 2010-11 Championship under Paul Lambert to reach the Premier League.",
+    "es": "El Norwich logró ascensos consecutivos, terminando segundo en la Championship de 2010-11 bajo el mando de Paul Lambert para llegar a la Premier League."
+  },
+  "players": [
+    {
+      "name": "John Ruddy",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present keeper who later earned an England call-up"
+      }
+    },
+    {
+      "name": "Russell Martin",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender and future club captain"
+      }
+    },
+    {
+      "name": "Leon Barnett",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable centre-back in the promotion back line"
+      }
+    },
+    {
+      "name": "Zak Whitbread",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back partner who steadied the defence"
+      }
+    },
+    {
+      "name": "Marc Tierney",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back signed mid-season"
+      }
+    },
+    {
+      "name": "David Fox",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deep-lying passer who set the tempo"
+      }
+    },
+    {
+      "name": "Andrew Crofts",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic Welsh midfielder in the engine room"
+      }
+    },
+    {
+      "name": "Wes Hoolahan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "diminutive playmaker and the team's creative spark"
+      }
+    },
+    {
+      "name": "Andrew Surman",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided midfielder on loan from Wolves"
+      }
+    },
+    {
+      "name": "Grant Holt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "talismanic top scorer and captain of the rise"
+      }
+    },
+    {
+      "name": "Simeon Jackson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canadian striker whose late goals clinched promotion"
+      }
+    },
+    {
+      "name": "Henri Lansbury",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Arsenal loanee adding drive in midfield"
+      }
+    },
+    {
+      "name": "Anthony McNamee",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing width off the bench"
+      }
+    },
+    {
+      "name": "Elliott Ward",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-back depth for the campaign"
+      }
+    }
+  ]
+}

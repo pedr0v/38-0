@@ -1,0 +1,172 @@
+import type { ClubIdentity } from '../clubIdentity'
+import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
+import type { CSSProperties, ReactNode } from 'react'
+import type { MultiplayerLiveFixture, MultiplayerMatchIncident } from '../multiplayer'
+import { L } from '../i18n'
+import {
+  BroadcastCommentary,
+  BroadcastFrame,
+  BroadcastShootout,
+  broadcastGoalText,
+  type BroadcastFeedEvent,
+} from './Broadcast'
+
+type FixtureSide = 'home' | 'away'
+
+interface MultiplayerBroadcastProps {
+  homeIdentity?: ClubIdentity
+  awayIdentity?: ClubIdentity
+  fixture: MultiplayerLiveFixture
+  meId?: string
+  clock: number
+  clockLabel: ReactNode
+  duration: number
+  final: boolean
+  shownKicks: number
+  penaltyScore: { home: number; away: number }
+  score: { home: number; away: number }
+  localizedRoundLabel: string
+  localizedExitLabel: string
+  isFinal: boolean
+  hasMe: boolean
+  perspectiveHome: boolean
+  mySide: FixtureSide
+  homeLabel: ReactNode
+  awayLabel: ReactNode
+  style: CSSProperties
+  incidentText: (incident: MultiplayerMatchIncident, side: FixtureSide) => string
+}
+
+export function MultiplayerBroadcast({
+  fixture,
+  homeIdentity,
+  awayIdentity,
+  meId,
+  clock,
+  clockLabel,
+  duration,
+  final,
+  shownKicks,
+  penaltyScore,
+  score,
+  localizedRoundLabel,
+  localizedExitLabel,
+  isFinal,
+  hasMe,
+  perspectiveHome,
+  mySide,
+  homeLabel,
+  awayLabel,
+  style,
+  incidentText,
+}: MultiplayerBroadcastProps) {
+  const matchDone = clock >= duration
+  const feedGoals = (fixture.events ?? [])
+    .filter((event) => event.minute <= clock && !event.penalty)
+    .map((event, index) => ({ kind: 'goal' as const, minute: event.minute, index, event }))
+  const feedIncidents = (fixture.incidents ?? [])
+    .filter((incident) => incident.minute <= clock)
+    .map((incident, index) => ({ kind: 'incident' as const, minute: incident.minute, index, incident }))
+  const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents]
+    .sort((a, b) => a.minute - b.minute || (a.kind === 'incident' ? -1 : 1) || a.index - b.index)
+    .map((item) => {
+      if (item.kind === 'incident') {
+        return {
+          key: `i-${item.minute}-${item.index}`,
+          minute: item.minute,
+          className: 'incident',
+          content: <>{item.incident.icon} {incidentText(item.incident, mySide)}</>,
+        }
+      }
+      const { event } = item
+      const ours = event.team === mySide
+      return {
+        key: `g-${event.minute}-${event.team}-${item.index}`,
+        minute: event.minute,
+        className: ours ? 'ours' : 'theirs',
+        content: broadcastGoalText({
+          ours,
+          scorer: event.scorer,
+          ownGoal: event.ownGoal,
+          assist: event.assist ?? undefined,
+        }),
+      }
+    })
+  const shownShootout = (fixture.shootout ?? []).slice(0, final ? undefined : shownKicks)
+  const myShootout = shownShootout.filter((kick) => kick.team === mySide)
+  const oppShootout = shownShootout.filter((kick) => kick.team !== mySide)
+  const myShootoutGoals = myShootout.filter((kick) => kick.scored).length
+  const oppShootoutGoals = oppShootout.filter((kick) => kick.scored).length
+  const lastKick = shownKicks > 0 ? (fixture.shootout ?? [])[Math.min(shownKicks, fixture.shootout?.length ?? 0) - 1] : null
+  const myName = perspectiveHome ? fixture.homeName : fixture.awayName
+  const oppName = perspectiveHome ? fixture.awayName : fixture.homeName
+  const shootout = matchDone && (fixture.shootout?.length ?? 0) > 0
+    ? <BroadcastShootout
+        ours={{
+          name: myName,
+          kicks: myShootout,
+          score: perspectiveHome ? penaltyScore.home : penaltyScore.away,
+        }}
+        theirs={{
+          name: oppName,
+          kicks: oppShootout,
+          score: perspectiveHome ? penaltyScore.away : penaltyScore.home,
+        }}
+        call={shownKicks === 0 ? {
+          className: 'incident',
+          content: L('Vai começar a disputa.', 'The shootout is about to start.', 'Va a empezar la tanda.'),
+        } : !final && lastKick ? {
+          className: lastKick.team === mySide ? 'ours' : 'theirs',
+          content: <>{lastKick.taker} — {lastKick.scored ? L('GOL! ⚽', 'SCORES! ⚽', '¡GOL! ⚽') : L('PERDEU! 🧤', 'MISSES! 🧤', '¡FALLA! 🧤')}</>,
+        } : undefined}
+        banner={final && fixture.penaltyHomeGoals != null && fixture.penaltyAwayGoals != null ? {
+          className: !hasMe ? 'neutral' : fixture.winnerPlayerId === meId ? 'ours' : 'theirs',
+          score: `${myShootoutGoals}–${oppShootoutGoals}`,
+          content: !hasMe
+            ? L('DECIDIDO NOS PÊNALTIS.', 'DECIDED ON PENALTIES.', 'DECIDIDO EN LOS PENALES.')
+            : fixture.winnerPlayerId === meId
+              ? L('VOCÊ AVANÇOU!', 'YOU GO THROUGH!', '¡AVANZAS!')
+              : L('ELIMINADO NOS PÊNALTIS.', 'OUT ON PENALTIES.', 'ELIMINADO EN LOS PENALES.'),
+        } : undefined}
+      />
+    : null
+
+  return (
+    <BroadcastFrame
+      className="multiplayer-broadcast"
+      pitchStyle={homeIdentity ? clubPitchStyle(homeIdentity) : undefined}
+      pitchLabel={homeIdentity?.stadium ? <ClubStadium identity={homeIdentity} transparent/> : undefined}
+      style={style}
+      label={localizedRoundLabel}
+      ended={final}
+      clock={clockLabel}
+      progress={final ? 1 : clock / duration}
+      left={{ className: 'broadcast-team-side', goals: score.home, name: homeIdentity ? <span className="club-broadcast-side"><ClubCrest identity={homeIdentity} name={fixture.homeName}/><span>{homeIdentity.clubName ? <>{homeIdentity.clubName}<small>{homeLabel}</small></> : homeLabel}</span></span> : homeLabel }}
+      right={{ className: 'broadcast-team-side', goals: score.away, name: awayIdentity ? <span className="club-broadcast-side"><ClubCrest identity={awayIdentity} name={fixture.awayName}/><span>{awayIdentity.clubName ? <>{awayIdentity.clubName}<small>{awayLabel}</small></> : awayLabel}</span></span> : awayLabel }}
+    >
+      <BroadcastCommentary
+        events={feedEvents}
+        emptyText={L('bola rolando...', 'kick-off...', 'rueda el balón...')}
+        afterEmpty={clock >= 90 && duration > 90 && !matchDone ? (
+          <div className="event incident">⏱ {L('Prorrogação em andamento.', 'Extra time is on.', 'Prórroga en marcha.')}</div>
+        ) : undefined}
+        afterEvents={<>
+          {final && fixture.note === 'prorrogacao' && (
+            <div className="event incident">⏱ {L('Decidido na prorrogação.', 'Decided after extra time.', 'Decidido en la prórroga.')}</div>
+          )}
+          {final && hasMe && fixture.winnerPlayerId && fixture.winnerPlayerId !== meId && (
+            <div className="event theirs">✕ {isFinal
+              ? L('Você perdeu a Final.', 'You lost the Final.', 'Perdiste la Final.')
+              : L(`Você caiu ${localizedExitLabel}.`, `You went out ${localizedExitLabel}.`, `Caíste ${localizedExitLabel}.`)}</div>
+          )}
+          {final && hasMe && fixture.winnerPlayerId && fixture.winnerPlayerId === meId && (
+            <div className="event ours">✓ {isFinal
+              ? L('Você ganhou a Final!', 'You won the Final!', '¡Ganaste la Final!')
+              : L(`Você avançou em ${localizedRoundLabel}.`, `You advanced from ${localizedRoundLabel}.`, `Avanzaste en ${localizedRoundLabel}.`)}</div>
+          )}
+        </>}
+      />
+      {shootout}
+    </BroadcastFrame>
+  )
+}

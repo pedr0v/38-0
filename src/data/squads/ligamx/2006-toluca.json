@@ -1,0 +1,264 @@
+{
+  "id": "2006-toluca",
+  "year": 2006,
+  "club": "Toluca",
+  "shortName": "TOL",
+  "title": {
+    "pt": "Campeonato Mexicano Apertura 2005",
+    "en": "Mexican Primera División Apertura 2005",
+    "es": "Campeonato Mexicano Apertura 2005"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#d50032",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Quinto colocado da fase regular do Apertura 2005 com 30 pontos, o Toluca de Américo Gallego eliminou o Cruz Azul por 1 a 0 e o Pachuca por 2 a 1 no agregado. A final contra o Monterrey começou com um 3 a 3 no Nemesio Díez, com o empate de Rodrigo Díaz aos 87 minutos, e terminou com um 3 a 0 no Estadio Tecnológico, dois gols de Vicente Sánchez e outro de Díaz já nos acréscimos. Foi o oitavo título do clube.",
+    "en": "Fifth in the Apertura 2005 regular phase with 30 points, Américo Gallego's Toluca knocked out Cruz Azul 1-0 and Pachuca 2-1 on aggregate. The final against Monterrey began with a 3-3 draw at the Nemesio Díez, where Rodrigo Díaz equalised in the 87th minute, and ended with a 3-0 win at the Estadio Tecnológico, with two goals from Vicente Sánchez and another from Díaz in stoppage time. It was the club's eighth title.",
+    "es": "Quinto de la fase regular del Apertura 2005 con 30 puntos, el Toluca de Américo Gallego eliminó a Cruz Azul por 1 a 0 y a Pachuca por 2 a 1 en el global. La final ante Monterrey comenzó con un 3 a 3 en el Nemesio Díez, con el empate de Rodrigo Díaz al minuto 87, y terminó con un 3 a 0 en el Estadio Tecnológico, con dos goles de Vicente Sánchez y otro de Díaz ya en el tiempo agregado. Fue el octavo título del club."
+  },
+  "players": [
+    {
+      "name": "Hernán Cristante",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Méndez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paulo da Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ariel Rosada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Israel López",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel de la Torre",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Díaz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Erik Espinosa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Granoche",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vicente Sánchez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Lozano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Almazán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Édgar Dueñas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josué Castillejos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sergio Amaury Ponce",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Uzziel Lozano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Carlos Núñez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Manuel Abundis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Manuel Cruzalta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Esquivel",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adalberto Palma",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ismael Valadez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Gamboa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "1998-boca-juniors",
+  "year": 1998,
+  "club": "Boca Juniors",
+  "shortName": "BOC",
+  "title": {
+    "pt": "Vice do Campeonato Argentino Apertura 1997",
+    "en": "Argentine Primera División Apertura 1997 runners-up",
+    "es": "Subcampeón del Campeonato Argentino Apertura 1997"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#003F87",
+    "secondary": "#FFD100"
+  },
+  "curiosity": {
+    "pt": "O Boca de Héctor Veira perdeu só um jogo no Apertura 1997 e mesmo assim ficou a um ponto do River, campeão por 45 a 44. Venceu o rival por 2 a 1 como visitante em 25 de outubro, na última partida oficial de Diego Maradona, e teve a melhor defesa, com 12 gols sofridos em 19 rodadas. Era o time que tinha acabado de contratar Martín Palermo, os gêmeos Barros Schelotto, Jorge Bermúdez, Oscar Córdoba e Nolberto Solano.",
+    "en": "Héctor Veira's Boca lost only once in the 1997 Apertura and still finished a point short of River Plate, champions by 45 to 44. They beat their rivals 2-1 away on 25 October, in Diego Maradona's last official match, and had the best defence, with 12 goals conceded in 19 rounds. This was the side that had just signed Martín Palermo, the Barros Schelotto twins, Jorge Bermúdez, Oscar Córdoba and Nolberto Solano.",
+    "es": "El Boca de Héctor Veira perdió un solo partido en el Apertura 1997 y aun así quedó a un punto de River, campeón por 45 a 44. Le ganó 2 a 1 al rival de visitante el 25 de octubre, en el último partido oficial de Diego Maradona, y tuvo la mejor defensa, con 12 goles en contra en 19 fechas. Era el equipo que acababa de sumar a Martín Palermo, a los mellizos Barros Schelotto, a Jorge Bermúdez, a Oscar Córdoba y a Nolberto Solano."
+  },
+  "players": [
+    {
+      "name": "Oscar Córdoba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Bermúdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauricio Pineda",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nolberto Solano",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfredo Berti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Néstor Fabbri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Julio Cesar Toresani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Caniggia",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martín Palermo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Maradona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Diego Latorre",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Abbondanzieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Emanuel Ruiz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nelson Vivas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Traverso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Walter Samuel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodolfo Arruabarrena",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Cagna",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Román Riquelme",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gustavo Barros Schelotto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César La Paglia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillermo Barros Schelotto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Muñoz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pablo Islas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aníbal Matellán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Rambert",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

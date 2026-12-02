@@ -1,0 +1,392 @@
+{
+  "id": "1989-vasco",
+  "year": 1989,
+  "club": "Vasco da Gama",
+  "shortName": "VAS",
+  "title": {
+    "pt": "Brasileirão 1989",
+    "en": "Brasileirão 1989",
+    "es": "Brasileirão 1989"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "No Morumbi lotado, Sorato subiu mais que a defesa do São Paulo após cruzamento de Luís Carlos Winck e garantiu o 1 a 0 do bicampeonato vascaíno, com Acácio fazendo a partida da vida.",
+    "en": "In a packed Morumbi, Sorato rose higher than São Paulo's defense after a cross from Luís Carlos Winck and secured the 1-0 of Vasco's second title, with Acácio playing the game of his life.",
+    "es": "En el Morumbi repleto, Sorato saltó más que la defensa del São Paulo tras un centro de Luís Carlos Winck y aseguró el 1 a 0 del bicampeonato vascaíno, con Acácio haciendo el partido de su vida."
+  },
+  "players": [
+    {
+      "name": "Acácio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "atuação histórica na final do Morumbi; foi à Copa de 90 como reserva de Taffarel"
+      }
+    },
+    {
+      "name": "Régis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do bicampeão"
+      }
+    },
+    {
+      "name": "Luís Carlos Winck",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cruzou na cabeça de Sorato para o gol do título"
+      }
+    },
+    {
+      "name": "Paulo Roberto",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral experiente do elenco cruzmaltino"
+      }
+    },
+    {
+      "name": "Marco Aurélio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da final do Morumbi"
+      }
+    },
+    {
+      "name": "Quiñónez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hólger Quiñónez, xerife estrangeiro da zaga campeã"
+      }
+    },
+    {
+      "name": "Célio Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro que depois vestiria a camisa da Seleção"
+      }
+    },
+    {
+      "name": "Mazinho",
+      "pos": [
+        "LE",
+        "LD",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral versátil, futuro tetracampeão mundial em 94"
+      }
+    },
+    {
+      "name": "Zé do Carmo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação da Sele-Vasco"
+      }
+    },
+    {
+      "name": "Boiadeiro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marco Antônio Boiadeiro, armador e segundo volante técnico"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano ex-Flamengo, decisivo em jogos da campanha"
+      }
+    },
+    {
+      "name": "Bismarck",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia-armador de 19 anos convocado para a Copa de 90"
+      }
+    },
+    {
+      "name": "Tita",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "veterano decisivo na campanha, embora fora da final"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "trabalhador do lado direito do ataque na final"
+      }
+    },
+    {
+      "name": "Bebeto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "artilheiro do Brasileirão com 18 gols e melhor jogador da Copa América de 89"
+      }
+    },
+    {
+      "name": "Sorato",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aos 20 anos, fez de cabeça o gol do bicampeonato no Morumbi"
+      }
+    },
+    {
+      "name": "Vivinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veterano do elenco campeão"
+      }
+    },
+    {
+      "name": "Roberto Dinamite",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maior ídolo e artilheiro da história do clube, em fim de carreira no grupo de 89"
+      }
+    },
+    {
+      "name": "Geovani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Bola de Ouro de 87, talento puro no rodízio do bi de 89"
+      }
+    },
+    {
+      "name": "Tato",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de velocidade que revezou com William em 89"
+      }
+    },
+    {
+      "name": "Cássio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem lateral do grupo bicampeão"
+      }
+    },
+    {
+      "name": "Cocada",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de ofício do elenco de 89"
+      }
+    },
+    {
+      "name": "França",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto da base no grupo campeão"
+      }
+    },
+    {
+      "name": "Sonny Anderson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "menino de 18 anos; viraria artilheiro de Barcelona e Lyon"
+      }
+    }
+  ]
+}

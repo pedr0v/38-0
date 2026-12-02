@@ -1,0 +1,390 @@
+{
+  "id": "2001-gremio-cdb",
+  "year": 2001,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Copa do Brasil 2001",
+    "en": "Copa do Brasil 2001",
+    "es": "Copa do Brasil 2001"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Comandado por um jovem Tite, o Tricolor bateu o Corinthians na final (5 a 3 no agregado) e conquistou a quarta Copa do Brasil, com Zinho e Marcelinho Paraíba ditando o ritmo.",
+    "en": "Led by a young Tite, the Tricolor beat Corinthians in the final (5–3 on aggregate) and won their fourth Copa do Brasil, with Zinho and Marcelinho Paraíba setting the pace.",
+    "es": "Dirigido por un joven Tite, el Tricolor venció a Corinthians en la final (5 a 3 en el global) y conquistó la cuarta Copa do Brasil, con Zinho y Marcelinho Paraíba marcando el ritmo."
+  },
+  "players": [
+    {
+      "name": "Danrlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleirão ídolo do Grêmio, paredão na conquista"
+      }
+    },
+    {
+      "name": "Eduardo Martini",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Ânderson Lima",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ala direito de marca registrada nas bolas paradas"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano líder da defesa, experiência de Seleção"
+      }
+    },
+    {
+      "name": "Ânderson Polga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "futuro campeão do mundo em 2002 e ídolo do Sporting"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil que marcou na final"
+      }
+    },
+    {
+      "name": "Rubens Cardoso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ala esquerdo titular do tetra da Copa"
+      }
+    },
+    {
+      "name": "Eduardo Costa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação forte no meio gremista"
+      }
+    },
+    {
+      "name": "Tinga",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor do meio-campo, futuro Borussia Dortmund e Seleção"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão do mundo em 94, cérebro e capitão do tetra"
+      }
+    },
+    {
+      "name": "Marcelinho Paraíba",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque criativo, marcou no jogo decisivo do título"
+      }
+    },
+    {
+      "name": "Luís Mário",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "artilheiro da final com dois gols no Morumbi"
+      }
+    },
+    {
+      "name": "Warley",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade e gols no ataque do tetra"
+      }
+    },
+    {
+      "name": "Cláudio Pitbull",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de garra com gols decisivos na campanha"
+      }
+    },
+    {
+      "name": "Róger",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil que viraria treinador renomado"
+      }
+    },
+    {
+      "name": "Fábio Baiano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente no rodízio do meio-campo gremista"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito de reposição no elenco campeão"
+      }
+    },
+    {
+      "name": "Itaqui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do grupo do tetra"
+      }
+    },
+    {
+      "name": "Gavião",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de reposição na campanha do título"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem completando o elenco campeão"
+      }
+    },
+    {
+      "name": "Rodrigo Mendes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do banco no time da quarta Copa"
+      }
+    },
+    {
+      "name": "Leandro Amaral",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante jovem como opção no ataque"
+      }
+    },
+    {
+      "name": "Fabiano Ferri",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral esquerdo reserva do tetra"
+      }
+    },
+    {
+      "name": "Rafael Toledo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição no grupo da conquista"
+      }
+    }
+  ]
+}

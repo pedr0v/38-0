@@ -1,0 +1,390 @@
+{
+  "id": "2010-internacional-lib",
+  "year": 2010,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Libertadores 2010",
+    "en": "Libertadores 2010",
+    "es": "Libertadores 2010"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bicampeão da América em cima do Chivas Guadalajara, com Giuliano decisivo nas finais e D'Alessandro coroado Rei da América.",
+    "en": "Two-time champion of the Americas over Chivas Guadalajara, with Giuliano decisive in the finals and D'Alessandro crowned King of the Americas.",
+    "es": "Bicampeón de América sobre el Chivas Guadalajara, con Giuliano decisivo en las finales y D'Alessandro coronado Rey de América."
+  },
+  "players": [
+    {
+      "name": "Renan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "titular nas duas finais contra o Chivas"
+      }
+    },
+    {
+      "name": "Muriel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem da base no elenco do bi da América"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral direito titular das finais de 2010"
+      }
+    },
+    {
+      "name": "Tinga",
+      "pos": [
+        "VOL",
+        "MEI",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "voltou da Alemanha para ser bicampeão da América pelo clube do coração"
+      }
+    },
+    {
+      "name": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "capitão do bi, com gol na ida da final"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "bicampeão da Libertadores pelo Inter, símbolo de raça"
+      }
+    },
+    {
+      "name": "Gonzalo Sorondo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "uruguaio experiente no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral esquerdo titular das duas finais"
+      }
+    },
+    {
+      "name": "Eltinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "opção da lateral esquerda na campanha"
+      }
+    },
+    {
+      "name": "Pablo Guiñazú",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o 'Cholo', guerreiro argentino do meio-campo colorado"
+      }
+    },
+    {
+      "name": "Sandro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "vendido ao Tottenham logo após erguer a taça"
+      }
+    },
+    {
+      "name": "Wilson Matias",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de rodízio na campanha continental"
+      }
+    },
+    {
+      "name": "D'Alessandro",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Rei da América de 2010, gênio e maior ídolo estrangeiro do Beira-Rio"
+      }
+    },
+    {
+      "name": "Giuliano",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "decisivo com gols nas duas partidas da final"
+      }
+    },
+    {
+      "name": "Andrezinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia de rodízio com assistência na campanha"
+      }
+    },
+    {
+      "name": "Taison",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "velocidade e drible antes de brilhar no futebol ucraniano"
+      }
+    },
+    {
+      "name": "Alecsandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "centroavante titular na ida da final até se lesionar"
+      }
+    },
+    {
+      "name": "Rafael Sóbis",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "voltou em 2010 e marcou na final da volta: bi da América pelo Inter"
+      }
+    },
+    {
+      "name": "Leandro Damião",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "saiu do banco para marcar na final, futuro artilheiro da Seleção"
+      }
+    },
+    {
+      "name": "Walter",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante de talento bruto no elenco do bi"
+      }
+    },
+    {
+      "name": "Abbondanzieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ex-goleiro da seleção argentina, experiência no banco do bi"
+      }
+    },
+    {
+      "name": "Fabiano Eller",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "campeão de 2006 de volta como opção no banco das finais"
+      }
+    },
+    {
+      "name": "Glaydson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante à disposição nas finais contra o Chivas"
+      }
+    },
+    {
+      "name": "Everton Costa",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "entrou ainda no primeiro tempo na final de Guadalajara"
+      }
+    }
+  ]
+}

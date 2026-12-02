@@ -1,0 +1,13 @@
+/* The in-app question before the push permission (PushOptInPrompt): the paper card of the club
+   notices, one short headline, two lines of reasons and the two answers. */
+.push-optin { --overlay-sheet-width: 460px; }
+.push-optin .overlay-sheet-scroll { padding: 20px 22px max(20px, var(--safe-bottom)); }
+.push-optin-body { display: grid; gap: 12px; }
+.push-optin-kicker { margin: 0; font: 700 11px/1.3 'Courier Prime', monospace; letter-spacing: .06em; color: var(--green-dark); }
+.push-optin-body h2 { margin: 0; font: 400 clamp(26px, 6vw, 32px)/1.04 'Anton', sans-serif; text-transform: uppercase; text-wrap: balance; }
+.push-optin-body p { margin: 0; font: 400 16px/1.45 'Archivo Narrow', sans-serif; }
+.push-optin-list { display: grid; gap: 6px; margin: 0; padding: 0 0 0 20px; font: 700 17px/1.35 'Archivo Narrow', sans-serif; }
+.push-optin-body .push-optin-note { font-size: 13px; color: var(--ink-soft); }
+.push-optin-actions { display: grid; gap: 8px; margin-top: 4px; }
+.push-optin .btn { width: 100%; min-height: 48px; white-space: normal; }
+:root[data-theme='dark'] .push-optin-kicker { color: var(--green); }

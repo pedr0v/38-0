@@ -1,0 +1,274 @@
+{
+  "id": "2022-milan",
+  "year": 2022,
+  "club": "Milan",
+  "shortName": "MIL",
+  "title": {
+    "pt": "Serie A 2022",
+    "en": "Serie A 2022",
+    "es": "Serie A 2022"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#fb090b",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Onze anos depois do título anterior, o Milan voltou a ser campeão com Stefano Pioli e com 86 pontos, recorde do clube, dois a mais que a Inter. A decisão foi na última rodada: em 22 de maio de 2022, 3 a 0 fora de casa sobre o Sassuolo, com dois gols de Olivier Giroud e um de Franck Kessié. Giroud também tinha virado o dérbi de fevereiro com dois gols em três minutos, e ele e Rafael Leão foram os artilheiros do time na liga, com 11 cada.",
+    "en": "Eleven years after their previous title, Milan were champions again under Stefano Pioli, with a club-record 86 points, two more than Inter. It went to the final day: on 22 May 2022 they won 3-0 at Sassuolo with two goals from Olivier Giroud and one from Franck Kessié. Giroud had also turned the February derby around with two goals in three minutes, and he and Rafael Leão were the team's top league scorers with 11 each.",
+    "es": "Once años después de su título anterior, el Milan volvió a ser campeón con Stefano Pioli y con 86 puntos, récord del club, dos más que el Inter. Se definió en la última fecha: el 22 de mayo de 2022 ganó 3 a 0 en su visita al Sassuolo, con dos goles de Olivier Giroud y uno de Franck Kessié. Giroud también dio vuelta el derbi de febrero con dos goles en tres minutos, y él y Rafael Leão fueron los goleadores del equipo, con 11 cada uno."
+  },
+  "players": [
+    {
+      "name": "Ciprian Tătăruşanu",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mike Maignan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Davide Calabria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fodé Ballo-Touré",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alessio Romagnoli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Théo Hernandez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pierre Kalulu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fikayo Tomori",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simon Kjær",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alessandro Florenzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Gabbia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ismaël Bennacer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sandro Tonali",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brahim Diaz",
+      "pos": [
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Maldini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rade Krunić",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tiémoué Bakayoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexis Saelemaekers",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franck Kessié",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Samu Castillejo",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zlatan Ibrahimović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ante Rebić",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafael Leão",
+      "pos": [
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Junior Messias",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

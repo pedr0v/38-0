@@ -1,0 +1,201 @@
+{
+  "src/App.tsx": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "react-refresh/only-export-components": {
+      "count": 4
+    }
+  },
+  "src/components/AccountModal.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/Broadcast.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/CampaignMembershipOffer.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/ClubEntrances.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/ClubIdentity.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 3
+    }
+  },
+  "src/components/FriendsDock.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/GiftNotice.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/MembershipBadge.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/PatronNewsNotice.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/PixNoticeBar.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/PlayerActionsSheet.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/PlayerFrame.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 3
+    }
+  },
+  "src/components/RankingTable.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 2
+    }
+  },
+  "src/components/TeamNameLabel.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/home/HomeAd.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 2
+    }
+  },
+  "src/multiplayer.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/multiplayerLive.ts": {
+    "prefer-const": {
+      "count": 2
+    }
+  },
+  "src/multiplayerProfile.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/screens/Home.tsx": {
+    "react-hooks/purity": {
+      "count": 1
+    }
+  },
+  "src/screens/Multiplayer.tsx": {
+    "react-hooks/refs": {
+      "count": 12
+    },
+    "react-refresh/only-export-components": {
+      "count": 2
+    }
+  },
+  "src/screens/MultiplayerProfile.tsx": {
+    "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "supabase/functions/_shared/clubIdentity.ts": {
+    "no-control-regex": {
+      "count": 1
+    }
+  },
+  "supabase/functions/_shared/friendsCore.ts": {
+    "no-control-regex": {
+      "count": 1
+    }
+  },
+  "supabase/functions/_shared/multiplayerLiveDraft.ts": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "supabase/functions/admin-members/index.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    },
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "supabase/functions/friends/index.ts": {
+    "@typescript-eslint/no-empty-object-type": {
+      "count": 1
+    }
+  },
+  "supabase/functions/leaderboard-verify/index.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "supabase/functions/multiplayer-room/index.ts": {
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "supabase/functions/woovi-status/index.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "tests/auth-isolation.test.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/daily-home.test.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/engineBundleDrift.test.ts": {
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "tests/favorite-club-modal.test.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 3
+    }
+  },
+  "tests/ota.test.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/overallRanking.test.ts": {
+    "no-regex-spaces": {
+      "count": 1
+    }
+  },
+  "tests/woovi-account.test.tsx": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "tests/woovi-checkout-integrity.test.ts": {
+    "@typescript-eslint/no-unused-vars": {
+      "count": 4
+    }
+  }
+}

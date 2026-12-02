@@ -1,0 +1,517 @@
+.woovi-pix {
+  --woovi-rule: rgba(var(--ink-rgb), 0.28);
+  display: grid;
+  gap: 14px;
+  color: var(--ink);
+}
+
+.woovi-pix-plan {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px 14px 12px;
+  border: 3px solid var(--ink);
+  border-left-width: 8px;
+  background:
+    linear-gradient(105deg, rgba(240, 179, 19, 0.13), transparent 58%),
+    var(--paper);
+  box-shadow: inset 0 -1px 0 rgba(var(--ink-rgb), 0.14);
+}
+
+.woovi-pix-kicker {
+  margin: 0 0 4px;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.woovi-pix-plan h3 {
+  margin: 0;
+  color: var(--green-dark);
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.woovi-pix-plan strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.woovi-pix-stamp {
+  flex: 0 0 auto;
+  padding: 5px 8px 3px;
+  transform: rotate(2deg);
+  border: 2px solid var(--green-dark);
+  color: var(--green-dark);
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.woovi-pix-disclosure {
+  margin: -4px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* The screen asked for a first charge after the paid period and this code charges on approval. */
+.woovi-pix-start-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--yellow);
+  background: rgba(240, 179, 19, 0.16);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.woovi-pix-form {
+  display: grid;
+  gap: 11px;
+}
+
+.woovi-pix-form-intro {
+  padding: 10px 12px;
+  border-block: 2px solid var(--woovi-rule);
+  background: rgba(240, 179, 19, 0.08);
+}
+
+.woovi-pix-form-intro strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.woovi-pix-form-intro p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.woovi-pix-field {
+  display: grid;
+  gap: 4px;
+}
+
+.woovi-pix-field > span,
+.woovi-pix-code > span,
+.woovi-pix-address legend {
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.woovi-pix-field input,
+.woovi-pix-code textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  outline: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.woovi-pix-field input:focus,
+.woovi-pix-code textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(25, 113, 58, 0.18);
+}
+
+.woovi-pix-field input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.woovi-pix-field-wrap {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.woovi-pix-field-error {
+  color: var(--red);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.woovi-pix-address {
+  display: grid;
+  gap: 11px;
+  margin: 2px 0 0;
+  padding: 12px;
+  border: 2px solid var(--woovi-rule);
+}
+
+.woovi-pix-address legend {
+  padding: 0 6px;
+  color: var(--ink);
+}
+
+.woovi-pix-address-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.woovi-pix-alert {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 4px solid var(--red);
+  background: rgba(189, 51, 39, 0.08);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.woovi-pix-primary,
+.woovi-pix-copy {
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+  padding: 10px 14px;
+}
+
+.woovi-pix-back {
+  justify-self: center;
+  min-height: 38px;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
+/* The way back of a paid screen that makes an offer: a text link, a finger tall. */
+.woovi-pix-paid-back {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.woovi-pix-leave-note {
+  margin: -7px auto 0;
+  max-width: 310px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.woovi-pix-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 16px 14px;
+  border-block: 2px solid var(--woovi-rule);
+  text-align: center;
+}
+
+.woovi-pix-state > strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.woovi-pix-state > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.woovi-pix-ball {
+  color: var(--green);
+  font-size: 28px;
+  animation: woovi-pix-pulse 1s steps(2, end) infinite;
+}
+
+@keyframes woovi-pix-pulse {
+  50% { opacity: 0.28; }
+}
+
+.woovi-pix-payment {
+  display: grid;
+  gap: 12px;
+}
+
+.woovi-pix-qr-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+
+.woovi-pix-qr {
+  display: block;
+  width: min(242px, 74vw);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.woovi-pix-qr-missing {
+  margin: 0;
+  padding: 24px 12px;
+  color: #4d4435;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.woovi-pix-expiry {
+  color: #4d4435;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* How long the code lasts and the way to another one: one line, the note on its own line. */
+.woovi-pix-validity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 14px;
+}
+
+.woovi-pix-regenerate {
+  min-height: 32px;
+  padding: 4px;
+  font-size: 13px;
+}
+
+.woovi-pix-qr-wrap .woovi-pix-regenerate {
+  color: #1d5c33;
+}
+
+/* While it checks the code on screen: busy, still focusable (`aria-disabled`, not `disabled`). */
+.woovi-pix-regenerate[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.woovi-pix-validity-note {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.woovi-pix-qr-wrap .woovi-pix-validity-note {
+  color: #4d4435;
+}
+
+/* The note is a live region, so it is on the page before it has text. Empty, it takes no room. */
+.woovi-pix-validity-note:empty {
+  position: absolute;
+}
+
+/* A phone pays with the copied code: the copy button leads and the QR opens on request. */
+.woovi-pix-payment-phone .woovi-pix-copy {
+  min-height: 58px;
+  font-size: 19px;
+}
+
+.woovi-pix-payment-phone .woovi-pix-validity {
+  margin-top: -4px;
+}
+
+/* A finger needs 44 px: the two text links a phone gets under the copy button. */
+.woovi-pix-payment-phone .woovi-pix-regenerate,
+.woovi-pix-payment-phone .woovi-pix-qr-toggle {
+  min-height: 44px;
+}
+
+.woovi-pix-payment-phone .woovi-pix-expiry {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.woovi-pix-qr-toggle {
+  justify-self: center;
+  min-height: 38px;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
+.woovi-pix-instructions {
+  padding: 10px 12px;
+  border-left: 4px solid var(--green);
+  background: rgba(25, 113, 58, 0.07);
+}
+
+.woovi-pix-instructions > strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.woovi-pix-instructions ol {
+  margin: 7px 0 0 20px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.woovi-pix-code {
+  display: grid;
+  gap: 5px;
+}
+
+.woovi-pix-code textarea {
+  resize: none;
+  overflow-wrap: anywhere;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* A gift whose charge was already open keeps its first note: said before the code is copied. */
+.woovi-pix-gift-note {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 4px solid var(--ink);
+  background: rgba(var(--ink-rgb), 0.06);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.woovi-pix-copy-note {
+  margin: -5px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.woovi-pix-awaiting {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-block: 1px dashed var(--woovi-rule);
+}
+
+.woovi-pix-awaiting > span {
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(240, 179, 19, 0.2);
+  animation: woovi-pix-pulse 1.2s ease-in-out infinite;
+}
+
+.woovi-pix-awaiting strong {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.woovi-pix-awaiting p {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.woovi-pix-state-error {
+  border-color: var(--red);
+  background: rgba(189, 51, 39, 0.06);
+}
+
+.woovi-pix-paid-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 3px solid var(--green);
+  color: var(--green);
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.woovi-pix-state-paid {
+  border-color: var(--green);
+  background: rgba(25, 113, 58, 0.07);
+}
+
+.woovi-pix-provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid var(--woovi-rule);
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.woovi-pix-provider span {
+  color: var(--green);
+}
+
+@media (max-width: 430px) {
+  .woovi-pix-plan {
+    padding: 11px 12px;
+  }
+
+  .woovi-pix-plan h3 {
+    font-size: 27px;
+  }
+
+  .woovi-pix-address {
+    margin-inline: -2px;
+    padding: 10px;
+  }
+
+  .woovi-pix-address-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(76px, 0.65fr);
+  }
+
+  .woovi-pix-address-grid .woovi-pix-field-wrap:nth-child(2) input {
+    text-transform: uppercase;
+  }
+
+  .woovi-pix-qr {
+    width: min(220px, 70vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .woovi-pix-ball,
+  .woovi-pix-awaiting > span {
+    animation: none;
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "id": "1994-gremio-cdb",
+  "year": 1994,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Copa do Brasil 1994",
+    "en": "Copa do Brasil 1994",
+    "es": "Copa do Brasil 1994"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Bicampeão invicto da Copa do Brasil, o Grêmio de Felipão bateu o Ceará na final com gol de cabeça de Nildo logo aos 3 minutos no Olímpico.",
+    "en": "Unbeaten two-time champion of the Copa do Brasil, Felipão's Grêmio beat Ceará in the final with a header from Nildo just 3 minutes in at the Olímpico.",
+    "es": "Bicampeón invicto de la Copa do Brasil, el Grêmio de Felipão venció al Ceará en la final con gol de cabeza de Nildo a los 3 minutos en el Olímpico."
+  },
+  "players": [
+    {
+      "name": "Danrlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e ídolo eterno da era de ouro gremista"
+      }
+    },
+    {
+      "name": "Aílton Cruz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco bicampeão de 1994"
+      }
+    },
+    {
+      "name": "Ayupe",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do bicampeonato"
+      }
+    },
+    {
+      "name": "Paulão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da defesa invicta de 1994"
+      }
+    },
+    {
+      "name": "Agnaldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular da dupla de zaga campeã"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro veterano e experiente do elenco de 1994"
+      }
+    },
+    {
+      "name": "Róger",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular, mais tarde técnico de sucesso"
+      }
+    },
+    {
+      "name": "Arce",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral paraguaio que se firmaria como ídolo da era de ouro"
+      }
+    },
+    {
+      "name": "Pingo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação titular do meio-campo campeão"
+      }
+    },
+    {
+      "name": "Jamir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cabeça de área titular da campanha invicta"
+      }
+    },
+    {
+      "name": "Émerson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista titular da campanha do bicampeonato de 1994"
+      }
+    },
+    {
+      "name": "Carlos Miguel",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante titular da campanha campeã"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante titular do ataque bicampeão"
+      }
+    },
+    {
+      "name": "Nildo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que marcou de cabeça o gol do título de 1994"
+      }
+    },
+    {
+      "name": "Wallace",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia que entrou na final do bicampeonato"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que entrou na decisão da Copa do Brasil de 1994"
+      }
+    },
+    {
+      "name": "Arílson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia armador habilidoso do elenco campeão"
+      }
+    },
+    {
+      "name": "Dinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio da campanha de 1994"
+      }
+    },
+    {
+      "name": "Luiz Carlos Goiano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do meio-campo bicampeão"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de rodízio do elenco campeão de 1994"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo reserva do grupo bicampeão"
+      }
+    },
+    {
+      "name": "Emerson Ferretti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco campeão de 1994"
+      }
+    }
+  ]
+}

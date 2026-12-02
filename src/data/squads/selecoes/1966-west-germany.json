@@ -1,0 +1,273 @@
+{
+  "id": "1966-west-germany",
+  "year": 1966,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1966",
+    "en": "1966 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1966"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com um Beckenbauer de 20 anos brilhando, a Alemanha Ocidental chegou à final de Wembley e empatou aos 89 minutos com Weber — apenas para cair na prorrogação diante do 'gol fantasma' de Hurst, a derrota mais contestada da história das Copas do Mundo.",
+    "en": "With a 20-year-old Beckenbauer shining, West Germany reached the Wembley final and equalised in the 89th minute through Weber — only to fall in extra time to Hurst's 'ghost goal', the most disputed defeat in World Cup history.",
+    "es": "Con un Beckenbauer de 20 años brillando, Alemania Occidental llegó a la final de Wembley y empató al minuto 89 con Weber — solo para caer en la prórroga ante el 'gol fantasma' de Hurst, la derrota más discutida de la historia de las Copas del Mundo."
+  },
+  "players": [
+    {
+      "name": "Hans Tilkowski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Borussia Dortmund goalkeeper, a starter throughout the campaign and forever a figure in the Wembley ghost goal."
+      }
+    },
+    {
+      "name": "Horst-Dieter Höttges",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Werder Bremen's 'Iron Foot', the starting right-back in the '66 final."
+      }
+    },
+    {
+      "name": "Karl-Heinz Schnellinger",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "'Volkswagen': the most complete German defender of his era, a Milan star and a presence at four straight World Cups (58 to 70)."
+      }
+    },
+    {
+      "name": "Franz Beckenbauer",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The breakout star of the World Cup at 20: 4 goals, third in the 1966 Ballon d'Or and named to the Team of the Tournament — the Kaiser in the making."
+      }
+    },
+    {
+      "name": "Willi Schulz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "'World Cup Willi': a tough Hamburg centre-back, a starter throughout the campaign up to the final."
+      }
+    },
+    {
+      "name": "Wolfgang Weber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the 89th-minute equaliser in the Wembley final, the goal that forced the most famous extra time in World Cup history."
+      }
+    },
+    {
+      "name": "Albert Brülls",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A veteran of the 58 and 62 World Cups, he played in the group stage in England."
+      }
+    },
+    {
+      "name": "Helmut Haller",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Second-leading scorer of the World Cup with 6 goals, he opened the scoring in the final — and even took the match ball home for decades."
+      }
+    },
+    {
+      "name": "Uwe Seeler",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "'Uns Uwe', captain and heart of Germany across four World Cups (58 to 70), named to the 1966 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Sigfried Held",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A tireless Dortmund forward, a starter in every match of the runners-up campaign."
+      }
+    },
+    {
+      "name": "Lothar Emmerich",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "A Bundesliga top scorer who netted an impossible goal from an impossible angle against Spain — and played in the Wembley final."
+      }
+    },
+    {
+      "name": "Wolfgang Overath",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "A refined left foot at Cologne aged 22: a starter in the '66 runners-up side and a future world champion in '74."
+      }
+    },
+    {
+      "name": "Heinz Hornig",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Friedel Lutz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "An Eintracht Frankfurt full-back, used in the quarter-final against Uruguay."
+      }
+    },
+    {
+      "name": "Bernd Patzke",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Max Lorenz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wolfgang Paul",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Klaus-Dieter Sieloff",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Stuttgart centre-back, he played in the group stage against Switzerland."
+      }
+    },
+    {
+      "name": "Werner Krämer",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "A creative midfielder at Meidericher SV, an attacking option off Helmut Schön's bench."
+      }
+    },
+    {
+      "name": "Jürgen Grabowski",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "At 21 he only watched from the sidelines — he would go on to be decisive in '70 and a world champion in '74."
+      }
+    },
+    {
+      "name": "Günter Bernard",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sepp Maier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "The young third-choice goalkeeper of '66 would become 'The Cat of Anzing' and a world champion as the starter in '74."
+      }
+    }
+  ]
+}

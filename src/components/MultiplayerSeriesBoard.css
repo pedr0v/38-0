@@ -1,0 +1,239 @@
+/* Séries board, Direção 1A. The colors come from the theme tokens, so the light and the dark theme
+   both work. The panel also carries `.paper-panel` from index.css. The compound selectors below keep
+   these rules above the `.paper-panel` and `.paper-panel p` rules. The table look comes from
+   RankingTable.css. */
+.paper-panel.multiplayer-series {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+
+.multiplayer-series-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.multiplayer-series .multiplayer-series-head h2 {
+  margin: 0;
+  font-size: 30px;
+}
+.multiplayer-series-deadline {
+  flex: none;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  /* Yellow stays light in the dark theme too, so the text keeps a dark ink. */
+  color: #1a160e;
+  padding: 4px 7px;
+  font: 700 11px/1 'Courier Prime', monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.multiplayer-series .multiplayer-series-signin {
+  display: block;
+  margin: 0 0 14px;
+  text-align: left;
+  font-weight: 700;
+}
+
+/* Status card: the signed-in player's série, place, movement, and zone. */
+.multiplayer-series-status {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 3px solid var(--ink);
+  border-left-width: 8px;
+  border-left-color: rgba(var(--ink-rgb), 0.45);
+  background: var(--paper-card);
+}
+.multiplayer-series-status[data-zone='promotion'] {
+  border-left-color: var(--green);
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+}
+.multiplayer-series-status[data-zone='relegation'] {
+  border-left-color: var(--red);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+.multiplayer-series .multiplayer-series-status p {
+  margin: 0;
+}
+.multiplayer-series .multiplayer-series-place {
+  font: 24px/1.05 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.multiplayer-series .multiplayer-series-hint {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.multiplayer-series-movement {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--ink-soft);
+  font: 700 10px/1 'Courier Prime', monospace;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.multiplayer-series-movement[data-movement='promoted'] { color: var(--green-dark); }
+.multiplayer-series-movement[data-movement='relegated'] { color: var(--red); }
+.multiplayer-series .multiplayer-series-zone-line {
+  font: 700 13px/1.3 'Courier Prime', monospace;
+  text-transform: uppercase;
+}
+.multiplayer-series-status[data-zone='promotion'] .multiplayer-series-zone-line { color: var(--green-dark); }
+.multiplayer-series-status[data-zone='relegation'] .multiplayer-series-zone-line { color: var(--red); }
+
+/* Série tabs: four equal buttons in one ink frame, so the row never wraps on a phone. */
+.multiplayer-series-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 0 14px;
+  border: 3px solid var(--ink);
+}
+.multiplayer-series-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  border-right: 3px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 7px 4px 6px;
+}
+.multiplayer-series-tab:last-child { border-right: 0; }
+.multiplayer-series-tab small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 10px/1 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.multiplayer-series-tab strong {
+  font: 26px/1 'Anton', sans-serif;
+}
+.multiplayer-series-tab[aria-pressed='true'] {
+  background: var(--series-fill);
+  color: #221c13;
+}
+.multiplayer-series-tab:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.multiplayer-series .multiplayer-series-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 8px;
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  text-transform: uppercase;
+}
+.multiplayer-series-legend [data-zone='promotion'] { color: var(--green-dark); }
+.multiplayer-series-legend [data-zone='relegation'] { color: var(--red); }
+
+/* Zone rows: a bar and a colored position, like a league table. A solid line separates each zone
+   from the middle rows. */
+.multiplayer-series-table .ranking-pos {
+  padding-left: 13px;
+}
+.multiplayer-series-table .ranking-row.is-series-promotion .ranking-pos {
+  box-shadow: inset 5px 0 0 var(--green);
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.multiplayer-series-table .ranking-row.is-series-relegation .ranking-pos {
+  box-shadow: inset 5px 0 0 var(--red);
+  color: var(--red);
+  font-weight: 700;
+}
+@media (min-width: 641px) {
+  .multiplayer-series-table .ranking-row.is-series-promotion + .ranking-row:not(.is-series-promotion) td {
+    border-top: 2px solid var(--green);
+  }
+  .multiplayer-series-table .ranking-row:not(.is-series-relegation) + .ranking-row.is-series-relegation td {
+    border-top: 2px solid var(--red);
+  }
+}
+.multiplayer-series-zone {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font: 700 9px/1 'Courier Prime', monospace;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.multiplayer-series-zone[data-zone='promotion'] {
+  color: var(--green-dark);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+}
+.multiplayer-series-zone[data-zone='relegation'] {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+}
+
+@media (max-width: 640px) {
+  .paper-panel.multiplayer-series {
+    padding: 0;
+  }
+  /* A phone row is a grid, so the zone line goes on the row. */
+  .multiplayer-series-table .ranking-row.is-series-promotion + .ranking-row:not(.is-series-promotion),
+  .multiplayer-series-table .ranking-row:not(.is-series-relegation) + .ranking-row.is-series-relegation {
+    border-top-width: 2px;
+  }
+  .multiplayer-series-table .ranking-row.is-series-promotion + .ranking-row:not(.is-series-promotion) { border-top-color: var(--green); }
+  .multiplayer-series-table .ranking-row:not(.is-series-relegation) + .ranking-row.is-series-relegation { border-top-color: var(--red); }
+  .multiplayer-series .multiplayer-series-place {
+    font-size: 21px;
+  }
+  .multiplayer-series-tabs {
+    gap: 6px;
+  }
+  .multiplayer-series-tab small {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+  .multiplayer-series-tab strong {
+    font-size: 23px;
+  }
+  .multiplayer-series-table .ranking-pos {
+    padding-left: 11px;
+  }
+  /* The zone name costs more width than the score, like the division badge in index.css.
+     The arrow stays, and the legend above the table names each zone. The name stays in the
+     page for screen readers. */
+  .multiplayer-series-zone {
+    padding: 3px 5px;
+  }
+  .multiplayer-series-zone-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

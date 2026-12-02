@@ -1,0 +1,366 @@
+{
+  "id": "1994-man-united",
+  "year": 1994,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Dobradinha 1994",
+    "en": "Double 1994",
+    "es": "Doblete 1994"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O time de Alex Ferguson conquistou a primeira dobradinha de Liga e FA Cup do clube em 1993-94, atropelando o Chelsea por 4 a 0 na final da Copa com Cantona marcando duas vezes de pênalti.",
+    "en": "Alex Ferguson's side completed the club's first League and FA Cup Double in 1993-94, thrashing Chelsea 4-0 in the Cup final with Cantona scoring twice from the spot.",
+    "es": "El equipo de Alex Ferguson completó el primer doblete de Liga y FA Cup del club en 1993-94, goleando al Chelsea por 4 a 0 en la final de la Copa con Cantona marcando dos veces de penalti."
+  },
+  "players": [
+    {
+      "name": "Peter Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Towering Great Dane and the finest goalkeeper of his generation"
+      }
+    },
+    {
+      "name": "Les Sealey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced cup-winning deputy behind Schmeichel"
+      }
+    },
+    {
+      "name": "Paul Parker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick, reliable England right-back in the Double-winning defence"
+      }
+    },
+    {
+      "name": "Steve Bruce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goalscoring centre-half and co-captain of the great early-90s side"
+      }
+    },
+    {
+      "name": "Gary Pallister",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Commanding England centre-back and the partner in the Bruce-Pallister wall"
+      }
+    },
+    {
+      "name": "Denis Irwin",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Faultless two-footed full-back, one of Ferguson's bargain masterstrokes"
+      }
+    },
+    {
+      "name": "Lee Martin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cup-final hero full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Roy Keane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Record signing whose relentless drive transformed the midfield"
+      }
+    },
+    {
+      "name": "Paul Ince",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Guv'nor, a powerful England midfield general at his peak"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Electric young Welsh winger and the most exciting talent in Britain"
+      }
+    },
+    {
+      "name": "Andrei Kanchelskis",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Blistering Ukrainian winger who terrorised full-backs down the right"
+      }
+    },
+    {
+      "name": "Eric Cantona",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The collar-up Frenchman whose genius inspired the Double and a dynasty"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sparky, the bustling Welsh striker famed for spectacular goals"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Selfless, intelligent forward who slotted in anywhere across the front line"
+      }
+    },
+    {
+      "name": "Lee Sharpe",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Athletic young winger who deputised on either flank"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Captain Marvel in his final season, an inspirational midfield legend"
+      }
+    },
+    {
+      "name": "Mike Phelan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile squad midfielder used to plug gaps across the side"
+      }
+    },
+    {
+      "name": "Dion Dublin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tall striker offering attacking cover in the Double squad"
+      }
+    },
+    {
+      "name": "Nicky Butt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Class of '92 graduate making his first-team breakthrough"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Emerging youngster from the famed academy crop"
+      }
+    },
+    {
+      "name": "David May",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Defensive squad addition covering both centre-half and full-back"
+      }
+    },
+    {
+      "name": "Colin McKee",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fringe academy forward in the Double-winning group"
+      }
+    }
+  ]
+}

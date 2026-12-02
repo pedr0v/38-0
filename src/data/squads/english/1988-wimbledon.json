@@ -1,0 +1,272 @@
+{
+  "id": "1988-wimbledon",
+  "year": 1988,
+  "club": "Wimbledon",
+  "shortName": "WIM",
+  "title": {
+    "pt": "FA Cup 1988",
+    "en": "FA Cup 1988",
+    "es": "FA Cup 1988"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#002366",
+    "secondary": "#FFD700"
+  },
+  "curiosity": {
+    "pt": "A Crazy Gang completou um dos maiores contos de fadas do esporte em 1988, o aguerrido Wimbledon vencendo o refinado Liverpool por 1 a 0 na final da FA Cup com um cabeceio de Lawrie Sanchez, com Dave Beasant defendendo o pênalti de John Aldridge.",
+    "en": "The Crazy Gang completed one of sport's greatest fairytales in 1988, the rough-and-tumble Wimbledon beating the cultured Liverpool 1-0 in the FA Cup final through Lawrie Sanchez's header, with Dave Beasant saving John Aldridge's penalty.",
+    "es": "La Crazy Gang completó uno de los mayores cuentos de hadas del deporte en 1988, el aguerrido Wimbledon venciendo al refinado Liverpool por 1 a 0 en la final de la FA Cup con un cabezazo de Lawrie Sanchez, con Dave Beasant atajando el penal de John Aldridge."
+  },
+  "players": [
+    {
+      "name": "Dave Beasant",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Lurch, the captain and first keeper to save a penalty and lift the cup at Wembley"
+      }
+    },
+    {
+      "name": "Simon Tracey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clive Goodyear",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Defender whose tackle on Aldridge controversially won the disputed penalty"
+      }
+    },
+    {
+      "name": "Eric Young",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Headband-wearing centre-half who bullied the Liverpool attack"
+      }
+    },
+    {
+      "name": "Andy Thorn",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative young defender at the heart of the Crazy Gang rearguard"
+      }
+    },
+    {
+      "name": "Terry Phelan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Lightning-quick Irish left-back, one of the team's slicker operators"
+      }
+    },
+    {
+      "name": "Brian Gayle",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vinnie Jones",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "The snarling face of the Crazy Gang, a fearsome midfield hard man"
+      }
+    },
+    {
+      "name": "Lawrie Sanchez",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the looping header that won the FA Cup against Liverpool"
+      }
+    },
+    {
+      "name": "Dennis Wise",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Pint-sized, scrappy schemer who supplied the cross for the winning goal"
+      }
+    },
+    {
+      "name": "Andy Clement",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alan Cork",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran striker who had risen with the club through all four divisions"
+      }
+    },
+    {
+      "name": "Terry Gibson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lively forward used off the bench in the final"
+      }
+    },
+    {
+      "name": "John Fashanu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "legado": "Fash the Bash, the intimidating spearhead and focal point of the attack"
+      }
+    },
+    {
+      "name": "John Scales",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Promising defender who later starred for Liverpool"
+      }
+    },
+    {
+      "name": "Carlton Fairweather",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pacy winger who stretched defences from the flank"
+      }
+    },
+    {
+      "name": "Dean Holdsworth",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mark Morris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wally Downes",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Original ringleader credited with founding the Crazy Gang spirit"
+      }
+    },
+    {
+      "name": "Steve Cotterill",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Miller",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Glyn Hodges",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Welsh international wide man with a fierce left foot"
+      }
+    }
+  ]
+}

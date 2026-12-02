@@ -1,0 +1,314 @@
+{
+  "id": "2020-inter-milan",
+  "year": 2020,
+  "club": "Inter Milan",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice da Serie A 2020",
+    "en": "Serie A 2020 runners-up",
+    "es": "Subcampeón de la Serie A 2020"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#010e80",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Antonio Conte, a Inter ficou a um ponto da Juventus, com 82, e teve a defesa menos vazada do campeonato (36 gols), mas perdeu os dois jogos da liga contra a campeã. Romelu Lukaku, contratado do Manchester United em agosto de 2019, fez 23 gols na liga. A temporada, que foi até agosto por causa da paralisação da pandemia de COVID-19, terminou na final da Liga Europa, perdida por 3 a 2 para o Sevilla em 21 de agosto de 2020.",
+    "en": "In Antonio Conte's first season, Inter finished one point behind Juventus, on 82, with the fewest goals conceded in the league (36) but two defeats in the two league matches against the champions. Romelu Lukaku, signed from Manchester United in August 2019, scored 23 league goals. A season that ran into August after the COVID-19 suspension ended in the Europa League final, lost 3-2 to Sevilla on 21 August 2020.",
+    "es": "En la primera temporada de Antonio Conte, el Inter quedó a un punto de la Juventus, con 82, y tuvo la defensa menos goleada de la liga (36 goles), pero perdió los dos partidos de liga contra el campeón. Romelu Lukaku, fichado del Manchester United en agosto de 2019, hizo 23 goles en la liga. Alargada hasta agosto por la pausa de la pandemia de COVID-19, la temporada terminó con la final de la Europa League, perdida 3 a 2 ante el Sevilla."
+  },
+  "players": [
+    {
+      "name": "Samir Handanović",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele Padelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Diego Godín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefan de Vrij",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrea Ranocchia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ashley Young",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kwadwo Asamoah",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lorenzo Pirola",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danilo D'Ambrosio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristiano Biraghi",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milan Škriniar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Gagliardini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matías Vecino",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Victor Moses",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefano Sensi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Borja Valero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolò Barella",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Eriksen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lucien Agoumé",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Brozović",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Candreva",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Sánchez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastiano Esposito",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matteo Politano",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Valentino Lazaro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Dimarco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

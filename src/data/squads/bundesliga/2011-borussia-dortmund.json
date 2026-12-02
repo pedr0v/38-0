@@ -1,0 +1,259 @@
+{
+  "id": "2011-borussia-dortmund",
+  "year": 2011,
+  "club": "Borussia Dortmund",
+  "shortName": "BVB",
+  "title": {
+    "pt": "Bundesliga 2011",
+    "en": "Bundesliga 2011",
+    "es": "Bundesliga 2011"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#fde100",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Dortmund de Jürgen Klopp garantiu o título em 30 de abril de 2011, com duas rodadas de antecedência, ao vencer o Nürnberg por 2 a 0 em casa. Foi a quarta Bundesliga e o sétimo título alemão do clube, com 75 pontos, sete a mais que o Leverkusen. Lucas Barrios fez 16 gols na liga. Nas copas, o time caiu na segunda fase da Copa da Alemanha e na fase de grupos da Liga Europa.",
+    "en": "Jürgen Klopp's Dortmund sealed the title with two games to spare on 30 April 2011, beating Nürnberg 2-0 at home. It was the club's fourth Bundesliga and seventh German title, won with 75 points, seven ahead of Leverkusen. Lucas Barrios scored 16 league goals. The cups were short, with exits in the DFB-Pokal second round and the Europa League group stage.",
+    "es": "El Dortmund de Jürgen Klopp aseguró el título el 30 de abril de 2011, a dos jornadas del final, al vencer 2 a 0 al Núremberg en casa. Fue la cuarta Bundesliga y el séptimo título alemán del club, con 75 puntos, siete más que el Leverkusen. Lucas Barrios marcó 16 goles en la liga. En las copas cayó en la segunda ronda de la Copa de Alemania y en la fase de grupos de la Europa League."
+  },
+  "players": [
+    {
+      "name": "Roman Weidenfeller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mitchell Langerak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Neven Subotić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mats Hummels",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dedê",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kevin Großkreutz",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patrick Owomoyela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Łukasz Piszczek",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felipe Santana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcel Schmelzer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Götze",
+      "pos": [
+        "PD",
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Shinji Kagawa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastian Kehl",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nuri Şahin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Markus Feulner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sven Bender",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antônio da Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Stiepermann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Robert Lewandowski",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mohamed Zidan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dimitar Rangelov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jakub Błaszczykowski",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lucas Barrios",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true
+      }
+    }
+  ]
+}

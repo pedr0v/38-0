@@ -1,0 +1,391 @@
+{
+  "id": "2017-gremio-lib",
+  "year": 2017,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Libertadores 2017",
+    "en": "Libertadores 2017",
+    "es": "Libertadores 2017"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Tricampeonato da América com futebol de toque envolvente, vencendo o Lanús na final e consagrando Luan como Rei da América.",
+    "en": "Third continental title with captivating possession football, beating Lanús in the final and crowning Luan as King of the Americas.",
+    "es": "Tricampeonato de América con un fútbol de toque envolvente, venciendo al Lanús en la final y consagrando a Luan como Rey de América."
+  },
+  "players": [
+    {
+      "name": "Marcelo Grohe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "defesa impossível contra o Barcelona-EQU na semifinal"
+      }
+    },
+    {
+      "name": "Paulo Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da campanha do tri"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de apoio constante no tri da América"
+      }
+    },
+    {
+      "name": "Léo Moura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano de luxo na rotação da direita"
+      }
+    },
+    {
+      "name": "Pedro Geromel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão que ergueu o tricampeonato da América"
+      }
+    },
+    {
+      "name": "Kannemann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino guerreiro, dupla histórica com Geromel"
+      }
+    },
+    {
+      "name": "Bressan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular improvável e seguro na decisão contra o Lanús"
+      }
+    },
+    {
+      "name": "Bruno Cortez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dono da esquerda na campanha continental"
+      }
+    },
+    {
+      "name": "Marcelo Oliveira",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva experiente da lateral esquerda"
+      }
+    },
+    {
+      "name": "Arthur",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelação da Libertadores, vendido ao Barcelona em seguida"
+      }
+    },
+    {
+      "name": "Jailson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na final, segurança na proteção da zaga"
+      }
+    },
+    {
+      "name": "Michel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio durante toda a campanha"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro e capitão, elegância no comando do jogo"
+      }
+    },
+    {
+      "name": "Ramiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor da faixa direita no tri da América"
+      }
+    },
+    {
+      "name": "Cícero",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gol na ida da final contra o Lanús na Arena"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rei da América 2017, melhor jogador da Libertadores e gol na final"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "drible desconcertante e gol na decisão em Buenos Aires"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cebolinha em ascensão antes de explodir em 2019"
+      }
+    },
+    {
+      "name": "Lucas Barrios",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pivô experiente da reta decisiva do tri"
+      }
+    },
+    {
+      "name": "Jael",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço de área para a reta final da campanha"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular na fase de grupos antes da venda ao Spartak"
+      }
+    },
+    {
+      "name": "Michael Arroyo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia equatoriano, opção ofensiva do elenco do tri"
+      }
+    },
+    {
+      "name": "Beto da Silva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante peruano do elenco campeão da América"
+      }
+    },
+    {
+      "name": "Bruno Grassi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco do tri"
+      }
+    }
+  ]
+}

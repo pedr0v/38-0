@@ -1,0 +1,329 @@
+{
+  "id": "2005-internacional-vice",
+  "year": 2005,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice do Brasileirão 2005",
+    "en": "Brasileirão 2005 runners-up",
+    "es": "Subcampeón del Brasileirão 2005"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Inter de Muricy liderava o campeonato até a anulação de 11 jogos pela Máfia do Apito devolver pontos ao Corinthians; a dor do vice por 3 pontos virou combustível para a América de 2006.",
+    "en": "Muricy's Inter led the championship until the annulment of 11 matches over the Máfia do Apito scandal handed points back to Corinthians; the pain of finishing runners-up by 3 points became fuel for the 2006 continental glory.",
+    "es": "El Inter de Muricy lideraba el campeonato hasta que la anulación de 11 partidos por la Máfia do Apito devolvió puntos a Corinthians; el dolor del subcampeonato por 3 puntos se convirtió en combustible para la gloria de América en 2006."
+  },
+  "players": [
+    {
+      "name": "Clemer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Segurança e liderança no gol colorado na campanha de 78 pontos"
+      }
+    },
+    {
+      "name": "Renan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Garoto da base que dali a pouco seria campeão da América"
+      }
+    },
+    {
+      "name": "Ceará",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala incansável antes de brilhar na Europa pelo PSG"
+      }
+    },
+    {
+      "name": "Élder Granja",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cobertura da lateral direita no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrega total na zaga do time que liderou 2005"
+      }
+    },
+    {
+      "name": "Bolívar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro de regularidade que se eternizaria no Beira-Rio"
+      }
+    },
+    {
+      "name": "Wilson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Reposição da zaga na campanha do vice de 2005"
+      }
+    },
+    {
+      "name": "Vinícius Conceição",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dono da lateral esquerda colorada em 2005"
+      }
+    },
+    {
+      "name": "Edinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Primeiro volante do time de Muricy Ramalho"
+      }
+    },
+    {
+      "name": "Perdigão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Marcação dura no rodízio do meio-campo colorado"
+      }
+    },
+    {
+      "name": "Diego Gavilán",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Paraguaio de rodagem internacional no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Tinga",
+      "pos": [
+        "MEI",
+        "VOL",
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Motorzinho do quarteto goleador que embalou o Inter em 2005"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Criação de jogo que seguiria titular na América de 2006"
+      }
+    },
+    {
+      "name": "Márcio Mossoró",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia habilidoso que depois faria carreira na Espanha"
+      }
+    },
+    {
+      "name": "Jorge Wagner",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Canhota das bolas paradas do quarteto goleador"
+      }
+    },
+    {
+      "name": "Iarley",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dribles curtos do ex-herói do Boca no elenco colorado"
+      }
+    },
+    {
+      "name": "Fernandão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Capitão e alma do time que liderou 2005 e conquistaria a América"
+      }
+    },
+    {
+      "name": "Rafael Sóbis",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Bola de Prata aos 20 anos, revelação do Brasileirão 2005"
+      }
+    },
+    {
+      "name": "Wason Rentería",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Colombiano do banco no ataque vice-campeão"
+      }
+    },
+    {
+      "name": "Leandrão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Centroavante de área no rodízio ofensivo de Muricy"
+      }
+    }
+  ]
+}

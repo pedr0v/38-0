@@ -1,0 +1,250 @@
+{
+  "id": "2011-morelia",
+  "year": 2011,
+  "club": "Morelia",
+  "shortName": "MOR",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Clausura 2011",
+    "en": "Mexican Primera División Clausura 2011 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Clausura 2011"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffd100",
+    "secondary": "#c8102e"
+  },
+  "curiosity": {
+    "pt": "Terceiro colocado da fase regular do Clausura 2011 com 31 pontos, o Morelia de Tomás Boy eliminou o América por 5 a 3 e virou a semifinal contra o Cruz Azul com um 3 a 0 em casa depois de perder a ida por 2 a 0. Na final contra o Pumas, Joao Rojas garantiu o 1 a 1 no Estadio Morelos e Jaime Lozano empatou a volta na Cidade do México, mas Javier Cortés fez o 2 a 1 aos 76 minutos. A temporada 2010–11 também teve o título da SuperLiga Norte-Americana de 2010.",
+    "en": "Third in the Clausura 2011 regular phase with 31 points, Tomás Boy's Morelia beat América 5-3 on aggregate and overturned their semi-final against Cruz Azul with a 3-0 home win after a 2-0 first-leg defeat. In the final against Pumas, Joao Rojas earned a 1-1 draw at the Estadio Morelos and Jaime Lozano levelled the return in Mexico City, but Javier Cortés made it 2-1 in the 76th minute. Their 2010–11 also included the 2010 North American SuperLiga title.",
+    "es": "Tercero de la fase regular del Clausura 2011 con 31 puntos, el Morelia de Tomás Boy eliminó a América por 5 a 3 y remontó la semifinal ante Cruz Azul con un 3 a 0 en casa tras perder la ida por 2 a 0. En la final ante Pumas, Joao Rojas rescató el 1 a 1 en el Estadio Morelos y Jaime Lozano empató la vuelta en Ciudad de México, pero Javier Cortés hizo el 2 a 1 al minuto 76. La temporada 2010–11 también dejó el título de la SuperLiga Norteamericana 2010."
+  },
+  "players": [
+    {
+      "name": "Enrique Pérez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Vilar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián García Arias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ismael Pineda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Márquez Lugo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Gastelum",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Sabah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Miguel Noriega",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Javier Dorame",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrián Aldrete",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Gabriel Rey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ángel Supúlveda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Lozano",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauricio Romero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Elías Hernández",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aldo Ramírez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián Arías",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joao Rojas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Pérez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Dorame",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ángel Sepúlveda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joel Huiqui",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

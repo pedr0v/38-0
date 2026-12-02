@@ -1,0 +1,292 @@
+{
+  "id": "copaamerica-2001-mexico",
+  "year": 2001,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2001",
+    "en": "2001 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2001"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2001.",
+    "en": "This team finished second in the 2001 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2001."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "players": [
+    {
+      "name": "Oswaldo Sánchez",
+      "no": "1",
+      "club": "Guadalajara",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto Rodríguez",
+      "no": "2",
+      "club": "Pachuca",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Heriberto Morales",
+      "no": "3",
+      "club": "Monarcas Morelia",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Márquez",
+      "no": "4",
+      "club": "Monaco",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Vidrio",
+      "no": "5",
+      "club": "Pachuca",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerardo Torrado",
+      "no": "6",
+      "club": "Tenerife",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Octavio Valdez",
+      "no": "7",
+      "club": "Pachuca",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto García Aspe",
+      "no": "8",
+      "club": "Puebla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jared Borgetti",
+      "no": "9",
+      "club": "Santos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cesáreo Victorino",
+      "no": "10",
+      "club": "Pachuca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Osorno",
+      "no": "11",
+      "club": "Atlas",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Óscar Pérez",
+      "no": "12",
+      "club": "Cruz Azul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sigifredo Mercado",
+      "no": "13",
+      "club": "León",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio de Nigris",
+      "no": "14",
+      "club": "Monterrey",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Pablo Rodríguez",
+      "no": "15",
+      "club": "Atlas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joaquín Reyes",
+      "no": "16",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ignacio Hierro",
+      "no": "17",
+      "club": "Atlante",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Johan Rodríguez",
+      "no": "18",
+      "club": "Santos",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Zepeda",
+      "no": "19",
+      "club": "Atlas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ramón Morales",
+      "no": "20",
+      "club": "Guadalajara",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Arellano",
+      "no": "21",
+      "club": "Monterrey",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrián Martínez",
+      "no": "22",
+      "club": "Santos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "1964-soviet-union",
+  "year": 1964,
+  "club": "Soviet Union",
+  "shortName": "URS",
+  "title": {
+    "pt": "Vice-campeão da Eurocopa de 1964",
+    "en": "1964 European Championship runners-up",
+    "es": "Subcampeón de la Eurocopa de 1964"
+  },
+  "titleType": "eurorunnerup",
+  "league": "euro",
+  "colors": {
+    "primary": "#CC0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou como vice-campeã da Eurocopa de 1964. O elenco incluía Lev Yashin, que chegou ao torneio com 50 jogos pela seleção.",
+    "en": "This team finished as runners-up at the 1964 European Championship. The squad included Lev Yashin, who entered the tournament with 50 international caps.",
+    "es": "Esta selección terminó como subcampeona de la Eurocopa de 1964. La plantilla incluía a Lev Yashin, que llegó al torneo con 50 partidos internacionales."
+  },
+  "players": [
+    {
+      "name": "Ramaz Urushadze",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lev Yashin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Viktor Anichkin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vladimir Glotov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduard Mudrik",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Albert Shesternyov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Viktor Shustikov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexey Korneyev",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yuri Shikunov",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Valery Voronin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Igor Chislenko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gennadi Gusarov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Valentin Kozmich Ivanov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Galimzyan Khusainov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Oleg Kopayev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduard Malofeyev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Viktor Ponedelnik",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kazbek Tuaev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

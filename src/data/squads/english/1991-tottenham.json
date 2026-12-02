@@ -1,0 +1,279 @@
+{
+  "id": "1991-tottenham",
+  "year": 1991,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "FA Cup 1991",
+    "en": "FA Cup 1991",
+    "es": "FA Cup 1991"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs venceu a FA Cup de 1991 apesar de perder Paul Gascoigne para uma lesão no joelho autoinfligida que encerrou sua temporada logo no início da final, a mesma competição iluminada por sua espetacular cobrança de falta na semifinal contra o Arsenal.",
+    "en": "Spurs won the 1991 FA Cup despite losing Paul Gascoigne to a self-inflicted, season-ending knee injury early in the final, the same competition lit up by his stunning semi-final free-kick against Arsenal.",
+    "es": "El Spurs ganó la FA Cup de 1991 a pesar de perder a Paul Gascoigne por una lesión de rodilla autoinfligida que terminó su temporada al inicio de la final, la misma competición iluminada por su espectacular tiro libre en la semifinal contra el Arsenal."
+  },
+  "players": [
+    {
+      "name": "Erik Thorstvedt",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tall Norwegian keeper and a popular, reliable last line of defence"
+      }
+    },
+    {
+      "name": "Bobby Mimms",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ian Walker",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Justin Edinburgh",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Steady, committed left-back who held down the flank"
+      }
+    },
+    {
+      "name": "Pat Van Den Hauwe",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Hard-as-nails Welsh defender who could play across the back"
+      }
+    },
+    {
+      "name": "Gary Mabbutt",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Brave, dependable captain who lifted the cup at Wembley"
+      }
+    },
+    {
+      "name": "David Howells",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Unsung, disciplined midfielder who did the dirty work superbly"
+      }
+    },
+    {
+      "name": "Steve Sedgley",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile young defender comfortable in central roles"
+      }
+    },
+    {
+      "name": "Vinny Samways",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Neat, tidy midfielder who kept the ball ticking over"
+      }
+    },
+    {
+      "name": "Paul Stewart",
+      "pos": [
+        "VOL",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Converted striker reborn as a powerful midfielder who scored in the final"
+      }
+    },
+    {
+      "name": "Paul Gascoigne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Gazza, a generational genius whose brilliance carried Spurs to the final"
+      }
+    },
+    {
+      "name": "Paul Allen",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless, honest midfielder who covered every blade of grass"
+      }
+    },
+    {
+      "name": "Nayim",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Skilful Moroccan-born Spaniard who deputised in the final after Gascoigne's injury"
+      }
+    },
+    {
+      "name": "Paul Walsh",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lively, tricky forward and a useful attacking option"
+      }
+    },
+    {
+      "name": "Gary Lineker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "England's golden goalscorer, a ruthless finisher and the team's main marksman"
+      }
+    },
+    {
+      "name": "Terry Fenwick",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Experienced defender providing leadership and cover"
+      }
+    },
+    {
+      "name": "Mitchell Thomas",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gudni Bergsson",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Reliable Icelandic defender able to fill in at the back"
+      }
+    },
+    {
+      "name": "John Polston",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Hendry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Scott Houghton",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andy Gray",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

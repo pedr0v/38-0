@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>38-0 · Cloudflare Turnstile</title>
+  <style>
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div id="captcha"></div>
+  <script>
+    // Cloudflare Turnstile bridge for the native app.
+    // The Turnstile site key accepts only the production domains. The native app runs on
+    // capacitor://localhost (iOS) or https://localhost (Android). So the app frames this page, and
+    // this page renders the widget and sends the token to the app with postMessage.
+    // This page sends messages only to an allowlisted parent origin. It never uses "*" as target.
+    // The app side of the protocol is in src/turnstile.ts and src/components/AccountModal.tsx.
+    (function () {
+      'use strict';
+
+      var SOURCE = '38-0-captcha';
+      var SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      var SITEKEY_PATTERN = /^[0-9]x[A-Za-z0-9_-]{20,64}$/;
+      var LOCAL_HTTP_PATTERN = /^http:\/\/localhost(?::([1-9][0-9]{0,4}))?$/;
+
+      // The allowlist: the iOS app, the Android app and a local development server.
+      function allowedParentOrigin(value) {
+        if (value === 'capacitor://localhost' || value === 'https://localhost') return value;
+        var match = LOCAL_HTTP_PATTERN.exec(value || '');
+        if (!match || (match[1] && Number(match[1]) > 65535)) return null;
+        return value;
+      }
+
+      function errorCode(value) {
+        return String(value).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) || 'unknown';
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var parentOrigin = allowedParentOrigin(params.get('parent'));
+      var sitekey = params.get('sitekey') || '';
+      var theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+      var widgetId = null;
+
+      // Do nothing when this page is not in a frame, or when the parent origin is not allowlisted.
+      if (!parentOrigin || window.parent === window) return;
+
+      function post(message) {
+        message.source = SOURCE;
+        try {
+          window.parent.postMessage(message, parentOrigin);
+        } catch (error) {
+          // The app shows a retry notice when no message arrives.
+        }
+      }
+
+      document.querySelector('meta[name="color-scheme"]').setAttribute('content', theme);
+
+      if (!SITEKEY_PATTERN.test(sitekey)) {
+        post({ type: 'error', code: 'bad_sitekey' });
+        return;
+      }
+
+      // The app sends "reset" after each code request, because a token is valid for one request only.
+      window.addEventListener('message', function (event) {
+        if (event.origin !== parentOrigin || event.source !== window.parent) return;
+        var data = event.data;
+        if (!data || typeof data !== 'object' || data.source !== SOURCE || data.type !== 'reset') return;
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+      });
+
+      function render() {
+        if (!window.turnstile) {
+          post({ type: 'error', code: 'script_load_failed' });
+          return;
+        }
+        try {
+          widgetId = window.turnstile.render(document.getElementById('captcha'), {
+            sitekey: sitekey,
+            theme: theme,
+            callback: function (token) { post({ type: 'token', token: token }); },
+            'expired-callback': function () { post({ type: 'expired' }); },
+            'timeout-callback': function () { post({ type: 'expired' }); },
+            'error-callback': function (code) { post({ type: 'error', code: errorCode(code) }); },
+            'unsupported-callback': function () { post({ type: 'error', code: 'unsupported' }); }
+          });
+        } catch (error) {
+          widgetId = null;
+        }
+        if (!widgetId) {
+          widgetId = null;
+          post({ type: 'error', code: 'render_failed' });
+          return;
+        }
+        post({ type: 'ready' });
+      }
+
+      var script = document.createElement('script');
+      script.src = SCRIPT_URL;
+      script.async = true;
+      script.addEventListener('load', render);
+      script.addEventListener('error', function () { post({ type: 'error', code: 'script_load_failed' }); });
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

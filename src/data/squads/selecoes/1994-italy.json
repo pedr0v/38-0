@@ -1,0 +1,279 @@
+{
+  "id": "1994-italy",
+  "year": 1994,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 1994",
+    "en": "1994 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 1994"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0066BF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Itália de Sacchi sobreviveu a vários sustos e foi carregada por Roberto Baggio até a final em Pasadena, onde o Rabo de Cavalo Divino, exausto e contundido, mandou seu pênalti por cima do travessão e entregou ao Brasil o quarto título.",
+    "en": "Sacchi's Italy survived several scares and were carried by Roberto Baggio all the way to the final in Pasadena, where the Divine Ponytail, exhausted and injured, blazed his penalty over the bar and handed Brazil their fourth title.",
+    "es": "La Italia de Sacchi sobrevivió a varios sustos y fue cargada por Roberto Baggio hasta la final en Pasadena, donde la Coleta Divina, exhausto y lesionado, mandó su penalti por encima del travesaño y le entregó a Brasil el cuarto título."
+  },
+  "players": [
+    {
+      "name": "Gianluca Pagliuca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "The first goalkeeper ever sent off at a World Cup, he came back from suspension, kissed the post that saved him in the final and saved Márcio Santos's penalty."
+      }
+    },
+    {
+      "name": "Luca Marchegiani",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Took over in goal during Pagliuca's suspension and kept Italy alive in the tournament."
+      }
+    },
+    {
+      "name": "Luca Bucci",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauro Tassotti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A veteran of Sacchi's Milan, he is remembered for the elbow on Luis Enrique that earned him an 8-match ban."
+      }
+    },
+    {
+      "name": "Roberto Mussi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the Pasadena final at right-back before going off injured in the first half."
+      }
+    },
+    {
+      "name": "Antonio Benarrivo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A Parma full-back who grew into the knockout rounds and was one of Italy's best players in the final."
+      }
+    },
+    {
+      "name": "Franco Baresi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "legado": "Ballon d'Or runner-up in 1989 and a fixture in all-time XIs: he had knee surgery during the World Cup, returned in 25 days and put in a monumental final before missing his penalty."
+      }
+    },
+    {
+      "name": "Paolo Maldini",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Named to the Team of the Tournament and 3rd in the 1994 Ballon d'Or; in the final he shifted into the centre and shut down the Brazilian attack for 120 minutes."
+      }
+    },
+    {
+      "name": "Alessandro Costacurta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Baresi's partner at Milan and for the Azzurri, suspended for the final after a yellow card in the semifinal against Bulgaria."
+      }
+    },
+    {
+      "name": "Luigi Apolloni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in the first half of the final to fill the gap left by Mussi's injury."
+      }
+    },
+    {
+      "name": "Lorenzo Minotti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Demetrio Albertini",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Sacchi's metronome: the deep-lying playmaker of the whole campaign and scorer of one of the converted penalties in the shootout."
+      }
+    },
+    {
+      "name": "Dino Baggio",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The other Baggio: decisive goals against Norway and Spain carried Italy to the final."
+      }
+    },
+    {
+      "name": "Nicola Berti",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A box-to-box midfielder from Inter, a starter through the 120-minute marathon of the final."
+      }
+    },
+    {
+      "name": "Antonio Conte",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A future title-winning manager, back then one of Sacchi's foot soldiers on the flanks of midfield."
+      }
+    },
+    {
+      "name": "Roberto Donadoni",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "A classic wide man of Sacchi's Milan, supplying Baggio from both flanks all the way to the final."
+      }
+    },
+    {
+      "name": "Alberigo Evani",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Came on in extra time in the final and converted his spot kick in the penalty shootout."
+      }
+    },
+    {
+      "name": "Roberto Baggio",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "1993 Ballon d'Or winner and Silver Ball of the World Cup: 5 goals in the knockout rounds carried Italy to Pasadena, where the penalty over the bar became the defining image of his career."
+      }
+    },
+    {
+      "name": "Giuseppe Signori",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A Serie A top scorer whom Sacchi sacrificed out on the left for much of the campaign."
+      }
+    },
+    {
+      "name": "Daniele Massaro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The centre-forward in the Pasadena final and scorer of the goal against Mexico; his penalty was saved by Taffarel in the shootout."
+      }
+    },
+    {
+      "name": "Pierluigi Casiraghi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A powerful centre-forward used in the group stage before Sacchi turned to Massaro."
+      }
+    },
+    {
+      "name": "Gianfranco Zola",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Parma star who played just 12 minutes: he came on against Nigeria and was sent off in one of the most disputed decisions of the World Cup."
+      }
+    }
+  ]
+}

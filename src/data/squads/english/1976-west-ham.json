@@ -1,0 +1,333 @@
+{
+  "id": "1976-west-ham",
+  "year": 1976,
+  "club": "West Ham United",
+  "shortName": "WHU",
+  "title": {
+    "pt": "Vice da Cup Winners' Cup 1976",
+    "en": "Cup Winners' Cup 1976 runners-up",
+    "es": "Subcampeón de la Cup Winners' Cup 1976"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#7A263A",
+    "secondary": "#1BB1E7"
+  },
+  "curiosity": {
+    "pt": "O West Ham chegou à final da European Cup Winners' Cup de 1976 graças à sua conquista da FA Cup, mas perdeu por 4 a 2 para o Anderlecht em Bruxelas.",
+    "en": "West Ham reached the 1976 European Cup Winners' Cup final on the back of their FA Cup win, but lost 4-2 to Anderlecht in Brussels.",
+    "es": "El West Ham llegó a la final de la European Cup Winners' Cup de 1976 gracias a su conquista de la FA Cup, pero perdió por 4 a 2 ante el Anderlecht en Bruselas."
+  },
+  "players": [
+    {
+      "name": "Mervyn Day",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young goalkeeper and former PFA Young Player of the Year"
+      }
+    },
+    {
+      "name": "Bobby Ferguson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced reserve goalkeeper providing cover"
+      }
+    },
+    {
+      "name": "John McDowell",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender, reliable at right-back and in the centre"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy, overlapping England left-back and club stalwart"
+      }
+    },
+    {
+      "name": "Tommy Taylor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed central defender at the heart of the side"
+      }
+    },
+    {
+      "name": "Kevin Lock",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender who came through the academy"
+      }
+    },
+    {
+      "name": "Billy Bonds",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "iconic, wholehearted captain and the spirit of the club"
+      }
+    },
+    {
+      "name": "Mick McGiven",
+      "pos": [
+        "ZAG",
+        "LD",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable squad defender providing cover"
+      }
+    },
+    {
+      "name": "Trevor Brooking",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "graceful England playmaker and the club's most cultured talent"
+      }
+    },
+    {
+      "name": "Graham Paddon",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed midfielder with a fine range of passing"
+      }
+    },
+    {
+      "name": "Pat Holland",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working wide midfielder who scored in the final"
+      }
+    },
+    {
+      "name": "Alan Taylor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cup hero striker who also scored in the European final"
+      }
+    },
+    {
+      "name": "Billy Jennings",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centre-forward leading the line in the European campaign"
+      }
+    },
+    {
+      "name": "Keith Robson",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative, skilful winger who added bite to the attack"
+      }
+    },
+    {
+      "name": "Graham Coster",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder in the squad"
+      }
+    },
+    {
+      "name": "Bobby Gould",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced journeyman striker offering attacking depth"
+      }
+    },
+    {
+      "name": "Alan Curbishley",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young midfielder and a future Premier League manager"
+      }
+    },
+    {
+      "name": "Bill Green",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve centre-half on the books"
+      }
+    },
+    {
+      "name": "Anton Otulakowski",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder coming through the ranks"
+      }
+    },
+    {
+      "name": "Clyde Best",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful forward and a pioneering Black footballer in England"
+      }
+    }
+  ]
+}

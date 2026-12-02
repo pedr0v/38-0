@@ -1,0 +1,365 @@
+{
+  "id": "1963-everton",
+  "year": 1963,
+  "club": "Everton",
+  "shortName": "EVE",
+  "title": {
+    "pt": "First Division 1963",
+    "en": "First Division 1963",
+    "es": "First Division 1963"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#003399",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Everton de Harry Catterick, apelidado de 'Mersey Millionaires', conquistou o título da Liga diante de enormes públicos em Goodison Park.",
+    "en": "Harry Catterick's Everton, dubbed the 'Mersey Millionaires', won the League title in front of huge Goodison Park crowds.",
+    "es": "El Everton de Harry Catterick, apodado los 'Mersey Millionaires', conquistó el título de la Liga ante enormes públicos en Goodison Park."
+  },
+  "players": [
+    {
+      "name": "Gordon West",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding England goalkeeper and a Goodison favourite for over a decade"
+      }
+    },
+    {
+      "name": "Albert Dunlop",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper who shared duties early in the title-winning season"
+      }
+    },
+    {
+      "name": "Alex Parker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Scotland right-back of the championship side"
+      }
+    },
+    {
+      "name": "Mick Meagan",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Irish defender who covered the back line"
+      }
+    },
+    {
+      "name": "Brian Labone",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-half and one-club captain, the 'Last of the Great Corinthians'"
+      }
+    },
+    {
+      "name": "Tony Kay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dynamic wing-half whose promising England career was ended by a betting scandal"
+      }
+    },
+    {
+      "name": "Jimmy Gabriel",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic Scotland wing-half and driving force in midfield"
+      }
+    },
+    {
+      "name": "Dennis Stevens",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working inside-forward whose engine knitted the team together"
+      }
+    },
+    {
+      "name": "Alex Young",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'Golden Vision', a graceful Scotland forward adored by the Goodison faithful"
+      }
+    },
+    {
+      "name": "Roy Vernon",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Welsh captain and clinical inside-forward, top scorer of the title-winning team"
+      }
+    },
+    {
+      "name": "Johnny Morrissey",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough, tricky left winger signed from Liverpool"
+      }
+    },
+    {
+      "name": "Alex Scott",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland right winger whose pace and crossing supplied the goals"
+      }
+    },
+    {
+      "name": "Derek Temple",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "local forward who later scored the winner in the 1966 FA Cup final"
+      }
+    },
+    {
+      "name": "George Thomson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish left-back who shared the role during the championship season"
+      }
+    },
+    {
+      "name": "Brian Harris",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile half-back and dependable squad member"
+      }
+    },
+    {
+      "name": "Roy Parnell",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at full-back"
+      }
+    },
+    {
+      "name": "Colin Harvey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage midfielder breaking through who became an Everton great of the 'Holy Trinity'"
+      }
+    },
+    {
+      "name": "Jimmy Fell",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger on the fringes of the championship squad"
+      }
+    },
+    {
+      "name": "Frank Wignall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve centre-forward who later earned England caps elsewhere"
+      }
+    },
+    {
+      "name": "Billy Bingham",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "experienced Northern Ireland winger and later a celebrated international manager"
+      }
+    },
+    {
+      "name": "Sandy Brown",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "adaptable Scottish full-back in the squad providing defensive cover"
+      }
+    },
+    {
+      "name": "Tony Bentley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward on the fringe of the first team"
+      }
+    }
+  ]
+}

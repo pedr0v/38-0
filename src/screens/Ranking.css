@@ -1,0 +1,551 @@
+/* Ranking, Direção 1A: the title with the season line, two large mode tabs, the board chips
+   with the filters, then the board and a side column (your place, the Passport, the leagues and
+   the play button). A phone gets one column and a fixed bar with your place.
+   index.css still holds the older `.ranking-*` rules. The `main.ranking-screen` prefix keeps the
+   rules below above them. */
+
+main.ranking-screen {
+  --ranking-shadow: var(--ink);
+  max-width: none;
+  margin: 0 auto;
+  padding: 4px 0 48px;
+}
+:root[data-theme='dark'] main.ranking-screen { --ranking-shadow: rgba(0, 0, 0, 0.72); }
+
+/* ───────────── title and mode tabs ───────────── */
+main.ranking-screen .ranking-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  border-bottom: 0;
+  margin: 0;
+  padding: 14px 0 18px;
+}
+main.ranking-screen .ranking-title {
+  margin: 0;
+  font-size: clamp(52px, 8vw, 84px);
+  line-height: 0.9;
+}
+.ranking-head-line {
+  margin: 0 0 4px;
+  font: 700 14px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ranking-head-line strong { font-weight: 700; }
+
+main.ranking-screen .ranking-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  border: 3px solid var(--ink);
+  background: transparent;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+main.ranking-screen .ranking-mode-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-right: 3px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 16px 22px;
+  text-align: left;
+  cursor: pointer;
+}
+main.ranking-screen .ranking-mode-pill:last-child { border-right: 0; }
+main.ranking-screen .ranking-mode-pill.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+main.ranking-screen .ranking-mode-pill:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: -6px;
+}
+.ranking-mode-kicker {
+  font: 700 12px/1.1 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ranking-mode-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 36px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* ───────────── board chips and filters ───────────── */
+.ranking-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 24px;
+  padding: 14px 0 18px;
+}
+main.ranking-screen .ranking-board-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+main.ranking-screen .ranking-board-pill {
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: none;
+  padding: 8px 16px;
+  font: 700 16px/1.2 'Archivo Narrow', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+main.ranking-screen .ranking-board-pill.active {
+  background: var(--yellow);
+  color: var(--ink);
+}
+:root[data-theme='dark'] main.ranking-screen .ranking-board-pill.active { color: var(--paper); }
+main.ranking-screen .ranking-board-pill:focus-visible,
+main.ranking-screen .ranking-period-pill:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.ranking-subbar-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+/* Atual | Encerrada and the period: one segmented control each, like the design. */
+main.ranking-screen .ranking-segmented {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  border: 2px solid var(--ink);
+  margin: 0;
+}
+main.ranking-screen .ranking-segmented .ranking-period-pill {
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  padding: 8px 14px;
+  font: 700 15px/1.2 'Archivo Narrow', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+main.ranking-screen .ranking-segmented .ranking-period-pill.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+main.ranking-screen .ranking-filters {
+  gap: 8px 14px;
+  margin: 0;
+}
+main.ranking-screen .ranking-competition-field {
+  margin: 0;
+  font-size: 12px;
+}
+main.ranking-screen .ranking-competition-field select {
+  min-height: 40px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  padding: 6px 10px;
+  font: 700 15px/1.2 'Archivo Narrow', sans-serif;
+  text-transform: none;
+}
+
+/* ───────────── board and side column ───────────── */
+.ranking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 28px;
+}
+.ranking-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.ranking-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+main.ranking-screen .ranking-board {
+  outline: 0;
+  min-width: 0;
+}
+main.ranking-screen .ranking-board-head {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  border-bottom: 0;
+  margin-bottom: 14px;
+  padding-bottom: 0;
+}
+main.ranking-screen .ranking-board-head strong {
+  color: var(--ink-soft);
+  font: 700 12px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+main.ranking-screen .ranking-board .daily-ranking-help { margin: 0 0 0 auto; }
+main.ranking-screen .paper-panel.multiplayer-daily-ranking-summary {
+  margin: 0;
+  border-width: 3px;
+  box-shadow: none;
+}
+main.ranking-screen .ranking-season-archive-note { margin: 0; }
+main.ranking-screen .ranking-signin {
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+/* The pager: "← anterior · página 1 · 20 por página · próxima →". */
+main.ranking-screen .ranking-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+main.ranking-screen .ranking-pager .daily-ranking-action {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  box-shadow: none;
+  padding: 0 4px;
+  font: 700 16px/1.2 'Archivo Narrow', sans-serif;
+  text-transform: none;
+}
+:root[data-theme='dark'] main.ranking-screen .ranking-pager .daily-ranking-action { color: var(--green-dark); }
+main.ranking-screen .ranking-pager .daily-ranking-action:disabled {
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+main.ranking-screen .ranking-pager .daily-ranking-page {
+  color: var(--ink);
+  font: 700 14px/1.2 'Courier Prime', monospace;
+  text-align: center;
+  text-transform: none;
+}
+
+/* ───────────── side cards ───────────── */
+.ranking-side-card {
+  width: 100%;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+button.ranking-side-card {
+  cursor: pointer;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+button.ranking-side-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ranking-shadow); }
+button.ranking-side-card:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.ranking-own-card {
+  --own-card-ink: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--green-dark);
+  color: var(--own-card-ink);
+  box-shadow: 6px 6px 0 var(--ranking-shadow);
+  padding: 20px;
+}
+:root[data-theme='dark'] .ranking-own-card {
+  --own-card-ink: var(--ink);
+  background: color-mix(in srgb, var(--green) 42%, var(--paper));
+}
+.ranking-own-card p { margin: 0; }
+.ranking-own-card-kicker {
+  color: var(--yellow);
+  font: 700 12px/1 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ranking-own-card-place {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.ranking-own-card-rank { font: 400 64px/1 'Anton', sans-serif; }
+.ranking-own-card-score { font: 400 28px/1 'Anton', sans-serif; }
+.ranking-own-card-hint { font-size: 14px; line-height: 1.35; }
+.ranking-own-card .link-btn.ranking-own-card-signin {
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--yellow);
+  font-weight: 700;
+  text-align: left;
+}
+.ranking-own-card-series {
+  border-top: 1px solid color-mix(in srgb, var(--own-card-ink) 30%, transparent);
+  padding-top: 10px;
+}
+
+.ranking-passport-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+.ranking-passport-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ranking-passport-card-title {
+  font: 400 24px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.ranking-passport-card-count {
+  color: var(--red);
+  font: 400 20px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ranking-passport-card-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+.ranking-passport-card-bars > span {
+  height: 22px;
+  border: 2px solid var(--ink);
+}
+.ranking-passport-card-bars > span.is-full { background: var(--red); }
+.ranking-passport-card-bars > span.is-partial {
+  background: repeating-linear-gradient(45deg, var(--red) 0 3px, transparent 3px 6px);
+}
+.ranking-passport-card-note {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.3;
+}
+/* A season of the miles: one bar toward the next level in place of the bars of the stamps. */
+.ranking-passport-card-progress {
+  display: block;
+  height: 22px;
+  border: 2px solid var(--ink);
+}
+.ranking-passport-card-progress > span {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  background: var(--red);
+}
+.ranking-passport-card-next { margin-top: -6px; }
+.ranking-passport-card-seal {
+  align-self: flex-start;
+  border: 2px solid #221c13;
+  background: var(--yellow);
+  color: #221c13;
+  padding: 3px 7px;
+  font: 400 14px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.ranking-passport-card-cta {
+  color: var(--green);
+  font: 400 17px/1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+:root[data-theme='dark'] .ranking-passport-card-cta { color: var(--green-dark); }
+
+.ranking-leagues-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 16px 18px;
+}
+.ranking-leagues-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ranking-leagues-card-title {
+  font: 400 20px/1.1 'Anton', sans-serif;
+  text-transform: uppercase;
+}
+.ranking-leagues-card-line {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ranking-leagues-card-arrow { font: 400 20px/1 'Anton', sans-serif; }
+
+main.ranking-screen .ranking-cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+main.ranking-screen .ranking-play {
+  min-height: 58px;
+  box-shadow: 4px 4px 0 var(--ranking-shadow);
+  font-size: 22px;
+}
+main.ranking-screen .ranking-medals {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+/* ───────────── phone bar ───────────── */
+.ranking-mobile-bar { display: none; }
+
+@media (max-width: 960px) {
+  .ranking-layout { grid-template-columns: minmax(0, 1fr); }
+  .ranking-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .ranking-side > .ranking-cta-row { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  main.ranking-screen { padding-top: 0; }
+  main.ranking-screen .ranking-head { padding: 6px 0 12px; }
+  main.ranking-screen .ranking-title { font-size: 44px; }
+  .ranking-head-line { font-size: 11px; }
+  main.ranking-screen .ranking-mode-pill {
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 8px 6px;
+  }
+  .ranking-mode-kicker { display: none; }
+  .ranking-mode-name { font-size: 18px; }
+  .ranking-subbar {
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 0 12px;
+  }
+  /* The chips scroll sideways, like the design. The filters take their own line. */
+  main.ranking-screen .ranking-board-tabs {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  main.ranking-screen .ranking-board-pill {
+    flex: none;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .ranking-subbar-tools { width: 100%; }
+  main.ranking-screen .ranking-segmented .ranking-period-pill {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  main.ranking-screen .ranking-period-switch { width: 100%; }
+  .ranking-main { gap: 14px; }
+  .ranking-side {
+    display: flex;
+    gap: 14px;
+  }
+  .ranking-own-card { box-shadow: none; }
+  .ranking-own-card-rank { font-size: 48px; }
+  main.ranking-screen .ranking-cta-row .ranking-play { display: none; }
+  main.ranking-screen .ranking-pager .daily-ranking-action { font-size: 14px; }
+  main.ranking-screen .ranking-pager .ranking-pager-size { display: none; }
+
+  /* The bar stays at the bottom of the screen. The app keeps free space under the page for a
+     fixed bar, so the footer stays readable. */
+  .ranking-mobile-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 3px solid var(--ink);
+    background: var(--green-dark);
+    color: var(--paper);
+    padding: 10px max(16px, var(--safe-right)) max(12px, calc(var(--safe-bottom) + 8px)) max(16px, var(--safe-left));
+  }
+  :root[data-theme='dark'] .ranking-mobile-bar {
+    background: color-mix(in srgb, var(--green) 42%, var(--paper));
+    color: var(--ink);
+  }
+  .ranking-mobile-bar-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+  }
+  .ranking-mobile-bar-copy > span {
+    color: var(--yellow);
+    font: 700 10px/1.2 'Courier Prime', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ranking-mobile-bar-copy > strong {
+    overflow: hidden;
+    font: 400 26px/1 'Anton', sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ranking-mobile-bar-play {
+    flex: none;
+    height: 48px;
+    border: 2px solid var(--ink);
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0 16px;
+    font: 400 16px/1 'Anton', sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  :root[data-theme='dark'] .ranking-mobile-bar-play { color: var(--paper); }
+}
+
+.weekend-ranking-board .is-member:not(.is-patron) .ranking-name-text {
+  background: linear-gradient(100deg, #0d8ba3, #19c970 35%, #f0b313 65%, #c93127);
+  background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.weekend-ranking-board .is-patron .ranking-name-text { color: #ef48cc; }

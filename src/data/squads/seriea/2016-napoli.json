@@ -1,0 +1,244 @@
+{
+  "id": "2016-napoli",
+  "year": 2016,
+  "club": "Napoli",
+  "shortName": "NAP",
+  "title": {
+    "pt": "Vice da Serie A 2016",
+    "en": "Serie A 2016 runners-up",
+    "es": "Subcampeón de la Serie A 2016"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#12a0d7",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Em 14 de maio de 2016, Gonzalo Higuaín chegou a 36 gols e superou os 35 de Gunnar Nordahl em 1949–50, recorde de uma Serie A com 20 clubes. O Napoli de Maurizio Sarri, que substituiu Rafael Benítez, liderou boa parte do meio da temporada e terminou em segundo com 82 pontos, nove atrás da Juventus. Na Liga Europa, venceu os seis jogos do grupo com 22 gols, mas caiu para o Villarreal nos 16 avos.",
+    "en": "On 14 May 2016 Gonzalo Higuaín reached 36 goals, beating Gunnar Nordahl's 35 from 1949–50 as the record for a 20-team Serie A season. Maurizio Sarri, who had replaced Rafael Benítez, led Napoli at the top for much of mid-season, and they finished second on 82 points, nine behind Juventus. In the Europa League they won all six group games with 22 goals, then lost to Villarreal in the round of 32.",
+    "es": "El 14 de mayo de 2016, Gonzalo Higuaín llegó a 36 goles y superó los 35 de Gunnar Nordahl en 1949–50, récord de una Serie A con 20 clubes. El Napoli de Maurizio Sarri, que había reemplazado a Rafael Benítez, lideró buena parte de la mitad de la temporada y terminó segundo con 82 puntos, nueve menos que la Juventus. En la Europa League ganó los seis partidos de su grupo con 22 goles, pero cayó ante el Villarreal en dieciseisavos."
+  },
+  "players": [
+    {
+      "name": "Elseid Hysaj",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ivan Strinić",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mirko Valdifiori",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "José Callejón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Higuaín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Maggio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dries Mertens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marek Hamšík",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vasco Regini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David López",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vlad Chiricheș",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manolo Gabbiadini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lorenzo Insigne",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kalidou Koulibaly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Faouzi Ghoulam",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Albiol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Omar El Kaddouri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nathaniel Chalobah",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

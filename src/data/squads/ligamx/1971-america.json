@@ -1,0 +1,265 @@
+{
+  "id": "1971-america",
+  "year": 1971,
+  "club": "América",
+  "shortName": "AME",
+  "title": {
+    "pt": "Campeonato Mexicano 1971",
+    "en": "Mexican Primera División 1971",
+    "es": "Campeonato Mexicano 1971"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#ffe600",
+    "secondary": "#002d62"
+  },
+  "curiosity": {
+    "pt": "A temporada 1970–71 foi a primeira do México decidida em uma final: o campeonato foi dividido em dois grupos de nove, e os líderes disputaram o título. O América de José Antonio Roca foi o líder geral, com 44 pontos, e enfrentou o Toluca. Depois do 0 a 0 em Toluca, em 25 de julho de 1971, Carlos Reinoso e Horacio López Salgado marcaram no 2 a 0 do Estádio Azteca, em 1º de agosto. Enrique Borja foi o artilheiro do campeonato, com 20 gols.",
+    "en": "The 1970–71 season was the first in Mexico to be decided by a final: the league was split into two groups of nine and the group winners played for the title. José Antonio Roca's América had the best record with 44 points and met Toluca. After a 0-0 draw in Toluca on 25 July 1971, Carlos Reinoso and Horacio López Salgado scored in the 2-0 win at the Estadio Azteca on 1 August. Enrique Borja was the league's top scorer with 20 goals.",
+    "es": "La temporada 1970–71 fue la primera de México definida en una final: el campeonato se dividió en dos grupos de nueve y los líderes disputaron el título. El América de José Antonio Roca fue líder general con 44 puntos y enfrentó a Toluca. Tras el 0 a 0 en Toluca el 25 de julio de 1971, Carlos Reinoso y Horacio López Salgado anotaron en el 2 a 0 del Estadio Azteca el 1 de agosto. Enrique Borja fue el campeón de goleo, con 20 goles."
+  },
+  "players": [
+    {
+      "name": "Amado Palacios",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Prudencio Cortés",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "René Trujillo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Santillán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Zamora",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Hernández",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Miguel Barberena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Haneine",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mario Pérez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Cuenca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Roberto Hodge",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Reinoso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Toninho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubén Cárdenas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eduardo Del Mázo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Monito Rodríguez",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Ceballos Aldape",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Borja",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Horacio López Salgado",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Manuel Borbolla",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Luis Rosete",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Julián",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Francisco Macedo",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

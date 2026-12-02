@@ -1,0 +1,346 @@
+{
+  "id": "1974-tottenham",
+  "year": 1974,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "Final da UEFA Cup 1974",
+    "en": "UEFA Cup final 1974",
+    "es": "Final de la UEFA Cup 1974"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs chegou a uma segunda final da UEFA Cup em três anos em 1974, mas perdeu para o Feyenoord, em uma noite marcada por torcedores do Tottenham provocando tumultos em Roterdã.",
+    "en": "Spurs reached a second UEFA Cup final in three years in 1974 but lost to Feyenoord, the night marred by Tottenham fans rioting in Rotterdam.",
+    "es": "El Spurs llegó a una segunda final de la UEFA Cup en tres años en 1974, pero perdió ante el Feyenoord, en una noche marcada por aficionados del Tottenham provocando disturbios en Róterdam."
+  },
+  "players": [
+    {
+      "name": "Pat Jennings",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "majestic Northern Ireland goalkeeper and one of the finest in the world"
+      }
+    },
+    {
+      "name": "Barry Daines",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young goalkeeper understudying Jennings"
+      }
+    },
+    {
+      "name": "Ray Evans",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic right-back who held down the position"
+      }
+    },
+    {
+      "name": "Cyril Knowles",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured England left-back immortalised in the 'Nice One Cyril' chant"
+      }
+    },
+    {
+      "name": "Mike England",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Welsh centre-half, dominant in the air at both ends"
+      }
+    },
+    {
+      "name": "Phil Beal",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy, intelligent defender and steady presence at the back"
+      }
+    },
+    {
+      "name": "Terry Naylor",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Joe Kinnear",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Irish full-back and dressing-room presence"
+      }
+    },
+    {
+      "name": "Steve Perryman",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless midfielder who became Spurs' record appearance holder"
+      }
+    },
+    {
+      "name": "Martin Peters",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World Cup winner and captain, the 'ghost' midfielder of rare class"
+      }
+    },
+    {
+      "name": "John Pratt",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic box-to-box midfielder offering tireless running"
+      }
+    },
+    {
+      "name": "Ralph Coates",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "bustling, energetic attacker with a low-slung running style"
+      }
+    },
+    {
+      "name": "Martin Chivers",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "powerful England striker and the side's main goal threat"
+      }
+    },
+    {
+      "name": "Chris McGrath",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tricky Northern Ireland winger adding pace out wide"
+      }
+    },
+    {
+      "name": "Jimmy Neighbour",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick winger stretching defences on the flank"
+      }
+    },
+    {
+      "name": "Alan Gilzean",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'The King', a veteran Scottish forward of sublime touch in his final season"
+      }
+    },
+    {
+      "name": "John Duncan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish striker signed to bolster the attack"
+      }
+    },
+    {
+      "name": "Phil Holder",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder providing depth in central areas"
+      }
+    },
+    {
+      "name": "Keith Osgood",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Chris Jones",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward coming through the ranks"
+      }
+    },
+    {
+      "name": "Tony Want",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young left-back covering for Knowles"
+      }
+    }
+  ]
+}

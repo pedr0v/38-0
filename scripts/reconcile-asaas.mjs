@@ -1,0 +1,227 @@
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+
+// Keep the maintenance key in process memory. Never print provider credentials.
+const projectRef = process.env.SUPABASE_PROJECT_REF
+if (!projectRef || !/^[a-z]{20}$/.test(projectRef)) throw new Error('Set SUPABASE_PROJECT_REF explicitly.')
+const apply = process.argv.includes('--apply')
+const response = spawnSync('supabase', ['projects', 'api-keys', '--project-ref', projectRef, '-o', 'json'], { encoding: 'utf8' })
+if (response.status !== 0) throw new Error('Supabase could not load the maintenance credential.')
+const keys = JSON.parse(response.stdout)
+const key = keys.find((entry) => entry.name === 'service_role')?.api_key
+if (!key) throw new Error('The project has no service-role credential.')
+
+// --verify-double-charge <account>: one account that may have paid twice for the same period. It
+// prints every payment of the account as the provider holds it, who paid each one and which paid
+// payments cover the same period. The account is named as in the cards: the first 8 characters of
+// the md5 of its id. Payments, subscriptions and customers print as the first 6 of the md5 of
+// theirs. The payer's document, name and card come from the function as keyed digests that only
+// compare inside one answer; no document, name, card number or e-mail is ever printed.
+//
+// --refund <payment> and --remove-subscription <subscription> (each may repeat, named as printed)
+// act on that account, and only on what DOUBLE_CHARGE_CASES lists. Without --apply the function
+// says what it would do and changes nothing. With --apply it refunds the whole payment, or removes
+// the subscription, reads the provider again and writes a billing_attempts row (MANUAL_REFUND,
+// MANUAL_SUB_REMOVED). The function refuses a refund unless the same CPF/CNPJ paid another payment
+// of the same account that covers the whole period, and never refunds both halves of a pair. When
+// only the proof that the money is the same payer's is missing (another card, a Pix from another
+// CPF, a card or bank account the provider does not tell), or billing does not know the plan of
+// one of the two payments, the verdict is `needs-decision` and nothing is refunded: a person decides.
+//
+// The closed list of what this script may ask to refund or remove (card t_a0c68b1e, 19/11/2026).
+// A new case is a new line here, reviewed like any other change.
+const DOUBLE_CHARGE_CASES = {
+  '3ade1cec': { remove: ['3e6333'], refund: ['4b376c', '528c49', '56f808'] },
+  'f696c904': { remove: ['d8488b'], refund: ['d125cf', '419bc7'] },
+  'bc7f3c37': { remove: ['fcb95b'], refund: ['631b30'] },
+  '423c9c3b': { remove: ['50ce88'], refund: ['748192'] },
+  '49fc8083': { remove: ['b6c142'], refund: ['c6cecb'] },
+}
+if (process.argv.includes('--verify-double-charge')) {
+  const md5 = (value, length) => value ? createHash('md5').update(String(value)).digest('hex').slice(0, length) : null
+  const valuesOf = (flag) => process.argv.flatMap((arg, index) => arg === flag ? [process.argv[index + 1]] : [])
+  const account = valuesOf('--verify-double-charge')[0]
+  if (!account || !/^[0-9a-f]{8}$/.test(account)) throw new Error('Name the account by the first 8 characters of the md5 of its id.')
+  const wanted = { refund: valuesOf('--refund'), remove: valuesOf('--remove-subscription') }
+  for (const [kind, refs] of Object.entries(wanted)) {
+    for (const ref of refs) {
+      if (!ref || !/^[0-9a-f]{6}$/.test(ref)) throw new Error(`Name what to ${kind} by the 6 characters the read printed.`)
+      if (!DOUBLE_CHARGE_CASES[account]?.[kind].includes(ref)) throw new Error(`${ref} is not in the closed list of account ${account}: nothing was asked.`)
+    }
+  }
+  // The account id is found among the accounts that ever paid, and stays in memory.
+  const headers = { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' }
+  const users = new Set()
+  for (let offset = 0; ; offset += 1000) {
+    const page = await fetch(`https://${projectRef}.supabase.co/rest/v1/billing_payments?select=user_id&order=user_id,payment_key&limit=1000&offset=${offset}`, {
+      headers, signal: AbortSignal.timeout(60_000),
+    })
+    const rows = await page.json()
+    if (!page.ok || !Array.isArray(rows)) throw new Error(`Could not list the accounts that paid (HTTP ${page.status}).`)
+    for (const row of rows) users.add(row.user_id)
+    if (rows.length < 1000) break
+  }
+  const matches = [...users].filter((id) => md5(id, 8) === account)
+  if (matches.length !== 1) throw new Error(`${matches.length} accounts with a payment match ${account}.`)
+  // `act` is false for the read that comes first: it carries nothing to act on, and no apply.
+  const ask = async (request, act) => {
+    const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+      method: 'POST', headers, body: JSON.stringify({ doubleCharge: { userId: matches[0], ...request }, apply: act && apply }), signal: AbortSignal.timeout(120_000),
+    })
+    const body = await result.json()
+    // A failure may name the account: only its kind is printed.
+    if (!result.ok || !Array.isArray(body.payments)) throw new Error(`Double charge read failed (HTTP ${result.status}): ${String(body.error ?? 'unknown').split(':').slice(0, 2).join(':').slice(0, 80)}`)
+    return body
+  }
+  let body = await ask({}, false)
+  if (wanted.refund.length || wanted.remove.length) {
+    // What was named by its short form is found in the read of this very account, one match each.
+    const idOf = (ref, ids, what) => {
+      const found = [...new Set(ids)].filter((id) => md5(id, 6) === ref)
+      if (found.length !== 1) throw new Error(`${found.length} ${what} of account ${account} match ${ref}: nothing was asked.`)
+      return found[0]
+    }
+    body = await ask({
+      refund: wanted.refund.map((ref) => idOf(ref, body.payments.map((payment) => payment.paymentId), 'payments')),
+      removeSubscription: wanted.remove.map((ref) => idOf(ref, body.subscriptions.map((subscription) => subscription.subscriptionId), 'subscriptions')),
+    }, true)
+  }
+  for (const payment of body.payments) {
+    console.log(JSON.stringify({
+      account, payment: md5(payment.paymentId, 6), provider: payment.provider, subscription: md5(payment.subscriptionId, 6),
+      customer: md5(payment.customerId, 6), plan: payment.plan, method: payment.method, amount: payment.amount, paidAt: payment.paidAt,
+      status: payment.providerStatus, paid: payment.paid, refunded: payment.refunded, gift: payment.gift, lifetime: payment.lifetime,
+      readError: payment.readError, payer: payment.payer,
+      overlaps: payment.overlaps.map((other) => ({ ...other, paymentId: undefined, payment: md5(other.paymentId, 6) })),
+      coveredBy: md5(payment.coveredBy, 6) ?? undefined,
+      manualRefund: payment.manualRefund ? { status: payment.manualRefund.status, coveredBy: md5(payment.manualRefund.coveredBy, 6) } : undefined,
+      verdict: payment.verdict, refundable: payment.refundable, blockers: payment.blockers,
+    }))
+  }
+  for (const subscription of body.subscriptions) {
+    console.log(JSON.stringify({
+      account, subscription: md5(subscription.subscriptionId, 6), provider: subscription.provider, plan: subscription.plan,
+      isProfile: subscription.isProfile, state: subscription.state, removable: subscription.removable, blockers: subscription.blockers,
+    }))
+  }
+  for (const action of body.actions) {
+    console.log(JSON.stringify({
+      account, action: action.kind, target: md5(action.id, 6), result: action.result, blockers: action.blockers, error: action.error,
+      amount: action.amount, coveredBy: md5(action.coveredBy, 6) ?? undefined, after: action.after,
+    }))
+  }
+  console.log(JSON.stringify({
+    account, apply, payments: body.payments.length,
+    refundable: body.payments.filter((payment) => payment.refundable).map((payment) => md5(payment.paymentId, 6)),
+    // Same CPF/CNPJ, but the card or the bank account the money came from is not proven the same,
+    // or the plan of one of the two payments is not known: the function refunds none of these. A
+    // person decides, outside this script.
+    needsDecision: body.payments.filter((payment) => payment.verdict === 'needs-decision').map((payment) => md5(payment.paymentId, 6)),
+    removable: body.subscriptions.filter((subscription) => subscription.removable).map((subscription) => md5(subscription.subscriptionId, 6)),
+    idsInAnotherAccount: body.idsInAnotherAccount, access: body.access,
+  }))
+  // An action that did not end as asked fails the run, so nobody reads a half-done list as done.
+  const settled = apply ? ['done', 'already'] : ['would-run', 'already']
+  process.exit(body.actions.some((action) => !settled.includes(action.result)) || body.access.unchanged !== true ? 1 : 0)
+}
+// --rail-steps: the promo card subscriptions still on their first-cycle price because the move to
+// the renewal price failed after the grant, or because Asaas refuses it on the subscription and
+// each invoice is moved by itself (`state: waiting`). Without --apply it only reads what Asaas
+// holds for each one; with --apply it runs the step again and reads Asaas once more. It never
+// grants. Accounts print as a short hash, so the output can go into a PR or a card.
+// One call has 100 s on the server for everything it asks of Asaas and Woovi. With --apply, `left`
+// counts the listed steps it did not get to: nothing was changed for them, so run it again.
+if (process.argv.includes('--rail-steps')) {
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ railSteps: true, apply }), signal: AbortSignal.timeout(120_000),
+  })
+  const body = await result.json()
+  if (!result.ok || !Array.isArray(body.steps)) throw new Error(`Rail steps failed: ${JSON.stringify(body)}`)
+  const short = (value) => value ? createHash('sha256').update(String(value)).digest('hex').slice(0, 8) : null
+  for (const step of body.steps) {
+    console.log(JSON.stringify({
+      account: short(step.userId), subscription: short(step.subscriptionId), plan: step.plan, renewalPlan: step.renewalPlan,
+      state: step.state, nextLookAt: step.nextLookAt,
+      failure: step.error, failedAt: step.failedAt, lastAttemptAt: step.lastAttemptAt,
+      before: step.before, result: step.result, after: step.after,
+    }))
+  }
+  const results = body.steps.map((step) => step.result)
+  console.log(JSON.stringify({
+    apply, pending: body.steps.length,
+    // Asaas refuses the price on the subscription: its invoices are moved as Asaas generates them.
+    waitingForInvoice: body.steps.filter((step) => step.state === 'waiting' || step.result === 'waiting').length,
+    moved: results.filter((value) => value === 'done' || value === 'already').length,
+    // The subscription no longer charges (paused, expired or removed): the step is closed for good.
+    closed: results.filter((value) => value === 'closed').length,
+    stillFailing: results.filter((value) => value === 'failed' || value === 'unresolved').length,
+    left: body.stepsLeft,
+  }))
+  // The card subscriptions and Pix mandates a paid plan was to stop (a lifetime purchase, an annual
+  // plan) or a new recurring plan took the place of (`step` CARD_REPLACED, MANDATE_REPLACED), and the
+  // provider refused, so the account may be paying twice. `pending` ones are run again by the
+  // scheduled worker; `gave-up` ones failed every retry and only --apply runs them again.
+  // `before` and `after` are what Asaas or Woovi holds for the rail.
+  if (!Array.isArray(body.replacements)) {
+    console.log(JSON.stringify({ railReplacements: null, note: 'The deployed asaas-admin-reconcile does not report them yet.' }))
+    process.exit(0)
+  }
+  for (const entry of body.replacements) {
+    console.log(JSON.stringify({
+      account: short(entry.userId), rail: entry.rail, step: entry.step, plan: entry.plan, subscription: short(entry.subscriptionId),
+      state: entry.state, retries: entry.retries, failure: entry.error, failedAt: entry.failedAt,
+      lastAttemptAt: entry.lastAttemptAt, nextAttemptAt: entry.nextAttemptAt,
+      before: entry.before, result: entry.result, after: entry.after,
+    }))
+  }
+  const outcomes = body.replacements.map((entry) => entry.result)
+  console.log(JSON.stringify({
+    apply, railReplacements: body.replacements.length,
+    gaveUp: body.replacements.filter((entry) => entry.state === 'gave-up').length,
+    stopped: outcomes.filter((value) => value === 'done' || value === 'already').length,
+    // The rail bills Patrono and the paid plan covers the membership only, or it had already ended.
+    closed: outcomes.filter((value) => value === 'skipped' || value === 'closed').length,
+    stillFailing: outcomes.filter((value) => value === 'failed').length,
+    left: body.replacementsLeft,
+  }))
+  const left = (body.stepsLeft ?? 0) + (body.replacementsLeft ?? 0)
+  if (left) console.log(JSON.stringify({ left, note: 'The time of the call ended before these steps ran. Nothing was changed for them: run the command again.' }))
+  process.exit(0)
+}
+const users = new Map()
+let offset = 0
+let receipts = 0
+let missing = 0
+let imported = 0
+let legacyAliases = 0
+let subscriptions = 0
+let amount = 0
+do {
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ offset, apply }), signal: AbortSignal.timeout(120_000),
+  })
+  const body = await result.json()
+  if (!result.ok) throw new Error(`Reconciliation failed at offset ${offset}: ${JSON.stringify(body)}`)
+  for (const row of body.results) {
+    const first = users.get(row.userId)
+    users.set(row.userId, { before: first?.before ?? row.before, after: row.after, latestPayment: [first?.latestPayment, ...row.receipts.map((p) => p.paymentAt)].filter(Boolean).sort().at(-1) })
+    subscriptions++
+    for (const payment of row.receipts) {
+      receipts++
+      if (!payment.existing && !payment.legacyInitial) { missing++; amount += payment.amount ?? 0 }
+      if (payment.legacyInitial) legacyAliases++
+      if (payment.applied) imported++
+    }
+  }
+  console.log(JSON.stringify({ apply, subscriptions, totalSubscriptions: body.totalSubscriptions, receipts, missing, legacyAliases, imported }))
+  offset = body.nextOffset
+} while (offset !== null)
+const active = (p) => p?.paid && (p.paid_until === null || Date.parse(p.paid_until) > Date.now())
+console.log(JSON.stringify({ apply, subscriptions, users: users.size, receipts, missing, legacyAliases, imported, missingAmountBRL: amount,
+  activeBefore: [...users.values()].filter((u) => active(u.before)).length,
+  activeAfter: [...users.values()].filter((u) => active(u.after)).length,
+  restored: [...users.values()].filter((u) => !active(u.before) && active(u.after)).length,
+  expiredWithRecentPayment: [...users.values()].filter((u) => !active(u.after) && Date.parse(u.latestPayment) + 33 * 86400000 > Date.now()).length,
+}))

@@ -1,0 +1,243 @@
+{
+  "id": "2016-burton",
+  "year": 2016,
+  "club": "Burton Albion",
+  "shortName": "BUR",
+  "title": {
+    "pt": "League One 2016 (vice)",
+    "en": "League One 2016 (runners-up)",
+    "es": "League One 2016 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FCD200",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O pequeno Burton Albion terminou como vice-campeão atrás do Wigan em 2015-16, chegando à Championship pela primeira vez na história do clube.",
+    "en": "Tiny Burton Albion finished runners-up to Wigan in 2015-16, reaching the Championship for the first time in the club's history.",
+    "es": "El pequeño Burton Albion terminó como subcampeón por detrás del Wigan en 2015-16, llegando a la Championship por primera vez en la historia del club."
+  },
+  "players": [
+    {
+      "name": "Jon McLaughlin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assured goalkeeper of the historic promotion side"
+      }
+    },
+    {
+      "name": "Tom Flanagan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defender signed from MK Dons in August who made 18 league appearances"
+      }
+    },
+    {
+      "name": "John Mousinho",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present at the back, making 48 appearances in the promotion season"
+      }
+    },
+    {
+      "name": "Shane Cansdell-Sherriff",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable defender and squad leader"
+      }
+    },
+    {
+      "name": "Damien McCrory",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working left-back through the campaign"
+      }
+    },
+    {
+      "name": "Robbie Weir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "central midfielder in his fourth season at the club, with 36 league appearances"
+      }
+    },
+    {
+      "name": "Tom Naylor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative ball-winner in central midfield"
+      }
+    },
+    {
+      "name": "Mark Duffy",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative spark linking midfield and attack"
+      }
+    },
+    {
+      "name": "Calum Butcher",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "central midfielder signed from Dundee United who scored five league goals"
+      }
+    },
+    {
+      "name": "Stuart Beavon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-running forward and reliable scorer"
+      }
+    },
+    {
+      "name": "Lucas Akins",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "versatile attacker and long-serving fan favourite"
+      }
+    },
+    {
+      "name": "Abdenasser El Khayati",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative attacker providing depth"
+      }
+    },
+    {
+      "name": "Phil Edwards",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present right-back of the promotion side"
+      }
+    },
+    {
+      "name": "Marcus Harness",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger emerging from the academy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "1997-santos-laguna",
+  "year": 1997,
+  "club": "Santos Laguna",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Campeonato Mexicano Invierno 1996",
+    "en": "Mexican Primera División Invierno 1996",
+    "es": "Campeonato Mexicano Invierno 1996"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#00843d",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Invierno 1996, primeiro torneio curto do campeonato mexicano, deu ao Santos Laguna o seu primeiro título. O time de Alfredo Tena foi o segundo colocado da fase regular, com 34 pontos, e passou por Atlas e Toros Neza na liguilla. Na final, perdeu a ida para o Necaxa por 1 a 0 no Estadio Azteca, com um gol contra, e venceu a volta por 4 a 2 no Estadio Corona, com dois gols de Gabriel Caballero e o quarto de Jared Borgetti aos 82 minutos.",
+    "en": "The Invierno 1996, the first short tournament of the Mexican league, gave Santos Laguna their first title. Alfredo Tena's side came second in the regular phase with 34 points and beat Atlas and Toros Neza in the play-offs. In the final they lost the first leg 1-0 to Necaxa at the Estadio Azteca, to an own goal, and won the return 4-2 at the Estadio Corona, with two goals from Gabriel Caballero and the fourth from Jared Borgetti on 82 minutes.",
+    "es": "El Invierno 1996, primer torneo corto del campeonato mexicano, le dio a Santos Laguna su primer título. El equipo de Alfredo Tena fue segundo de la fase regular, con 34 puntos, y superó a Atlas y a Toros Neza en la liguilla. En la final perdió la ida ante Necaxa por 1 a 0 en el Estadio Azteca, con un autogol, y ganó la vuelta por 4 a 2 en el Estadio Corona, con dos goles de Gabriel Caballero y el cuarto de Jared Borgetti al minuto 82."
+  },
+  "players": [
+    {
+      "name": "José Miguel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Olaf Heredia",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pedro Muñoz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Guadalupe Rubio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Gabriel de Anda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ricardo Wagner de Souza",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel España",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benjamín Galindo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Adomaitis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Deeke",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto García",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nicolás Ramírez",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Saúl Quiñones",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Caballero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jared Borgetti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cristián Montecinos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Rodríguez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

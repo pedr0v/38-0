@@ -1,0 +1,263 @@
+{
+  "id": "1995-necaxa",
+  "year": 1995,
+  "club": "Necaxa",
+  "shortName": "NEC",
+  "title": {
+    "pt": "Campeonato Mexicano 1995",
+    "en": "Mexican Primera División 1995",
+    "es": "Campeonato Mexicano 1995"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#e30613",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Com Manuel Lapuente, o Necaxa foi o quarto do longo campeonato de 1994–95, com 46 pontos. Na liguilla, eliminou o então campeão Tecos por 4 a 1 no agregado e o líder Guadalajara, e enfrentou o Cruz Azul em uma final toda no Estádio Azteca: 1 a 1 em 1º de junho de 1995 e 2 a 0 três dias depois, gols de Álex Aguinaga e Ivo Basay. Foi o primeiro título de liga do Necaxa em 57 anos, e o clube ainda ganhou a Copa México.",
+    "en": "Under Manuel Lapuente, Necaxa finished fourth in the long 1994–95 championship with 46 points. In the liguilla they beat the reigning champions Tecos 4-1 on aggregate and knocked out the leaders Guadalajara, then met Cruz Azul in a final played at the Estadio Azteca: 1-1 on 1 June 1995 and 2-0 three days later, with goals from Álex Aguinaga and Ivo Basay. It was Necaxa's first league title in 57 years, and they won the Copa México too.",
+    "es": "Con Manuel Lapuente, Necaxa fue cuarto en el campeonato largo de 1994–95, con 46 puntos. En la liguilla eliminó al entonces campeón Tecos por 4 a 1 en el global y al líder Guadalajara, y enfrentó a Cruz Azul en una final jugada en el Estadio Azteca: 1 a 1 el 1 de junio de 1995 y 2 a 0 tres días después, con goles de Álex Aguinaga e Ivo Basay. Fue el primer título de liga de Necaxa en 57 años, y el club además ganó la Copa México."
+  },
+  "players": [
+    {
+      "name": "Nicolás Navarro",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos López",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eduardo Vilches",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignacio Ambriz",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcial Mendoza",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel Sol",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alex Aguinaga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto García Aspe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Peláez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Efraín Herrera",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ivo Basay",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Escalera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gerardo Esquivel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Octavio Becerril",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio C. Aldana",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Orvañanos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José María Higareda",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "René Fuentes Montoya",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Zárate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dominic Kinnear",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edson Alvarado",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salvador Cabrera",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

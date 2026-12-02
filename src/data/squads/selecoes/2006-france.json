@@ -1,0 +1,291 @@
+{
+  "id": "2006-france",
+  "year": 2006,
+  "club": "France",
+  "shortName": "FRA",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 2006",
+    "en": "2006 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 2006"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0055A4",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A última dança de Zidane: uma França veterana eliminou Espanha, Brasil e Portugal antes da final de Berlim, perdida nos pênaltis após a cabeçada em Materazzi que encerrou a carreira do capitão.",
+    "en": "Zidane's last dance: a veteran France side knocked out Spain, Brazil and Portugal before the Berlin final, lost on penalties after the headbutt on Materazzi that ended the captain's career.",
+    "es": "El último baile de Zidane: una Francia veterana eliminó a España, Brasil y Portugal antes de la final de Berlín, perdida en los penaltis tras el cabezazo a Materazzi que puso fin a la carrera del capitán."
+  },
+  "players": [
+    {
+      "name": "Mickaël Landreau",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Goalkeeper in the runners-up squad, never taking the field."
+      }
+    },
+    {
+      "name": "Jean-Alain Boumsong",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup centre-back in the 2006 runners-up campaign."
+      }
+    },
+    {
+      "name": "Eric Abidal",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left full-back throughout the campaign up to the Berlin final."
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Decisive goals against Togo and Spain and a place in the Team of the Tournament; injured midway through the final."
+      }
+    },
+    {
+      "name": "William Gallas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "A solid partner to Thuram in central defence during the runners-up campaign."
+      }
+    },
+    {
+      "name": "Claude Makélélé",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The defensive anchor who gave a position its name: the 'Makélélé role' freed up Zidane and Vieira all the way to the final."
+      }
+    },
+    {
+      "name": "Florent Malouda",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Starter down the left; won the penalty converted by Zidane in the Berlin final."
+      }
+    },
+    {
+      "name": "Vikash Dhorasoo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup midfielder who turned the campaign into a documentary."
+      }
+    },
+    {
+      "name": "Sidney Govou",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Late call-up after Cissé's injury."
+      }
+    },
+    {
+      "name": "Zinedine Zidane",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Golden Ball of the tournament: the masterclass against Brazil, the chipped penalty in the final and the headbutt on Materazzi that ended his career in the last act."
+      }
+    },
+    {
+      "name": "Sylvain Wiltord",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Starter early in the campaign and scorer of one of the converted spot-kicks in the penalty shootout."
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Three goals in the campaign, including the volley that knocked Brazil out in the quarter-finals, off a Zidane free-kick. Team of the Tournament and 3rd in the 2006 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Mikaël Silvestre",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile defender in the runners-up squad."
+      }
+    },
+    {
+      "name": "Louis Saha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": "Attacking option off the bench in the 2006 campaign."
+      }
+    },
+    {
+      "name": "Lilian Thuram",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Back with the national team at 34, flawless in defence and named to the 2006 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Fabien Barthez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper in the '98 and 2006 finals: saved Ayala's penalty in the semi... and watched Trezeguet hit the crossbar in Berlin."
+      }
+    },
+    {
+      "name": "Gaël Givet",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup centre-back in the runners-up squad."
+      }
+    },
+    {
+      "name": "Alou Diarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Holding defensive midfielder on the French bench in 2006."
+      }
+    },
+    {
+      "name": "Willy Sagnol",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Owner of the right full-back spot in the 2006 runners-up campaign."
+      }
+    },
+    {
+      "name": "David Trezeguet",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": "Gold-medal hero at Euro 2000, he saw his penalty cannon off the crossbar and hand the final to Italy."
+      }
+    },
+    {
+      "name": "Pascal Chimbonda",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Premier League breakout full-back, a backup in the campaign."
+      }
+    },
+    {
+      "name": "Franck Ribéry",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Breakout star of the tournament: a surging run and goal in the round of 16 against Spain at 22."
+      }
+    },
+    {
+      "name": "Grégory Coupet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "France's best goalkeeper at Lyon, he accepted the backup role behind Barthez at Zidane's farewell World Cup."
+      }
+    }
+  ]
+}

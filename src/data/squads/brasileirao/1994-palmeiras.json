@@ -1,0 +1,390 @@
+{
+  "id": "1994-palmeiras",
+  "year": 1994,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Brasileirão 1994",
+    "en": "Brasileirão 1994",
+    "es": "Brasileirão 1994"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bicampeonato em cima do Corinthians no Pacaembu, com show de Rivaldo nas finais e Evair somando 53 gols na temporada.",
+    "en": "A second consecutive title won over Corinthians at the Pacaembu, with Rivaldo putting on a show in the finals and Evair racking up 53 goals over the season.",
+    "es": "Bicampeonato sobre el Corinthians en el Pacaembu, con un show de Rivaldo en las finales y Evair sumando 53 goles en la temporada."
+  },
+  "players": [
+    {
+      "name": "Velloso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "de volta à meta, fechou o gol nas finais contra o Corinthians"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro do hepta que seguiu no elenco do bi"
+      }
+    },
+    {
+      "name": "Cláudio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "titular da lateral direita nas finais de 94"
+      }
+    },
+    {
+      "name": "Mazinho",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tetracampeão do mundo em 94 vestindo a camisa alviverde"
+      }
+    },
+    {
+      "name": "Roberto Carlos",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "última temporada no Brasil antes de virar lenda mundial"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jogou a final decisiva contra o Corinthians"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "pilar da zaga bicampeã nacional"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro de seleção do campeonato no bi de 94"
+      }
+    },
+    {
+      "name": "Tonhão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na final do bi para segurar o resultado"
+      }
+    },
+    {
+      "name": "César Sampaio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão e motor do bicampeonato da era Parmalat"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na final e cresceu como cabeça-de-área do bi"
+      }
+    },
+    {
+      "name": "Flávio Conceição",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem volante do bi que chegaria ao Real Madrid"
+      }
+    },
+    {
+      "name": "Rincón",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "chegou após a Copa de 94 e deu músculo e classe ao meio colombiano"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tetracampeão do mundo e maestro do bi alviverde"
+      }
+    },
+    {
+      "name": "Rivaldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dois gols na final contra o ex-clube, o craque do bi de 94"
+      }
+    },
+    {
+      "name": "Jean Carlo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de rodízio do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "21 gols na temporada do bicampeonato"
+      }
+    },
+    {
+      "name": "Edmundo",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "talento e fúria do Animal no bicampeonato de 94"
+      }
+    },
+    {
+      "name": "Evair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "53 gols na temporada de 94, o matador da era Parmalat"
+      }
+    },
+    {
+      "name": "Maurílio",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de rodízio do bicampeonato"
+      }
+    },
+    {
+      "name": "Nivaldo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro da era Parmalat"
+      }
+    },
+    {
+      "name": "Gil Baiano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral campeão de 93 que seguiu no grupo do bi"
+      }
+    },
+    {
+      "name": "Ferreira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro jovem do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Sorato",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante remanescente do hepta no grupo de 94"
+      }
+    }
+  ]
+}

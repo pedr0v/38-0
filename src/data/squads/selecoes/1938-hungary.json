@@ -1,0 +1,278 @@
+{
+  "id": "1938-hungary",
+  "year": 1938,
+  "club": "Hungary",
+  "shortName": "HUN",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 1938",
+    "en": "1938 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 1938"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#CD2A3E",
+    "secondary": "#436F4D"
+  },
+  "curiosity": {
+    "pt": "O ataque da Hungria marcou 13 gols no caminho até a final — incluindo uma vitória por 5–1 sobre a Suécia — mas foi barrado pela Itália de Piola em Paris. Sárosi e Zsengellér terminaram entre os artilheiros do torneio, com 5 gols cada.",
+    "en": "Hungary's attack scored 13 goals on the way to the final — including a 5–1 win over Sweden — but were stopped by Piola's Italy in Paris. Sárosi and Zsengellér both finished among the tournament's top scorers, with 5 goals each.",
+    "es": "El ataque de Hungría marcó 13 goles en el camino a la final —incluida una victoria por 5–1 sobre Suecia— pero fue frenado por la Italia de Piola en París. Sárosi y Zsengellér terminaron ambos entre los máximos goleadores del torneo, con 5 goles cada uno."
+  },
+  "players": [
+    {
+      "name": "Antal Szabó",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice goalkeeper throughout the runners-up campaign, beaten only by Italy's attack in the Paris final."
+      }
+    },
+    {
+      "name": "József Háda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Guarded the Hungarian goal in the opening rout of the Dutch East Indies."
+      }
+    },
+    {
+      "name": "József Pálinkás",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sándor Bíró",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "MTK full-back, a regular starter throughout the campaign up to the Paris final."
+      }
+    },
+    {
+      "name": "Gyula Polgár",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Ferencváros centre-back, a starter in the final against Italy."
+      }
+    },
+    {
+      "name": "Lajos Korányi",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Ferencváros full-back, a starter in the early rounds of the campaign."
+      }
+    },
+    {
+      "name": "György Szűcs",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Újpest centre-half, the defensive anchor of the runners-up side."
+      }
+    },
+    {
+      "name": "Antal Szalay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Újpest half-back, a starter in the Paris final."
+      }
+    },
+    {
+      "name": "Gyula Lázár",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran Ferencváros half-back, Hungary's defensive brain in the final."
+      }
+    },
+    {
+      "name": "József Turay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile MTK veteran, one of the leaders of the runners-up squad."
+      }
+    },
+    {
+      "name": "János Dudás",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "István Balogh",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Béla Sárosi",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Brother of György, a reserve half-back at Ferencváros."
+      }
+    },
+    {
+      "name": "Ferenc Sas",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Dribbling right winger, a starter throughout the runners-up campaign."
+      }
+    },
+    {
+      "name": "Jenő Vincze",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Újpest inside-right, a starter in the 1938 final."
+      }
+    },
+    {
+      "name": "György Sárosi",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Captain, doctor and all-round genius at Ferencváros: he scored in the final, finished with 5 goals and won the 1938 Bronze Ball."
+      }
+    },
+    {
+      "name": "Gyula Zsengellér",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Five goals in the campaign, two of them in the semi-final rout of Sweden — the tournament's joint-second top scorer."
+      }
+    },
+    {
+      "name": "Géza Toldi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Powerful Ferencváros centre-forward, scored in the opening rout."
+      }
+    },
+    {
+      "name": "László Cseh",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "MTK star of the 1930s, a luxury option in the rotation up front."
+      }
+    },
+    {
+      "name": "Mihály Bíró",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pál Titkos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Equalised in the Paris final after 8 minutes and also scored in the semi-final against Sweden."
+      }
+    },
+    {
+      "name": "Vilmos Kohut",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Olympique de Marseille veteran, scored in the opening match against the Dutch East Indies."
+      }
+    }
+  ]
+}

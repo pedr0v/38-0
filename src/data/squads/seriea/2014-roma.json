@@ -1,0 +1,304 @@
+{
+  "id": "2014-roma",
+  "year": 2014,
+  "club": "Roma",
+  "shortName": "ROM",
+  "title": {
+    "pt": "Vice da Serie A 2014",
+    "en": "Serie A 2014 runners-up",
+    "es": "Subcampeón de la Serie A 2014"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#8e1f2f",
+    "secondary": "#f0bc42"
+  },
+  "curiosity": {
+    "pt": "Contratado no Lille, Rudi Garcia estreou com dez vitórias nas dez primeiras rodadas, nove delas sem sofrer gol. A Roma terminou com 85 pontos, 17 atrás da Juventus dos 102, e levou só 25 gols, com 21 jogos sem ser vazada. Mattia Destro foi o artilheiro do time na liga, com 13 gols, e na Copa da Itália a equipe eliminou a Juventus antes de cair para o Napoli na semifinal.",
+    "en": "Hired from Lille, Rudi Garcia started with ten wins in the first ten league games, nine of them clean sheets. Roma finished on 85 points, 17 behind Juventus and their 102, and conceded only 25 goals with 21 clean sheets. Mattia Destro was the club's top league scorer with 13 goals, and in the Coppa Italia the team knocked out Juventus before losing to Napoli in the semi-finals.",
+    "es": "Contratado desde el Lille, Rudi Garcia arrancó con diez victorias en las diez primeras fechas, nueve de ellas sin recibir goles. La Roma terminó con 85 puntos, 17 menos que la Juventus de los 102, y recibió apenas 25 goles, con 21 vallas invictas. Mattia Destro fue el goleador del equipo en la liga, con 13 tantos, y en la Copa Italia eliminó a la Juventus antes de caer ante el Napoli en semifinales."
+  },
+  "players": [
+    {
+      "name": "Morgan De Sanctis",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Łukasz Skorupski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Toloi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dodô",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leandro Castán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maicon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Medhi Benatia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tin Jedvaj",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vasilis Torosidis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Federico Balzaretti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alessio Romagnoli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kevin Strootman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Taddei",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miralem Pjanić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniele De Rossi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Florenzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Radja Nainggolan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luca Mazzitelli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adem Ljajić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francesco Totti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Michel Bastos",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mattia Destro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gervinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Borriello",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Federico Ricci",
+      "pos": [
+        "PD"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michael Bradley",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marquinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Burdisso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

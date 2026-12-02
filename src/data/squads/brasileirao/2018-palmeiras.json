@@ -1,0 +1,388 @@
+{
+  "id": "2018-palmeiras",
+  "year": 2018,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Brasileirão 2018",
+    "en": "Brasileirão 2018",
+    "es": "Brasileirão 2018"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob Felipão, o Palmeiras conquistou o decacampeonato com 80 pontos e uma arrancada histórica de 23 jogos de invencibilidade no returno.",
+    "en": "Under Felipão, Palmeiras claimed their tenth title with 80 points and a historic run of 23 unbeaten games in the second half of the season.",
+    "es": "Bajo Felipão, el Palmeiras conquistó su décimo título con 80 puntos y una racha histórica de 23 partidos invicto en la segunda rueda."
+  },
+  "players": [
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "assumiu a meta no decorrer do ano e virou muralha do deca"
+      }
+    },
+    {
+      "name": "Fernando Prass",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo veterano que começou a temporada como titular"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral confiável que chegou em 2018 e dominou o lado direito"
+      }
+    },
+    {
+      "name": "Mayke",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revezou na lateral direita com entregas seguras"
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio que chegou em 2018 e logo virou pilar da defesa"
+      }
+    },
+    {
+      "name": "Edu Dracena",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência e liderança na reta final da carreira"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro forte no jogo aéreo, peça do rodízio de Felipão"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro técnico formado na base alviverde"
+      }
+    },
+    {
+      "name": "Diogo Barbosa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dono da lateral esquerda na campanha do deca"
+      }
+    },
+    {
+      "name": "Victor Luis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base que cumpriu papel no elenco campeão"
+      }
+    },
+    {
+      "name": "Felipe Melo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Pitbull, liderança e raça no meio-campo campeão"
+      }
+    },
+    {
+      "name": "Bruno Henrique",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-volante de chegada à área, gols decisivos no returno"
+      }
+    },
+    {
+      "name": "Thiago Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcador incansável no rodízio de Felipão"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista versátil e querido pela torcida"
+      }
+    },
+    {
+      "name": "Lucas Lima",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 10 que chegou do Santos para armar o time"
+      }
+    },
+    {
+      "name": "Gustavo Scarpa",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota refinada em seu primeiro ano no Palestra"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "craque do Brasileirão 2018, símbolo do deca alviverde"
+      }
+    },
+    {
+      "name": "Willian",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Bigode, gols importantes na arrancada do título"
+      }
+    },
+    {
+      "name": "Miguel Borja",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "centroavante colombiano do rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Deyverson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "irreverente, fez gols valiosos na campanha do deca"
+      }
+    },
+    {
+      "name": "Jailson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro experiente no elenco do decacampeonato"
+      }
+    },
+    {
+      "name": "Alejandro Guerra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia venezuelano, opção de criação no elenco"
+      }
+    },
+    {
+      "name": "Hyoran",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem acionado na campanha do deca"
+      }
+    },
+    {
+      "name": "Emerson Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro chegou do Botafogo para compor o elenco"
+      }
+    }
+  ]
+}

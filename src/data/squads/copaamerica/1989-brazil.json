@@ -1,0 +1,313 @@
+{
+  "id": "copaamerica-1989-brazil",
+  "year": 1989,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeão da Copa América de 1989",
+    "en": "1989 Copa América champions",
+    "es": "Campeón de la Copa América de 1989"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1989.",
+    "en": "This team won the 1989 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1989."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Claudio Taffarel",
+      "no": "1",
+      "club": "Internacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mazinho",
+      "no": "2",
+      "club": "Vasco da Gama",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mauro Galvão",
+      "no": "3",
+      "club": "Botafogo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "André Cruz",
+      "no": "4",
+      "club": "Ponte Preta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Branco",
+      "no": "5",
+      "club": "FC Porto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Gomes",
+      "no": "6",
+      "club": "Benfica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bebeto",
+      "no": "7",
+      "club": "Flamengo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Geovani",
+      "no": "8",
+      "club": "Vasco da Gama",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Valdo",
+      "no": "9",
+      "club": "Benfica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tita",
+      "no": "10",
+      "club": "Pescara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bismarck Faria",
+      "no": "10",
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Romário",
+      "no": "11",
+      "club": "PSV Eindhoven",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Acácio",
+      "no": "12",
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josimar",
+      "no": "13",
+      "club": "Botafogo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ze Teodoro",
+      "no": "13",
+      "club": "São Paulo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aldair",
+      "no": "14",
+      "club": "Benfica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alemão",
+      "no": "15",
+      "club": "Napoli",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristóvão",
+      "no": "16",
+      "club": "Grêmio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dunga",
+      "no": "17",
+      "club": "Fiorentina",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "no": "18",
+      "club": "Roma",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Baltazar",
+      "no": "19",
+      "club": "Atlético Madrid",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Silas",
+      "no": "20",
+      "club": "Sporting CP",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Charles",
+      "no": "21",
+      "club": "Bahia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "no": "22",
+      "club": "Flamengo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

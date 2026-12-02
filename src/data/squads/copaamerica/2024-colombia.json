@@ -1,0 +1,340 @@
+{
+  "id": "copaamerica-2024-colombia",
+  "year": 2024,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 2024",
+    "en": "2024 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 2024"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 2024.",
+    "en": "This team finished second in the 2024 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 2024."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "players": [
+    {
+      "name": "David Ospina",
+      "no": "1",
+      "club": "Al Nassr",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Cuesta",
+      "no": "2",
+      "club": "Genk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jhon Lucumí",
+      "no": "3",
+      "club": "Bologna",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Arias",
+      "no": "4",
+      "club": "Bahia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Castaño",
+      "no": "5",
+      "club": "Krasnodar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Richard Ríos",
+      "no": "6",
+      "club": "Palmeiras",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Díaz",
+      "no": "7",
+      "club": "Liverpool",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Carrascal",
+      "no": "8",
+      "club": "Dynamo Moscow",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Borja",
+      "no": "9",
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "James Rodríguez",
+      "no": "10",
+      "club": "São Paulo",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jhon Arias",
+      "no": "11",
+      "club": "Fluminense",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Camilo Vargas",
+      "no": "12",
+      "club": "Atlas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yerry Mina",
+      "no": "13",
+      "club": "Cagliari",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jhon Durán",
+      "no": "14",
+      "club": "Aston Villa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mateus Uribe",
+      "no": "15",
+      "club": "Al Sadd",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jefferson Lerma",
+      "no": "16",
+      "club": "Crystal Palace",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Johan Mojica",
+      "no": "17",
+      "club": "Osasuna",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Sinisterra",
+      "no": "18",
+      "club": "Bournemouth",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafael Santos Borré",
+      "no": "19",
+      "club": "Internacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Fernando Quintero",
+      "no": "20",
+      "club": "Racing",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Muñoz",
+      "no": "21",
+      "club": "Crystal Palace",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yáser Asprilla",
+      "no": "22",
+      "club": "Watford",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Davinson Sánchez",
+      "no": "23",
+      "club": "Galatasaray",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jhon Córdoba",
+      "no": "24",
+      "club": "Krasnodar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Álvaro Montero",
+      "no": "25",
+      "club": "Millonarios",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Deiver Machado",
+      "no": "26",
+      "club": "Lens",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

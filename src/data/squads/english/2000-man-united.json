@@ -1,0 +1,369 @@
+{
+  "id": "2000-man-united",
+  "year": 2000,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 2000",
+    "en": "Premier League 2000",
+    "es": "Premier League 2000"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "Logo após a Tríplice Coroa, o United disparou rumo ao título por 18 pontos, a maior margem de vitória na história da Premier League até então.",
+    "en": "Fresh off the Treble, United stormed to the title by 18 points, the largest winning margin in Premier League history at the time.",
+    "es": "Recién tras el Triplete, el United se lanzó hacia el título por 18 puntos, el mayor margen de victoria en la historia de la Premier League hasta entonces."
+  },
+  "players": [
+    {
+      "name": "Mark Bosnich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Australian keeper who took the gloves after Schmeichel's departure"
+      }
+    },
+    {
+      "name": "Raimond van der Gouw",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable Dutch keeper who deputised throughout the season"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Combative England right-back and dressing-room voice"
+      }
+    },
+    {
+      "name": "Denis Irwin",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ever-reliable Irish full-back and penalty taker"
+      }
+    },
+    {
+      "name": "Jaap Stam",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Powerful, dominant Dutch centre-back at the peak of his powers"
+      }
+    },
+    {
+      "name": "Ronny Johnsen",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Norwegian defender able to slot into midfield"
+      }
+    },
+    {
+      "name": "Henning Berg",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Steady Norwegian defender offering reliability at the back"
+      }
+    },
+    {
+      "name": "Mikael Silvestre",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile French defender who could play centre-back or left-back"
+      }
+    },
+    {
+      "name": "Phil Neville",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile defender covering both full-back roles"
+      }
+    },
+    {
+      "name": "Roy Keane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Imperious captain and the relentless driving force of the side"
+      }
+    },
+    {
+      "name": "Nicky Butt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative homegrown midfielder anchoring the centre"
+      }
+    },
+    {
+      "name": "David Beckham",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "World-famous right-sided star with sublime delivery from set-pieces"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mesmerising Welsh winger and a perennial match-winner"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Masterful midfielder with vision, passing and a thunderous shot"
+      }
+    },
+    {
+      "name": "Andy Cole",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Prolific goalscorer forming a deadly strike partnership"
+      }
+    },
+    {
+      "name": "Dwight Yorke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Smiling Trinidadian striker whose telepathy with Cole tore defences apart"
+      }
+    },
+    {
+      "name": "Ole Gunnar Solskjaer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Baby-Faced Assassin, the ultimate impact substitute"
+      }
+    },
+    {
+      "name": "Teddy Sheringham",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Clever England forward who linked play and finished with class"
+      }
+    },
+    {
+      "name": "Quinton Fortune",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "South African utility man covering midfield and the left flank"
+      }
+    },
+    {
+      "name": "Wes Brown",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Athletic young defender returning to bolster the back line"
+      }
+    },
+    {
+      "name": "David May",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced centre-back offering depth when called upon"
+      }
+    },
+    {
+      "name": "Jonathan Greening",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder on the fringes of the champions"
+      }
+    }
+  ]
+}

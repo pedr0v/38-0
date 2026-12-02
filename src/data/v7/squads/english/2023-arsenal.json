@@ -1,0 +1,364 @@
+{
+  "id": "2023-arsenal",
+  "year": 2023,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Premier League 2023",
+    "en": "Premier League 2023",
+    "es": "Premier League 2023"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O jovem Arsenal de Mikel Arteta liderou a tabela durante boa parte da temporada e ocupou o topo por um número recorde de dias antes que a campanha implacável do City o superasse pelo título.",
+    "en": "Mikel Arteta's young Arsenal led the table for much of the season and topped it for a record number of days before City's relentless run pipped them to the title.",
+    "es": "El joven Arsenal de Mikel Arteta lideró la tabla durante buena parte de la temporada y ocupó la cima durante un número récord de días antes de que la implacable racha del City lo superara por el título."
+  },
+  "players": [
+    {
+      "name": "Aaron Ramsdale",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Confident England keeper whose shot-stopping and distribution stood out"
+      }
+    },
+    {
+      "name": "Matt Turner",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "American cup keeper providing backup through the campaign"
+      }
+    },
+    {
+      "name": "Ben White",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Englishman who excelled after a move to right-back"
+      }
+    },
+    {
+      "name": "William Saliba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant French defender whose injury coincided with the title slipping away"
+      }
+    },
+    {
+      "name": "Gabriel Magalhaes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Commanding Brazilian who chipped in with vital goals from set-pieces"
+      }
+    },
+    {
+      "name": "Oleksandr Zinchenko",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ukrainian whose inverted role added control to the build-up"
+      }
+    },
+    {
+      "name": "Takehiro Tomiyasu",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable Japanese full-back capable of covering both sides"
+      }
+    },
+    {
+      "name": "Kieran Tierney",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tenacious Scottish full-back providing direct cover on the left"
+      }
+    },
+    {
+      "name": "Rob Holding",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Englishman who deputised at centre-back during the run-in"
+      }
+    },
+    {
+      "name": "Thomas Partey",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Ghanaian anchor who screened the defence with authority"
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reborn Swiss midfielder who added goals from a left-sided role"
+      }
+    },
+    {
+      "name": "Martin Odegaard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Inspirational Norwegian captain whose vision and goals drove the title push"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Brilliant young winger whose goals and assists made him the standout star"
+      }
+    },
+    {
+      "name": "Gabriel Martinelli",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Direct Brazilian winger whose pace and finishing terrorised defences"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazilian focal point whose pressing transformed the attack before injury"
+      }
+    },
+    {
+      "name": "Leandro Trossard",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Belgian signed in January who added goals and assists"
+      }
+    },
+    {
+      "name": "Eddie Nketiah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown striker who deputised effectively for the injured Jesus"
+      }
+    },
+    {
+      "name": "Fabio Vieira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Creative young Portuguese providing midfield depth"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Italian signed in January to add control in midfield"
+      }
+    },
+    {
+      "name": "Emile Smith Rowe",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Talented academy graduate limited by injury"
+      }
+    },
+    {
+      "name": "Reiss Nelson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Winger whose dramatic late winner against Bournemouth kept the dream alive"
+      }
+    },
+    {
+      "name": "Cedric Soares",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced Portuguese full-back providing depth on both flanks"
+      }
+    }
+  ]
+}

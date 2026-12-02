@@ -1,0 +1,334 @@
+{
+  "id": "1977-man-city",
+  "year": 1977,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Vice-campeão da First Division 1977",
+    "en": "First Division runners-up 1977",
+    "es": "Subcampeón de la First Division 1977"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Manchester City de Tony Book terminou como vice-campeão da First Division em 1976-77, apenas um ponto atrás do Liverpool, com um time talentoso e empolgante.",
+    "en": "Tony Book's Manchester City finished First Division runners-up in 1976-77, just a point behind Liverpool, with a talented and entertaining side.",
+    "es": "El Manchester City de Tony Book terminó como subcampeón de la First Division en 1976-77, apenas un punto detrás del Liverpool, con un equipo talentoso y entretenido."
+  },
+  "players": [
+    {
+      "name": "Joe Corrigan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "giant, dependable England goalkeeper and City stalwart"
+      }
+    },
+    {
+      "name": "Keith MacRae",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish reserve goalkeeper providing cover"
+      }
+    },
+    {
+      "name": "Kenny Clements",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender, comfortable at full-back or centre-half"
+      }
+    },
+    {
+      "name": "Willie Donachie",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy, consistent Scottish left-back of the highest standard"
+      }
+    },
+    {
+      "name": "Dave Watson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding England centre-half, dominant and brave in the air"
+      }
+    },
+    {
+      "name": "Mike Doyle",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fiercely committed captain and the heartbeat of the defence"
+      }
+    },
+    {
+      "name": "Tommy Booth",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable central defender providing experienced cover"
+      }
+    },
+    {
+      "name": "Colin Bell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Nijinsky', the supreme box-to-box midfielder, sadly nearing the end after injury"
+      }
+    },
+    {
+      "name": "Asa Hartford",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "energetic, all-action Scottish midfielder and tireless runner"
+      }
+    },
+    {
+      "name": "Gary Owen",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "talented young midfielder who broke into the side"
+      }
+    },
+    {
+      "name": "Peter Barnes",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "thrilling young England winger and PFA Young Player of the Year"
+      }
+    },
+    {
+      "name": "Dennis Tueart",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "explosive winger-forward famed for his overhead-kick cup final winner"
+      }
+    },
+    {
+      "name": "Brian Kidd",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced England striker and intelligent leader of the line"
+      }
+    },
+    {
+      "name": "Joe Royle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful target man and a fine focal point in attack"
+      }
+    },
+    {
+      "name": "Paul Power",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic, versatile left-sided player and future captain"
+      }
+    },
+    {
+      "name": "Ged Keegan",
+      "pos": [
+        "LD",
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile squad player covering midfield and defence"
+      }
+    },
+    {
+      "name": "Ron Futcher",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve striker offering attacking depth"
+      }
+    },
+    {
+      "name": "Dave Bennett",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger coming through the ranks"
+      }
+    },
+    {
+      "name": "Ian Mellor",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker on the books"
+      }
+    },
+    {
+      "name": "Aidan Hartford",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder providing depth"
+      }
+    }
+  ]
+}

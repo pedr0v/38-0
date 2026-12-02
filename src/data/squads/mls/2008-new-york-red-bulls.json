@@ -1,0 +1,254 @@
+{
+  "id": "2008-new-york-red-bulls",
+  "year": 2008,
+  "club": "New York Red Bulls",
+  "shortName": "NYR",
+  "title": {
+    "pt": "Vice da MLS 2008",
+    "en": "MLS 2008 runners-up",
+    "es": "Subcampeón de la MLS 2008"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#ed1e36",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Na estreia de Juan Carlos Osorio, o New York Red Bulls fez só 39 pontos, com mais derrotas que vitórias, e foi o 8º entre 14 times. Entrou como wild card na chave da Conferência Oeste, eliminou o Houston Dynamo, bicampeão, com um 3 a 0 fora de casa, e venceu o Real Salt Lake por 1 a 0 com gol de Dave van den Bergh. Na primeira MLS Cup do clube, em Carson, perdeu por 3 a 1 para o Columbus Crew, com gol de John Wolyniec.",
+    "en": "In Juan Carlos Osorio's first season, the New York Red Bulls collected only 39 points, with more defeats than wins, and finished eighth of 14 teams. They entered the Western Conference bracket as a wild card, knocked out two-time defending champions Houston Dynamo with a 3-0 away win and beat Real Salt Lake 1-0 through Dave van den Bergh. In the club's first MLS Cup, in Carson, they lost 3-1 to the Columbus Crew, John Wolyniec scoring.",
+    "es": "En el debut de Juan Carlos Osorio, el New York Red Bulls sumó solo 39 puntos, con más derrotas que victorias, y fue octavo entre 14 equipos. Entró como comodín en la llave de la Conferencia Oeste, eliminó al Houston Dynamo, bicampeón vigente, con un 3 a 0 de visitante, y venció 1 a 0 al Real Salt Lake con gol de Dave van den Bergh. En la primera MLS Cup del club, en Carson, perdió 3 a 1 ante el Columbus Crew, con gol de John Wolyniec."
+  },
+  "players": [
+    {
+      "name": "Kevin Goldthwaite",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hunter Freeman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Mendes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Seth Stammler",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Magee",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Siniša Ubiparipović",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Pablo Ángel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Reyna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dave van den Bergh",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Danleigh Borman",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Rojas",
+      "pos": [
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Wolyniec",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jozy Altidore",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gabriel Cichero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jon Conway",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dane Richards",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Echeverry",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Pietravallo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chris Megaloudis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrew Boyens",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luke Sassano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chris Leitch",
+      "pos": [
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeff Parke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

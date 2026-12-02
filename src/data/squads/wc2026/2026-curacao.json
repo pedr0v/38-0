@@ -1,0 +1,429 @@
+{
+  "id": "2026-curacao",
+  "year": 2026,
+  "club": "Curacao",
+  "shortName": "CUW",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#002B7F",
+    "secondary": "#F9E814"
+  },
+  "curiosity": {
+    "pt": "Menor país em população a disputar uma Copa, Curaçao estreou com Dick Advocaat no banco e levou 7 a 1 da Alemanha, mas Livano Comenencia marcou o primeiro gol da história da seleção em Mundiais. Depois veio o primeiro ponto, num 0 a 0 com o Equador, e uma derrota por 2 a 0 para a Costa do Marfim, com dois gols de Pépé. Caiu na fase de grupos, em último no Grupo E.",
+    "en": "The smallest country by population ever to qualify for a World Cup, Dick Advocaat's Curaçao lost their debut 7-1 to Germany, though Livano Comenencia scored the country's first ever World Cup goal. Their first point came in a 0-0 draw with Ecuador before a 2-0 loss to Ivory Coast, with two goals from Pépé. They went out in the group stage, bottom of Group E.",
+    "es": "El país menos poblado en jugar un Mundial, la Curazao de Dick Advocaat cayó 7 a 1 ante Alemania en su debut, aunque Livano Comenencia anotó el primer gol mundialista de su historia. Luego llegó su primer punto, en un 0 a 0 con Ecuador, y una derrota 2 a 0 con Costa de Marfil, con doblete de Pépé. Quedó eliminada en la fase de grupos, última del Grupo E."
+  },
+  "players": [
+    {
+      "name": "Eloy Room",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro experiente, campeão da MLS com o Columbus Crew.",
+          "en": "Experienced goalkeeper, MLS champion with the Columbus Crew.",
+          "es": "Portero experimentado, campeón de la MLS con el Columbus Crew."
+        }
+      }
+    },
+    {
+      "name": "Trevor Doornbusch",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva, titular do VVV-Venlo na Holanda.",
+          "en": "Backup goalkeeper, first choice for VVV-Venlo in the Netherlands.",
+          "es": "Portero suplente, titular del VVV-Venlo en los Países Bajos."
+        }
+      }
+    },
+    {
+      "name": "Shurandy Sambo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito formado nas categorias de base do PSV.",
+          "en": "Right-back developed in PSV's youth academy.",
+          "es": "Lateral derecho formado en las categorías inferiores del PSV."
+        }
+      }
+    },
+    {
+      "name": "Armando Obispo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do PSV, o defensor de maior nível da seleção.",
+          "en": "PSV centre-back, the highest-level defender in the national team.",
+          "es": "Central del PSV, el defensor de mayor nivel de la selección."
+        }
+      }
+    },
+    {
+      "name": "Riechedly Bazoer",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante revelado no Ajax, com passagem pelo Wolfsburg.",
+          "en": "Defensive midfielder developed at Ajax, with a spell at Wolfsburg.",
+          "es": "Mediocampista defensivo formado en el Ajax, con paso por el Wolfsburg."
+        }
+      }
+    },
+    {
+      "name": "Roshon van Eijma",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo de boa projeção ofensiva.",
+          "en": "Left-back with good attacking thrust.",
+          "es": "Lateral izquierdo con buena proyección ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Joshua Brenet",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral versátil ex-PSV, hoje na Turquia pelo Kayserispor.",
+          "en": "Versatile full-back, ex-PSV, now at Kayserispor in Turkey.",
+          "es": "Lateral versátil ex-PSV, hoy en el Kayserispor de Turquía."
+        }
+      }
+    },
+    {
+      "name": "Sherel Floranus",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do PEC Zwolle, polivalente na linha de trás.",
+          "en": "PEC Zwolle defender, versatile across the back line.",
+          "es": "Defensor del PEC Zwolle, polivalente en la línea defensiva."
+        }
+      }
+    },
+    {
+      "name": "Jurien Gaari",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro de reserva e cobertura defensiva.",
+          "en": "Backup centre-back and defensive cover.",
+          "es": "Central suplente y cobertura defensiva."
+        }
+      }
+    },
+    {
+      "name": "Juninho Bacuna",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista versátil com passagem por clubes ingleses.",
+          "en": "Versatile midfielder with a spell at English clubs.",
+          "es": "Mediocampista versátil con paso por clubes ingleses."
+        }
+      }
+    },
+    {
+      "name": "Leandro Bacuna",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Veterano e líder do meio-campo de Curaçao.",
+          "en": "Veteran and leader of Curaçao's midfield.",
+          "es": "Veterano y líder del mediocampo de Curazao."
+        }
+      }
+    },
+    {
+      "name": "Jeremy Antonisse",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia de armação na seleção.",
+          "en": "Playmaking midfielder in the national team.",
+          "es": "Mediapunta de armado en la selección."
+        }
+      }
+    },
+    {
+      "name": "Tahith Chong",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta habilidoso, ex-Manchester United, destaque técnico.",
+          "en": "Skilful winger, former Manchester United, a technical standout.",
+          "es": "Extremo habilidoso, ex-Manchester United, destacado por su técnica."
+        }
+      }
+    },
+    {
+      "name": "Sontje Hansen",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz formado no Ajax.",
+          "en": "Fast winger developed at Ajax.",
+          "es": "Extremo veloz formado en el Ajax."
+        }
+      }
+    },
+    {
+      "name": "Brandley Kuwas",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta experiente, peça habitual nas Eliminatórias.",
+          "en": "Experienced winger, a regular through the qualifiers.",
+          "es": "Extremo experimentado, habitual en las eliminatorias."
+        }
+      }
+    },
+    {
+      "name": "Gervane Kastaneer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante de movimentação na frente de Curaçao.",
+          "en": "Mobile striker up front for Curaçao.",
+          "es": "Delantero centro de movilidad en el frente de Curazao."
+        }
+      }
+    },
+    {
+      "name": "Kenji Gorré",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante driblador com passagem por Portugal.",
+          "en": "Dribbling forward with a spell in Portugal.",
+          "es": "Delantero driblador con paso por Portugal."
+        }
+      }
+    },
+    {
+      "name": "Jürgen Locadia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante ex-PSV e Brighton, referência do ataque.",
+          "en": "Centre-forward, ex-PSV and Brighton, the attacking reference.",
+          "es": "Delantero centro ex-PSV y Brighton, referencia del ataque."
+        }
+      }
+    },
+    {
+      "name": "Tyrick Bodak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Terceiro goleiro, atuando pelo Telstar na Holanda.",
+          "en": "Third-choice goalkeeper, playing for Telstar in the Netherlands.",
+          "es": "Tercer portero, jugando para el Telstar en los Países Bajos."
+        }
+      }
+    },
+    {
+      "name": "Deveron Fonville",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do NEC Nijmegen, opção polivalente na defesa.",
+          "en": "NEC Nijmegen defender, a versatile option at the back.",
+          "es": "Defensor del NEC Nijmegen, opción polivalente en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Livano Comenencia",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Jovem volante revelação das Eliminatórias, no FC Zürich.",
+          "en": "Young midfield revelation of the qualifiers, at FC Zürich.",
+          "es": "Joven mediocampista revelación de las eliminatorias, en el FC Zúrich."
+        }
+      }
+    },
+    {
+      "name": "Kevin Felida",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista de marcação e recomposição.",
+          "en": "Midfielder for tackling and recovery work.",
+          "es": "Mediocampista de marca y recuperación."
+        }
+      }
+    },
+    {
+      "name": "Ar'Jany Martha",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta jovem com passagem por categorias de base do Ajax.",
+          "en": "Young winger with time in Ajax's youth academy.",
+          "es": "Joven extremo con paso por las inferiores del Ajax."
+        }
+      }
+    },
+    {
+      "name": "Tyrese Noslin",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia ofensivo do Telstar, opção de banco.",
+          "en": "Attacking midfielder at Telstar, a bench option.",
+          "es": "Mediapunta del Telstar, opción de banco."
+        }
+      }
+    },
+    {
+      "name": "Godfried Roemeratoe",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante de equilíbrio, titular do RKC Waalwijk.",
+          "en": "Holding midfielder, a regular for RKC Waalwijk.",
+          "es": "Mediocampista de equilibrio, titular del RKC Waalwijk."
+        }
+      }
+    },
+    {
+      "name": "Jearl Margaritha",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante experiente com gols decisivos nas Eliminatórias.",
+          "en": "Experienced forward with decisive goals in qualifying.",
+          "es": "Delantero experimentado con goles decisivos en las eliminatorias."
+        }
+      }
+    }
+  ]
+}

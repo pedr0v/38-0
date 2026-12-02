@@ -1,0 +1,284 @@
+{
+  "id": "2024-monaco",
+  "year": 2024,
+  "club": "Monaco",
+  "shortName": "ASM",
+  "title": {
+    "pt": "Vice da Ligue 1 2024",
+    "en": "Ligue 1 2024 runners-up",
+    "es": "Subcampeón de la Ligue 1 2024"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#e30613"
+  },
+  "curiosity": {
+    "pt": "O título do Paris Saint-Germain foi confirmado em 28 de abril de 2024, quando o Monaco de Adi Hütter perdeu por 3 a 2 para o Lyon. Mesmo assim, o time fechou a liga em segundo, com 67 pontos, nove atrás do PSG e seis à frente do Brest. Wissam Ben Yedder marcou 16 gols na Ligue 1 e 20 na temporada, e a campanha na Copa da França acabou nas oitavas de final, nos pênaltis, diante do Rouen.",
+    "en": "Paris Saint-Germain's title was confirmed on 28 April 2024, when Adi Hütter's Monaco lost 3-2 at Lyon. Monaco still finished second on 67 points, nine behind PSG and six clear of Brest. Wissam Ben Yedder scored 16 goals in Ligue 1 and 20 in all competitions, and the Coupe de France run ended in the round of 16 with a penalty shoot-out defeat to Rouen.",
+    "es": "El título del Paris Saint-Germain quedó confirmado el 28 de abril de 2024, cuando el Mónaco de Adi Hütter perdió 3 a 2 ante el Lyon. Aun así, el equipo terminó segundo con 67 puntos, nueve menos que el PSG y seis más que el Brest. Wissam Ben Yedder marcó 16 goles en la Ligue 1 y 20 en la temporada, y el recorrido en la Copa de Francia terminó en los octavos de final, por penales, ante el Rouen."
+  },
+  "players": [
+    {
+      "name": "Radosław Majecki",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vanderson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Maripán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohamed Camara",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thilo Kehrer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Denis Zakaria",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eliesse Ben Seghir",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Eliot Matazo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Myron Boadu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wissam Ben Yedder",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Caio Henrique",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ismail Jakobs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Philipp Köhn",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aleksandr Golovin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Takumi Minamino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Youssouf Fofana",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kassoum Ouattara",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maghnes Akliouche",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mohammed Salisu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Krépin Diatta",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Folarin Balogun",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Chrislain Matsima",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Breel Embolo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edan Diop",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Soungoutou Magassa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wilfried Singo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

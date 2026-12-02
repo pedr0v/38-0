@@ -1,0 +1,241 @@
+{
+  "id": "2009-burton-albion",
+  "year": 2009,
+  "club": "Burton Albion",
+  "shortName": "BUR",
+  "title": {
+    "pt": "Conference Premier 2009",
+    "en": "Conference Premier 2009",
+    "es": "Conference Premier 2009"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#FCD200",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Burton conquistou o título na última temporada de Nigel Clough antes de ele sair para o Derby no meio da campanha, selando a primeira entrada do clube na história na Football League.",
+    "en": "Burton won the title in Nigel Clough's last season before he left for Derby mid-campaign, sealing the club's first-ever entry into the Football League.",
+    "es": "El Burton conquistó el título en la última temporada de Nigel Clough antes de que se marchara al Derby a mitad de campaña, sellando la primera entrada del club en la historia a la Football League."
+  },
+  "players": [
+    {
+      "name": "Kevin Poole",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran goalkeeper, a calming presence between the posts"
+      }
+    },
+    {
+      "name": "Andy Corbett",
+      "pos": [
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable right-back through the title run"
+      }
+    },
+    {
+      "name": "John McGrath",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back and defensive leader"
+      }
+    },
+    {
+      "name": "Darren Stride",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "one-club legend and long-serving captain figure"
+      }
+    },
+    {
+      "name": "Aaron Webster",
+      "pos": [
+        "LE"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loyal left-sided defender with over a decade at the club"
+      }
+    },
+    {
+      "name": "Jacques Maghoma",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger who went on to play in the Championship"
+      }
+    },
+    {
+      "name": "Robbie Weir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder on loan from Sunderland"
+      }
+    },
+    {
+      "name": "John Brayford",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back who later earned a big move up the divisions"
+      }
+    },
+    {
+      "name": "Greg Pearson",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working forward chipping in with goals"
+      }
+    },
+    {
+      "name": "Shaun Harrad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific striker and the side's main goal threat"
+      }
+    },
+    {
+      "name": "Jake Buxton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "no-nonsense defender who later rose to the Championship"
+      }
+    },
+    {
+      "name": "Jack Lane",
+      "pos": [
+        "PD"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey wide option from the bench"
+      }
+    },
+    {
+      "name": "Russ Penn",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative squad midfielder"
+      }
+    },
+    {
+      "name": "Tony James",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "back-up centre-half adding cover"
+      }
+    }
+  ]
+}

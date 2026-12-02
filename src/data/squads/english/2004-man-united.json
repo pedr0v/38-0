@@ -1,0 +1,369 @@
+{
+  "id": "2004-man-united",
+  "year": 2004,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 2004",
+    "en": "FA Cup 2004",
+    "es": "FA Cup 2004"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United venceu a FA Cup, batendo o Millwall na final, com um jovem Cristiano Ronaldo e o prolífico Ruud van Nistelrooy iluminando o time.",
+    "en": "United won the FA Cup, beating Millwall in the final, as a teenage Cristiano Ronaldo and the prolific Ruud van Nistelrooy lit up the team.",
+    "es": "El United ganó la FA Cup, venciendo al Millwall en la final, con un joven Cristiano Ronaldo y el prolífico Ruud van Nistelrooy iluminando al equipo."
+  },
+  "players": [
+    {
+      "name": "Tim Howard",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic American goalkeeper who took over the number one shirt"
+      }
+    },
+    {
+      "name": "Roy Carroll",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Northern Irish keeper who shared goalkeeping duties"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England right-back and a model of loyalty and consistency"
+      }
+    },
+    {
+      "name": "Mikael Silvestre",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Frenchman comfortable at centre-back or left-back"
+      }
+    },
+    {
+      "name": "Rio Ferdinand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Classy England defender whose suspension was a major blow"
+      }
+    },
+    {
+      "name": "Wes Brown",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Athletic homegrown defender stepping up in the back line"
+      }
+    },
+    {
+      "name": "John O'Shea",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Irish defender who could fill almost any role"
+      }
+    },
+    {
+      "name": "Phil Neville",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable utility man covering full-back and midfield"
+      }
+    },
+    {
+      "name": "Gabriel Heinze",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Argentine left-back who soon won over the fans"
+      }
+    },
+    {
+      "name": "Roy Keane",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Driven captain still leading from the centre of midfield"
+      }
+    },
+    {
+      "name": "Nicky Butt",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative midfielder providing energy and reliability"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Masterful midfielder with vision, passing and a deadly strike"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Evergreen Welsh winger and a constant creative menace"
+      }
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dazzling Portuguese teenager who scored in the FA Cup final"
+      }
+    },
+    {
+      "name": "Quinton Fortune",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "South African utility man covering the left and midfield"
+      }
+    },
+    {
+      "name": "Eric Djemba-Djemba",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cameroon midfielder signed to add steel to the engine room"
+      }
+    },
+    {
+      "name": "Ruud van Nistelrooy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Ruthless Dutch goalscorer whose finishing carried the attack"
+      }
+    },
+    {
+      "name": "Louis Saha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful, pacy French striker signed in January"
+      }
+    },
+    {
+      "name": "Ole Gunnar Solskjaer",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Baby-Faced Assassin, hampered by injury during the season"
+      }
+    },
+    {
+      "name": "David Bellion",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy young French forward offering attacking depth"
+      }
+    },
+    {
+      "name": "Kleberson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Brazil World Cup winner who struggled to settle in England"
+      }
+    },
+    {
+      "name": "Darren Fletcher",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young Scottish midfielder breaking through"
+      }
+    }
+  ]
+}

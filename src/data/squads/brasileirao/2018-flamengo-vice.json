@@ -1,0 +1,387 @@
+{
+  "id": "2018-flamengo-vice",
+  "year": 2018,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Vice do Brasileirão 2018",
+    "en": "Brasileirão 2018 Runners-up",
+    "es": "Subcampeón del Brasileirão 2018"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#C52613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Liderou boa parte do primeiro turno com Paquetá em alta, mas caiu de produção e fechou com 72 pontos, vice do Palmeiras de Felipão — o embrião do esquadrão de 2019.",
+    "en": "Led much of the first half of the season with Paquetá in top form, but dropped off and finished with 72 points, runners-up to Felipão's Palmeiras — the embryo of the 2019 squad.",
+    "es": "Lideró buena parte de la primera rueda con Paquetá en alza, pero bajó su rendimiento y cerró con 72 puntos, subcampeón del Palmeiras de Felipão — el embrión del escuadrón de 2019."
+  },
+  "players": [
+    {
+      "name": "Diego Alves",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pegador de pênaltis já dono da meta rubro-negra"
+      }
+    },
+    {
+      "name": "César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato no ano do vice"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "regularidade na direita antes da chegada de Rafinha"
+      }
+    },
+    {
+      "name": "Rodinei",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade no rodízio da lateral direita"
+      }
+    },
+    {
+      "name": "Rhodolfo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ano sólido como xerife da zaga rubro-negra"
+      }
+    },
+    {
+      "name": "Léo Duarte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "temporada que o credenciou à venda para o Milan"
+      }
+    },
+    {
+      "name": "Juan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo veterano fechando a carreira com classe"
+      }
+    },
+    {
+      "name": "Matheus Thuler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Ninho ganhando os primeiros minutos"
+      }
+    },
+    {
+      "name": "Renê",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dono da esquerda no ano do vice"
+      }
+    },
+    {
+      "name": "Miguel Trauco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "peruano de Copa do Mundo no rodízio da esquerda"
+      }
+    },
+    {
+      "name": "Gustavo Cuéllar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "melhor temporada do colombiano como primeiro volante"
+      }
+    },
+    {
+      "name": "Willian Arão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistência no meio-campo do vice de 2018"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante experiente no banco rubro-negro"
+      }
+    },
+    {
+      "name": "Lucas Paquetá",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "a joia do Ninho brilhou, foi à Seleção e rendeu venda milionária ao Milan"
+      }
+    },
+    {
+      "name": "Everton Ribeiro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "drible curto e assistências no time do vice"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 10 e referência técnica do elenco"
+      }
+    },
+    {
+      "name": "Vinícius Júnior",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "última meia temporada de magia antes do Real Madrid"
+      }
+    },
+    {
+      "name": "Everton",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta canhoto de velocidade no elenco do vice"
+      }
+    },
+    {
+      "name": "Vitinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "contratação cara do CSKA para a reta final do campeonato"
+      }
+    },
+    {
+      "name": "Marlos Moreno",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "colombiano emprestado pelo City que pouco rendeu"
+      }
+    },
+    {
+      "name": "Paolo Guerrero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão peruano entre suspensões e a Copa da Rússia"
+      }
+    },
+    {
+      "name": "Henrique Dourado",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Ceifador, contratado para ser o homem de área do vice"
+      }
+    },
+    {
+      "name": "Fernando Uribe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "colombiano de área com gols pontuais em 2018"
+      }
+    },
+    {
+      "name": "Lincoln",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto do Ninho estreando no profissional"
+      }
+    }
+  ]
+}

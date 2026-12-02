@@ -1,0 +1,243 @@
+{
+  "id": "2019-luton-town",
+  "year": 2019,
+  "club": "Luton Town",
+  "shortName": "LUT",
+  "title": {
+    "pt": "League One 2019",
+    "en": "League One 2019",
+    "es": "League One 2019"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#F78F1E",
+    "secondary": "#002D62"
+  },
+  "curiosity": {
+    "pt": "O Luton venceu o título da League One e conquistou um segundo acesso consecutivo, apesar da saída do técnico Nathan Jones para o Stoke no meio da temporada.",
+    "en": "Luton won the League One title and a second straight promotion despite manager Nathan Jones leaving for Stoke mid-season.",
+    "es": "El Luton ganó el título de la League One y consiguió un segundo ascenso consecutivo, a pesar de la salida del técnico Nathan Jones al Stoke a mitad de temporada."
+  },
+  "players": [
+    {
+      "name": "James Shea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable goalkeeper throughout the title run"
+      }
+    },
+    {
+      "name": "Matty Pearson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "aerially dominant centre-back"
+      }
+    },
+    {
+      "name": "Sonny Bradley",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and rock at the back"
+      }
+    },
+    {
+      "name": "Alan Sheehan",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided defender with a fine left foot"
+      }
+    },
+    {
+      "name": "Jack Stacey",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back who got forward constantly"
+      }
+    },
+    {
+      "name": "Pelly Ruddock Mpanzu",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful midfielder central to the engine room"
+      }
+    },
+    {
+      "name": "Andrew Shinnie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder linking play"
+      }
+    },
+    {
+      "name": "Luke Berry",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder with a knack for late goals"
+      }
+    },
+    {
+      "name": "Harry Cornick",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile forward and wide attacker"
+      }
+    },
+    {
+      "name": "James Collins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "top scorer whose goals drove the promotion"
+      }
+    },
+    {
+      "name": "Elliot Lee",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "second striker chipping in with goals and assists"
+      }
+    },
+    {
+      "name": "Jorge Grant",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loan midfielder adding creativity"
+      }
+    },
+    {
+      "name": "George Moncur",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking midfielder used from the bench"
+      }
+    },
+    {
+      "name": "Kazenga LuaLua",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger offering pace and trickery"
+      }
+    }
+  ]
+}

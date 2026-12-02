@@ -1,0 +1,404 @@
+{
+  "id": "1976-cruzeiro-lib",
+  "year": 1976,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Libertadores 1976",
+    "en": "Libertadores 1976",
+    "es": "Libertadores 1976"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Marcado pela morte trágica de Roberto Batata durante a campanha, o Cruzeiro encerrou um jejum de 13 anos do Brasil na Libertadores ao bater o River Plate por 3 a 2 no desempate em Santiago.",
+    "en": "Marked by the tragic death of Roberto Batata during the campaign, Cruzeiro ended a 13-year Brazilian drought in the Libertadores by beating River Plate 3-2 in the playoff in Santiago.",
+    "es": "Marcado por la trágica muerte de Roberto Batata durante la campaña, el Cruzeiro puso fin a una sequía de 13 años de Brasil en la Libertadores al vencer a River Plate por 3 a 2 en el desempate en Santiago."
+  },
+  "players": [
+    {
+      "name": "Raul Plassmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ídolo celeste, um dos grandes goleiros brasileiros da década"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "goleiro reserva do elenco campeão da América"
+      }
+    },
+    {
+      "name": "Nelinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral artilheiro de folhas-secas lendárias, presença constante na Seleção"
+      }
+    },
+    {
+      "name": "Mariano",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral reserva que cobria os dois lados na campanha continental"
+      }
+    },
+    {
+      "name": "Morais",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro titular em todos os jogos das finais contra o River Plate"
+      }
+    },
+    {
+      "name": "Darci Menezes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "parceiro de Morais na zaga campeã da América"
+      }
+    },
+    {
+      "name": "Ozires",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "entrou no time no jogo de desempate do título em Santiago"
+      }
+    },
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral-esquerdo titular das três finais contra o River Plate"
+      }
+    },
+    {
+      "name": "Piazza",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão tricampeão do mundo em 1970, líder da conquista da América"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de marcação titular em toda a campanha continental"
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meio-campista completo, titular nas três finais da Libertadores"
+      }
+    },
+    {
+      "name": "Eli Mendes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia reserva do elenco campeão de 1976"
+      }
+    },
+    {
+      "name": "Jairzinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "o Furacão da Copa de 70, contratado em 1976 para conquistar a América"
+      }
+    },
+    {
+      "name": "Ronaldo Drummond",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "substituiu Jairzinho suspenso no desempate e participou dos três gols do título"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "artilheiro da Libertadores de 1976 com 13 gols, dono da camisa 9 celeste"
+      }
+    },
+    {
+      "name": "Roberto Batata",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "destaque da campanha, morreu em acidente de carro durante a competição e virou símbolo eterno do título"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta canhoto genial, um dos craques da campanha continental"
+      }
+    },
+    {
+      "name": "Hélio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "goleiro que revezava no banco celeste na temporada de 1976"
+      }
+    },
+    {
+      "name": "Forlán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral uruguaio experiente, pai de Diego Forlán"
+      }
+    },
+    {
+      "name": "Isidoro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro de reposição do elenco campeão da América"
+      }
+    },
+    {
+      "name": "Waldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia bastante utilizado ao longo da temporada de 1976"
+      }
+    },
+    {
+      "name": "Dirceu Lopes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ídolo histórico celeste, em fim de ciclo no clube durante a conquista"
+      }
+    },
+    {
+      "name": "Lívio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia reserva do grupo campeão continental"
+      }
+    },
+    {
+      "name": "Silva",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante que somou bom número de jogos na temporada do título"
+      }
+    },
+    {
+      "name": "Roberto César",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante reserva do elenco campeão da América"
+      }
+    }
+  ]
+}

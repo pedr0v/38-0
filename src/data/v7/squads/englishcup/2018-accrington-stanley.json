@@ -1,0 +1,242 @@
+{
+  "id": "2018-accrington-stanley",
+  "year": 2018,
+  "club": "Accrington Stanley",
+  "shortName": "ACC",
+  "title": {
+    "pt": "League Two 2018",
+    "en": "League Two 2018",
+    "es": "League Two 2018"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D2122E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Accrington Stanley, de orçamento minúsculo, venceu o título da League Two 2017-18, chegando à terceira divisão pela primeira vez desde 1960, sob o comando de John Coleman.",
+    "en": "Tiny-budget Accrington Stanley won the 2017-18 League Two title, reaching the third tier for the first time since 1960 under John Coleman.",
+    "es": "El Accrington Stanley, de presupuesto diminuto, ganó el título de la League Two 2017-18, llegando a la tercera división por primera vez desde 1960, bajo el mando de John Coleman."
+  },
+  "players": [
+    {
+      "name": "Connor Ripley",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loan goalkeeper key to the title-winning run"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back and captain at the back"
+      }
+    },
+    {
+      "name": "Ben Richards-Everton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "solid defender anchoring the backline"
+      }
+    },
+    {
+      "name": "Callum Johnson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back who later moved up a division"
+      }
+    },
+    {
+      "name": "Liam Nolan",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile left-sided player"
+      }
+    },
+    {
+      "name": "Sean McConville",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder and the side's chance-maker"
+      }
+    },
+    {
+      "name": "Jordan Clark",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder driving the team forward"
+      }
+    },
+    {
+      "name": "Scott Brown",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative holding midfielder breaking up play"
+      }
+    },
+    {
+      "name": "Billy Kee",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific striker and top scorer who fired the promotion"
+      }
+    },
+    {
+      "name": "Kayden Jackson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lightning-quick forward earning a move up the leagues"
+      }
+    },
+    {
+      "name": "Jordan Thorniley",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender adding cover across the back"
+      }
+    },
+    {
+      "name": "Sam Finley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious midfielder in rotation"
+      }
+    },
+    {
+      "name": "Luke Conlan",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "full-back squad option offering depth on both sides"
+      }
+    },
+    {
+      "name": "Mallik Wilks",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct loan forward adding firepower"
+      }
+    }
+  ]
+}

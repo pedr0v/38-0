@@ -1,0 +1,422 @@
+{
+  "id": "2026-bosnia-and-herzegovina",
+  "year": 2026,
+  "club": "Bosnia and Herzegovina",
+  "shortName": "BIH",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#002395",
+    "secondary": "#FFD700"
+  },
+  "curiosity": {
+    "pt": "De volta à Copa pela primeira vez desde 2014, a Bósnia de Sergej Barbarez empatou por 1 a 1 com o anfitrião Canadá, gol de Jovo Lukić, levou 4 a 1 da Suíça e garantiu o terceiro lugar do Grupo B com 3 a 1 sobre o Catar. Parou nos 16 avos de final, fase que disputou pela primeira vez, ao perder por 2 a 0 para os Estados Unidos mesmo com um a mais desde os 64 minutos.",
+    "en": "Back at the World Cup for the first time since 2014, Sergej Barbarez's Bosnia drew 1-1 with co-hosts Canada through Jovo Lukić, lost 4-1 to Switzerland and clinched third place in Group B with a 3-1 win over Qatar. They went out in the round of 32, their first ever, beaten 2-0 by the United States despite playing against ten men from the 64th minute.",
+    "es": "De regreso en un Mundial por primera vez desde 2014, la Bosnia de Sergej Barbarez empató 1 a 1 con el anfitrión Canadá, gol de Jovo Lukić, cayó 4 a 1 ante Suiza y aseguró el tercer puesto del Grupo B con un 3 a 1 sobre Catar. Se despidió en los dieciseisavos de final, los primeros de su historia, al perder 2 a 0 con Estados Unidos pese a jugar con un hombre más desde el minuto 64."
+  },
+  "players": [
+    {
+      "name": "Edin Džeko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Maior artilheiro da história da seleção e capitão eterno dos Dragões.",
+          "en": "All-time top scorer in the national team's history and eternal captain of the Dragons.",
+          "es": "Máximo goleador de la historia de la selección y capitán eterno de los Dragones."
+        }
+      }
+    },
+    {
+      "name": "Ermedin Demirović",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante do Stuttgart, parceiro e herdeiro de Džeko no ataque.",
+          "en": "Stuttgart forward, Džeko's strike partner and heir up front.",
+          "es": "Delantero del Stuttgart, socio y heredero de Džeko en el ataque."
+        }
+      }
+    },
+    {
+      "name": "Sead Kolašinac",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo forte do Atalanta, defensor aguerrido.",
+          "en": "Strong left-back at Atalanta, a fierce defender.",
+          "es": "Lateral izquierdo fuerte del Atalanta, defensor aguerrido."
+        }
+      }
+    },
+    {
+      "name": "Amar Dedić",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito do Benfica, peça da nova geração bósnia.",
+          "en": "Benfica right-back, a key piece of the new Bosnian generation.",
+          "es": "Lateral derecho del Benfica, pieza de la nueva generación bosnia."
+        }
+      }
+    },
+    {
+      "name": "Nikola Katić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro central forte no jogo aéreo, liderança defensiva.",
+          "en": "Centre-back strong in the air, a defensive leader.",
+          "es": "Central fuerte en el juego aéreo, liderazgo defensivo."
+        }
+      }
+    },
+    {
+      "name": "Dennis Hadžikadunić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor central que se firmou na zaga dos Zmajevi.",
+          "en": "Centre-back who has established himself in the Zmajevi defence.",
+          "es": "Central que se afianzó en la defensa de los Zmajevi."
+        }
+      }
+    },
+    {
+      "name": "Benjamin Tahirović",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante jovem de boa saída de bola, futuro do meio-campo.",
+          "en": "Young defensive midfielder with good ball distribution, the future of the midfield.",
+          "es": "Mediocampista defensivo joven con buena salida de balón, futuro del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Nikola Vasilj",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro do St. Pauli, titular firme entre as traves.",
+          "en": "St. Pauli goalkeeper, a solid starter between the posts.",
+          "es": "Portero del St. Pauli, titular firme entre los palos."
+        }
+      }
+    },
+    {
+      "name": "Esmir Bajraktarević",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta jovem do PSV, joia da nova geração que marcou o pênalti decisivo na repescagem contra a Itália.",
+          "en": "Young PSV winger, jewel of the new generation who scored the decisive penalty in the playoff against Italy.",
+          "es": "Extremo joven del PSV, joya de la nueva generación que marcó el penal decisivo en la repesca ante Italia."
+        }
+      }
+    },
+    {
+      "name": "Amir Hadžiahmetović",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de marcação do Hull City, equilíbrio no meio-campo dos Dragões.",
+          "en": "Ball-winning defensive midfielder at Hull City, balance in the Dragons' midfield.",
+          "es": "Mediocampista defensivo de marca del Hull City, equilibrio en el mediocampo de los Dragones."
+        }
+      }
+    },
+    {
+      "name": "Armin Gigović",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Young Boys, dinâmico na recuperação e na transição.",
+          "en": "Young Boys midfielder, dynamic in recovery and transition.",
+          "es": "Mediocampista del Young Boys, dinámico en la recuperación y la transición."
+        }
+      }
+    },
+    {
+      "name": "Tarik Muharemović",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Sassuolo, jovem com boa saída de bola e leitura de jogo.",
+          "en": "Sassuolo centre-back, a youngster with good ball distribution and game reading.",
+          "es": "Central del Sassuolo, joven con buena salida de balón y lectura de juego."
+        }
+      }
+    },
+    {
+      "name": "Nihad Mujakić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro central do Gaziantep, opção sólida no eixo defensivo.",
+          "en": "Gaziantep centre-back, a solid option at the heart of the defence.",
+          "es": "Central del Gaziantep, opción sólida en el eje defensivo."
+        }
+      }
+    },
+    {
+      "name": "Stjepan Radeljić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Rijeka, alternativa de força física para a defesa.",
+          "en": "Rijeka centre-back, a physical alternative for the defence.",
+          "es": "Central del Rijeka, alternativa de fuerza física para la defensa."
+        }
+      }
+    },
+    {
+      "name": "Arjan Malić",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Defensor polivalente do Sturm Graz, cobre zaga e lateral-direita.",
+          "en": "Versatile Sturm Graz defender, covering centre-back and right-back.",
+          "es": "Defensor polivalente del Sturm Graz, cubre central y lateral derecho."
+        }
+      }
+    },
+    {
+      "name": "Ivan Šunjić",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante de contenção do Pafos, experiência no meio-campo dos Dragões.",
+          "en": "Holding midfielder at Pafos, experience in the Dragons' midfield.",
+          "es": "Mediocampista de contención del Pafos, experiencia en el mediocampo de los Dragones."
+        }
+      }
+    },
+    {
+      "name": "Ivan Bašić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia do Astana, criatividade e passe como opção no banco.",
+          "en": "Astana playmaker, creativity and passing as an option off the bench.",
+          "es": "Mediapunta del Astana, creatividad y pase como opción en el banco."
+        }
+      }
+    },
+    {
+      "name": "Amar Memić",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meio-campista do Viktoria Plzeň, dinâmico entre marcação e armação.",
+          "en": "Viktoria Plzeň midfielder, dynamic between marking and playmaking.",
+          "es": "Mediocampista del Viktoria Plzeň, dinámico entre marca y armado."
+        }
+      }
+    },
+    {
+      "name": "Dženis Burnić",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meio-campista do Karlsruher, volume de corrida e equilíbrio.",
+          "en": "Karlsruher midfielder, running volume and balance.",
+          "es": "Mediocampista del Karlsruher, volumen de carrera y equilibrio."
+        }
+      }
+    },
+    {
+      "name": "Ermin Mahmić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia jovem do Slovan Liberec, talento emergente do meio-campo bósnio.",
+          "en": "Young Slovan Liberec midfielder, an emerging Bosnian midfield talent.",
+          "es": "Mediapunta joven del Slovan Liberec, talento emergente del mediocampo bosnio."
+        }
+      }
+    },
+    {
+      "name": "Kerim Alajbegović",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta-esquerda joia do Red Bull Salzburg, velocidade e drible da nova geração.",
+          "en": "Red Bull Salzburg left-wing prospect, pace and dribbling of the new generation.",
+          "es": "Extremo izquierdo joya del Red Bull Salzburg, velocidad y regate de la nueva generación."
+        }
+      }
+    },
+    {
+      "name": "Mladen Jurkas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Borac Banja Luka, terceira opção entre as traves.",
+          "en": "Borac Banja Luka goalkeeper, the third option between the posts.",
+          "es": "Portero del Borac Banja Luka, tercera opción entre los palos."
+        }
+      }
+    },
+    {
+      "name": "Jovo Lukić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante alto do Universitatea Cluj, forte no jogo aéreo e no pivô.",
+          "en": "Tall Universitatea Cluj striker, strong in the air and at hold-up play.",
+          "es": "Delantero centro alto del Universitatea Cluj, fuerte en el juego aéreo y de pivote."
+        }
+      }
+    },
+    {
+      "name": "Haris Tabaković",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante de área do Borussia Mönchengladbach, faro de gol como alternativa a Džeko.",
+          "en": "Box striker at Borussia Mönchengladbach, a goal threat as an alternative to Džeko.",
+          "es": "Delantero centro de área del Borussia Mönchengladbach, olfato goleador como alternativa a Džeko."
+        }
+      }
+    },
+    {
+      "name": "Samed Bazdar",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante jovem do Jagiellonia, velocidade e potencial ofensivo no banco.",
+          "en": "Young Jagiellonia forward, pace and attacking potential off the bench.",
+          "es": "Delantero joven del Jagiellonia, velocidad y potencial ofensivo en el banco."
+        }
+      }
+    },
+    {
+      "name": "Martin Zlomislić",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do Rijeka, reserva confiável entre as traves dos Zmajevi.",
+          "en": "Rijeka goalkeeper, a reliable backup between the Zmajevi posts.",
+          "es": "Portero del Rijeka, suplente confiable entre los palos de los Zmajevi."
+        }
+      }
+    }
+  ]
+}

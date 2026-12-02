@@ -1,0 +1,272 @@
+{
+  "id": "1990-argentina",
+  "year": 1990,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeã da Copa do Mundo de 1990",
+    "en": "1990 World Cup runners-up",
+    "es": "Subcampeona de la Copa del Mundo de 1990"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Maradona, com o tornozelo destruído, carregou nas costas uma Argentina limitada até a final em Roma, sustentada pelos milagres de Goycochea nas disputas de pênaltis contra Iugoslávia e Itália.",
+    "en": "Maradona, his ankle wrecked, carried a limited Argentina on his back all the way to the final in Rome, propped up by Goycochea's miracles in the penalty shootouts against Yugoslavia and Italy.",
+    "es": "Maradona, con el tobillo destrozado, cargó a sus espaldas a una Argentina limitada hasta la final en Roma, sostenida por los milagros de Goycochea en las tandas de penaltis contra Yugoslavia e Italia."
+  },
+  "players": [
+    {
+      "name": "Nery Pumpido",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A 1986 champion and the starter in the opener, he broke his leg against the Soviet Union and opened the door for Goycochea."
+      }
+    },
+    {
+      "name": "Sergio Goycochea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "An unlikely hero: he saved two penalties against Yugoslavia and two against Italy, carrying Argentina to the final."
+      }
+    },
+    {
+      "name": "Fabián Cancelarich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Néstor Lorenzo",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "A defender Bilardo trusted, he started in the Rome final."
+      }
+    },
+    {
+      "name": "Roberto Sensini",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A versatile defender throughout the run; in the final, the referee awarded the decisive penalty on a challenge of his against Völler that is still disputed to this day."
+      }
+    },
+    {
+      "name": "Oscar Ruggeri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "El Cabezón, the leader of the defence and a 1986 champion, came off at half-time in the final through injury."
+      }
+    },
+    {
+      "name": "Juan Simón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A composed centre-back who held the Argentine defence together through the knockout-round battles."
+      }
+    },
+    {
+      "name": "José Serrizuela",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "A starter in Bilardo's patched-up defence on the charge to the final."
+      }
+    },
+    {
+      "name": "Pedro Monzón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He came on in the final and became the first player ever sent off in a World Cup final."
+      }
+    },
+    {
+      "name": "Edgardo Bauza",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Néstor Fabbri",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Olarticoechea",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A veteran of the 1986 title, he brought experience down the left side throughout the campaign."
+      }
+    },
+    {
+      "name": "Sergio Batista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "El Checho, the midfield enforcer and a holdover from the 1986 champion side."
+      }
+    },
+    {
+      "name": "Ricardo Giusti",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A tireless defensive midfielder, sent off in the semi-final and missing the final against Germany."
+      }
+    },
+    {
+      "name": "José Basualdo",
+      "pos": [
+        "VOL",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "He worked the right side of midfield and started in the Rome final."
+      }
+    },
+    {
+      "name": "Jorge Burruchaga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the goal that won the 1986 title, he was Maradona's chief partner in attack in 1990."
+      }
+    },
+    {
+      "name": "Pedro Troglio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "A box-to-box midfielder who tracked back and got forward, he started in the final against Germany."
+      }
+    },
+    {
+      "name": "Gabriel Calderón",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A skilful midfielder at PSG, a creative option throughout the tournament."
+      }
+    },
+    {
+      "name": "Diego Maradona",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Playing through the pain with a wrecked ankle, he threaded the genius pass for Caniggia to knock out Brazil and wept in the lost final; named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Claudio Caniggia",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "El Pájaro: he killed off Brazil in the round of 16 and headed the equaliser against Italy in the semi-final, but picked up the yellow card that ruled him out of the final."
+      }
+    },
+    {
+      "name": "Gustavo Dezotti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He replaced the suspended Caniggia in the final and ended up sent off in the defeat to Germany."
+      }
+    },
+    {
+      "name": "Abel Balbo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A young Udinese forward used as an attacking alternative in the tournament."
+      }
+    }
+  ]
+}

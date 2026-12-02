@@ -1,0 +1,387 @@
+{
+  "id": "1986-sao-paulo",
+  "year": 1986,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Brasileirão 1986",
+    "en": "Brasileirão 1986",
+    "es": "Brasileirão 1986"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com 25 gols de Careca, o time de Pepe levou o título nos pênaltis sobre o Guarani no Brinco de Ouro, com Gilmar defendendo a primeira cobrança da disputa.",
+    "en": "With 25 goals from Careca, Pepe's side claimed the title on penalties over Guarani at the Brinco de Ouro, with Gilmar saving the first kick of the shootout.",
+    "es": "Con 25 goles de Careca, el equipo de Pepe se llevó el título en los penales sobre el Guarani en el Brinco de Ouro, con Gilmar atajando el primer lanzamiento de la tanda."
+  },
+  "players": [
+    {
+      "name": "Gilmar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gilmar Rinaldi defendeu pênalti decisivo na final contra o Guarani"
+      }
+    },
+    {
+      "name": "Zé Carlos Paulista",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem goleiro do elenco campeão de 86"
+      }
+    },
+    {
+      "name": "Zé Teodoro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de subida constante, bicampeão em 86 e 91"
+      }
+    },
+    {
+      "name": "Fonseca",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jogou a decisão contra o Guarani na vaga de Zé Teodoro"
+      }
+    },
+    {
+      "name": "Oscar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro de três Copas, veterano de respeito no grupo campeão"
+      }
+    },
+    {
+      "name": "Dario Pereyra",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio, líder da defesa e um dos maiores ídolos da história tricolor"
+      }
+    },
+    {
+      "name": "Wágner Basílio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "herdou a vaga de Oscar e jogou a final"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção defensiva ao longo da campanha"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo do time base de 86"
+      }
+    },
+    {
+      "name": "Márcio Araújo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante da arrancada do título"
+      }
+    },
+    {
+      "name": "Bernardo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante que jogou a final de 86 e ainda seria campeão em 91"
+      }
+    },
+    {
+      "name": "Falcão",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "o Rei de Roma encerrou a carreira no grupo campeão de 86"
+      }
+    },
+    {
+      "name": "Silas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia canhoto da Copa de 86, motor da equipe de Pepe"
+      }
+    },
+    {
+      "name": "Pita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 10 e ídolo são-paulino dos anos 80"
+      }
+    },
+    {
+      "name": "Manu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão contra o Guarani"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta veloz revelado em Cotia, foi à Copa de 86 ao lado de Careca"
+      }
+    },
+    {
+      "name": "Careca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Bola de Ouro e artilheiro de 86 com 25 gols, capitão do título"
+      }
+    },
+    {
+      "name": "Lê",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "substituto imediato de Careca no ataque"
+      }
+    },
+    {
+      "name": "Sidney",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda do time base campeão"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou no jogo do título em Campinas"
+      }
+    },
+    {
+      "name": "Pianelli",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na primeira final contra o Guarani no Morumbi"
+      }
+    },
+    {
+      "name": "Capitão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor de reposição do grupo campeão de 86"
+      }
+    },
+    {
+      "name": "Wagner Lopes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "garoto do elenco, futuro atacante da seleção japonesa"
+      }
+    },
+    {
+      "name": "Vizolli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia do grupo de apoio na campanha de 86"
+      }
+    }
+  ]
+}

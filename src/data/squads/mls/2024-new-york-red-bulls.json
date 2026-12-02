@@ -1,0 +1,274 @@
+{
+  "id": "2024-new-york-red-bulls",
+  "year": 2024,
+  "club": "New York Red Bulls",
+  "shortName": "NYR",
+  "title": {
+    "pt": "Vice da MLS 2024",
+    "en": "MLS 2024 runners-up",
+    "es": "Subcampeón de la MLS 2024"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#ed1e36",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Sétimo colocado da Conferência Leste, o New York Red Bulls de Sandro Schwarz foi o time de pior classificação a chegar a uma final da MLS Cup. No mata-mata, eliminou nos pênaltis o Columbus Crew, então campeão e líder do Leste, e venceu fora de casa o New York City FC por 2 a 0 e o Orlando City por 1 a 0. Na decisão em Carson, perdeu por 2 a 1 para o LA Galaxy, com gol de Sean Nealis. Lewis Morgan foi o artilheiro do time na temporada regular.",
+    "en": "Seventh in the Eastern Conference, Sandro Schwarz's New York Red Bulls became the lowest seed ever to play an MLS Cup final. They knocked out the Columbus Crew, defending champions and top seed in the East, on penalties, then won 2-0 away to New York City FC and 1-0 at Orlando City. In the final in Carson they lost 2-1 to the LA Galaxy, Sean Nealis scoring their goal. Lewis Morgan was the team's top scorer in the regular season.",
+    "es": "Séptimo de la Conferencia Este, el New York Red Bulls de Sandro Schwarz fue el equipo peor clasificado en llegar a una final de la MLS Cup. En los playoffs eliminó por penales al Columbus Crew, campeón vigente y líder del Este, y ganó de visitante 2 a 0 al New York City FC y 1 a 0 al Orlando City. En la final de Carson cayó 2 a 1 ante el LA Galaxy, con gol de Sean Nealis. Lewis Morgan fue el goleador del equipo en la temporada regular."
+  },
+  "players": [
+    {
+      "name": "Carlos Coronel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ryan Meara",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Noah Eile",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrés Reyes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kyle Duncan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dylan Nealis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sean Nealis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aidan O'Connor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Tolkin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peter Stroud",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Frankie Amaya",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lewis Morgan",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emil Forsberg",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cameron Harper",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wikelman Carmona",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Serge Ngoma",
+      "pos": [
+        "PD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronald Donkor",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Edelman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dennis Gjengaar",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cory Burke",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Elias Manoel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dante Vanzeir",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roald Mitchell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julian Hall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Felipe Carballo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

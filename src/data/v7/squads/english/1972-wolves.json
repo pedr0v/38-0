@@ -1,0 +1,347 @@
+{
+  "id": "1972-wolves",
+  "year": 1972,
+  "club": "Wolverhampton Wanderers",
+  "shortName": "WOL",
+  "title": {
+    "pt": "Final da UEFA Cup 1972",
+    "en": "UEFA Cup final 1972",
+    "es": "Final de la UEFA Cup 1972"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FDB913",
+    "secondary": "#231F20"
+  },
+  "curiosity": {
+    "pt": "O Wolves chegou à primeira final da história da UEFA Cup em 1972, perdendo por pouco para o Tottenham na única final europeia totalmente inglesa da década.",
+    "en": "Wolves reached the first ever UEFA Cup final in 1972, losing narrowly to Tottenham in the only all-English European final of the decade.",
+    "es": "El Wolves llegó a la primera final de la historia de la UEFA Cup en 1972, perdiendo por poco ante el Tottenham en la única final europea totalmente inglesa de la década."
+  },
+  "players": [
+    {
+      "name": "Phil Parkes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall, reliable goalkeeper and long-serving last line of defence"
+      }
+    },
+    {
+      "name": "Phil Nicholls",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper in the squad"
+      }
+    },
+    {
+      "name": "Bernard Shaw",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady right-back and dependable defender"
+      }
+    },
+    {
+      "name": "Derek Parkin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "classy left-back and the club's record appearance maker"
+      }
+    },
+    {
+      "name": "Frank Munro",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed Scottish centre-half, strong and good on the ball"
+      }
+    },
+    {
+      "name": "John McAlle",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-tackling central defender and Munro's partner"
+      }
+    },
+    {
+      "name": "Gerry Taylor",
+      "pos": [
+        "LD",
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Mike Bailey",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inspirational captain and combative midfield anchor"
+      }
+    },
+    {
+      "name": "Jim McCalliog",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "creative Scottish schemer with an eye for goal"
+      }
+    },
+    {
+      "name": "Kenny Hibbitt",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless midfielder with a knack for important goals"
+      }
+    },
+    {
+      "name": "Danny Hegan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Northern Ireland midfielder adding flair"
+      }
+    },
+    {
+      "name": "Dave Wagstaffe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "classic left-winger with a wonderful left foot and crossing"
+      }
+    },
+    {
+      "name": "John Richards",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "prolific marksman who became a club goalscoring legend"
+      }
+    },
+    {
+      "name": "Derek Dougan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "charismatic Northern Ireland striker and fans' favourite, 'The Doog'"
+      }
+    },
+    {
+      "name": "Hugh Curran",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scottish forward offering a physical attacking option"
+      }
+    },
+    {
+      "name": "Jim Seal",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward providing attacking depth"
+      }
+    },
+    {
+      "name": "Les Wilson",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Canadian utility player in the squad"
+      }
+    },
+    {
+      "name": "Mike O'Grady",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced winger adding width on the right"
+      }
+    },
+    {
+      "name": "Phil Cooper",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back on the books"
+      }
+    },
+    {
+      "name": "Barry Powell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young midfielder coming through"
+      }
+    },
+    {
+      "name": "Alan Sunderland",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage forward who would later star for Arsenal"
+      }
+    }
+  ]
+}

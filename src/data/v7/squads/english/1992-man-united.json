@@ -1,0 +1,286 @@
+{
+  "id": "1992-man-united",
+  "year": 1992,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Vice-campeão da First Division 1992",
+    "en": "First Division Runner-up 1992",
+    "es": "Subcampeón de la First Division 1992"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United liderou a corrida pelo título durante a maior parte de 1991-92, mas tropeçou na reta final, entregando a última coroa da First Division ao Leeds, embora tenha conquistado a League Cup.",
+    "en": "United led the title race for most of 1991-92 but stumbled at the death, handing the last-ever First Division crown to Leeds, though they did lift the League Cup.",
+    "es": "El United lideró la carrera por el título durante la mayor parte de 1991-92, pero tropezó en la recta final, entregando la última corona de la First Division al Leeds, aunque sí levantó la League Cup."
+  },
+  "players": [
+    {
+      "name": "Peter Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Colossal Danish keeper whose debut season transformed the team's spine"
+      }
+    },
+    {
+      "name": "Gary Walsh",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Denis Irwin",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Faultless, two-footed full-back and a byword for reliability"
+      }
+    },
+    {
+      "name": "Clayton Blackmore",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Welsh utility man who filled in capably across defence and midfield"
+      }
+    },
+    {
+      "name": "Steve Bruce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Brave, goal-scoring centre-half and a born leader at the back"
+      }
+    },
+    {
+      "name": "Gary Pallister",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Composed, athletic defender at the heart of a strong rearguard"
+      }
+    },
+    {
+      "name": "Paul Parker",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Quick, tenacious defender excellent at man-marking"
+      }
+    },
+    {
+      "name": "Mal Donaghy",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Experienced Irish defender providing dependable cover"
+      }
+    },
+    {
+      "name": "Paul Ince",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Dominant, driving midfielder who bossed the centre of the park"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Captain Marvel, still inspirational though increasingly hampered by injuries"
+      }
+    },
+    {
+      "name": "Neil Webb",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Cultured passer who pulled the strings in midfield"
+      }
+    },
+    {
+      "name": "Mike Phelan",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Reliable, versatile midfielder used to plug gaps"
+      }
+    },
+    {
+      "name": "Andrei Kanchelskis",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Blistering Ukrainian winger who terrorised defences with raw pace"
+      }
+    },
+    {
+      "name": "Lee Sharpe",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Exciting, pacey winger who tormented full-backs down the left"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Breathtaking teenage winger, PFA Young Player of the Year and a future legend"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Powerful, spectacular Welsh striker who led the line with fire and flair"
+      }
+    },
+    {
+      "name": "Brian McClair",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Versatile, hard-working Scot who chipped in goals from forward or midfield"
+      }
+    },
+    {
+      "name": "Danny Wallace",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Russell Beardsmore",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Darren Ferguson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dion Dublin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Strong target man signed late, soon sidelined by a broken leg"
+      }
+    },
+    {
+      "name": "Lee Martin",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Full-back and scorer of the 1990 FA Cup-winning goal, now squad cover"
+      }
+    }
+  ]
+}

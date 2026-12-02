@@ -1,0 +1,388 @@
+{
+  "id": "2012-fluminense",
+  "year": 2012,
+  "club": "Fluminense",
+  "shortName": "FLU",
+  "title": {
+    "pt": "Brasileirão 2012",
+    "en": "Brasileirão 2012",
+    "es": "Brasileirão 2012"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#9F022F",
+    "secondary": "#00613C"
+  },
+  "curiosity": {
+    "pt": "Tetracampeão brasileiro com 77 pontos e a melhor defesa do campeonato, embalado pelos 20 gols do artilheiro Fred.",
+    "en": "Four-time Brazilian champion with 77 points and the best defense in the championship, driven by the 20 goals of top scorer Fred.",
+    "es": "Tetracampeón brasileño con 77 puntos y la mejor defensa del campeonato, impulsado por los 20 goles del goleador Fred."
+  },
+  "players": [
+    {
+      "name": "Diego Cavalieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "melhor goleiro do Brasileirão 2012, segurança absoluta"
+      }
+    },
+    {
+      "name": "Ricardo Berna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva experiente e querido no Flu"
+      }
+    },
+    {
+      "name": "Bruno",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de chegada constante ao ataque"
+      }
+    },
+    {
+      "name": "Wallace",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem da base que depois foi vendido ao Chelsea"
+      }
+    },
+    {
+      "name": "Gum",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pilar da defesa menos vazada do campeonato"
+      }
+    },
+    {
+      "name": "Leandro Euzébio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Gum na zaga bicampeã (2010 e 2012)"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro confiável no rodízio defensivo"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "eleito o melhor lateral-esquerdo do Brasileirão 2012"
+      }
+    },
+    {
+      "name": "Thiago Carleto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhoto de bola parada perigosa"
+      }
+    },
+    {
+      "name": "Edinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 2012 e virou dono do meio-campo"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box da seleção do campeonato, gols decisivos"
+      }
+    },
+    {
+      "name": "Diguinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcador aguerrido do elenco campeão"
+      }
+    },
+    {
+      "name": "Deco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro luso-brasileiro, classe pura quando em campo"
+      }
+    },
+    {
+      "name": "Thiago Neves",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "garçom do título com 8 assistências"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de chegada e finalização de média distância"
+      }
+    },
+    {
+      "name": "Wellington Nem",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelação veloz do título, depois vendido ao Shakhtar"
+      }
+    },
+    {
+      "name": "Marcos Júnior",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base com entradas espertas"
+      }
+    },
+    {
+      "name": "Fred",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "artilheiro do Brasileirão com 20 gols e craque do campeonato"
+      }
+    },
+    {
+      "name": "Rafael Sóbis",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou ao Flu no meio do ano e fez dupla letal com Fred"
+      }
+    },
+    {
+      "name": "Samuel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de ofício para os minutos finais"
+      }
+    },
+    {
+      "name": "Rafael Moura",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "He-Man, centroavante de área no rodízio com Fred"
+      }
+    },
+    {
+      "name": "Edwin Valencia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante colombiano de marcação no elenco campeão"
+      }
+    },
+    {
+      "name": "Digão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro da base, opção na defesa tricolor"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do elenco campeão de 2012"
+      }
+    }
+  ]
+}

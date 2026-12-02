@@ -1,0 +1,224 @@
+{
+  "id": "2010-toluca",
+  "year": 2010,
+  "club": "Toluca",
+  "shortName": "TOL",
+  "title": {
+    "pt": "Campeonato Mexicano Bicentenario 2010",
+    "en": "Mexican Primera División Bicentenario 2010",
+    "es": "Campeonato Mexicano Bicentenario 2010"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#d50032",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Clausura de 2009–10 foi chamado de Bicentenario 2010, pelos 200 anos da independência do México, e o Toluca de José Manuel de la Torre o venceu. Terceiro, com 30 pontos, eliminou o América por 4 a 2 no agregado e o Pachuca por 3 a 2. A final contra o Santos Laguna teve 2 a 2 no Estádio Corona e 0 a 0 após a prorrogação no Estádio Nemesio Díez, em 23 de maio de 2010. Nos pênaltis, 4 a 3 e o décimo título de liga do Toluca.",
+    "en": "The closing tournament of 2009–10 was named Bicentenario 2010 for the bicentenary of Mexican independence, and Toluca won it under José Manuel de la Torre. Third with 30 points, they knocked out América 4-2 on aggregate and Pachuca 3-2. The final against Santos Laguna finished 2-2 at the Estadio Corona, and 0-0 after extra time at the Estadio Nemesio Díez on 23 May 2010. Toluca won 4-3 on penalties for their tenth league title.",
+    "es": "El torneo de clausura de 2009–10 se llamó Bicentenario 2010, por los 200 años de la independencia de México, y lo ganó el Toluca de José Manuel de la Torre. Tercero con 30 puntos, eliminó a América por 4 a 2 en el global y a Pachuca por 3 a 2. La final contra Santos Laguna terminó 2 a 2 en el Estadio Corona y 0 a 0 tras el tiempo extra en el Estadio Nemesio Díez el 23 de mayo de 2010. Toluca ganó 4 a 3 en penales su décimo título de liga."
+  },
+  "players": [
+    {
+      "name": "Alfredo Talavera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Novaretti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Gamboa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel de la Torre",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Édgar Dueñas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Galeana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo González",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Manuel Cruzalta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Romagnoli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Pérez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Moisés Velasco",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Ríos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Isaác Brizuela",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vladimir Marín",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Néstor Calderón",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Mancilla",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Esquivel",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Nava",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel Zárate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

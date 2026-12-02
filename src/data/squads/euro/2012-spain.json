@@ -1,0 +1,261 @@
+{
+  "id": "2012-spain",
+  "year": 2012,
+  "club": "Spain",
+  "shortName": "ESP",
+  "title": {
+    "pt": "Campeão da Eurocopa de 2012",
+    "en": "2012 European champions",
+    "es": "Campeón de la Eurocopa de 2012"
+  },
+  "titleType": "eurowinner",
+  "league": "euro",
+  "colors": {
+    "primary": "#C60B1E",
+    "secondary": "#FFC400"
+  },
+  "curiosity": {
+    "pt": "Esta seleção foi campeã da Eurocopa de 2012. Andrés Iniesta foi eleito o melhor jogador do torneio.",
+    "en": "This team won the 2012 European Championship. Andrés Iniesta was named player of the tournament.",
+    "es": "Esta selección fue campeona de la Eurocopa de 2012. Andrés Iniesta fue elegido mejor jugador del torneo."
+  },
+  "players": [
+    {
+      "name": "Iker Casillas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Albiol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerard Piqué",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javi Martínez",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juanfran",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés Iniesta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true
+      }
+    },
+    {
+      "name": "Pedro",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Xavi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Torres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cesc Fàbregas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Álvaro Negredo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Valdés",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Mata",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Ramos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Busquets",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Álvaro Arbeloa",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jordi Alba",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fernando Llorente",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santi Cazorla",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Silva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jesús Navas",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

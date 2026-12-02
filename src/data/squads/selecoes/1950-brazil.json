@@ -1,0 +1,282 @@
+{
+  "id": "1950-brazil",
+  "year": 1950,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1950",
+    "en": "1950 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1950"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1E4F9C"
+  },
+  "curiosity": {
+    "pt": "Ostentando o ataque mais avassalador do torneio, com goleadas de 7 a 1 sobre a Suécia e 6 a 1 sobre a Espanha, o Brasil de camisa branca precisava apenas de um empate na partida final, mas sofreu a virada uruguaia no Maracanã — a tragédia que mudou o futebol brasileiro.",
+    "en": "Boasting the most devastating attack of the tournament, with thrashings of 7–1 over Sweden and 6–1 over Spain, the white-shirted Brazil needed only a draw in the final match, but suffered the Uruguayan comeback at the Maracanã — the tragedy that changed Brazilian football.",
+    "es": "Ostentando el ataque más demoledor del torneo, con goleadas de 7 a 1 sobre Suecia y 6 a 1 sobre España, el Brasil de camiseta blanca necesitaba solo un empate en el partido final, pero sufrió la remontada uruguaya en el Maracaná — la tragedia que cambió el fútbol brasileño."
+  },
+  "players": [
+    {
+      "name": "Barbosa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "One of the finest goalkeepers of his generation, he unfairly carried the blame for Ghiggia's goal for the rest of his life."
+      }
+    },
+    {
+      "name": "Castilho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Fluminense idol, the back-up goalkeeper in 1950 and a presence at four straight World Cups for Brazil."
+      }
+    },
+    {
+      "name": "Augusto",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Brazil's captain in 1950, right-back of Vasco's great Expresso da Vitória."
+      }
+    },
+    {
+      "name": "Juvenal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "A starting centre-back in the 1950 campaign, part of a defence that was only truly breached in the final."
+      }
+    },
+    {
+      "name": "Bigode",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "A left-footed defender who started the Maracanã final, another man unfairly blamed for the 1950 defeat."
+      }
+    },
+    {
+      "name": "Nílton Santos",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "The future Encyclopedia of Football: at 25 he never took the field in 1950, but would go on to become a two-time world champion."
+      }
+    },
+    {
+      "name": "Olavo",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A back-up defender in the 1950 runners-up squad."
+      }
+    },
+    {
+      "name": "Bauer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "An elegant defensive midfielder for São Paulo, named to the 1950 Team of the Tournament and Brazil's captain in 1954."
+      }
+    },
+    {
+      "name": "Danilo Alvim",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The midfield brain of the Expresso da Vitória, he orchestrated the build-up play for the highest-scoring attack of the World Cup."
+      }
+    },
+    {
+      "name": "Ely",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A ball-winning defensive midfielder for Vasco, a reserve in the 1950 campaign."
+      }
+    },
+    {
+      "name": "Noronha",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A São Paulo midfielder who played in the group stage of the 1950 campaign."
+      }
+    },
+    {
+      "name": "Ruy",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A São Paulo midfielder used in the group-stage draw with Switzerland."
+      }
+    },
+    {
+      "name": "Zizinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Master Ziza, Pelé's idol and retrospectively voted the best player of the 1950 World Cup."
+      }
+    },
+    {
+      "name": "Jair Rosa Pinto",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The inside-left of the magical trio with Zizinho and Ademir, named to the 1950 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Ademir",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "O Queixada: top scorer of the 1950 World Cup with 9 goals, the terror of the Swedish and Spanish defences."
+      }
+    },
+    {
+      "name": "Friaça",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "The right winger who scored Brazil's goal in the Maracanã final — the last roar before the silence."
+      }
+    },
+    {
+      "name": "Chico",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Vasco's left winger, he scored twice against Sweden and twice against Spain in the historic thrashings."
+      }
+    },
+    {
+      "name": "Maneca",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A Vasco forward, he scored in the opener against Mexico and was a part of Flávio Costa's attacking rotation."
+      }
+    },
+    {
+      "name": "Baltazar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Corinthians' Cabecinha de Ouro (Golden Head), he scored against Mexico and would return to the national team at the 1954 World Cup."
+      }
+    },
+    {
+      "name": "Alfredo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A Vasco midfielder, fielded in the alternate side that drew with Switzerland in São Paulo."
+      }
+    },
+    {
+      "name": "Adãozinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "An Internacional winger, he took part in the group-stage draw with Switzerland."
+      }
+    },
+    {
+      "name": "Rodrigues",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A back-up forward in the 1950 runners-up squad."
+      }
+    }
+  ]
+}

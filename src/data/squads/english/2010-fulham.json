@@ -1,0 +1,362 @@
+{
+  "id": "2010-fulham",
+  "year": 2010,
+  "club": "Fulham",
+  "shortName": "FUL",
+  "title": {
+    "pt": "Vice da Europa League 2010",
+    "en": "Europa League 2010 runners-up",
+    "es": "Subcampeón de la Europa League 2010"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Fulham de Roy Hodgson produziu a maior campanha de sua história em 2010, eliminando Juventus e Shakhtar antes de perder a final da Europa League por 2 a 1 para o Atletico Madrid na prorrogação.",
+    "en": "Roy Hodgson's Fulham produced the greatest run in their history in 2010, knocking out Juventus and Shakhtar before losing the Europa League final 2-1 to Atletico Madrid after extra time.",
+    "es": "El Fulham de Roy Hodgson produjo la mayor campaña de su historia en 2010, eliminando a Juventus y Shakhtar antes de perder la final de la Europa League por 2-1 ante el Atletico Madrid en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Mark Schwarzer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "vastly experienced Australian goalkeeper and the rock behind the European run"
+      }
+    },
+    {
+      "name": "David Stockdale",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young English back-up goalkeeper covering when needed"
+      }
+    },
+    {
+      "name": "Stephen Kelly",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "steady Irish right-back who held the position throughout the campaign"
+      }
+    },
+    {
+      "name": "Brede Hangeland",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "towering Norwegian centre-back and the defensive leader of the side"
+      }
+    },
+    {
+      "name": "Aaron Hughes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Northern Irish defender partnering Hangeland at the back"
+      }
+    },
+    {
+      "name": "Chris Baird",
+      "pos": [
+        "LD",
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Northern Irishman able to fill several defensive roles"
+      }
+    },
+    {
+      "name": "John Pantsil",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic Ghanaian full-back providing options on the right"
+      }
+    },
+    {
+      "name": "Paul Konchesky",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking English left-back delivering quality from wide areas"
+      }
+    },
+    {
+      "name": "Nicky Shorey",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "English left-back on loan offering depth on the flank"
+      }
+    },
+    {
+      "name": "Danny Murphy",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured English captain who set the tempo from central midfield"
+      }
+    },
+    {
+      "name": "Dickson Etuhu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Nigerian midfielder doing the dirty work in the engine room"
+      }
+    },
+    {
+      "name": "Simon Davies",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh midfielder who scored Fulham's goal in the Europa League final"
+      }
+    },
+    {
+      "name": "Damien Duff",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Irish winger whose trickery lit up the European nights"
+      }
+    },
+    {
+      "name": "Zoltan Gera",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "creative Hungarian who provided the assist in the final"
+      }
+    },
+    {
+      "name": "Bjorn Helge Riise",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Norwegian wide midfielder providing energy on the flank"
+      }
+    },
+    {
+      "name": "Clint Dempsey",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "inventive American whose audacious chip knocked Juventus out of the competition"
+      }
+    },
+    {
+      "name": "Bobby Zamora",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful English target man enjoying the season of his life leading the line"
+      }
+    },
+    {
+      "name": "Erik Nevland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Norwegian striker offering a reliable option off the bench"
+      }
+    },
+    {
+      "name": "Stefano Okaka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Italian striker on loan adding depth in attack"
+      }
+    },
+    {
+      "name": "Jonathan Greening",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced English midfielder providing cover in the centre"
+      }
+    },
+    {
+      "name": "Diomansy Kamara",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Senegalese forward offering pace from the bench"
+      }
+    },
+    {
+      "name": "Eddie Johnson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "American forward on the fringes of the squad"
+      }
+    }
+  ]
+}

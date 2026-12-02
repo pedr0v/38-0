@@ -1,0 +1,319 @@
+{
+  "id": "1979-arsenal",
+  "year": 1979,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "FA Cup 1979",
+    "en": "FA Cup 1979",
+    "es": "FA Cup 1979"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal venceu a FA Cup de 1979 na famosa 'Final dos Cinco Minutos', marcando duas vezes nos instantes finais para vencer o Manchester United por 3 a 2 após deixar escapar uma vantagem de dois gols.",
+    "en": "Arsenal won the 1979 FA Cup in the famous 'Five-Minute Final', scoring twice in the dying moments to beat Manchester United 3-2 after letting a two-goal lead slip.",
+    "es": "El Arsenal ganó la FA Cup de 1979 en la famosa 'Final de los Cinco Minutos', marcando dos veces en los instantes finales para vencer al Manchester United por 3 a 2 tras dejar escapar una ventaja de dos goles."
+  },
+  "players": [
+    {
+      "name": "Pat Jennings",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "majestic Northern Ireland goalkeeper, still world-class in his late thirties"
+      }
+    },
+    {
+      "name": "Paul Barron",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper deputising for Jennings"
+      }
+    },
+    {
+      "name": "Pat Rice",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "veteran Northern Ireland right-back and inspirational captain"
+      }
+    },
+    {
+      "name": "Sammy Nelson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking Northern Ireland left-back and reliable defender"
+      }
+    },
+    {
+      "name": "David O'Leary",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant, composed Irish centre-half and graceful reader of the game"
+      }
+    },
+    {
+      "name": "Willie Young",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "big, robust Scottish centre-half and uncompromising stopper"
+      }
+    },
+    {
+      "name": "Steve Walford",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Liam Brady",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "'Chippy', the sublime Irish playmaker whose run created the cup-winning goal"
+      }
+    },
+    {
+      "name": "Brian Talbot",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tireless midfielder who won the cup in successive years with different clubs"
+      }
+    },
+    {
+      "name": "David Price",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working central midfielder and academy product"
+      }
+    },
+    {
+      "name": "Graham Rix",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "left-sided midfielder whose cross set up the winning goal"
+      }
+    },
+    {
+      "name": "Mark Heeley",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Alan Sunderland",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "lively forward who scored the dramatic last-minute cup final winner"
+      }
+    },
+    {
+      "name": "Frank Stapleton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful, aerially dominant Irish centre-forward and clinical finisher"
+      }
+    },
+    {
+      "name": "Malcolm Macdonald",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Supermac', the explosive England striker whose career was cut short by injury"
+      }
+    },
+    {
+      "name": "John Hollins",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced, energetic midfielder providing veteran cover"
+      }
+    },
+    {
+      "name": "John Devine",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Irish full-back coming through the ranks"
+      }
+    },
+    {
+      "name": "Steve Gatting",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young defender on the books"
+      }
+    },
+    {
+      "name": "Brian McDermott",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger and future title-winning manager"
+      }
+    }
+  ]
+}

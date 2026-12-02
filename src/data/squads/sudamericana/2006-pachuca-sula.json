@@ -1,0 +1,226 @@
+{
+  "id": "2006-pachuca-sula",
+  "year": 2006,
+  "club": "Pachuca",
+  "shortName": "PAC",
+  "title": {
+    "pt": "Sul-Americana 2006",
+    "en": "Sudamericana 2006",
+    "es": "Sudamericana 2006"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#0B2D5B",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Convidado como campeão mexicano, o Pachuca de Enrique Meza só perdeu um jogo em toda a Copa Sul-Americana, a estreia contra o Deportes Tolima, e depois atropelou Lanús e Atlético Paranaense. Na final, empatou em 1 a 1 em casa com o Colo-Colo e virou em Santiago por 2 a 1, com gols de Gabriel Caballero e Christian Giménez. Foi a primeira vez que um clube da Concacaf venceu um torneio da Conmebol.",
+    "en": "Invited as Mexican champions, Enrique Meza's Pachuca lost only once in the whole Copa Sudamericana, their opening game against Deportes Tolima, and then swept past Lanús and Atlético Paranaense. In the final they drew 1-1 at home with Colo-Colo and came from behind in Santiago to win 2-1, with goals from Gabriel Caballero and Christian Giménez. It was the first time a CONCACAF club won a CONMEBOL tournament.",
+    "es": "Invitado como campeón mexicano, el Pachuca de Enrique Meza perdió un solo partido en toda la Copa Sudamericana, el debut ante Deportes Tolima, y luego pasó por encima de Lanús y Atlético Paranaense. En la final empató 1 a 1 en casa con Colo-Colo y lo dio vuelta en Santiago por 2 a 1, con goles de Gabriel Caballero y Christian Giménez. Fue la primera vez que un club de la Concacaf ganó un torneo de la Conmebol."
+  },
+  "players": [
+    {
+      "name": "Miguel Calero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marvin Cabrera",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Leobardo López",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Aquivaldo Mosquera",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fausto Pinto",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Carlos Gerardo Rodríguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fernando Salazar",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Jaime Correa",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Pablo Alfaro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gabriel Caballero",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Andrés Chitiva",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Damián Álvarez",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Christian Giménez",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Juan Carlos Cacho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

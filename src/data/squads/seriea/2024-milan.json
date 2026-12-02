@@ -1,0 +1,304 @@
+{
+  "id": "2024-milan",
+  "year": 2024,
+  "club": "Milan",
+  "shortName": "MIL",
+  "title": {
+    "pt": "Vice da Serie A 2024",
+    "en": "Serie A 2024 runners-up",
+    "es": "Subcampeón de la Serie A 2024"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#fb090b",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "A quinta e última temporada de Stefano Pioli no comando do Milan terminou em segundo lugar, com 75 pontos, 19 atrás da Inter. Os dois dérbis do campeonato foram perdidos: 5 a 1 em setembro de 2023 e 2 a 1 em casa em 22 de abril de 2024, no jogo que deu o título à rival. Olivier Giroud foi o artilheiro com 15 gols na liga, e na Europa o time saiu da fase de grupos da Champions para a Liga Europa, onde caiu para a Roma nas quartas de final.",
+    "en": "Stefano Pioli's fifth and last season as Milan coach ended in second place with 75 points, 19 behind Inter. Both league derbies were lost: 5-1 in September 2023 and 2-1 at home on 22 April 2024, the match in which the rivals sealed the title. Olivier Giroud was the top scorer with 15 league goals, and in Europe Milan moved from the Champions League group stage to the Europa League, where Roma knocked them out in the quarter-finals.",
+    "es": "La quinta y última temporada de Stefano Pioli en el Milan terminó en el segundo puesto, con 75 puntos, 19 menos que el Inter. Perdió los dos derbis: 5 a 1 en septiembre de 2023 y 2 a 1 en casa el 22 de abril de 2024, el partido que le dio el título al rival. Olivier Giroud fue el goleador con 15 goles en la liga, y en Europa el equipo pasó de la fase de grupos de la Champions a la Europa League, donde cayó ante la Roma en cuartos."
+  },
+  "players": [
+    {
+      "name": "Mike Maignan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Sportiello",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lapo Nava",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antonio Mirante",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Davide Calabria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Théo Hernandez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pierre Kalulu",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fikayo Tomori",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simon Kjær",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Malick Thiaw",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mattia Caldara",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Filippo Terracciano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alessandro Florenzi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Gabbia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Álex Jiménez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jan-Carlo Simić",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ismaël Bennacer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yacine Adli",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ruben Loftus-Cheek",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tijjani Reijnders",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tommaso Pobega",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yunus Musah",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael Leão",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Pulisic",
+      "pos": [
+        "PD"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luka Jović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Noah Okafor",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Samuel Chukwueze",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "id": "1977-sao-paulo",
+  "year": 1977,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Brasileirão 1977",
+    "en": "Brasileirão 1977",
+    "es": "Brasileirão 1977"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#E60000",
+    "secondary": "#1A1A1A"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Rubens Minelli, o São Paulo conquistou seu primeiro Brasileirão nos pênaltis contra o Atlético-MG de Reinaldo, em pleno Mineirão lotado.",
+    "en": "Under Rubens Minelli, São Paulo won its first Brasileirão on penalties against Reinaldo's Atlético-MG, right in a packed Mineirão.",
+    "es": "Bajo el mando de Rubens Minelli, el São Paulo conquistó su primer Brasileirão en los penales contra el Atlético-MG de Reinaldo, en pleno Mineirão repleto."
+  },
+  "players": [
+    {
+      "name": "Waldir Peres",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Goleiro histórico do São Paulo, seria titular da Seleção na Copa de 1982"
+      }
+    },
+    {
+      "name": "Toinho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Getúlio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tecão",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bezerra",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Estevam",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Antenor",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Pereyra",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Uruguaio recém-chegado que se tornaria um dos maiores zagueiros da história do clube"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Capitão que ergueu a taça do primeiro Brasileirão tricolor"
+      }
+    },
+    {
+      "name": "Teodoro",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Peres",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Neca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Viana",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Titular na decisão contra o Atlético-MG"
+      }
+    },
+    {
+      "name": "Zequinha",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Sérgio",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Ponta-esquerda clássico que logo chegaria à Seleção"
+      }
+    },
+    {
+      "name": "Mirandinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Comandou o ataque na final com Serginho suspenso"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Serginho Chulapa, maior artilheiro da história do São Paulo; suspenso na final, viajou uniformizado para confundir o adversário"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Craque uruguaio e ídolo tricolor, em fim de ciclo no Morumbi"
+      }
+    },
+    {
+      "name": "Muricy",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Meia do elenco que décadas depois seria técnico multicampeão pelo clube"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Nelsinho Baptista, lateral que depois viraria treinador renomado"
+      }
+    },
+    {
+      "name": "Salomão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Piau",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Ponta driblador veterano do elenco campeão de 1977"
+      }
+    },
+    {
+      "name": "Terto",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Ponta histórico do tricolor nos anos 70"
+      }
+    },
+    {
+      "name": "Milton Cruz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Atacante que viraria auxiliar técnico eterno do Morumbi"
+      }
+    }
+  ]
+}

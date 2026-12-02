@@ -1,0 +1,366 @@
+{
+  "id": "2024-man-city",
+  "year": 2024,
+  "club": "Manchester City",
+  "shortName": "MCI",
+  "title": {
+    "pt": "Premier League 2024",
+    "en": "Premier League 2024",
+    "es": "Premier League 2024"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6CABDD",
+    "secondary": "#1C2C5B"
+  },
+  "curiosity": {
+    "pt": "O City tornou-se o primeiro clube na história inglesa a vencer quatro títulos consecutivos da primeira divisão, segurando o Arsenal numa reta final implacável sob Pep Guardiola.",
+    "en": "City became the first club in English history to win four consecutive top-flight titles, holding off Arsenal in a relentless run-in under Pep Guardiola.",
+    "es": "El City se convirtió en el primer club en la historia inglesa en ganar cuatro títulos consecutivos de primera división, conteniendo al Arsenal en una recta final implacable bajo Pep Guardiola."
+  },
+  "players": [
+    {
+      "name": "Ederson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Sweeper-keeper whose distribution continued to launch City's attacks"
+      }
+    },
+    {
+      "name": "Stefan Ortega",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "German backup whose late-season save at Tottenham helped clinch the title"
+      }
+    },
+    {
+      "name": "Kyle Walker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Veteran captain whose pace still patrolled the right side of defence"
+      }
+    },
+    {
+      "name": "Ruben Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Commanding Portuguese defender organising the back line"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Hybrid defender who stepped into midfield in Guardiola's system"
+      }
+    },
+    {
+      "name": "Nathan Ake",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutchman who covered centre-back and left-back impressively"
+      }
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Unflappable Swiss defender comfortable across the back line"
+      }
+    },
+    {
+      "name": "Josko Gvardiol",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Croatian signing who flourished at left-back with a late goal surge"
+      }
+    },
+    {
+      "name": "Rodri",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Imperious Spanish anchor whose control made him the team's indispensable man"
+      }
+    },
+    {
+      "name": "Mateo Kovacic",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Croatian carrier signed to add depth alongside Rodri"
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Playmaker whose return from injury reignited the title charge"
+      }
+    },
+    {
+      "name": "Bernardo Silva",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tireless Portuguese creator covering midfield and the wide areas"
+      }
+    },
+    {
+      "name": "Phil Foden",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Footballer of the Year whose goals from the left drove the title win"
+      }
+    },
+    {
+      "name": "Jack Grealish",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dribbling specialist whose minutes dipped amid fierce competition"
+      }
+    },
+    {
+      "name": "Jeremy Doku",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Explosive Belgian winger whose direct running unbalanced defences"
+      }
+    },
+    {
+      "name": "Erling Haaland",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Record-breaking Norwegian who won the Golden Boot again as the league's deadliest finisher"
+      }
+    },
+    {
+      "name": "Julian Alvarez",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "World Cup-winning Argentine who chipped in across the front line"
+      }
+    },
+    {
+      "name": "Rico Lewis",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Inverted full-back academy product handed important minutes"
+      }
+    },
+    {
+      "name": "Sergio Gomez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish full-back providing left-sided cover"
+      }
+    },
+    {
+      "name": "Oscar Bobb",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Norwegian youngster whose late winner at Newcastle proved priceless"
+      }
+    },
+    {
+      "name": "Matheus Nunes",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Portuguese midfielder signed to add running depth in the engine room"
+      }
+    },
+    {
+      "name": "Kalvin Phillips",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "England midfielder who struggled for minutes before a January loan"
+      }
+    }
+  ]
+}

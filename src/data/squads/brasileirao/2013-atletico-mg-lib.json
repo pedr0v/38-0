@@ -1,0 +1,392 @@
+{
+  "id": "2013-atletico-mg-lib",
+  "year": 2013,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Libertadores 2013",
+    "en": "Libertadores 2013",
+    "es": "Libertadores 2013"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Primeira Libertadores do Galo, com viradas heroicas no Independência, pênaltis defendidos por São Victor e título decidido nos pênaltis contra o Olimpia.",
+    "en": "Galo's first Libertadores, with heroic comebacks at the Independência, penalties saved by Victor and the title decided on penalties against Olimpia.",
+    "es": "Primera Libertadores del Galo, con remontadas heroicas en el Independência, penales atajados por Victor y título decidido en los penales contra el Olimpia."
+  },
+  "players": [
+    {
+      "name": "Victor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "São Victor: pênalti defendido contra o Tijuana no último minuto"
+      }
+    },
+    {
+      "name": "Giovanni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva fiel da campanha histórica"
+      }
+    },
+    {
+      "name": "Marcos Rocha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lateral de ida e volta da campanha continental"
+      }
+    },
+    {
+      "name": "Carlos César",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato da lateral direita"
+      }
+    },
+    {
+      "name": "Réver",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "capitão e gol de empate na final contra o Olimpia"
+      }
+    },
+    {
+      "name": "Leonardo Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gol salvador aos 41 do segundo tempo na final"
+      }
+    },
+    {
+      "name": "Rafael Marques",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rotação do elenco campeão"
+      }
+    },
+    {
+      "name": "Júnior César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano dono da lateral esquerda"
+      }
+    },
+    {
+      "name": "Richarlyson",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalência para fechar a faixa esquerda"
+      }
+    },
+    {
+      "name": "Pierre",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão de marcação do meio-campo do Galo"
+      }
+    },
+    {
+      "name": "Leandro Donizete",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "incansável na dupla de contenção campeã"
+      }
+    },
+    {
+      "name": "Gilberto Silva",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "campeão mundial de 2002 encerrando a carreira com a América"
+      }
+    },
+    {
+      "name": "Rosinei",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "coringa do meio-campo na campanha"
+      }
+    },
+    {
+      "name": "Ronaldinho Gaúcho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gênio em segunda primavera, Rei da América 2013"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia canhoto de bola parada no banco do Galo"
+      }
+    },
+    {
+      "name": "Bernard",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "ponta elétrica vendido ao Shakhtar após o título"
+      }
+    },
+    {
+      "name": "Diego Tardelli",
+      "pos": [
+        "CA",
+        "PD",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "falso 9 com 6 gols na campanha da Libertadores"
+      }
+    },
+    {
+      "name": "Luan",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gols decisivos saindo do banco nas viradas"
+      }
+    },
+    {
+      "name": "Jô",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "artilheiro da Libertadores 2013 com 7 gols"
+      }
+    },
+    {
+      "name": "Alecsandro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de área no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Josué",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante experiente que esteve em campo na final contra o Olimpia"
+      }
+    },
+    {
+      "name": "Neto Berola",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante veloz, opção no banco da campanha histórica"
+      }
+    },
+    {
+      "name": "Araújo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do elenco na conquista inédita da América"
+      }
+    },
+    {
+      "name": "Lee",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco campeão da Libertadores"
+      }
+    }
+  ]
+}

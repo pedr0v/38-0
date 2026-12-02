@@ -1,0 +1,276 @@
+{
+  "id": "copaamerica-1953-brazil",
+  "year": 1953,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1953",
+    "en": "1953 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1953"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1953.",
+    "en": "This team finished second in the 1953 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1953."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Ademir",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfredo",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Baltazar",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bauer",
+      "no": null,
+      "club": "São Paulo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Barbosa",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brandãozinho",
+      "no": null,
+      "club": "Portuguesa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Castilho",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cláudio",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Danilo Alvim",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Didí",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Djalma Santos",
+      "no": null,
+      "club": "Portuguesa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ely",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "no": null,
+      "club": "Corinthians",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Haroldo",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ipojucan",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julinho Botelho",
+      "no": null,
+      "club": "Portuguesa",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nílton Santos",
+      "no": null,
+      "club": "Botafogo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pinga",
+      "no": null,
+      "club": "Portuguesa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pinheiro",
+      "no": null,
+      "club": "Fluminense",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigues",
+      "no": null,
+      "club": "Palmeiras",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zizinho",
+      "no": null,
+      "club": "Bangu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

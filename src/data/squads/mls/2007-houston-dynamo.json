@@ -1,0 +1,244 @@
+{
+  "id": "2007-houston-dynamo",
+  "year": 2007,
+  "club": "Houston Dynamo",
+  "shortName": "HOU",
+  "title": {
+    "pt": "MLS 2007",
+    "en": "MLS 2007",
+    "es": "MLS 2007"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#f4911e",
+    "secondary": "#101820"
+  },
+  "curiosity": {
+    "pt": "Segundo do Oeste com 52 pontos, o Houston Dynamo de Dominic Kinnear tornou-se o segundo time a ganhar duas MLS Cups seguidas, de novo contra o New England Revolution. Depois de virar o confronto com o FC Dallas na prorrogação e bater o Kansas City Wizards por 2 a 0, saiu atrás na final em Washington com gol de Twellman e virou para 2 a 1 no segundo tempo com Joseph Ngwenya e Dwayne De Rosario, eleito o MVP.",
+    "en": "Second in the West with 52 points, Dominic Kinnear's Houston Dynamo became the second team to win back-to-back MLS Cups, again against the New England Revolution. After turning their tie with FC Dallas around in extra time and beating the Kansas City Wizards 2-0, they fell behind to a Twellman goal in the final in Washington and came back to win 2-1 in the second half through Joseph Ngwenya and Dwayne De Rosario, who was named MVP.",
+    "es": "Segundo del Oeste con 52 puntos, el Houston Dynamo de Dominic Kinnear se convirtió en el segundo equipo en ganar dos MLS Cups seguidas, otra vez ante el New England Revolution. Tras dar vuelta su llave con FC Dallas en tiempo extra y vencer 2 a 0 al Kansas City Wizards, empezó perdiendo la final en Washington con gol de Twellman y la dio vuelta 2 a 1 en el segundo tiempo con Joseph Ngwenya y Dwayne De Rosario, elegido MVP."
+  },
+  "players": [
+    {
+      "name": "Zach Wells",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pat Onstad",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eddie Robinson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patrick Ianni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ryan Cochrane",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Craig Waibel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Wade Barrett",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Mullan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brad Davis",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Clark",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dwayne De Rosario",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stuart Holden",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Corey Ashe",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Richard Mulrooney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Wondolowski",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Paul Dalglish",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nate Jaqua",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brian Ching",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joseph Ngwenya",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Goldthwaite",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alejandro Moreno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kelly Gray",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

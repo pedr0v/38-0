@@ -1,0 +1,281 @@
+{
+  "id": "1975-cruzeiro-vice",
+  "year": 1975,
+  "club": "Cruzeiro",
+  "shortName": "CRU",
+  "title": {
+    "pt": "Vice do Brasileirão 1975",
+    "en": "Brasileirão 1975 runners-up",
+    "es": "Subcampeón del Brasileirão 1975"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0033A0",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Segundo vice consecutivo do Cruzeiro: no Beira-Rio lotado, o cabeceio do 'gol iluminado' de Figueroa deu o título ao Internacional, e a Raposa só desencantaria meses depois, conquistando a Libertadores de 1976.",
+    "en": "Cruzeiro's second consecutive runners-up finish: at a packed Beira-Rio, Figueroa's header of the 'illuminated goal' gave the title to Internacional, and the Fox would only break through months later, winning the 1976 Libertadores.",
+    "es": "Segundo subcampeonato consecutivo del Cruzeiro: en el Beira-Rio repleto, el cabezazo del 'gol iluminado' de Figueroa le dio el título al Internacional, y la Zorra solo se desquitaría meses después, conquistando la Libertadores de 1976."
+  },
+  "players": [
+    {
+      "name": "Raul Plassmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Ídolo celeste, um dos grandes goleiros brasileiros da década"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Reserva imediato de Raul na temporada de 1975"
+      }
+    },
+    {
+      "name": "Hélio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Terceiro goleiro do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Nelinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Lateral artilheiro de folhas-secas lendárias, presença constante na Seleção"
+      }
+    },
+    {
+      "name": "Mariano",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Lateral reserva que cobria os dois lados da defesa"
+      }
+    },
+    {
+      "name": "Morais",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular na decisão do Beira-Rio"
+      }
+    },
+    {
+      "name": "Darci Menezes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Parceiro de Morais na zaga vice-campeã de 1975"
+      }
+    },
+    {
+      "name": "Ozires",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Zagueiro do rodízio defensivo celeste"
+      }
+    },
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular da campanha de 1975"
+      }
+    },
+    {
+      "name": "Piazza",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Capitão tricampeão do mundo em 1970, líder do vestiário celeste"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante de marcação titular contra o Internacional"
+      }
+    },
+    {
+      "name": "Eduardo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Meio-campista completo, peça-chave da campanha de 1975"
+      }
+    },
+    {
+      "name": "Dirceu Lopes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Ídolo histórico celeste, nos últimos anos de alto nível no clube"
+      }
+    },
+    {
+      "name": "Waldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Meia bastante utilizado ao longo da temporada"
+      }
+    },
+    {
+      "name": "Eli Mendes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Meia reserva do elenco vice-campeão de 1975"
+      }
+    },
+    {
+      "name": "Joãozinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Ponta canhoto genial, um dos craques do time de 1975"
+      }
+    },
+    {
+      "name": "Roberto Batata",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Destaque do ataque; morreria tragicamente meses depois, na campanha da Libertadores"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Camisa 9 celeste, goleador da campanha que parou no gol iluminado de Figueroa"
+      }
+    },
+    {
+      "name": "Silva",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Atacante de rodízio na temporada de 1975"
+      }
+    },
+    {
+      "name": "Ronaldo Drummond",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Jovem da base que teria papel decisivo na conquista da América em 1976"
+      }
+    },
+    {
+      "name": "Roberto César",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Centroavante reserva do grupo vice-campeão"
+      }
+    }
+  ]
+}

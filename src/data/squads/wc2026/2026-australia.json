@@ -1,0 +1,424 @@
+{
+  "id": "2026-australia",
+  "year": 2026,
+  "club": "Australia",
+  "shortName": "AUS",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#00843D",
+    "secondary": "#FFCD00"
+  },
+  "curiosity": {
+    "pt": "Os Socceroos de Tony Popovic estrearam com uma vitória surpreendente por 2 a 0 sobre a Turquia, gols de Irankunda e Metcalfe. Perderam por 2 a 0 para os Estados Unidos e empataram sem gols com o Paraguai, garantindo o segundo lugar do Grupo D. Pararam nos 16 avos de final: 1 a 1 com o Egito e derrota nos pênaltis, logo depois de Popovic trocar o goleiro Patrick Beach por Mathew Ryan no fim da prorrogação.",
+    "en": "Tony Popovic's Socceroos opened with a surprise 2-0 win over Turkey, through Irankunda and Metcalfe. A 2-0 loss to the United States and a goalless draw with Paraguay were enough for second place in Group D. They went out in the round of 32: 1-1 with Egypt and a shootout defeat, moments after Popovic swapped goalkeeper Patrick Beach for Mathew Ryan late in extra time.",
+    "es": "Los Socceroos de Tony Popovic debutaron con un sorpresivo 2 a 0 sobre Turquía, goles de Irankunda y Metcalfe. Cayeron 2 a 0 ante Estados Unidos y empataron sin goles con Paraguay, lo que les dio el segundo lugar del Grupo D. Quedaron fuera en dieciseisavos de final: 1 a 1 con Egipto y derrota en penales, justo después de que Popovic cambiara al arquero Patrick Beach por Mathew Ryan al final del alargue."
+  },
+  "players": [
+    {
+      "name": "Mat Ryan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e goleiro veterano com longa trajetória na seleção",
+          "en": "captain and veteran goalkeeper with a long career in the national team",
+          "es": "capitán y portero veterano con una larga trayectoria en la selección"
+        }
+      }
+    },
+    {
+      "name": "Paul Izzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro reserva atuando no futebol dinamarquês pelo Randers",
+          "en": "backup goalkeeper playing in Danish football for Randers",
+          "es": "portero suplente que juega en el fútbol danés con el Randers"
+        }
+      }
+    },
+    {
+      "name": "Alessandro Circati",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro jovem revelação do Parma, futuro da defesa australiana",
+          "en": "young breakout centre-back at Parma, the future of Australia's defence",
+          "es": "central joven revelación del Parma, futuro de la defensa australiana"
+        }
+      }
+    },
+    {
+      "name": "Harry Souttar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro gigante e dominante no jogo aéreo dos Socceroos",
+          "en": "towering centre-back, dominant in the air for the Socceroos",
+          "es": "central gigante y dominante en el juego aéreo de los Socceroos"
+        }
+      }
+    },
+    {
+      "name": "Cameron Burgess",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro reserva sólido na marcação",
+          "en": "solid backup centre-back in the tackle",
+          "es": "central suplente sólido en la marcación"
+        }
+      }
+    },
+    {
+      "name": "Milos Degenek",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "defensor experiente em sua terceira Copa do Mundo",
+          "en": "experienced defender heading to his third World Cup",
+          "es": "defensor experimentado rumbo a su tercera Copa del Mundo"
+        }
+      }
+    },
+    {
+      "name": "Jason Geria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral-direito que retornou à seleção atuando no Japão",
+          "en": "right-back who returned to the national team while playing in Japan",
+          "es": "lateral derecho que regresó a la selección jugando en Japón"
+        }
+      }
+    },
+    {
+      "name": "Aziz Behich",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo experiente e veterano da seleção australiana",
+          "en": "experienced left-back and veteran of the Australian national team",
+          "es": "lateral izquierdo experimentado y veterano de la selección australiana"
+        }
+      }
+    },
+    {
+      "name": "Jordan Bos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo jovem e ofensivo, destaque pelo Feyenoord",
+          "en": "young, attacking left-back standing out at Feyenoord",
+          "es": "lateral izquierdo joven y ofensivo, destacado en el Feyenoord"
+        }
+      }
+    },
+    {
+      "name": "Jackson Irvine",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "líder do meio-campo e capitão do St. Pauli, motor da seleção",
+          "en": "midfield leader and St. Pauli captain, the engine of the national team",
+          "es": "líder del mediocampo y capitán del St. Pauli, motor de la selección"
+        }
+      }
+    },
+    {
+      "name": "Aiden O'Neill",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de marcação e equilíbrio no meio-campo",
+          "en": "ball-winning defensive midfielder providing balance in midfield",
+          "es": "mediocampista defensivo de marcación y equilibrio en el mediocampo"
+        }
+      }
+    },
+    {
+      "name": "Connor Metcalfe",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meio-campista box-to-box atuando na Bundesliga",
+          "en": "box-to-box midfielder playing in the Bundesliga",
+          "es": "mediocampista box-to-box que juega en la Bundesliga"
+        }
+      }
+    },
+    {
+      "name": "Cristian Volpato",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "meia criativo formado na Roma, talento técnico do Sassuolo",
+          "en": "creative midfielder raised at Roma, a technical talent at Sassuolo",
+          "es": "mediapunta creativo formado en la Roma, talento técnico del Sassuolo"
+        }
+      }
+    },
+    {
+      "name": "Ajdin Hrustic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia de qualidade técnica e bolas paradas",
+          "en": "midfielder with technical quality and set-piece ability",
+          "es": "mediapunta de calidad técnica y balón parado"
+        }
+      }
+    },
+    {
+      "name": "Nestory Irankunda",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta jovem explosivo e driblador, grande promessa australiana",
+          "en": "explosive young dribbling winger, Australia's big prospect",
+          "es": "extremo joven explosivo y driblador, gran promesa australiana"
+        }
+      }
+    },
+    {
+      "name": "Awer Mabil",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz com boa finalização, atuando no futebol espanhol",
+          "en": "quick winger with a good finish, playing in Spanish football",
+          "es": "extremo veloz con buena definición, jugando en el fútbol español"
+        }
+      }
+    },
+    {
+      "name": "Mathew Leckie",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "autor do gol da classificação às oitavas em 2022",
+          "en": "scorer of the goal that qualified them for the round of 16 in 2022",
+          "es": "autor del gol de la clasificación a los octavos en 2022"
+        }
+      }
+    },
+    {
+      "name": "Mohamed Toure",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante jovem e veloz, referência de área dos Socceroos",
+          "en": "young, fast striker and the Socceroos' penalty-box reference",
+          "es": "delantero centro joven y veloz, referencia de área de los Socceroos"
+        }
+      }
+    },
+    {
+      "name": "Tete Yengi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante de força física atuando no Japão, estreante na seleção",
+          "en": "physically strong striker playing in Japan, a national-team debutant",
+          "es": "delantero centro de fuerza física jugando en Japón, debutante en la selección"
+        }
+      }
+    },
+    {
+      "name": "Patrick Beach",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "goleiro jovem do Melbourne City, revelação surpresa da convocação",
+          "en": "young Melbourne City keeper, a surprise breakout call-up",
+          "es": "portero joven del Melbourne City, revelación sorpresa de la convocatoria"
+        }
+      }
+    },
+    {
+      "name": "Kai Trewin",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "defensor versátil que se firmou no New York City FC",
+          "en": "versatile defender who established himself at New York City FC",
+          "es": "defensor versátil que se afianzó en el New York City FC"
+        }
+      }
+    },
+    {
+      "name": "Lucas Herrington",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro jovem que estreou na MLS pelo Colorado Rapids",
+          "en": "young centre-back who debuted in MLS for the Colorado Rapids",
+          "es": "central joven que debutó en la MLS con el Colorado Rapids"
+        }
+      }
+    },
+    {
+      "name": "Jacob Italiano",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-direito formado na Alemanha, atua no Grazer AK na Áustria",
+          "en": "right-back raised in Germany, now playing for Grazer AK in Austria",
+          "es": "lateral derecho formado en Alemania, juega en el Grazer AK de Austria"
+        }
+      }
+    },
+    {
+      "name": "Cameron Devlin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante combativo titular do Hearts na Escócia",
+          "en": "combative defensive midfielder and Hearts regular in Scotland",
+          "es": "mediocampista defensivo combativo y titular del Hearts en Escocia"
+        }
+      }
+    },
+    {
+      "name": "Paul Okon-Engstler",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante jovem do Sydney FC, filho do ex-capitão Paul Okon",
+          "en": "young Sydney FC midfielder, son of former captain Paul Okon",
+          "es": "mediocampista joven del Sydney FC, hijo del excapitán Paul Okon"
+        }
+      }
+    },
+    {
+      "name": "Nishan Velupillay",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta-direita rápido em ascensão pelo Melbourne Victory",
+          "en": "quick, rising right winger at Melbourne Victory",
+          "es": "extremo derecho rápido en ascenso con el Melbourne Victory"
+        }
+      }
+    }
+  ]
+}

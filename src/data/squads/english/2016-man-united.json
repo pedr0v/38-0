@@ -1,0 +1,369 @@
+{
+  "id": "2016-man-united",
+  "year": 2016,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 2016",
+    "en": "FA Cup 2016",
+    "es": "FA Cup 2016"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "Louis van Gaal se despediu erguendo a FA Cup, com o United batendo o Crystal Palace por 2 a 1 na prorrogação graças ao golaço tardio de Jesse Lingard em Wembley.",
+    "en": "Louis van Gaal signed off by lifting the FA Cup, United beating Crystal Palace 2-1 after extra time thanks to Jesse Lingard's stunning late winner at Wembley.",
+    "es": "Louis van Gaal se despidió levantando la FA Cup, con el United venciendo al Crystal Palace 2-1 en la prórroga gracias al espectacular gol tardío de Jesse Lingard en Wembley."
+  },
+  "players": [
+    {
+      "name": "David de Gea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "World-class Spanish keeper and the player of the season who saved countless points"
+      }
+    },
+    {
+      "name": "Sergio Romero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Argentine international serving as cup and backup keeper"
+      }
+    },
+    {
+      "name": "Antonio Valencia",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Ecuadorian converted from winger into a reliable right-back"
+      }
+    },
+    {
+      "name": "Chris Smalling",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England centre-half who enjoyed his best season as defensive leader"
+      }
+    },
+    {
+      "name": "Daley Blind",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Smart Dutchman deployed at centre-back and full-back for his reading of the game"
+      }
+    },
+    {
+      "name": "Marcos Rojo",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive Argentine defender covering across the back line"
+      }
+    },
+    {
+      "name": "Matteo Darmian",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Italian full-back signed to add solidity on either flank"
+      }
+    },
+    {
+      "name": "Luke Shaw",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young England left-back whose season was wrecked by a broken leg"
+      }
+    },
+    {
+      "name": "Phil Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative defender providing cover when fit"
+      }
+    },
+    {
+      "name": "Michael Carrick",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Metronomic English midfielder whose passing set United's rhythm"
+      }
+    },
+    {
+      "name": "Morgan Schneiderlin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Disciplined Frenchman screening the defence in midfield"
+      }
+    },
+    {
+      "name": "Bastian Schweinsteiger",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German World Cup winner whose injury-hit spell flickered with class"
+      }
+    },
+    {
+      "name": "Marouane Fellaini",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering Belgian used as an aerial outlet and disruptor"
+      }
+    },
+    {
+      "name": "Juan Mata",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Crafty Spanish playmaker linking midfield and attack"
+      }
+    },
+    {
+      "name": "Ander Herrera",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Industrious Spaniard whose energy drove the midfield"
+      }
+    },
+    {
+      "name": "Memphis Depay",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Talented Dutchman whose debut season flattered to deceive"
+      }
+    },
+    {
+      "name": "Jesse Lingard",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy graduate who curled home the winning goal in the FA Cup final"
+      }
+    },
+    {
+      "name": "Anthony Martial",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Explosive young Frenchman whose dazzling debut season delivered key goals"
+      }
+    },
+    {
+      "name": "Wayne Rooney",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Captain and talisman leading the line and dropping deep to create"
+      }
+    },
+    {
+      "name": "Marcus Rashford",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Teenage sensation who scored on debut and never looked back"
+      }
+    },
+    {
+      "name": "Ashley Young",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile wide man offering width and defensive cover"
+      }
+    },
+    {
+      "name": "Timothy Fosu-Mensah",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Dutch youngster who broke through late in the season"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "5M27ARB5C9.br.com.zero38",
+        "paths": ["/multi", "/multi/*"]
+      }
+    ]
+  }
+}

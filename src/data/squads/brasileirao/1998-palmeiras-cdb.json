@@ -1,0 +1,362 @@
+{
+  "id": "1998-palmeiras-cdb",
+  "year": 1998,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Copa do Brasil 1998",
+    "en": "Copa do Brasil 1998",
+    "es": "Copa do Brasil 1998"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob o comando de Felipão, o Palmeiras bateu o Cruzeiro por 2 a 0 no Morumbi e conquistou a Copa do Brasil de 1998, com gols de Paulo Nunes e Oséas e Velloso seguro no gol.",
+    "en": "Under Felipão's command, Palmeiras beat Cruzeiro 2-0 at the Morumbi and won the 1998 Copa do Brasil, with goals from Paulo Nunes and Oséas and Velloso solid in goal.",
+    "es": "Bajo el mando de Felipão, el Palmeiras venció al Cruzeiro por 2 a 0 en el Morumbi y conquistó la Copa do Brasil de 1998, con goles de Paulo Nunes y Oséas y Velloso seguro en el arco."
+  },
+  "players": [
+    {
+      "name": "Velloso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular da conquista de 1998, decisivo nas penalidades"
+      }
+    },
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem reserva que se tornaria ídolo eterno e campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Arce",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito paraguaio, craque e referência da defesa"
+      }
+    },
+    {
+      "name": "Júnior Baiano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro titular e líder da defesa, vice-campeão do mundo em 1998"
+      }
+    },
+    {
+      "name": "Roque Júnior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro em ascensão, futuro campeão do mundo em 2002"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio da defesa campeã"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular da campanha do título"
+      }
+    },
+    {
+      "name": "César Sampaio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante líder e cérebro do meio-campo, titular da Seleção em 1998"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio titular da campanha de 1998"
+      }
+    },
+    {
+      "name": "Galeano",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de rodízio do elenco campeão"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia de 20 anos, armador genial em explosão, futuro ídolo do clube"
+      }
+    },
+    {
+      "name": "Zinho",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia veterano e campeão do mundo de 1994, experiência do meio-campo"
+      }
+    },
+    {
+      "name": "Paulo Nunes",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que marcou na final do título de 1998"
+      }
+    },
+    {
+      "name": "Euller",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz de rodízio do ataque campeão"
+      }
+    },
+    {
+      "name": "Oséas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante que marcou o gol decisivo aos 89 minutos da final"
+      }
+    },
+    {
+      "name": "Evair",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano artilheiro de rodízio, ídolo do clube"
+      }
+    },
+    {
+      "name": "Flávio Conceição",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante do elenco campeão, depois titular da Seleção e do Real Madrid"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante e zagueiro de rodízio do elenco de 1998"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo campeão palmeirense"
+      }
+    },
+    {
+      "name": "Pena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do meio-campo campeão de 1998"
+      }
+    },
+    {
+      "name": "Luís Carlos",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco da Copa do Brasil de 1998"
+      }
+    },
+    {
+      "name": "Cláudio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco campeão de 1998"
+      }
+    }
+  ]
+}

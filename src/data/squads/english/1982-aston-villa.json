@@ -1,0 +1,271 @@
+{
+  "id": "1982-aston-villa",
+  "year": 1982,
+  "club": "Aston Villa",
+  "shortName": "AVL",
+  "title": {
+    "pt": "Copa dos Campeões da Europa 1982",
+    "en": "European Cup 1982",
+    "es": "Copa de Europa 1982"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#670E36",
+    "secondary": "#95BFE5"
+  },
+  "curiosity": {
+    "pt": "O Aston Villa surpreendeu a Europa ao vencer a Copa dos Campeões da Europa de 1982, batendo o poderoso Bayern de Munique por 1 a 0 em Roterdã com a finalização desajeitada de Peter Withe, com o goleiro reserva Nigel Spink sendo heroico depois que Jimmy Rimmer saiu lesionado cedo.",
+    "en": "Aston Villa stunned Europe by winning the 1982 European Cup, beating mighty Bayern Munich 1-0 in Rotterdam through Peter Withe's scrappy finish, with reserve keeper Nigel Spink heroic after Jimmy Rimmer went off injured early.",
+    "es": "El Aston Villa sorprendió a Europa al ganar la Copa de Europa de 1982, venciendo al poderoso Bayern de Múnich por 1-0 en Róterdam con la desprolija definición de Peter Withe, con el portero suplente Nigel Spink heroico después de que Jimmy Rimmer saliera lesionado temprano."
+  },
+  "players": [
+    {
+      "name": "Jimmy Rimmer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Veteran keeper forced off after nine minutes of the final by injury"
+      }
+    },
+    {
+      "name": "Nigel Spink",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Untested reserve who came on in the final and produced a flawless display"
+      }
+    },
+    {
+      "name": "Kenny Swain",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Reliable right-back and converted former forward"
+      }
+    },
+    {
+      "name": "Gary Williams",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ken McNaught",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Commanding Scottish centre-half at the heart of the defence"
+      }
+    },
+    {
+      "name": "Allan Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Dominant defender and rock of the European Cup-winning back line"
+      }
+    },
+    {
+      "name": "Colin Gibson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking left-back with a cultured left foot"
+      }
+    },
+    {
+      "name": "Des Bremner",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless midfield ball-winner who did the unglamorous work"
+      }
+    },
+    {
+      "name": "Dennis Mortimer",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Inspirational captain who lifted the European Cup in Rotterdam"
+      }
+    },
+    {
+      "name": "Gordon Cowans",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Sid, the gifted playmaker and creative heartbeat of the side"
+      }
+    },
+    {
+      "name": "Tony Morley",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Flying winger whose run and cross set up the winning goal in the final"
+      }
+    },
+    {
+      "name": "Gary Shaw",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "European Young Player of the Year before injuries cruelly cut him short"
+      }
+    },
+    {
+      "name": "Peter Withe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Burly target man who bundled in the goal that won the European Cup"
+      }
+    },
+    {
+      "name": "Mark Walters",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Exciting young winger emerging from the youth ranks"
+      }
+    },
+    {
+      "name": "Pat Heard",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andy Blair",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Geddis",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Terry Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brendan Ormsby",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Noel Blake",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ivor Linton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Birch",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "1977-atletico-mg-vice",
+  "year": 1977,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Vice do Brasileirão 1977",
+    "en": "Brasileirão 1977 runners-up",
+    "es": "Subcampeón del Brasileirão 1977"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Galo de Barbatana fez a melhor campanha, terminou invicto e tinha Reinaldo artilheiro com 28 gols, mas com o craque suspenso na final empatou em 0 a 0 e perdeu para o São Paulo no primeiro título nacional decidido nos pênaltis.",
+    "en": "Barbatana's Galo had the best campaign, finished unbeaten and had Reinaldo as top scorer with 28 goals, but with the star suspended in the final it drew 0-0 and lost to São Paulo in the first national title decided on penalties.",
+    "es": "El Galo de Barbatana hizo la mejor campaña, terminó invicto y tenía a Reinaldo como goleador con 28 goles, pero con el crack suspendido en la final empató a 0 y perdió ante el São Paulo en el primer título nacional decidido en los penales."
+  },
+  "players": [
+    {
+      "name": "João Leite",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Defendeu dois pênaltis na decisão do Mineirão, mas viu o Galo invicto perder o título"
+      }
+    },
+    {
+      "name": "Ortíz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Miguel Ángel Ortíz, goleiro reserva do elenco invicto"
+      }
+    },
+    {
+      "name": "Alves",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular na decisão e um dos dois que converteram pênaltis pelo Galo"
+      }
+    },
+    {
+      "name": "Silvestre",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Lateral versátil do rodízio da campanha invicta"
+      }
+    },
+    {
+      "name": "Márcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular que desperdiçou uma das cobranças na decisão"
+      }
+    },
+    {
+      "name": "Vantuir",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Campeão de 1971, comandava a defesa menos vazada do campeonato"
+      }
+    },
+    {
+      "name": "Hilton Brunis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Zagueiro de reposição do elenco de 1977"
+      }
+    },
+    {
+      "name": "Valdemir",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular na decisão do Mineirão"
+      }
+    },
+    {
+      "name": "Toninho Cerezo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "bolaDeOuro": true,
+        "legado": "Bola de Ouro de 1977; ironicamente perdeu um dos pênaltis da decisão"
+      }
+    },
+    {
+      "name": "Ângelo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Volante titular do meio-campo invicto de 1977"
+      }
+    },
+    {
+      "name": "Marcelo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Marcelo Oliveira, titular na final; décadas depois técnico campeão brasileiro"
+      }
+    },
+    {
+      "name": "Paulo Isidoro",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão; explodiria como Bola de Ouro do Brasileirão de 1981"
+      }
+    },
+    {
+      "name": "Danival",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Remanescente do título de 1971 no elenco invicto"
+      }
+    },
+    {
+      "name": "Ziza",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Converteu sua cobrança na fatídica disputa de pênaltis do Mineirão"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular do ataque na decisão com Reinaldo suspenso"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante do elenco vice-campeão invicto"
+      }
+    },
+    {
+      "name": "Caio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Caio Cambalhota, escalado na final na vaga do artilheiro suspenso"
+      }
+    },
+    {
+      "name": "Joãozinho Paulista",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Entrou na decisão e perdeu um dos pênaltis do Galo"
+      }
+    },
+    {
+      "name": "Reinaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "artilheiro": true,
+        "legado": "O Rei: 28 gols em 18 jogos, recorde de média do Brasileirão; suspenso, assistiu à final da arquibancada"
+      }
+    }
+  ]
+}

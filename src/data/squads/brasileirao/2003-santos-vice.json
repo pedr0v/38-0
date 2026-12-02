@@ -1,0 +1,300 @@
+{
+  "id": "2003-santos-vice",
+  "year": 2003,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Brasileirão 2003",
+    "en": "Brasileirão 2003 runners-up",
+    "es": "Subcampeón del Brasileirão 2003"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "No primeiro Brasileirão de pontos corridos, os meninos da Vila somaram 87 pontos, campanha de campeão em quase qualquer ano, mas esbarraram no Cruzeiro dos 100 pontos de Alex.",
+    "en": "In the first round-robin Brasileirão, the Vila boys totaled 87 points, a champion's campaign in almost any year, but ran into the 100-point Cruzeiro of Alex.",
+    "es": "En el primer Brasileirão de todos contra todos, los chicos de la Vila sumaron 87 puntos, campaña de campeón en casi cualquier año, pero se toparon con el Cruzeiro de los 100 puntos de Alex."
+  },
+  "players": [
+    {
+      "name": "Fábio Costa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Seguiu como muralha da Vila no ano do vice em Brasileirão e Libertadores"
+      }
+    },
+    {
+      "name": "Júlio Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva fiel antes de virar titular da Roma"
+      }
+    },
+    {
+      "name": "Maurinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral do bi-vice de 2003, remanescente do título de 2002"
+      }
+    },
+    {
+      "name": "Michel",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versátil de confiança de Leão no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "André Luís",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Imposição física na zaga da campanha de 87 pontos"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro técnico da Vila prestes a conquistar a Europa"
+      }
+    },
+    {
+      "name": "Preto",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Raça no rodízio defensivo dos meninos da Vila"
+      }
+    },
+    {
+      "name": "Léo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ala-artilheiro, símbolo da era vitoriosa da Vila Belmiro"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cobertura da lateral esquerda no vice de 2003"
+      }
+    },
+    {
+      "name": "Renato",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Box-to-box que chegou à Seleção no ano do vice"
+      }
+    },
+    {
+      "name": "Paulo Almeida",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Escudo da defesa que liberava os meninos para criar"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Maestro convocado para a Seleção aos 18 anos no ano do vice"
+      }
+    },
+    {
+      "name": "Elano",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chegada e chute forte na campanha dos 87 pontos"
+      }
+    },
+    {
+      "name": "Fábio Baiano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experiência no rodízio criativo dos meninos da Vila"
+      }
+    },
+    {
+      "name": "Nenê",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Canhota talentosa de passagem pela Vila antes da longa carreira na Europa"
+      }
+    },
+    {
+      "name": "Robinho",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pedaladas que viraram caso de polícia para as defesas e vaga na Seleção"
+      }
+    },
+    {
+      "name": "Ricardo Oliveira",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gols em série no início do ano antes da venda ao Valencia"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Referência de área no rodízio ofensivo do vice"
+      }
+    }
+  ]
+}

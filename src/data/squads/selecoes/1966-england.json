@@ -1,0 +1,276 @@
+{
+  "id": "1966-england",
+  "year": 1966,
+  "club": "England",
+  "shortName": "ENG",
+  "title": {
+    "pt": "Campeões Mundiais de 1966",
+    "en": "1966 World Champions",
+    "es": "Campeones Mundiales de 1966"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#CE1124",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em casa, os 'Wingless Wonders' de Alf Ramsey conquistaram tudo em Wembley: na final contra a Alemanha Ocidental, Geoff Hurst marcou o único hat-trick em uma final de Copa do Mundo, incluindo o polêmico gol da prorrogação que 'bateu na linha'.",
+    "en": "On home soil, Alf Ramsey's 'Wingless Wonders' won it all at Wembley: in the final against West Germany, Geoff Hurst scored the only hat-trick in a World Cup final, including the controversial extra-time goal that 'hit the line'.",
+    "es": "En casa, los 'Wingless Wonders' de Alf Ramsey lo conquistaron todo en Wembley: en la final contra Alemania Occidental, Geoff Hurst marcó el único hat-trick en una final de Copa del Mundo, incluyendo el polémico gol de la prórroga que 'pegó en la línea'."
+  },
+  "players": [
+    {
+      "name": "Gordon Banks",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Goalkeeper of the title-winning side with just 3 goals conceded in six matches, named to the Team of the Tournament — one of the greatest ever in the position."
+      }
+    },
+    {
+      "name": "George Cohen",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Tireless Fulham right-back, an automatic starter and named to the Team of the Tournament at the '66 World Cup."
+      }
+    },
+    {
+      "name": "Ray Wilson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Assured, quick left-back who started all six matches of the title-winning campaign."
+      }
+    },
+    {
+      "name": "Nobby Stiles",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Ramsey's toothless guard dog: he shut down Eusébio in the semi-final and danced with the trophy on the Wembley turf."
+      }
+    },
+    {
+      "name": "Jack Charlton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The Leeds giant, Bobby's older brother, the aerial pillar of the world champions' defence."
+      }
+    },
+    {
+      "name": "Bobby Moore",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The captain who lifted the Jules Rimet trophy at Wembley: flawless reading of the game and the pass that set up Hurst's third goal — a centre-back for every all-time XI."
+      }
+    },
+    {
+      "name": "Alan Ball",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The youngest in the side, he ran the whole final down the right and created the controversial third goal — the engine of Wembley at just 21."
+      }
+    },
+    {
+      "name": "Jimmy Greaves",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "England's greatest goalscorer of the era, a starter in the group stage until he was injured — he watched from the stands as deputy Hurst made history."
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "1966 Ballon d'Or winner and player of the tournament: his two thunderbolts against Portugal in the semi-final carried England to glory."
+      }
+    },
+    {
+      "name": "Geoff Hurst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the only hat-trick in a World Cup final: he came in for Greaves in the quarter-finals and never left the history books."
+      }
+    },
+    {
+      "name": "John Connelly",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Manchester United winger who played the opening match before Ramsey did away with wingers for good."
+      }
+    },
+    {
+      "name": "Ron Springett",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran backup goalkeeper, England's first-choice keeper at the '62 World Cup."
+      }
+    },
+    {
+      "name": "Peter Bonetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Chelsea's 'The Cat', Banks's loyal understudy in the title-winning squad."
+      }
+    },
+    {
+      "name": "Jimmy Armfield",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "England captain at the '62 World Cup and best full-back of that tournament, he accepted a backup role behind Cohen in '66."
+      }
+    },
+    {
+      "name": "Gerry Byrne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martin Peters",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "'Ten years ahead of his time', in Ramsey's words: he scored England's second goal in the final."
+      }
+    },
+    {
+      "name": "Ron Flowers",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Wolves veteran and a holdover from the '62 World Cup, he did not take the field in '66."
+      }
+    },
+    {
+      "name": "Norman Hunter",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Leeds's 'Bites Yer Legs', backup to the Moore and Jack Charlton pairing."
+      }
+    },
+    {
+      "name": "Terry Paine",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Southampton winger who played against Mexico before Ramsey settled on a side without wingers."
+      }
+    },
+    {
+      "name": "Ian Callaghan",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He played against France in the group stage; he would not return to the national team for another 11 years, an England record."
+      }
+    },
+    {
+      "name": "Roger Hunt",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Three goals in the group stage and impeccable dirty work: the workhorse forward who played all six matches of the title run."
+      }
+    },
+    {
+      "name": "George Eastham",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Classic Arsenal midfielder, a world champion without playing a minute in the tournament."
+      }
+    }
+  ]
+}

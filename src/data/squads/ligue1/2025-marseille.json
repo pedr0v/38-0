@@ -1,0 +1,254 @@
+{
+  "id": "2025-marseille",
+  "year": 2025,
+  "club": "Marseille",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Vice da Ligue 1 2025",
+    "en": "Ligue 1 2025 runners-up",
+    "es": "Subcampeón de la Ligue 1 2025"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#2faee0",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "A primeira temporada de Roberto De Zerbi no comando foi também a primeira do Olympique de Marseille sem competição europeia desde 2019–20. Mason Greenwood fez 21 gols na liga, empatado com Ousmane Dembélé, do PSG, no topo da artilharia, e o time terminou em segundo com 65 pontos, 19 atrás do campeão e quatro à frente do Monaco. Na Copa da França, caiu nos pênaltis para o Lille na fase de 32 avos de final.",
+    "en": "Roberto De Zerbi's first season in charge was also Marseille's first without European football since 2019–20. Mason Greenwood scored 21 league goals, level with PSG's Ousmane Dembélé at the top of the scoring chart, and Marseille finished second on 65 points, 19 behind the champions and four ahead of Monaco. In the Coupe de France they went out to Lille on penalties in the round of 32.",
+    "es": "La primera temporada de Roberto De Zerbi como entrenador fue también la primera del Olympique de Marsella sin competencia europea desde 2019–20. Mason Greenwood marcó 21 goles en la liga, igualado con Ousmane Dembélé, del PSG, en lo más alto de la tabla de goleadores, y el equipo terminó segundo con 65 puntos, 19 menos que el campeón y cuatro más que el Mónaco. En la Copa de Francia cayó por penales ante el Lille en los dieciseisavos de final."
+  },
+  "players": [
+    {
+      "name": "Gerónimo Rulli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Quentin Merlin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luiz Felipe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonardo Balerdi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ulisses Garcia",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Neal Maupay",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amine Gouiri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mason Greenwood",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amine Harit",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Derek Cornelius",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Faris Moumbagna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonathan Rowe",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Geoffrey Kondogbia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Valentin Rongier",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ismaël Bennacer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pierre-Emile Højbjerg",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrien Rabiot",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bilal Nadir",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pol Lirola",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Luis Henrique",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Keyliane Abdallah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michael Amir Murillo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amar Dedić",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

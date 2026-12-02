@@ -1,0 +1,274 @@
+{
+  "id": "austria-1954",
+  "year": 1954,
+  "club": "Austria",
+  "shortName": "AUT",
+  "title": {
+    "pt": "Terceiro lugar 1954",
+    "en": "Third Place 1954",
+    "es": "Tercer lugar 1954"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#ED2939",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Áustria virou de 3 a 0 para vencer a anfitriã Suíça por 7 a 5 na 'Hitzeschlacht' de Lausanne — ainda a partida com mais gols na história das Copas do Mundo, disputada sob quase 40°C de calor, com o goleiro Schmied seguindo em campo apesar de uma insolação. Após uma derrota de 6 a 1 na semifinal para a Alemanha Ocidental, venceram a campeã em exercício, o Uruguai, por 3 a 1 e ficaram em terceiro lugar.",
+    "en": "Austria came from 3-0 down to beat hosts Switzerland 7-5 in the 'Hitzeschlacht' of Lausanne — still the highest-scoring match in World Cup history, played in near-40°C heat with goalkeeper Schmied playing on through sunstroke. After a 6-1 semi-final defeat to West Germany, they beat reigning champions Uruguay 3-1 for third place.",
+    "es": "Austria remontó un 3-0 en contra para vencer a la anfitriona Suiza por 7-5 en la 'Hitzeschlacht' de Lausana — todavía el partido con más goles en la historia de las Copas del Mundo, disputado bajo casi 40°C de calor, con el portero Schmied jugando pese a una insolación. Tras una derrota de 6-1 en semifinales ante Alemania Occidental, vencieron a la campeona vigente, Uruguay, por 3-1 y se quedaron con el tercer lugar."
+  },
+  "players": [
+    {
+      "name": "Ernst Ocwirk",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "'Clockwork' Ocwirk, the last great attacking centre-half, captained Austria to third place, sealed the 3-1 win over champions Uruguay and was named in the tournament All-Star Team."
+      }
+    },
+    {
+      "name": "Gerhard Hanappi",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'Gschropp' — a universal footballer at home in every outfield position, and a trained engineer who later designed Rapid Vienna's stadium that now bears his name."
+      }
+    },
+    {
+      "name": "Ernst Happel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Iron centre-back with a cannonball free kick who became one of history's great coaches, winning the European Cup with both Feyenoord and Hamburg."
+      }
+    },
+    {
+      "name": "Erich Probst",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Six goals in Switzerland, including one in the 7-5 Hitzeschlacht, left him among the tournament's top scorers behind Golden Boot winner Kocsis."
+      }
+    },
+    {
+      "name": "Alfred Körner",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Rapid's flying left winger and younger of the Körner brothers, scorer of two goals in the 7-5 heat battle against Switzerland."
+      }
+    },
+    {
+      "name": "Theodor Wagner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Struck a hat-trick in the 7-5 Hitzeschlacht against the hosts — the centrepiece of the highest-scoring match the World Cup has ever seen."
+      }
+    },
+    {
+      "name": "Walter Zeman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The 'Tiger of Vienna', once rated among Europe's finest keepers, recalled for the semi-final against West Germany on a chastening afternoon."
+      }
+    },
+    {
+      "name": "Kurt Schmied",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Suffered sunstroke early in the Lausanne furnace yet played on — substitutions were forbidden — guided through the 7-5 win by his masseur shouting from behind the goal."
+      }
+    },
+    {
+      "name": "Karl Koller",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "First Vienna's tireless half-back who did the running that freed Ocwirk to dictate the play."
+      }
+    },
+    {
+      "name": "Robert Körner",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Rapid's right winger and elder Körner brother, supplier of the crosses that fuelled Austria's twelve-goal quarter-final."
+      }
+    },
+    {
+      "name": "Ernst Stojaspal",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Austria Wien's sharpshooter who converted the early penalty that set Austria on the way to the 3-1 third-place win over Uruguay."
+      }
+    },
+    {
+      "name": "Leopold Barschandt",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Steady left-sided defender who held the line through the chaos of Lausanne and the Uruguay decider."
+      }
+    },
+    {
+      "name": "Walter Schleger",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile Austria Wien forward who slotted in wherever coach Walter Nausch needed an extra runner."
+      }
+    },
+    {
+      "name": "Karl Stotz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Austria Wien full-back who deputised in defence during the Swiss campaign."
+      }
+    },
+    {
+      "name": "Robert Dienst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rapid's record league goalscorer — yet only a backup in the deepest attack Austria ever took to a World Cup."
+      }
+    },
+    {
+      "name": "Paul Halla",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young Rapid defender taken to Switzerland for experience ahead of a long international career."
+      }
+    },
+    {
+      "name": "Walter Kollmann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve stopper from Vienna who covered the heart of the defence."
+      }
+    },
+    {
+      "name": "Johann Riegler",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Squad midfielder who waited in reserve behind the celebrated Ocwirk-Koller axis."
+      }
+    },
+    {
+      "name": "Alfred Teinitzer",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup half-back who provided cover for the engine room without seeing action."
+      }
+    },
+    {
+      "name": "Karl Giesser",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve inside-forward in a squad so talented that internationals watched from the stands."
+      }
+    },
+    {
+      "name": "Walter Haummer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve forward who rounded out the attacking pool of Austria's last great World Cup side."
+      }
+    },
+    {
+      "name": "Franz Pelikan",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper who never left the bench in Switzerland."
+      }
+    }
+  ]
+}

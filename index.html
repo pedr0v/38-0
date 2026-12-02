@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#19713a" />
+    <meta name="apple-itunes-app" content="app-id=6797054356" />
+    <meta name="listdle-verification" content="117f6867-e896-4461-9c86-caa2485bab2b" />
+    <meta name="description" content="38-0, o jogo do 38 a 0: faça o draft de elencos históricos, dispute Copa do Mundo/Brasileirão e jogue multiplayer online com salas públicas ou privadas. Grátis no navegador." />
+    <meta name="keywords" content="simulador copa do mundo, jogo de draft de futebol, jogo de futebol multiplayer online, multiplayer futebol, simulador futebol multiplayer, draft brasileirão, premier league draft, copa do brasil, fa cup, simulador de futebol online, campanha perfeita, 38 a 0, manager de futebol" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://38zero.com.br/" />
+    <!-- hreflang: tell Google the PT version lives on .com.br and the EN version on .fun,
+         so each domain ranks for its own audience instead of being treated as a duplicate. -->
+    <link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/" />
+	    <link rel="alternate" hreflang="en" href="https://38nil.fun/" />
+	    <link rel="alternate" hreflang="x-default" href="https://38nil.fun/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="38-0" />
+    <meta property="og:title" content="38-0 — Jogo de Draft e Simulação de Futebol" />
+    <meta property="og:description" content="Faça draft de craques históricos, simule temporada/copa e jogue multiplayer online em salas públicas ou privadas. Grátis, no navegador." />
+    <meta property="og:url" content="https://38zero.com.br/" />
+    <meta property="og:image" content="https://38zero.com.br/og-pt.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="38-0 — Jogo de Draft e Simulação de Futebol" />
+    <meta name="twitter:description" content="Draft de craques históricos, simulação de temporada/copa e multiplayer online com salas públicas ou privadas. Grátis, no navegador." />
+    <meta name="twitter:image" content="https://38zero.com.br/og-pt.png" />
+    <!-- The static tags above default to the Portuguese .com.br version. This runs AFTER them (so the
+         elements exist) and rewrites the canonical/title/social metadata per host for English
+         domains/previews. JS-less social crawlers get the correct per-domain HTML from
+         functions/_middleware.ts. -->
+    <script>
+      (function () {
+        if (/\.com\.br$/.test(location.hostname)) return
+        var origin = 'https://' + location.host
+        var isWC = /(^|\.)8nil\.fun$/.test(location.hostname)
+        var title = isWC
+          ? '38-0 — World Cup Simulator | Draft a Legends XI'
+          : '38-0 — Football Draft & Simulation Game | Build the Perfect Season'
+        var desc = isWC
+          ? 'Draft football legends from classic national teams plus a 2026 edition, then simulate the tournament or play online multiplayer rooms. Free World Cup simulator in your browser.'
+          : '38-0, the perfect-season game: draft a dream XI, simulate a full season or cup run, or play online multiplayer rooms with humans + CPU. Free, in your browser.'
+        document.documentElement.setAttribute('lang', 'en')
+        document.title = title
+        var set = function (sel, attr, val) {
+          var el = document.querySelector(sel)
+          if (el) el.setAttribute(attr, val)
+        }
+        set('link[rel="canonical"]', 'href', origin + '/')
+        set('meta[name="description"]', 'content', desc)
+        set('meta[property="og:site_name"]', 'content', '38-0')
+        set('meta[property="og:title"]', 'content', title)
+        set('meta[property="og:description"]', 'content', desc)
+        set('meta[property="og:url"]', 'content', origin + '/')
+        set('meta[property="og:image"]', 'content', origin + (isWC ? '/og-wc.png' : '/og-en.png'))
+        set('meta[property="og:locale"]', 'content', 'en')
+        set('meta[name="twitter:title"]', 'content', title)
+        set('meta[name="twitter:description"]', 'content', desc)
+	        set('meta[name="twitter:image"]', 'content', origin + (isWC ? '/og-wc.png' : '/og-en.png'))
+	      })()
+	    </script>
+	    <script>
+	      (function () {
+	        var lang = 'en'
+	        try {
+	          var savedLang = localStorage.getItem('38-0:lang')
+	          if (savedLang === 'pt' || savedLang === 'en' || savedLang === 'es') lang = savedLang
+	          else if (/\.com\.br$/i.test(location.hostname)) lang = 'pt'
+	          else if (/^es/i.test(navigator.language || '')) lang = 'es'
+	        } catch (e) {
+	          lang = /\.com\.br$/i.test(location.hostname) ? 'pt' : 'en'
+	        }
+	        var theme = 'light'
+	        try {
+	          var savedTheme = localStorage.getItem('38-0:theme')
+	          if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme
+	          else if (matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark'
+	        } catch (e) {}
+	        var storedAuth = false
+	        try {
+	          for (var i = 0; i < localStorage.length; i++) {
+	            var key = localStorage.key(i)
+	            if (key && /^sb-.+-auth-token$/.test(key) && localStorage.getItem(key)) {
+	              storedAuth = true
+	              break
+	            }
+	          }
+	        } catch (e) {}
+	        // "Jogar agora" (the multiplayer queue): offered once a multiplayer answer told this device
+	        // when it opens, and that moment has passed (src/quickPlayLaunch.ts keeps the answer).
+	        var quickPlay = false
+	        try {
+	          var quickPlayLaunch = JSON.parse(localStorage.getItem('38-0:quick-play:v1') || 'null')
+	          quickPlay = !!quickPlayLaunch && typeof quickPlayLaunch.startsAt === 'number' && Date.now() >= quickPlayLaunch.startsAt
+	        } catch (e) {}
+	        var params = new URLSearchParams(location.search)
+	        var authBoot = storedAuth || /^\/admin\/members\/?$/.test(location.pathname) || params.has('paid') || params.has('account') || params.has('discord') || params.has('code')
+	        document.documentElement.dataset.theme = theme
+	        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang
+	        // The app shell of the site (src/appShell.ts): up to 640px with the `mobile_web_shell` flag
+	        // on, the app header and the tab bar in place of the site header; from 1024px with the
+	        // `desktop_shell` flag on, a side rail. The app reads each flag from the same keys
+	        // (src/remoteFlags.ts: the QA override, then the last answer of PostHog, which a visitor
+	        // who opted out of usage statistics does not keep) and with the same default: on while
+	        // there is no answer (a new device, an opted-out visitor), off for `false` or `control`.
+	        // So the first paint already has the layout the app will draw. The store apps decide
+	        // theirs under their boot loader (`app_shell`), never here.
+	        try {
+	          var root = document.documentElement
+	          if (!root.classList.contains('native-shell')) {
+	            var readJson = function (key) {
+	              try { return JSON.parse(localStorage.getItem(key) || 'null') } catch (e) { return null }
+	            }
+	            var shellFlagOn = function (name) {
+	              var flagOf = function (raw) {
+	                var value = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw[name] : undefined
+	                return typeof value === 'boolean' || (typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value)) ? value : undefined
+	              }
+	              var flag = flagOf(readJson('38-0:flags:override:v1'))
+	              if (flag === undefined && localStorage.getItem('38-0:analytics:opt-out:v1') !== '1') {
+	                var answer = readJson('38-0:flags:v2')
+	                if (answer && typeof answer === 'object' && answer.v === 1) flag = flagOf(answer.flags)
+	              }
+	              return flag === undefined || flag === true || (typeof flag === 'string' && flag !== 'control')
+	            }
+	            // One width has one shell: a phone never reads the flag of the rail, nor a desktop the phone's.
+	            if (matchMedia('(max-width: 640px)').matches) {
+	              if (shellFlagOn('mobile_web_shell')) root.classList.add('app-shell')
+	            } else if (matchMedia('(min-width: 1024px)').matches && shellFlagOn('desktop_shell')) root.classList.add('app-shell-rail')
+	          }
+	        } catch (e) {}
+	        window.__38ZERO_BOOT = {
+	          lang: lang,
+	          theme: theme,
+	          authBoot: authBoot,
+	          quickPlay: quickPlay
+	        }
+	      })()
+	    </script>
+	    <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-narrow-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-narrow-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/courier-prime-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- daily-duel-font-preload: vite.daily-duel-font.ts -->
+    <link rel="stylesheet" href="/fonts/38zero-fonts.css" />
+    <style id="critical-shell-css">
+      :root {
+        --paper: #f1e7d3;
+        --paper-dark: #e6d9bf;
+        --paper-card: #faf3e3;
+        --ink: #221c13;
+        --ink-soft: #4d4435;
+        --ink-rgb: 34, 28, 19;
+        --green: #19713a;
+        --green-dark: #0e4f27;
+        --yellow: #f0b313;
+        --red: #bd3327;
+        --blue: #1f4e9c;
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+        --asset-hotfix: 20260629;
+        --shadow: 0 1px 0 rgba(var(--ink-rgb), 0.22), 0 8px 18px -10px rgba(var(--ink-rgb), 0.65);
+        --shadow-sm: 0 1px 0 rgba(var(--ink-rgb), 0.18), 0 4px 10px -6px rgba(var(--ink-rgb), 0.55);
+      }
+      :root[data-theme='dark'] {
+        --paper: #16130d;
+        --paper-dark: #0f0d08;
+        --paper-card: #221e15;
+        --ink: #eadfc6;
+        --ink-soft: #b0a486;
+        --ink-rgb: 234, 223, 198;
+        --green: #2d9152;
+        --green-dark: #5fc886;
+        --yellow: #f0b313;
+        --red: #e25548;
+        --blue: #7da4e8;
+        --shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 10px 22px -10px rgba(0, 0, 0, 0.9);
+        --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4), 0 5px 12px -6px rgba(0, 0, 0, 0.8);
+      }
+      :root[data-theme='dark'] body {
+        background-image: radial-gradient(rgba(var(--ink-rgb), 0.07) 1px, transparent 1px);
+      }
+      :root[data-theme='dark'] .action-bar {
+        background: var(--paper-card);
+        box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.95);
+      }
+      :root[data-theme='dark'] .btn {
+        color: #1a160e;
+      }
+      :root[data-theme='dark'] .btn.green {
+        color: var(--ink);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        font-family: 'Archivo Narrow', system-ui, sans-serif;
+        background-color: var(--paper);
+        background-image: radial-gradient(rgba(var(--ink-rgb), 0.055) 1px, transparent 1px);
+        background-size: 7px 7px;
+        color: var(--ink);
+        min-height: 100vh;
+      }
+      .native-app body {
+        min-height: 100svh;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .app {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 16px 20px 100px;
+      }
+      .native-app .app {
+        padding-top: max(14px, var(--safe-top));
+        padding-right: max(20px, var(--safe-right));
+        padding-bottom: max(108px, calc(var(--safe-bottom) + 96px));
+        padding-left: max(20px, var(--safe-left));
+      }
+      /* The app header (src/components/SiteHeader.css), first-paint subset with the same values. */
+      .site-header {
+        --site-shadow: var(--ink);
+        --site-on-yellow: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 6px 0 12px;
+        border-bottom: 4px solid var(--ink);
+      }
+      :root[data-theme='dark'] .site-header {
+        --site-shadow: rgba(var(--ink-rgb), 0.45);
+        --site-on-yellow: #1a160e;
+      }
+      .site-header-brand {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+        min-width: 0;
+      }
+      .site-header-logo {
+        appearance: none;
+        flex: 0 0 auto;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--ink);
+        font-family: 'Anton', sans-serif;
+        font-size: 52px;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        user-select: none;
+      }
+      .site-logo-38 { color: var(--green-dark); }
+      .site-logo-0 { color: var(--red); }
+      .site-header-tagline {
+        min-width: 0;
+        color: var(--ink-soft);
+        font-size: 16px;
+        font-style: italic;
+      }
+      .site-header-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 12px;
+      }
+      .site-header .site-header-member {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        border: 3px solid var(--ink);
+        background: var(--yellow);
+        box-shadow: 3px 3px 0 var(--site-shadow);
+        padding: 6px 16px;
+        color: var(--site-on-yellow);
+        font-family: 'Anton', sans-serif;
+        font-size: 17px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .site-header-member-short { display: none; }
+      /* The Home of the website has no member button in its header: its member line is the one
+         member call of the screen. The store apps keep the button (their build marks <html>). */
+      html:not(.native-shell) .site-header [data-shell-member] { display: none; }
+      .site-header-signin {
+        min-height: 44px;
+        border: 2px solid var(--ink);
+        background: transparent;
+        padding: 8px 16px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .site-header-menu-button {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 44px;
+        border: 2px solid var(--ink);
+        background: transparent;
+        padding: 0;
+        color: var(--ink);
+        font-family: 'Anton', sans-serif;
+        font-size: 24px;
+        line-height: 1;
+      }
+      .btn {
+        font-family: 'Anton', sans-serif;
+        text-transform: uppercase;
+        font-size: 18px;
+        letter-spacing: 0.04em;
+        padding: 12px 26px;
+        border: 3px solid var(--ink);
+        background: var(--yellow);
+        color: var(--ink);
+        box-shadow: var(--shadow);
+        transition: transform 0.06s, box-shadow 0.06s;
+      }
+      .btn.green {
+        background: var(--green);
+        color: var(--paper-card);
+      }
+      /* The Home first-paint skeleton (index.html and HomeFirstPaintShell in src/App.tsx). It draws
+         the Home 1A frame in the order of the mounted Home: edition line, the "Jogar" block (Daily,
+         last solo setup, Multiplayer) and the solo grid, with close heights, so the page does not jump. */
+      .home-first-paint {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 30px;
+      }
+      .home-shell-edition {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--ink);
+        color: var(--ink-soft);
+        font-family: 'Courier Prime', monospace;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .home-shell-jogar { padding: 22px 0 32px; }
+      .home-shell-play-title {
+        margin-bottom: 16px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid var(--ink);
+        font: 400 30px/1 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-play-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        gap: 22px 28px;
+        align-items: start;
+      }
+      .home-shell-daily { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; padding-bottom: 0; }
+      .home-shell-play-grid > .home-shell-ficha { grid-column: 2; grid-row: 1; }
+      .home-shell-multi { grid-column: 2; grid-row: 2; align-self: stretch; }
+      .home-shell-card {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 12px;
+        border: 3px solid var(--ink);
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: 20px 22px 6px;
+      }
+      .home-shell-card,
+      .home-shell-play-grid > .home-shell-ficha { box-shadow: 6px 6px 0 var(--ink); }
+      :root[data-theme='dark'] .home-shell-card,
+      :root[data-theme='dark'] .home-shell-play-grid > .home-shell-ficha {
+        box-shadow: 6px 6px 0 rgba(var(--ink-rgb), 0.4);
+      }
+      .home-shell-card button { color: inherit; }
+      .home-shell-daily { background: var(--paper-card); }
+      .home-shell-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 12px;
+      }
+      .home-shell-kicker {
+        font-family: 'Courier Prime', monospace;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .home-shell-kicker.is-red { color: var(--red); }
+      .home-shell-kicker.is-yellow { color: var(--yellow); }
+      .home-shell-muted {
+        color: var(--ink-soft);
+        font-size: 14px;
+      }
+      .home-shell-daily-title {
+        font: 400 clamp(38px, 4.2vw, 54px)/1.13 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-placeholder {
+        display: block;
+        width: min(100%, 260px);
+        height: 8px;
+        background: rgba(var(--ink-rgb), 0.14);
+      }
+      .home-shell-meta { width: min(100%, 340px); height: 10px; margin: 4px 0; }
+      .home-shell-daily .home-shell-actions { align-items: center; margin-top: 4px; }
+      /* The Daily's top 3 opens where the block has two columns (Home: dailyMoreOpenAtMount). */
+      .home-shell-board { display: none; margin-top: -8px; }
+      .home-shell-rank-row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        align-items: center;
+        min-height: 36px;
+        border-top: 1px solid rgba(var(--ink-rgb), 0.22);
+        font: 400 20px 'Anton', sans-serif;
+        color: var(--ink-soft);
+      }
+      @media (min-width: 901px) {
+        .home-shell-board { display: block; }
+      }
+      .home-shell-attempts { width: 110px; }
+      .home-shell-other {
+        display: block;
+        min-height: 74px;
+        margin: auto -22px 0;
+        border-top: 3px solid var(--ink);
+        background: var(--paper);
+      }
+      .home-shell-more {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        border-top: 2px solid var(--ink);
+        color: var(--green);
+        font: 700 12px 'Courier Prime', monospace;
+        letter-spacing: 0.06em;
+      }
+      .home-shell-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: auto;
+      }
+      .home-shell-play {
+        box-shadow: 4px 4px 0 var(--ink);
+        padding: 14px 30px;
+        font-size: 24px;
+      }
+      :root[data-theme='dark'] .home-shell-play {
+        box-shadow: 4px 4px 0 rgba(var(--ink-rgb), 0.4);
+      }
+      .home-shell-multi {
+        background: var(--green-dark);
+        color: var(--paper);
+      }
+      :root[data-theme='dark'] .home-shell-multi {
+        background: color-mix(in srgb, var(--green) 42%, var(--paper-dark));
+        color: var(--ink);
+      }
+      .home-shell-multi { gap: 14px; padding: 22px; }
+      .home-shell-multi h2 {
+        font: 400 clamp(30px, 3vw, 44px)/0.92 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-multi-copy {
+        font-size: 16px;
+        opacity: 0.85;
+      }
+      .home-shell-create {
+        min-height: 54px;
+        border: 3px solid var(--ink);
+        background: var(--yellow);
+        padding: 12px 30px;
+        font: 400 24px 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-multi .home-shell-create { color: var(--ink); }
+      :root[data-theme='dark'] .home-shell-multi .home-shell-create { color: #1a160e; }
+      .home-shell-code {
+        display: flex;
+        align-items: center;
+        min-width: 130px;
+        border: 3px solid currentColor;
+        padding: 0 14px;
+        font: 700 20px 'Courier Prime', monospace;
+        letter-spacing: 0.12em;
+        opacity: 0.7;
+      }
+      .home-shell-solo {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .home-shell-solo h2 {
+        padding-bottom: 6px;
+        border-bottom: 2px solid var(--ink);
+        font: 400 30px/1 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-ficha {
+        display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        border: 3px solid var(--ink);
+        background: var(--paper-card);
+        padding: 18px 20px;
+      }
+      .home-shell-ficha .btn { margin-left: auto; padding: 8px 20px; font-size: 20px; }
+      .home-shell-chips { display: flex; flex: 1 1 100%; gap: 6px; }
+      .home-shell-chips span {
+        width: 92px;
+        height: 30px;
+        border: 1px solid var(--ink);
+        background: var(--paper);
+      }
+      .home-shell-kicker.is-small { font-size: 12px; }
+      .home-shell-team {
+        font: 400 20px/1.1 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .home-shell-comp {
+        display: flex;
+        min-height: 92px;
+        flex-direction: column;
+        gap: 4px;
+        border: 2px solid var(--ink);
+        background: var(--paper-card);
+        padding: 14px 16px;
+      }
+      .home-shell-comp strong {
+        font: 400 21px/1.05 'Anton', sans-serif;
+        text-transform: uppercase;
+      }
+      .home-shell-new {
+        margin-left: 6px;
+        background: var(--red);
+        padding: 2px 6px;
+        color: var(--paper-card);
+        font: 700 11px 'Courier Prime', monospace;
+        vertical-align: middle;
+      }
+      .home-shell-comp small {
+        color: var(--ink-soft);
+        font-size: 15px;
+      }
+      @media (max-width: 900px) {
+        .home-shell-jogar { padding: 18px 0 24px; }
+        .home-shell-play-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 18px; }
+        .home-shell-daily,
+        .home-shell-play-grid > .home-shell-ficha,
+        .home-shell-multi { grid-column: auto; grid-row: auto; }
+        .home-shell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 640px) {
+        .app {
+          padding-top: max(10px, var(--safe-top));
+          padding-right: max(12px, var(--safe-right));
+          padding-bottom: max(40px, var(--safe-bottom));
+          padding-left: max(12px, var(--safe-left));
+          overflow-x: hidden;
+        }
+        .native-app .app {
+          padding-bottom: max(40px, var(--safe-bottom));
+        }
+        .site-header {
+          gap: 10px;
+          padding: 4px 0 8px;
+          border-bottom-width: 3px;
+        }
+        .site-header-logo { font-size: 36px; }
+        .site-header-tagline,
+        .site-header-member-long {
+          display: none;
+        }
+        .site-header-signin {
+          padding: 0 14px;
+          font-size: 15px;
+        }
+        /* The store apps show no "Entrar" in the header of a phone: the member button stands there. */
+        .native-shell [data-shell-signin] { display: none; }
+        .site-header-actions { gap: 8px; }
+        .site-header .site-header-member {
+          border-width: 2px;
+          box-shadow: none;
+          padding: 0 12px;
+          font-size: 15px;
+        }
+        .site-header-member-short { display: inline; }
+        .site-header-menu-button {
+          width: 44px;
+          font-size: 22px;
+        }
+        .home-shell-edition {
+          justify-content: flex-start;
+          font-size: 11px;
+        }
+        .home-shell-edition span:nth-child(n + 2) { display: none; }
+        .home-shell-jogar { padding: 10px 0 18px; }
+        .home-shell-play-title { margin-bottom: 10px; padding-bottom: 4px; font-size: 22px; }
+        .home-shell-play-grid { gap: 12px; }
+        .home-shell-card,
+        .home-shell-play-grid > .home-shell-ficha { box-shadow: 4px 4px 0 var(--ink); }
+        .home-shell-card {
+          gap: 8px;
+          padding: 12px 14px 4px;
+        }
+        .home-shell-kicker { font-size: 12px; }
+        .home-shell-muted { font-size: 14px; }
+        .home-shell-daily-title { font-size: 30px; line-height: 1.05; }
+        .home-shell-meta { height: 10px; margin: 6px 0 16px; box-shadow: 0 16px 0 rgba(var(--ink-rgb), 0.14); }
+        .home-shell-daily .home-shell-actions { flex-direction: column; gap: 8px; }
+        .home-shell-attempts { margin: 4px auto 3px; }
+        .home-shell-other { min-height: 56px; margin: 0 -14px; }
+        .home-shell-daily { padding-bottom: 0; }
+        .home-shell-actions .home-shell-play {
+          width: 100%;
+          min-height: 50px;
+          padding: 8px 14px;
+          font-size: 20px;
+        }
+        .home-shell-multi { gap: 10px; padding: 12px 14px 14px; }
+        .home-shell-multi h2 { font-size: 26px; line-height: 0.95; }
+        .home-shell-multi-more,
+        .home-shell-multi-copy { display: none; }
+        .home-shell-multi .home-shell-actions {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 10px;
+        }
+        .home-shell-create { min-height: 48px; padding: 0 8px; font-size: 19px; }
+        .home-shell-code { min-width: 0; font-size: 16px; }
+        .home-shell-play-grid > .home-shell-ficha { gap: 8px; padding: 12px 14px 14px; }
+        .home-shell-team { font-size: 18px; }
+        .home-shell-ficha .btn { width: 100%; min-height: 48px; margin-left: 0; font-size: 19px; }
+        .home-shell-solo { gap: 10px; }
+        .home-shell-solo h2 { font-size: 22px; }
+        .home-shell-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+        }
+        .home-shell-comp {
+          min-height: 46px;
+          justify-content: center;
+          gap: 0;
+          padding: 5px 10px;
+        }
+        .home-shell-comp strong { font-size: 15px; }
+        .home-shell-comp small { display: none; }
+      }
+      /* The side rail of the desktop shell (src/components/appShell/AppShell.css), for the first
+         paint: the block between the two marks repeats the same block of that file, rule for rule
+         (tests/desktop-shell-first-paint.test.tsx). The static rail below shows only with the class
+         the boot script sets, and then the static site header gives way to it. */
+      html:not(.app-shell-rail) #root > .app-rail[data-shell-rail] { display: none; }
+      html.app-shell-rail #root > .app > .site-header { display: none; }
+      /* Beside the rail the column is narrower than the page of the site: while the web fonts load,
+         the two cards on the right wrap onto more lines and get taller than the Daily card. The
+         Daily card holds the height of the row, so the font swap moves nothing under the block. */
+      html.app-shell-rail .home-shell-play-grid > .home-shell-daily { min-height: 600px; }
+      /* In that narrower Daily card the wide fallback button would push the line beside it onto a
+         row of its own, and the font swap would bring it back: it stays on the row and gives way. */
+      html.app-shell-rail .home-shell-daily .home-shell-actions { flex-wrap: nowrap; }
+      html.app-shell-rail .home-shell-daily .home-shell-attempts { flex: 0 1 110px; min-width: 0; }
+      /* first-paint:start */
+      html.app-shell-rail {
+        --shell-max: 1280px;
+        --rail-w: 208px;
+        --rail-gap: 28px;
+        --rail-pad: 20px;
+        --rail-logo: 54px;
+        --rail-item-flow: row;
+        --rail-item-justify: flex-start;
+        --rail-item-gap: 12px;
+        --rail-item-h: 50px;
+        --rail-item-pad: 0 10px;
+        --rail-label: 18px;
+        --rail-label-spacing: 0.05em;
+        --rail-badge-position: static;
+        --rail-text: flex;
+        --rail-account-justify: flex-start;
+        scroll-padding-top: 0;
+      }
+
+      /* The rail as icons with a small label, below 1280px. */
+      @media (max-width: 1279px) {
+        html.app-shell-rail {
+          --rail-w: 76px;
+          --rail-gap: 20px;
+          --rail-pad: 10px;
+          --rail-logo: 27px;
+          --rail-item-flow: column;
+          --rail-item-justify: center;
+          --rail-item-gap: 3px;
+          --rail-item-h: 62px;
+          --rail-item-pad: 6px 0;
+          --rail-label: 10px;
+          --rail-label-spacing: 0.02em;
+          --rail-badge-position: absolute;
+          --rail-text: none;
+          --rail-account-justify: center;
+        }
+      }
+
+      html.app-shell-rail #root {
+        display: grid;
+        grid-template-columns:
+          minmax(16px, 1fr)
+          var(--rail-w)
+          var(--rail-gap)
+          minmax(0, calc(var(--shell-max) - 32px - var(--rail-w) - var(--rail-gap)))
+          minmax(16px, 1fr);
+        align-items: start;
+      }
+
+      /* What is above the shell (the announcement bar, a notice) takes the whole width. */
+      html.app-shell-rail #root > * { grid-column: 1 / -1; }
+      html.app-shell-rail #root > .app-rail { grid-column: 2; }
+
+      /* The page beside the rail: the grid gives it its width. */
+      html.app-shell-rail #root > .app {
+        grid-column: 4;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+        padding: 22px 0 100px;
+      }
+
+      .app-rail {
+        position: sticky;
+        top: var(--rail-top, 0px);
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: calc(100vh - var(--rail-top, 0px));
+        height: calc(100dvh - var(--rail-top, 0px));
+        border-right: 1.5px solid var(--ink);
+        padding: 20px var(--rail-pad) 20px 0;
+      }
+
+      .app-rail-logo {
+        align-self: flex-start;
+        color: var(--ink);
+        font: 400 var(--rail-logo)/0.9 'Anton', sans-serif;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .app-rail-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 22px;
+      }
+
+      .app-rail-item {
+        appearance: none;
+        position: relative;
+        display: flex;
+        flex-direction: var(--rail-item-flow);
+        align-items: center;
+        justify-content: var(--rail-item-justify);
+        gap: var(--rail-item-gap);
+        box-sizing: border-box;
+        width: 100%;
+        min-height: var(--rail-item-h);
+        border: 2px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        padding: var(--rail-item-pad);
+        color: var(--ink-soft);
+        font: 700 var(--rail-label)/1.1 'Archivo Narrow', system-ui, sans-serif;
+        letter-spacing: var(--rail-label-spacing);
+        text-align: left;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background-color 100ms;
+      }
+
+      .app-rail-item svg { flex: none; width: 26px; height: 26px; }
+
+      .app-rail-label {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .app-rail-item[aria-current='page'] {
+        border-color: var(--ink);
+        background: var(--paper-card);
+        color: var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      :root[data-theme='dark'] .app-rail-item[aria-current='page'] { box-shadow: 3px 3px 0 #000; }
+
+      .app-rail-item[aria-current='page'] .app-tab-fill { fill: var(--yellow); }
+
+      .app-rail-rule {
+        height: 1px;
+        margin: 10px 0;
+        background: rgba(var(--ink-rgb), 0.16);
+      }
+      /* first-paint:end */
+      /* The app shell of a phone (src/components/appShell/AppShell.css; the masthead of the Jogar tab
+         is src/components/home/JogarMasthead.css), for the first paint. With the class the boot
+         script sets, the static header, masthead and tab bar below stand where the app draws its
+         own, and the static site header and the frame of the site's Home give way, as they do under
+         the mounted shell: that tab waits with its masthead alone. The page keeps the room of the
+         header and of the tab bar. Without the class none of the three has a box. */
+      #root [data-shell-phone] { display: none; }
+      @media (max-width: 640px) {
+        html.app-shell:not(.app-shell-rail) #root > .app[data-shell-page] > .site-header,
+        html.app-shell:not(.app-shell-rail) #root > .app[data-shell-page] > .home-first-paint { display: none; }
+        html.app-shell:not(.app-shell-rail) #root > .app-header[data-shell-phone],
+        html.app-shell:not(.app-shell-rail) #root > .app[data-shell-page] > .jogar-masthead[data-shell-phone] { display: block; }
+        html.app-shell:not(.app-shell-rail) #root > .app-tabbar[data-shell-phone] { display: grid; }
+        /* The static page is `.app.app-shell-on.has-app-tabbar`: under the header, above the tab bar,
+           with the sides the page of a tab has (the masthead never steps sideways). */
+        html.app-shell:not(.app-shell-rail) #root > .app[data-shell-page] {
+          --shell-bottom: calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px));
+          --app-page-pad: 16px;
+          padding-top: 6px;
+          padding-right: max(var(--app-page-pad), var(--safe-right));
+          padding-bottom: calc(var(--shell-bottom) + 28px);
+          padding-left: max(var(--app-page-pad), var(--safe-left));
+        }
+      }
+      /* The rules between the two marks repeat declarations of those two files, value for value
+         (tests/mobile-shell-first-paint.test.tsx): the static boxes have the measures of the real ones. */
+      /* phone-first-paint:start */
+      :root {
+        --shell-header-h: 48px;
+        --shell-tabbar-h: 56px;
+      }
+
+      .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        padding-top: var(--safe-top);
+        background: var(--paper);
+      }
+
+      .app-header-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        max-width: 1180px;
+        height: var(--shell-header-h);
+        margin: 0 auto;
+        padding: 0 max(6px, var(--safe-right)) 0 max(6px, var(--safe-left));
+      }
+
+      .app-header-left { display: flex; justify-self: start; min-width: 0; max-width: 100%; }
+      .app-header-right { display: flex; justify-self: end; gap: 2px; }
+
+      .app-header-icon {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 22px;
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .app-header-icon svg { width: 24px; height: 24px; }
+
+      .app-shell-logo { white-space: nowrap; }
+
+      .app-tabbar {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        height: calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px));
+        border-top: 2px solid var(--ink);
+        background: var(--paper-card);
+        padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      }
+
+      .app-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-width: 0;
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        padding: 0 2px;
+        color: rgba(var(--ink-rgb), 0.62);
+      }
+
+      .app-tab[aria-current='page'] { color: var(--ink); }
+
+      .app-tab-icon { position: relative; display: flex; }
+      .app-tab-icon svg { width: 26px; height: 26px; }
+      .app-tab[aria-current='page'] .app-tab-fill { fill: var(--yellow); }
+
+      .app-tab-label {
+        max-width: 100%;
+        overflow: hidden;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        line-height: 1.1;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .jogar-masthead { padding-top: 2px; }
+
+      .jogar-masthead-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 4px;
+        border-bottom: 3px solid var(--ink);
+        padding-bottom: 6px;
+      }
+
+      .jogar-masthead-logo {
+        margin: 0;
+        color: var(--ink);
+        font-family: 'Anton', sans-serif;
+        font-size: 44px;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        line-height: 0.9;
+        text-transform: uppercase;
+      }
+
+      .jogar-masthead-kicker,
+      .jogar-edition {
+        color: rgba(var(--ink-rgb), 0.68);
+        font-family: 'Courier Prime', monospace;
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .jogar-masthead-kicker { margin-bottom: 4px; }
+
+      .jogar-edition {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 14px;
+        border-bottom: 1px solid var(--ink);
+        padding: 4px 0 5px;
+      }
+
+      .jogar-edition > span { white-space: nowrap; }
+      /* phone-first-paint:end */
+    </style>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>38-0 — Jogo de Draft do Brasileirão | A Campanha Perfeita</title>
+    <script>
+      window.addEventListener('error', function (event) {
+        var target = event.target
+        if (!target || target.tagName !== 'SCRIPT' || target.type !== 'module') return
+        try {
+          var key = '38-0:chunk-reload'
+          if (sessionStorage.getItem(key) !== '1') {
+            sessionStorage.setItem(key, '1')
+            var url = new URL(location.href)
+            url.searchParams.set('_v', Date.now().toString(36))
+            location.replace(url.toString())
+            return
+          }
+        } catch (e) {}
+        var showBootError = function () {
+          var root = document.getElementById('root')
+          if (!root || root.children.length) return
+          root.innerHTML = '<div class="loading" role="alert">Falha ao carregar. Atualize a página.</div>'
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showBootError, { once: true })
+        else showBootError()
+      }, true)
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["VideoGame", "WebApplication"],
+      "name": "38-0",
+      "alternateName": ["38 a 0", "38zero", "Simulador de Copa do Mundo", "O Brasileirão Perfeito", "Jogo de Futebol Multiplayer", "Multiplayer Football Draft"],
+      "url": "https://38zero.com.br/",
+      "description": "Jogo gratuito de draft, simulação e multiplayer online de futebol: sorteie elencos históricos, escale seu time e dispute uma temporada ou copa inteira — Brasileirão, Premier League, Copa do Brasil, FA Cup e Copa do Mundo.",
+      "inLanguage": ["pt-BR", "en", "es"],
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "gamePlatform": "Navegador",
+      "genre": ["futebol", "draft", "simulação esportiva", "multiplayer online", "simulador de copa do mundo"],
+      "keywords": "simulador copa do mundo, jogo de draft de futebol, jogo de futebol multiplayer online, multiplayer futebol, draft brasileirão, premier league draft, copa do brasil, fa cup, campanha perfeita, 38 a 0, manager de futebol",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      "image": "https://38zero.com.br/og-pt.png"
+    }
+    </script>
+	</head>
+	  <body>
+	    <div id="root">
+	      <div class="app-rail" data-shell-rail aria-hidden="true" inert>
+	        <span class="app-rail-logo"><span class="site-logo-38">38</span><span>–</span><span class="site-logo-0">0</span></span>
+	        <div class="app-rail-nav">
+	          <span class="app-rail-item" data-tab="play" data-shell-rail-home><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="13" cy="13" r="10" /><path d="m13 8.2 4.4 3.2-1.7 5.1h-5.4l-1.7-5.1z" /><path d="M13 3v5.2M22.4 10.2l-5 1.2M18.8 21l-3.1-4.5M7.2 21l3.1-4.5M3.6 10.2l5 1.2" /></svg><span class="app-rail-label" data-shell-text="railPlay">Jogar</span></span>
+	          <span class="app-rail-item" data-tab="multi"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="9.5" cy="9" r="3.6" /><path class="app-tab-fill" d="M2.5 21c.6-4 3.3-6.2 7-6.2s6.4 2.2 7 6.2z" /><circle cx="17.8" cy="8.2" r="3" /><path d="M18.5 13.6c3 .3 4.6 2.4 5 5.4h-4.6" /></svg><span class="app-rail-label" data-shell-text="railMulti">Multi</span></span>
+	          <span class="app-rail-item" data-tab="passport"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M5 3h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5z" /><circle cx="13" cy="11" r="4" /><path d="M9 18.5h8M8 3v20" /></svg><span class="app-rail-label" data-shell-text="railPassport">Passaporte</span></span>
+	          <span class="app-rail-item" data-tab="profile"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M13 2.8 21.5 6v6.6c0 5.2-3.6 8.9-8.5 10.6-4.9-1.7-8.5-5.4-8.5-10.6V6z" /><circle cx="13" cy="10.5" r="2.8" /><path d="M8.6 17.6c.8-2.3 2.4-3.4 4.4-3.4s3.6 1.1 4.4 3.4" /></svg><span class="app-rail-label" data-shell-text="railProfile">Perfil</span></span>
+	          <span class="app-rail-rule"></span>
+	          <span class="app-rail-item app-rail-notices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4z" /><path d="M10 21h4" /></svg><span class="app-rail-label" data-shell-text="railNotices">Avisos</span></span>
+	        </div>
+	      </div>
+	      <!-- The header of the app shell on a phone, for the first paint (the critical CSS above shows it
+	           only with the class of the boot script). The bell is the Home's: the script below removes
+	           it at any other address. -->
+	      <div class="app-header" data-shell-phone aria-hidden="true" inert>
+	        <div class="app-header-row">
+	          <span class="app-header-left"></span>
+	          <span class="app-header-title"></span>
+	          <span class="app-header-right"><span class="app-header-icon" data-shell-phone-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4z" /><path d="M10 21h4" /></svg></span></span>
+	        </div>
+	      </div>
+	      <!-- The tab bar of the app shell on a phone, for the first paint: the icons and the labels of
+	           AppTabBar.tsx (the labels are those of the rail). It is fixed to the bottom of the window,
+	           so it stands before the long static page: the first piece of the document a slow
+	           connection delivers already has it. -->
+	      <div class="app-tabbar" data-shell-phone aria-hidden="true" inert>
+	        <span class="app-tab" data-tab="play" data-shell-tab-home><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="13" cy="13" r="10" /><path d="m13 8.2 4.4 3.2-1.7 5.1h-5.4l-1.7-5.1z" /><path d="M13 3v5.2M22.4 10.2l-5 1.2M18.8 21l-3.1-4.5M7.2 21l3.1-4.5M3.6 10.2l5 1.2" /></svg></span><span class="app-tab-label" data-shell-text="railPlay">Jogar</span></span>
+	        <span class="app-tab" data-tab="multi"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="9.5" cy="9" r="3.6" /><path class="app-tab-fill" d="M2.5 21c.6-4 3.3-6.2 7-6.2s6.4 2.2 7 6.2z" /><circle cx="17.8" cy="8.2" r="3" /><path d="M18.5 13.6c3 .3 4.6 2.4 5 5.4h-4.6" /></svg></span><span class="app-tab-label" data-shell-text="railMulti">Multi</span></span>
+	        <span class="app-tab" data-tab="passport"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M5 3h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5z" /><circle cx="13" cy="11" r="4" /><path d="M9 18.5h8M8 3v20" /></svg></span><span class="app-tab-label" data-shell-text="railPassport">Passaporte</span></span>
+	        <span class="app-tab" data-tab="profile"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M13 2.8 21.5 6v6.6c0 5.2-3.6 8.9-8.5 10.6-4.9-1.7-8.5-5.4-8.5-10.6V6z" /><circle cx="13" cy="10.5" r="2.8" /><path d="M8.6 17.6c.8-2.3 2.4-3.4 4.4-3.4s3.6 1.1 4.4 3.4" /></svg></span><span class="app-tab-label" data-shell-text="railProfile">Perfil</span></span>
+	      </div>
+	      <div class="app" data-shell-page aria-hidden="true" inert>
+	        <header class="site-header is-home">
+	          <div class="site-header-brand">
+	            <button class="site-header-logo" type="button" aria-label="Voltar ao inicio" data-shell-aria-label="homeLabel">
+	              <span class="site-logo-38" aria-hidden="true">38</span><span class="site-logo-dash" aria-hidden="true">–</span><span class="site-logo-0" aria-hidden="true">0</span>
+	            </button>
+	            <p class="site-header-tagline" data-shell-text="tagline">o jornal da campanha perfeita</p>
+	          </div>
+	          <div class="site-header-actions">
+	            <button type="button" class="site-header-member" data-shell-member><span aria-hidden="true">★ </span><span class="site-header-member-long" data-shell-text="memberLong">Seja membro</span><span class="site-header-member-short" data-shell-text="memberShort">Membro</span></button>
+	            <button type="button" class="site-header-signin" data-shell-signin data-shell-text="signIn">Entrar</button>
+	            <button type="button" class="site-header-menu-button" aria-label="Abrir menu" data-shell-aria-label="menuLabel"><span aria-hidden="true">≡</span></button>
+	          </div>
+	        </header>
+
+	        <!-- The masthead of the Jogar tab (JogarMasthead.tsx), in the phone shell only. -->
+	        <div class="jogar-masthead" data-shell-phone data-shell-phone-home>
+	          <div class="jogar-masthead-row">
+	            <p class="jogar-masthead-logo"><span class="app-shell-logo"><span class="site-logo-38">38</span><span>–</span><span class="site-logo-0">0</span></span></p>
+	            <span class="jogar-masthead-kicker" data-shell-text="railPlay">Jogar</span>
+	          </div>
+	          <p class="jogar-edition"><span data-shell-masthead-date>—</span><span data-shell-text="editionNumber">Edição nº —</span></p>
+	        </div>
+
+	        <div class="home-screen home-first-paint" aria-busy="true">
+	          <p class="home-shell-edition">
+	            <span data-shell-date>—</span>
+	            <span data-shell-text="editionNumber">Edição nº —</span>
+	            <span class="home-shell-edition-extra">—</span>
+	          </p>
+	          <section class="home-shell-jogar" aria-labelledby="static-shell-play-title">
+	            <h2 id="static-shell-play-title" class="home-shell-play-title" data-shell-text="playTitle">Jogar</h2>
+	            <div class="home-shell-play-grid">
+	              <section class="home-shell-card home-shell-daily" aria-labelledby="static-shell-daily-title">
+	                <div class="home-shell-top">
+	                  <span class="home-shell-kicker is-red" data-shell-text="dailyLabel">DESAFIO DO DIA #—</span>
+	                  <span class="home-shell-muted" data-shell-text="dailyCountdown">novo em --:--:--</span>
+	                </div>
+	                <h1 id="static-shell-daily-title" class="home-shell-daily-title" data-shell-text="dailyTitle">— × —</h1>
+	                <p class="home-shell-muted" data-shell-text="dailySameDraw">Mesmo sorteio pra todo mundo.</p>
+	                <span class="home-shell-placeholder home-shell-meta" aria-hidden="true"></span>
+	                <div class="home-shell-actions">
+	                  <button type="button" class="btn green home-shell-play" data-shell-text="dailyCta">JOGAR O DESAFIO →</button>
+	                  <span class="home-shell-placeholder home-shell-attempts" aria-hidden="true"></span>
+	                </div>
+	                <p class="home-shell-more" data-shell-text="dailyMore">TOP 3, RANKING E COMO FUNCIONA</p>
+	                <div class="home-shell-board" aria-hidden="true">
+	                  <div class="home-shell-rank-row"><span>#1</span><span class="home-shell-placeholder"></span></div>
+	                  <div class="home-shell-rank-row"><span>#2</span><span class="home-shell-placeholder"></span></div>
+	                  <div class="home-shell-rank-row"><span>#3</span><span class="home-shell-placeholder"></span></div>
+	                </div>
+	                <span class="home-shell-other" aria-hidden="true"></span>
+	              </section>
+
+	              <div class="home-shell-ficha">
+	                <span class="home-shell-kicker is-red is-small" data-shell-text="campaignTitle">SUA CAMPANHA</span>
+	                <span class="home-shell-team" data-shell-text="campaignTeam">MEU ESQUADRÃO · Copa do Mundo</span>
+	                <span class="home-shell-chips" aria-hidden="true"><span></span><span></span><span></span></span>
+	                <button type="button" class="btn green" data-shell-text="rollDraft">ROLAR O SORTEIO →</button>
+	              </div>
+
+	              <section class="home-shell-card home-shell-multi" aria-labelledby="static-shell-multiplayer-title">
+	                <p class="home-shell-kicker is-yellow" data-shell-text="multiplayerKicker">MULTIPLAYER · AO VIVO</p>
+	                <h2 id="static-shell-multiplayer-title"><span data-shell-text="multiplayerHeadline">Chama os amigos.</span> <span class="home-shell-multi-more" data-shell-text="multiplayerHeadlineMore">A melhor campanha leva.</span></h2>
+	                <p class="home-shell-multi-copy" data-shell-text="multiplayerCopy">Cada um faz o próprio sorteio e joga o mesmo campeonato. Vaga vazia vira CPU.</p>
+	                <div class="home-shell-actions">
+	                  <button type="button" class="home-shell-create" data-shell-text="multiplayerCta">Jogar →</button>
+	                  <span class="home-shell-code" data-shell-text="roomCode">CÓDIGO</span>
+	                </div>
+	              </section>
+	            </div>
+	          </section>
+
+	          <section class="home-shell-solo" aria-labelledby="static-shell-solo-title">
+	            <h2 id="static-shell-solo-title" data-shell-text="soloTitle">Jogar sozinho</h2>
+	            <div class="home-shell-grid">
+	              <div class="home-shell-comp"><strong data-shell-text="brazilCompetitionName">Brasileirão</strong><small data-shell-text="brPreviewDesc">2026 ou Clássico · 3 formatos</small></div>
+	              <div class="home-shell-comp"><strong><span data-shell-text="libCompetitionName">Libertadores</span><span class="home-shell-new" data-shell-text="newBadge">NOVO</span></strong><small data-shell-text="libPreviewDesc">os maiores campeões da América</small></div>
+	              <div class="home-shell-comp"><strong data-shell-text="englishCompetitionName">Premier League</strong><small data-shell-text="premierPreviewDesc">liga inglesa, turno e returno</small></div>
+	              <div class="home-shell-comp"><strong data-shell-text="worldCupName">Copa do Mundo</strong><small data-shell-text="worldCupPreviewDesc">Clássica ou 2026</small></div>
+	            </div>
+	          </section>
+	        </div>
+	      </div>
+	    </div>
+	    <script>
+	      (function () {
+	        var boot = window.__38ZERO_BOOT || { lang: 'pt', theme: 'light', authBoot: false }
+	        var copy = {
+	          pt: {
+	            homeLabel: 'Voltar ao inicio',
+	            tagline: 'o jornal da campanha perfeita',
+	            memberLong: 'Seja membro',
+	            memberShort: 'Membro',
+	            signIn: 'Entrar',
+	            menuLabel: 'Abrir menu',
+	            railPlay: 'Jogar',
+	            railMulti: 'Multi',
+	            railPassport: 'Passaporte',
+	            railProfile: 'Perfil',
+	            railNotices: 'Avisos',
+	            editionNumber: 'Edição nº —',
+            playTitle: 'Jogar',
+	            dailyLabel: 'DESAFIO DO DIA #—',
+	            dailyCountdown: 'novo em --:--:--',
+	            dailyTitle: '— × —',
+	            dailySameDraw: 'Mesmo sorteio pra todo mundo.',
+	            dailyMore: 'TOP 3, RANKING E COMO FUNCIONA',
+	            dailyCta: 'JOGAR O DESAFIO →',
+	            multiplayerKicker: 'MULTIPLAYER · AO VIVO',
+	            multiplayerHeadline: 'Chama os amigos.',
+	            multiplayerHeadlineMore: 'A melhor campanha leva.',
+	            multiplayerCopy: 'Cada um faz o próprio sorteio e joga o mesmo campeonato. Vaga vazia vira CPU.',
+	            multiplayerCta: 'Jogar →',
+	            roomCode: 'CÓDIGO',
+	            soloTitle: 'Jogar sozinho',
+	            campaignTitle: 'SUA CAMPANHA',
+	            campaignTeam: 'MEU ESQUADRÃO · Copa do Mundo',
+	            rollDraft: 'ROLAR O SORTEIO →',
+	            brazilCompetitionName: 'Brasileirão',
+	            brPreviewDesc: '2026 ou Clássico · 3 formatos',
+	            libCompetitionName: 'Libertadores',
+	            newBadge: 'NOVO',
+	            libPreviewDesc: 'os maiores campeões da América',
+	            englishCompetitionName: 'Premier League',
+	            premierPreviewDesc: 'liga inglesa, turno e returno',
+	            worldCupName: 'Copa do Mundo',
+	            worldCupPreviewDesc: 'Clássica ou 2026'
+	          },
+	          en: {
+	            homeLabel: 'Back to home',
+	            tagline: 'the paper of the perfect campaign',
+	            memberLong: 'Become a member',
+	            memberShort: 'Member',
+	            signIn: 'Sign in',
+	            menuLabel: 'Open menu',
+	            railPlay: 'Play',
+	            railMulti: 'Multi',
+	            railPassport: 'Passport',
+	            railProfile: 'Profile',
+	            railNotices: 'Alerts',
+	            editionNumber: 'Edition no. —',
+            playTitle: 'Play',
+	            dailyLabel: 'DAILY CHALLENGE #—',
+	            dailyCountdown: 'new in --:--:--',
+	            dailyTitle: '— × —',
+	            dailySameDraw: 'Same draw for everyone.',
+	            dailyMore: 'TOP 3, LEADERBOARD AND HOW IT WORKS',
+	            dailyCta: 'PLAY THE CHALLENGE →',
+	            multiplayerKicker: 'MULTIPLAYER · LIVE',
+	            multiplayerHeadline: 'Call your friends.',
+	            multiplayerHeadlineMore: 'The best campaign wins.',
+	            multiplayerCopy: 'Everyone rolls their own draft and plays the same competition. Empty seats become CPU.',
+	            multiplayerCta: 'Play →',
+	            roomCode: 'CODE',
+	            soloTitle: 'Play solo',
+	            campaignTitle: 'YOUR CAMPAIGN',
+	            campaignTeam: 'MY SQUAD · World Cup',
+	            rollDraft: 'ROLL THE DRAFT →',
+	            brazilCompetitionName: 'Brasileirão',
+	            brPreviewDesc: '2026 or Classic · 3 formats',
+	            libCompetitionName: 'Libertadores',
+	            newBadge: 'NEW',
+	            libPreviewDesc: 'the greatest champions of the Americas',
+	            englishCompetitionName: 'Premier League',
+	            premierPreviewDesc: 'English league, home and away',
+	            worldCupName: 'World Cup',
+	            worldCupPreviewDesc: 'Classic or 2026'
+	          },
+	          es: {
+	            homeLabel: 'Volver al inicio',
+	            tagline: 'el diario de la campaña perfecta',
+	            memberLong: 'Hazte miembro',
+	            memberShort: 'Miembro',
+	            signIn: 'Entrar',
+	            menuLabel: 'Abrir menú',
+	            railPlay: 'Jugar',
+	            railMulti: 'Multi',
+	            railPassport: 'Pasaporte',
+	            railProfile: 'Perfil',
+	            railNotices: 'Avisos',
+	            editionNumber: 'Edición n.º —',
+            playTitle: 'Jugar',
+	            dailyLabel: 'DESAFÍO DEL DÍA #—',
+	            dailyCountdown: 'nuevo en --:--:--',
+	            dailyTitle: '— × —',
+	            dailySameDraw: 'El mismo sorteo para todos.',
+	            dailyMore: 'TOP 3, RANKING Y CÓMO FUNCIONA',
+	            dailyCta: 'JUGAR EL DESAFÍO →',
+	            multiplayerKicker: 'MULTIJUGADOR · EN VIVO',
+	            multiplayerHeadline: 'Llama a tus amigos.',
+	            multiplayerHeadlineMore: 'Gana la mejor campaña.',
+	            multiplayerCopy: 'Cada uno hace su propio sorteo y juega el mismo campeonato. Los lugares vacíos son CPU.',
+	            multiplayerCta: 'Jugar →',
+	            roomCode: 'CÓDIGO',
+	            soloTitle: 'Jugar solo',
+	            campaignTitle: 'TU CAMPAÑA',
+	            campaignTeam: 'MI ESCUADRA · Copa del Mundo',
+	            rollDraft: 'TIRAR EL SORTEO →',
+	            brazilCompetitionName: 'Brasileirão',
+	            brPreviewDesc: '2026 o Clásico · 3 formatos',
+	            libCompetitionName: 'Libertadores',
+	            newBadge: 'NUEVO',
+	            libPreviewDesc: 'los mayores campeones de América',
+	            englishCompetitionName: 'Premier League',
+	            premierPreviewDesc: 'liga inglesa, ida y vuelta',
+	            worldCupName: 'Copa del Mundo',
+	            worldCupPreviewDesc: 'Clásica o 2026'
+	          }
+	        }
+	        var text = copy[boot.lang] || copy.en
+	        var setAttr = function (node, attr, key) {
+	          if (node && text[key]) node.setAttribute(attr, text[key])
+	        }
+	        document.querySelectorAll('[data-shell-text]').forEach(function (node) {
+	          var key = node.getAttribute('data-shell-text')
+	          if (key && text[key]) node.textContent = text[key]
+	        })
+	        // The multiplayer button of the Home says "Jogar agora" while the queue is offered
+	        // (MultiplayerCard.tsx, HomeFirstPaintShell.tsx).
+	        if (boot.quickPlay) {
+	          var quickCta = document.querySelector('[data-shell-text="multiplayerCta"]')
+	          if (quickCta) quickCta.textContent = boot.lang === 'pt' ? 'Jogar agora →' : boot.lang === 'es' ? 'Jugar ahora →' : 'Play now →'
+	        }
+	        document.querySelectorAll('[data-shell-title]').forEach(function (node) {
+	          setAttr(node, 'title', node.getAttribute('data-shell-title'))
+	        })
+	        document.querySelectorAll('[data-shell-aria-label]').forEach(function (node) {
+	          setAttr(node, 'aria-label', node.getAttribute('data-shell-aria-label'))
+	        })
+	        var date = document.querySelector('[data-shell-date]')
+	        if (date) {
+	          try {
+	            date.textContent = new Date().toLocaleDateString(boot.lang === 'pt' ? 'pt-BR' : boot.lang === 'es' ? 'es-MX' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+	          } catch (e) {}
+	        }
+	        if (boot.authBoot) {
+	          document.querySelectorAll('[data-shell-member], [data-shell-signin]').forEach(function (node) { node.remove() })
+	        }
+	        // The static rail and the static tab bar mark Jogar on the Home, the one address whose tab
+	        // is known here. What the phone shell draws on the Home only (the masthead of the Jogar
+	        // tab, the bell) leaves at any other address: the app draws that screen with its own head.
+	        var onHome = location.pathname === '/'
+	        document.querySelectorAll('[data-shell-rail-home], [data-shell-tab-home]').forEach(function (node) {
+	          if (onHome) node.setAttribute('aria-current', 'page')
+	        })
+	        if (!onHome) document.querySelectorAll('[data-shell-phone-home]').forEach(function (node) { node.remove() })
+	        // The date line of the masthead, as src/components/home/jogarEdition.ts writes it:
+	        // "sexta · 20 nov 2026", "friday · nov 20, 2026".
+	        var mastheadDate = document.querySelector('[data-shell-masthead-date]')
+	        if (mastheadDate) {
+	          try {
+	            var dateParts = new Intl.DateTimeFormat(boot.lang === 'pt' ? 'pt-BR' : boot.lang === 'es' ? 'es-MX' : 'en-US', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }).formatToParts(new Date())
+	            var datePart = function (type) {
+	              for (var i = 0; i < dateParts.length; i++) if (dateParts[i].type === type) return dateParts[i].value
+	              return ''
+	            }
+	            var weekday = datePart('weekday').replace(/-feira$/, '')
+	            var month = datePart('month').replace(/\.$/, '')
+	            mastheadDate.textContent = boot.lang === 'en'
+	              ? weekday + ' · ' + month + ' ' + datePart('day') + ', ' + datePart('year')
+	              : weekday + ' · ' + datePart('day') + ' ' + month + ' ' + datePart('year')
+	          } catch (e) {}
+	        }
+	      })()
+	    </script>
+	    <noscript data-home-intro>
+      <h1>38-0 — Jogo de Draft e Simulação de Futebol</h1>
+      <p>
+        Jogo grátis no navegador: role o sorteio, escale craques de elencos históricos e dispute uma
+        temporada ou copa inteira. Vários campeonatos — o Brasileirão (campeões e vices de 1962 a 2025,
+        do Santos de Pelé ao Flamengo de 2019), a Premier League e a FA Cup do futebol inglês, a Copa do
+        Brasil e um simulador da Copa do Mundo com seleções clássicas e a edição de 2026. Tente o que
+        nenhum clube conseguiu: o lendário 38 a 0. Modos de mata-mata e pontos corridos, modo técnico
+        estilo manager com escalação, lesões e substituições, multiplayer online com salas públicas
+        ou privadas, e draft de milhares de jogadores reais.
+        Ative o JavaScript para jogar.
+      </p>
+      <nav aria-label="Modos de jogo">
+        <h2>Explore os drafts</h2>
+        <ul>
+          <li><a href="/draft-brasileirao">Draft do Brasileirão</a></li>
+          <li><a href="/draft-historico-do-brasileirao">Draft histórico do Brasileirão</a></li>
+          <li><a href="/simulador-do-brasileirao">Simulador do Brasileirão</a></li>
+          <li><a href="/draft-copa-do-brasil">Draft da Copa do Brasil</a></li>
+          <li><a href="/draft-copa-do-mundo">Simulador da Copa do Mundo</a></li>
+          <li><a href="/draft-premier-league">Draft da Premier League</a></li>
+          <li><a href="/draft-fa-cup">Draft da FA Cup</a></li>
+          <li><a href="/jogo-de-draft-de-futebol">Jogo de draft de futebol</a></li>
+          <li><a href="/jogo-de-futebol-online">Jogo de futebol online</a></li>
+          <li><a href="/jogo-de-draft-de-futebol#multiplayer">Multiplayer de futebol</a></li>
+        </ul>
+      </nav>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

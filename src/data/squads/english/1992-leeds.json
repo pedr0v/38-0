@@ -1,0 +1,363 @@
+{
+  "id": "1992-leeds",
+  "year": 1992,
+  "club": "Leeds United",
+  "shortName": "LEE",
+  "title": {
+    "pt": "First Division 1992",
+    "en": "First Division 1992",
+    "es": "First Division 1992"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#1D428A"
+  },
+  "curiosity": {
+    "pt": "O Leeds de Howard Wilkinson foi o último campeão da antiga First Division antes do lançamento da Premier League, superando o Manchester United pelo título em 1991-92.",
+    "en": "Howard Wilkinson's Leeds were the last champions of the old First Division before the Premier League launched, pipping Manchester United to the title in 1991-92.",
+    "es": "El Leeds de Howard Wilkinson fue el último campeón de la antigua First Division antes del lanzamiento de la Premier League, superando al Manchester United por el título en 1991-92."
+  },
+  "players": [
+    {
+      "name": "John Lukic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ever-present goalkeeper who played every league game of the title-winning campaign"
+      }
+    },
+    {
+      "name": "Mervyn Day",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced deputy keeper in the championship squad"
+      }
+    },
+    {
+      "name": "Mel Sterland",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking right-back whose marauding runs fuelled the title charge"
+      }
+    },
+    {
+      "name": "Jon Newsome",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile defender who deputised across the back line during the run-in"
+      }
+    },
+    {
+      "name": "Chris Fairclough",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Composed centre-half and rock of the championship-winning defence"
+      }
+    },
+    {
+      "name": "Chris Whyte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cool, quick centre-back who marshalled the meanest defence in the division"
+      }
+    },
+    {
+      "name": "Tony Dorigo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured England left-back and one of the finest in the country"
+      }
+    },
+    {
+      "name": "Dylan Kerr",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Squad full-back covering the left flank in the title season"
+      }
+    },
+    {
+      "name": "David Batty",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Snarling, ball-winning midfielder and the heartbeat of the Leeds engine room"
+      }
+    },
+    {
+      "name": "Gary Speed",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Box-to-box Welshman whose energy and goals drove the champions"
+      }
+    },
+    {
+      "name": "Gary McAllister",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant Scottish playmaker who dictated the tempo of the title win"
+      }
+    },
+    {
+      "name": "Gordon Strachan",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Inspirational captain whose drive and craft carried Leeds to the championship"
+      }
+    },
+    {
+      "name": "Steve Hodge",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced midfielder providing depth to the title-winning side"
+      }
+    },
+    {
+      "name": "David Rocastle",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Gifted ex-Arsenal man who arrived to add quality on the flanks"
+      }
+    },
+    {
+      "name": "Rod Wallace",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Quick, skilful forward who linked the attack and chipped in with goals"
+      }
+    },
+    {
+      "name": "Lee Chapman",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Old-fashioned target man and the championship's chief goal threat"
+      }
+    },
+    {
+      "name": "Eric Cantona",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial Frenchman who arrived mid-season and added flair to the run-in"
+      }
+    },
+    {
+      "name": "Tony Agana",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy forward providing attacking cover in the champion squad"
+      }
+    },
+    {
+      "name": "Carl Shutt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable squad striker who weighed in with important goals"
+      }
+    },
+    {
+      "name": "Imre Varadi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran striker offering experienced cover up front"
+      }
+    },
+    {
+      "name": "Chris Kamara",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative midfield squad man in the title-winning group"
+      }
+    },
+    {
+      "name": "Mike Whitlow",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dependable defensive utility man across the back four"
+      }
+    }
+  ]
+}

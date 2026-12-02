@@ -1,0 +1,390 @@
+{
+  "id": "1985-coritiba",
+  "year": 1985,
+  "club": "Coritiba",
+  "shortName": "CFC",
+  "title": {
+    "pt": "Brasileirão 1985",
+    "en": "Brasileirão 1985",
+    "es": "Brasileirão 1985"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob Ênio Andrade, o Coxa venceu o Bangu nos pênaltis (6 a 5) num Maracanã com mais de 91 mil pagantes e deu ao Paraná seu primeiro título brasileiro.",
+    "en": "Under Ênio Andrade, the Coxa beat Bangu on penalties (6-5) at a Maracanã with more than 91,000 paying fans and gave Paraná its first Brazilian title.",
+    "es": "Bajo Ênio Andrade, el Coxa venció al Bangu en los penales (6 a 5) en un Maracaná con más de 91 mil espectadores y le dio a Paraná su primer título brasileño."
+  },
+  "players": [
+    {
+      "name": "Rafael",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro ágil e valente, decisivo na reta final do título"
+      }
+    },
+    {
+      "name": "Jairo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "segurou o gol quando Rafael esteve suspenso"
+      }
+    },
+    {
+      "name": "André",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem lateral-direito da campanha de 85"
+      }
+    },
+    {
+      "name": "Gomes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da zaga e dono de um dos pênaltis convertidos na final"
+      }
+    },
+    {
+      "name": "Heraldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de Gomes na espinha dorsal experiente"
+      }
+    },
+    {
+      "name": "Vavá",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base, converteu pênalti na decisão"
+      }
+    },
+    {
+      "name": "Dida",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem lateral-esquerdo em posição-chave do time de Ênio Andrade"
+      }
+    },
+    {
+      "name": "Almir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação implacável"
+      }
+    },
+    {
+      "name": "Marildo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equilíbrio entre marcação e saída de bola"
+      }
+    },
+    {
+      "name": "Toby",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem meia de ligação do esquema campeão"
+      }
+    },
+    {
+      "name": "Marco Aurélio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia habilidoso que converteu pênalti na final apesar das contusões"
+      }
+    },
+    {
+      "name": "Lela",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rápido e habilidoso, autor de gols decisivos na campanha"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fez 9 gols na campanha e abriu o placar na final contra o Bangu"
+      }
+    },
+    {
+      "name": "Édson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda titular, converteu sua cobrança na decisão"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "substituiu Édson nas pontas quando precisou"
+      }
+    },
+    {
+      "name": "Vicente",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção ofensiva pelo lado esquerdo no elenco campeão"
+      }
+    },
+    {
+      "name": "Gérson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do grupo campeão de 85"
+      }
+    },
+    {
+      "name": "Hélcio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição da lateral direita no elenco do Coxa"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral do grupo que completou a campanha de 85"
+      }
+    },
+    {
+      "name": "Caxias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição do elenco campeão"
+      }
+    },
+    {
+      "name": "Gardel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor do grupo comandado por Ênio Andrade"
+      }
+    },
+    {
+      "name": "Aragonez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio no elenco do título de 85"
+      }
+    },
+    {
+      "name": "Eliseu",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta que revezava nas beiradas do ataque"
+      }
+    },
+    {
+      "name": "Gil",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante que deu profundidade ao rodízio ofensivo"
+      }
+    }
+  ]
+}

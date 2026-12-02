@@ -1,0 +1,74 @@
+/* The série chip of a ranking row. One letter (one number in English and Spanish) in a box. */
+.mp-series-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: 400 13px/1 'Anton', sans-serif;
+  vertical-align: middle;
+}
+
+/* Diamond, gold, silver and bronze retain dark readable lettering in every theme. */
+[data-series='A'] { --series-fill: linear-gradient(135deg, #e5fbff, #92c5dc, #d5f4ff); }
+[data-series='B'] { --series-fill: linear-gradient(135deg, #fff0ab, #d4a83d, #ffe391); }
+[data-series='C'] { --series-fill: linear-gradient(135deg, #f3f5f7, #aeb9c4, #e0e6ec); }
+[data-series='D'] { --series-fill: linear-gradient(135deg, #efd0b3, #b7794d, #dfb18c); }
+.mp-series-chip[data-series], .mp-series-status-name { background: var(--series-fill); color: #221c13; }
+.mp-series-status-name { padding: 5px 8px; border: 2px solid #221c13; }
+
+/* The status card. It takes the text color of its container, so it fits a light or a green card. */
+.mp-series-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mp-series-status-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-series-status-name {
+  font: 400 24px/1 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.mp-series-status-kind {
+  padding: 3px 7px;
+  border: 2px solid currentColor;
+  font: 700 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mp-series-status-kind.is-title { border-color: #221c13; background: var(--yellow); color: #221c13; }
+.mp-series-status-kind.is-promotion { border-color: var(--green); background: var(--green); color: #faf3e3; }
+.mp-series-status-kind.is-relegation { border-color: var(--red); background: var(--red); color: #faf3e3; }
+
+.mp-series-status-place {
+  margin: 0;
+  font-size: 15px;
+}
+
+.mp-series-status-place strong { font-size: 18px; }
+
+.mp-series-status-line,
+.mp-series-status-movement {
+  margin: 0;
+  font: 700 12px/1.35 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mp-series-status-movement { opacity: 0.75; }

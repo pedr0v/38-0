@@ -1,0 +1,242 @@
+{
+  "id": "2014-brentford",
+  "year": 2014,
+  "club": "Brentford",
+  "shortName": "BRE",
+  "title": {
+    "pt": "League One 2014 (vice)",
+    "en": "League One 2014 (vice)",
+    "es": "League One 2014 (subcampeón)"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Brentford terminou como vice-campeão atrás do Wolves em 2013-14, garantindo o acesso automático à Championship após anos de decepções nos playoffs.",
+    "en": "Brentford finished runners-up to Wolves in 2013-14, securing automatic promotion to the Championship after years of play-off heartbreak.",
+    "es": "El Brentford terminó como subcampeón por detrás del Wolves en 2013-14, asegurando el ascenso automático a la Championship tras años de decepciones en los play-offs."
+  },
+  "players": [
+    {
+      "name": "David Button",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "first-choice goalkeeper with 42 league appearances"
+      }
+    },
+    {
+      "name": "Alan McCormack",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative full-back and emergency midfielder"
+      }
+    },
+    {
+      "name": "Tony Craig",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back who wore the armband on the pitch"
+      }
+    },
+    {
+      "name": "Harlee Dean",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing centre-half and defensive leader"
+      }
+    },
+    {
+      "name": "Jake Bidwell",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable left-back throughout the campaign"
+      }
+    },
+    {
+      "name": "Jonathan Douglas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "engine of the midfield in the promotion side"
+      }
+    },
+    {
+      "name": "Adam Forshaw",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative central midfielder who later reached the Premier League"
+      }
+    },
+    {
+      "name": "Toumani Diagouraga",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy holding midfielder breaking up play"
+      }
+    },
+    {
+      "name": "Alan Judge",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Blackburn loanee who scored seven goals in 22 league games after arriving in January"
+      }
+    },
+    {
+      "name": "George Saville",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Chelsea loanee who made 40 league appearances in midfield"
+      }
+    },
+    {
+      "name": "Clayton Donaldson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "leading scorer who spearheaded the attack"
+      }
+    },
+    {
+      "name": "Marcello Trotta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian forward providing goals off the bench"
+      }
+    },
+    {
+      "name": "Stuart Dallas",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile wide man and squad rotation option"
+      }
+    },
+    {
+      "name": "Sam Saunders",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "set-piece specialist used as an impact substitute"
+      }
+    }
+  ]
+}

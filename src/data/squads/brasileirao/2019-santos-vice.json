@@ -1,0 +1,372 @@
+{
+  "id": "2019-santos-vice",
+  "year": 2019,
+  "club": "Santos",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Brasileirão 2019",
+    "en": "Brasileirão 2019 Runners-up",
+    "es": "Subcampeón del Brasileirão 2019"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Peixe ofensivo de Jorge Sampaoli somou 74 pontos, campanha de campeão em anos normais, mas esbarrou nos 90 pontos históricos do Flamengo de Jorge Jesus.",
+    "en": "Jorge Sampaoli's attacking Santos racked up 74 points, a title-winning campaign in normal years, but ran into the historic 90 points of Jorge Jesus's Flamengo.",
+    "es": "El ofensivo Santos de Jorge Sampaoli sumó 74 puntos, una campaña de campeón en años normales, pero chocó con los 90 puntos históricos del Flamengo de Jorge Jesus."
+  },
+  "players": [
+    {
+      "name": "Everson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assumiu a meta no segundo turno e segurou o vice"
+      }
+    },
+    {
+      "name": "Vanderlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo da Vila no último ano antes da despedida"
+      }
+    },
+    {
+      "name": "Pará",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experiência na direita do time de Sampaoli"
+      }
+    },
+    {
+      "name": "Victor Ferraz",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão de outros tempos perdendo espaço em 2019"
+      }
+    },
+    {
+      "name": "Lucas Veríssimo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "temporada de alto nível que o levou ao Benfica depois"
+      }
+    },
+    {
+      "name": "Gustavo Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "último ano na Vila antes de sair de graça para o Flamengo"
+      }
+    },
+    {
+      "name": "Felipe Aguilar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "colombiano de saída de bola no sistema de Sampaoli"
+      }
+    },
+    {
+      "name": "Felipe Jonatan",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "contratado do Ceará, ganhou a esquerda do vice"
+      }
+    },
+    {
+      "name": "Jorge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo Monaco para a reta final da campanha"
+      }
+    },
+    {
+      "name": "Diego Pituca",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pulmão do meio-campo de Sampaoli"
+      }
+    },
+    {
+      "name": "Alison",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da Vila na proteção da zaga do vice"
+      }
+    },
+    {
+      "name": "Jobson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio na campanha de 74 pontos"
+      }
+    },
+    {
+      "name": "Carlos Sánchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uruguaio cerebral, pênaltis e assistências do vice"
+      }
+    },
+    {
+      "name": "Evandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de passe limpo no rodízio santista"
+      }
+    },
+    {
+      "name": "Jean Mota",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalência a serviço de Sampaoli"
+      }
+    },
+    {
+      "name": "Christian Cueva",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "peruano talentoso de passagem conturbada pela Vila"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 2019 e virou a referência ofensiva do vice"
+      }
+    },
+    {
+      "name": "Derlis González",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio de velocidade no ataque do Peixe"
+      }
+    },
+    {
+      "name": "Soteldo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "baixinho venezuelano que desequilibrou a campanha inteira"
+      }
+    },
+    {
+      "name": "Eduardo Sasha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "segundo turno artilheiro que sustentou o vice"
+      }
+    },
+    {
+      "name": "Fernando Uribe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante colombiano de passagem discreta na Vila"
+      }
+    },
+    {
+      "name": "Kaio Jorge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base estreando no ano do vice"
+      }
+    },
+    {
+      "name": "Bryan Ruiz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "costarriquenho de currículo europeu que não engrenou"
+      }
+    }
+  ]
+}

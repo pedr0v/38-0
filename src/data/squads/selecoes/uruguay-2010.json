@@ -1,0 +1,285 @@
+{
+  "id": "uruguay-2010",
+  "year": 2010,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Quarto Lugar 2010",
+    "en": "Fourth Place 2010",
+    "es": "Cuarto Lugar 2010"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#55B5E5",
+    "secondary": "#1B2C56"
+  },
+  "curiosity": {
+    "pt": "O Uruguai de Tabárez encerrou uma espera de 40 anos por uma semifinal de Copa do Mundo, sobrevivendo à mão de Suárez em cima da linha e ao pênalti perdido de Gyan contra Gana antes de cair diante da Holanda. Os cinco gols de Forlán e sua liderança no renascimento da Garra Charrúa lhe renderam a Bola de Ouro.",
+    "en": "Tabárez's Uruguay ended a 40-year wait for a World Cup semi-final, surviving Suárez's goal-line handball and Gyan's missed penalty against Ghana before falling to the Netherlands. Forlán's five goals and leadership of the Garra Charrúa revival earned him the Golden Ball.",
+    "es": "El Uruguay de Tabárez puso fin a una espera de 40 años por una semifinal de Copa del Mundo, sobreviviendo a la mano de Suárez sobre la línea y al penal fallado de Gyan contra Ghana antes de caer ante los Países Bajos. Los cinco goles de Forlán y su liderazgo en el resurgir de la Garra Charrúa le valieron el Balón de Oro."
+  },
+  "players": [
+    {
+      "name": "Diego Forlán",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Golden Ball of the 2010 World Cup: five goals, long-range thunderbolts and the heart of the Garra Charrúa revival."
+      }
+    },
+    {
+      "name": "Luis Suárez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "His goal-line handball against Ghana brought a red card, a missed Gyan penalty and the most infamous 'save' in World Cup history."
+      }
+    },
+    {
+      "name": "Edinson Cavani",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A 23-year-old grafting on the right flank for the team; he scored against Germany in the third-place match."
+      }
+    },
+    {
+      "name": "Diego Godín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Young Villarreal centre-back who would become the cornerstone of Uruguay's defence for the next decade."
+      }
+    },
+    {
+      "name": "Diego Lugano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain of La Celeste, named the tournament's best captain as Uruguay reached a first semi-final since 1970."
+      }
+    },
+    {
+      "name": "Maximiliano Pereira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless right-back who played every match; he skied his penalty against Ghana before Abreu's shootout rescue."
+      }
+    },
+    {
+      "name": "Fernando Muslera",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Saved from Mensah and Adiyiah in the shootout against Ghana to send Uruguay to the semi-finals."
+      }
+    },
+    {
+      "name": "Álvaro Pereira",
+      "pos": [
+        "PE",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Powerful left-sided midfielder who sealed the 3-0 win over hosts South Africa in stoppage time."
+      }
+    },
+    {
+      "name": "Diego Pérez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative ball-winner who set the snarling tone of the Garra Charrúa midfield."
+      }
+    },
+    {
+      "name": "Egidio Arévalo Ríos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "The Peñarol destroyer who anchored Tabárez's midfield through the knockout rounds."
+      }
+    },
+    {
+      "name": "Jorge Fucile",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Porto full-back who locked down the flank throughout the run to the semi-finals."
+      }
+    },
+    {
+      "name": "Sebastián Abreu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "El Loco chipped the coolest Panenka imaginable to win the shootout against Ghana and send Uruguay to the semis."
+      }
+    },
+    {
+      "name": "Martín Cáceres",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile Juventus defender who covered both flanks and the centre of defence."
+      }
+    },
+    {
+      "name": "Walter Gargano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Napoli midfielder in the rotation of Tabárez's engine room."
+      }
+    },
+    {
+      "name": "Mauricio Victorino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Stepped into the centre of defence when needed and converted his penalty in the shootout against Ghana."
+      }
+    },
+    {
+      "name": "Nicolás Lodeiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young playmaker sent off on his World Cup debut against France, then back in the rotation for the knockouts."
+      }
+    },
+    {
+      "name": "Sebastián Eguren",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran midfielder providing experience and aerial presence off the bench."
+      }
+    },
+    {
+      "name": "Sebastián Fernández",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "'Papelito', the Banfield forward who rounded out Tabárez's attacking options."
+      }
+    },
+    {
+      "name": "Andrés Scotti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran defender who calmly converted his penalty in the shootout against Ghana."
+      }
+    },
+    {
+      "name": "Álvaro Fernández",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Left-footed midfielder used by Tabárez as a wide option during the group stage."
+      }
+    },
+    {
+      "name": "Ignacio González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Started the goalless opener against France as the playmaker before Tabárez reshaped his midfield."
+      }
+    },
+    {
+      "name": "Juan Castillo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced backup goalkeeper behind Muslera."
+      }
+    },
+    {
+      "name": "Martín Silva",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper in 2010 who would serve La Celeste for years to come."
+      }
+    }
+  ]
+}

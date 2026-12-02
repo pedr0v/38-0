@@ -1,0 +1,347 @@
+{
+  "id": "1999-arsenal",
+  "year": 1999,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice da Premier League 1999",
+    "en": "Premier League 1999 runners-up",
+    "es": "Subcampeón de la Premier League 1999"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Os campeões em título de Arsene Wenger pressionaram o United até o fim, terminando apenas um ponto atrás numa emocionante disputa de título decidida na última rodada.",
+    "en": "Arsene Wenger's defending champions pushed United all the way, finishing just a point behind in a thrilling title race decided on the final day.",
+    "es": "Los campeones defensores de Arsene Wenger presionaron al United hasta el final, terminando solo un punto por detrás en una emocionante disputa del título decidida en la última jornada."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England's assured number one behind the famous back four"
+      }
+    },
+    {
+      "name": "Alex Manninger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Austrian deputy keeper providing dependable cover"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Evergreen right-back and a pillar of the legendary back four"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Inspirational captain and the embodiment of Arsenal's spirit"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Uncompromising, aggressive man-marker at the back"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran centre-half in his final season at Highbury"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tireless left-back completing the iconic back four"
+      }
+    },
+    {
+      "name": "Nelson Vivas",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Argentine full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Patrick Vieira",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Dominant French powerhouse who ruled the centre of the pitch"
+      }
+    },
+    {
+      "name": "Emmanuel Petit",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Ponytailed World Cup winner forming a peerless midfield axis with Vieira"
+      }
+    },
+    {
+      "name": "Marc Overmars",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Flying Dutchman whose blistering pace stretched defences"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Romford Pele, an indefatigable engine on the right"
+      }
+    },
+    {
+      "name": "Dennis Bergkamp",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "The Iceman, a sublime Dutch artist orchestrating the attack"
+      }
+    },
+    {
+      "name": "Nicolas Anelka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Lightning-quick French striker and the league's young sensation"
+      }
+    },
+    {
+      "name": "Davor Suker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Golden Boot-winning Croatian forward adding World Cup pedigree"
+      }
+    },
+    {
+      "name": "Kanu",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Gangly, gifted Nigerian whose trickery unlocked tight defences"
+      }
+    },
+    {
+      "name": "Stephen Hughes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young midfielder deputising in central areas"
+      }
+    },
+    {
+      "name": "Gilles Grimandi",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile Frenchman covering defence and midfield"
+      }
+    },
+    {
+      "name": "Remi Garde",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced French midfielder lending depth to the engine room"
+      }
+    },
+    {
+      "name": "Luis Boa Morte",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy Portuguese attacker providing forward cover"
+      }
+    },
+    {
+      "name": "Matthew Upson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young centre-half on the fringes of the squad"
+      }
+    }
+  ]
+}

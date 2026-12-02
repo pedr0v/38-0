@@ -1,0 +1,314 @@
+/* The ≡ menu (Direção 1A · 2F): full screen on a phone, a right drawer on a larger screen. */
+.site-menu {
+  --site-menu-rule: rgba(var(--ink-rgb), 0.22);
+  --site-menu-on-yellow: var(--ink);
+}
+
+:root[data-theme='dark'] .site-menu {
+  --site-menu-on-yellow: #1a160e;
+}
+
+.site-menu-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.site-menu-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 8px;
+  border-bottom: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.site-menu-logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.site-menu-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+}
+
+.site-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.site-menu-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  padding: 14px;
+  color: var(--site-menu-on-yellow);
+  text-align: left;
+}
+
+.site-menu-offer:hover { box-shadow: 4px 4px 0 var(--ink); }
+
+.site-menu-offer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-menu-offer-text b {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.site-menu-offer-text span { font-size: 14px; }
+
+.site-menu-offer-price {
+  flex: 0 1 auto;
+  max-width: 46%;
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.site-menu-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-bottom: 1px solid var(--site-menu-rule);
+  background: transparent;
+  padding: 0 2px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.site-menu-item:hover .site-menu-item-label,
+.site-menu-item.is-current .site-menu-item-label {
+  color: var(--green);
+}
+
+.site-menu-item.is-current .site-menu-item-label::before {
+  content: '▸ ';
+}
+
+.site-menu-item-label {
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.site-menu-item-sub {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.site-menu-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--red);
+  padding: 0 8px;
+  color: var(--paper-card);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.site-menu-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 3px solid var(--ink);
+}
+
+.site-menu-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.site-menu-langs {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  border: 2px solid var(--ink);
+}
+
+.site-menu-langs button {
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.site-menu-langs button + button { border-left: 1px solid var(--site-menu-rule); }
+
+.site-menu-langs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.site-menu-theme {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+  font-size: inherit;
+  text-align: left;
+}
+
+.site-menu-switch {
+  display: flex;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 3px;
+}
+
+.site-menu-switch > span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.15s ease;
+}
+
+.site-menu-theme[aria-checked='true'] .site-menu-switch {
+  background: var(--green);
+}
+
+.site-menu-theme[aria-checked='true'] .site-menu-switch > span {
+  transform: translateX(24px);
+  background: var(--paper-card);
+}
+
+/* Avisos no celular (PushSettings): the switches of the night mode, under a small title. */
+.site-menu-push {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--site-menu-rule);
+}
+
+.site-menu-push-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-menu-push-switch { font-weight: 600; }
+.site-menu-push-switch:disabled { opacity: 0.6; }
+
+.site-menu-push-enable {
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: var(--green);
+  color: var(--paper-card);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.site-menu-push-enable:disabled { opacity: 0.7; }
+
+.site-menu-push-note {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.site-menu-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-menu-account {
+  width: 100%;
+  height: 52px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.site-menu-account:hover { background: var(--paper-card); }
+
+.site-menu-links {
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-menu-links a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 3px 2px;
+  color: inherit;
+}
+
+.site-menu-links a:hover { color: var(--green); }
+
+.site-menu button:focus-visible,
+.site-menu a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-switch > span { transition: none; }
+}

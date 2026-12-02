@@ -1,0 +1,305 @@
+/* The Multi tab in the app shell of a phone (mobile rework, phase 4): the lobby in the new design.
+   Every rule hangs on a `multi-` class, and only the phone lobby of Multiplayer.tsx renders those:
+   with the flags off, and beside the desktop rail, this file styles nothing. */
+
+/* The lobby screen kept room for its own bar and for the floating chat: the page of the tab has neither. */
+.app.app-shell-on .multiplayer-screen:has(> .multi-page) {
+  margin: 0;
+  padding: 0;
+}
+
+.multi-page {
+  display: block;
+  min-width: 0;
+  padding-bottom: 24px;
+}
+
+.multi-panel { min-width: 0; }
+.multi-panel[hidden] { display: none; }
+
+/* ───────────── create and join ───────────── */
+
+.app.app-shell-on .multi-actions.mpl-shell-actions {
+  gap: 10px;
+  margin-top: 4px;
+  padding: 0;
+}
+
+/* "Tenho um código" keeps to two lines at most on a 360px phone. */
+.multi-actions > .app-btn {
+  min-height: 60px;
+  padding: 8px 10px;
+  font-size: 18px;
+}
+
+.multi-quick { margin-top: 14px; }
+
+.multi-quick .app-row { padding-right: 14px; }
+
+/* The Arena as one row under the pair, for a player with no room. */
+.multi-arena-way { margin-top: 14px; }
+
+.multi-quick-patron {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ───────────── suas salas ───────────── */
+
+.multi-mine { margin-top: 26px; }
+
+.multi-mine-row {
+  align-items: stretch;
+  gap: 0;
+  min-height: 60px;
+  padding: 0;
+}
+
+.multi-mine-open {
+  appearance: none;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 10px 8px 10px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.multi-mine-open:active { background: rgba(var(--ink-rgb), 0.06); }
+
+.multi-mine-leave {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid var(--app-hair);
+  background: transparent;
+  padding: 0;
+  color: var(--app-muted);
+  font: 700 24px/1 'Archivo Narrow', sans-serif;
+  cursor: pointer;
+}
+
+.multi-mine-leave:active { background: rgba(var(--ink-rgb), 0.06); }
+
+.multi-mine-open:disabled,
+.multi-mine-leave:disabled { opacity: 0.5; }
+
+.multi-mine-open:focus-visible,
+.multi-mine-leave:focus-visible,
+.multi-header-chat:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.multi-note {
+  margin: 8px 2px 0;
+  color: var(--app-muted);
+  font: 400 13px/1.35 'Archivo Narrow', sans-serif;
+}
+
+/* ───────────── salas abertas ───────────── */
+
+.multi-board {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.multi-board-row {
+  min-height: 64px;
+  padding: 10px 12px 10px 14px;
+}
+
+.multi-board-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.multi-board-name .multiplayer-daily-room-badge { margin: 0 6px 0 0; }
+
+/* The mode marks of a room are gold and blue on the site: on the card of a row they read as text. */
+.multi-board-name .star-room-badge,
+.multi-board-name .encyclopedia-room-badge { color: var(--ink-soft); }
+
+.multi-board-note { font-weight: 700; }
+
+/* The small button of a row keeps its width, and the 3px of its shadow stay inside the row. */
+.multi-board-row > .app-btn {
+  flex: none;
+  margin: 0 3px 3px 0;
+  white-space: nowrap;
+}
+
+.multi-board-more { margin-top: 6px; }
+
+/* A room already playing is only watched: a shorter row and a smaller button, whose touch stays 44px. */
+.multi-board-row.is-compact {
+  min-height: 52px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.multi-board-row.is-compact > .app-btn {
+  position: relative;
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 15px;
+}
+
+.multi-board-row.is-compact > .app-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px -4px -7px;
+}
+
+/* The heading of the live rooms carries the red dot of a broadcast. */
+.multi-live > .app-section-head h2::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #bd3327;
+  vertical-align: 0.12em;
+}
+
+/* No room waiting: one line with the link that creates one, in place of a block. */
+.multi-board-none {
+  margin: 0 2px;
+  color: var(--ink-soft);
+  font: 400 15px/1.35 'Archivo Narrow', sans-serif;
+}
+
+.multi-page .app-section-link:disabled { opacity: 0.5; }
+
+.multi-page .app-error + .app-group,
+.multi-page .app-error + .multi-board-none { margin-top: 12px; }
+
+/* ───────────── temporada ───────────── */
+
+.multi-series { margin-bottom: 12px; }
+
+/* ───────────── the display line and the lede of a card ───────────── */
+
+.multi-display {
+  margin: 6px 0;
+  color: var(--ink);
+  font: 400 30px/1.05 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.multi-lede {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 16px/1.35 'Archivo Narrow', sans-serif;
+}
+
+.multi-gate .app-btn { margin-top: 14px; }
+
+/* ───────────── arena ───────────── */
+
+.multi-arena { margin-top: 4px; }
+
+.multi-arena-countdown {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--app-muted);
+  font: 700 13px/1 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.multi-arena .mpl-arena-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+
+.multi-arena .mpl-arena-specs > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1.5px solid var(--app-hair);
+  border-radius: 12px;
+  background: transparent;
+  padding: 0 8px;
+  color: var(--ink);
+  font: 700 12px/1 'Archivo Narrow', sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.multi-arena-status {
+  display: grid;
+  gap: 2px;
+  margin: 12px 0 0;
+}
+
+.multi-arena-status > p {
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+  font: 700 15px/1.3 'Archivo Narrow', sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+/* The display line already says when the Arena opens. */
+.multi-arena-status > .mpl-arena-window:not(.is-open) { display: none; }
+
+.multi-arena-cta { margin-top: 12px; }
+
+.multi-arena-notes { margin-top: 12px; }
+
+.multi-arena-notes > p {
+  margin: 4px 0 0;
+  color: var(--app-muted);
+  font: 400 13px/1.35 'Archivo Narrow', sans-serif;
+}
+
+.multi-ladder .mpl-series-rule { color: var(--ink-soft); }
+.multi-ladder .mpl-explainer { margin-top: 10px; }
+
+.multi-ladder-links { margin-top: 12px; }
+
+/* ───────────── liga fds, the insert, the chat ───────────── */
+
+.multi-panel > .weekend-league { margin: 4px 0 0; }
+
+/* The league has a segment of its own, so its card opens whole: the phone page of the site folds the
+   kicker, the line that says what the league is and the top 3 of an idle league (WeekendLeague.css).
+   One class more than those rules, so the order of the two sheets in the bundle does not matter. */
+.multi-panel > .weekend-league:not(.is-expanded) .weekend-league-card .mpl-kicker,
+.multi-panel > .weekend-league:not(.is-expanded) .weekend-league-card .weekend-league-about,
+.multi-panel > .weekend-league.is-idle:not(.is-expanded) .weekend-league-footer { display: block; }
+
+.multi-insert { margin-top: 26px; }
+.multi-insert:empty { display: none; }
+
+html.app-shell .multi-chat-sheet .friends-chat-panel {
+  position: static;
+  width: 100%;
+}

@@ -1,0 +1,392 @@
+/* The first open (onboarding_v1): the opening screens, the invite to a room, the tips of the
+   guided draft and the account card of the result. Every class is new and drawn only while the
+   flow runs, so nothing here reaches a screen outside it. */
+
+.onb {
+  position: fixed;
+  inset: 0;
+  /* Over the app header, the tab bar (60-74) and the sheets of a screen (240: the final paper of
+     the Daily in the app shell), under the favorite club question (250) and the draw loader (500).
+     App takes the layer away while the account sheet (240) is open. */
+  z-index: 245;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-top) + 6px) 22px calc(var(--safe-bottom) + 14px);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.onb:focus { outline: none; }
+/* The account sheet (240) opened from the flow sits over it. */
+.onb.is-behind { z-index: 200; }
+
+.onb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.onb-logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+}
+.onb-logo-38 { color: var(--green-dark); }
+.onb-logo-0 { color: var(--red); }
+
+.onb-link {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 700 17px/1 'Archivo Narrow', system-ui, sans-serif;
+  cursor: pointer;
+}
+.onb-link:active { opacity: 0.6; }
+
+.onb-slides {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 -22px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.onb-track {
+  display: flex;
+  height: 100%;
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.onb-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 22px 0;
+}
+.onb-art {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+}
+
+.onb-kicker {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 700 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.onb-title {
+  margin: 6px 0 0;
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(32px, 10.5vw, 42px);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.onb-title em { color: var(--red); font-style: normal; }
+.onb-title-big { font-size: clamp(36px, 11.5vw, 46px); }
+.onb-text {
+  max-width: 32ch;
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.onb-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 12px;
+}
+.onb-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(var(--ink-rgb), 0.25);
+  transition: width 200ms ease, background 200ms ease;
+}
+.onb-dots i.is-on { width: 26px; background: var(--ink); }
+
+.onb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.onb-actions {
+  display: grid;
+  gap: 4px;
+}
+.onb-primary {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+}
+.onb-secondary { justify-self: center; }
+
+/* Slide 1: three stickers in a fan. */
+.onb-fan {
+  position: relative;
+  width: 290px;
+  height: 236px;
+  max-width: 100%;
+}
+.onb-sticker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  width: 128px;
+  min-height: 158px;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.onb-sticker.is-star { box-shadow: 3px 3px 0 var(--yellow); }
+.onb-sticker.s1 { left: 0; top: 34px; transform: rotate(-9deg); }
+.onb-sticker.s2 { left: 72px; top: 6px; z-index: 2; transform: rotate(1deg); }
+.onb-sticker.s3 { left: 160px; top: 40px; transform: rotate(9deg); }
+.onb-sticker-ovr { color: var(--ink); font-family: 'Anton', sans-serif; font-size: 44px; line-height: 1; }
+.onb-sticker.is-star .onb-sticker-ovr { color: var(--green); }
+.onb-sticker-pos {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: 700 11px 'Courier Prime', monospace;
+  letter-spacing: 0.04em;
+}
+.onb-sticker-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.1; }
+.onb-sticker-club { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 13px; }
+
+/* Slide 2: a scoreboard and two moves. */
+.onb-board {
+  width: 300px;
+  max-width: 100%;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.onb-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 10px;
+  padding: 10px 14px 12px;
+  border-bottom: 2px solid var(--ink);
+  background: #0e4f27;
+  color: #faf3e3;
+}
+.onb-score-team { font-family: 'Anton', sans-serif; font-size: 16px; line-height: 1.05; text-transform: uppercase; }
+.onb-score-team.is-away { text-align: right; }
+.onb-score-num { font-family: 'Anton', sans-serif; font-size: 40px; line-height: 1; }
+.onb-score-minute {
+  grid-column: 1 / -1;
+  font: 700 13px 'Courier Prime', monospace;
+  opacity: 0.9;
+  text-align: center;
+}
+.onb-ticker {
+  margin: 0;
+  padding: 0 14px 4px;
+  list-style: none;
+}
+.onb-ticker li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.onb-ticker li:first-child { border-top: 0; }
+.onb-ticker b { padding-top: 2px; color: var(--ink-soft); font: 700 13px 'Courier Prime', monospace; }
+.onb-ticker li.is-goal { margin: 0 -14px; padding-right: 14px; padding-left: 14px; background: rgba(240, 179, 19, 0.16); }
+.onb-ticker strong { font-family: 'Anton', sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+
+/* Slide 3 and the invite: the seats of a room. */
+.onb-seats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  width: 300px;
+  max-width: 100%;
+}
+.onb-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 84px;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-card);
+}
+.onb-seat-name { font-size: 16px; font-weight: 700; line-height: 1.1; }
+.onb-seat-club { color: var(--ink-soft); font-size: 13px; }
+.onb-seat .onb-pill { margin-top: auto; }
+.onb-seat.is-gold { border-color: #b8860b; box-shadow: inset 0 0 0 2px #f0b313, 3px 3px 0 #b8860b; }
+.onb-seat.is-black { border-color: #000; background: #1a160e; box-shadow: inset 0 0 0 2px #c9a227, 3px 3px 0 #000; color: #eadfc6; }
+.onb-seat.is-black .onb-seat-club { color: rgba(234, 223, 198, 0.7); }
+.onb-seat.is-me { outline: 3px solid var(--green); outline-offset: 2px; }
+.onb-seat.is-empty {
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  border-color: rgba(var(--ink-rgb), 0.45);
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.onb-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1.5px solid rgba(var(--ink-rgb), 0.35);
+  border-radius: 11px;
+  color: var(--ink-soft);
+  font: 700 12px/1 'Archivo Narrow', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.onb-pill.is-wait { border-color: #221c13; background: var(--yellow); color: #221c13; }
+
+/* The invite. */
+.onb-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.onb-room {
+  margin-top: 18px;
+  padding: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+}
+.onb-room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.onb-room .onb-seats { width: 100%; }
+.onb-room .onb-seat { min-height: 56px; }
+
+/* The tips of the guided draft. */
+.onb-coach {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #221c13;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5);
+  color: #f1e7d3;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  animation: onb-coach-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.onb-coach::after {
+  position: absolute;
+  bottom: -6px;
+  left: 36px;
+  width: 14px;
+  height: 14px;
+  background: #221c13;
+  content: '';
+  transform: rotate(45deg);
+}
+.onb-coach-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--yellow);
+  font-family: 'Anton', sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.onb-coach-ok {
+  display: block;
+  margin-top: 8px;
+  font: 700 12px 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+/* The tip of the tray: above the tray fixed to the bottom of the app shell. */
+.onb-coach.is-tray {
+  position: fixed;
+  right: 16px;
+  bottom: calc(12px + var(--shell-bottombar-h, 76px));
+  left: 16px;
+  z-index: 80;
+  width: auto;
+  max-width: 420px;
+  margin: 0;
+}
+:root[data-theme='dark'] .onb-coach,
+:root[data-theme='dark'] .onb-coach::after { background: #000; }
+
+/* The account sheet opened from the flow sells nothing: its member line stays out (the sheet is a
+   pinned billing file, so the rule lives here, under the class App puts on <html> while the flow runs). */
+html.onboarding-flow .account-member-line { display: none; }
+
+/* The account card of the result. */
+.onb-result {
+  margin: 16px 0 4px;
+  padding: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  color: var(--ink);
+  text-align: left;
+}
+.onb-result-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.onb-result-text { margin: 4px 0 12px; color: var(--ink-soft); font-size: 15px; line-height: 1.35; }
+.onb-result-actions { display: grid; gap: 4px; }
+.onb-result-actions .btn { width: 100%; margin: 0; }
+.onb-result-actions .onb-link { justify-self: center; }
+
+@keyframes onb-coach-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-track,
+  .onb-dots i { transition: none; }
+  .onb-coach { animation: none; }
+}
+
+/* A wide window (the site, a tablet): the flow keeps a phone column in the middle. */
+@media (min-width: 641px) {
+  .onb { padding-right: max(22px, calc(50vw - 230px)); padding-left: max(22px, calc(50vw - 230px)); }
+  .onb-slides { margin: 0 calc(-1 * max(22px, calc(50vw - 230px))); }
+  .onb-slide { padding-right: max(22px, calc(50vw - 230px)); padding-left: max(22px, calc(50vw - 230px)); }
+}

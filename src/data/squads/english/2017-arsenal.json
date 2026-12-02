@@ -1,0 +1,365 @@
+{
+  "id": "2017-arsenal",
+  "year": 2017,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "FA Cup 2017",
+    "en": "FA Cup 2017",
+    "es": "FA Cup 2017"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Arsene Wenger conquistou uma recordista sétima FA Cup quando o Arsenal surpreendeu o campeão Chelsea por 2 a 1 em Wembley, com Aaron Ramsey cabeceando o gol da vitória nos minutos finais.",
+    "en": "Arsene Wenger won a record seventh FA Cup as Arsenal stunned champions Chelsea 2-1 at Wembley, with Aaron Ramsey heading the late winner.",
+    "es": "Arsene Wenger ganó una récord séptima FA Cup cuando el Arsenal sorprendió al campeón Chelsea por 2-1 en Wembley, con Aaron Ramsey cabeceando el gol de la victoria en los minutos finales."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran keeper providing assurance behind a shifting defence"
+      }
+    },
+    {
+      "name": "David Ospina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Colombian cup keeper who featured through the FA Cup run"
+      }
+    },
+    {
+      "name": "Hector Bellerin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Quick Spanish full-back who also operated as a wing-back"
+      }
+    },
+    {
+      "name": "Laurent Koscielny",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Leader of the defence whose suspension forced him out of the final"
+      }
+    },
+    {
+      "name": "Shkodran Mustafi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "German World Cup winner signed to add steel at the back"
+      }
+    },
+    {
+      "name": "Nacho Monreal",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Consistent Spaniard who scored in the final from a back three"
+      }
+    },
+    {
+      "name": "Rob Holding",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Englishman who excelled in the cup final against Chelsea"
+      }
+    },
+    {
+      "name": "Gabriel Paulista",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative Brazilian used in the back three"
+      }
+    },
+    {
+      "name": "Kieran Gibbs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown left-back offering depth on the flank"
+      }
+    },
+    {
+      "name": "Francis Coquelin",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Combative midfielder screening the defence"
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swiss metronome who set the tempo with his left-footed range"
+      }
+    },
+    {
+      "name": "Aaron Ramsey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welshman who, as in 2014, headed the winning goal in the FA Cup final"
+      }
+    },
+    {
+      "name": "Mesut Ozil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Creative fulcrum whose vision shaped Arsenal's attacking play"
+      }
+    },
+    {
+      "name": "Alexis Sanchez",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Relentless Chilean who top-scored and opened the scoring in the final"
+      }
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful runner who thrived as a wing-back in the new system"
+      }
+    },
+    {
+      "name": "Theo Walcott",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pacy forward who reached double figures from wide and central roles"
+      }
+    },
+    {
+      "name": "Olivier Giroud",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "French target man whose acrobatic scorpion goal won the Puskas Award"
+      }
+    },
+    {
+      "name": "Danny Welbeck",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Hard-running England forward providing energy up front"
+      }
+    },
+    {
+      "name": "Alex Iwobi",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy graduate offering dribbling from wide areas"
+      }
+    },
+    {
+      "name": "Mohamed Elneny",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tidy Egyptian midfielder providing depth at the base"
+      }
+    },
+    {
+      "name": "Lucas Perez",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish forward signing who struggled for minutes"
+      }
+    },
+    {
+      "name": "Carl Jenkinson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Boyhood fan and full-back providing emergency cover"
+      }
+    }
+  ]
+}

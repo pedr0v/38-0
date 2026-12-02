@@ -1,0 +1,222 @@
+{
+  "id": "2004-d-c-united",
+  "year": 2004,
+  "club": "D.C. United",
+  "shortName": "DCU",
+  "title": {
+    "pt": "MLS 2004",
+    "en": "MLS 2004",
+    "es": "MLS 2004"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#ef3e42"
+  },
+  "curiosity": {
+    "pt": "Quarto título da MLS do D.C. United, o primeiro desde 1999, na estreia de Piotr Nowak, que se tornou o primeiro a ganhar a MLS Cup como jogador e como técnico. Segundo na Conferência Leste, o time eliminou o MetroStars e passou pelo New England Revolution nos pênaltis depois de um 3 a 3. Na final em Carson, saiu atrás e fez três gols em sete minutos para vencer o Kansas City Wizards por 3 a 2, dois deles de Alecko Eskandarian, o MVP.",
+    "en": "D.C. United's fourth MLS Cup, their first since 1999, came in Piotr Nowak's first season, making him the first to win the MLS Cup as player and coach. Second in the Eastern Conference, they knocked out the MetroStars and got past the New England Revolution on penalties after a 3-3 draw. In the final in Carson they fell behind, then scored three times in seven minutes to beat the Kansas City Wizards 3-2, two of them by MVP Alecko Eskandarian.",
+    "es": "Cuarto título de la MLS para el D.C. United, el primero desde 1999, en el debut de Piotr Nowak, el primero en ganar la MLS Cup como jugador y como entrenador. Segundo en la Conferencia Este, eliminó al MetroStars y superó al New England Revolution por penales tras un 3 a 3. En la final de Carson empezó perdiendo y marcó tres goles en siete minutos para vencer 3 a 2 al Kansas City Wizards, dos de ellos de Alecko Eskandarian, el MVP."
+  },
+  "players": [
+    {
+      "name": "David Stokes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jason Thompson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brandon Prideaux",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ryan Nelsen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Earnie Stewart",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Freddy Adu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alecko Eskandarian",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mike Petke",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Gómez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ben Olsen",
+      "pos": [
+        "MEI",
+        "VOL",
+        "PD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brian Carroll",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joshua Gros",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nick Rimando",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dema Kovalenko",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Troy Perkins",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nana Kuffour",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santino Quaranta",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bryan Namoff",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Moreno",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

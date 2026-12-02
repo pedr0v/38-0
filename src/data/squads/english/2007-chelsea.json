@@ -1,0 +1,361 @@
+{
+  "id": "2007-chelsea",
+  "year": 2007,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "FA Cup 2007",
+    "en": "FA Cup 2007",
+    "es": "FA Cup 2007"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chelsea venceu a primeira final da FA Cup disputada no novo Wembley em 2007, com o gol de Didier Drogba na prorrogação batendo o Manchester United, enquanto o time de Jose Mourinho também terminava como vice-campeão da Premier League.",
+    "en": "Chelsea won the first FA Cup final held at the new Wembley in 2007, Didier Drogba's extra-time goal beating Manchester United as Jose Mourinho's side also finished Premier League runners-up.",
+    "es": "El Chelsea ganó la primera final de la FA Cup disputada en el nuevo Wembley en 2007, con el gol de Didier Drogba en la prórroga venciendo al Manchester United, mientras el equipo de Jose Mourinho también terminaba como subcampeón de la Premier League."
+  },
+  "players": [
+    {
+      "name": "Petr Cech",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "world-class Czech goalkeeper returning in a protective headguard after a serious injury"
+      }
+    },
+    {
+      "name": "Henrique Hilario",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Portuguese reserve who deputised admirably during a goalkeeping injury crisis"
+      }
+    },
+    {
+      "name": "Paulo Ferreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "reliable Portuguese right-back trusted by Mourinho for his discipline"
+      }
+    },
+    {
+      "name": "John Terry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England captain and Chelsea's inspirational leader at the back"
+      }
+    },
+    {
+      "name": "Ricardo Carvalho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy Portuguese defender whose reading of the game complemented Terry perfectly"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England left-back signed from Arsenal and arguably the world's best in his role"
+      }
+    },
+    {
+      "name": "Wayne Bridge",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England full-back providing dependable cover on the left"
+      }
+    },
+    {
+      "name": "Khalid Boulahrouz",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tough Dutch defender nicknamed 'the Cannibal' for his aggression"
+      }
+    },
+    {
+      "name": "Geremi",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Cameroonian known for his accurate set-piece deliveries"
+      }
+    },
+    {
+      "name": "Claude Makelele",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "peerless French anchor who redefined the holding midfield role"
+      }
+    },
+    {
+      "name": "Michael Essien",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful Ghanaian all-rounder dubbed 'the Bison' for his engine and strength"
+      }
+    },
+    {
+      "name": "Frank Lampard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England midfielder whose goalscoring from midfield was unmatched in his era"
+      }
+    },
+    {
+      "name": "Michael Ballack",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Germany captain bringing leadership and goals from midfield"
+      }
+    },
+    {
+      "name": "Joe Cole",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "gifted England playmaker whose flair lit up the flanks"
+      }
+    },
+    {
+      "name": "Arjen Robben",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "electric Dutch winger whose pace and cut-inside menace terrified defences"
+      }
+    },
+    {
+      "name": "Shaun Wright-Phillips",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick English winger adding pace and directness off the bench"
+      }
+    },
+    {
+      "name": "Didier Drogba",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "imperious Ivorian striker whose extra-time goal won the FA Cup final"
+      }
+    },
+    {
+      "name": "Andriy Shevchenko",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Ukrainian great whose marquee move never quite ignited in London"
+      }
+    },
+    {
+      "name": "Salomon Kalou",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Ivorian forward offering pace across the front line"
+      }
+    },
+    {
+      "name": "Lassana Diarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French ball-winner in the shadow of Makelele and Essien"
+      }
+    },
+    {
+      "name": "Mikel John Obi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young Nigerian converted into a disciplined holding midfielder"
+      }
+    },
+    {
+      "name": "Ben Sahar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Israeli forward on the fringes of the first-team squad"
+      }
+    }
+  ]
+}

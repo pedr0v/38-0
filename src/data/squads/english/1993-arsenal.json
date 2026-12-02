@@ -1,0 +1,285 @@
+{
+  "id": "1993-arsenal",
+  "year": 1993,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "FA Cup 1993",
+    "en": "FA Cup 1993",
+    "es": "FA Cup 1993"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal completou uma dobradinha de copas única em 1993, vencendo o Sheffield Wednesday nas finais tanto da League Cup quanto da FA Cup, esta última decidida pelo cabeceio de Andy Linighan na última hora da partida de desempate.",
+    "en": "Arsenal completed a unique cup double in 1993, beating Sheffield Wednesday in both the League Cup and FA Cup finals, the latter settled by Andy Linighan's last-gasp replay header.",
+    "es": "El Arsenal completó un doblete de copas único en 1993, venciendo al Sheffield Wednesday en las finales tanto de la League Cup como de la FA Cup, esta última decidida por el cabezazo de Andy Linighan en el último momento del partido de desempate."
+  },
+  "players": [
+    {
+      "name": "David Seaman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Commanding England keeper and a calm, assured last line of defence"
+      }
+    },
+    {
+      "name": "Alan Miller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lee Dixon",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Reliable, overlapping right-back of the famous Arsenal back four"
+      }
+    },
+    {
+      "name": "Nigel Winterburn",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative, energetic left-back completing the celebrated defence"
+      }
+    },
+    {
+      "name": "Tony Adams",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Mr Arsenal, the inspirational captain who lifted both domestic cups"
+      }
+    },
+    {
+      "name": "Steve Bould",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Towering, uncompromising centre-half alongside Adams"
+      }
+    },
+    {
+      "name": "Andy Linighan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Defender who headed the dramatic last-minute FA Cup final replay winner"
+      }
+    },
+    {
+      "name": "Martin Keown",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tenacious, athletic marker who returned to add steel at the back"
+      }
+    },
+    {
+      "name": "Paul Davis",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Cultured deep-lying playmaker who kept the midfield ticking"
+      }
+    },
+    {
+      "name": "John Jensen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Tireless Danish ball-winner and a Euro 92 winner"
+      }
+    },
+    {
+      "name": "David Hillier",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Combative holding midfielder used to break up play"
+      }
+    },
+    {
+      "name": "Ian Selley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young midfielder who featured in the cup runs"
+      }
+    },
+    {
+      "name": "Paul Merson",
+      "pos": [
+        "MEI",
+        "CA",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Gifted, instinctive creator and the side's spark of imagination"
+      }
+    },
+    {
+      "name": "Anders Limpar",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Tricky Swedish winger capable of moments of brilliance"
+      }
+    },
+    {
+      "name": "Ray Parlour",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Energetic young midfielder breaking into the first team"
+      }
+    },
+    {
+      "name": "Ian Wright",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Electric, irrepressible goalscorer who netted in both cup finals"
+      }
+    },
+    {
+      "name": "Kevin Campbell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Powerful young striker who partnered Wright with pace and strength"
+      }
+    },
+    {
+      "name": "Alan Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Intelligent target man whose hold-up play complemented the strikers"
+      }
+    },
+    {
+      "name": "Paul Dickov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Morrow",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Defensive utility man who scored the League Cup final winner"
+      }
+    },
+    {
+      "name": "Jimmy Carter",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eddie McGoldrick",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Versatile Irish wide man and full-back signed for the squad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "id": "copaamerica-1999-brazil",
+  "year": 1999,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeão da Copa América de 1999",
+    "en": "1999 Copa América champions",
+    "es": "Campeón de la Copa América de 1999"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1999.",
+    "en": "This team won the 1999 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1999."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Dida",
+      "no": "1",
+      "club": "Lugano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cafu",
+      "no": "2",
+      "club": "Roma",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Odvan",
+      "no": "3",
+      "club": "Vasco da Gama",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antônio Carlos",
+      "no": "4",
+      "club": "Roma",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emerson",
+      "no": "5",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Roberto Carlos",
+      "no": "6",
+      "club": "Real Madrid",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amoroso",
+      "no": "7",
+      "club": "Udinese",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vampeta",
+      "no": "8",
+      "club": "Corinthians",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "no": "9",
+      "club": "Inter",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rivaldo",
+      "no": "10",
+      "club": "Barcelona",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex",
+      "no": "11",
+      "club": "Palmeiras",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcos",
+      "no": "12",
+      "club": "Palmeiras",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Evanílson",
+      "no": "13",
+      "club": "Cruzeiro",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "César Belli",
+      "no": "14",
+      "club": "Portuguesa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "no": "15",
+      "club": "Corinthians",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Serginho",
+      "no": "16",
+      "club": "São Paulo",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcos Paulo",
+      "no": "17",
+      "club": "Cruzeiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Flávio Conceição",
+      "no": "18",
+      "club": "Deportivo La Coruña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Beto",
+      "no": "19",
+      "club": "Flamengo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian",
+      "no": "20",
+      "club": "Internacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronaldinho",
+      "no": "21",
+      "club": "Grêmio",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Roberto",
+      "no": "22",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

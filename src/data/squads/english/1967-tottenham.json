@@ -1,0 +1,366 @@
+{
+  "id": "1967-tottenham",
+  "year": 1967,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "FA Cup 1967",
+    "en": "FA Cup 1967",
+    "es": "FA Cup 1967"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#001C58"
+  },
+  "curiosity": {
+    "pt": "O Spurs venceu o Chelsea por 2 a 1 na primeira final da FA Cup disputada totalmente entre clubes de Londres, com Jimmy Robertson e Frank Saul marcando em Wembley.",
+    "en": "Spurs beat Chelsea 2-1 in the first all-London FA Cup final, with Jimmy Robertson and Frank Saul on target at Wembley.",
+    "es": "El Spurs venció al Chelsea por 2 a 1 en la primera final de la FA Cup disputada íntegramente entre clubes de Londres, con Jimmy Robertson y Frank Saul marcando en Wembley."
+  },
+  "players": [
+    {
+      "name": "Pat Jennings",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the magnificent Northern Ireland goalkeeper, one of the greatest of all time"
+      }
+    },
+    {
+      "name": "Bill Brown",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Scotland keeper now deputising for Jennings"
+      }
+    },
+    {
+      "name": "Joe Kinnear",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "overlapping Republic of Ireland right-back of the cup-winning side"
+      }
+    },
+    {
+      "name": "Cyril Knowles",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England left-back immortalised in the song 'Nice One Cyril'"
+      }
+    },
+    {
+      "name": "Mike England",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "commanding Welsh centre-half and one of the finest defenders in Britain"
+      }
+    },
+    {
+      "name": "Dave Mackay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the indomitable Scottish captain, a fierce competitor and inspirational leader"
+      }
+    },
+    {
+      "name": "Alan Mullery",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dynamic, driving England midfielder and future captain"
+      }
+    },
+    {
+      "name": "Alan Gilzean",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'King of White Hart Lane', a sublime Scottish forward and deft header of the ball"
+      }
+    },
+    {
+      "name": "Jimmy Greaves",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "England's greatest goalscorer, a cold-blooded finisher of unmatched instinct"
+      }
+    },
+    {
+      "name": "Terry Venables",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "thoughtful playmaker who became one of England's most innovative coaches"
+      }
+    },
+    {
+      "name": "Jimmy Robertson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish right winger who opened the scoring in the 1967 final"
+      }
+    },
+    {
+      "name": "Frank Saul",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward whose swivelled volley sealed the FA Cup at Wembley"
+      }
+    },
+    {
+      "name": "Cliff Jones",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the flying Welsh winger and survivor of the great Double-winning side"
+      }
+    },
+    {
+      "name": "Phil Beal",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed defender who deputised and later became a regular"
+      }
+    },
+    {
+      "name": "Eddie Clayton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loyal utility forward offering depth"
+      }
+    },
+    {
+      "name": "Frank Beavon",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Roger Hoy",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve wing-half on the books at White Hart Lane"
+      }
+    },
+    {
+      "name": "Keith Weller",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful young winger who would later earn England caps elsewhere"
+      }
+    },
+    {
+      "name": "Jimmy Pearce",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "local forward emerging through the ranks"
+      }
+    },
+    {
+      "name": "Tony Want",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender on the fringes of the squad"
+      }
+    },
+    {
+      "name": "John Sainty",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "youth-team midfielder pushing for a chance"
+      }
+    },
+    {
+      "name": "Dennis Bond",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad midfielder offering depth in the engine room"
+      }
+    }
+  ]
+}

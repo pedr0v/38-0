@@ -1,0 +1,288 @@
+{
+  "id": "2022-argentina",
+  "year": 2022,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeões Mundiais de 2022",
+    "en": "2022 World Champions",
+    "es": "Campeones Mundiales de 2022"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Depois da zebra na estreia diante da Arábia Saudita, Messi conduziu a Argentina à final mais dramática da história: 3 a 3 com a França em Lusail, o título nos pênaltis e a coroação definitiva do camisa 10 com a terceira estrela.",
+    "en": "After the opening-game upset to Saudi Arabia, Messi carried Argentina to the most dramatic final in history: 3–3 with France in Lusail, the title on penalties, and the definitive crowning of the number 10 with a third star.",
+    "es": "Tras la sorpresa en el debut ante Arabia Saudita, Messi condujo a Argentina a la final más dramática de la historia: 3–3 con Francia en Lusail, el título en los penales y la coronación definitiva del número 10 con la tercera estrella."
+  },
+  "players": [
+    {
+      "name": "Lionel Messi",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 97,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "The crowning: 7 goals, two in the final, and the first player to win two World Cup Golden Balls — the missing piece in the greatest career of the modern era."
+      }
+    },
+    {
+      "name": "Emiliano Martínez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "2022 Golden Glove: the foot-save against Kolo Muani in the 123rd minute of the final and another show in the penalty shootout."
+      }
+    },
+    {
+      "name": "Julián Álvarez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "The 22-year-old 'Spider': 4 goals at the World Cup, including two in the semi-final against Croatia."
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Decisive in the final: won the penalty for the first goal and scored the second, leaving the pitch in tears."
+      }
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Messi's 'little engine' and bodyguard: ran for everyone in the championship midfield."
+      }
+    },
+    {
+      "name": "Enzo Fernández",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Best Young Player of the World Cup: earned a starting spot during the tournament and scored a stunning goal against Mexico that turned the campaign around."
+      }
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored against Poland and provided the assist for Di María's goal in the Lusail final."
+      }
+    },
+    {
+      "name": "Cristian Romero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "'Cuti': a centre-back of maximum intensity in the third-title campaign."
+      }
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "The veteran general of the defence: at 34, he played every minute of the knockout stage of the third title."
+      }
+    },
+    {
+      "name": "Nahuel Molina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Received one of the passes of the decade from Messi and scored against the Netherlands in the quarter-finals."
+      }
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left full-back in the final and the man behind a crucial goal-line clearance in extra time at Lusail."
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lost his place to Julián, but converted the penalty that knocked the Netherlands out in the quarter-finals."
+      }
+    },
+    {
+      "name": "Lisandro Martínez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "'The Butcher' brought solidity when Argentina played with three centre-backs in the knockout stage."
+      }
+    },
+    {
+      "name": "Marcos Acuña",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Rotated with Tagliafico at full-back and came on in the second half of the final."
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in extra time of the final and converted his spot-kick in the penalty shootout."
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Immortalised in one kick: converted the penalty that gave Argentina its third title."
+      }
+    },
+    {
+      "name": "Paulo Dybala",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Came on in the last minute of extra time in the final just to take a kick — and converted his penalty with ice-cold composure."
+      }
+    },
+    {
+      "name": "Papu Gómez",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A starter in the opening game, he lost his place with the rise of Enzo Fernández and Julián Álvarez."
+      }
+    },
+    {
+      "name": "Germán Pezzella",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Came on in the closing stretch of extra time in the final to shore up the championship defence."
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bayer Leverkusen midfielder, a rotation piece in the championship squad."
+      }
+    },
+    {
+      "name": "Guido Rodríguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Betis holding midfielder in the third-title squad."
+      }
+    },
+    {
+      "name": "Franco Armani",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "River Plate idol and backup goalkeeper in the third-title campaign."
+      }
+    },
+    {
+      "name": "Juan Foyth",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile Villarreal defender in the world champion squad."
+      }
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1987-chile",
+  "year": 1987,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1987",
+    "en": "1987 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1987"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1987.",
+    "en": "This team finished second in the 1987 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1987."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Roberto Rojas",
+      "no": "1",
+      "club": "Colo-Colo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patricio Reyes",
+      "no": "2",
+      "club": "Universidad de Chile",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Toro",
+      "no": "3",
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Hormazábal",
+      "no": "4",
+      "club": "Colo-Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Rodríguez",
+      "no": "5",
+      "club": "Universidad de Chile",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Pizarro",
+      "no": "6",
+      "club": "Colo-Colo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ivo Basay",
+      "no": "7",
+      "club": "Everton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eduardo Gómez",
+      "no": "8",
+      "club": "Cobreloa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Letelier",
+      "no": "9",
+      "club": "Cobreloa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Contreras",
+      "no": "10",
+      "club": "Las Palmas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Astengo",
+      "no": "11",
+      "club": "Grêmio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Cornez",
+      "no": "12",
+      "club": "Universidad Católica",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Vera",
+      "no": "13",
+      "club": "Colo-Colo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ruben Espinoza",
+      "no": "14",
+      "club": "Universidad Católica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osvaldo Hurtado",
+      "no": "15",
+      "club": "Universidad Católica",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Iván Zamorano",
+      "no": "16",
+      "club": "Cobresal",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Salgado",
+      "no": "17",
+      "club": "Cobresal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Patricio Mardones",
+      "no": "18",
+      "club": "Universidad Católica",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alex Martínez",
+      "no": "19",
+      "club": "Universidad Católica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Puebla",
+      "no": "20",
+      "club": "Cobreloa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hugo Rubio",
+      "no": "21",
+      "club": "Colo-Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Osbén",
+      "no": "22",
+      "club": "Cobreloa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

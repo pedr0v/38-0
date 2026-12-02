@@ -1,0 +1,45 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/qa/*
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+/asset-not-found.txt
+  Cache-Control: no-store, max-age=0
+
+# Report-only rollout: once this candidate is clean, update the enforced policy below to match.
+# ep1/ep2.adtrafficquality.google are Google's own invalid-traffic beacons; blocking them degrades IVT signals on a new account and is the single worst host mistake to make in this rollout.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://mp.38zero.com.br wss://mp.38zero.com.br https://mp-staging.38zero.com.br wss://mp-staging.38zero.com.br https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://challenges.cloudflare.com https://cloudflareinsights.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://google.com https://www.google.com https://www.google.com.br https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://csi.gstatic.com https://fundingchoicesmessages.google.com; frame-src 'self' https://challenges.cloudflare.com https://td.doubleclick.net https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com https://ep2.adtrafficquality.google; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'
+
+# The native app frames the Turnstile bridge page (public/captcha-bridge.html). These rules remove the
+# frame protection and the site CSP for that page only. The page sets its own CSP in a meta tag and
+# posts messages only to the app origins. Keep these rules below "/*": Cloudflare applies the rules in
+# file order, so a "! Header" line removes only a header that an earlier rule set.
+/captcha-bridge
+  ! X-Frame-Options
+  ! Content-Security-Policy
+
+/captcha-bridge.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
+
+https://38zero.com.br/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+https://38nil.fun/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+https://8nil.fun/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

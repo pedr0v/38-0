@@ -1,0 +1,366 @@
+{
+  "id": "2018-man-united",
+  "year": 2018,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 2018",
+    "en": "Premier League 2018",
+    "es": "Premier League 2018"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United de Jose Mourinho terminou como vice-campeão muito atrás dos Centurions do City, seu segundo lugar sendo o melhor desempenho na Premier League da era pós-Ferguson.",
+    "en": "Jose Mourinho's United finished a distant runner-up to City's Centurions, their second-place finish their best Premier League return of the post-Ferguson era.",
+    "es": "El United de Jose Mourinho terminó como subcampeón muy lejos de los Centurions del City, siendo su segundo puesto su mejor desempeño en la Premier League de la era post-Ferguson."
+  },
+  "players": [
+    {
+      "name": "David de Gea",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Golden Glove winner whose extraordinary saves repeatedly rescued United"
+      }
+    },
+    {
+      "name": "Sergio Romero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dependable Argentine cup keeper backing up De Gea"
+      }
+    },
+    {
+      "name": "Antonio Valencia",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful captain anchoring the right side of defence"
+      }
+    },
+    {
+      "name": "Eric Bailly",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive Ivorian whose pace covered the high line"
+      }
+    },
+    {
+      "name": "Phil Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Committed England centre-half in a more settled campaign"
+      }
+    },
+    {
+      "name": "Chris Smalling",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Reliable defender sharing centre-back duties"
+      }
+    },
+    {
+      "name": "Victor Lindelof",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swedish defender who grew into the side after a tricky start"
+      }
+    },
+    {
+      "name": "Ashley Young",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran reinvented as a dependable left-back"
+      }
+    },
+    {
+      "name": "Luke Shaw",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young left-back battling for minutes under Mourinho"
+      }
+    },
+    {
+      "name": "Daley Blind",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Versatile Dutchman covering defence and midfield"
+      }
+    },
+    {
+      "name": "Nemanja Matic",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Imposing Serbian anchor who brought balance to the midfield"
+      }
+    },
+    {
+      "name": "Paul Pogba",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Powerful Frenchman whose creativity drove United's best moments"
+      }
+    },
+    {
+      "name": "Ander Herrera",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Energetic Spaniard providing bite in the engine room"
+      }
+    },
+    {
+      "name": "Marouane Fellaini",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering Belgian offering an aerial alternative in midfield"
+      }
+    },
+    {
+      "name": "Juan Mata",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Crafty Spaniard linking play in the final third"
+      }
+    },
+    {
+      "name": "Jesse Lingard",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic forward enjoying his most productive scoring season"
+      }
+    },
+    {
+      "name": "Alexis Sanchez",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Chilean star signed in January who struggled to recapture his best"
+      }
+    },
+    {
+      "name": "Anthony Martial",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick Frenchman whose dribbling lit up matches off the bench"
+      }
+    },
+    {
+      "name": "Marcus Rashford",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rapid young England forward used across the front line"
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Belgian spearhead who led the line as top scorer"
+      }
+    },
+    {
+      "name": "Scott McTominay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Academy midfielder who broke through with disciplined displays"
+      }
+    },
+    {
+      "name": "Marcos Rojo",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative Argentine providing defensive cover"
+      }
+    }
+  ]
+}

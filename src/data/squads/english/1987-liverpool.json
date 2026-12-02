@@ -1,0 +1,368 @@
+{
+  "id": "1987-liverpool",
+  "year": 1987,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da First Division 1987",
+    "en": "First Division 1987 runners-up",
+    "es": "Subcampeón de la First Division 1987"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "O Liverpool terminou como vice-campeão atrás do Everton na temporada de despedida de Ian Rush antes da Juventus, um ano famoso pela sequência recorde do galês de clubes que nunca perderam quando ele marcava.",
+    "en": "Liverpool finished runners-up to Everton in Ian Rush's farewell season before Juventus, a year famous for the Welshman's record run of clubs never losing when he scored.",
+    "es": "El Liverpool terminó como subcampeón por detrás del Everton en la temporada de despedida de Ian Rush antes de la Juventus, un año famoso por la racha récord del galés de clubes que nunca perdían cuando él marcaba."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Agile, daring keeper and last line of Dalglish's side"
+      }
+    },
+    {
+      "name": "Mike Hooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserve goalkeeper offering cover"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Outstanding, versatile Scot excelling all across the pitch"
+      }
+    },
+    {
+      "name": "Jim Beglin",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Classy young Irish left-back whose career was wrecked by a broken leg"
+      }
+    },
+    {
+      "name": "Gary Gillespie",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Cultured centre-back stepping up to first choice"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ball-playing Scottish captain and the cool head at the back"
+      }
+    },
+    {
+      "name": "Mark Lawrenson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Elegant defender hampered by the Achilles injury that ended his career"
+      }
+    },
+    {
+      "name": "Gary Ablett",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile young local defender breaking into the team"
+      }
+    },
+    {
+      "name": "Steve McMahon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative, driving midfielder dominating the centre of the park"
+      }
+    },
+    {
+      "name": "Ronnie Whelan",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Irish midfielder with a knack for big goals"
+      }
+    },
+    {
+      "name": "Jan Molby",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Imperious Danish playmaker who ran the midfield with sublime passing"
+      }
+    },
+    {
+      "name": "Craig Johnston",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Energetic runner in his final season before a surprise early retirement"
+      }
+    },
+    {
+      "name": "Kevin MacDonald",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hard-running midfielder providing cover"
+      }
+    },
+    {
+      "name": "Ian Rush",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Deadly Welshman who plundered another haul before leaving for Juventus"
+      }
+    },
+    {
+      "name": "John Aldridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sharp poacher signed to step into Rush's boots the following season"
+      }
+    },
+    {
+      "name": "Paul Walsh",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lively, skilful forward providing attacking variety"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Player-manager now appearing only sparingly as he focused on management"
+      }
+    },
+    {
+      "name": "John Wark",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Goalscoring midfielder in his final Anfield months"
+      }
+    },
+    {
+      "name": "Sammy Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Experienced midfielder in his final season at the club"
+      }
+    },
+    {
+      "name": "Nigel Spackman",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tidy midfield signing adding balance and energy"
+      }
+    },
+    {
+      "name": "Mark Seagraves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young defender offering depth"
+      }
+    },
+    {
+      "name": "Barry Venison",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young full-back signing competing for a place"
+      }
+    }
+  ]
+}

@@ -1,0 +1,428 @@
+{
+  "id": "2026-czechia",
+  "year": 2026,
+  "club": "Czechia",
+  "shortName": "CZE",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#D7141A",
+    "secondary": "#11457E"
+  },
+  "curiosity": {
+    "pt": "A Tchéquia retorna à Copa do Mundo após 20 anos, tendo como principal estrela o meia Patrik Schick e o experiente Tomáš Souček.",
+    "en": "Czechia returns to the World Cup after 20 years, with midfielder Patrik Schick as its main star alongside the experienced Tomáš Souček.",
+    "es": "Chequia regresa a la Copa del Mundo tras 20 años, con el mediocampista Patrik Schick como su principal estrella y el experimentado Tomáš Souček."
+  },
+  "players": [
+    {
+      "name": "Jindřich Staněk",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular destaque no Slavia Praga",
+          "en": "first-choice goalkeeper and standout at Slavia Praha",
+          "es": "portero titular y figura del Slavia Praga"
+        }
+      }
+    },
+    {
+      "name": "Matěj Kovář",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro jovem que defende o PSV Eindhoven",
+          "en": "young goalkeeper who plays for PSV Eindhoven",
+          "es": "portero joven que juega en el PSV Eindhoven"
+        }
+      }
+    },
+    {
+      "name": "Vladimír Coufal",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito experiente que atua no Hoffenheim",
+          "en": "experienced right-back who plays for Hoffenheim",
+          "es": "lateral derecho experimentado que juega en el Hoffenheim"
+        }
+      }
+    },
+    {
+      "name": "Robin Hranáč",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro canhoto que atua na Bundesliga",
+          "en": "left-footed centre-back who plays in the Bundesliga",
+          "es": "central zurdo que juega en la Bundesliga"
+        }
+      }
+    },
+    {
+      "name": "Tomáš Holeš",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "defensor versátil e capitão do Slavia Praga, atua como zagueiro ou volante",
+          "en": "versatile defender and Slavia Praha captain, plays at centre-back or as a defensive mid",
+          "es": "defensor versátil y capitán del Slavia Praga, juega de central o mediocampista defensivo"
+        }
+      }
+    },
+    {
+      "name": "David Zima",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro do Slavia Praga na rotação da defesa tcheca",
+          "en": "Slavia Praha centre-back in the rotation of the Czech defence",
+          "es": "central del Slavia Praga en la rotación de la defensa checa"
+        }
+      }
+    },
+    {
+      "name": "Ladislav Krejčí",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro líder e capitão da seleção, defende o Wolverhampton",
+          "en": "leader centre-back and national-team captain, plays for Wolverhampton",
+          "es": "central líder y capitán de la selección, juega en el Wolverhampton"
+        }
+      }
+    },
+    {
+      "name": "David Jurásek",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo ofensivo do Slavia Praga, formado no Benfica",
+          "en": "attacking left-back for Slavia Praha, developed at Benfica",
+          "es": "lateral izquierdo ofensivo del Slavia Praga, formado en el Benfica"
+        }
+      }
+    },
+    {
+      "name": "David Douděra",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral aplicado do Slavia Praga que atua nos dois lados",
+          "en": "hard-working Slavia Praha full-back who covers both flanks",
+          "es": "lateral aplicado del Slavia Praga que juega por ambas bandas"
+        }
+      }
+    },
+    {
+      "name": "Tomáš Souček",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante box-to-box e líder do West Ham",
+          "en": "box-to-box defensive midfielder and leader at West Ham",
+          "es": "mediocampista defensivo box-to-box y líder del West Ham"
+        }
+      }
+    },
+    {
+      "name": "Lukáš Červ",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante de marcação e recuperação do Viktoria Plzeň",
+          "en": "ball-winning defensive midfielder for Viktoria Plzeň",
+          "es": "mediocampista de marca y recuperación del Viktoria Plzeň"
+        }
+      }
+    },
+    {
+      "name": "Lukáš Provod",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia de chegada e bom chute do Slavia Praga",
+          "en": "late-arriving midfielder with a good shot for Slavia Praha",
+          "es": "mediocampista de llegada y buen disparo del Slavia Praga"
+        }
+      }
+    },
+    {
+      "name": "Pavel Šulc",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia-atacante criativo e goleador que se transferiu ao Lyon",
+          "en": "creative goalscoring attacking midfielder who moved to Lyon",
+          "es": "mediapunta creativo y goleador que fichó por el Lyon"
+        }
+      }
+    },
+    {
+      "name": "Adam Hložek",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "atacante versátil que atua no Hoffenheim",
+          "en": "versatile forward who plays for Hoffenheim",
+          "es": "delantero versátil que juega en el Hoffenheim"
+        }
+      }
+    },
+    {
+      "name": "Patrik Schick",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante artilheiro e maior estrela tcheca no Bayer Leverkusen",
+          "en": "goalscoring striker and Czechia's biggest star at Bayer Leverkusen",
+          "es": "delantero centro goleador y mayor estrella checa en el Bayer Leverkusen"
+        }
+      }
+    },
+    {
+      "name": "Jan Kuchta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "centroavante combativo e de muita movimentação do Sparta Praga",
+          "en": "combative, mobile striker for Sparta Praha",
+          "es": "delantero centro combativo y de mucho movimiento del Sparta Praga"
+        }
+      }
+    },
+    {
+      "name": "Tomáš Chorý",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante alto e de referência no Slavia Praga",
+          "en": "tall target-man striker for Slavia Praha",
+          "es": "delantero centro alto y referencia del Slavia Praga"
+        }
+      }
+    },
+    {
+      "name": "Mojmír Chytil",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante de área do Slavia Praga",
+          "en": "penalty-box striker for Slavia Praha",
+          "es": "delantero centro de área del Slavia Praga"
+        }
+      }
+    },
+    {
+      "name": "Lukáš Horníček",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "terceiro goleiro que defende o Braga, em Portugal",
+          "en": "third-choice goalkeeper who plays for Braga in Portugal",
+          "es": "tercer portero que juega en el Braga, de Portugal"
+        }
+      }
+    },
+    {
+      "name": "Štěpán Chaloupek",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "jovem zagueiro do Slavia Praga em ascensão na seleção",
+          "en": "young Slavia Praha centre-back rising through the national team",
+          "es": "joven central del Slavia Praga en ascenso en la selección"
+        }
+      }
+    },
+    {
+      "name": "Jaroslav Zelený",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "lateral experiente do Sparta Praga que atua nos dois lados",
+          "en": "experienced Sparta Praha full-back who covers both flanks",
+          "es": "lateral experimentado del Sparta Praga que juega por ambas bandas"
+        }
+      }
+    },
+    {
+      "name": "Vladimír Darida",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meio-campista veterano e ex-capitão da seleção tcheca",
+          "en": "veteran midfielder and former Czechia captain",
+          "es": "mediocampista veterano y excapitán de la selección checa"
+        }
+      }
+    },
+    {
+      "name": "Michal Sadílek",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de boa saída de bola do Slavia Praga",
+          "en": "ball-playing defensive midfielder for Slavia Praha",
+          "es": "mediocampista de buena salida del Slavia Praga"
+        }
+      }
+    },
+    {
+      "name": "Alexandr Sojka",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "jovem meio-campista revelação do Viktoria Plzeň",
+          "en": "young breakout midfielder for Viktoria Plzeň",
+          "es": "joven mediocampista revelación del Viktoria Plzeň"
+        }
+      }
+    },
+    {
+      "name": "Hugo Sochůrek",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia jovem promessa de 17 anos do Sparta Praga",
+          "en": "17-year-old midfield prospect from Sparta Praha",
+          "es": "joven mediapunta de 17 años del Sparta Praga"
+        }
+      }
+    },
+    {
+      "name": "Denis Višinský",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz e driblador do Viktoria Plzeň",
+          "en": "fast, dribbling winger for Viktoria Plzeň",
+          "es": "extremo veloz y regateador del Viktoria Plzeň"
+        }
+      }
+    }
+  ]
+}

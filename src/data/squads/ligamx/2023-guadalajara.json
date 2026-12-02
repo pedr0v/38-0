@@ -1,0 +1,254 @@
+{
+  "id": "2023-guadalajara",
+  "year": 2023,
+  "club": "Guadalajara",
+  "shortName": "GDL",
+  "title": {
+    "pt": "Vice da Liga MX Clausura 2023",
+    "en": "Liga MX Clausura 2023 runners-up",
+    "es": "Subcampeón de la Liga MX Clausura 2023"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#FF0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Veljko Paunović assumiu em 31 de outubro de 2022 e levou o Guadalajara ao terceiro lugar do Clausura 2023, com 34 pontos. O time passou pelo Atlas pela melhor campanha após 1 a 1 no agregado e virou a semifinal contra o América, 3 a 2, depois de perder a ida. Na final contra o Tigres UANL, após o 0 a 0 da ida, Roberto Alvarado e Víctor Guzmán fizeram 2 a 0 no Estádio Akron em 19 minutos, mas o Tigres empatou e venceu por 3 a 2 na prorrogação.",
+    "en": "Veljko Paunović took charge on 31 October 2022 and led Guadalajara to third place in the Clausura 2023 with 34 points. They got past Atlas on seeding after a 1-1 aggregate and overturned a first-leg defeat to beat América 3-2 in the semi-finals. In the final against Tigres UANL, after a 0-0 first leg, Roberto Alvarado and Víctor Guzmán put them 2-0 up at the Estadio Akron inside 19 minutes, but Tigres levelled and won 3-2 in extra time.",
+    "es": "Veljko Paunović asumió el 31 de octubre de 2022 y llevó a Guadalajara al tercer lugar del Clausura 2023, con 34 puntos. Superó a Atlas por su mejor posición en la tabla tras el 1 a 1 global y remontó la semifinal contra América, 3 a 2, tras perder la ida. En la final contra Tigres UANL, tras el 0 a 0 de la ida, Roberto Alvarado y Víctor Guzmán pusieron el 2 a 0 en el Estadio Akron en 19 minutos, pero Tigres empató y ganó 3 a 2 en tiempo extra."
+  },
+  "players": [
+    {
+      "name": "Miguel Jiménez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alan Mozo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gilberto Sepúlveda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Briseño",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jesús Orozco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Sánchez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alejandro Mayorga",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hiram Mier",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Calderón",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Víctor Guzmán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pável Pérez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Isaác Brizuela",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Fernando Beltrán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Cisneros",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Roberto Alvarado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Flores",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Zahid Muñoz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Pérez Bouquet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Ríos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Vega",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ronaldo Cisneros",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José González",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

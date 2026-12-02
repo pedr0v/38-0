@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#19713a" />
+  <title>38-0 Multijugador — Juega Draft con Amigos</title>
+  <meta name="description" content="Juega 38-0 multijugador: crea salas, invita amigos por código y disputa Mundial, Brasileirão o Champions con draft, CPU y rondas narradas en vivo." />
+  <meta name="keywords" content="38-0 multijugador, jugar 38-0 con amigos, draft multijugador, multijugador futbol, juego de futbol con amigos, sala de draft online" />
+  <link rel="canonical" href="https://38nil.fun/es/multijugador" />
+  <link rel="alternate" hreflang="pt-br" href="https://38zero.com.br/multiplayer" />
+  <link rel="alternate" hreflang="en" href="https://38nil.fun/multiplayer-draft-game" />
+  <link rel="alternate" hreflang="es" href="https://38nil.fun/es/multijugador" />
+  <link rel="alternate" hreflang="x-default" href="https://38nil.fun/multiplayer-draft-game" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="38-0 Multijugador — Juega Draft con Amigos" />
+  <meta property="og:description" content="Crea sala, manda el código a tus amigos y juega Mundial, Brasileirão o Champions con draft y narración en vivo." />
+  <meta property="og:url" content="https://38nil.fun/es/multijugador" />
+  <meta property="og:image" content="https://38nil.fun/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="38-0 Multijugador — Juega Draft con Amigos" />
+  <meta name="twitter:description" content="Crea sala, manda el código a tus amigos y juega Mundial, Brasileirão o Champions con draft y narración en vivo." />
+  <meta name="twitter:image" content="https://38nil.fun/og-en.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/fonts/38zero-fonts.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Archivo Narrow', system-ui, sans-serif; background-color: #f1e7d3;
+      background-image: radial-gradient(rgba(34,28,19,.055) 1px, transparent 1px); background-size: 7px 7px;
+      color: #221c13; line-height: 1.55; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 22px 80px; }
+    .masthead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      border-bottom: 4px solid #221c13; padding-bottom: 8px; flex-wrap: wrap; }
+    .logo { font-family: 'Anton', sans-serif; font-size: 40px; letter-spacing: .02em; text-decoration: none; }
+    .logo .g { color: #0e4f27; } .logo .r { color: #bd3327; }
+    .tagline { font-style: italic; color: #4d4435; font-size: 14px; }
+    h1 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 40px; margin: 28px 0 8px; letter-spacing: .01em; line-height: 1.05; }
+    .lede { font-size: 19px; color: #4d4435; margin-bottom: 20px; }
+    h2 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 21px; margin: 30px 0 8px; border-bottom: 2px solid #221c13; padding-bottom: 4px; }
+    p, li { font-size: 16.5px; margin: 8px 0; }
+    ul { padding-left: 22px; }
+    a { color: #19713a; }
+    .cta { display: inline-block; margin: 8px 10px 6px 0; font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 22px;
+      text-decoration: none; color: #f1e7d3; background: #19713a; border: 3px solid #221c13; padding: 14px 34px;
+      box-shadow: 4px 4px 0 #221c13; }
+    .cta:hover { transform: translate(1px,1px); box-shadow: 3px 3px 0 #221c13; }
+    .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; margin: 6px 0; }
+    .teams li { list-style: none; border-left: 3px solid #19713a; padding-left: 8px; }
+    .related { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .related a { border: 2px solid #221c13; padding: 6px 12px; text-decoration: none; color: #221c13; background: #faf3e3; font-weight: 700; }
+    .back { display: inline-block; margin-top: 30px; font-family: 'Anton', sans-serif; text-transform: uppercase;
+      text-decoration: none; color: #221c13; }
+    footer { margin-top: 40px; border-top: 2px solid #221c13; padding-top: 12px; font-size: 13px; color: #4d4435; }
+  </style>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"¿El multijugador de 38-0 es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Puedes jugar salas multijugador en el navegador. Crear una sala de Champions puede ser ventaja de miembro, pero entrar por invitación está abierto."}},
+      {"@type":"Question","name":"¿Necesito descargar algo?","acceptedAnswer":{"@type":"Answer","text":"No. 38-0 corre directo en el navegador, en móvil o computadora, sin instalación."}},
+      {"@type":"Question","name":"¿Cómo juego con amigos?","acceptedAnswer":{"@type":"Answer","text":"Abre el multijugador, crea una sala pública o privada, copia el código o link y mándalo a tus amigos para que entren al mismo torneo."}},
+      {"@type":"Question","name":"¿Qué es 38-0?","acceptedAnswer":{"@type":"Answer","text":"Es un proyecto de fans con estilo de diario deportivo: haces draft de jugadores históricos e intentas ganar toda la competición invicto."}}
+    ]}
+  </script>
+  <script type="module" src="/google-tag.js"></script>
+  <!-- PostHog (issue #3): generated by scripts/static-posthog.mjs sync. Do not edit. -->
+  <script type="module" src="/ph.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <a class="logo" href="/"><span class="g">38</span>-<span class="r">0</span></a>
+      <span class="tagline">el diario de la campaña perfecta</span>
+    </header>
+
+    <h1>38-0 Multijugador</h1>
+    <p class="lede">Crea una sala, invita amigos por código y juega un draft multijugador con rondas narradas en vivo — Mundial, Brasileirão o Champions League.</p>
+
+<a class="cta" href="/multi?source_page=es-multijugador&amp;content_id=hero_create&amp;entry_type=seo_landing">▶ Crear sala</a>
+<a class="cta" href="/?play=world-cup&amp;source_page=es-multijugador&amp;content_id=hero_try&amp;entry_type=seo_landing">▶ Probar draft</a>
+
+    <h2>Cómo funciona</h2>
+    <ul>
+      <li>Crea una sala pública o privada y manda el <strong>código</strong> a tus amigos.</li>
+      <li>Elige <strong>Mundial</strong>, <strong>Brasileirão</strong> o <strong>Champions League</strong>.</li>
+      <li>Los cupos vacíos se vuelven CPU, así que el torneo puede empezar aunque la sala no esté llena.</li>
+      <li>Cada jugador hace su draft, arma el XI y sigue la ronda con narración en vivo.</li>
+    </ul>
+
+    <h2>La ronda por radio</h2>
+    <p>
+      El multijugador mantiene el clima de diario deportivo: marcadores, goles, penales, tabla y eliminatorias
+      se mueven mientras cada amigo ve su propio partido y revisa los demás resultados. Un código de sala vira
+      una edición completa del torneo.
+    </p>
+
+    <h2>Competiciones</h2>
+    <ul class="teams">
+      <li><strong>Mundial</strong> — 48 cupos, selecciones históricas y CPU completando el cuadro.</li>
+      <li><strong>Brasileirão</strong> — 20 clubes, liga completa y pelea por el título cada fecha.</li>
+      <li><strong>Champions League</strong> — 36 clubes, fase de liga, play-off y eliminatorias hasta la final.</li>
+    </ul>
+
+    <h2>Más drafts</h2>
+    <div class="related">
+      <a href="/es/draft-libertadores">Libertadores</a>
+      <a href="/es/draft-mundial">Draft del Mundial</a>
+      <a href="/es/draft-brasileirao">Draft del Brasileirão</a>
+      <a href="/champions-league-draft">Champions League Draft</a>
+      <a href="/es/juego-de-draft">Juego de draft</a>
+    </div>
+
+    <a class="back" href="/">← Ir al juego</a>
+
+    <footer>
+      38&ndash;0 es un proyecto independiente de fans. Los cracks, clubes y selecciones citados pertenecen a sus respectivos dueños
+      y aparecen aquí a título informativo y de homenaje. <a href="/about">Acerca de</a> · <a href="/privacy-policy">Privacidad</a>.
+     · <a href="https://x.com/jogue38zero" target="_blank" rel="noopener noreferrer">X · @jogue38zero</a>
+    </footer>
+  </div>
+</body>
+</html>

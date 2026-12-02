@@ -1,0 +1,264 @@
+{
+  "id": "2025-racing-club",
+  "year": 2025,
+  "club": "Racing Club",
+  "shortName": "RAC",
+  "title": {
+    "pt": "Vice do Campeonato Argentino Clausura 2025",
+    "en": "Argentine Primera División Clausura 2025 runners-up",
+    "es": "Subcampeón del Campeonato Argentino Clausura 2025"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#0a3d91",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A final do Clausura 2025 escapou nos acréscimos: Adrián Martínez abriu o placar aos 80 minutos, o Estudiantes empatou aos 90+2 e venceu por 5 a 4 nos pênaltis, em 13 de dezembro, em Santiago del Estero. Para chegar lá, o Racing de Gustavo Costas eliminou o River por 3 a 2, o Tigre nos pênaltis e o Boca por 1 a 0 na Bombonera. No mesmo ano, ganhou a Recopa Sul-Americana sobre o Botafogo e parou no Flamengo na semifinal da Libertadores.",
+    "en": "The 2025 Clausura final slipped away in stoppage time: Adrián Martínez scored in the 80th minute, Estudiantes equalised at 90+2 and won 5-4 on penalties in Santiago del Estero on 13 December. Gustavo Costas's Racing had knocked out River Plate 3-2, Tigre on penalties and Boca Juniors 1-0 at La Bombonera to get there. Earlier in the year they won the Recopa Sudamericana against Botafogo and lost a Copa Libertadores semi-final to Flamengo.",
+    "es": "La final del Clausura 2025 se escapó en el descuento: Adrián Martínez marcó a los 80 minutos, Estudiantes empató a los 90+2 y ganó 5 a 4 en los penales, el 13 de diciembre en Santiago del Estero. Para llegar, el Racing de Gustavo Costas eliminó a River por 3 a 2, a Tigre por penales y a Boca por 1 a 0 en la Bombonera. Ese mismo año fue campeón de Recopa Sudamericana ante Botafogo y cayó con Flamengo en la semifinal de la Libertadores."
+  },
+  "players": [
+    {
+      "name": "Agustín García Basso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Di Cesare",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Nardoni",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luciano Vietto",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Matías Zaracho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Santiago Sosa",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrián Fernández",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gastón Martirena",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Martín Barrios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ignacio Rodríguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Arias",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nazareno Colombo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Facundo Cambeses",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Richard Sánchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Rojas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Solari",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Agustín Almendra",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Facundo Mura",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Quirós",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bruno Zuculini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ramiro Degregorio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Adrián Balboa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Duván Vergara",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

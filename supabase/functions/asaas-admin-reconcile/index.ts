@@ -1,0 +1,132 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { asBillingDbClient } from '../_shared/billing.ts'
+import { applyAsaasPayment, asaasPaid, asaasPaymentAt, asaasText, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
+import { doubleCharge } from '../_shared/doubleCharge.ts'
+import { railDepsFromEnv, renewalPriceStepsReport } from '../_shared/membershipRails.ts'
+import { railReplacementsReport } from '../_shared/railReplacementRetry.ts'
+import { timingSafeEqual } from '../_shared/webhookSecret.ts'
+
+// One `railSteps` or `doubleCharge` call has this long for everything it asks of Asaas and Woovi,
+// so its answer leaves before the platform ends the request (150 s) and before
+// scripts/reconcile-asaas.mjs stops waiting for it (120 s). What `railSteps` did not get to is
+// counted in the answer, for the next call; `doubleCharge` refuses what it had no time for.
+const RAIL_STEPS_BUDGET_MS = 100_000
+
+// Maintenance requires the service role. The default operation only reads data.
+Deno.serve(async (req) => {
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+  const authorization = req.headers.get('Authorization') ?? ''
+  const token = authorization.match(/^Bearer (\S+)$/)?.[1]
+  let authorized = !!serviceKey && timingSafeEqual(authorization, `Bearer ${serviceKey}`)
+  // A project's valid CLI service JWT can differ from its injected runtime key.
+  // Verify the presented credential against Auth's service-role-only admin API.
+  if (!authorized && token) {
+    const verifier = createClient(Deno.env.get('SUPABASE_URL')!, token)
+    const { error } = await verifier.auth.admin.listUsers({ page: 1, perPage: 1 })
+    authorized = !error
+  }
+  if (!serviceKey || !authorized) {
+    return Response.json({ error: 'service-role-only' }, { status: 403 })
+  }
+  try {
+    const body = await req.json()
+    const offset = Number(body.offset ?? 0)
+    if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid-offset')
+    const apply = body.apply === true
+    const admin = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
+    const db = asBillingDbClient(admin)
+    // `railSteps`: the promo card subscriptions whose move to the renewal price failed after the
+    // grant, or that Asaas does not let change price (their invoices are moved one by one). It
+    // reads what Asaas holds for each one; with `apply` it runs the step again and reads Asaas
+    // once more. It never grants and never touches a subscription without a pending step.
+    if (body.railSteps === true) {
+      // Both lists share the time of the call: once it has passed no step starts, between one row
+      // and the next, and no provider call waits past it.
+      const deps = { ...railDepsFromEnv(), deadline: Date.now() + RAIL_STEPS_BUDGET_MS }
+      const steps = await renewalPriceStepsReport(db, deps, { apply })
+      // `replacements`: the card subscriptions and Pix mandates a paid plan was to stop and the
+      // provider refused. The same view: what the provider holds, and with `apply` the step run again.
+      const replacements = await railReplacementsReport(db, deps, { apply })
+      // With `apply`, the listed steps this call did not run (they have no `result`): its time
+      // ended first. Their rows are untouched, for the next call.
+      const notRun = (entries: { result?: unknown }[]) => apply ? entries.filter((entry) => entry.result === undefined).length : 0
+      return Response.json({
+        railSteps: true, apply, steps, replacements, stepsLeft: notRun(steps), replacementsLeft: notRun(replacements),
+      })
+    }
+    // `doubleCharge`: one account that may have paid twice for the same period. It reads every
+    // payment of the account at its provider and who paid each one, as digests: no document, name
+    // or card number leaves the function. `refund` and `removeSubscription` name what to act on;
+    // each is checked again here (same account, same payer, a paid payment that covers the period)
+    // and refused otherwise. Without `apply` nothing is changed anywhere. It never touches access.
+    if (body.doubleCharge !== undefined) {
+      const request = body.doubleCharge && typeof body.doubleCharge === 'object' ? body.doubleCharge as Record<string, unknown> : {}
+      const userId = typeof request.userId === 'string' ? request.userId : ''
+      // Only to compare with the e-mail the provider holds for the payer; it is not returned.
+      const { data: owner } = /^[0-9a-f-]{36}$/i.test(userId) ? await admin.auth.admin.getUserById(userId) : { data: null }
+      const report = await doubleCharge(db, { ...railDepsFromEnv(), deadline: Date.now() + RAIL_STEPS_BUDGET_MS }, {
+        userId, apply, accountEmail: owner?.user?.email ?? undefined,
+        refund: request.refund as string[] | undefined,
+        removeSubscription: request.removeSubscription as string[] | undefined,
+      })
+      return Response.json(report)
+    }
+    const subscriptions = new Map<string, string>()
+    for (let page = 0; ; page += 1000) {
+      const { data, error } = await admin.from('billing_attempts')
+        .select('subscription_id,user_id').eq('provider', 'asaas')
+        .not('subscription_id', 'is', null).order('attempt_key').range(page, page + 999)
+      if (error) throw new Error(error.message)
+      for (const row of data ?? []) {
+        if (!row.user_id) continue
+        const existing = subscriptions.get(row.subscription_id)
+        if (existing && existing !== row.user_id) throw new Error('ambiguous-asaas-subscription-owner')
+        subscriptions.set(row.subscription_id, row.user_id)
+      }
+      if ((data?.length ?? 0) < 1000) break
+    }
+    const { data: profiles, error: profileError } = await admin.from('profiles')
+      .select('id,asaas_subscription_id').not('asaas_subscription_id', 'is', null)
+    if (profileError) throw new Error(profileError.message)
+    for (const profile of profiles ?? []) {
+      const existing = subscriptions.get(profile.asaas_subscription_id)
+      if (existing && existing !== profile.id) throw new Error('ambiguous-asaas-profile-owner')
+      subscriptions.set(profile.asaas_subscription_id, profile.id)
+    }
+    const entries = [...subscriptions.entries()].sort(([a], [b]) => a.localeCompare(b))
+    const batch = entries.slice(offset, offset + 5)
+    const results = []
+    for (const [subscriptionId, userId] of batch) {
+      const payments = await listAsaasPayments(Deno.env.get('ASAAS_API_KEY') ?? '', { subscription: subscriptionId })
+      const initialPaymentId = asaasText(firstAsaasPayment(payments)?.id)
+      const { data: before, error: beforeError } = await admin.from('profiles').select('paid,paid_until').eq('id', userId).maybeSingle()
+      if (beforeError) throw new Error(beforeError.message)
+      const { data: grants, error: grantsError } = await admin.from('billing_webhook_events')
+        .select('grant_key,event_type').eq('provider', 'asaas').eq('user_id', userId)
+      if (grantsError) throw new Error(grantsError.message)
+      const keys = new Set((grants ?? []).map((g) => g.grant_key))
+      const legacyKeys = new Set((grants ?? []).filter((g) => g.event_type !== 'CHECKOUT_PAYMENT_ALIAS').map((g) => g.grant_key))
+      const receipts = []
+      for (const payment of payments.filter(asaasPaid)) {
+        const reference = asaasText(payment.externalReference)
+        if (reference && reference !== userId) throw new Error('asaas-payment-owner-mismatch')
+        const at = asaasPaymentAt(payment)
+        if (!at) throw new Error('asaas-recovery-payment-date-missing')
+        const checkoutId = asaasText(payment.checkoutSession)
+        const existing = keys.has(`payment:${payment.id}`)
+        const legacyInitial = payment.id === initialPaymentId && !!checkoutId && legacyKeys.has(`checkout:${checkoutId}`)
+        const applied = apply ? await applyAsaasPayment(db, payment, {
+          userId, initialPaymentId, eventType: 'ADMIN_RECONCILE', recovery: true,
+        }) : false
+        receipts.push({ paymentId: payment.id, checkoutId, paymentAt: at, amount: payment.value, status: payment.status, existing, legacyInitial, applied })
+      }
+      const { data: after, error: afterError } = await admin.from('profiles').select('paid,paid_until').eq('id', userId).maybeSingle()
+      if (afterError) throw new Error(afterError.message)
+      results.push({ subscriptionId, userId, before, after, receipts, pending: payments.filter((p) => !asaasPaid(p)).length })
+    }
+    return Response.json({ apply, offset, totalSubscriptions: entries.length, nextOffset: offset + batch.length < entries.length ? offset + batch.length : null, results })
+  } catch (error) {
+    console.error('[asaas-admin-reconcile] reconciliation failed', String(error))
+    return Response.json({ error: String(error) }, { status: 500 })
+  }
+})

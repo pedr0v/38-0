@@ -1,0 +1,254 @@
+{
+  "id": "2025-inter-miami-cf",
+  "year": 2025,
+  "club": "Inter Miami CF",
+  "shortName": "MIA",
+  "title": {
+    "pt": "MLS 2025",
+    "en": "MLS 2025",
+    "es": "MLS 2025"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#f7b5cd",
+    "secondary": "#231f20"
+  },
+  "curiosity": {
+    "pt": "Terceiro da Conferência Leste com 65 pontos, o Inter Miami de Javier Mascherano levantou sua primeira MLS Cup ao bater o Vancouver Whitecaps por 3 a 1 no Chase Stadium, com gol contra de Ocampo e gols de De Paul e Allende. Lionel Messi deu duas assistências, foi o MVP da final e fechou a temporada regular com 29 gols, a Chuteira de Ouro e o prêmio de melhor jogador da liga. Allende marcou nove vezes nos playoffs, recorde de uma edição.",
+    "en": "Third in the Eastern Conference with 65 points, Javier Mascherano's Inter Miami lifted their first MLS Cup by beating Vancouver Whitecaps 3-1 at Chase Stadium, with an Ocampo own goal and strikes from De Paul and Allende. Lionel Messi set up two goals, was named MVP of the final and ended the regular season with 29 goals, the Golden Boot and the league MVP award. Allende scored nine times in the playoffs, a record for one edition.",
+    "es": "Tercero de la Conferencia Este con 65 puntos, el Inter Miami de Javier Mascherano levantó su primera MLS Cup al vencer 3 a 1 al Vancouver Whitecaps en el Chase Stadium, con un gol en contra de Ocampo y tantos de De Paul y Allende. Lionel Messi dio dos asistencias, fue el MVP de la final y cerró la temporada regular con 29 goles, la Bota de Oro y el premio al mejor jugador de la liga. Allende anotó nueve veces en los playoffs, un récord."
+  },
+  "players": [
+    {
+      "name": "Oscar Ustari",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rocco Ríos Novo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gonzalo Luján",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tomás Avilés",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ryan Sailor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ian Fray",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordi Alba",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Noah Allen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maximiliano Falcón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Weigandt",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Busquets",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Telasco Segovia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Baltasar Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Ruiz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yannick Bright",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Morales",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Suárez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lionel Messi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fafà Picault",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tadeo Allende",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mateo Silvetti",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Allen Obando",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

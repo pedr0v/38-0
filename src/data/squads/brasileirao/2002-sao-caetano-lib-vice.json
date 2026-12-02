@@ -1,0 +1,291 @@
+{
+  "id": "2002-sao-caetano-lib-vice",
+  "year": 2002,
+  "club": "São Caetano",
+  "shortName": "SCA",
+  "title": {
+    "pt": "Vice da Libertadores 2002",
+    "en": "Libertadores 2002 runners-up",
+    "es": "Subcampeón de la Libertadores 2002"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0066B3",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua primeira final continental, o São Caetano de Jair Picerni passou nos pênaltis por Universidad Católica e Peñarol e eliminou o América do México na semifinal. Aílton fez o gol da vitória por 1 a 0 sobre o Olimpia em Assunção e abriu o placar no Pacaembu, mas os paraguaios viraram para 2 a 1 e ganharam por 4 a 2 nas cobranças, com erros de Marlon e Serginho.",
+    "en": "In their first continental final, Jair Picerni's São Caetano went through on penalties against Universidad Católica and Peñarol and knocked out Mexico's América in the semi-final. Aílton scored the winner in a 1-0 victory over Olimpia in Asunción and struck first at the Pacaembu, but the Paraguayans came back to win 2-1 and took the shoot-out 4-2 after Marlon and Serginho missed.",
+    "es": "En su primera final continental, el São Caetano de Jair Picerni pasó por penales ante Universidad Católica y Peñarol y eliminó al América de México en la semifinal. Aílton marcó el gol del triunfo 1 a 0 sobre Olimpia en Asunción y abrió el marcador en el Pacaembu, pero los paraguayos lo dieron vuelta 2 a 1 y ganaron 4 a 2 en los penales, con fallos de Marlon y Serginho."
+  },
+  "players": [
+    {
+      "name": "Sílvio Luiz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Russo",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão do São Caetano nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Daniel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Dininho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final e perdeu sua cobrança de pênalti"
+      }
+    },
+    {
+      "name": "Bruno Quadros",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rubens Cardoso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marlon",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou nos dois jogos da final e desperdiçou sua cobrança na disputa de pênaltis"
+      }
+    },
+    {
+      "name": "Marcos Senna",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu seu pênalti na final e seguiu para o Villarreal ainda em 2002"
+      }
+    },
+    {
+      "name": "Adãozinho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez de pênalti um dos gols contra o América na semifinal e converteu sua cobrança na final"
+      }
+    },
+    {
+      "name": "Aílton",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou os dois gols do São Caetano na final contra o Olimpia"
+      }
+    },
+    {
+      "name": "Anaílson",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou fora de casa no 1 a 1 com a Universidad Católica, nas oitavas"
+      }
+    },
+    {
+      "name": "Robert",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Somália",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Peñarol nas quartas e contra o América na semifinal"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Jean Carlos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 1 sobre o Peñarol, na volta das quartas de final"
+      }
+    },
+    {
+      "name": "Chininha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "1995-cruz-azul",
+  "year": 1995,
+  "club": "Cruz Azul",
+  "shortName": "CAZ",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano 1995",
+    "en": "Mexican Primera División 1995 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano 1995"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Carlos Hermosillo fez 35 gols e foi o artilheiro do campeonato de 1994–95, em que o Cruz Azul marcou 91 vezes em 36 jogos e terminou a fase regular em terceiro. Luis Fernando Tena assumiu o time no lugar de Enrique Meza no começo de 1995 e passou por Pumas e América na liguilla. A final contra o Necaxa foi toda no Estadio Azteca: 1 a 1 na ida, com gol de Hermosillo, e derrota por 2 a 0 na volta, gols de Álex Aguinaga e Ivo Basay.",
+    "en": "Carlos Hermosillo's 35 goals made him top scorer of the 1994–95 league season, in which Cruz Azul scored 91 times in 36 games and came third in the regular phase. Luis Fernando Tena replaced coach Enrique Meza early in 1995 and led the side past Pumas and América in the play-offs. Both legs of the final against Necaxa were played at the Estadio Azteca: a 1-1 draw in which Hermosillo scored, then a 2-0 defeat, Álex Aguinaga and Ivo Basay scoring.",
+    "es": "Carlos Hermosillo marcó 35 goles y fue el campeón de goleo del campeonato 1994–95, en el que Cruz Azul anotó 91 veces en 36 partidos y terminó tercero en la fase regular. Luis Fernando Tena relevó a Enrique Meza a comienzos de 1995 y superó a Pumas y a América en la liguilla. La final ante Necaxa se jugó en el Estadio Azteca: 1 a 1 en la ida, con gol de Hermosillo, y derrota por 2 a 0 en la vuelta, goles de Álex Aguinaga e Ivo Basay."
+  },
+  "players": [
+    {
+      "name": "Guadalupe Castañeda",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Luis Sixtos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Reynoso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héctor Esparza",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Islas",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pintado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Victor Ruiz",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Zamora",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Duana",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Octavio Mora",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Pérez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ricardo Carbajal",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Delgado",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Palencia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Garcés",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Humberto Valdez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Rangel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Alberto Guadarrama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Norberto Scoponi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Agustín Morales",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Taboada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Hermosillo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

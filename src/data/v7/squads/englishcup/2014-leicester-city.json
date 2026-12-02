@@ -1,0 +1,240 @@
+{
+  "id": "2014-leicester-city",
+  "year": 2014,
+  "club": "Leicester City",
+  "shortName": "LEI",
+  "title": {
+    "pt": "Championship 2014",
+    "en": "Championship 2014",
+    "es": "Championship 2014"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003090",
+    "secondary": "#FDBE11"
+  },
+  "curiosity": {
+    "pt": "O Leicester avançou de forma arrasadora para o título da Championship de 2013-14 com 102 pontos, dois anos antes de seu famoso triunfo na Premier League.",
+    "en": "Leicester romped to the 2013-14 Championship title with 102 points, two years before their famous Premier League triumph.",
+    "es": "El Leicester avanzó de forma arrolladora hacia el título de la Championship de 2013-14 con 102 puntos, dos años antes de su famoso triunfo en la Premier League."
+  },
+  "players": [
+    {
+      "name": "Kasper Schmeichel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Danish keeper and dependable last line of the title side"
+      }
+    },
+    {
+      "name": "Ritchie De Laet",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Belgian right-back who started most of the campaign"
+      }
+    },
+    {
+      "name": "Wes Morgan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and rock-solid leader of the defence"
+      }
+    },
+    {
+      "name": "Liam Moore",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back who partnered the skipper"
+      }
+    },
+    {
+      "name": "Paul Konchesky",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced left-back delivering quality from the flank"
+      }
+    },
+    {
+      "name": "Danny Drinkwater",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "metronomic midfielder who controlled games"
+      }
+    },
+    {
+      "name": "Matty James",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic central midfielder and ball-carrier"
+      }
+    },
+    {
+      "name": "Riyad Mahrez",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Algerian winger who arrived in January and dazzled"
+      }
+    },
+    {
+      "name": "Lloyd Dyer",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rapid left winger stretching defences all season"
+      }
+    },
+    {
+      "name": "Anthony Knockaert",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French winger with flair and an eye for goal"
+      }
+    },
+    {
+      "name": "David Nugent",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "top scorer who led the line throughout the title win"
+      }
+    },
+    {
+      "name": "Jamie Vardy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "non-league recruit whose pace tormented Championship defences"
+      }
+    },
+    {
+      "name": "Chris Wood",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "New Zealand striker adding firepower off the bench"
+      }
+    },
+    {
+      "name": "Andy King",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh midfielder and club mainstay chipping in with goals"
+      }
+    }
+  ]
+}

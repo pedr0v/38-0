@@ -1,0 +1,9 @@
+/* An account notice (AccountNoticeDialog): the club masthead and green band of AppLaunchNotice,
+   with a quieter title, since an account notice has no kicker. */
+.account-notice-dialog { width: min(520px, calc(100vw - 24px)); }
+.account-notice-dialog .app-launch-hero h1 { margin: 0; font-size: clamp(30px, 6vw, 40px); line-height: 1.02; text-wrap: balance; }
+.account-notice-dialog .app-launch-content > p { font-size: 17px; line-height: 1.45; }
+.account-notice-dialog .app-launch-content > .account-notice-signature { margin: 0 0 6px; font-weight: 700; }
+/* The one action a notice may carry ("Ver o Patrono"): the green block of the app notice's review
+   link (.app-launch-review-link), here on a button. */
+.account-notice-dialog .account-notice-action { width: 100%; min-height: 44px; margin-bottom: 4px; cursor: pointer; }

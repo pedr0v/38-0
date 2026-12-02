@@ -1,0 +1,309 @@
+{
+  "id": "2000-palmeiras-lib-vice",
+  "year": 2000,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice da Libertadores 2000",
+    "en": "Libertadores 2000 runners-up",
+    "es": "Subcampeón de la Libertadores 2000"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Atual campeão, o Palmeiras de Luiz Felipe Scolari precisou dos pênaltis para passar pelo Peñarol nas oitavas e pelo Corinthians na semifinal, depois de perder a ida por 4 a 3 e vencer a volta por 3 a 2. Na final, empatou duas vezes na Bombonera, com gols de Pena e Euller, e ficou no 0 a 0 no Morumbi. Nas cobranças, Asprilla e Roque Júnior desperdiçaram e o Boca Juniors levou a taça por 4 a 2.",
+    "en": "The holders, Luiz Felipe Scolari's Palmeiras needed penalties to get past Peñarol in the round of 16 and Corinthians in the semi-final, after losing the first leg 4-3 and winning the second 3-2. In the final they twice came from behind at La Bombonera, Pena and Euller scoring in a 2-2 draw, and were held 0-0 at the Morumbi. Faustino Asprilla and Roque Júnior missed in the shoot-out and Boca Juniors took the cup 4-2.",
+    "es": "Campeón vigente, el Palmeiras de Luiz Felipe Scolari necesitó los penales para superar a Peñarol en octavos y a Corinthians en la semifinal, tras perder la ida 4 a 3 y ganar la vuelta 3 a 2. En la final igualó dos veces en la Bombonera, con goles de Pena y Euller, y empató 0 a 0 en el Morumbi. En la definición fallaron Asprilla y Roque Júnior, y Boca Juniors se llevó la copa por 4 a 2."
+  },
+  "players": [
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Voltou a eliminar o Corinthians nos pênaltis, desta vez na semifinal"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou contra o Atlas nas quartas e converteu sua cobrança na final"
+      }
+    },
+    {
+      "name": "Neném",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 3 a 1 sobre o Peñarol nas oitavas e foi titular na Bombonera"
+      }
+    },
+    {
+      "name": "Argel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Roque Júnior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Desperdiçou sua cobrança na decisão por pênaltis contra o Boca"
+      }
+    },
+    {
+      "name": "Agnaldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 4 a 3 da ida da semifinal contra o Corinthians"
+      }
+    },
+    {
+      "name": "Tiago Silva",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no fim do primeiro jogo da final, na Bombonera"
+      }
+    },
+    {
+      "name": "César Sampaio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão na final, foi para o Deportivo La Coruña em julho de 2000"
+      }
+    },
+    {
+      "name": "Galeano",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o terceiro gol do 3 a 2 sobre o Corinthians na volta da semifinal"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alex",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou nos dois jogos da semifinal contra o Corinthians e converteu seu pênalti na final"
+      }
+    },
+    {
+      "name": "Euller",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do 2 a 2 na Bombonera, na ida da final"
+      }
+    },
+    {
+      "name": "Pena",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou na Bombonera na ida da final e depois se transferiu para o Porto"
+      }
+    },
+    {
+      "name": "Marcelo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez dois gols no 3 a 1 sobre o Peñarol e outro contra o Atlas"
+      }
+    },
+    {
+      "name": "Faustino Asprilla",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final e desperdiçou sua cobrança de pênalti"
+      }
+    },
+    {
+      "name": "Basílio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no segundo tempo do jogo de volta da final, no Morumbi"
+      }
+    },
+    {
+      "name": "Luiz Cláudio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

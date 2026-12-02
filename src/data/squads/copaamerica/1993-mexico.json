@@ -1,0 +1,289 @@
+{
+  "id": "copaamerica-1993-mexico",
+  "year": 1993,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1993",
+    "en": "1993 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1993"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1993.",
+    "en": "This team finished second in the 1993 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1993."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "players": [
+    {
+      "name": "Jorge Campos",
+      "no": "1",
+      "club": "UNAM Pumas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Suárez",
+      "no": "2",
+      "club": "UNAM Pumas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Ramírez Perales",
+      "no": "3",
+      "club": "UNAM Pumas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignacio Ambríz",
+      "no": "4",
+      "club": "Necaxa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramón Ramírez",
+      "no": "5",
+      "club": "Santos Laguna",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Herrera",
+      "no": "6",
+      "club": "Atlante",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "David Patiño",
+      "no": "7",
+      "club": "UNAM Pumas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alberto García Aspe",
+      "no": "8",
+      "club": "Necaxa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hugo Sánchez",
+      "no": "9",
+      "club": "América",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis García",
+      "no": "10",
+      "club": "Atlético Madrid",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luís Roberto Alves",
+      "no": "11",
+      "club": "América",
+      "pos": [
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro García",
+      "no": "12",
+      "club": "América",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel España",
+      "no": "13",
+      "club": "UNAM Pumas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Turrubiates",
+      "no": "14",
+      "club": "León",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Flores",
+      "no": "15",
+      "club": "Atlas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Hernández",
+      "no": "16",
+      "club": "América",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Benjamín Galindo",
+      "no": "17",
+      "club": "Guadalajara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guillermo Muñoz",
+      "no": "18",
+      "club": "Monterrey",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Guzmán",
+      "no": "19",
+      "club": "Atlante",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Abraham Nava",
+      "no": "20",
+      "club": "Necaxa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Raúl Gutiérrez",
+      "no": "21",
+      "club": "Atlante",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Navarro",
+      "no": "22",
+      "club": "Necaxa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

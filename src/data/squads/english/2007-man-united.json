@@ -1,0 +1,366 @@
+{
+  "id": "2007-man-united",
+  "year": 2007,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Premier League 2007",
+    "en": "Premier League 2007",
+    "es": "Premier League 2007"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFE500"
+  },
+  "curiosity": {
+    "pt": "O Manchester United reconquistou a Premier League do Chelsea com um Cristiano Ronaldo de 22 anos explodindo com 17 gols na liga e sendo eleito Jogador do Ano pela PFA.",
+    "en": "Manchester United reclaimed the Premier League from Chelsea as a 22-year-old Cristiano Ronaldo broke out with 17 league goals and was named PFA Player of the Year.",
+    "es": "El Manchester United reconquistó la Premier League al Chelsea con un Cristiano Ronaldo de 22 años explotando con 17 goles en la liga y siendo elegido Jugador del Año por la PFA."
+  },
+  "players": [
+    {
+      "name": "Edwin van der Sar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "veteran Dutch goalkeeper who brought calm and command to the title win"
+      }
+    },
+    {
+      "name": "Tomasz Kuszczak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Polish goalkeeper who arrived to deputise during the campaign"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "club captain and England right-back leading from the back"
+      }
+    },
+    {
+      "name": "Wes Brown",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England defender who deputised at right-back and centre-half"
+      }
+    },
+    {
+      "name": "Rio Ferdinand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-back forming a formidable new defensive axis"
+      }
+    },
+    {
+      "name": "Nemanja Vidic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "uncompromising Serbian centre-half whose partnership with Ferdinand blossomed"
+      }
+    },
+    {
+      "name": "Patrice Evra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "energetic France left-back who locked down the left side"
+      }
+    },
+    {
+      "name": "Mikael Silvestre",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced France defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "John O'Shea",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Irish utility man who once even went in goal"
+      }
+    },
+    {
+      "name": "Michael Carrick",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "composed England passer who knit the midfield together in his first season"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England maestro back to his brilliant best after injury"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "evergreen Welsh wizard reinvented as a creative central force"
+      }
+    },
+    {
+      "name": "Darren Fletcher",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "industrious Scotland midfielder reliable across the campaign"
+      }
+    },
+    {
+      "name": "Park Ji-sung",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless South Korea midfielder valued for his selfless running"
+      }
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "PFA Player of the Year whose breakout 17-goal season announced a future great"
+      }
+    },
+    {
+      "name": "Wayne Rooney",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dynamic England forward whose power and creativity drove the attack"
+      }
+    },
+    {
+      "name": "Louis Saha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France striker who scored important goals when fit"
+      }
+    },
+    {
+      "name": "Ole Gunnar Solskjaer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the 'baby-faced assassin' enjoying a fine comeback season off the bench"
+      }
+    },
+    {
+      "name": "Henrik Larsson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swedish great who made a memorable loan impact in the new year"
+      }
+    },
+    {
+      "name": "Alan Smith",
+      "pos": [
+        "CA",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative England forward used across attack and midfield"
+      }
+    },
+    {
+      "name": "Gabriel Heinze",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tough Argentine defender providing cover at left-back"
+      }
+    },
+    {
+      "name": "Kieran Richardson",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile young Englishman offering depth in wide and midfield areas"
+      }
+    }
+  ]
+}

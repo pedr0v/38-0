@@ -1,0 +1,288 @@
+{
+  "id": "senegal-2002",
+  "year": 2002,
+  "club": "Senegal",
+  "shortName": "SEN",
+  "title": {
+    "pt": "Quartas de final 2002",
+    "en": "Quarter-finalists 2002",
+    "es": "Cuartos de final 2002"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#00853F",
+    "secondary": "#FDEF42"
+  },
+  "curiosity": {
+    "pt": "Em sua estreia em Copas, o Senegal de Bruno Metsu surpreendeu os atuais campeões da França por 1 a 0 na partida de abertura e dançou até as quartas de final, onde apenas um gol de ouro turco encerrou o conto de fadas.",
+    "en": "On their World Cup debut, Bruno Metsu's Senegal stunned holders France 1–0 in the opening match and danced all the way to the quarter-finals, where only a Turkish golden goal ended the fairytale.",
+    "es": "En su debut en Mundiales, el Senegal de Bruno Metsu sorprendió a los campeones vigentes de Francia por 1 a 0 en el partido inaugural y bailó hasta los cuartos de final, donde solo un gol de oro turco puso fin al cuento de hadas."
+  },
+  "players": [
+    {
+      "name": "El Hadji Diouf",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Tormented France's defence in the opening upset and was named to the 2002 FIFA All-Star Team; back-to-back African Footballer of the Year."
+      }
+    },
+    {
+      "name": "Khalilou Fadiga",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The team's elegant playmaker; converted the penalty in the wild 3–3 draw with Uruguay."
+      }
+    },
+    {
+      "name": "Papa Bouba Diop",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the goal that toppled champions France in the opener and added two more against Uruguay — 'The Wardrobe' became a national icon."
+      }
+    },
+    {
+      "name": "Henri Camara",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored both goals against Sweden in the round of 16, including the golden-goal winner in extra time."
+      }
+    },
+    {
+      "name": "Tony Sylva",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice goalkeeper who kept the clean sheet in the famous win over France."
+      }
+    },
+    {
+      "name": "Aliou Cissé",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and defensive anchor of the debut campaign; two decades later he coached Senegal to their first Africa Cup of Nations title."
+      }
+    },
+    {
+      "name": "Lamine Diatta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Rock at the heart of defence throughout the run to the quarter-finals."
+      }
+    },
+    {
+      "name": "Ferdinand Coly",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Marauding right-back from Lens who started every match of the historic campaign."
+      }
+    },
+    {
+      "name": "Salif Diao",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Finished a stunning team move against Denmark, then was sent off in the same match."
+      }
+    },
+    {
+      "name": "Omar Daf",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left-back of the quarter-final run and a Sochaux stalwart for over a decade."
+      }
+    },
+    {
+      "name": "Pape Malick Diop",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Lorient centre-back who started alongside Lamine Diatta in the famous win over France and played every match of the run."
+      }
+    },
+    {
+      "name": "Moussa N'Diaye",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lively Sedan winger who started the opening upset of France on the right before rotating with Henri Camara."
+      }
+    },
+    {
+      "name": "Amdy Faye",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Combative Auxerre midfielder who later carved out a long Premier League career."
+      }
+    },
+    {
+      "name": "Habib Beye",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Future Marseille and Newcastle right-back, still a squad player in 2002."
+      }
+    },
+    {
+      "name": "Pape Sarr",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Lens midfielder who featured in the group stage of the debut campaign."
+      }
+    },
+    {
+      "name": "Sylvain N'Diaye",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Lille midfielder providing depth behind the first-choice engine room."
+      }
+    },
+    {
+      "name": "Souleymane Camara",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Teenage Monaco forward used as an impact substitute; later a Montpellier legend."
+      }
+    },
+    {
+      "name": "Amara Traoré",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "36-year-old veteran striker and dressing-room elder; later managed the national team."
+      }
+    },
+    {
+      "name": "Omar Diallo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup goalkeeper to Tony Sylva throughout the tournament."
+      }
+    },
+    {
+      "name": "Pape Thiaw",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Strasbourg striker option off the bench; decades later he also coached Senegal."
+      }
+    },
+    {
+      "name": "Alassane N'Dour",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young Saint-Étienne left-back covering behind Omar Daf."
+      }
+    },
+    {
+      "name": "Makhtar N'Diaye",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Rennes midfielder who completed Bruno Metsu's 23-man squad."
+      }
+    },
+    {
+      "name": "Kalidou Cissokho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper from ASC Jeanne d'Arc, the only home-based player in the squad."
+      }
+    }
+  ]
+}

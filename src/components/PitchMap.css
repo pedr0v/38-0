@@ -1,0 +1,153 @@
+/* The pitch map (PitchMap.tsx). It takes the text colour of what holds it (the dark tray of the
+   draft, the paper of the match). The swap states are in SlotSwap.css. */
+
+.pitch-map { min-width: 0; }
+
+/* One column that may be narrower than its content: a row of four long names is wider than a
+   360px phone, and the names are cut with an ellipsis instead. */
+.pitch-map-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.pitch-map-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* A line with a step: its `is-back` slots stand a step behind the others (the holding midfielder of
+   a 4-3-3, the four around the playmaker of a 3-5-2). The step is room of the line itself, so a
+   slot is never drawn over the line below. A margin and not a transform: the swap gesture moves a
+   held slot with its own transform. */
+.pitch-map-rows { --pitch-step: 14px; }
+
+.pitch-map-row.has-step { align-items: flex-start; }
+
+.pitch-slot.is-back { margin-top: var(--pitch-step); }
+
+/* Five lines (a 4-2-3-1, a 4-3-2-1) in the room of four lines with a step: the lines are closer and
+   the markers smaller, so the tray of the draft and the line-up of a match keep their height. */
+.pitch-map-rows.is-tall { gap: 2px; }
+
+.pitch-map-rows.is-tall .pitch-slot { padding: 1px 1px 2px; }
+
+.pitch-map-rows.is-tall .pitch-slot-mark {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.pitch-slot {
+  appearance: none;
+  display: block;
+  flex: 0 1 96px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 2px 1px 3px;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+button.pitch-slot { cursor: pointer; }
+
+.pitch-slot-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 2px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+  font: 400 13px/1 'Anton', sans-serif;
+}
+
+.pitch-slot.is-filled .pitch-slot-mark {
+  border: 2px solid var(--yellow);
+  background: var(--yellow);
+  color: #221c13;
+  opacity: 1;
+}
+
+.pitch-slot.is-alert .pitch-slot-mark {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+  opacity: 1;
+}
+
+.pitch-slot-name {
+  display: block;
+  overflow: hidden;
+  font: 700 10px/1.15 'Courier Prime', monospace;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+
+/* Give the midfielders room for their names when the wing-backs move into their line. */
+.pitch-map-row.wrap-names .pitch-slot-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.pitch-slot.is-filled .pitch-slot-name { opacity: 1; }
+
+.pitch-map-hint {
+  min-height: 14px;
+  margin: 6px 0 0;
+  font: 400 11px/1.25 'Courier Prime', monospace;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* The line says why a move was refused: it must not read as the hint that was there. */
+.pitch-map-hint.is-notice {
+  font-weight: 700;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pitch-slot.is-fresh .pitch-slot-mark { animation: pitch-slot-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+
+@keyframes pitch-slot-pop {
+  0% { transform: scale(0.4); }
+  70% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* The ground the pitch map is drawn for: the dark tray of the draft, the dark card of the line-up
+   tab. Whatever holds a PitchMap carries this class (or paints the same colours itself). */
+.pitch-panel {
+  border-radius: 8px;
+  background: var(--ink);
+  padding: 10px 12px;
+  color: var(--paper);
+}
+
+:root[data-theme='dark'] .pitch-panel {
+  background: #000;
+  color: var(--ink);
+}
+
+/* On that ground the swap marks use the light green in both themes. */
+.pitch-map .swap-slot.is-swap-target {
+  outline-color: #5fc886;
+  background: rgba(95, 200, 134, 0.16);
+}
+
+.pitch-map .swap-slot.is-swap-target.is-swap-over { background: rgba(95, 200, 134, 0.42); }

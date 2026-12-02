@@ -1,0 +1,361 @@
+{
+  "id": "2022-athletico-pr-lib-vice",
+  "year": 2022,
+  "club": "Athletico Paranaense",
+  "shortName": "CAP",
+  "title": {
+    "pt": "Vice da Libertadores 2022",
+    "en": "Libertadores 2022 runners-up",
+    "es": "Subcampeón de la Libertadores 2022"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com Luiz Felipe Scolari no comando, o Athletico eliminou o Estudiantes com gol de Vitor Roque aos 51 do segundo tempo, fora de casa, e tirou o Palmeiras na semifinal com um 2 a 2 buscado por Pablo e Terans no jogo de volta. Na final de Guayaquil, o zagueiro Pedro Henrique foi expulso aos 43 minutos e Gabriel Barbosa marcou nos acréscimos do primeiro tempo o 1 a 0 do Flamengo.",
+    "en": "With Luiz Felipe Scolari in charge, Athletico knocked out Estudiantes with a Vitor Roque goal in the sixth minute of stoppage time away from home, then eliminated Palmeiras in the semi-final after Pablo and David Terans rescued a 2-2 draw in the second leg. In the final in Guayaquil, centre-back Pedro Henrique was sent off after 43 minutes and Gabriel Barbosa scored in first-half stoppage time for Flamengo's 1-0 win.",
+    "es": "Con Luiz Felipe Scolari al mando, Athletico eliminó a Estudiantes con un gol de Vitor Roque a los 51 del segundo tiempo, de visitante, y dejó afuera a Palmeiras en la semifinal con un 2 a 2 que rescataron Pablo y Terans en la vuelta. En la final de Guayaquil, el zaguero Pedro Henrique fue expulsado a los 43 minutos y Gabriel Barbosa marcó en el descuento del primer tiempo el 1 a 0 de Flamengo."
+  },
+  "players": [
+    {
+      "name": "Bento",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Khellven",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Orejuela",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pedro Henrique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Expulso aos 43 minutos da final, com o segundo cartão amarelo"
+      }
+    },
+    {
+      "name": "Thiago Heleno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão na final e escolhido para a seleção do torneio"
+      }
+    },
+    {
+      "name": "Matheus Felipe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no intervalo da final, depois da expulsão de Pedro Henrique"
+      }
+    },
+    {
+      "name": "Nicolás Hernández",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Zagueiro colombiano, foi opção de banco na campanha do vice"
+      }
+    },
+    {
+      "name": "Abner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Pedrinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fernandinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Titular em Guayaquil, disputou sua segunda final continental pelo clube"
+      }
+    },
+    {
+      "name": "Hugo Moura",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alex Santana",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez o gol do 1 a 0 sobre o Palmeiras na ida da semifinal"
+      }
+    },
+    {
+      "name": "Erick",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Léo Cittadini",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vitor Bueno",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "David Terans",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez aos 40 do segundo tempo o gol do 2 a 2 que eliminou o Palmeiras"
+      }
+    },
+    {
+      "name": "Agustín Canobbio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Entrou no segundo tempo da final em Guayaquil"
+      }
+    },
+    {
+      "name": "Tomás Cuello",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vitinho",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Vitor Roque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez nos acréscimos o gol que eliminou o Estudiantes e entrou na seleção do torneio"
+      }
+    },
+    {
+      "name": "Pablo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Marcou no 2 a 2 com o Palmeiras na volta da semifinal"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Empatou aos 45 do segundo tempo contra o Libertad e garantiu a vaga nas quartas"
+      }
+    }
+  ]
+}

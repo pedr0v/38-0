@@ -1,0 +1,37 @@
+project_id = "38-0-db-verify"
+
+[api]
+enabled = false
+
+[db]
+port = 54328
+major_version = 17
+
+[db.migrations]
+enabled = false
+
+[db.seed]
+enabled = false
+
+# The migrations call realtime.send(), so the schema must exist.
+[realtime]
+enabled = true
+
+[studio]
+enabled = false
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = false
+
+# The migrations call auth.jwt(), auth.uid() and auth.role().
+[auth]
+enabled = true
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false

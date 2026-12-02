@@ -1,0 +1,234 @@
+{
+  "id": "2013-river-plate",
+  "year": 2013,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Vice do Campeonato Argentino Torneo Final 2013",
+    "en": "Argentine Primera División Torneo Final 2013 runners-up",
+    "es": "Subcampeón del Campeonato Argentino Torneo Final 2013"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "De volta à primeira divisão depois do acesso de 2012, o River foi segundo no Torneo Final 2013 com 35 pontos, três atrás do Newell's Old Boys de Gerardo Martino, que garantiu o título com uma rodada de antecedência. Ramón Díaz era o técnico, depois da demissão de Matías Almeyda em novembro de 2012. O River perdeu o confronto direto fora de casa por 1 a 0, gol de Ignacio Scocco. Manuel Lanzini e Carlos Luna fizeram cinco gols cada.",
+    "en": "Back in the top flight after winning promotion in 2012, River finished second in the 2013 Torneo Final with 35 points, three behind Gerardo Martino's Newell's Old Boys, who sealed the title with a round to spare. Ramón Díaz was in charge after Matías Almeyda was sacked in November 2012. River lost the head-to-head away 1-0 to an Ignacio Scocco goal. Manuel Lanzini and Carlos Luna scored five goals each.",
+    "es": "De regreso en primera tras el ascenso de 2012, River fue segundo en el Torneo Final 2013 con 35 puntos, tres menos que el Newell's Old Boys de Gerardo Martino, que se consagró una fecha antes del cierre. Ramón Díaz era el técnico, después del despido de Matías Almeyda en noviembre de 2012. River perdió el mano a mano de visitante por 1 a 0, con gol de Ignacio Scocco. Manuel Lanzini y Carlos Luna hicieron cinco goles cada uno."
+  },
+  "players": [
+    {
+      "name": "Manuel Lanzini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Mora",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Manuel Iturbe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ariel Rojas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcelo Barovero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonel Vangioni",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gabriel Mercado",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Bottinelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Luna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Manuel Díaz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonatan Maidana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Trezeguet",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Sanchez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rogelio Funes Mori",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luciano Abecasis",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ezequiel Cirigliano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Ponzio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro González Pirez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Cristian Ledesma",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Matias Kranevitter",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Eder Alvarez Balanta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

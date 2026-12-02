@@ -1,0 +1,60 @@
+# Contributing to 38–0
+
+Issues, pull requests, commits, reviews and replies are written in English.
+
+## Before you open a pull request
+
+1. Work on a branch and open the pull request against `main`. Nobody pushes to
+   `main`.
+2. Run `npm run check` (`tsc -b` and the Vitest suite) and `npm run lint`. Both
+   must pass.
+3. A change of behavior comes with a test. A new mode, a knockout rule, a draft
+   change or a difficulty tweak extends the invariants of `tests/engine.test.ts`.
+4. A change to an Edge Function also runs `npm run functions:check` and the
+   behavior suites of the `functions` job in `.github/workflows/ci.yml`. A change
+   to a migration also runs `npm run db:verify`, on a disposable local Supabase
+   stack.
+5. Say in the pull request what changed and which commands you ran, with their
+   results.
+
+The [README](README.md) lists what each check needs.
+
+## Rules of the code
+
+- Do not copy logic. Before you add a banner, a score formatter, a branch for one
+  mode or a helper for the user's side of a match, look for the one that exists
+  and share it.
+- The client and the server run the same engine. A change to the order in which
+  the seed is consumed, to the draft flow or to how an opponent is built goes to
+  `src/` and to `supabase/functions/_shared/engineBundle.entry.ts` together, with
+  a replay parity test, and the bundle is rebuilt with
+  `node scripts/build-engine-bundle.mjs`.
+- Leave the squads, the catalog ids, the engine fingerprint and the replay pins
+  alone unless the pull request is about them.
+- Verification and billing fail open. A score is rejected only on a complete,
+  deterministic proof that it is fake; an approved payment always becomes
+  access. A path that refuses something logs why.
+- No credential and no personal data of a player goes into code, a fixture, a
+  log, a pull request or CI. Tests use made-up accounts.
+
+## Nothing here deploys
+
+Do not deploy from this repository, and do not add a workflow that does: no
+database push, no Edge Function or Worker deploy, no site deploy, no storage
+upload, no OTA bundle, no store build. The official releases are made by the
+maintainers, outside GitHub, from a reviewed commit of `main`. The credentials
+of the official services are not in GitHub, in Actions secrets or in any cache.
+
+CI runs on GitHub-hosted runners, with a read-only token and no secrets. A pull
+request from a fork runs the same jobs with the same read-only token, after a
+maintainer approves the run. No workflow uses `pull_request_target`.
+
+Maintainers review a pull request from a fork by its diff and its CI result.
+They do not check it out or run it on a machine that holds credentials.
+
+## Agents
+
+Part of the team are AI agents that work through the owner's account. A comment
+written by an agent starts with its role in bold: **Dev Agent:**, **Review
+Agent:**, **QA Agent:** or **Lead Agent:**. Review and QA name the exact commit
+they tested. Only the lead merges, after review, QA and the required checks.

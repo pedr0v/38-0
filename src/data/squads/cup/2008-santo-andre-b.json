@@ -1,0 +1,363 @@
+{
+  "id": "2008-santo-andre-b",
+  "year": 2008,
+  "club": "Santo André",
+  "shortName": "STA",
+  "title": {
+    "pt": "Série B 2008",
+    "en": "Série B 2008",
+    "es": "Série B 2008"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFD700"
+  },
+  "curiosity": {
+    "pt": "O modesto Ramalhão surpreendeu o país ao terminar como vice-campeão atrás do Corinthians, revelando jovens como Bruno César, Cicinho e Rômulo que depois brilhariam no exterior.",
+    "en": "The modest Ramalhão surprised the country by finishing as runners-up behind Corinthians, unveiling young talents like Bruno César, Cicinho and Rômulo who would later shine abroad.",
+    "es": "El modesto Ramalhão sorprendió al país al terminar como subcampeón detrás del Corinthians, revelando jóvenes como Bruno César, Cicinho y Rômulo que luego brillarían en el exterior."
+  },
+  "players": [
+    {
+      "name": "Neneca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular do vice-campeonato de 2008"
+      }
+    },
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso"
+      }
+    },
+    {
+      "name": "Cicinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito revelado no Ramalhão, depois jogou no Sevilla"
+      }
+    },
+    {
+      "name": "Jaílson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro firme da defesa do vice"
+      }
+    },
+    {
+      "name": "Marcel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga na campanha de 2008"
+      }
+    },
+    {
+      "name": "Vitor Hugo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro revelado que depois se destacou no Palmeiras"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral do elenco do acesso de 2008"
+      }
+    },
+    {
+      "name": "Rômulo",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "revelado no Ramalhão, depois naturalizou-se italiano"
+      }
+    },
+    {
+      "name": "Fernando",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação que blindou o meio-campo"
+      }
+    },
+    {
+      "name": "Branquinho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de equilíbrio do grupo do vice"
+      }
+    },
+    {
+      "name": "Ricardo Goulart",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joven reserva que depois brilhou no Cruzeiro e na China"
+      }
+    },
+    {
+      "name": "Bruno César",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 10 e principal craque da campanha, depois foi ao Benfica"
+      }
+    },
+    {
+      "name": "Marcelinho Carioca",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pé de Anjo, veterano que liderou o ataque do Ramalhão"
+      }
+    },
+    {
+      "name": "Régis",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante de drible do elenco do acesso"
+      }
+    },
+    {
+      "name": "Somália",
+      "pos": [
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz que dava velocidade ao ataque"
+      }
+    },
+    {
+      "name": "Aílton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "centroavante artilheiro do vice-campeonato de 2008"
+      }
+    },
+    {
+      "name": "Branco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área que rodou pelo time na campanha"
+      }
+    },
+    {
+      "name": "Léo Lima",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de lado de campo do elenco do acesso"
+      }
+    },
+    {
+      "name": "Marcos Aurélio",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de apoio do grupo do vice-campeonato"
+      }
+    },
+    {
+      "name": "Tony",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco campeão paulista de 2008"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral de cobertura do grupo do acesso"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do Ramalhão de 2008"
+      }
+    }
+  ]
+}

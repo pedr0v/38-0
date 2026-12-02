@@ -1,0 +1,284 @@
+{
+  "id": "2021-new-york-city-fc",
+  "year": 2021,
+  "club": "New York City FC",
+  "shortName": "NYC",
+  "title": {
+    "pt": "MLS 2021",
+    "en": "MLS 2021",
+    "es": "MLS 2021"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#6cace4",
+    "secondary": "#041e42"
+  },
+  "curiosity": {
+    "pt": "Quarto do Leste com 51 pontos, o New York City FC de Ronny Deila ganhou sua primeira MLS Cup depois de eliminar fora de casa o New England, dono do Supporters' Shield, nos pênaltis, e o Philadelphia por 2 a 1. Na final, no Providence Park, Valentín Castellanos, Chuteira de Ouro com 19 gols, abriu o placar e Mora empatou para o Portland aos 90+4. O goleiro Sean Johnson pegou duas cobranças na vitória por 4 a 2 nos pênaltis e foi o MVP.",
+    "en": "Fourth in the East with 51 points, Ronny Deila's New York City FC won their first MLS Cup after knocking out Supporters' Shield winners New England on penalties and Philadelphia 2-1, both away. In the final at Providence Park, Golden Boot winner Valentín Castellanos, with 19 goals, opened the scoring and Mora levelled for Portland in the 94th minute. Goalkeeper Sean Johnson saved two kicks in a 4-2 shootout win and was named MVP.",
+    "es": "Cuarto del Este con 51 puntos, el New York City FC de Ronny Deila ganó su primera MLS Cup tras eliminar de visita al New England, dueño del Supporters' Shield, por penales, y al Philadelphia por 2 a 1. En la final, en el Providence Park, Valentín Castellanos, Bota de Oro con 19 goles, abrió el marcador y Mora empató para Portland a los 90+4. El arquero Sean Johnson atajó dos tiros en la victoria por 4 a 2 en los penales y fue el MVP."
+  },
+  "players": [
+    {
+      "name": "Malte Amundsen",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Andres Jasson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gedion Zelalem",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chris Gloster",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alfredo Morales",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Thiago Andrade",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vuk Latinovich",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Santiago Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sean Johnson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Barraza",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Anton Tinnerholm",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxime Chanot",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexander Callens",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guðmundur Þórarinsson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tayvon Gray",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastien Ibeagha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Maximiliano Moralez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Talles Magno Bacelar Martins",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tony Rocha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "James Sands",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Acevedo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Keaton Parks",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Héber",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Valentín Castellanos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Medina",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ismael Tajouri-Shradi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

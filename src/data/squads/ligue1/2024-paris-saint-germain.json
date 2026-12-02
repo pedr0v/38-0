@@ -1,0 +1,284 @@
+{
+  "id": "2024-paris-saint-germain",
+  "year": 2024,
+  "club": "Paris Saint-Germain",
+  "shortName": "PSG",
+  "title": {
+    "pt": "Ligue 1 2024",
+    "en": "Ligue 1 2024",
+    "es": "Ligue 1 2024"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#004170",
+    "secondary": "#da291c"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada sem Marco Verratti desde 2011–12, o Paris Saint-Germain chegou ao 12º título francês, garantido com três rodadas de antecedência em 28 de abril de 2024. Com Luis Enrique, o time perdeu só dois dos 34 jogos da liga, e Kylian Mbappé marcou 27 gols na Ligue 1 e 44 na temporada. O PSG ainda bateu o Lyon por 2 a 1 na final da Copa da França e caiu para o Borussia Dortmund nas semifinais da Champions League.",
+    "en": "Paris Saint-Germain's first season without Marco Verratti since 2011–12 brought a twelfth French title, secured with three matches to spare on 28 April 2024. Under Luis Enrique the team lost only two of their 34 league games, and Kylian Mbappé scored 27 goals in Ligue 1 and 44 in all competitions. PSG also beat Lyon 2-1 in the Coupe de France final and went out to Borussia Dortmund in the Champions League semi-finals.",
+    "es": "En su primera temporada sin Marco Verratti desde 2011–12, el Paris Saint-Germain llegó a su 12º título francés, asegurado a tres fechas del final el 28 de abril de 2024. Con Luis Enrique, el equipo perdió solo dos de sus 34 partidos de liga, y Kylian Mbappé marcó 27 goles en la Ligue 1 y 44 en la temporada. El PSG venció 2 a 1 al Lyon en la final de la Copa de Francia y cayó ante el Borussia Dortmund en semifinales de la Champions League."
+  },
+  "players": [
+    {
+      "name": "Keylor Navas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Achraf Hakimi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Ugarte",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kylian Mbappé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabián Ruiz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gonçalo Ramos",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ousmane Dembélé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Asensio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Danilo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vitinha",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lee Kang-in",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lucas Hernandez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Randal Kolo Muani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nuno Mendes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nordi Mukiele",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Soler",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bradley Barcola",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Warren Zaïre-Emery",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Beraldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milan Škriniar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ethan Mbappé",
+      "pos": [
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Senny Mayulu",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arnau Tenas",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Layvin Kurzawa",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

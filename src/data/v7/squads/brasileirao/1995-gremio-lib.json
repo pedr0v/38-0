@@ -1,0 +1,392 @@
+{
+  "id": "1995-gremio-lib",
+  "year": 1995,
+  "club": "Grêmio",
+  "shortName": "GRE",
+  "title": {
+    "pt": "Libertadores 1995",
+    "en": "Libertadores 1995",
+    "es": "Libertadores 1995"
+  },
+  "titleType": "libertadores",
+  "colors": {
+    "primary": "#0D80BF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O time de Felipão calou Medellín no empate com o Atlético Nacional, com pênalti convertido por Dinho e Jardel artilheiro da competição.",
+    "en": "Felipão's side silenced Medellín in the draw against Atlético Nacional, with a penalty converted by Dinho and Jardel the competition's top scorer.",
+    "es": "El equipo de Felipão silenció a Medellín en el empate con el Atlético Nacional, con penal convertido por Dinho y Jardel goleador de la competición."
+  },
+  "players": [
+    {
+      "name": "Danrlei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "goleiro seguro do bi da América, ídolo histórico do clube"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva de Danrlei na campanha continental"
+      }
+    },
+    {
+      "name": "Arce",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ala paraguaio de cruzamentos cirúrgicos e bolas paradas letais"
+      }
+    },
+    {
+      "name": "Goiano",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Luís Carlos Goiano, polivalência e raça no time de Felipão"
+      }
+    },
+    {
+      "name": "Adílson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Adílson Batista, capitão que ergueu a taça da América"
+      }
+    },
+    {
+      "name": "Rivarola",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro paraguaio do bi continental"
+      }
+    },
+    {
+      "name": "Rafael Jacques",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro da base no elenco campeão da América"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "defensor de rodízio na campanha de 95"
+      }
+    },
+    {
+      "name": "Roger",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral campeão da América que viraria técnico do clube"
+      }
+    },
+    {
+      "name": "Dinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "frieza absoluta no pênalti do título em Medellín"
+      }
+    },
+    {
+      "name": "Vágner Mancini",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meio-campista do elenco bicampeão da América"
+      }
+    },
+    {
+      "name": "Arílson",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "canhota refinada que abasteceu Jardel na campanha do bi"
+      }
+    },
+    {
+      "name": "Carlos Miguel",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia de chegada e gols importantes na América de 95"
+      }
+    },
+    {
+      "name": "Alexandre Gaúcho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia de rodízio do elenco de Felipão"
+      }
+    },
+    {
+      "name": "Nildo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "velocidade pelos lados na campanha continental"
+      }
+    },
+    {
+      "name": "Paulo Nunes",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "gol na final e movimentação infernal ao lado de Jardel"
+      }
+    },
+    {
+      "name": "Jardel",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nao",
+        "legado": "artilheiro da Libertadores 95, cabeceio mortal rumo à Europa"
+      }
+    },
+    {
+      "name": "Jé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante reserva do bi da América"
+      }
+    },
+    {
+      "name": "Sílvio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "goleiro experiente do grupo continental"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral de reposição na campanha da América"
+      }
+    },
+    {
+      "name": "Wágner Fernandes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "defensor do elenco bicampeão continental"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "garoto que viraria dono do meio-campo no ano seguinte"
+      }
+    },
+    {
+      "name": "Gélson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meio-campista experiente do grupo de Felipão"
+      }
+    },
+    {
+      "name": "Magno",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante de rodízio da campanha de 95"
+      }
+    }
+  ]
+}

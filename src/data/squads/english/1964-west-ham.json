@@ -1,0 +1,365 @@
+{
+  "id": "1964-west-ham",
+  "year": 1964,
+  "club": "West Ham United",
+  "shortName": "WHU",
+  "title": {
+    "pt": "FA Cup 1964",
+    "en": "FA Cup 1964",
+    "es": "FA Cup 1964"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#7A263A",
+    "secondary": "#1BB1E7"
+  },
+  "curiosity": {
+    "pt": "O jovem West Ham de Ron Greenwood venceu o Preston por 3 a 2 em Wembley, com Ronnie Boyce marcando de cabeça o gol da vitória no último minuto.",
+    "en": "Ron Greenwood's young West Ham beat Preston 3-2 at Wembley, with Ronnie Boyce heading a last-minute winner.",
+    "es": "El joven West Ham de Ron Greenwood venció al Preston por 3 a 2 en Wembley, con Ronnie Boyce marcando de cabeza el gol de la victoria en el último minuto."
+  },
+  "players": [
+    {
+      "name": "Jim Standen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable keeper who doubled as a county cricketer in the summer"
+      }
+    },
+    {
+      "name": "Brian Rhodes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper at Upton Park"
+      }
+    },
+    {
+      "name": "John Bond",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving full-back with a thunderous shot, later a noted manager"
+      }
+    },
+    {
+      "name": "Jack Burkett",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady left-back of the cup-winning side"
+      }
+    },
+    {
+      "name": "Ken Brown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable centre-half and loyal one-club servant"
+      }
+    },
+    {
+      "name": "Bobby Moore",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the supremely composed England captain, soon to lift the World Cup, peerless reader of the game"
+      }
+    },
+    {
+      "name": "Eddie Bovington",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-tackling wing-half who did the unglamorous work"
+      }
+    },
+    {
+      "name": "Ronnie Boyce",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder who headed the dramatic last-minute Wembley winner against Preston"
+      }
+    },
+    {
+      "name": "Geoff Hurst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "powerful striker converted from wing-half, future scorer of a World Cup final hat-trick"
+      }
+    },
+    {
+      "name": "Johnny Byrne",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'Budgie', a gifted and inventive England forward, the creative spark of the team"
+      }
+    },
+    {
+      "name": "Peter Brabrook",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tricky England right winger who supplied the crosses"
+      }
+    },
+    {
+      "name": "John Sissons",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage left winger who scored in the 1964 final"
+      }
+    },
+    {
+      "name": "Alan Sealey",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger-forward who would score both goals in the 1965 European final"
+      }
+    },
+    {
+      "name": "Martin Peters",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the versatile 'ten years ahead of his time' midfielder breaking through, a future World Cup winner"
+      }
+    },
+    {
+      "name": "Tony Scott",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger competing for a place on the flanks"
+      }
+    },
+    {
+      "name": "Joe Kirkup",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover at full-back"
+      }
+    },
+    {
+      "name": "Dave Bickles",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve centre-half on the books at Upton Park"
+      }
+    },
+    {
+      "name": "Eddie Presland",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender in the reserves"
+      }
+    },
+    {
+      "name": "Brian Dear",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "sharp young striker who would enjoy a remarkable scoring burst"
+      }
+    },
+    {
+      "name": "Peter Bennett",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy midfielder pushing for first-team chances"
+      }
+    },
+    {
+      "name": "Bobby Howe",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young left-sided player coming through the ranks"
+      }
+    },
+    {
+      "name": "Jack Cross",
+      "pos": [
+        "CA"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fringe forward in the reserve side"
+      }
+    }
+  ]
+}

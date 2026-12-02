@@ -1,0 +1,362 @@
+{
+  "id": "1997-newcastle",
+  "year": 1997,
+  "club": "Newcastle United",
+  "shortName": "NEW",
+  "title": {
+    "pt": "Vice-campeão da Premier League 1997",
+    "en": "Premier League Runner-up 1997",
+    "es": "Subcampeón de la Premier League 1997"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#241F20",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Os arrojados Entertainers de Kevin Keegan terminaram novamente como vice-campeões e quebraram o recorde mundial de transferência para contratar Alan Shearer, que foi o artilheiro da liga.",
+    "en": "Kevin Keegan's swashbuckling Entertainers finished runners-up again and broke the world transfer record to sign Alan Shearer, who top-scored across the league.",
+    "es": "Los arrojados Entertainers de Kevin Keegan terminaron nuevamente como subcampeones y rompieron el récord mundial de fichajes para contratar a Alan Shearer, que fue el máximo goleador de la liga."
+  },
+  "players": [
+    {
+      "name": "Shaka Hislop",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Athletic Trinidadian keeper who shared the gloves at St James' Park"
+      }
+    },
+    {
+      "name": "Pavel Srnicek",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Popular Czech goalkeeper and a Geordie cult hero"
+      }
+    },
+    {
+      "name": "Warren Barton",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Attacking right-back who joined for a record fee for a defender"
+      }
+    },
+    {
+      "name": "John Beresford",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Energetic overlapping left-back in the Entertainers side"
+      }
+    },
+    {
+      "name": "Philippe Albert",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Cultured Belgian centre-half famed for his chipped finish past Schmeichel"
+      }
+    },
+    {
+      "name": "Darren Peacock",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Long-haired stopper anchoring the heart of the defence"
+      }
+    },
+    {
+      "name": "Steve Howey",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Converted striker turned commanding England centre-back"
+      }
+    },
+    {
+      "name": "Robbie Elliott",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local defender able to fill in across the back line"
+      }
+    },
+    {
+      "name": "Rob Lee",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Box-to-box England midfielder and the engine of the team"
+      }
+    },
+    {
+      "name": "David Batty",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative ball-winner who added steel to the midfield"
+      }
+    },
+    {
+      "name": "Lee Clark",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Boyhood Geordie midfielder providing creativity and energy"
+      }
+    },
+    {
+      "name": "Keith Gillespie",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Direct Northern Irish winger who tore down the right flank"
+      }
+    },
+    {
+      "name": "David Ginola",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Mercurial French winger whose flair lit up the Entertainers"
+      }
+    },
+    {
+      "name": "Peter Beardsley",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Beloved local schemer who linked midfield and attack with class"
+      }
+    },
+    {
+      "name": "Alan Shearer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Record world-fee homecoming hero and the league's deadliest centre-forward"
+      }
+    },
+    {
+      "name": "Les Ferdinand",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful, athletic striker forming a fearsome partnership with Shearer"
+      }
+    },
+    {
+      "name": "Faustino Asprilla",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Unpredictable Colombian forward capable of moments of magic"
+      }
+    },
+    {
+      "name": "Alessandro Pistone",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian full-back signed to bolster the left side"
+      }
+    },
+    {
+      "name": "Keith O'Neill",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Pacy Irish attacker on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Steve Watson",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Homegrown utility man covering right-back and midfield"
+      }
+    },
+    {
+      "name": "Paul Kitson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Backup forward offering goals from the bench"
+      }
+    },
+    {
+      "name": "Aaron Hughes",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Promising young Northern Irish defender breaking through"
+      }
+    }
+  ]
+}

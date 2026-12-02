@@ -1,0 +1,288 @@
+{
+  "id": "copaamerica-1953-paraguay",
+  "year": 1953,
+  "club": "Paraguay",
+  "shortName": "PAR",
+  "title": {
+    "pt": "Campeão da Copa América de 1953",
+    "en": "1953 Copa América champions",
+    "es": "Campeón de la Copa América de 1953"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1953.",
+    "en": "This team won the 1953 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1953."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Alejandro Arce",
+      "no": null,
+      "club": "Cerro Porteño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milner Ayala",
+      "no": null,
+      "club": "River Plate",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Berni",
+      "no": null,
+      "club": "San Lorenzo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Cabrera",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rubén Fernández",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Manuel Gavilán",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Ramón Gómez",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Inocencio González",
+      "no": null,
+      "club": "Sportivo Luqueño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ireneo Hermosilla",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Heriberto Herrera",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Lacasa",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Victoriano Leguizamón",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pablo León",
+      "no": null,
+      "club": "Guaraní",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Atilio López",
+      "no": null,
+      "club": "Atlético Chalaco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robustiano Maciel",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Domingo Martínez",
+      "no": null,
+      "club": "Libertad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Derlis Molinas",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rubén Noceda",
+      "no": null,
+      "club": "Presidente Hayes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Melanio Olmedo",
+      "no": null,
+      "club": "Sol de América",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Silvio Parodi",
+      "no": null,
+      "club": "Sportivo Luqueño",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Adolfo Riquelme",
+      "no": null,
+      "club": "Club Nacional",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Angel Romero",
+      "no": null,
+      "club": "Olimpia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

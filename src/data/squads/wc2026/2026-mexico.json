@@ -1,0 +1,421 @@
+{
+  "id": "2026-mexico",
+  "year": 2026,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "curiosity": {
+    "pt": "O México de Javier Aguirre venceu pela primeira vez um jogo de estreia de Copa, 2 a 0 sobre a África do Sul no Azteca, e ganhou os três jogos da fase de grupos pela primeira vez. Bateu o Equador por 2 a 0, primeira vitória em mata-mata desde 1986, mas perdeu para a Inglaterra por 3 a 2, sua primeira derrota em Copas no Azteca. Parou nas oitavas de final.",
+    "en": "Javier Aguirre's Mexico won a World Cup opening match for the first time, 2-0 against South Africa at the Azteca, and won all three group games for the first time. A 2-0 win over Ecuador was their first knockout victory since 1986, but England beat them 3-2, Mexico's first World Cup defeat at the Azteca. They went out in the round of 16.",
+    "es": "El México de Javier Aguirre ganó por primera vez un partido inaugural de Mundial, 2 a 0 a Sudáfrica en el Azteca, y por primera vez ganó sus tres partidos de grupo. Venció 2 a 0 a Ecuador, su primer triunfo en eliminación directa desde 1986, pero cayó 3 a 2 con Inglaterra, su primera derrota mundialista en el Azteca. Quedó fuera en octavos de final."
+  },
+  "players": [
+    {
+      "name": "Guillermo Ochoa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro lendario, presente em cinco Copas do Mundo.",
+          "en": "Legendary goalkeeper, present at five World Cups.",
+          "es": "Portero legendario, presente en cinco Copas del Mundo."
+        }
+      }
+    },
+    {
+      "name": "Raul Rangel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Goleiro do Guadalajara, nova opcao no gol do Mexico.",
+          "en": "Guadalajara goalkeeper, a new option in the Mexico goal.",
+          "es": "Portero del Guadalajara, nueva opcion en la porteria de Mexico."
+        }
+      }
+    },
+    {
+      "name": "Jorge Sanchez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito aplicado e ofensivo.",
+          "en": "Diligent and attacking right-back.",
+          "es": "Lateral derecho aplicado y ofensivo."
+        }
+      }
+    },
+    {
+      "name": "Cesar Montes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro alto e dominante no jogo aereo.",
+          "en": "Tall centre-back, dominant in the air.",
+          "es": "Central alto y dominante en el juego aereo."
+        }
+      }
+    },
+    {
+      "name": "Johan Vasquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor canhoto solido no futebol italiano.",
+          "en": "Solid left-footed defender in Italian football.",
+          "es": "Defensor zurdo solido en el futbol italiano."
+        }
+      }
+    },
+    {
+      "name": "Israel Reyes",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro versatil do America, tambem atua na lateral.",
+          "en": "Versatile Club America centre-back who can also play full-back.",
+          "es": "Central versatil del America que tambien juega de lateral."
+        }
+      }
+    },
+    {
+      "name": "Jesus Gallardo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo veloz e resistente.",
+          "en": "Fast and resilient left-back.",
+          "es": "Lateral izquierdo veloz y resistente."
+        }
+      }
+    },
+    {
+      "name": "Mateo Chavez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-esquerdo jovem em ascensao no futebol europeu.",
+          "en": "Young left-back on the rise in European football.",
+          "es": "Lateral izquierdo joven en ascenso en el futbol europeo."
+        }
+      }
+    },
+    {
+      "name": "Edson Alvarez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e volante de marcacao do Mexico.",
+          "en": "Captain and ball-winning midfielder of Mexico.",
+          "es": "Capitan y mediocampista defensivo de Mexico."
+        }
+      }
+    },
+    {
+      "name": "Luis Romo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista versatil e inteligente.",
+          "en": "Versatile and intelligent midfielder.",
+          "es": "Mediocampista versatil e inteligente."
+        }
+      }
+    },
+    {
+      "name": "Gilberto Mora",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia jovem do Tijuana, grande promessa do futebol mexicano.",
+          "en": "Young Tijuana attacking midfielder, the brightest prospect in Mexican football.",
+          "es": "Mediapunta joven del Tijuana, la gran promesa del futbol mexicano."
+        }
+      }
+    },
+    {
+      "name": "Orbelin Pineda",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo destaque no AEK de Atenas.",
+          "en": "Creative midfielder, a standout at AEK Athens.",
+          "es": "Mediapunta creativo destacado en el AEK de Atenas."
+        }
+      }
+    },
+    {
+      "name": "Luis Chavez",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia com pe forte e otima cobranca de falta.",
+          "en": "Midfielder with a strong shot and excellent free-kick taking.",
+          "es": "Mediapunta con disparo potente y excelente cobro de faltas."
+        }
+      }
+    },
+    {
+      "name": "Cesar Huerta",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta-esquerda driblador, destaque no Anderlecht.",
+          "en": "Dribbling left winger, a standout at Anderlecht.",
+          "es": "Extremo izquierdo regateador, destacado en el Anderlecht."
+        }
+      }
+    },
+    {
+      "name": "Roberto Alvarado",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta habilidoso do Guadalajara, o Piojo.",
+          "en": "Skilful Guadalajara winger nicknamed El Piojo.",
+          "es": "Extremo habilidoso del Guadalajara, El Piojo."
+        }
+      }
+    },
+    {
+      "name": "Alexis Vega",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante habilidoso e criativo do futebol mexicano.",
+          "en": "Skilful and creative attacker from Mexican football.",
+          "es": "Atacante habilidoso y creativo del futbol mexicano."
+        }
+      }
+    },
+    {
+      "name": "Santiago Gimenez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante goleador do Milan, estrela atual do Mexico.",
+          "en": "Goalscoring striker for Milan, Mexico's current star.",
+          "es": "Delantero centro goleador del Milan, estrella actual de Mexico."
+        }
+      }
+    },
+    {
+      "name": "Raul Jimenez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Artilheiro experiente da Premier League.",
+          "en": "Experienced Premier League goalscorer.",
+          "es": "Goleador experimentado de la Premier League."
+        }
+      }
+    },
+    {
+      "name": "Carlos Acevedo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro agil do Santos Laguna, terceira opcao no gol.",
+          "en": "Agile Santos Laguna goalkeeper, the third option in goal.",
+          "es": "Portero agil del Santos Laguna, tercera opcion en la porteria."
+        }
+      }
+    },
+    {
+      "name": "Erik Lira",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante de marcacao do Cruz Azul, motor do meio-campo.",
+          "en": "Ball-winning midfielder for Cruz Azul, the engine of the midfield.",
+          "es": "Mediocampista defensivo del Cruz Azul, motor del mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Alvaro Fidalgo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia nascido na Espanha, cerebro de jogo naturalizado mexicano.",
+          "en": "Spanish-born playmaker, a naturalised Mexican midfield brain.",
+          "es": "Mediapunta nacido en Espana, cerebro de juego nacionalizado mexicano."
+        }
+      }
+    },
+    {
+      "name": "Obed Vargas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Volante jovem e promissor, futuro do meio-campo mexicano.",
+          "en": "Young, promising holding midfielder, the future of Mexico's midfield.",
+          "es": "Mediocampista joven y prometedor, futuro del mediocampo mexicano."
+        }
+      }
+    },
+    {
+      "name": "Brian Gutierrez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia criativo formado nos Estados Unidos, opcao ofensiva.",
+          "en": "Creative midfielder raised in the United States, an attacking option.",
+          "es": "Mediapunta creativo formado en Estados Unidos, opcion ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Julian Quinones",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante naturalizado, forte e movel na frente.",
+          "en": "Naturalised forward, strong and mobile up front.",
+          "es": "Delantero nacionalizado, fuerte y movil al frente."
+        }
+      }
+    },
+    {
+      "name": "Guillermo Martinez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante de area do Pumas, finalizador de presenca.",
+          "en": "Penalty-box striker for Pumas, a poacher with presence.",
+          "es": "Delantero centro de area del Pumas, finalizador con presencia."
+        }
+      }
+    },
+    {
+      "name": "Armando Gonzalez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Jovem artilheiro do Guadalajara, a Hormiga, revelacao da Liga MX.",
+          "en": "Young Guadalajara goalscorer La Hormiga, a Liga MX breakout.",
+          "es": "Joven goleador del Guadalajara, La Hormiga, revelacion de la Liga MX."
+        }
+      }
+    }
+  ]
+}

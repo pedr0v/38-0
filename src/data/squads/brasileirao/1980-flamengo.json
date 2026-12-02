@@ -1,0 +1,298 @@
+{
+  "id": "1980-flamengo",
+  "year": 1980,
+  "club": "Flamengo",
+  "shortName": "FLA",
+  "title": {
+    "pt": "Brasileirão 1980",
+    "en": "Brasileirão 1980",
+    "es": "Brasileirão 1980"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Primeiro título nacional do Flamengo: virada por 3 a 2 sobre o Atlético-MG de Reinaldo no Maracanã, com dois gols de Nunes e um de Zico, artilheiro do campeonato com 21 gols.",
+    "en": "Flamengo's first national title: a 3-2 comeback over Reinaldo's Atlético-MG at the Maracanã, with two goals from Nunes and one from Zico, the championship's top scorer with 21 goals.",
+    "es": "Primer título nacional del Flamengo: remontada por 3 a 2 sobre el Atlético-MG de Reinaldo en el Maracaná, con dos goles de Nunes y uno de Zico, máximo goleador del campeonato con 21 goles."
+  },
+  "players": [
+    {
+      "name": "Raul",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Raul Plassmann, muralha da era de ouro rubro-negra"
+      }
+    },
+    {
+      "name": "Cantarele",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Toninho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Titular na decisão contra o Atlético-MG"
+      }
+    },
+    {
+      "name": "Carlos Alberto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Em ascensão, viraria o lateral mais elegante do mundo"
+      }
+    },
+    {
+      "name": "Manguito",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marinho",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rondinelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "O Deus da Raça, ídolo da arquibancada rubro-negra"
+      }
+    },
+    {
+      "name": "Nelson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "Capacete, classe pura pela esquerda"
+      }
+    },
+    {
+      "name": "Andrade",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carpegiani",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Último ano como jogador antes de virar o técnico campeão da Libertadores"
+      }
+    },
+    {
+      "name": "Adílio",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Meia de toque refinado, parceiro perfeito de Zico"
+      }
+    },
+    {
+      "name": "Zico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 95,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Galinho de Quintino: 21 gols na campanha do primeiro título nacional rubro-negro"
+      }
+    },
+    {
+      "name": "Tita",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nunes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Artilheiro das Decisões: dois gols na final contra o Atlético-MG"
+      }
+    },
+    {
+      "name": "Anselmo",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hélio dos Anjos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Terceiro goleiro; décadas depois, treinador rodado pelo Brasil"
+      }
+    },
+    {
+      "name": "Gilson Paulino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "À espera de espaço, seria titular no tri de 1983"
+      }
+    },
+    {
+      "name": "Carlos Henrique",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cláudio Adão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Centroavante cria da base, andarilho de muitos clubes"
+      }
+    },
+    {
+      "name": "Fumanchu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

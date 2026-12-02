@@ -1,0 +1,362 @@
+{
+  "id": "1957-aston-villa",
+  "year": 1957,
+  "club": "Aston Villa",
+  "shortName": "AVL",
+  "title": {
+    "pt": "FA Cup 1957",
+    "en": "FA Cup 1957",
+    "es": "FA Cup 1957"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#670E36",
+    "secondary": "#95BFE5"
+  },
+  "curiosity": {
+    "pt": "O Villa conquistou uma recorde sétima FA Cup, batendo os Busby Babes por 2 a 1 depois que uma entrada precoce de Peter McParland tirou o goleiro do United do jogo, lesionado.",
+    "en": "Villa won a record seventh FA Cup, beating the Busby Babes 2-1 after Peter McParland's early challenge forced United's keeper off injured.",
+    "es": "El Villa conquistó una récord séptima FA Cup, venciendo a los Busby Babes por 2 a 1 después de que una entrada temprana de Peter McParland dejara al portero del United fuera del partido, lesionado."
+  },
+  "players": [
+    {
+      "name": "Nigel Sims",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "former Wolves keeper who excelled in the Cup-winning run"
+      }
+    },
+    {
+      "name": "Keith Jones",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve goalkeeper providing cover"
+      }
+    },
+    {
+      "name": "Stan Lynn",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back famed for his penalties and long shots"
+      }
+    },
+    {
+      "name": "Peter Aldis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable left-back of the Cup-winning side"
+      }
+    },
+    {
+      "name": "Jimmy Dugdale",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half and rare double FA Cup winner, having won with West Brom in 1954"
+      }
+    },
+    {
+      "name": "Stan Crowther",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wing-half who soon after joined Manchester United post-Munich"
+      }
+    },
+    {
+      "name": "Pat Saward",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Republic of Ireland left-half"
+      }
+    },
+    {
+      "name": "Les Smith",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "right winger and provider in the Cup campaign"
+      }
+    },
+    {
+      "name": "Peter McParland",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "fearless Northern Ireland winger who scored both goals in the 1957 final"
+      }
+    },
+    {
+      "name": "Billy Myerscough",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward and target man of the Cup-winning team"
+      }
+    },
+    {
+      "name": "Johnny Dixon",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving captain who lifted the FA Cup at Wembley"
+      }
+    },
+    {
+      "name": "Jackie Sewell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England inside-forward and once Britain's costliest player"
+      }
+    },
+    {
+      "name": "Vic Crowe",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh wing-half who later managed the club"
+      }
+    },
+    {
+      "name": "Jimmy MacEwan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish winger providing wide cover"
+      }
+    },
+    {
+      "name": "Ron Wylie",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful Scottish inside-forward of the squad"
+      }
+    },
+    {
+      "name": "Leslie Smith",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing depth in attack"
+      }
+    },
+    {
+      "name": "John Sewell",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defender providing cover at the back"
+      }
+    },
+    {
+      "name": "Bobby Thomson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the Cup-winning squad"
+      }
+    },
+    {
+      "name": "Derek Pace",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-forward who later starred for Sheffield United"
+      }
+    },
+    {
+      "name": "Eric Houghton",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad forward at Villa Park"
+      }
+    },
+    {
+      "name": "Norman Lockhart",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran Northern Ireland winger in the wider squad"
+      }
+    },
+    {
+      "name": "Pat Ryan",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward on the fringe of the side"
+      }
+    }
+  ]
+}

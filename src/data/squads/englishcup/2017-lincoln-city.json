@@ -1,0 +1,241 @@
+{
+  "id": "2017-lincoln-city",
+  "year": 2017,
+  "club": "Lincoln City",
+  "shortName": "LIN",
+  "title": {
+    "pt": "National League 2017",
+    "en": "National League 2017",
+    "es": "National League 2017"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E1231F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob o comando dos irmãos Cowley, o Lincoln venceu o título e se tornou o primeiro time fora da liga em 103 anos a chegar às quartas de final da FA Cup.",
+    "en": "Under the Cowley brothers, Lincoln won the title and became the first non-league side in 103 years to reach the FA Cup quarter-finals.",
+    "es": "Bajo el mando de los hermanos Cowley, el Lincoln ganó el título y se convirtió en el primer equipo fuera de la liga en 103 años en llegar a los cuartos de final de la FA Cup."
+  },
+  "players": [
+    {
+      "name": "Paul Farman",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving keeper and shot-stopper of the cup run"
+      }
+    },
+    {
+      "name": "Bradley Wood",
+      "pos": [
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back with an eye for a goal"
+      }
+    },
+    {
+      "name": "Luke Waterfall",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and rock at the heart of defence"
+      }
+    },
+    {
+      "name": "Sean Raggett",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "scored the famous winner at Burnley in the FA Cup"
+      }
+    },
+    {
+      "name": "Sam Habergham",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-back with a dangerous set-piece delivery"
+      }
+    },
+    {
+      "name": "Alex Woodyard",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "player of the season pulling the midfield strings"
+      }
+    },
+    {
+      "name": "Nathan Arnold",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "scored a dramatic late FA Cup winner over Ipswich"
+      }
+    },
+    {
+      "name": "Alan Power",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish midfielder with drive and goals from deep"
+      }
+    },
+    {
+      "name": "Terry Hawkridge",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-sided creator linking play"
+      }
+    },
+    {
+      "name": "Matt Rhead",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "physical target man and cult hero up front"
+      }
+    },
+    {
+      "name": "Theo Robinson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey striker leading the title charge"
+      }
+    },
+    {
+      "name": "Adam Marriott",
+      "pos": [
+        "CA"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "sharp finisher from the bench"
+      }
+    },
+    {
+      "name": "Jack Muldoon",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic attacker offering rotation"
+      }
+    },
+    {
+      "name": "Sean Long",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover on loan"
+      }
+    }
+  ]
+}

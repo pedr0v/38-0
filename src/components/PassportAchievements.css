@@ -1,0 +1,87 @@
+.achievement-nav,
+.achievement-announcer:has(.achievement-notice),
+.achievement-collection { margin-block: 14px; }
+.achievement-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.achievement-action {
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  font: 700 12px/1.25 'Courier Prime', monospace;
+  overflow-wrap: anywhere;
+}
+.achievement-action:hover:not(:disabled) { background: var(--ink); color: var(--paper-card); }
+.achievement-action:disabled { cursor: wait; opacity: .6; }
+.achievement-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.achievement-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--paper-card);
+  border: 1px solid var(--ink);
+  border-inline-start: 5px solid var(--green);
+}
+.achievement-notice-copy { flex: 1 1 160px; min-width: 0; display: grid; gap: 2px; font-size: 13px; }
+.achievement-notice-copy strong { font: 400 18px/1.15 'Anton', sans-serif; }
+.achievement-notice-copy span { overflow-wrap: anywhere; }
+.achievement-section { color: var(--ink); scroll-margin-top: calc(var(--shell-top, 0px) + 62px); }
+.achievement-section + .achievement-section { margin-top: 24px; }
+.achievement-kicker { margin: 0 0 4px; font: 700 12px/1.2 'Courier Prime', monospace; text-transform: uppercase; letter-spacing: .045em; }
+.achievement-section h2 { margin: 0; font: 400 clamp(24px, 4vw, 34px)/1.1 'Anton', sans-serif; text-transform: uppercase; }
+.achievement-section-copy { margin: 5px 0 12px; font-size: 14px; }
+.achievement-families { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 10px; }
+.achievement-family, .achievement-pass-frames {
+  padding: 10px;
+  background: var(--paper-card);
+  border: 1px solid var(--ink);
+  border-top: 4px solid color-mix(in srgb, var(--milestone-flag, var(--ink)) 70%, var(--ink));
+  min-width: 0;
+}
+.achievement-family h3 { margin: 0; font: 400 18px/1.1 'Anton', sans-serif; text-transform: uppercase; }
+.achievement-family header p { margin: 3px 0 9px; font-size: 13px; }
+.achievement-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0; margin: 0; list-style: none; }
+.achievement-tier {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 6px 2px 3px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  font: 700 13px/1.2 'Courier Prime', monospace;
+  min-width: 0;
+}
+.achievement-tier.is-equipped { border-top-color: var(--green); background: color-mix(in srgb, var(--green) 10%, var(--paper-card)); }
+.achievement-tier.is-locked .achievement-frame { filter: grayscale(1); }
+.achievement-tier .achievement-action { padding-inline: 4px; max-width: 100%; }
+.achievement-progress { font-variant-numeric: tabular-nums; }
+.achievement-tier-status { font: 12px/1.2 system-ui, sans-serif; }
+.achievement-pass-frames .achievement-tiers { grid-template-columns: repeat(auto-fill, minmax(min(30%, 135px), 1fr)); }
+.achievement-current { margin: 0 0 10px; font-size: 14px; }
+.achievement-feedback { margin: 5px 0 0; font-size: 13px; }
+.achievement-feedback:empty { margin: 0; }
+
+/* As in the season prize band, PlayerFrame paints the frame; the collection sizes it. */
+.achievement-frame.player-actions-profile-frame.has-equipped-frame {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-width: 4px;
+  padding: 0;
+  margin: 0;
+}
+.achievement-frame .player-seat-frame-icon {
+  position: relative;
+  inset: auto;
+  width: 23px;
+  height: 23px;
+}
+.achievement-frame.is-pass-level-frame .player-seat-frame-icon { font: 700 12px/1 'Courier Prime', monospace; }

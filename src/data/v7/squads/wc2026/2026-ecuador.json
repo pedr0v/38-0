@@ -1,0 +1,424 @@
+{
+  "id": "2026-ecuador",
+  "year": 2026,
+  "club": "Ecuador",
+  "shortName": "ECU",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#FFDD00",
+    "secondary": "#0033A0"
+  },
+  "curiosity": {
+    "pt": "O Equador chega forte à Copa 2026 com a defesa mais sólida das Eliminatórias sul-americanas, liderada por Moisés Caicedo e Pervis Estupiñán.",
+    "en": "Ecuador arrives strong at Copa 2026 with the most solid defense of the South American qualifiers, led by Moisés Caicedo and Pervis Estupiñán.",
+    "es": "Ecuador llega fuerte a la Copa 2026 con la defensa más sólida de las Eliminatorias sudamericanas, liderada por Moisés Caicedo y Pervis Estupiñán."
+  },
+  "players": [
+    {
+      "name": "Hernán Galíndez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular naturalizado, experiente nas Eliminatórias",
+          "en": "naturalized first-choice goalkeeper, experienced in the qualifiers",
+          "es": "portero titular naturalizado, experimentado en las Eliminatorias"
+        }
+      }
+    },
+    {
+      "name": "Gonzalo Valle",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro jovem da LDU Quito, opção para o futuro do gol",
+          "en": "young LDU Quito goalkeeper, an option for the future between the posts",
+          "es": "portero joven de LDU Quito, opción de futuro bajo los palos"
+        }
+      }
+    },
+    {
+      "name": "Ángelo Preciado",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito veloz que atua no futebol europeu",
+          "en": "fast right-back who plays in European football",
+          "es": "lateral derecho veloz que juega en el fútbol europeo"
+        }
+      }
+    },
+    {
+      "name": "Piero Hincapié",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro canhoto e estrela revelada no Bayer Leverkusen",
+          "en": "left-footed centre-back and breakout star at Bayer Leverkusen",
+          "es": "central zurdo y estrella revelada en el Bayer Leverkusen"
+        }
+      }
+    },
+    {
+      "name": "Willian Pacho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro do Paris Saint-Germain e pilar da defesa",
+          "en": "Paris Saint-Germain centre-back and pillar of the defense",
+          "es": "central del Paris Saint-Germain y pilar de la defensa"
+        }
+      }
+    },
+    {
+      "name": "Joel Ordóñez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro jovem e promissor do Club Brugge",
+          "en": "young, promising centre-back at Club Brugge",
+          "es": "central joven y prometedor del Club Brujas"
+        }
+      }
+    },
+    {
+      "name": "Félix Torres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro forte no jogo aéreo",
+          "en": "centre-back strong in the air",
+          "es": "central fuerte en el juego aéreo"
+        }
+      }
+    },
+    {
+      "name": "Pervis Estupiñán",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo ofensivo destaque na Itália",
+          "en": "attacking left-back, a standout in Italy",
+          "es": "lateral izquierdo ofensivo, destacado en Italia"
+        }
+      }
+    },
+    {
+      "name": "Moisés Caicedo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante do Chelsea e maior estrela da seleção",
+          "en": "Chelsea defensive midfielder and the national team's biggest star",
+          "es": "mediocampista defensivo del Chelsea y la mayor estrella de la selección"
+        }
+      }
+    },
+    {
+      "name": "Alan Franco",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante de marcação que dá equilíbrio ao meio",
+          "en": "ball-winning defensive midfielder who brings balance to the midfield",
+          "es": "mediocampista defensivo de marca que da equilibrio al medio"
+        }
+      }
+    },
+    {
+      "name": "Pedro Vite",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia de chegada que atua no Pumas, no México",
+          "en": "box-to-box midfielder who plays for Pumas in Mexico",
+          "es": "mediocampista de llegada que juega en Pumas, en México"
+        }
+      }
+    },
+    {
+      "name": "Kendry Páez",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "joia precoce que será reforço do Chelsea",
+          "en": "precocious gem who will join Chelsea",
+          "es": "joya precoz que será refuerzo del Chelsea"
+        }
+      }
+    },
+    {
+      "name": "Anthony Valencia",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "meia-ofensivo do Royal Antwerp, talento em ascensão",
+          "en": "attacking midfielder at Royal Antwerp, a rising talent",
+          "es": "mediocampista ofensivo del Royal Antwerp, talento en ascenso"
+        }
+      }
+    },
+    {
+      "name": "Gonzalo Plata",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "ponta driblador que brilha no Flamengo",
+          "en": "dribbling winger who shines at Flamengo",
+          "es": "extremo regateador que brilla en el Flamengo"
+        }
+      }
+    },
+    {
+      "name": "Nilson Angulo",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz que se transferiu para o Sunderland",
+          "en": "pacy winger who moved to Sunderland",
+          "es": "extremo veloz que fichó por el Sunderland"
+        }
+      }
+    },
+    {
+      "name": "Enner Valencia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "centroavante capitão e maior artilheiro da história equatoriana",
+          "en": "striker, captain and all-time top scorer in Ecuadorian history",
+          "es": "delantero centro, capitán y máximo goleador de la historia ecuatoriana"
+        }
+      }
+    },
+    {
+      "name": "Kevin Rodríguez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante de área que atua no futebol europeu",
+          "en": "penalty-box striker who plays in European football",
+          "es": "delantero centro de área que juega en el fútbol europeo"
+        }
+      }
+    },
+    {
+      "name": "Moisés Ramírez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "goleiro reflexo formado no Independiente del Valle",
+          "en": "reflex goalkeeper developed at Independiente del Valle",
+          "es": "portero de reflejos formado en Independiente del Valle"
+        }
+      }
+    },
+    {
+      "name": "Jackson Porozo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro alto e forte no jogo aéreo",
+          "en": "tall centre-back, strong in aerial duels",
+          "es": "central alto y fuerte en el juego aéreo"
+        }
+      }
+    },
+    {
+      "name": "Xavier Arreaga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro experiente com passagem pela MLS",
+          "en": "experienced centre-back with an MLS spell",
+          "es": "central experimentado con paso por la MLS"
+        }
+      }
+    },
+    {
+      "name": "Jordy Alcívar",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante de saída de bola revelado na LDU Quito",
+          "en": "ball-playing defensive midfielder developed at LDU Quito",
+          "es": "mediocampista de salida revelado en LDU Quito"
+        }
+      }
+    },
+    {
+      "name": "Denil Castillo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante de marcação que atua no futebol europeu",
+          "en": "ball-winning midfielder who plays in European football",
+          "es": "mediocampista de marca que juega en el fútbol europeo"
+        }
+      }
+    },
+    {
+      "name": "Jhegson Méndez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante combativo com experiência na seleção",
+          "en": "combative defensive midfielder with national-team experience",
+          "es": "mediocampista combativo con experiencia en la selección"
+        }
+      }
+    },
+    {
+      "name": "Yaimar Medina",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta jovem e veloz que atua no Genk, na Bélgica",
+          "en": "young, fast winger playing for Genk in Belgium",
+          "es": "extremo joven y veloz que juega en el Genk, en Bélgica"
+        }
+      }
+    },
+    {
+      "name": "John Yeboah",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "ponta driblador que atua na Itália",
+          "en": "dribbling winger who plays in Italy",
+          "es": "extremo regateador que juega en Italia"
+        }
+      }
+    },
+    {
+      "name": "Jeremy Arévalo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante jovem que se firmou no futebol alemão",
+          "en": "young striker establishing himself in German football",
+          "es": "delantero joven que se afianzó en el fútbol alemán"
+        }
+      }
+    }
+  ]
+}

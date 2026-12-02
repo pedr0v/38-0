@@ -1,0 +1,238 @@
+{
+  "id": "2009-leicester-city",
+  "year": 2009,
+  "club": "Leicester City",
+  "shortName": "LEI",
+  "title": {
+    "pt": "League One 2009",
+    "en": "League One 2009",
+    "es": "League One 2009"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003090",
+    "secondary": "#FDBE11"
+  },
+  "curiosity": {
+    "pt": "O Leicester de Nigel Pearson venceu a League One na primeira tentativa após o rebaixamento, garantindo o título com semanas de antecedência.",
+    "en": "Nigel Pearson's Leicester won League One at the first attempt after relegation, sealing the title with weeks to spare.",
+    "es": "El Leicester de Nigel Pearson ganó la League One al primer intento tras el descenso, asegurando el título con semanas de antelación."
+  },
+  "players": [
+    {
+      "name": "David Martin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "on loan from Liverpool, first-choice goalkeeper for most of the title run"
+      }
+    },
+    {
+      "name": "Jack Hobbs",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "on loan from Liverpool, anchored the back line"
+      }
+    },
+    {
+      "name": "Wayne Brown",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-half and leader at the back"
+      }
+    },
+    {
+      "name": "Bruno Berner",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Swiss left-back with attacking drive"
+      }
+    },
+    {
+      "name": "Kerrea Gilbert",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "on loan from Arsenal, first-choice right-back of the title side"
+      }
+    },
+    {
+      "name": "Michael Morrison",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back signed from Cambridge United who became a regular"
+      }
+    },
+    {
+      "name": "Andy King",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy midfielder who became a Leicester legend"
+      }
+    },
+    {
+      "name": "Matty Fryatt",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "prolific striker and the team's main goal threat"
+      }
+    },
+    {
+      "name": "Max Gradel",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky young winger who broke into the first team"
+      }
+    },
+    {
+      "name": "Lloyd Dyer",
+      "pos": [
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "rapid left-sided winger"
+      }
+    },
+    {
+      "name": "Matt Oakley",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "vice-captain who ran the midfield while Clemence was injured"
+      }
+    },
+    {
+      "name": "Steve Howard",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical target man who led the line"
+      }
+    },
+    {
+      "name": "Paul Dickov",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran forward providing experience off the bench"
+      }
+    },
+    {
+      "name": "Barry Hayles",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran striker used from the bench"
+      }
+    }
+  ]
+}

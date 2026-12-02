@@ -1,0 +1,362 @@
+{
+  "id": "1954-west-brom",
+  "year": 1954,
+  "club": "West Bromwich Albion",
+  "shortName": "WBA",
+  "title": {
+    "pt": "FA Cup 1954",
+    "en": "FA Cup 1954",
+    "es": "FA Cup 1954"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#091453",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Albion de Vic Buckingham venceu a FA Cup e terminou como vice-campeão da First Division, perdendo a Dobradinha do século XX por apenas quatro pontos.",
+    "en": "Vic Buckingham's Albion won the FA Cup and finished First Division runners-up, missing a 20th-century Double by just four points.",
+    "es": "El Albion de Vic Buckingham ganó la FA Cup y terminó como subcampeón de la First Division, perdiendo el Doblete del siglo XX por solo cuatro puntos."
+  },
+  "players": [
+    {
+      "name": "Jimmy Sanders",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving goalkeeper and the last line of the Cup-winning side"
+      }
+    },
+    {
+      "name": "Norman Heath",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising keeper whose career was ended by a tragic injury later that year"
+      }
+    },
+    {
+      "name": "Joe Kennedy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "composed centre-half who anchored the Cup-winning defence"
+      }
+    },
+    {
+      "name": "Stan Rickaby",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England-capped right-back of the Albion side"
+      }
+    },
+    {
+      "name": "Len Millard",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and dependable left-back who lifted the FA Cup"
+      }
+    },
+    {
+      "name": "Jimmy Dudley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless right-half and ever-present in the great 1953-54 season"
+      }
+    },
+    {
+      "name": "Ray Barlow",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant left-half regarded as one of the finest wing-halves of the 1950s"
+      }
+    },
+    {
+      "name": "Frank Griffin",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "right winger who scored the late winner in the 1954 FA Cup final"
+      }
+    },
+    {
+      "name": "George Lee",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistent left winger and provider for Albion's forwards"
+      }
+    },
+    {
+      "name": "Ronnie Allen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "intelligent England centre-forward and top scorer who netted twice in the Cup final"
+      }
+    },
+    {
+      "name": "Johnny Nicholls",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "sharp inside-forward who formed a prolific England partnership with Allen"
+      }
+    },
+    {
+      "name": "Reg Ryan",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "industrious Republic of Ireland inside-forward and schemer"
+      }
+    },
+    {
+      "name": "Wilf Carter",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward who deputised through the Cup run"
+      }
+    },
+    {
+      "name": "George Drury",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced forward providing midfield cover"
+      }
+    },
+    {
+      "name": "Jim Dugdale",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half who deputised in the heart of defence"
+      }
+    },
+    {
+      "name": "Stuart Williams",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile Wales defender breaking into the side"
+      }
+    },
+    {
+      "name": "Roy Horobin",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young winger on the fringe of the squad"
+      }
+    },
+    {
+      "name": "Maurice Setters",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough young wing-half coming through the ranks"
+      }
+    },
+    {
+      "name": "Frank Hodgetts",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve winger providing wide cover"
+      }
+    },
+    {
+      "name": "Joe Wilson",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back of the Cup-winning squad"
+      }
+    },
+    {
+      "name": "Ronnie Lee",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward on the books at The Hawthorns"
+      }
+    },
+    {
+      "name": "Brian Whitehouse",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward developing in the reserves"
+      }
+    }
+  ]
+}

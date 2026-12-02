@@ -1,0 +1,532 @@
+// @vitest-environment jsdom
+import './dom-setup'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { AuthCtx, type AuthValue } from '../src/authContext'
+import { ClubCustomizer } from '../src/components/ClubCustomizer'
+import { newClubEntrances } from '../src/components/ClubEntrances'
+import { DEFAULT_CLUB_IDENTITY, effectiveClubIdentity, normalizeClubIdentity } from '../src/clubIdentity'
+import type { ClubProfile } from '../src/clubProfile'
+import type { MultiplayerPlayer } from '../src/multiplayer'
+import { setLang } from '../src/i18n'
+import { isNameNotAllowedError, nameNotAllowedMessage } from '../src/nameNotAllowed'
+import { createCssResolver } from './css-computed'
+const save = vi.hoisted(() => vi.fn())
+vi.mock('../src/clubProfile', () => ({saveClubProfile: save}))
+// Where the Patrono tier sells (src/patronOffer.ts reads these): the website with PIX by default,
+// `store` for the iOS or the Android app. The real web rails answer false inside a store build.
+const platform = vi.hoisted(() => ({ store: null as 'apple' | 'google' | null, configured: true, wooviPix: true }))
+vi.mock('../src/billing', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/billing')>()),
+  billingConfigured: () => platform.configured,
+  wooviPixAvailable: () => !platform.store && platform.wooviPix,
+  patronCardAvailable: () => false,
+}))
+vi.mock('../src/nativeBilling', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/nativeBilling')>()),
+  nativeBillingConfigured: () => platform.store !== null,
+  nativePatronBillingConfigured: () => platform.store === 'apple',
+}))
+const profile = {displayName:'Craque',slug:'craque',bio:'',theme:'classic',isOwner:true,isMember:false,isPatron:false,identity:DEFAULT_CLUB_IDENTITY,earnedTitles:[],equippedFrameKey:null,currentSeason:null} as ClubProfile
+afterEach(() => {cleanup();vi.clearAllMocks()})
+describe('club cosmetics', () => {
+ it('rejects unsafe colors and bounds unknown input', () => {
+  expect(normalizeClubIdentity({primary:'url(https://bad)',shape:'injected',clubName:'x'.repeat(80),entrance:'bad'})).toMatchObject({primary:'#245b3d',shape:'shield',clubName:'x'.repeat(32),entrance:'none'})
+ })
+ it('hides expired benefits without removing earned rewards', () => {
+  const stored={...DEFAULT_CLUB_IDENTITY,primary:'#ff0000',entrance:'fireworks',stadium:'Arena',pitch:'circles',title:'passport_master',featuredMedalKey:'season_champion'}
+  expect(effectiveClubIdentity(stored,false,false)).toMatchObject({primary:'#245b3d',entrance:'none',title:'passport_master',featuredMedalKey:'season_champion'})
+  expect(effectiveClubIdentity({...stored,title:'legend'},true,false)).toMatchObject({primary:'#245b3d',stadium:'',pitch:'plain',entrance:'none',title:'coach'})
+ })
+ it('uses plain turf by default and hides saved patterns from non-Patrons', () => {
+  expect(DEFAULT_CLUB_IDENTITY.pitch).toBe('plain')
+  expect(normalizeClubIdentity({}).pitch).toBe('plain')
+  for (const pitch of ['striped','checkered','circles'] as const) {
+   const stored = {...DEFAULT_CLUB_IDENTITY,pitch}
+   expect(effectiveClubIdentity(stored,false,false).pitch).toBe('plain')
+   expect(effectiveClubIdentity(stored,true,false).pitch).toBe('plain')
+   expect(effectiveClubIdentity(stored,true,true).pitch).toBe(pitch)
+  }
+ })
+ it('shows plain in the member editor even if a formerly saved pitch was striped', () => {
+  setLang('pt')
+  render(<ClubCustomizer profile={{...profile,isMember:true,identity:{...DEFAULT_CLUB_IDENTITY,pitch:'striped'}}} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  expect(screen.getByRole('button',{name:'● Liso'}).getAttribute('aria-pressed')).toBe('true')
+  fireEvent.click(screen.getByRole('button',{name:'● Listrado'}))
+  expect(screen.getByRole('button',{name:'● Listrado'}).getAttribute('aria-pressed')).toBe('false')
+  expect((document.querySelector('.club-broadcast-preview') as HTMLElement).style.backgroundImage).toBe('none')
+ })
+ it('plays a fresh Patron entrance once and ignores old arrivals', () => {
+  const now=Date.now(),seen=new Set<string>()
+  const p={id:'one',joined_at:new Date(now-1000).toISOString(),is_patron:true,club_identity:{...DEFAULT_CLUB_IDENTITY,entrance:'fireworks'}} as MultiplayerPlayer
+  expect(newClubEntrances([p],seen,now)).toEqual([p])
+  expect(newClubEntrances([p],seen,now+1000)).toEqual([])
+  expect(newClubEntrances([{...p,id:'old',joined_at:new Date(now-20000).toISOString()},{...p,id:'free',is_patron:false}],seen,now)).toEqual([])
+ })
+ it('previews edits, undoes them, and retains drafts after save failure', async () => {
+  setLang('pt'); save.mockResolvedValue({ok:false,error:'network'})
+  render(<ClubCustomizer profile={profile} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  const input=screen.getByLabelText('Nome do clube')
+  fireEvent.change(input,{target:{value:'Meu Clube'}})
+  expect(screen.getAllByText('Meu Clube').length).toBeGreaterThan(1)
+  fireEvent.click(screen.getByRole('button',{name:'Desfazer'}))
+  expect((input as HTMLInputElement).value).toBe('')
+  fireEvent.change(input,{target:{value:'Novo Clube'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  await waitFor(()=>expect(save).toHaveBeenCalledOnce())
+  await screen.findByText('Não foi possível salvar. Suas alterações continuam na prévia.')
+  expect((input as HTMLInputElement).value).toBe('Novo Clube')
+ })
+ it('tells the player to choose another name when the server refuses a club text, and keeps the draft', async () => {
+  setLang('pt')
+  render(<ClubCustomizer profile={profile} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  const input=screen.getByLabelText('Nome do clube')
+  fireEvent.change(input,{target:{value:'Nome Recusado'}})
+  // The trigger on profiles (migration of the name filter) names the field after the code.
+  for (const [error,text] of [
+   ['name-not-allowed:clubName','Escolha outro nome para o clube.'],
+   ['name-not-allowed:stadium','Escolha outro nome para o estádio.'],
+   ['name-not-allowed:initials','Escolha outras iniciais.'],
+   ['name-not-allowed','Escolha outro nome.'],
+  ]) {
+   save.mockResolvedValueOnce({ok:false,error})
+   fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+   await screen.findByText(text)
+  }
+  expect((input as HTMLInputElement).value).toBe('Nome Recusado')
+ })
+ it('says "choose another name" in the three languages, for the nickname and for each club text', () => {
+  const texts=(error?:string)=>(['pt','en','es'] as const).map(lang=>{setLang(lang);return nameNotAllowedMessage(error)})
+  expect(texts()).toEqual(['Escolha outro nome.','Choose another name.','Elige otro nombre.'])
+  expect(texts('name-not-allowed')).toEqual(['Escolha outro nome.','Choose another name.','Elige otro nombre.'])
+  expect(texts('name-not-allowed:clubName')).toEqual(['Escolha outro nome para o clube.','Choose another name for the club.','Elige otro nombre para el club.'])
+  expect(texts('name-not-allowed:stadium')).toEqual(['Escolha outro nome para o estádio.','Choose another name for the stadium.','Elige otro nombre para el estadio.'])
+  expect(texts('name-not-allowed:initials')).toEqual(['Escolha outras iniciais.','Choose other initials.','Elige otras iniciales.'])
+  setLang('pt')
+  expect(isNameNotAllowedError('name-not-allowed:clubName')).toBe(true)
+  expect(isNameNotAllowedError('name-not-allowed')).toBe(true)
+  for (const other of ['network','display-name-taken','club-invalid-identity','',null,undefined]) expect(isNameNotAllowedError(other)).toBe(false)
+ })
+ it('tells the player to choose another name when the server refuses the nickname of the customizer', async () => {
+  setLang('pt')
+  const updateDisplayName=vi.fn(async()=>({ok:false,error:'name-not-allowed'}))
+  render(<AuthCtx.Provider value={{ready:true,paidResolved:true,isRegistered:true,userId:'user-1',paid:false,patron:false,favoriteClub:null,updateDisplayName} as unknown as AuthValue}><ClubCustomizer profile={profile} medals={[]} onBack={()=>{}} onSaved={()=>{}}/></AuthCtx.Provider>)
+  fireEvent.change(screen.getByLabelText('Nick'),{target:{value:'Outro Nick'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  await screen.findByText('Escolha outro nome.')
+  expect(updateDisplayName).toHaveBeenCalledWith('Outro Nick')
+  expect(save).not.toHaveBeenCalled()
+ })
+ it('answers "Escolha outro nome." for a nick with a swear before any request, as it was typed', async () => {
+  setLang('pt')
+  const updateDisplayName=vi.fn(async()=>({ok:true}))
+  render(<AuthCtx.Provider value={{ready:true,paidResolved:true,isRegistered:true,userId:'user-1',paid:false,patron:false,favoriteClub:null,updateDisplayName} as unknown as AuthValue}><ClubCustomizer profile={profile} medals={[]} onBack={()=>{}} onSaved={()=>{}}/></AuthCtx.Provider>)
+  const nick=screen.getByLabelText('Nick') as HTMLInputElement
+  // The four spellings of the review: "p0rr" is what a form that cleans the nick makes of "p0rr@".
+  for (const typed of ['p0rr@','p0rr','p.0.r.r.a','porr4']) {
+   fireEvent.change(nick,{target:{value:typed}})
+   fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+   expect(screen.getByText('Escolha outro nome.'),typed).toBeTruthy()
+   expect(nick.value,typed).toBe(typed)
+  }
+  await act(async()=>{await Promise.resolve()})
+  expect(updateDisplayName).not.toHaveBeenCalled()
+  expect(save).not.toHaveBeenCalled()
+  // A clean nick with the same symbols goes to the server as it was typed.
+  save.mockResolvedValueOnce({ok:false,error:'network'})
+  fireEvent.change(nick,{target:{value:'Cr@que 10'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  await waitFor(()=>expect(updateDisplayName).toHaveBeenCalledWith('Cr@que 10'))
+ })
+ it('answers for each club text before any request, and lets the city of Maricá pass without its accent', async () => {
+  setLang('pt')
+  render(<ClubCustomizer profile={{...profile,isMember:true,isPatron:true}} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  const fields:[string,string][]=[['Nome do clube','Escolha outro nome para o clube.'],['Nome do estádio','Escolha outro nome para o estádio.']]
+  for (const [label,text] of fields) {
+   const input=screen.getByLabelText(label) as HTMLInputElement
+   for (const typed of ['p0rr@','p0rr','p.0.r.r.a','porr4']) {
+    fireEvent.change(input,{target:{value:typed}})
+    fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+    expect(screen.getByText(text),`${label}: ${typed}`).toBeTruthy()
+    expect(input.value).toBe(typed)
+   }
+   fireEvent.change(input,{target:{value:''}})
+  }
+  const initials=screen.getByLabelText('Sigla') as HTMLInputElement
+  fireEvent.change(initials,{target:{value:'fdp'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  expect(screen.getByText('Escolha outras iniciais.')).toBeTruthy()
+  fireEvent.change(initials,{target:{value:''}})
+  await act(async()=>{await Promise.resolve()})
+  expect(save).not.toHaveBeenCalled()
+  // Maricá FC, as a player without the accent on the keyboard writes it, reaches the server.
+  save.mockResolvedValueOnce({ok:false,error:'network'})
+  fireEvent.change(screen.getByLabelText('Nome do clube'),{target:{value:'Marica FC'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  await waitFor(()=>expect(save).toHaveBeenCalledOnce())
+  expect(save.mock.calls[0][0].identity.clubName).toBe('Marica FC')
+ })
+ it('does not judge a club text the profile already has', async () => {
+  setLang('pt')
+  const stored={...profile,identity:{...DEFAULT_CLUB_IDENTITY,clubName:'Porra FC'}}
+  render(<ClubCustomizer profile={stored} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  save.mockResolvedValueOnce({ok:false,error:'network'})
+  fireEvent.change(screen.getByLabelText(/^Bio/),{target:{value:'Nova bio'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  await waitFor(()=>expect(save).toHaveBeenCalledOnce())
+  expect(screen.queryByText('Escolha outro nome para o clube.')).toBeNull()
+ })
+ it('saves the selected identity and clears the draft after success', async () => {
+  setLang('pt')
+  const updated={...profile,identity:{...DEFAULT_CLUB_IDENTITY,clubName:'Clube Salvo'}}
+  save.mockResolvedValue({ok:true,profile:updated})
+  const onSaved=vi.fn()
+  render(<ClubCustomizer profile={profile} medals={[]} onBack={()=>{}} onSaved={onSaved}/>)
+  fireEvent.change(screen.getByLabelText('Nome do clube'),{target:{value:'Clube Salvo'}})
+  fireEvent.click(screen.getByRole('button',{name:'Salvar'}))
+  await waitFor(()=>expect(onSaved).toHaveBeenCalledWith(updated))
+  expect(save.mock.calls[0][0].identity.clubName).toBe('Clube Salvo')
+  expect((screen.getByRole('button',{name:'Salvar'}) as HTMLButtonElement).disabled).toBe(true)
+ })
+ it('locks crests, colors and stadium for members and unlocks them for Patrons', () => {
+  setLang('pt')
+  const view=render(<ClubCustomizer profile={{...profile,isMember:true}} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  expect((screen.getByLabelText('Nome do estádio') as HTMLInputElement).disabled).toBe(true)
+  expect((screen.getByLabelText('Sigla') as HTMLInputElement).disabled).toBe(true)
+  expect((screen.getByLabelText('Cor principal',{exact:true}) as HTMLInputElement).disabled).toBe(true)
+  fireEvent.click(screen.getByRole('button',{name:'● Círculos'}))
+  expect(screen.getByRole('button',{name:'● Círculos'}).getAttribute('aria-pressed')).toBe('false')
+  view.unmount()
+  render(<ClubCustomizer profile={{...profile,isMember:true,isPatron:true}} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  expect((screen.getByLabelText('Nome do estádio') as HTMLInputElement).disabled).toBe(false)
+  expect((screen.getByLabelText('Sigla') as HTMLInputElement).disabled).toBe(false)
+  expect((screen.getByLabelText('Cor principal',{exact:true}) as HTMLInputElement).disabled).toBe(false)
+  fireEvent.click(screen.getByRole('button',{name:'● Círculos'}))
+  expect(screen.getByRole('button',{name:'● Círculos'}).getAttribute('aria-pressed')).toBe('true')
+  expect((document.querySelector('.club-broadcast-preview') as HTMLElement).style.backgroundImage).toContain('radial-gradient')
+  expect((document.querySelector('.club-broadcast-preview > .club-stadium') as HTMLElement).style.backgroundImage).toBe('none')
+ })
+ it('does not select Patron entrances for free accounts', () => {
+  setLang('pt')
+  render(<ClubCustomizer profile={profile} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'Fogos'}))
+  expect(screen.getByRole('button',{name:'Fogos'}).getAttribute('aria-pressed')).toBe('false')
+  expect(screen.getByText('Esta opção é exclusiva para Patronos.')).toBeTruthy()
+  expect(document.querySelector('.club-entry')).toBeNull()
+ })
+ it('plays the entrance a Patrono picks, since phones hide the test button', async () => {
+  setLang('pt')
+  render(<ClubCustomizer profile={{...profile,isMember:true,isPatron:true}} medals={[]} onBack={()=>{}} onSaved={()=>{}}/>)
+  fireEvent.click(screen.getByRole('button',{name:'Mosaico'}))
+  expect(screen.getByRole('button',{name:'Mosaico'}).getAttribute('aria-pressed')).toBe('true')
+  await waitFor(() => expect(document.querySelector('.club-entry.is-tifo')).toBeTruthy())
+  fireEvent.click(screen.getByRole('button',{name:'Refletores'}))
+  await waitFor(() => expect(document.querySelector('.club-entry.is-floodlights')).toBeTruthy())
+  expect(document.querySelectorAll('.club-entry')).toHaveLength(1)
+ })
+})
+
+// The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the
+// Patrono lock message gets a way to the Patrono section of the plans page.
+describe('locked options of the profile customizer', () => {
+  const PATRON_LOCK = 'Esta opção é exclusiva para Patronos.'
+  const MEMBER_LOCK = 'Esta opção é exclusiva para membros.'
+  const EARNED_LOCK = 'Conquiste esta opção jogando.'
+
+  function installGtag() {
+    const gtag = vi.fn()
+    ;(window as unknown as { gtag?: typeof gtag }).gtag = gtag
+    return gtag
+  }
+  /** The payloads of one event sent to analytics so far. */
+  function sent(gtag: ReturnType<typeof vi.fn>, name: string): Record<string, unknown>[] {
+    return gtag.mock.calls.filter(([, event]) => event === name).map(([, , payload]) => payload)
+  }
+  /** An option button of a section of the editor, by its position or by its text. */
+  function option(section: string, pick: number | RegExp): HTMLElement {
+    const buttons = [...document.querySelectorAll<HTMLElement>(`#club-${section} .club-options > button`)]
+    const found = typeof pick === 'number' ? buttons[pick] : buttons.find((button) => pick.test(button.textContent ?? ''))
+    if (!found) throw new Error(`No option ${pick} in ${section}`)
+    return found
+  }
+  const status = () => document.querySelector('.club-savebar [role="status"]') as HTMLElement
+  // The call beside the Patrono lock message. The locked kit section has a call of its own, on screen
+  // from the start for an account that is not a Patrono (tests/club-kit.test.tsx): it is left out here.
+  const offer = (name = 'Ver como ter') => {
+    const calls = screen.queryAllByRole('button', { name }).filter((call) => !call.closest('#club-kit'))
+    expect(calls.length).toBeLessThan(2)
+    return calls[0] ?? null
+  }
+  function editor(props: { profile?: ClubProfile; onPatronOffer?: () => void; auth?: Partial<AuthValue> } = {}) {
+    const ui = <ClubCustomizer profile={props.profile ?? profile} medals={[]} onBack={() => {}} onSaved={() => {}} onPatronOffer={props.onPatronOffer} />
+    // Without a provider the editor reads the signed-out fallback account; a test names only what differs.
+    return render(props.auth ? <AuthCtx.Provider value={{ ready: true, paidResolved: true, isRegistered: true, userId: 'user-1', paid: false, patron: false, favoriteClub: null, ...props.auth } as AuthValue}>{ui}</AuthCtx.Provider> : ui)
+  }
+
+  beforeEach(() => {
+    setLang('pt')
+    platform.store = null
+    platform.configured = true
+    platform.wooviPix = true
+  })
+  afterEach(() => {
+    delete (window as unknown as { gtag?: unknown }).gtag
+    vi.restoreAllMocks()
+  })
+
+  it('sends profile_lock_tapped with the tier and the lock_section of every locked tap', () => {
+    const gtag = installGtag()
+    editor({ profile: { ...profile, earnedTitles: [] } })
+    const taps: [HTMLElement, string, string, string][] = [
+      [option('frame', 1), 'member', 'frame', MEMBER_LOCK],
+      [option('frame', 2), 'patron', 'frame', PATRON_LOCK],
+      [option('crest', /Redondo/), 'patron', 'crest', PATRON_LOCK],
+      [option('stadium', /Círculos/), 'patron', 'stadium', PATRON_LOCK],
+      [option('theme', /Neon/), 'member', 'theme', MEMBER_LOCK],
+      [option('title', /Invicto/), 'member', 'title', MEMBER_LOCK],
+      [option('title', /Lenda/), 'patron', 'title', PATRON_LOCK],
+      [option('title', /Mestre do Passaporte/), 'earned', 'title', EARNED_LOCK],
+      [option('entrance', /Fogos/), 'patron', 'entrance', PATRON_LOCK],
+    ]
+    for (const [button, tier, section, message] of taps) {
+      expect(button.getAttribute('aria-disabled'), `${section} ${tier}`).toBe('true')
+      fireEvent.click(button)
+      expect(status().textContent, `${section} ${tier}`).toBe(message)
+      expect(sent(gtag, 'profile_lock_tapped').at(-1), `${section} ${tier}`).toMatchObject({ tier, lock_section: section })
+      // `section` is the plans-page section (patron, gift) of membership_cta_clicked: never the fieldset.
+      expect(sent(gtag, 'profile_lock_tapped').at(-1), `${section} ${tier}`).not.toHaveProperty('section')
+    }
+    expect(sent(gtag, 'profile_lock_tapped')).toHaveLength(taps.length)
+    // No callback was given: the taps are measured, the call does not exist.
+    expect(offer()).toBeNull()
+  })
+
+  it('sends nothing for an option the account may use', () => {
+    const gtag = installGtag()
+    editor()
+    fireEvent.click(option('theme', /Estádio/))
+    fireEvent.click(option('title', /Técnico/))
+    fireEvent.click(option('entrance', /Nenhuma/))
+    fireEvent.click(option('frame', 0))
+    expect(sent(gtag, 'profile_lock_tapped')).toEqual([])
+  })
+
+  it('shows "Ver como ter" beside the Patrono lock message only, outside the status region', () => {
+    editor({ onPatronOffer: () => {} })
+    // The editor as it opens: no call.
+    expect(offer()).toBeNull()
+    expect(status().parentElement?.className).toBe('')
+
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    const button = offer()
+    expect(button).toBeTruthy()
+    expect(button?.closest('[role="status"]')).toBeNull()
+    expect(button?.parentElement).toBe(status().parentElement)
+    expect(button?.closest('.club-savebar')).toBeTruthy()
+
+    // The member lock and the earned lock have no call, and the Patrono one comes back with its message.
+    fireEvent.click(option('theme', /Neon/))
+    expect(status().textContent).toBe(MEMBER_LOCK)
+    expect(offer()).toBeNull()
+    fireEvent.click(option('crest', /Redondo/))
+    expect(offer()).toBeTruthy()
+    fireEvent.click(option('title', /Mestre do Passaporte/))
+    expect(status().textContent).toBe(EARNED_LOCK)
+    expect(offer()).toBeNull()
+  })
+
+  it('keeps the call in English and Spanish', () => {
+    setLang('en')
+    const english = editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fireworks/))
+    expect(offer('See how to get it')).toBeTruthy()
+    english.unmount()
+    setLang('es')
+    editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fuegos/))
+    expect(offer('Ver cómo tenerlo')).toBeTruthy()
+  })
+
+  it('sends the CTA with the lock_section of the lock and opens the offer', () => {
+    const gtag = installGtag()
+    const confirm = vi.spyOn(window, 'confirm')
+    const onPatronOffer = vi.fn()
+    editor({ onPatronOffer })
+    fireEvent.click(option('stadium', /Círculos/))
+    fireEvent.click(offer() as HTMLElement)
+    expect(sent(gtag, 'membership_cta_clicked')).toHaveLength(1)
+    expect(sent(gtag, 'membership_cta_clicked')[0]).toMatchObject({ surface: 'patron_customizer_lock', action: 'see_patron', lock_section: 'stadium' })
+    expect(sent(gtag, 'membership_cta_clicked')[0]).not.toHaveProperty('section')
+    // The screen opens the plans page by the surface of the call that was tapped.
+    expect(onPatronOffer.mock.calls).toEqual([['patron_customizer_lock']])
+    // Nothing to lose: no question.
+    expect(confirm).not.toHaveBeenCalled()
+  })
+
+  it('asks before leaving unsaved changes and stays when the player declines', () => {
+    const gtag = installGtag()
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const onPatronOffer = vi.fn()
+    editor({ onPatronOffer })
+    fireEvent.change(screen.getByLabelText('Nome do clube'), { target: { value: 'Meu Clube' } })
+    fireEvent.click(option('entrance', /Fogos/))
+    fireEvent.click(offer() as HTMLElement)
+    expect(confirm).toHaveBeenCalledWith('Descartar as alterações não salvas?')
+    expect(onPatronOffer).not.toHaveBeenCalled()
+    // The editor is as it was: the draft, the message and the call.
+    expect((screen.getByLabelText('Nome do clube') as HTMLInputElement).value).toBe('Meu Clube')
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeTruthy()
+    // The tap is the wish: it is counted even when the player stays.
+    expect(sent(gtag, 'membership_cta_clicked')).toHaveLength(1)
+
+    confirm.mockReturnValue(true)
+    fireEvent.click(offer() as HTMLElement)
+    expect(onPatronOffer).toHaveBeenCalledOnce()
+  })
+
+  it('takes the call away when the message changes: undo, and a save', async () => {
+    save.mockResolvedValue({ ok: false, error: 'network' })
+    editor({ onPatronOffer: () => {} })
+    fireEvent.change(screen.getByLabelText('Nome do clube'), { target: { value: 'Meu Clube' } })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    expect(offer()).toBeNull()
+    expect(status().textContent).toBe('A prévia mostra como os outros vão te ver.')
+
+    fireEvent.change(screen.getByLabelText('Nome do clube'), { target: { value: 'Outro Clube' } })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+    await screen.findByText('Não foi possível salvar. Suas alterações continuam na prévia.')
+    expect(offer()).toBeNull()
+  })
+
+  it.each([
+    ['pt', /Fogos/, 'Ver como ter', PATRON_LOCK],
+    ['en', /Fireworks/, 'See how to get it', 'This option is exclusive to Patrons.'],
+    ['es', /Fuegos/, 'Ver cómo tenerlo', 'Esta opción es exclusiva de Patronos.'],
+  ] as const)('describes the call by the lock message, which stays a status region of its own (%s)', (lang, entrance, label, message) => {
+    setLang(lang)
+    editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', entrance))
+    const button = offer(label)!
+    const describedBy = button.getAttribute('aria-describedby')
+    expect(describedBy).toBeTruthy()
+    const described = document.getElementById(describedBy as string)
+    expect(described).toBe(status())
+    expect(described?.textContent).toBe(message)
+    expect(button.closest('[role="status"]')).toBeNull()
+  })
+
+  it('waits for the session: no call while the account is still loading', () => {
+    // Until the session resolves a Patrono reads as "not a Patrono".
+    const loading = editor({ onPatronOffer: () => {}, auth: { ready: false } })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeNull()
+    loading.unmount()
+    editor({ onPatronOffer: () => {}, auth: { ready: true } })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeTruthy()
+  })
+
+  it('waits for the profile: no call between the session and the first profile answer', () => {
+    // The session is back and the profile read has not answered: the account reads as a free one
+    // (`paid` and `patron` false), whoever it is. The lock message is the editor's own and stays.
+    const tree = (auth: Partial<AuthValue>) => (
+      <AuthCtx.Provider value={{ ready: true, paidResolved: false, isRegistered: true, userId: 'user-1', paid: false, patron: false, favoriteClub: null, ...auth } as AuthValue}>
+        <ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} onPatronOffer={() => {}} />
+      </AuthCtx.Provider>
+    )
+    const patron = render(tree({}))
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeNull()
+    // The profile answers: a Patrono. The call never showed and does not show.
+    patron.rerender(tree({ paidResolved: true, paid: true, patron: true }))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeNull()
+    patron.unmount()
+
+    // An account that is not a Patrono gets the call when the profile answers, the lock still on screen.
+    const free = render(tree({}))
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeNull()
+    free.rerender(tree({ paidResolved: true }))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeTruthy()
+  })
+
+  it('shows no call to a Patrono', () => {
+    // The account is a Patrono while the profile row still says it is not.
+    editor({ onPatronOffer: () => {}, auth: { paid: true, patron: true } })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeNull()
+  })
+
+  it('shows the call to a member and to a visitor of the website', () => {
+    const member = editor({ profile: { ...profile, isMember: true }, onPatronOffer: () => {}, auth: { paid: true } })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeTruthy()
+    member.unmount()
+    editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeTruthy()
+  })
+
+  it('shows the call in the iOS app and none where the plans page sells no Patrono', () => {
+    platform.store = 'apple'
+    const ios = editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeTruthy()
+    ios.unmount()
+
+    // The Android app: Google Play has no Patrono product.
+    platform.store = 'google'
+    const android = editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(status().textContent).toBe(PATRON_LOCK)
+    expect(offer()).toBeNull()
+    android.unmount()
+
+    // A website without a rail for the tier, and a build without billing.
+    platform.store = null
+    platform.wooviPix = false
+    const noRail = editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeNull()
+    noRail.unmount()
+
+    platform.wooviPix = true
+    platform.configured = false
+    editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fogos/))
+    expect(offer()).toBeNull()
+  })
+
+  // The save bar is a fixed footer: on a phone the call is a 44px touch target on the message side,
+  // and it never becomes one of the bar's big buttons.
+  it.each([320, 360, 390, 760, 761, 1280])('keeps the call a text link with a phone touch target at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    editor({ onPatronOffer: () => {} })
+    fireEvent.click(option('entrance', /Fogos/))
+    const resolver = createCssResolver(css, { width, hover: width >= 1024 })
+    const button = offer() as HTMLElement
+    const declared = (element: Element, property: string) => resolver.winners(element).get(property)?.value
+    expect(button.classList.contains('btn')).toBe(false)
+    expect(declared(button, 'min-height')).toBe(width <= 760 ? '44px' : '32px')
+    expect(declared(button, 'flex')).toBe('none')
+    // The message side wraps, so the call drops under a message that fills the row instead of
+    // squeezing Desfazer and Salvar.
+    const side = button.parentElement as HTMLElement
+    expect(declared(side, 'flex-wrap')).toBe('wrap')
+    expect(declared(side, 'flex')).toBe('1')
+    expect(declared(side, 'min-width')).toBe('0')
+  })
+})

@@ -1,0 +1,271 @@
+{
+  "id": "1966-ussr",
+  "year": 1966,
+  "club": "Soviet Union",
+  "shortName": "URS",
+  "title": {
+    "pt": "A Aranha Negra — 1966",
+    "en": "The Black Spider — 1966",
+    "es": "La Araña Negra — 1966"
+  },
+  "titleType": "wcicon",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#CC0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Com Lev Yashin comandando a meta, a URSS venceu seu grupo com 100% de aproveitamento, bateu a Hungria nas quartas de final e chegou ao quarto lugar — a melhor campanha soviética na história das Copas do Mundo.",
+    "en": "With Lev Yashin marshalling the goal, the USSR won their group with a 100% record, beat Hungary in the quarter-finals and reached fourth place — the best Soviet run in World Cup history.",
+    "es": "Con Lev Yashin comandando la portería, la URSS ganó su grupo con un 100% de rendimiento, venció a Hungría en los cuartos de final y llegó al cuarto lugar — la mejor campaña soviética en la historia de las Copas del Mundo."
+  },
+  "players": [
+    {
+      "name": "Lev Yashin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 93,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "The Black Spider: the only goalkeeper ever to win the Ballon d'Or (1963), he anchored the best Soviet run in World Cup history."
+      }
+    },
+    {
+      "name": "Anzor Kavazashvili",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Guarded the Soviet goal in group-stage matches, rotating with Yashin."
+      }
+    },
+    {
+      "name": "Viktor Bannikov",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vladimir Ponomaryov",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "CSKA right-back, a dependable starter throughout the fourth-place run."
+      }
+    },
+    {
+      "name": "Albert Shesternyov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "'Ivan the Terrible': CSKA captain and sweeper, named to the 1966 Team of the Tournament — the greatest Soviet centre-back of the era."
+      }
+    },
+    {
+      "name": "Murtaz Khurtsilava",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Georgian centre-back from Dinamo Tbilisi, Shesternyov's partner at the heart of the defence."
+      }
+    },
+    {
+      "name": "Vasili Danilov",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Zenit left-back, a starter in the decisive stages in England."
+      }
+    },
+    {
+      "name": "Leonid Ostrovski",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dynamo Kyiv full-back and veteran of the 1962 World Cup, used in the group stage."
+      }
+    },
+    {
+      "name": "Valentin Afonin",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile defender from SKA Rostov, called upon during the fourth-place run."
+      }
+    },
+    {
+      "name": "Aleksei Korneyev",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Viktor Getmanov",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Valery Voronin",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant brain of Torpedo Moscow, twice named the USSR's best player (1964 and 1965) and a midfield pillar in 1966."
+      }
+    },
+    {
+      "name": "Yozhef Sabo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative Dynamo Kyiv midfielder who battled through the semi-final against Germany while injured."
+      }
+    },
+    {
+      "name": "Georgi Sichinava",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Viktor Serebryanikov",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dynamo Kyiv midfielder, used throughout the fourth-place run."
+      }
+    },
+    {
+      "name": "Igor Chislenko",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Brilliant Dynamo Moscow right winger: scored the winner against Italy and the quarter-final goal against Hungary — sent off in the semi-final."
+      }
+    },
+    {
+      "name": "Slava Metreveli",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "1960 European Championship winner with a goal in the final, a veteran of three World Cups for the USSR."
+      }
+    },
+    {
+      "name": "Galimzyan Khusainov",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless Spartak left winger, scored in the semi-final against West Germany."
+      }
+    },
+    {
+      "name": "Valery Porkuyan",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The surprise of the tournament: 4 goals in England, including the two that knocked out Chile and the quarter-final goal against Hungary."
+      }
+    },
+    {
+      "name": "Anatoly Banishevsky",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Baku centre-forward who, at 20, started up front for the Soviets and scored in the group stage."
+      }
+    },
+    {
+      "name": "Eduard Malofeyev",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Dinamo Minsk forward, scored twice against North Korea in the Soviets' opening match."
+      }
+    },
+    {
+      "name": "Eduard Markarov",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Skilful Armenian forward from Neftchi Baku, a bench option in the Soviet attack."
+      }
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "id": "1987-sport",
+  "year": 1987,
+  "club": "Sport",
+  "shortName": "SPT",
+  "title": {
+    "pt": "Brasileirão 1987",
+    "en": "Brasileirão 1987",
+    "es": "Brasileirão 1987"
+  },
+  "titleType": "brasileirao",
+  "curiosity": {
+    "pt": "Campeão oficial de 1987 pela CBF, com gol de Marco Antônio sobre o Guarani na Ilha do Retiro; na polêmica da Copa União, o Flamengo, campeão do Módulo Verde, não disputou o cruzamento final, e o STF confirmou o título do Sport em 2018.",
+    "en": "Official 1987 champions per the CBF, with a goal by Marco Antônio over Guarani at the Ilha do Retiro; in the Copa União controversy, Flamengo, champions of the Módulo Verde, did not play the final cross-over, and the STF confirmed Sport's title in 2018.",
+    "es": "Campeón oficial de 1987 por la CBF, con gol de Marco Antônio sobre el Guarani en la Ilha do Retiro; en la polémica de la Copa União, el Flamengo, campeón del Módulo Verde, no disputó el cruce final, y el STF confirmó el título del Sport en 2018."
+  },
+  "colors": {
+    "primary": "#D40019",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Flávio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro seguro da campanha e herói na maratona de pênaltis contra o Guarani"
+      }
+    },
+    {
+      "name": "Márcio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Betão",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito do time base rubro-negro"
+      }
+    },
+    {
+      "name": "Cláudio",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil do grupo de 87"
+      }
+    },
+    {
+      "name": "Estevam",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Estevam Soares, zagueiro cerebral que virou treinador"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "autor do gol do título contra o Guarani na Ilha do Retiro"
+      }
+    },
+    {
+      "name": "Cléber",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição na defesa durante a campanha"
+      }
+    },
+    {
+      "name": "Zé Carlos Macaé",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular do campeão de 87"
+      }
+    },
+    {
+      "name": "Ribamar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de marcação do time de 87"
+      }
+    },
+    {
+      "name": "Augusto",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deu equilíbrio ao meio-campo na rotação do elenco"
+      }
+    },
+    {
+      "name": "Disco",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de apoio do grupo campeão"
+      }
+    },
+    {
+      "name": "Zico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Zico do Sport, cérebro do meio-campo rubro-negro em 87"
+      }
+    },
+    {
+      "name": "Rogério",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de ligação do time base"
+      }
+    },
+    {
+      "name": "Ademir Lobo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa de criação no elenco"
+      }
+    },
+    {
+      "name": "Elinaldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia do grupo que completava os treinos e a rotação"
+      }
+    },
+    {
+      "name": "Robertinho",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta driblador, válvula de escape do ataque"
+      }
+    },
+    {
+      "name": "Pitico",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de velocidade do banco rubro-negro"
+      }
+    },
+    {
+      "name": "Nando",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "referência do ataque na campanha do título"
+      }
+    },
+    {
+      "name": "Neco",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda do time campeão de 87"
+      }
+    },
+    {
+      "name": "Edmílson",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção ofensiva do elenco na Ilha do Retiro"
+      }
+    },
+    {
+      "name": "Marião",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição do elenco campeão"
+      }
+    },
+    {
+      "name": "João Pedro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria da base rubro-negra no grupo de 87"
+      }
+    },
+    {
+      "name": "Luisinho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor que completava o rodízio do Leão"
+      }
+    },
+    {
+      "name": "Walter Sanharó",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prata da casa pernambucana na rotação do meio-campo"
+      }
+    }
+  ]
+}

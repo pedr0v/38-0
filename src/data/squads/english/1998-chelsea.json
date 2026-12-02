@@ -1,0 +1,364 @@
+{
+  "id": "1998-chelsea",
+  "year": 1998,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "Recopa Europeia 1998",
+    "en": "Cup Winners' Cup 1998",
+    "es": "Recopa de Europa 1998"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O jogador-treinador Gianluca Vialli levou o Chelsea à glória europeia, vencendo o VfB Stuttgart na final da Recopa Europeia com um gol de Gianfranco Zola segundos após entrar do banco.",
+    "en": "Player-manager Gianluca Vialli led Chelsea to European glory, beating VfB Stuttgart in the Cup Winners' Cup final through a Gianfranco Zola goal seconds after coming off the bench.",
+    "es": "El jugador-entrenador Gianluca Vialli llevó al Chelsea a la gloria europea, venciendo al VfB Stuttgart en la final de la Recopa de Europa con un gol de Gianfranco Zola segundos después de entrar desde el banquillo."
+  },
+  "players": [
+    {
+      "name": "Ed de Goey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Tall Dutch goalkeeper who brought assurance to the Chelsea goal"
+      }
+    },
+    {
+      "name": "Kevin Hitchcock",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Veteran understudy keeper at Stamford Bridge"
+      }
+    },
+    {
+      "name": "Dan Petrescu",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Adventurous Romanian wing-back who provided width and goals"
+      }
+    },
+    {
+      "name": "Frank Leboeuf",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Classy World Cup-winning Frenchman who marshalled the defence"
+      }
+    },
+    {
+      "name": "Marcel Desailly",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Imperious French defender known as 'The Rock' after arriving mid-season"
+      }
+    },
+    {
+      "name": "Michael Duberry",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Athletic homegrown centre-half with pace to burn"
+      }
+    },
+    {
+      "name": "Steve Clarke",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reliable Scottish defender and dressing-room leader"
+      }
+    },
+    {
+      "name": "Graeme Le Saux",
+      "pos": [
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cultured England left-back with a fine left foot"
+      }
+    },
+    {
+      "name": "Celestine Babayaro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dynamic Nigerian wing-back offering attacking thrust"
+      }
+    },
+    {
+      "name": "Roberto Di Matteo",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Italian midfielder with an eye for the spectacular"
+      }
+    },
+    {
+      "name": "Dennis Wise",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Combative captain who drove the team to silverware"
+      }
+    },
+    {
+      "name": "Gustavo Poyet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Goal-scoring Uruguayan midfielder with a knack for arriving late in the box"
+      }
+    },
+    {
+      "name": "Eddie Newton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Diligent holding midfielder providing balance"
+      }
+    },
+    {
+      "name": "Gianfranco Zola",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Beloved Italian magician whose substitute strike won the European final"
+      }
+    },
+    {
+      "name": "Gianluca Vialli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Player-manager who guided Chelsea to the trophy from the dugout and the pitch"
+      }
+    },
+    {
+      "name": "Tore Andre Flo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Towering Norwegian striker whose goals lit up the European run"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Rugged Welsh forward and a serial cup specialist"
+      }
+    },
+    {
+      "name": "Brian Laudrup",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Silky Danish winger who brought flair during a short spell"
+      }
+    },
+    {
+      "name": "Bernard Lambourde",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French defender adding squad versatility"
+      }
+    },
+    {
+      "name": "Andy Myers",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local defender covering the left side"
+      }
+    },
+    {
+      "name": "Jody Morris",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tenacious young midfielder pushing for minutes"
+      }
+    },
+    {
+      "name": "Mark Nicholls",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young forward offering depth in attack"
+      }
+    }
+  ]
+}

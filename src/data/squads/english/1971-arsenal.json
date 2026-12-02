@@ -1,0 +1,364 @@
+{
+  "id": "1971-arsenal",
+  "year": 1971,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Dobradinha Liga e FA Cup 1971",
+    "en": "League & FA Cup Double 1971",
+    "es": "Doblete Liga y FA Cup 1971"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de Bertie Mee garantiu o título da First Division em White Hart Lane e venceu o Liverpool na final da FA Cup para se tornar apenas o segundo time do século 20 a conquistar a dobradinha.",
+    "en": "Bertie Mee's Arsenal clinched the First Division title at White Hart Lane and beat Liverpool in the FA Cup final to become only the second 20th-century side to win the Double.",
+    "es": "El Arsenal de Bertie Mee aseguró el título de la First Division en White Hart Lane y venció al Liverpool en la final de la FA Cup para convertirse en solo el segundo equipo del siglo 20 en conquistar el doblete."
+  },
+  "players": [
+    {
+      "name": "Bob Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Scotland goalkeeper and dependable last line of the Double-winning side"
+      }
+    },
+    {
+      "name": "Geoff Barnett",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "deputy goalkeeper who covered for Bob Wilson during the campaign"
+      }
+    },
+    {
+      "name": "Pat Rice",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland right-back and future Arsenal captain and coach"
+      }
+    },
+    {
+      "name": "Peter Storey",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tough-tackling England international, the enforcer of the 1971 side"
+      }
+    },
+    {
+      "name": "Frank McLintock",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "inspirational captain voted FWA Footballer of the Year in 1971"
+      }
+    },
+    {
+      "name": "Peter Simpson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "calm and reliable centre-half nicknamed 'Stan' at the heart of the defence"
+      }
+    },
+    {
+      "name": "John Roberts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh centre-back who deputised in defence during the Double season"
+      }
+    },
+    {
+      "name": "Bob McNab",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking England left-back and a fixture of the Double defence"
+      }
+    },
+    {
+      "name": "Sammy Nelson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Northern Ireland left-back providing cover for Bob McNab"
+      }
+    },
+    {
+      "name": "Eddie Kelly",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "scored in the FA Cup final, the first substitute to net in the final"
+      }
+    },
+    {
+      "name": "George Graham",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant Scottish midfielder 'Stroller' who later managed Arsenal to titles"
+      }
+    },
+    {
+      "name": "Jon Sammels",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder and Fairs Cup hero used through the 1971 season"
+      }
+    },
+    {
+      "name": "Charlie George",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "scored the iconic winner in the 1971 FA Cup final and lay flat in celebration"
+      }
+    },
+    {
+      "name": "George Armstrong",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless two-footed winger, ever-present provider of the Double crosses"
+      }
+    },
+    {
+      "name": "John Radford",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful England centre-forward and the spearhead of the Double attack"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "young striker who top-scored and headed the title-clinching goal at Tottenham"
+      }
+    },
+    {
+      "name": "Peter Marinello",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful winger billed as 'the new George Best' in his Highbury days"
+      }
+    },
+    {
+      "name": "Charlie Clarke",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fringe attacking midfielder in the Double-winning squad"
+      }
+    },
+    {
+      "name": "Ray Hankin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve forward on the books during the historic season"
+      }
+    },
+    {
+      "name": "Sammy Wilson",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad defender providing cover in the title-winning year"
+      }
+    },
+    {
+      "name": "Steve Hornsby",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young left-sided reserve of the Double squad"
+      }
+    },
+    {
+      "name": "Tom Walley",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh midfielder offering depth in central areas"
+      }
+    }
+  ]
+}

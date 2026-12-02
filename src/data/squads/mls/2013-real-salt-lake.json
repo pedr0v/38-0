@@ -1,0 +1,296 @@
+{
+  "id": "2013-real-salt-lake",
+  "year": 2013,
+  "club": "Real Salt Lake",
+  "shortName": "RSL",
+  "title": {
+    "pt": "Vice da MLS 2013",
+    "en": "MLS 2013 runners-up",
+    "es": "Subcampeón de la MLS 2013"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#b30838",
+    "secondary": "#013a81"
+  },
+  "curiosity": {
+    "pt": "O Real Salt Lake de Jason Kreis foi 2º na Conferência Oeste e chegou à sua segunda final da MLS Cup ao eliminar o Los Angeles Galaxy na prorrogação e o Portland Timbers. Em Kansas City, no jogo mais frio da história da liga, Álvaro Saborío abriu o placar, o Sporting empatou em 1 a 1 e venceu por 7 a 6 a disputa de pênaltis mais longa das finais da MLS, com dez rodadas. O clube também perdeu a final da U.S. Open Cup.",
+    "en": "Jason Kreis's Real Salt Lake finished second in the Western Conference and reached their second MLS Cup final by eliminating the Los Angeles Galaxy in extra time and the Portland Timbers. In Kansas City, in the coldest match in league history, Álvaro Saborío scored first, Sporting drew level at 1-1 and won 7-6 in the longest shootout in MLS Cup history, ten rounds. The club also lost the U.S. Open Cup final.",
+    "es": "El Real Salt Lake de Jason Kreis fue segundo en la Conferencia Oeste y llegó a su segunda final de la MLS Cup tras eliminar al Los Angeles Galaxy en la prórroga y al Portland Timbers. En Kansas City, en el partido más frío de la historia de la liga, Álvaro Saborío abrió el marcador, Sporting empató 1 a 1 y ganó 7 a 6 la tanda de penales más larga de las finales de la MLS, de diez rondas. El club también perdió la final de la U.S. Open Cup."
+  },
+  "players": [
+    {
+      "name": "Tony Beltran",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kwame Watson-Siriboe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aaron Maund",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kyle Beckerman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nat Borchers",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lovel Palmer",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Joao Plata",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Robbie Findley",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Morales",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cole Grossman",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Olmes García",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yordany Álvarez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Álvaro Saborío",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Salcedo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Wingert",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nick Rimando",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ned Grabavoy",
+      "pos": [
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Gil",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Khari Stephenson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jeff Attinella",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sebastián Velásquez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "John Stertzer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chris Schuler",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Abdoulie Mansally",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Brandon McDonald",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josh Saunders",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Devon Sandoval",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

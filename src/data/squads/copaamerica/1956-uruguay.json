@@ -1,0 +1,264 @@
+{
+  "id": "copaamerica-1956-uruguay",
+  "year": 1956,
+  "club": "Uruguay",
+  "shortName": "URU",
+  "title": {
+    "pt": "Campeão da Copa América de 1956",
+    "en": "1956 Copa América champions",
+    "es": "Campeón de la Copa América de 1956"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 1956.",
+    "en": "This team won the 1956 Copa América.",
+    "es": "Esta selección ganó la Copa América de 1956."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#5BC0EB",
+    "secondary": "#000000"
+  },
+  "players": [
+    {
+      "name": "Javier Ambrois",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfonso Auscarriaga",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Borges",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ladislao Brazionis",
+      "no": null,
+      "club": "Rampla Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Carranza",
+      "no": null,
+      "club": "Cerro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Correa",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Chávez",
+      "no": null,
+      "club": "Liverpool",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Héctor Demarco",
+      "no": null,
+      "club": "Defensor Sporting",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guillermo Escalada",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roque Fernández",
+      "no": null,
+      "club": "Rampla Juniors",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Roberto Leopardi",
+      "no": null,
+      "club": "Nacional",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julio Maceiras",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Washington Manghini",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "William Martínez",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Daniel Melgarejo",
+      "no": null,
+      "club": "Danubio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Óscar Miguez",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Alberto Miramontes",
+      "no": null,
+      "club": "Defensor Sporting",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Pírez",
+      "no": null,
+      "club": "Racing de Montevideo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Víctor Rodríguez Andrade",
+      "no": null,
+      "club": "Peñarol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Walter Roque",
+      "no": null,
+      "club": "Rampla Juniors",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

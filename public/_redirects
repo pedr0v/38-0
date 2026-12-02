@@ -1,0 +1,20 @@
+# Cloudflare Pages already serves a clean URL (/foo) from its static file (/foo.html) automatically,
+# and 308-redirects /foo.html → /foo to keep one canonical URL. So every SEO landing page works at
+# its pretty path with NO explicit rule (verified: /sobre → 200).
+#
+# Do NOT add "/foo  /foo.html  200" rewrites here: that rewrite fights Cloudflare's own /foo.html→/foo
+# canonical redirect and creates an INFINITE 308 loop (the bug that broke /jogo-de-draft-de-futebol
+# and every other landing clean URL). The only rule we need is the SPA fallback below.
+
+# SPA fallback: any path with no matching static file serves the app shell (200, not a redirect).
+# Static files (landing pages, assets, og.png, sitemap.xml, /sobre, /about, …) are matched first, so
+# gameplay deep links like /?play=… and the challenge links /?desafio=… keep working.
+# WARNING: this 404 rule alone does NOT protect /assets/* — Pages rewrites only honor 200/3xx
+# status codes, so a missing hashed asset still fell through to the SPA fallback below (200
+# text/html) and got edge-cached for a year under the immutable /assets/* header rule (incident
+# 2026-06-29, repeated 2026-07-09 after the function guard was removed). The real protection is
+# functions/assets/[[path]].ts + functions/fonts/[[path]].ts, routed via public/_routes.json.
+# This line stays only as documentation / defense in depth.
+/assets/*  /asset-not-found.txt  404
+
+/*  /index.html  200

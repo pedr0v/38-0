@@ -1,0 +1,365 @@
+{
+  "id": "1961-tottenham",
+  "year": 1961,
+  "club": "Tottenham Hotspur",
+  "shortName": "TOT",
+  "title": {
+    "pt": "Dobradinha de Liga e FA Cup 1961",
+    "en": "League and FA Cup Double 1961",
+    "es": "Doblete de Liga y FA Cup 1961"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#132257"
+  },
+  "curiosity": {
+    "pt": "O Spurs de Bill Nicholson tornou-se o primeiro clube inglês do século 20 a vencer a Dobradinha de Liga e FA Cup na mesma temporada.",
+    "en": "Bill Nicholson's Spurs became the first English club of the 20th century to win the League and FA Cup Double in the same season.",
+    "es": "El Spurs de Bill Nicholson se convirtió en el primer club inglés del siglo XX en ganar el Doblete de Liga y FA Cup en la misma temporada."
+  },
+  "players": [
+    {
+      "name": "Bill Brown",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "agile Scotland goalkeeper and ever-present in the Double-winning side"
+      }
+    },
+    {
+      "name": "John Hollowbread",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper and back-up to Bill Brown"
+      }
+    },
+    {
+      "name": "Peter Baker",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady, reliable right-back and ever-present in the Double season"
+      }
+    },
+    {
+      "name": "Ron Henry",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "consistent left-back who played every league game of the Double campaign"
+      }
+    },
+    {
+      "name": "Maurice Norman",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dominant England centre-half and aerial powerhouse at the back"
+      }
+    },
+    {
+      "name": "Dave Mackay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "ferocious, inspirational Scotland wing-half regarded as the driving heart of the Double team"
+      }
+    },
+    {
+      "name": "Danny Blanchflower",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "visionary captain and twice Footballer of the Year, the on-field general of the Double"
+      }
+    },
+    {
+      "name": "John White",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the 'Ghost of White Hart Lane', a Scotland schemer whose movement unlocked defences, tragically killed by lightning in 1964"
+      }
+    },
+    {
+      "name": "Cliff Jones",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fearless, fast Welsh winger and one of the most exciting wide men of his generation"
+      }
+    },
+    {
+      "name": "Bobby Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "powerful England centre-forward and the team's top scorer in the Double season"
+      }
+    },
+    {
+      "name": "Les Allen",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "prolific inside-forward and strike partner whose goals fuelled the Double"
+      }
+    },
+    {
+      "name": "Terry Dyson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless left winger who scored in the FA Cup final to complete the Double"
+      }
+    },
+    {
+      "name": "Tony Marchi",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defensive deputy who covered both half-back and centre-half"
+      }
+    },
+    {
+      "name": "Frank Saul",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward who deputised up front during the season"
+      }
+    },
+    {
+      "name": "Terry Medwin",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful Welsh winger and useful attacking option across the front line"
+      }
+    },
+    {
+      "name": "John Smith",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward squad player of the Double-winning team"
+      }
+    },
+    {
+      "name": "Mel Hopkins",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh international full-back kept out of the side by injury but a fine deputy"
+      }
+    },
+    {
+      "name": "Ken Barton",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Eddie Clayton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "utility forward who filled in across the attack"
+      }
+    },
+    {
+      "name": "Frank Sharp",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young striker on the fringe of the squad"
+      }
+    },
+    {
+      "name": "Ron Piper",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve winger in the Double-winning squad"
+      }
+    },
+    {
+      "name": "John Hills",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at the back"
+      }
+    }
+  ]
+}

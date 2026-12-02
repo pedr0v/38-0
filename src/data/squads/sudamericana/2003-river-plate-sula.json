@@ -1,0 +1,225 @@
+{
+  "id": "2003-river-plate-sula",
+  "year": 2003,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Vice da Sul-Americana 2003",
+    "en": "Sudamericana 2003 runners-up",
+    "es": "Subcampeón de la Sudamericana 2003"
+  },
+  "titleType": "libertadores",
+  "league": "sudamericana",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "Com Manuel Pellegrini no banco e Salas, Gallardo e um Mascherano de 19 anos em campo, o River Plate goleou o Independiente por 8 a 1 no agregado e passou pelo São Paulo nos pênaltis na semifinal. Na final da Copa Sul-Americana, empatou em 3 a 3 com o Cienciano no Monumental, com dois gols de Maxi López e um de Salas, e perdeu por 1 a 0 em Arequipa para um rival que teve dois jogadores expulsos.",
+    "en": "With Manuel Pellegrini in the dugout and Salas, Gallardo and a 19-year-old Mascherano on the pitch, River Plate thrashed Independiente 8-1 on aggregate and edged São Paulo on penalties in the semi-final. In the Copa Sudamericana final they drew 3-3 with Cienciano at the Monumental, Maxi López scoring twice and Salas once, then lost 1-0 in Arequipa to a side that had two men sent off.",
+    "es": "Con Manuel Pellegrini en el banco y Salas, Gallardo y un Mascherano de 19 años en la cancha, River Plate goleó a Independiente por 8 a 1 en el global y superó a São Paulo por penales en la semifinal. En la final de la Copa Sudamericana empató 3 a 3 con Cienciano en el Monumental, con dos goles de Maxi López y uno de Salas, y perdió 1 a 0 en Arequipa ante un rival que sufrió dos expulsiones."
+  },
+  "players": [
+    {
+      "name": "Franco Costanzo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Horacio Ameli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Eduardo Tuzzio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Ricardo Rojas",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Javier Mascherano",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Oscar Ahumada",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Lucho González",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Eduardo Coudet",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marcelo Gallardo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Daniel Montenegro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Daniel Ludueña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marcelo Salas",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Maxi López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Alejandro Domínguez",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

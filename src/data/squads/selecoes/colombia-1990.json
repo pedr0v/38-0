@@ -1,0 +1,182 @@
+{
+  "id": "colombia-1990",
+  "year": 1990,
+  "club": "Colombia",
+  "shortName": "COL",
+  "title": {
+    "pt": "Oitavas de final 1990",
+    "en": "Round of 16 1990",
+    "es": "Octavos de final 1990"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FCD116",
+    "secondary": "#003893"
+  },
+  "curiosity": {
+    "pt": "De volta à Copa do Mundo após 28 anos, a Colômbia encantou a Itália com a visão de jogo de Carlos Valderrama e o goleiro andarilho René Higuita, chegando às oitavas de final antes de a famosa ousadia de Higuita fora de sua área permitir que Roger Milla selasse uma vitória de 2 a 1 para os Camarões na prorrogação.",
+    "en": "Returning to the World Cup after 28 years, Colombia charmed Italy with Carlos Valderrama's vision and René Higuita's wandering goalkeeping, reaching the round of 16 before Higuita's famous gamble outside his box let Roger Milla seal a 2-1 win for Cameroon in extra time.",
+    "es": "De regreso a la Copa del Mundo tras 28 años, Colombia encantó a Italia con la visión de juego de Carlos Valderrama y el portero andariego René Higuita, llegando a los octavos de final antes de que la famosa osadía de Higuita fuera de su área permitiera a Roger Milla sellar una victoria de 2-1 para Camerún en la prórroga."
+  },
+  "players": [
+    {
+      "name": "René Higuita",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "'El Loco', the sweeper-keeper whose adventurous dribbling defined the campaign, until his error gifted Cameroon the decisive goal."
+      }
+    },
+    {
+      "name": "Andrés Escobar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant centre-back and leader of the back line in Colombia's return to the knockout stages."
+      }
+    },
+    {
+      "name": "Luis Carlos Perea",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Tough central defender who partnered Escobar through the Italian campaign."
+      }
+    },
+    {
+      "name": "Andrés Herrera",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Right-back who provided width and cover on the flank in Italy."
+      }
+    },
+    {
+      "name": "Gildardo Gómez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Left-sided defender in the side that reached the last 16."
+      }
+    },
+    {
+      "name": "Carlos Valderrama",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "'El Pibe', the iconic playmaker and captain whose late equaliser against West Germany sent Colombia through."
+      }
+    },
+    {
+      "name": "Leonel Álvarez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative defensive midfielder who shielded the defence and gave Valderrama freedom."
+      }
+    },
+    {
+      "name": "Bernardo Redín",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Creative midfielder who scored in the 2-0 win over the UAE that revived Colombia's hopes."
+      }
+    },
+    {
+      "name": "Gabriel Gómez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Box-to-box midfielder providing balance in the engine room."
+      }
+    },
+    {
+      "name": "Carlos Estrada",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Wide midfielder who added energy on the right of midfield in Italy."
+      }
+    },
+    {
+      "name": "Freddy Rincón",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the unforgettable last-minute equaliser against West Germany that booked a place in the round of 16."
+      }
+    },
+    {
+      "name": "Arnoldo Iguarán",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Veteran striker and prolific scorer who led the Colombian attack at Italia '90."
+      }
+    },
+    {
+      "name": "Rubén Darío Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Forward who scored the opener in the win over the United Arab Emirates."
+      }
+    },
+    {
+      "name": "Luis Fernando Herrera",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile defender providing depth in the back line during the campaign."
+      }
+    }
+  ]
+}

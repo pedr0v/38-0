@@ -1,0 +1,392 @@
+{
+  "id": "1972-palmeiras",
+  "year": 1972,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Brasileirão 1972",
+    "en": "Brasileirão 1972",
+    "es": "Brasileirão 1972"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Segunda Academia de Osvaldo Brandão garantiu o título no 0 a 0 com o Botafogo no Morumbi, com uma defesa quase impenetrável e o maestro Ademir da Guia ditando o ritmo.",
+    "en": "Osvaldo Brandão's Second Academy secured the title in the 0-0 draw with Botafogo at the Morumbi, with an almost impenetrable defense and the playmaker Ademir da Guia dictating the pace.",
+    "es": "La Segunda Academia de Osvaldo Brandão aseguró el título en el 0 a 0 con el Botafogo en el Morumbi, con una defensa casi impenetrable y el maestro Ademir da Guia dictando el ritmo."
+  },
+  "players": [
+    {
+      "name": "Leão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goleiro da Seleção, símbolo de regularidade da Academia"
+      }
+    },
+    {
+      "name": "Raul Barreto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato de Leão no elenco campeão"
+      }
+    },
+    {
+      "name": "Eurico",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da Segunda Academia"
+      }
+    },
+    {
+      "name": "Celso",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva que cobria os dois lados do campo"
+      }
+    },
+    {
+      "name": "Luís Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro elegante e técnico, um dos maiores defensores brasileiros da década"
+      }
+    },
+    {
+      "name": "Alfredo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Alfredo Mostarda, parceiro sólido de Luís Pereira na zaga campeã"
+      }
+    },
+    {
+      "name": "Polaco",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco campeão de 1972"
+      }
+    },
+    {
+      "name": "Zeca",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo da defesa que sofreu pouquíssimos gols no ano"
+      }
+    },
+    {
+      "name": "Dudu",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e maior símbolo de liderança da história alviverde"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante que entrou na decisão contra o Botafogo"
+      }
+    },
+    {
+      "name": "Madurga",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia argentino que foi titular na partida do título"
+      }
+    },
+    {
+      "name": "Ademir da Guia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "o Divino, maestro da Academia e maior ídolo da história do Palmeiras"
+      }
+    },
+    {
+      "name": "Leivinha",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "atacante refinado de cabeceio célebre, craque da Seleção nos anos 70"
+      }
+    },
+    {
+      "name": "Edu Bala",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veloz que dava amplitude ao ataque da Academia"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Ronaldo Drummond, reserva de luxo do ataque campeão"
+      }
+    },
+    {
+      "name": "César Maluco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "centroavante de área, referência de gols da Segunda Academia"
+      }
+    },
+    {
+      "name": "Nei",
+      "pos": [
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda titular na campanha e na decisão de 1972"
+      }
+    },
+    {
+      "name": "Neuri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco campeão de 1972"
+      }
+    },
+    {
+      "name": "João Carlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva da Segunda Academia"
+      }
+    },
+    {
+      "name": "Julião",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem defensor do grupo campeão brasileiro"
+      }
+    },
+    {
+      "name": "Minuca",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva que dava descanso a Dudu e Zé Carlos"
+      }
+    },
+    {
+      "name": "Manfrini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia do elenco da Segunda Academia"
+      }
+    },
+    {
+      "name": "Pio",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do elenco campeão de 1972"
+      }
+    },
+    {
+      "name": "Fedato",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do grupo que ganharia espaço no bicampeonato de 1973"
+      }
+    }
+  ]
+}

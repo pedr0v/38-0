@@ -1,0 +1,362 @@
+{
+  "id": "1960-burnley",
+  "year": 1960,
+  "club": "Burnley",
+  "shortName": "BUR",
+  "title": {
+    "pt": "First Division 1960",
+    "en": "First Division 1960",
+    "es": "First Division 1960"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#6C1D45",
+    "secondary": "#99D6EA"
+  },
+  "curiosity": {
+    "pt": "O Burnley, uma pequena cidade têxtil de Lancashire, conquistou o título da Liga ao liderar a tabela pela primeira e única vez justamente no último dia da temporada.",
+    "en": "Burnley, a small Lancashire mill town, won the League title by topping the table for the first and only time on the very last day of the season.",
+    "es": "El Burnley, una pequeña ciudad textil de Lancashire, conquistó el título de la Liga al liderar la tabla por primera y única vez justamente en el último día de la temporada."
+  },
+  "players": [
+    {
+      "name": "Adam Blacklaw",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Scotland goalkeeper and ever-present in the title-winning side"
+      }
+    },
+    {
+      "name": "Jim Furnell",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper who later played for Arsenal and Liverpool"
+      }
+    },
+    {
+      "name": "John Angus",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "classy, cultured right-back and one-club man widely admired across the country"
+      }
+    },
+    {
+      "name": "Alex Elder",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "stylish Northern Ireland left-back who formed a fine full-back pairing with Angus"
+      }
+    },
+    {
+      "name": "Tommy Cummings",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving centre-half and steady leader of the defence"
+      }
+    },
+    {
+      "name": "Brian Miller",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-tackling England wing-half and one-club Burnley stalwart"
+      }
+    },
+    {
+      "name": "Jimmy Adamson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "thoughtful captain and Footballer of the Year, the on-field brain of the champions"
+      }
+    },
+    {
+      "name": "Jimmy McIlroy",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Northern Ireland's playmaking genius and the greatest footballer in Burnley's history"
+      }
+    },
+    {
+      "name": "John Connelly",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "flying England right winger who later won the World Cup squad medal in 1966"
+      }
+    },
+    {
+      "name": "Brian Pilkington",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "speedy, direct England left winger of the championship team"
+      }
+    },
+    {
+      "name": "Ray Pointer",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "tireless blond-haired centre-forward and top scorer of the title-winning side"
+      }
+    },
+    {
+      "name": "Jimmy Robson",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "clever inside-forward whose goals were vital to the championship run"
+      }
+    },
+    {
+      "name": "Trevor Meredith",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger who scored the decisive goal on the final day at Manchester City"
+      }
+    },
+    {
+      "name": "Gordon Harris",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile left-sided forward who deputised across the attack"
+      }
+    },
+    {
+      "name": "Tommy Cummings Jr",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender providing cover at the heart of the back line"
+      }
+    },
+    {
+      "name": "Bobby Seith",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish wing-half who featured for much of the championship campaign"
+      }
+    },
+    {
+      "name": "Walter Joyce",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve half-back providing cover in the title squad"
+      }
+    },
+    {
+      "name": "Ian Lawson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-forward on the fringe of the first team"
+      }
+    },
+    {
+      "name": "David Walker",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back option in the championship squad"
+      }
+    },
+    {
+      "name": "Billy Marshall",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young inside-forward on the fringe of the squad"
+      }
+    },
+    {
+      "name": "John Talbut",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-half coming through who later won England Under-23 honours"
+      }
+    },
+    {
+      "name": "Albert Cheesebrough",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger in the wider championship squad at Turf Moor"
+      }
+    }
+  ]
+}

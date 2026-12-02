@@ -1,0 +1,1599 @@
+/* Home 1A (Direção 1A): the front page of the paper. Hard 3px ink rules, offset shadows and paper
+   cards. Every color comes from the theme tokens; the local custom properties below only name
+   the roles (the offset shadow, the dark green "pitch" surface, text on yellow) per edition. */
+.home-1a {
+  --h1a-shadow: var(--ink);
+  --h1a-rule: rgba(var(--ink-rgb), 0.22);
+  --h1a-pitch: var(--green-dark);
+  --h1a-on-pitch: var(--paper);
+  --h1a-on-yellow: var(--ink);
+}
+
+:root[data-theme='dark'] .home-1a {
+  --h1a-shadow: rgba(var(--ink-rgb), 0.4);
+  --h1a-pitch: color-mix(in srgb, var(--green) 42%, var(--paper-dark));
+  --h1a-on-pitch: var(--ink);
+  --h1a-on-yellow: #1a160e;
+}
+
+.h1a-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.h1a-anchor { scroll-margin-top: 16px; }
+.h1a-anchor:focus { outline: none; }
+
+.home-1a button:focus-visible,
+.home-1a a:focus-visible,
+.home-1a input:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* The old sticky action bar is gone, so the Home keeps no reserve for it below the footer.
+   `body` keeps this above the app-level rules, the native one included. */
+body .app:has(.home-1a) { padding-bottom: max(20px, var(--safe-bottom)); }
+
+/* ───────── edition line ───────── */
+.h1a-edition {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ───────── ad slots ───────── */
+.h1a-ad {
+  display: flex;
+  justify-content: center;
+}
+
+/* The band follows the "Jogar" block; the billboard (phone: rectangle) sits between the solo grid
+   and the member line, inside the lower column, whose gap spaces it. */
+/* A slot with nothing to show takes no room: the house ad of an empty unit gives way to the member
+   line of the Home, the one member call of this screen. */
+.h1a-ad:empty,
+.h1a-rail:has(> .h1a-ad:empty) { display: none; }
+
+.h1a-ad.is-band { padding-bottom: 32px; }
+.h1a-ad.is-leaderboard { padding-bottom: 36px; }
+.h1a-ad.is-rectangleLower { padding-bottom: 16px; }
+
+.home-1a .ad-home-band { max-width: 970px; }
+.home-1a .ad-home-billboard { max-width: 970px; min-height: 290px; }
+.home-1a .ad-home-billboard > .adsbygoogle { min-height: 250px; }
+.home-1a .ad-home-leaderboard { min-height: 128px; }
+.home-1a .ad-home-rail { min-height: 640px; }
+.home-1a .ad-home-rectangle { min-height: 288px; }
+.home-1a .h1a-ad .ad-home-side { margin: 0 auto; min-height: 288px; }
+
+/* ───────── "Jogar": Daily + last solo setup + Multiplayer ───────── */
+.h1a-play { padding: 22px 0 32px; }
+
+.h1a-play-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.h1a-play-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Desktop: the Daily on the left, the solo ticket and the Multiplayer stacked on the right. */
+.h1a-play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 22px 28px;
+  align-items: start;
+}
+
+.h1a-play-grid > .home-daily-card { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; }
+.h1a-play-grid > .h1a-ficha { grid-column: 2; grid-row: 1; }
+.h1a-play-grid > .h1a-multi { grid-column: 2; grid-row: 2; align-self: stretch; }
+
+.home-1a .home-daily-card {
+  display: flex;
+  order: 0;
+  min-width: 0;
+  flex-direction: column;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 6px 6px 0 var(--h1a-shadow);
+}
+
+.home-1a .h1a-daily-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 6px;
+}
+
+.home-1a .home-daily-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 0;
+  border: 0;
+}
+
+.h1a-daily-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.home-1a .daily-badge {
+  background: none;
+  padding: 0;
+  color: var(--red);
+  font-family: 'Courier Prime', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-1a .home-daily-tabs {
+  display: inline-flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: transparent;
+}
+
+.home-1a .home-daily-tabs button {
+  min-height: 30px;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  color: var(--ink);
+  font: 700 11px 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-1a .home-daily-tabs button + button { border-left: 1px solid var(--h1a-rule); }
+
+.home-1a .home-daily-tabs button.is-active {
+  background: var(--ink);
+  color: var(--paper-card);
+}
+
+.home-1a .daily-timer {
+  color: var(--ink-soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.home-1a .daily-timer b { color: var(--ink); }
+
+.home-1a .home-daily-card .daily-comp {
+  margin: 0;
+  font-size: clamp(38px, 4.2vw, 54px);
+  line-height: 1.13;
+}
+
+.home-1a .home-daily-card .daily-comp.is-duel {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+/* The names of an unscheduled duel land after mount. Until then two bars and the × hold the title.
+   Together they are as wide as the median duel title (11.69em in Anton; the " × " takes 0.81em),
+   so they wrap into two lines exactly at the widths where most duel titles do. */
+.home-1a .home-daily-card .daily-duel-pending {
+  color: rgba(var(--ink-rgb), 0.34);
+}
+
+.home-1a .home-daily-card .daily-duel-pending i {
+  display: inline-block;
+  width: 5.44em;
+  height: 0.5em;
+  background: rgba(var(--ink-rgb), 0.14);
+  vertical-align: 0.12em;
+}
+
+/* The squad pool failed to load on a day the build's table of names does not cover: the competition
+   stands in for the names. The bars stay in the same cell, unseen, so the title keeps the lines it
+   had while it waited and the card does not shrink back. */
+.home-1a .home-daily-card .daily-comp.is-unnamed {
+  display: grid;
+}
+
+.home-1a .home-daily-card .daily-comp.is-unnamed > * {
+  grid-area: 1 / 1;
+}
+
+.home-1a .home-daily-card .daily-comp.is-unnamed .daily-duel-pending {
+  visibility: hidden;
+}
+
+.h1a-daily-shared {
+  margin-top: -6px;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+/* The way into the archive of past Dailies: a link in that same line, never on a line of its own. */
+.h1a-daily-archive { font-weight: 700; white-space: nowrap; }
+
+.home-1a .home-daily-card .daily-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.home-1a .home-daily-card .daily-meta.home-daily-duel-result {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--h1a-rule);
+}
+
+.home-1a .home-daily-duel-explainer {
+  margin: -6px 0 0;
+  font-size: 14px;
+}
+
+/* The Top 3 opens in the accordion below the play button. */
+.home-1a .home-daily-card .daily-leaderboard {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+.home-1a .home-daily-card .daily-leaderboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 8px 0 4px;
+}
+
+.home-1a .home-daily-card .daily-leaderboard-head h2 {
+  margin: 0;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* The same head in the Jogar tab of the app shell (a phone, or beside the rail), outside the card.
+   The title keeps one line in every page: "N jogaram", "como funciona?" and "ver ranking completo"
+   wrap to the next row instead of squeezing it word by word (es "TOP / 3 / DE / HOY"). */
+.home-1a .h1a-daily-board .daily-leaderboard-head {
+  flex-wrap: wrap;
+}
+
+.home-1a .h1a-daily-board .daily-leaderboard-head h2 {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.h1a-daily-played {
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-1a .daily-ranking-expand {
+  width: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 4px 0;
+  color: var(--green);
+  font: 700 12px 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-1a .daily-ranking-expand:hover { color: var(--green-dark); text-decoration: underline; }
+
+/* Two columns (from 901px): "ver ranking completo" takes a row of its own in the head. Beside the
+   title, in a card this narrow, it wrapped or not with the room left by "N jogaram", and the card
+   changed height when the duel tally arrived. */
+.home-1a .h1a-daily-expand-row {
+  display: flex;
+  flex: 0 0 100%;
+}
+
+/* One column: the card is wide enough for the whole head, or (on a phone) the button already wraps
+   by itself. The button is laid out in the head, as if the row were not there. */
+@media (max-width: 900px) {
+  .home-1a .h1a-daily-expand-row { display: contents; }
+}
+
+/* Loading: the button takes its room and is not shown yet. */
+.home-1a .daily-ranking-expand.is-pending { visibility: hidden; }
+
+.home-1a .home-daily-card .daily-ranking-top-list {
+  gap: 0;
+}
+
+.home-1a .home-daily-card .daily-ranking-top-list .daily-ranking-top-row {
+  font-size: 16px;
+}
+
+/* A member row keeps its rainbow frame (and the padding that aligns it); the others get a rule. */
+.home-1a .home-daily-card .daily-ranking-top-list .daily-ranking-top-row:not(.is-member) {
+  padding: 7px 0;
+  border-top: 1px solid var(--h1a-rule);
+  border-bottom: 0;
+}
+
+/* In the Top 3 a member row takes exactly the room of a plain one (1px rule + 7px above and below
+   the text = 1px gap + 2px frame + 5px above, 5px + 2px frame below), so the three empty rows drawn
+   while the leaderboard loads have the height of the rows that replace them. */
+.home-1a .home-daily-card .daily-ranking-top-list:not(.daily-club-top-list) .daily-ranking-top-row.is-member {
+  margin-block: 1px 0;
+  padding-block: 5px;
+}
+
+.home-1a .home-daily-card .daily-ranking-top-list:not(.daily-club-top-list) .daily-ranking-pos {
+  color: var(--ink-soft);
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+}
+
+.home-1a .home-daily-card .daily-ranking-top-list:not(.daily-club-top-list) li:nth-child(1) .daily-ranking-pos {
+  color: color-mix(in srgb, var(--yellow) 72%, var(--ink));
+}
+
+.home-1a .home-daily-card .daily-ranking-top-list:not(.daily-club-top-list) li:nth-child(3) .daily-ranking-pos {
+  color: color-mix(in srgb, var(--red) 55%, var(--yellow));
+}
+
+.home-1a .home-daily-card .daily-ranking-top-list .daily-ranking-score {
+  font-size: 13px;
+}
+
+.home-1a .home-daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding-top: 4px;
+}
+
+.home-1a .h1a-daily-play,
+.home-1a .h1a-daily-unlock {
+  padding: 14px 30px;
+  box-shadow: 4px 4px 0 var(--h1a-shadow);
+  font-size: 24px;
+}
+
+.home-1a .h1a-daily-unlock { color: var(--h1a-on-yellow); }
+
+.home-1a .h1a-daily-play:hover,
+.home-1a .h1a-daily-unlock:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--h1a-shadow);
+}
+
+.h1a-daily-attempts {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.home-1a .home-daily-actions .daily-done { font-size: 16px; }
+
+/* A free player who used the attempt: the dark block with the second-attempt offer. */
+.h1a-daily-retry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.h1a-daily-retry-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-1a .h1a-daily-retry .daily-done {
+  color: color-mix(in srgb, var(--paper) 72%, var(--ink));
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.h1a-daily-retry-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 21px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.h1a-daily-retry-sub {
+  color: color-mix(in srgb, var(--paper) 82%, var(--ink));
+  font-size: 15px;
+}
+
+.h1a-daily-retry-cta {
+  flex: 0 0 auto;
+  min-height: 44px;
+  border: 3px solid var(--paper);
+  background: var(--yellow);
+  padding: 8px 14px;
+  color: var(--h1a-on-yellow);
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-1a .home-daily-card .daily-explain { margin: -4px 0 0; }
+
+/* The Daily accordion: top 3, full ranking, scoring rules and the duel details. Late-loading
+   extras land in here, so they never stretch the card while it is closed. */
+.h1a-daily-more { border-top: 2px solid var(--ink); }
+
+.h1a-daily-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-top: 4px;
+  color: var(--green);
+  cursor: pointer;
+  font: 700 12px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.h1a-daily-more > summary::-webkit-details-marker { display: none; }
+.h1a-daily-more > summary::after { content: '+'; font: 400 22px/1 'Anton', sans-serif; }
+.h1a-daily-more[open] > summary::after { content: '−'; }
+.h1a-daily-more > summary:hover { color: var(--green-dark); }
+
+.h1a-daily-more-content {
+  display: grid;
+  gap: 16px;
+  padding: 4px 0 4px;
+}
+
+.h1a-daily-details > summary {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  border-top: 1px solid var(--h1a-rule);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font: 700 12px/1.3 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.h1a-daily-details-content { display: grid; gap: 16px; padding-top: 6px; }
+.h1a-daily-details-content:empty,
+.h1a-daily-full-ranking:empty { display: none; }
+.h1a-daily-details-content > *,
+.h1a-daily-full-ranking > * { margin: 0; }
+.h1a-daily-full-ranking { padding-top: 12px; border-top: 1px solid var(--h1a-rule); }
+
+.home-1a .home-daily-card .daily-duel-board,
+.home-1a .home-daily-card .daily-club-top,
+.home-1a .home-daily-card .daily-ranking-expander {
+  margin: 0;
+}
+
+/* The other Daily slot: a strip at the foot of the card with its own "Jogar →". */
+.h1a-daily-other {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding: 12px 26px;
+  border-top: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.h1a-daily-other-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--ink);
+  text-align: left;
+}
+
+.h1a-daily-other-kicker {
+  color: var(--red);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.h1a-daily-other-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.h1a-daily-other-meta {
+  color: var(--ink-soft);
+  font-family: 'Archivo Narrow', system-ui, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+}
+
+.h1a-daily-other-info:hover .h1a-daily-other-title { text-decoration: underline; text-underline-offset: 3px; }
+
+.h1a-daily-other-play {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  border: 3px solid var(--ink);
+  background: transparent;
+  padding: 6px 16px;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 17px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.h1a-daily-other-play:hover { background: var(--ink); color: var(--paper); }
+
+.h1a-daily-other-play.is-member {
+  background: var(--yellow);
+  color: var(--h1a-on-yellow);
+}
+
+.h1a-daily-other-status {
+  flex: 0 0 auto;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ───────── multiplayer card ───────── */
+.h1a-multi {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 3px solid var(--ink);
+  background: var(--h1a-pitch);
+  box-shadow: 6px 6px 0 var(--h1a-shadow);
+  color: var(--h1a-on-pitch);
+}
+
+.h1a-multi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.h1a-multi-kicker {
+  color: var(--yellow);
+  font-family: 'Courier Prime', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.h1a-multi-friends {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid color-mix(in srgb, var(--h1a-on-pitch) 50%, var(--h1a-pitch));
+  background: transparent;
+  padding: 4px 10px;
+  color: var(--h1a-on-pitch);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.h1a-multi-friends:hover { border-color: var(--h1a-on-pitch); }
+
+.h1a-multi-unread {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--red);
+  padding: 0 6px;
+  color: var(--paper-card);
+  font-size: 12px;
+}
+
+.h1a-multi-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.h1a-multi-copy h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.h1a-multi-copy p {
+  color: color-mix(in srgb, var(--h1a-on-pitch) 82%, var(--h1a-pitch));
+  font-size: 16px;
+}
+
+.h1a-multi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.h1a-multi-create {
+  min-height: 54px;
+  border: 3px solid var(--ink);
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 var(--h1a-shadow);
+  padding: 12px 30px;
+  color: var(--h1a-on-yellow);
+  font-family: 'Anton', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.h1a-multi-create:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--h1a-shadow); }
+
+.h1a-multi-code {
+  display: flex;
+  min-width: 0;
+  border: 3px solid var(--h1a-on-pitch);
+}
+
+.h1a-multi-code input {
+  width: 130px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0 14px;
+  color: var(--h1a-on-pitch);
+  font-family: 'Courier Prime', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.h1a-multi-code input::placeholder {
+  color: color-mix(in srgb, var(--h1a-on-pitch) 60%, var(--h1a-pitch));
+}
+
+.h1a-multi-code button {
+  min-width: 44px;
+  border: 0;
+  background: var(--h1a-on-pitch);
+  padding: 0 16px;
+  color: var(--h1a-pitch);
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.h1a-multi-code-short { display: none; }
+
+.h1a-multi-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--h1a-on-pitch) 28%, var(--h1a-pitch));
+  list-style: none;
+}
+
+.h1a-multi-chips button {
+  min-height: 32px;
+  border: 1px solid color-mix(in srgb, var(--h1a-on-pitch) 45%, var(--h1a-pitch));
+  background: transparent;
+  padding: 4px 10px;
+  color: var(--h1a-on-pitch);
+  font-size: 15px;
+}
+
+.h1a-multi-chips button:hover { border-color: var(--h1a-on-pitch); }
+
+.h1a-multi-chips button.is-member {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+/* A room only a Patrono creates now: the PATRONO badge of the Passport in place of the ★. The
+   badge has the margin of a mark before the name, and its middle meets the middle of the name. */
+.h1a-multi-patron-mark.member-badge {
+  margin: 0 6px 0 0;
+  vertical-align: 0.14em;
+}
+
+/* ───────── lower: solo grid + member band + rail ───────── */
+.h1a-lower {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding-bottom: 40px;
+}
+
+.h1a-lower-main {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.h1a-rail {
+  position: sticky;
+  top: 20px;
+  flex: 0 0 300px;
+}
+
+.h1a-solo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.h1a-solo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.h1a-solo-head h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.h1a-solo-head p {
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-1a .h1a-continue {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-align: left;
+}
+
+.home-1a .h1a-continue b { color: var(--ink); }
+.home-1a .h1a-continue span { color: var(--green); font-weight: 700; }
+.home-1a .h1a-continue:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+.h1a-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 18px;
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 6px 6px 0 var(--h1a-shadow);
+  padding: 18px 20px;
+}
+
+.h1a-ficha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.h1a-ficha-head h3 {
+  color: var(--red);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.h1a-ficha-team {
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.h1a-ficha-team span {
+  color: var(--ink-soft);
+  font-family: 'Archivo Narrow', system-ui, sans-serif;
+  font-size: 15px;
+  text-transform: none;
+}
+
+.home-1a .h1a-ficha .home-campaign-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-1a .h1a-ficha .home-campaign-chips button {
+  min-height: 30px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 4px 9px;
+  color: var(--ink);
+  font: 700 12px 'Courier Prime', monospace;
+  line-height: 1.1;
+}
+
+.home-1a .h1a-ficha .home-campaign-chips button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.h1a-ficha-actions {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.home-1a .h1a-ficha .home-campaign-start {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  border: 3px solid var(--ink);
+  background: var(--green);
+  box-shadow: 4px 4px 0 var(--h1a-shadow);
+  padding: 8px 20px;
+  color: var(--paper-card);
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:root[data-theme='dark'] .home-1a .h1a-ficha .home-campaign-start { color: var(--ink); }
+
+.home-1a .h1a-ficha .home-campaign-start:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--h1a-shadow); }
+
+.home-1a .h1a-ficha .home-campaign-best {
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--ink-soft);
+  font: 12px 'Courier Prime', monospace;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.h1a-solo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.h1a-solo-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+  flex-direction: column;
+  gap: 4px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  padding: 14px 16px;
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.h1a-solo-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--h1a-shadow);
+}
+
+.h1a-solo-card.is-selected {
+  box-shadow: inset 6px 0 0 var(--green);
+}
+
+.h1a-solo-card.is-selected:hover {
+  box-shadow: inset 6px 0 0 var(--green), 4px 4px 0 var(--h1a-shadow);
+}
+
+.h1a-solo-card.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+/* The practice run of the Patrono: one compact row under the grid, the same for every account. */
+.h1a-free-draft {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: 6px 10px;
+  border: 2px dashed var(--ink);
+  background: none;
+  padding: 8px 16px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.h1a-free-draft:hover { background: var(--paper-card); }
+
+.h1a-free-draft strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.h1a-free-draft-desc {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.h1a-free-draft-go {
+  margin-left: auto;
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+}
+
+/* A phone keeps the row to its name and badge. */
+@media (max-width: 640px) {
+  .h1a-free-draft { padding: 8px 12px; }
+  .h1a-free-draft-desc { display: none; }
+}
+
+.h1a-solo-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.h1a-solo-card-head strong {
+  margin-right: auto;
+  font-family: 'Anton', sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.h1a-solo-badge {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.h1a-solo-badge.is-member {
+  border: 1px solid var(--ink);
+  background: var(--yellow);
+  color: var(--h1a-on-yellow);
+}
+
+.h1a-solo-badge.is-new {
+  background: var(--red);
+  color: var(--paper-card);
+}
+
+.h1a-solo-card-desc {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* ───────── member line (free players only) ───────── */
+/* One line with the price and the link: the full free × member comparison lives on /benefits. */
+.h1a-member {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  padding: 10px 16px;
+  color: var(--h1a-on-yellow);
+}
+
+.h1a-member-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-size: 15px;
+}
+
+.h1a-member h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.h1a-member-price b { font-family: 'Anton', sans-serif; font-size: 20px; font-weight: 400; }
+
+.h1a-member-cta {
+  flex: 0 0 auto;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  padding: 6px 18px;
+  color: var(--paper);
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.h1a-member-cta:hover { background: var(--paper); color: var(--ink); }
+
+.h1a-member > .h1a-member-lifetime { flex: 1 1 100%; }
+.h1a-member-lifetime:empty { display: none; }
+.h1a-member-lifetime .lifetime-notice { margin: 0; color: var(--h1a-on-yellow); }
+.h1a-member-lifetime.is-member .lifetime-notice { color: var(--ink); }
+.h1a-member-lifetime.is-member { margin-top: 4px; }
+
+/* ───────── footer ───────── */
+.h1a-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0 28px;
+  border-top: 4px solid var(--ink);
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.h1a-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+.h1a-footer-seo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+/* The row that unfolds the links exists on a phone only. */
+.h1a-footer-toggle { display: none; }
+
+.h1a-footer a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+  color: var(--green);
+}
+
+.h1a-footer a:hover { color: var(--green-dark); }
+
+/* ───────── narrow desktop: two columns of cards, each too narrow for a two-column ticket ─────────
+   The chips and the start button stack, so no chip breaks its "✎" onto a second line. */
+@media (min-width: 901px) and (max-width: 1099px) {
+  .h1a-play .h1a-ficha { grid-template-columns: minmax(0, 1fr); }
+
+  .h1a-ficha-actions {
+    grid-column: auto;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+  }
+}
+
+/* ───────── tablet ───────── */
+@media (max-width: 900px) {
+  /* One column in the order of the block: Daily, solo, Multiplayer. */
+  .h1a-play { padding: 18px 0 24px; }
+  .h1a-play-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 18px; }
+  .h1a-play-grid > .home-daily-card,
+  .h1a-play-grid > .h1a-ficha,
+  .h1a-play-grid > .h1a-multi { grid-column: auto; grid-row: auto; }
+
+  .h1a-solo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ───────── phone ───────── */
+@media (max-width: 640px) {
+  /* No reserve for the old sticky action bar (see the rule at the top). */
+  .home-1a.home-dashboard-screen { padding-bottom: 0; }
+
+  /* The setup sheet reaches the bottom edge and keeps its own start button in view (the sticky
+     action bar that held it is gone). */
+  .home-1a .home-config-sheet.new-game-sheet {
+    inset: auto 0 0;
+    max-height: calc(100svh - max(24px, var(--safe-top)));
+    padding-bottom: 0;
+  }
+
+  .home-1a .home-config-actions {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    gap: 10px;
+    margin: 14px min(-14px, calc(0px - var(--safe-right))) 0 min(-14px, calc(0px - var(--safe-left)));
+    padding: 10px calc(14px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  }
+
+  .home-1a .home-config-actions .btn {
+    padding: 11px 14px;
+    font-size: 16px;
+  }
+
+  .h1a-edition {
+    justify-content: flex-start;
+    font-size: 11px;
+  }
+
+  /* Phone: the date only. The edition number is the Daily's number, right below. */
+  .h1a-edition span:nth-child(n + 2) { display: none; }
+
+  .h1a-ad.is-band { padding-bottom: 16px; }
+
+  .h1a-play { padding: 10px 0 16px; }
+  .h1a-play-head { margin-bottom: 10px; padding-bottom: 4px; }
+  .h1a-play-title { font-size: 22px; }
+  .h1a-play-grid { gap: 12px; }
+
+  .home-1a .home-daily-card { box-shadow: 4px 4px 0 var(--h1a-shadow); }
+
+  .home-1a .h1a-daily-main {
+    gap: 8px;
+    padding: 12px 14px 4px;
+  }
+
+  .home-1a .daily-badge,
+  .home-1a .daily-timer { font-size: 12px; }
+
+  /* The strip at the foot of the card switches and plays the other Daily, so the phone drops the
+     tabs and keeps the kicker and the countdown on one line. */
+  .home-1a .h1a-daily .home-daily-tabs { display: none; }
+  .home-1a .h1a-daily .home-daily-strip { flex-direction: row; align-items: center; }
+  .home-1a .h1a-daily .home-daily-strip .daily-timer { align-self: auto; }
+
+  .home-1a .home-daily-card .daily-comp { font-size: 30px; line-height: 1.05; }
+  .home-1a .home-daily-card .daily-comp.is-duel { font-size: 26px; }
+
+  .h1a-daily-shared { margin-top: -4px; font-size: 14px; }
+  .home-1a .home-daily-card .daily-meta { font-size: 12px; line-height: 1.3; }
+
+  .home-1a .home-daily-card .daily-ranking-top-list .daily-ranking-top-row { font-size: 14px; }
+
+  .home-1a .home-daily-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .home-1a .h1a-daily-play,
+  .home-1a .h1a-daily-unlock {
+    width: 100%;
+    min-height: 50px;
+    padding: 8px 14px;
+    font-size: 20px;
+  }
+
+  .h1a-daily-attempts { font-size: 13px; text-align: center; }
+
+  .h1a-daily-retry {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .h1a-daily-retry-title { font-size: 19px; }
+  .h1a-daily-retry-cta { min-height: 48px; border: 0; }
+
+  .h1a-daily-other {
+    min-height: 56px;
+    padding: 6px 14px;
+  }
+
+  .h1a-daily-other-kicker { font-size: 11px; }
+  .h1a-daily-other-title { font-size: 18px; }
+  .h1a-daily-other-meta { display: none; }
+  .h1a-daily-other-long { display: none; }
+
+  .h1a-daily-other-play {
+    width: 44px;
+    padding: 0;
+    border-width: 2px;
+    font-size: 18px;
+  }
+
+  .h1a-multi {
+    gap: 10px;
+    padding: 12px 14px 14px;
+    box-shadow: 4px 4px 0 var(--h1a-shadow);
+  }
+
+  .h1a-multi-friends { min-height: 32px; }
+  .h1a-multi-kicker { font-size: 12px; }
+  .h1a-multi-copy h2 { font-size: 26px; line-height: 0.95; }
+  .h1a-multi-title-more { display: none; }
+  .h1a-multi-copy p,
+  .h1a-multi-chips { display: none; }
+
+  .h1a-multi-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .h1a-multi-create {
+    min-height: 48px;
+    padding: 0 8px;
+    box-shadow: none;
+    font-size: 19px;
+  }
+
+  .h1a-multi-code input {
+    width: 100%;
+    padding: 0 10px;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+  }
+
+  .h1a-multi-code button { width: 44px; padding: 0; }
+  .h1a-multi-code-long { display: none; }
+  .h1a-multi-code-short { display: inline; }
+
+  .h1a-lower {
+    display: block;
+    padding-bottom: 12px;
+  }
+
+  .h1a-lower-main { gap: 14px; }
+
+  .h1a-solo { gap: 10px; }
+  .h1a-solo-head h2 { font-size: 22px; }
+  .h1a-solo-head p { font-size: 11px; }
+
+  .h1a-play .h1a-ficha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    box-shadow: 4px 4px 0 var(--h1a-shadow);
+    padding: 12px 14px 14px;
+  }
+
+  .h1a-ficha-team { font-size: 18px; }
+
+  /* The four setup chips stay on one line that scrolls sideways. A box that scrolls clips what
+     grows past its padding, and each chip grows a 44px touch area 7px past its own box (touch
+     targets, below). So the strip is padded by those 7px and pulled back by the same margin: the
+     row keeps the height of a chip and never scrolls up or down. */
+  .home-1a .h1a-ficha .home-campaign-chips {
+    flex-wrap: nowrap;
+    margin: -7px -14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 7px 14px;
+    scrollbar-width: none;
+  }
+
+  .home-1a .h1a-ficha .home-campaign-chips::-webkit-scrollbar { display: none; }
+  .home-1a .h1a-ficha .home-campaign-chips button { flex: 0 0 auto; white-space: nowrap; }
+
+  .h1a-ficha-actions {
+    grid-column: auto;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .home-1a .h1a-ficha .home-campaign-start {
+    flex: 1 1 auto;
+    min-height: 48px;
+    box-shadow: none;
+    font-size: 19px;
+  }
+
+  /* No best run yet: the phone keeps the line for the record only. */
+  .home-1a .h1a-ficha .home-campaign-best.is-empty { display: none; }
+
+  /* Phone: a compact two-column grid of names. The description is in the setup sheet. */
+  .h1a-solo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .h1a-solo-card {
+    min-height: 46px;
+    justify-content: center;
+    gap: 0;
+    padding: 5px 10px;
+  }
+
+  .h1a-solo-card:hover { transform: none; box-shadow: none; }
+  .h1a-solo-card.is-selected { box-shadow: inset 4px 0 0 var(--green); padding-left: 12px; }
+  .h1a-solo-card.is-selected:hover { box-shadow: inset 4px 0 0 var(--green); }
+
+  .h1a-solo-card-head { align-items: center; gap: 2px 6px; }
+  .h1a-solo-card-head strong { font-size: 15px; }
+  .h1a-solo-badge { padding: 1px 4px; font-size: 10px; }
+  .h1a-solo-card-desc { display: none; }
+
+  /* The button stays next to the copy in every language ("Suscribirse →" is the widest). */
+  .h1a-member { padding: 10px 12px; }
+  .h1a-member-copy { flex: 1 1 150px; }
+  .h1a-member-cta { padding: 6px 12px; font-size: 16px; }
+  .h1a-member h2 { font-size: 17px; }
+  .h1a-member-price b { font-size: 18px; }
+  .h1a-member-price { font-size: 13px; }
+  /* "Começar grátis →" is wider than "Suscribirse →": the copy gives up the difference, so the
+     button stays beside it. */
+  .h1a-member.is-trial .h1a-member-copy { flex-basis: 120px; }
+
+  .h1a-footer { padding: 14px 0 24px; font-size: 13px; }
+  .h1a-footer-seo { gap: 6px 14px; }
+
+  /* Phone: the guide and landing links (up to five rows of 44px) wait behind one row. */
+  .h1a-footer-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--green);
+    font: inherit;
+    text-align: left;
+  }
+
+  .h1a-footer-toggle::after { content: '+'; font: 400 20px/1 'Anton', sans-serif; }
+  .h1a-footer-toggle[aria-expanded='true']::after { content: '−'; }
+  .h1a-footer:not(.is-links-open) .h1a-footer-links { display: none; }
+
+  /* The six site links fit one row at 360px in every language. */
+  .h1a-footer-site { font-size: 12px; }
+}
+
+/* ───────── setup sheet: the format in view, the rest behind "Mais opções" ───────── */
+.home-1a .home-config-sheet .home-config-grid.config-grid { display: block; }
+
+.home-1a .home-config-sheet .home-config-step {
+  padding: 14px 16px;
+}
+
+.home-1a .home-config-step > h3 {
+  position: static;
+  margin: 0 0 10px;
+}
+
+/* One line per description: the sheet reads as a list of choices, not as text. */
+.home-1a .home-config-sheet .option .desc {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-config-more-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  border: 2px dashed var(--ink);
+  background: var(--paper-card);
+  padding: 8px 14px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.home-config-more-toggle[aria-expanded='true'] { border-style: solid; }
+.home-config-more-toggle:hover { background: var(--paper); }
+
+.home-config-more-label {
+  flex: 0 0 auto;
+  font: 700 13px 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-config-more-summary {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-config-more-icon { flex: 0 0 auto; font: 400 22px/1 'Anton', sans-serif; }
+
+.home-config-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.home-config-more[hidden] { display: none; }
+
+/* With the extra choices folded the desktop sheet only needs one column. */
+@media (min-width: 901px) {
+  .home-1a .home-config-sheet.new-game-sheet:not(.is-more-open) { width: min(680px, calc(100vw - 40px)); }
+}
+
+@media (max-width: 900px) {
+  .home-config-more { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .home-1a .home-config-sheet .home-config-step { padding: 0 0 4px; }
+  .home-config-more { gap: 10px; margin-top: 12px; }
+
+  /* A phone shows every default, on two lines if it takes them, instead of cutting the last one. */
+  .home-config-more-summary { white-space: normal; }
+
+  .home-1a .home-config-sheet .option {
+    min-height: 52px;
+    margin-bottom: 8px;
+    border-width: 2px;
+    padding: 7px 12px;
+  }
+
+  .home-1a .home-config-sheet .option .title { font-size: 18px; }
+  .home-1a .home-config-sheet .option .desc { font-size: 14px; }
+
+  .home-1a .home-config-sheet .formation-chips {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .home-1a .home-config-sheet .chip { min-height: 44px; border-width: 2px; font-size: 14px; }
+  .home-1a .home-config-sheet .name-input { min-height: 50px; border-width: 2px; font-size: 18px; }
+}
+
+/* ───────── phone: 44px touch targets ─────────
+   The controls keep their size on screen. The touch area grows around each one (::after), and a
+   row gets more room only where two targets would otherwise share it. */
+@media (max-width: 640px) {
+  .home-1a .home-daily-tabs button,
+  .home-1a .h1a-daily-archive,
+  .home-1a .daily-ranking-help summary,
+  .home-1a .daily-ranking-expand,
+  .home-1a .h1a-ficha .home-campaign-chips button { position: relative; }
+
+  .home-1a .home-daily-tabs button::after,
+  .home-1a .h1a-daily-archive::after,
+  .home-1a .daily-ranking-help summary::after,
+  .home-1a .daily-ranking-expand::after,
+  .home-1a .h1a-ficha .home-campaign-chips button::after {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+  }
+
+  /* "como funciona?" (15px) sits at the end of the first row and "ver ranking completo" (23px) at
+     the start of the next one, so their areas grow past each other without overlapping. */
+  .home-1a .daily-ranking-help summary::after { inset: -15px -6px; }
+  .home-1a .daily-ranking-expand::after { inset: -11px 0; }
+  /* The archive link is one 14px line between the title and the meta line, which take no touch. */
+  .home-1a .h1a-daily-archive::after { inset: -15px -6px; }
+
+  /* The chips have a 1px border, and the inset counts from inside it. Two rows of chips: 14px
+     between them, so the 7px each row grows by never meet. */
+  .home-1a .h1a-ficha .home-campaign-chips button::after { inset: -8px 0; }
+  .home-1a .h1a-ficha .home-campaign-chips { row-gap: 14px; }
+
+  /* Under the start button there is no room to grow into: the link gets its own 44px row. */
+  .home-1a .h1a-ficha .home-campaign-best {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .h1a-footer,
+  .h1a-footer-seo { row-gap: 0; }
+  .h1a-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
+}

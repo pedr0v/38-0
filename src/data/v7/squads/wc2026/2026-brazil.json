@@ -1,0 +1,424 @@
+{
+  "id": "2026-brazil",
+  "year": 2026,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#009C3B",
+    "secondary": "#FFDF00"
+  },
+  "curiosity": {
+    "pt": "Pentacampeã mundial em busca da sexta estrela, a Seleção de Vinícius Júnior e Rodrygo quer encerrar o jejum de títulos que dura desde 2002.",
+    "en": "Five-time world champions chasing a sixth star, the national team of Vinícius Júnior and Rodrygo want to end the title drought that has lasted since 2002.",
+    "es": "Pentacampeona mundial en busca de la sexta estrella, la Selección de Vinícius Júnior y Rodrygo quiere poner fin a la sequía de títulos que dura desde 2002."
+  },
+  "players": [
+    {
+      "name": "Alisson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "goleiro titular do Liverpool, um dos melhores do mundo na posição",
+          "en": "Liverpool's first-choice goalkeeper, one of the best in the world in his position",
+          "es": "portero titular del Liverpool, uno de los mejores del mundo en su posición"
+        }
+      }
+    },
+    {
+      "name": "Ederson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro de saída de bola refinada, multicampeão pelo Manchester City",
+          "en": "goalkeeper with refined ball-playing skills, multiple-title winner with Manchester City",
+          "es": "portero con una refinada salida de balón, multicampeón con el Manchester City"
+        }
+      }
+    },
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "goleiro experiente e campeão olímpico, terceiro goleiro da seleção",
+          "en": "experienced goalkeeper and Olympic champion, the national team's third keeper",
+          "es": "portero experimentado y campeón olímpico, tercer portero de la selección"
+        }
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-direito e zagueiro versátil, capitão experiente que voltou a brilhar no Flamengo",
+          "en": "versatile right-back and centre-back, an experienced captain shining again at Flamengo",
+          "es": "lateral derecho y central versátil, capitán experimentado que volvió a brillar en el Flamengo"
+        }
+      }
+    },
+    {
+      "name": "Marquinhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "capitão e zagueiro líder do PSG, pilar da defesa",
+          "en": "captain and leading centre-back of PSG, pillar of the defence",
+          "es": "capitán y central líder del PSG, pilar de la defensa"
+        }
+      }
+    },
+    {
+      "name": "Gabriel Magalhães",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "zagueiro do Arsenal, força aérea e segurança defensiva",
+          "en": "Arsenal's centre-back, aerial strength and defensive security",
+          "es": "central del Arsenal, fuerza aérea y seguridad defensiva"
+        }
+      }
+    },
+    {
+      "name": "Bremer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro forte na marcação da Juventus, dono do duelo individual",
+          "en": "Juventus centre-back, strong in the tackle and a master of one-on-one duels",
+          "es": "central de la Juventus, fuerte en la marca y dueño del duelo individual"
+        }
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "lateral-esquerdo experiente do Flamengo, bicampeão da Libertadores",
+          "en": "experienced left-back at Flamengo, a two-time Copa Libertadores winner",
+          "es": "lateral izquierdo experimentado del Flamengo, bicampeón de la Libertadores"
+        }
+      }
+    },
+    {
+      "name": "Douglas Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "lateral-esquerdo do Zenit, capitão e referência no futebol russo",
+          "en": "Zenit's left-back, captain and a key figure in Russian football",
+          "es": "lateral izquierdo del Zenit, capitán y referente en el fútbol ruso"
+        }
+      }
+    },
+    {
+      "name": "Bruno Guimarães",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante do Newcastle, dono do meio-campo brasileiro",
+          "en": "Newcastle's defensive midfielder, master of the Brazilian midfield",
+          "es": "mediocampista defensivo del Newcastle, dueño del mediocampo brasileño"
+        }
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "volante experiente do Manchester United, pentacampeão da Champions pelo Real Madrid",
+          "en": "experienced Manchester United defensive midfielder, a five-time Champions League winner with Real Madrid",
+          "es": "mediocampista defensivo experimentado del Manchester United, pentacampeón de la Champions con el Real Madrid"
+        }
+      }
+    },
+    {
+      "name": "Lucas Paquetá",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "meia criativo do West Ham, ligação entre meio e ataque",
+          "en": "West Ham's creative midfielder, the link between midfield and attack",
+          "es": "mediapunta creativo del West Ham, enlace entre el mediocampo y el ataque"
+        }
+      }
+    },
+    {
+      "name": "Neymar",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "maior artilheiro da história da seleção, craque do Santos em busca de redenção na Copa",
+          "en": "the national team's all-time top scorer, the Santos star seeking redemption at the World Cup",
+          "es": "máximo goleador histórico de la selección, la estrella del Santos en busca de redención en el Mundial"
+        }
+      }
+    },
+    {
+      "name": "Vinícius Júnior",
+      "pos": [
+        "PE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "estrela máxima do Real Madrid, melhor ponta do mundo",
+          "en": "Real Madrid's biggest star, the best winger in the world",
+          "es": "máxima estrella del Real Madrid, el mejor extremo del mundo"
+        }
+      }
+    },
+    {
+      "name": "Raphinha",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "artilheiro e líder do Barcelona, finalista da Champions",
+          "en": "Barcelona's top scorer and leader, Champions League finalist",
+          "es": "goleador y líder del Barcelona, finalista de la Champions"
+        }
+      }
+    },
+    {
+      "name": "Gabriel Martinelli",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta veloz do Arsenal, opção de velocidade e profundidade",
+          "en": "Arsenal's quick winger, an option for pace and runs in behind",
+          "es": "extremo veloz del Arsenal, opción de velocidad y profundidad"
+        }
+      }
+    },
+    {
+      "name": "Matheus Cunha",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "atacante versátil do Manchester United, móvel e técnico no ataque",
+          "en": "Manchester United's versatile forward, mobile and technical in attack",
+          "es": "delantero versátil del Manchester United, móvil y técnico en el ataque"
+        }
+      }
+    },
+    {
+      "name": "Endrick",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "joia do Real Madrid, grande promessa do ataque brasileiro",
+          "en": "Real Madrid's gem, a great promise of the Brazilian attack",
+          "es": "joya del Real Madrid, gran promesa del ataque brasileño"
+        }
+      }
+    },
+    {
+      "name": "Léo Pereira",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "zagueiro do Flamengo, bicampeão da Libertadores e forte na saída de bola",
+          "en": "Flamengo centre-back, two-time Libertadores winner and strong in ball progression",
+          "es": "central del Flamengo, bicampeón de la Libertadores y fuerte en la salida de balón"
+        }
+      }
+    },
+    {
+      "name": "Ibañez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "zagueiro do Al-Ahli, rápido e seguro na marcação individual",
+          "en": "Al-Ahli centre-back, quick and reliable in one-on-one marking",
+          "es": "central del Al-Ahli, rápido y seguro en la marca individual"
+        }
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante do Botafogo, campeão da Libertadores e da Champions pela Forest",
+          "en": "Botafogo midfielder, Libertadores champion and Champions League winner with Forest",
+          "es": "mediocampista del Botafogo, campeón de la Libertadores y de la Champions con el Forest"
+        }
+      }
+    },
+    {
+      "name": "Éderson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "volante box-to-box da Atalanta, intensidade e chegada à área",
+          "en": "Atalanta box-to-box midfielder, intensity and arrivals in the box",
+          "es": "mediocampista box-to-box del Atalanta, intensidad y llegada al área"
+        }
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "volante de contenção do Al-Ittihad, campeão da Champions pelo Liverpool",
+          "en": "Al-Ittihad holding midfielder, Champions League winner with Liverpool",
+          "es": "mediocampista de contención del Al-Ittihad, campeón de la Champions con el Liverpool"
+        }
+      }
+    },
+    {
+      "name": "Luiz Henrique",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "ponta do Zenit, driblador revelado no Botafogo campeão da Libertadores",
+          "en": "Zenit winger, a dribbler who emerged at Libertadores-winning Botafogo",
+          "es": "extremo del Zenit, regateador revelado en el Botafogo campeón de la Libertadores"
+        }
+      }
+    },
+    {
+      "name": "Igor Thiago",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "centroavante do Brentford, finalizador de área e forte no jogo aéreo",
+          "en": "Brentford centre-forward, a penalty-box finisher strong in the air",
+          "es": "delantero centro del Brentford, finalizador de área y fuerte en el juego aéreo"
+        }
+      }
+    },
+    {
+      "name": "Rayan",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "jovem ponta revelado no Vasco, velocidade e drible em foco no Bournemouth",
+          "en": "young winger who emerged at Vasco, pace and dribbling now featured at Bournemouth",
+          "es": "joven extremo revelado en el Vasco, velocidad y regate en foco en el Bournemouth"
+        }
+      }
+    }
+  ]
+}

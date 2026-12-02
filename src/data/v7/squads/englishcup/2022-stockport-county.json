@@ -1,0 +1,241 @@
+{
+  "id": "2022-stockport-county",
+  "year": 2022,
+  "club": "Stockport County",
+  "shortName": "STK",
+  "title": {
+    "pt": "National League 2022",
+    "en": "National League 2022",
+    "es": "National League 2022"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003595",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Apoiado pelo proprietário Mark Stott, o Stockport encerrou um exílio de 11 anos longe da EFL ao conquistar o título da National League sob o comando de Dave Challinor.",
+    "en": "Backed by owner Mark Stott, Stockport ended an 11-year exile from the EFL by winning the National League title under Dave Challinor.",
+    "es": "Respaldado por el propietario Mark Stott, el Stockport puso fin a un exilio de 11 años fuera de la EFL al conquistar el título de la National League bajo el mando de Dave Challinor."
+  },
+  "players": [
+    {
+      "name": "Ben Hinchliffe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving keeper and a fan favourite"
+      }
+    },
+    {
+      "name": "Ryan Croasdale",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile right-sided runner"
+      }
+    },
+    {
+      "name": "Liam Hogan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and leader at the back"
+      }
+    },
+    {
+      "name": "Ash Palmer",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dominant defender and aerial threat"
+      }
+    },
+    {
+      "name": "Sam Minihan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "overlapping right-back with good crossing"
+      }
+    },
+    {
+      "name": "Ryan Rydel",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking wing-back stretching the play"
+      }
+    },
+    {
+      "name": "Paddy Madden",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced striker and reliable finisher"
+      }
+    },
+    {
+      "name": "John Rooney",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative playmaker and set-piece specialist"
+      }
+    },
+    {
+      "name": "Will Collar",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder linking play"
+      }
+    },
+    {
+      "name": "Antoni Sarcevic",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goal-scoring midfielder with EFL pedigree"
+      }
+    },
+    {
+      "name": "Scott Quigley",
+      "pos": [
+        "CA"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical forward sharing the striking duties"
+      }
+    },
+    {
+      "name": "Elliott Newby",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide attacker with pace off the bench"
+      }
+    },
+    {
+      "name": "Macauley Southam-Hales",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic defensive cover"
+      }
+    },
+    {
+      "name": "Connor Jennings",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile attacker adding depth"
+      }
+    }
+  ]
+}

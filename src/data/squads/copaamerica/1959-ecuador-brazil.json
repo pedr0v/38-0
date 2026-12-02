@@ -1,0 +1,276 @@
+{
+  "id": "copaamerica-1959-ecuador-brazil",
+  "year": 1959,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campanha histórica na Copa América de 1959 (Ecuador)",
+    "en": "Historic 1959 (Ecuador) Copa América campaign",
+    "es": "Campaña histórica en la Copa América de 1959 (Ecuador)"
+  },
+  "curiosity": {
+    "pt": "Esta seleção disputou a Copa América de 1959 (Ecuador).",
+    "en": "This team competed in the 1959 (Ecuador) Copa América.",
+    "es": "Esta selección disputó la Copa América de 1959 (Ecuador)."
+  },
+  "titleType": "copaamericaicon",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "players": [
+    {
+      "name": "Biu",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bria",
+      "no": null,
+      "club": "Sport Recife",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clóvis",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Édson",
+      "no": null,
+      "club": "Sport Recife",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elcy",
+      "no": null,
+      "club": "Sport Recife",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Elias",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Geraldo",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Geroldo",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Givaldo",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Goiano",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Moacir",
+      "no": null,
+      "club": "Vasco da Gama",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Servílio",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tião",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Traçaia",
+      "no": null,
+      "club": "Sport Recife",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Valter",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Waldemar",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "no": null,
+      "club": "Sport Recife",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Zé de Mello",
+      "no": null,
+      "club": "Santa Cruz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Zequinha",
+      "no": null,
+      "club": "Náutico",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

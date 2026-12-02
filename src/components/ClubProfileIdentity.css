@@ -1,0 +1,7 @@
+.club-public-identity { display:flex; align-items:center; gap:16px; min-width:0; margin-bottom:14px; }
+.club-public-identity > .player-actions-profile-frame { padding:8px; margin:0; flex:none; }
+.club-public-identity .club-crest { width:60px; height:72px; }
+.club-public-identity > div:last-child { min-width:0; }
+.club-public-preview .club-public-identity :is(h1,h2) { font:30px/1.1 'Anton',sans-serif; text-transform:uppercase; margin:5px 0; overflow-wrap:anywhere; }
+.club-public-identity p { margin:0; font:12px/1.5 'Archivo Narrow',sans-serif; overflow-wrap:anywhere; }
+@media (max-width: 480px) { .club-public-identity { gap:12px; } .club-public-identity .club-public-kit { --club-kit-size:44px !important; } }

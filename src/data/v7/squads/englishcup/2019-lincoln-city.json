@@ -1,0 +1,240 @@
+{
+  "id": "2019-lincoln-city",
+  "year": 2019,
+  "club": "Lincoln City",
+  "shortName": "LIN",
+  "title": {
+    "pt": "League Two 2019",
+    "en": "League Two 2019",
+    "es": "League Two 2019"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E1231F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob o comando dos irmãos Cowley, o Lincoln City venceu o título da League Two 2018-19, dois anos após sua famosa campanha até as quartas de final da FA Cup como time fora da liga.",
+    "en": "Under the Cowley brothers, Lincoln City won the 2018-19 League Two title, two years after their famous run to the FA Cup quarter-finals as a non-league side.",
+    "es": "Bajo el mando de los hermanos Cowley, el Lincoln City ganó el título de la League Two 2018-19, dos años después de su famosa campaña hasta los cuartos de final de la FA Cup como equipo fuera de la liga."
+  },
+  "players": [
+    {
+      "name": "Josh Vickers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "assured goalkeeper behind a mean defence"
+      }
+    },
+    {
+      "name": "Jason Shackell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced ex-Premier League centre-back leading the back line"
+      }
+    },
+    {
+      "name": "Michael Bostwick",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender and midfield enforcer"
+      }
+    },
+    {
+      "name": "Neal Eardley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable right-back with set-piece delivery"
+      }
+    },
+    {
+      "name": "Harry Toffolo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marauding left-back who later reached the Premier League"
+      }
+    },
+    {
+      "name": "Lee Frecklington",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and hometown midfield leader"
+      }
+    },
+    {
+      "name": "Tom Pett",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy central midfielder linking the play"
+      }
+    },
+    {
+      "name": "Bruno Andrade",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger and one of the side's main creators"
+      }
+    },
+    {
+      "name": "Harry Anderson",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic wide man stretching the pitch"
+      }
+    },
+    {
+      "name": "John Akinde",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful target man leading the line"
+      }
+    },
+    {
+      "name": "Matt Rhead",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "old-fashioned battering-ram striker and cult hero"
+      }
+    },
+    {
+      "name": "Shay McCartan",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "nimble forward adding a different option up top"
+      }
+    },
+    {
+      "name": "Michael O'Connor",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced holding midfielder in rotation"
+      }
+    },
+    {
+      "name": "Cian Bolger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall centre-back providing defensive cover"
+      }
+    }
+  ]
+}

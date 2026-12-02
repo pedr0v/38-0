@@ -1,0 +1,234 @@
+{
+  "id": "2011-santos-laguna",
+  "year": 2011,
+  "club": "Santos Laguna",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Vice do Campeonato Mexicano Apertura 2010",
+    "en": "Mexican Primera División Apertura 2010 runners-up",
+    "es": "Subcampeón del Campeonato Mexicano Apertura 2010"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#00843d",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Terceiro colocado da fase regular do Apertura 2010 com 30 pontos, o Santos Laguna de Rubén Omar Romano tinha o artilheiro do torneio, Christian Benítez, autor de 14 gols. Na liguilla, passou pelo Chiapas e pelo América, este por 5 a 4 no agregado. Na final, ganhou a ida do Monterrey por 3 a 2 em Torreón, com gols de Iván Estrada e Carlos Darwin Quintero, mas perdeu a volta por 3 a 0 no Estadio Tecnológico, com dois gols de Humberto Suazo.",
+    "en": "Third in the Apertura 2010 regular phase with 30 points, Rubén Omar Romano's Santos Laguna had the tournament's top scorer in Christian Benítez, who got 14 goals. In the play-offs they beat Chiapas and then América, 5-4 on aggregate. In the final they won the first leg 3-2 against Monterrey in Torreón, with goals from Iván Estrada and Carlos Darwin Quintero, but lost the return 3-0 at the Estadio Tecnológico, where Humberto Suazo scored twice.",
+    "es": "Tercero de la fase regular del Apertura 2010 con 30 puntos, el Santos Laguna de Rubén Omar Romano tuvo al campeón de goleo del torneo, Christian Benítez, autor de 14 goles. En la liguilla superó a Chiapas y a América, este por 5 a 4 en el global. En la final ganó la ida ante Monterrey por 3 a 2 en Torreón, con goles de Iván Estrada y Carlos Darwin Quintero, pero perdió la vuelta 3 a 0 en el Estadio Tecnológico, con dos goles de Humberto Suazo."
+  },
+  "players": [
+    {
+      "name": "Oswaldo Sánchez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonathan Lacerda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Iván Estrada",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Arce",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Cárdenas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Adrián Morales",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo Ruiz",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Ludueña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Benítez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Toledo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafael Figueroa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Pablo Santiago",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Felipe Baloy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oribe Peralta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Becerra",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Francisco Javier Torres",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Antonio Olvera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Darwin Quintero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arnulfo González",
+      "pos": [
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Uriel Álvarez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Pablo Rodriguez",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

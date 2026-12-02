@@ -1,0 +1,276 @@
+{
+  "id": "1954-west-germany",
+  "year": 1954,
+  "club": "West Germany",
+  "shortName": "FRG",
+  "title": {
+    "pt": "Campeões Mundiais de 1954",
+    "en": "1954 World Champions",
+    "es": "Campeones Mundiales de 1954"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "No Milagre de Berna, a Alemanha Ocidental ficou atrás por 2 a 0 diante de uma Hungria invicta havia 31 partidas e virou para 3 a 2 na chuva — o famoso 'tempo de Fritz Walter' — conquistando seu primeiro título mundial.",
+    "en": "In the Miracle of Bern, West Germany fell behind 2–0 to a Hungary side unbeaten in 31 matches and came back to win 3–2 in the rain — the famous 'Fritz Walter weather' — claiming their first world title.",
+    "es": "En el Milagro de Berna, Alemania Occidental se vio por debajo 2 a 0 ante una Hungría invicta durante 31 partidos y remontó para ganar 3 a 2 bajo la lluvia — el famoso 'tiempo de Fritz Walter' — conquistando su primer título mundial."
+  },
+  "players": [
+    {
+      "name": "Toni Turek",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Hero of the Bern final: his saves against the Magyars inspired the timeless cry 'Toni, you are a football god!'."
+      }
+    },
+    {
+      "name": "Heinz Kubsch",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup goalkeeper in the 1954 champion squad."
+      }
+    },
+    {
+      "name": "Heinz Kwiatkowski",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Kept goal in the 8–3 defeat to Hungary in the group stage, a match in which Herberger rested his first-choice players."
+      }
+    },
+    {
+      "name": "Josef Posipal",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Versatile Hamburg defender, started on the right in the Bern final."
+      }
+    },
+    {
+      "name": "Werner Kohlmeyer",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Left-back in the final, made goal-line clearances during the Miracle of Bern campaign."
+      }
+    },
+    {
+      "name": "Werner Liebrich",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Centre-back named to the Team of the Tournament, he shut down the Hungarian attack in the final."
+      }
+    },
+    {
+      "name": "Fritz Laband",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Full-back who featured in the group stage of the title-winning campaign."
+      }
+    },
+    {
+      "name": "Hans Bauer",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Bayern defender who rotated at left-back during the 1954 campaign."
+      }
+    },
+    {
+      "name": "Herbert Erhardt",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young backup centre-back in 1954, he would return as a starter at the 1958 and 1962 World Cups."
+      }
+    },
+    {
+      "name": "Horst Eckel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "The Greyhound: a tireless midfielder who hounded Hidegkuti in the final and played every match of the campaign."
+      }
+    },
+    {
+      "name": "Karl Mai",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting left-half in the Bern final, the anchor of the German midfield's marking."
+      }
+    },
+    {
+      "name": "Paul Mebus",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve in the 1954 champion squad."
+      }
+    },
+    {
+      "name": "Karl-Heinz Metzner",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve in the 1954 champion squad."
+      }
+    },
+    {
+      "name": "Alfred Pfaff",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Eintracht midfielder, scored against Hungary in the group stage of the 1954 title run."
+      }
+    },
+    {
+      "name": "Fritz Walter",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain and mastermind of the Miracle of Bern, named to the Team of the Tournament; the rain that helped the comeback bears his name."
+      }
+    },
+    {
+      "name": "Max Morlock",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored 6 goals at the 1954 World Cup, including the first of the comeback in the final against Hungary."
+      }
+    },
+    {
+      "name": "Helmut Rahn",
+      "pos": [
+        "PD"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Boss: scored twice in the Bern final, including the winner in the 84th minute — 'Rahn shoots... goal! goal! goal!'."
+      }
+    },
+    {
+      "name": "Bernhard Klodt",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Quick Schalke winger, featured in the group stage of the title-winning campaign."
+      }
+    },
+    {
+      "name": "Ottmar Walter",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Centre-forward and brother of Fritz, scored 4 goals in the campaign; the Walters were the first brothers to become world champions."
+      }
+    },
+    {
+      "name": "Hans Schäfer",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Battling left winger with 4 goals in 1954, he crossed for the comeback goal in the final and would play in two more World Cups."
+      }
+    },
+    {
+      "name": "Richard Herrmann",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored in the 3–8 loss to Hungary in the group stage, the match of Herberger's strategy."
+      }
+    },
+    {
+      "name": "Ulrich Biesinger",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Reserve in the 1954 champion squad."
+      }
+    }
+  ]
+}

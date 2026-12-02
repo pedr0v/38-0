@@ -1,0 +1,322 @@
+{
+  "id": "2026-england-wc",
+  "year": 2026,
+  "club": "England",
+  "shortName": "ENG",
+  "title": {
+    "pt": "Terceiro lugar 2026",
+    "en": "Third Place 2026",
+    "es": "Tercer lugar 2026"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#CF081F"
+  },
+  "curiosity": {
+    "pt": "A Inglaterra de Thomas Tuchel saiu na frente da Argentina na semifinal com Anthony Gordon, levou a virada por 2 a 1 nos acréscimos e depois bateu a França por 6 a 4 na disputa do terceiro lugar, com três gols de Bukayo Saka, no jogo de terceiro lugar com mais gols da história das Copas. Jude Bellingham marcou sete gols e Harry Kane, seis, na melhor campanha inglesa desde o título de 1966.",
+    "en": "Thomas Tuchel's England led Argentina in the semi-final through Anthony Gordon, lost 2-1 in stoppage time and then beat France 6-4 for third place with a Bukayo Saka hat-trick, in the highest-scoring third-place match in World Cup history. Jude Bellingham scored seven goals and Harry Kane six on the way to England's best finish since the 1966 title.",
+    "es": "La Inglaterra de Thomas Tuchel se puso en ventaja ante Argentina en la semifinal con Anthony Gordon, perdió 2 a 1 en el descuento y luego venció 6 a 4 a Francia por el tercer puesto, con tres goles de Bukayo Saka, en el partido por el tercer puesto con más goles en la historia de los Mundiales. Jude Bellingham marcó siete goles y Harry Kane, seis, en la mejor campaña inglesa desde el título de 1966."
+  },
+  "players": [
+    {
+      "name": "Jude Bellingham",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "legado": "Bronze Boot with seven goals, the most by an England player at a World Cup or European Championship"
+      }
+    },
+    {
+      "name": "Harry Kane",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Six goals, among them both in the 2-1 comeback against DR Congo in the round of 32"
+      }
+    },
+    {
+      "name": "Declan Rice",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Opened the third-place match against France with a long-range strike in the third minute"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Hat-trick in the 6-4 win over France for third place"
+      }
+    },
+    {
+      "name": "Jordan Pickford",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Kept goal in the first seven matches, up to the semi-final"
+      }
+    },
+    {
+      "name": "Marc Guéhi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the last seven matches at centre-back, the semi-final and the third-place match included"
+      }
+    },
+    {
+      "name": "Ezri Konsa",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started seven matches and headed England's second goal against France in the third-place match"
+      }
+    },
+    {
+      "name": "Elliot Anderson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the first seven matches in midfield, up to the semi-final"
+      }
+    },
+    {
+      "name": "John Stones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the opener against Croatia, the quarter-final and the semi-final"
+      }
+    },
+    {
+      "name": "Reece James",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Started the semi-final against Argentina at right-back, one of his three starts"
+      }
+    },
+    {
+      "name": "Anthony Gordon",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Put England ahead in the semi-final against Argentina"
+      }
+    },
+    {
+      "name": "Morgan Rogers",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Set up Gordon's goal in the semi-final with a low cross from the right"
+      }
+    },
+    {
+      "name": "Nico O'Reilly",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started five matches at left-back"
+      }
+    },
+    {
+      "name": "Marcus Rashford",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored the fourth goal of the opening 4-2 win over Croatia"
+      }
+    },
+    {
+      "name": "Eberechi Eze",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the third-place match against France after four substitute appearances"
+      }
+    },
+    {
+      "name": "Djed Spence",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Played in all eight matches and won the penalty Saka converted against France"
+      }
+    },
+    {
+      "name": "Noni Madueke",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started four matches on the right wing"
+      }
+    },
+    {
+      "name": "Ollie Watkins",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on at half-time of the third-place match against France"
+      }
+    },
+    {
+      "name": "Dean Henderson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Kept goal in the 6-4 win over France in the third-place match"
+      }
+    },
+    {
+      "name": "Jarell Quansah",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started three matches at right-back, the third-place match among them"
+      }
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": "Manchester United midfielder, did not play at the tournament"
+      }
+    },
+    {
+      "name": "Dan Burn",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench in the round of 16, the quarter-final and the semi-final"
+      }
+    },
+    {
+      "name": "Ivan Toney",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Led the line in the third-place match against France"
+      }
+    },
+    {
+      "name": "Trevoh Chalobah",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in stoppage time of the third-place match, his only appearance"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench against Panama, his only appearance"
+      }
+    },
+    {
+      "name": "James Trafford",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Manchester City goalkeeper, did not play at the tournament"
+      }
+    }
+  ]
+}

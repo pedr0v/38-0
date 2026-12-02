@@ -1,0 +1,240 @@
+{
+  "id": "2009-birmingham-city",
+  "year": 2009,
+  "club": "Birmingham City",
+  "shortName": "BIR",
+  "title": {
+    "pt": "Championship 2009 (vice)",
+    "en": "Championship 2009 (vice)",
+    "es": "Championship 2009 (subcampeón)"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0000FF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Birmingham City garantiu o segundo lugar atrás do Wolves em 2008-09 para conquistar o acesso imediato de volta à Premier League sob o comando de Alex McLeish.",
+    "en": "Birmingham City clinched second place behind Wolves in 2008-09 to win immediate promotion back to the Premier League under Alex McLeish.",
+    "es": "El Birmingham City aseguró el segundo lugar por detrás del Wolves en 2008-09 para lograr el ascenso inmediato de regreso a la Premier League bajo el mando de Alex McLeish."
+  },
+  "players": [
+    {
+      "name": "Maik Taylor",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Northern Ireland keeper between the posts"
+      }
+    },
+    {
+      "name": "Stephen Carr",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran right-back and steadying presence"
+      }
+    },
+    {
+      "name": "Martin Taylor",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall centre-back and a regular in the promotion side"
+      }
+    },
+    {
+      "name": "Liam Ridgewell",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender comfortable across the back line"
+      }
+    },
+    {
+      "name": "Franck Queudrue",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French left-back with attacking instincts"
+      }
+    },
+    {
+      "name": "Lee Carsley",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced holding midfielder breaking up play"
+      }
+    },
+    {
+      "name": "Damien Johnson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working midfielder and former captain"
+      }
+    },
+    {
+      "name": "Sebastian Larsson",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Swedish midfielder and dead-ball specialist"
+      }
+    },
+    {
+      "name": "Garry O'Connor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish striker leading the line"
+      }
+    },
+    {
+      "name": "Kevin Phillips",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "veteran goal-poacher with a knack for finishing"
+      }
+    },
+    {
+      "name": "Cameron Jerome",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey forward stretching defences"
+      }
+    },
+    {
+      "name": "Gary McSheffrey",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger adding width from the bench"
+      }
+    },
+    {
+      "name": "Mehdi Nafti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Tunisian midfielder offering rotation in the middle"
+      }
+    },
+    {
+      "name": "Radhi Jaidi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful centre-back depth at the back"
+      }
+    }
+  ]
+}

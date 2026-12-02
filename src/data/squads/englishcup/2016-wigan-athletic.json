@@ -1,0 +1,242 @@
+{
+  "id": "2016-wigan-athletic",
+  "year": 2016,
+  "club": "Wigan Athletic",
+  "shortName": "WIG",
+  "title": {
+    "pt": "League One 2016",
+    "en": "League One 2016",
+    "es": "League One 2016"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#1D59AF",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Wigan de Gary Caldwell voltou direto à Championship como campeão da League One, apenas três anos após sua conquista da FA Cup.",
+    "en": "Gary Caldwell's Wigan bounced straight back to the Championship as League One champions just three years after their FA Cup triumph.",
+    "es": "El Wigan de Gary Caldwell regresó directamente a la Championship como campeón de la League One, apenas tres años después de su conquista de la FA Cup."
+  },
+  "players": [
+    {
+      "name": "Jussi Jaaskelainen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "vastly experienced keeper providing calm at the back"
+      }
+    },
+    {
+      "name": "Jason Pearce",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "no-nonsense centre-back and leader"
+      }
+    },
+    {
+      "name": "Craig Morgan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable defender at the heart of the back line"
+      }
+    },
+    {
+      "name": "Reece James",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking left-back on loan from Manchester United"
+      }
+    },
+    {
+      "name": "Donervon Daniels",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender used across the back line"
+      }
+    },
+    {
+      "name": "Max Power",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic midfielder with a goal threat"
+      }
+    },
+    {
+      "name": "David Perkins",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless holding midfielder"
+      }
+    },
+    {
+      "name": "Sam Morsy",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative central midfielder"
+      }
+    },
+    {
+      "name": "Yanic Wildschut",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful, direct winger and the side's biggest threat"
+      }
+    },
+    {
+      "name": "Michael Jacobs",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative wide midfielder"
+      }
+    },
+    {
+      "name": "Will Grigg",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "prolific striker whose goals fired the title charge"
+      }
+    },
+    {
+      "name": "Craig Davies",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical striker offering an alternative up front"
+      }
+    },
+    {
+      "name": "Jordy Hiwula",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward on loan providing pace"
+      }
+    },
+    {
+      "name": "Tim Chow",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy midfielder in the squad rotation"
+      }
+    }
+  ]
+}

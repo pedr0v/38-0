@@ -1,0 +1,406 @@
+{
+  "id": "1998-corinthians",
+  "year": 1998,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Brasileirão 1998",
+    "en": "Brasileirão 1998",
+    "es": "Brasileirão 1998"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Bicampeonato nacional sobre o Cruzeiro de Dida, com Edílson Capetinha eleito Bola de Ouro e Marcelinho Carioca marcando nos três jogos da final.",
+    "en": "A second consecutive national title over Dida's Cruzeiro, with Edílson Capetinha named Bola de Ouro and Marcelinho Carioca scoring in all three matches of the final.",
+    "es": "Bicampeonato nacional sobre el Cruzeiro de Dida, con Edílson Capetinha elegido Bola de Ouro y Marcelinho Carioca marcando en los tres partidos de la final."
+  },
+  "players": [
+    {
+      "name": "Nei",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro das finais do bi de 98 contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Índio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do Parque São Jorge, titular da lateral no bi"
+      }
+    },
+    {
+      "name": "Rodrigo Chagas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva da lateral direita em 98"
+      }
+    },
+    {
+      "name": "Gamarra",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "muralha paraguaia: chegou da Copa de 98 sem sofrer dribles"
+      }
+    },
+    {
+      "name": "Batata",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a final decisiva contra o Cruzeiro"
+      }
+    },
+    {
+      "name": "Cris",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem da base que entrou na decisão e despontaria na Seleção"
+      }
+    },
+    {
+      "name": "Célio Silva",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "zagueiro experiente do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Sylvinho",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral técnico do bi, vendido ao Arsenal logo depois"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção da esquerda no elenco de Luxemburgo"
+      }
+    },
+    {
+      "name": "Vampeta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pulmão do meio-campo, dali sairia para ser penta em 2002"
+      }
+    },
+    {
+      "name": "Amaral",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na final e deu solidez ao bicampeonato"
+      }
+    },
+    {
+      "name": "Gilmar Fubá",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio querido pela Fiel"
+      }
+    },
+    {
+      "name": "Rincón",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "o Coloso colombiano, liderança e chegada na área no bi"
+      }
+    },
+    {
+      "name": "Marcelinho Carioca",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Pé-de-Anjo: gols nos três jogos da final e faltas mágicas"
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "armador inteligente que abasteceu o ataque do bi"
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Capetinha: Bola de Ouro de 98 e gol no jogo do título"
+      }
+    },
+    {
+      "name": "Dinei",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gol na final do Mineirão, remanescente do título de 90"
+      }
+    },
+    {
+      "name": "Mirandinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "começou a decisão do bi ao lado de Edílson"
+      }
+    },
+    {
+      "name": "Ronaldo Giovanelli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo da Fiel na última temporada no Parque São Jorge"
+      }
+    },
+    {
+      "name": "Márcio Costa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Edu Gaspar",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem volante da base, futuro Arsenal e Seleção"
+      }
+    },
+    {
+      "name": "Marcelinho Paulista",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante experiente no rodízio de Luxemburgo"
+      }
+    },
+    {
+      "name": "Fernando Diniz",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia cerebral do elenco, décadas depois técnico campeão da América"
+      }
+    },
+    {
+      "name": "Didi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "formou dupla de ataque com Edílson em parte da campanha"
+      }
+    }
+  ]
+}

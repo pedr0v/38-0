@@ -1,0 +1,321 @@
+{
+  "id": "2026-spain-wc",
+  "year": 2026,
+  "club": "Spain",
+  "shortName": "ESP",
+  "title": {
+    "pt": "Campeões Mundiais de 2026",
+    "en": "2026 World Champions",
+    "es": "Campeones Mundiales de 2026"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#C60B1E",
+    "secondary": "#FFC400"
+  },
+  "curiosity": {
+    "pt": "A Espanha de Luis de la Fuente conquistou sua segunda Copa do Mundo sofrendo um único gol em oito jogos, o da Bélgica nas quartas de final. Depois do 0 a 0 na estreia contra Cabo Verde, bateu Portugal por 1 a 0, a França por 2 a 0 na semifinal e a Argentina por 1 a 0 na final, no MetLife Stadium, com gol de Ferran Torres, saído do banco, aos 106 minutos. Rodri levou a Bola de Ouro e Unai Simón, a Luva de Ouro.",
+    "en": "Luis de la Fuente's Spain lifted a second World Cup having conceded a single goal in eight matches, to Belgium in the quarter-final. After a goalless opener against Cape Verde they beat Portugal 1-0, France 2-0 in the semi-final and Argentina 1-0 in the final at MetLife Stadium, where substitute Ferran Torres scored in the 106th minute. Rodri won the Golden Ball and Unai Simón the Golden Glove.",
+    "es": "La España de Luis de la Fuente ganó su segundo Mundial con un solo gol en contra en ocho partidos, el de Bélgica en cuartos de final. Tras el 0 a 0 del debut ante Cabo Verde, venció 1 a 0 a Portugal, 2 a 0 a Francia en la semifinal y 1 a 0 a Argentina en la final, en el MetLife Stadium, con gol del suplente Ferran Torres a los 106 minutos. Rodri se llevó el Balón de Oro y Unai Simón, el Guante de Oro."
+  },
+  "players": [
+    {
+      "name": "Rodri",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and Golden Ball winner: started all eight matches of Spain's second world title"
+      }
+    },
+    {
+      "name": "Lamine Yamal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored his first World Cup goal against Saudi Arabia and won the penalty that opened the semi-final against France"
+      }
+    },
+    {
+      "name": "Unai Simón",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Golden Glove winner: played all eight matches and conceded one goal in the whole tournament"
+      }
+    },
+    {
+      "name": "Mikel Oyarzabal",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Spain's top scorer with five goals, one of them the semi-final penalty against France"
+      }
+    },
+    {
+      "name": "Pau Cubarsí",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Young Player Award winner, started all eight matches at centre-back"
+      }
+    },
+    {
+      "name": "Pedri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the first five matches, then came off the bench in the quarter-final, the semi-final and the final"
+      }
+    },
+    {
+      "name": "Marc Cucurella",
+      "pos": [
+        "LE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Started all eight matches at left-back and was voted into the fans' Dream XI"
+      }
+    },
+    {
+      "name": "Pedro Porro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored against Austria in the round of 32 and against France in the semi-final, voted into the fans' Dream XI"
+      }
+    },
+    {
+      "name": "Aymeric Laporte",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Started all eight matches at centre-back in a defence that conceded once"
+      }
+    },
+    {
+      "name": "Fabián Ruiz",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Opened the scoring in the quarter-final against Belgium and started the final"
+      }
+    },
+    {
+      "name": "Dani Olmo",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Started six matches, the final among them"
+      }
+    },
+    {
+      "name": "Álex Baena",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the only goal against Uruguay in the group stage and started the last seven matches"
+      }
+    },
+    {
+      "name": "Mikel Merino",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Off the bench to score late winners against Portugal in the round of 16 and Belgium in the quarter-final"
+      }
+    },
+    {
+      "name": "Nico Williams",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Six substitute appearances, and the header that set up Torres's winning goal in the final"
+      }
+    },
+    {
+      "name": "Ferran Torres",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in the 62nd minute of the final and scored the only goal in the 106th"
+      }
+    },
+    {
+      "name": "Martín Zubimendi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in extra time of the final, his only appearance of the tournament"
+      }
+    },
+    {
+      "name": "Marcos Llorente",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started at right-back against Cape Verde and Uruguay in the group stage"
+      }
+    },
+    {
+      "name": "David Raya",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "legado": "Arsenal goalkeeper, did not play at the tournament"
+      }
+    },
+    {
+      "name": "Gavi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Started the opening draw with Cape Verde and came on against Austria in the round of 32"
+      }
+    },
+    {
+      "name": "Alejandro Grimaldo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva",
+        "legado": "Bayer Leverkusen left-back, did not play at the tournament"
+      }
+    },
+    {
+      "name": "Eric García",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in extra time of the final, his only appearance of the tournament"
+      }
+    },
+    {
+      "name": "Yeremy Pino",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench against Saudi Arabia and Uruguay in the group stage"
+      }
+    },
+    {
+      "name": "Joan García",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "legado": "Barcelona goalkeeper, did not play at the tournament"
+      }
+    },
+    {
+      "name": "Marc Pubill",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in the round of 32 win over Austria, his only appearance"
+      }
+    },
+    {
+      "name": "Borja Iglesias",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came on in the round of 16 win over Portugal, his only appearance"
+      }
+    },
+    {
+      "name": "Víctor Muñoz",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Osasuna forward, did not play at the tournament"
+      }
+    }
+  ]
+}

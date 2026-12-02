@@ -1,0 +1,398 @@
+{
+  "id": "2008-man-united",
+  "year": 2008,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "Champions League e Premier League 2008",
+    "en": "Champions League & Premier League 2008",
+    "es": "Champions League y Premier League 2008"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFE500"
+  },
+  "curiosity": {
+    "pt": "O Manchester United venceu a Premier League e bateu o Chelsea nos pênaltis numa final de Champions League totalmente inglesa em Moscou, no ano em que Cristiano Ronaldo ganhou a Bola de Ouro.",
+    "en": "Manchester United won the Premier League and beat Chelsea on penalties in an all-English Champions League final in Moscow, the year Cristiano Ronaldo won the Ballon d'Or.",
+    "es": "El Manchester United ganó la Premier League y venció al Chelsea en los penales en una final de Champions League totalmente inglesa en Moscú, el año en que Cristiano Ronaldo ganó el Balón de Oro."
+  },
+  "players": [
+    {
+      "name": "Edwin van der Sar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "veteran Dutch goalkeeper who saved the decisive penalty in the Moscow final"
+      }
+    },
+    {
+      "name": "Tomasz Kuszczak",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Polish back-up goalkeeper who deputised during the double-winning season"
+      }
+    },
+    {
+      "name": "Wes Brown",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile England defender who started the Champions League final at right-back"
+      }
+    },
+    {
+      "name": "Gary Neville",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "club captain and England right-back, a one-club symbol of the era"
+      }
+    },
+    {
+      "name": "Rio Ferdinand",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "elegant England centre-back who marshalled the meanest defence in Europe"
+      }
+    },
+    {
+      "name": "Nemanja Vidic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "fearless Serbian centre-half whose partnership with Ferdinand was world-class"
+      }
+    },
+    {
+      "name": "Patrice Evra",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "attacking France left-back who scored in the Champions League shoot-out"
+      }
+    },
+    {
+      "name": "Mikael Silvestre",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced France defender offering cover across the back line"
+      }
+    },
+    {
+      "name": "John O'Shea",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish utility man capable of filling almost any position when needed"
+      }
+    },
+    {
+      "name": "Owen Hargreaves",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England midfielder whose energy and free-kicks shone before injuries struck"
+      }
+    },
+    {
+      "name": "Michael Carrick",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "metronomic England passer who dictated United's tempo from deep"
+      }
+    },
+    {
+      "name": "Paul Scholes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England maestro whose passing and goals defined a golden midfield generation"
+      }
+    },
+    {
+      "name": "Ryan Giggs",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Welsh legend who scored the winning penalty in Moscow on his record-breaking night"
+      }
+    },
+    {
+      "name": "Anderson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic young Brazilian who scored in the Moscow shoot-out"
+      }
+    },
+    {
+      "name": "Nani",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tricky Portuguese winger and a coolly converted penalty taker in the final"
+      }
+    },
+    {
+      "name": "Park Ji-sung",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless South Korea midfielder prized for his work rate in big games"
+      }
+    },
+    {
+      "name": "Cristiano Ronaldo",
+      "pos": [
+        "PD",
+        "PE",
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "Ballon d'Or winner who scored 42 goals and the header that opened the Moscow final"
+      }
+    },
+    {
+      "name": "Wayne Rooney",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England talisman whose power and selflessness made the front line tick"
+      }
+    },
+    {
+      "name": "Carlos Tevez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "relentless Argentine forward whose pressing and goals fired the title run"
+      }
+    },
+    {
+      "name": "Louis Saha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France striker offering pace and finishing when fit"
+      }
+    },
+    {
+      "name": "Darren Fletcher",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "combative Scotland midfielder and a model professional in the squad"
+      }
+    },
+    {
+      "name": "Gerard Pique",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Spanish centre-back gaining experience before his Barcelona stardom"
+      }
+    },
+    {
+      "name": "Danny Simpson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy right-back on the fringes of the double-winning squad"
+      }
+    },
+    {
+      "name": "Chris Eagles",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacker who featured occasionally in the squad rotation"
+      }
+    }
+  ]
+}

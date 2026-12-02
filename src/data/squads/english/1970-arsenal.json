@@ -1,0 +1,363 @@
+{
+  "id": "1970-arsenal",
+  "year": 1970,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Fairs Cup 1970",
+    "en": "Fairs Cup 1970",
+    "es": "Fairs Cup 1970"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal conquistou seu primeiro troféu em dezessete anos, recuperando-se de uma desvantagem de 3-1 no agregado para vencer o Anderlecht e levantar a Inter-Cities Fairs Cup.",
+    "en": "Arsenal won their first trophy in seventeen years, fighting back from 3-1 down on aggregate to beat Anderlecht and lift the Inter-Cities Fairs Cup.",
+    "es": "El Arsenal conquistó su primer trofeo en diecisiete años, remontando una desventaja de 3-1 en el global para vencer al Anderlecht y levantar la Inter-Cities Fairs Cup."
+  },
+  "players": [
+    {
+      "name": "Bob Wilson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "brave, dependable goalkeeper and the last line of the emerging Arsenal side"
+      }
+    },
+    {
+      "name": "Geoff Barnett",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover for Wilson"
+      }
+    },
+    {
+      "name": "Pat Rice",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious Northern Ireland right-back emerging as a regular"
+      }
+    },
+    {
+      "name": "Bob McNab",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "polished, attacking England left-back of the rising side"
+      }
+    },
+    {
+      "name": "Frank McLintock",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the inspirational Scottish captain converted to centre-half, the leader of the side"
+      }
+    },
+    {
+      "name": "Peter Simpson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "calm, classy and underrated central defender, a model of consistency"
+      }
+    },
+    {
+      "name": "Peter Storey",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "hard-as-nails England midfield enforcer and ball-winner"
+      }
+    },
+    {
+      "name": "Jon Sammels",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful midfielder who scored the goal that clinched the Fairs Cup"
+      }
+    },
+    {
+      "name": "George Graham",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant, languid Scottish forward-midfielder nicknamed 'Stroller'"
+      }
+    },
+    {
+      "name": "John Radford",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "strong, selfless England centre-forward and reliable goalscorer"
+      }
+    },
+    {
+      "name": "Charlie George",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the charismatic local hero whose two goals in the first leg set up the comeback"
+      }
+    },
+    {
+      "name": "Ray Kennedy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful young forward who scored the crucial away goal in Brussels"
+      }
+    },
+    {
+      "name": "Eddie Kelly",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative young Scottish midfielder pushing for a regular place"
+      }
+    },
+    {
+      "name": "George Armstrong",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the tireless two-footed winger who supplied a constant stream of crosses"
+      }
+    },
+    {
+      "name": "Sammy Nelson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Northern Ireland full-back offering cover on the left"
+      }
+    },
+    {
+      "name": "Jimmy Robertson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Scottish winger providing width"
+      }
+    },
+    {
+      "name": "John Roberts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Welsh centre-half offering defensive cover"
+      }
+    },
+    {
+      "name": "Bobby Gould",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "willing, bustling striker and useful squad option"
+      }
+    },
+    {
+      "name": "Peter Marinello",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the glamorous young Scottish winger billed as the 'new George Best'"
+      }
+    },
+    {
+      "name": "Terry Neill",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "veteran Northern Ireland defender and future Arsenal manager"
+      }
+    },
+    {
+      "name": "David Court",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile squad midfielder providing depth"
+      }
+    },
+    {
+      "name": "Tom Walley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh midfielder providing squad depth in the engine room"
+      }
+    }
+  ]
+}

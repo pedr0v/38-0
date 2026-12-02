@@ -1,0 +1,242 @@
+{
+  "id": "2013-doncaster-rovers",
+  "year": 2013,
+  "club": "Doncaster Rovers",
+  "shortName": "DON",
+  "title": {
+    "pt": "League One 2013",
+    "en": "League One 2013",
+    "es": "League One 2013"
+  },
+  "titleType": "leagueone",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#D2122E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Doncaster superou o Bournemouth no título no último dia quando James Coppinger marcou nos acréscimos contra o Brentford.",
+    "en": "Doncaster pipped Bournemouth to the title on the final day when James Coppinger scored in stoppage time against Brentford.",
+    "es": "El Doncaster superó al Bournemouth en el título en el último día cuando James Coppinger marcó en el tiempo de descuento contra el Brentford."
+  },
+  "players": [
+    {
+      "name": "Gary Woods",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goalkeeper who started 42 league games of the title season"
+      }
+    },
+    {
+      "name": "Rob Jones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "towering centre-back and captain"
+      }
+    },
+    {
+      "name": "Jamie McCombe",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back signed from Huddersfield who started 32 league games"
+      }
+    },
+    {
+      "name": "Paul Quinn",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender in the back line"
+      }
+    },
+    {
+      "name": "James Husband",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacking left-back"
+      }
+    },
+    {
+      "name": "Tommy Spurr",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ever-present defender who played all 46 league games"
+      }
+    },
+    {
+      "name": "James Coppinger",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club legend whose last-gasp goal sealed the title"
+      }
+    },
+    {
+      "name": "David Cotterill",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide man with quality delivery, Wales international"
+      }
+    },
+    {
+      "name": "Dean Furman",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative holding midfielder"
+      }
+    },
+    {
+      "name": "Kyle Bennett",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative spark off the bench"
+      }
+    },
+    {
+      "name": "Billy Paynter",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "target-man striker leading the line"
+      }
+    },
+    {
+      "name": "Chris Brown",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "physical forward and key goalscorer"
+      }
+    },
+    {
+      "name": "Dave Syers",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfielder signed from Bradford who played 32 league games"
+      }
+    },
+    {
+      "name": "Paul Keegan",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Irish midfielder who started 22 league games"
+      }
+    }
+  ]
+}

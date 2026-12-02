@@ -1,0 +1,235 @@
+{
+  "id": "2011-bayer-leverkusen",
+  "year": 2011,
+  "club": "Bayer Leverkusen",
+  "shortName": "LEV",
+  "title": {
+    "pt": "Vice da Bundesliga 2011",
+    "en": "Bundesliga 2011 runners-up",
+    "es": "Subcampeón de la Bundesliga 2011"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#e32221",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Leverkusen de Jupp Heynckes estreou na Copa da Alemanha com um 11 a 1 no FK Pirmasens e abriu a Bundesliga, em agosto de 2010, vencendo o futuro campeão Dortmund fora de casa por 2 a 0. Terminou em segundo com 68 pontos, sete atrás do Dortmund e três à frente do Bayern. Arturo Vidal foi o artilheiro do time, com 10 gols na liga e 14 no total, e a Liga Europa acabou nas oitavas, contra o Villarreal.",
+    "en": "Jupp Heynckes's Leverkusen opened their DFB-Pokal run 11-1 at FK Pirmasens and began the Bundesliga in August 2010 with a 2-0 win away at the eventual champions, Dortmund. They finished second on 68 points, seven behind Dortmund and three ahead of Bayern. Arturo Vidal was the club's top scorer with 10 league goals and 14 in all, and the Europa League run ended against Villarreal in the round of 16.",
+    "es": "El Leverkusen de Jupp Heynckes debutó en la Copa de Alemania con un 11 a 1 al FK Pirmasens y abrió la Bundesliga, en agosto de 2010, ganándole 2 a 0 de visita al futuro campeón, el Dortmund. Terminó segundo con 68 puntos, siete menos que el Dortmund y tres más que el Bayern. Arturo Vidal fue su goleador, con 10 tantos en la liga y 14 en total, y la Europa League terminó en octavos ante el Villarreal."
+  },
+  "players": [
+    {
+      "name": "René Adler",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fabian Giefer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Schwaab",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefan Reinartz",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sami Hyypiä",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Manuel Friedrich",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Domagoj Vida",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Michal Kadlec",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Castro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Simon Rolfes",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tranquillo Barnetta",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lars Bender",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Renato Augusto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Michael Ballack",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hanno Balitsch",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sidney Sam",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Vidal",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Patrick Helmes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefan Kießling",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eren Derdiyok",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolai Jørgensen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

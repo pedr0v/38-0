@@ -1,0 +1,225 @@
+{
+  "id": "2011-pumas-unam",
+  "year": 2011,
+  "club": "Pumas UNAM",
+  "shortName": "PUM",
+  "title": {
+    "pt": "Campeonato Mexicano Clausura 2011",
+    "en": "Mexican Primera División Clausura 2011",
+    "es": "Campeonato Mexicano Clausura 2011"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#002b5c",
+    "secondary": "#c8a45a"
+  },
+  "curiosity": {
+    "pt": "Guillermo Vázquez, contratado em julho de 2010, levou o Pumas ao segundo lugar do Clausura 2011, com 35 pontos. Passou pelo Monterrey pela melhor campanha após 3 a 3 no agregado e bateu o Guadalajara por 3 a 1 antes da final contra o Morelia. Francisco Palencia marcou no 1 a 1 do Estádio Morelos e de novo no Estádio Olímpico Universitário, em 22 de maio de 2011, onde Javier Cortés fez o 2 a 1 aos 77 minutos. Foi o sétimo título do clube.",
+    "en": "Guillermo Vázquez, appointed in July 2010, led Pumas to second place in the Clausura 2011 with 35 points. They got past Monterrey on seeding after a 3-3 aggregate and beat Guadalajara 3-1 before meeting Morelia in the final. Francisco Palencia scored in the 1-1 draw at the Estadio Morelos and again at the Estadio Olímpico Universitario on 22 May 2011, where Javier Cortés made it 2-1 in the 77th minute for the club's seventh title.",
+    "es": "Guillermo Vázquez, nombrado en julio de 2010, llevó a Pumas al segundo lugar del Clausura 2011, con 35 puntos. Superó a Monterrey por mejor posición tras el 3 a 3 global y venció 3 a 1 a Guadalajara antes de la final contra Morelia. Francisco Palencia anotó en el 1 a 1 del Estadio Morelos y otra vez en el Estadio Olímpico Universitario el 22 de mayo de 2011, donde Javier Cortés hizo el 2 a 1 al minuto 77. Fue el séptimo título del club."
+  },
+  "players": [
+    {
+      "name": "Efrain Velarde",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marco Antonio Palacios",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darío Verón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Israel Castro",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Luis Fernando Fuentes",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leandro Augusto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Óscar Ricardo Rojas",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Dante López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Martín Bravo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jehu Chiapas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Cabrera",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Espinoza",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Francisco Palencia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Carlos Cacho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alejandro Palacios",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Javier Cortés",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Emilio Orrantía",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Francisco Palencia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Izazola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Erick Vera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

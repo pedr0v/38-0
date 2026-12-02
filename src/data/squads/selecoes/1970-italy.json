@@ -1,0 +1,278 @@
+{
+  "id": "1970-italy",
+  "year": 1970,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1970",
+    "en": "1970 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1970"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0066B2",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Campeã europeia em 1968, a Itália do catenaccio e da staffetta Mazzola–Rivera venceu a Alemanha por 4 a 3 na prorrogação do 'Jogo do Século', mas chegou esgotada à final do Azteca contra o Brasil.",
+    "en": "European champions in 1968, the Italy of catenaccio and the Mazzola–Rivera staffetta beat Germany 4–3 in extra time of the 'Game of the Century', but arrived spent at the Azteca final against Brazil.",
+    "es": "Campeona europea en 1968, la Italia del catenaccio y de la staffetta Mazzola–Rivera venció a Alemania por 4 a 3 en la prórroga del 'Partido del Siglo', pero llegó agotada a la final del Azteca contra Brasil."
+  },
+  "players": [
+    {
+      "name": "Enrico Albertosi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting goalkeeper of the runners-up, from the Italian champions Cagliari; he held Italy together in extra time of the Game of the Century."
+      }
+    },
+    {
+      "name": "Dino Zoff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "reserva",
+        "legado": "Albertosi's backup in Mexico; twelve years later he would lift the trophy as champion captain, at the age of 40."
+      }
+    },
+    {
+      "name": "Lido Vieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper, from Internazionale."
+      }
+    },
+    {
+      "name": "Tarcisio Burgnich",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored in extra time of the semi-final and, in the final, discovered that Pelé 'was not made of flesh and bone like the rest of us'."
+      }
+    },
+    {
+      "name": "Giacinto Facchetti",
+      "pos": [
+        "LE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain and a pioneer of the attacking full-back at the Grande Inter; named to the 1970 Team of the Tournament."
+      }
+    },
+    {
+      "name": "Pierluigi Cera",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Cerebral sweeper of the 1970 Italian champions Cagliari, he marshalled the azzurra defence."
+      }
+    },
+    {
+      "name": "Roberto Rosato",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Milan's enforcer, a defensive regular throughout the campaign up to the Azteca final."
+      }
+    },
+    {
+      "name": "Comunardo Niccolai",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Centre-back of the champions Cagliari, he started the opener against Sweden until he got injured; famous in calcio for the most improbable own goals."
+      }
+    },
+    {
+      "name": "Fabrizio Poletti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Torino full-back, a backup option for the flanks of the defence."
+      }
+    },
+    {
+      "name": "Giorgio Puia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Experienced Torino defender, squad depth."
+      }
+    },
+    {
+      "name": "Ugo Ferrante",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Fiorentina centre-back, without a minute on the pitch in Mexico."
+      }
+    },
+    {
+      "name": "Mario Bertini",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Ball-winning defensive midfielder of Internazionale, a starter in the Azteca final."
+      }
+    },
+    {
+      "name": "Giancarlo De Sisti",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "'Picchio', maestro of the 1969 champions Fiorentina, an unassuming organiser of the azzurra midfield."
+      }
+    },
+    {
+      "name": "Sandro Mazzola",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "Genius of the Grande Inter and Ballon d'Or runner-up in 1971; he opened the games in the famous staffetta with Rivera."
+      }
+    },
+    {
+      "name": "Gianni Rivera",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": true,
+        "legado": "Ballon d'Or 1969: he came on in the second half in the staffetta and settled the Game of the Century with the goal for 4–3."
+      }
+    },
+    {
+      "name": "Antonio Juliano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Historic Napoli icon, a midfield option in Mexico."
+      }
+    },
+    {
+      "name": "Giuseppe Furino",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Tireless Juventus defensive midfielder at the start of a dynasty, a backup at the World Cup."
+      }
+    },
+    {
+      "name": "Angelo Domenghini",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless winger of Cagliari; his goal against Sweden was Italy's only one in the entire group stage."
+      }
+    },
+    {
+      "name": "Luigi Riva",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": "'Rombo di Tuono': Ballon d'Or runner-up in 1969, idol of the champions Cagliari and scorer of three goals in Mexico."
+      }
+    },
+    {
+      "name": "Roberto Boninsegna",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Opened the scoring in the Game of the Century and scored Italy's goal in the final against Brazil."
+      }
+    },
+    {
+      "name": "Sergio Gori",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Forward of the Italian champions Cagliari, an occasional presence in the tournament."
+      }
+    },
+    {
+      "name": "Pierino Prati",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Scorer of a hat-trick in the 1969 European Cup final for Milan; a luxury backup in Mexico."
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "2002-brazil",
+  "year": 2002,
+  "club": "Brazil",
+  "shortName": "BRA",
+  "title": {
+    "pt": "Campeões Mundiais de 2002",
+    "en": "2002 World Champions",
+    "es": "Campeones Mundiales de 2002"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#FFDF00",
+    "secondary": "#009C3B"
+  },
+  "curiosity": {
+    "pt": "O quinto título veio por conta dos 3 R's — Ronaldo, Rivaldo e Ronaldinho — e de sete vitórias em sete partidas pela Coreia e pelo Japão. Ronaldo coroou sua redenção após o pesadelo de 1998 com os dois gols da final contra a Alemanha.",
+    "en": "The fifth title came courtesy of the 3 R's — Ronaldo, Rivaldo and Ronaldinho — and seven wins in seven matches across Korea and Japan. Ronaldo crowned his redemption after the heartbreak of 1998 with both goals in the final against Germany.",
+    "es": "El quinto título llegó gracias a las 3 R — Ronaldo, Rivaldo y Ronaldinho — y a siete victorias en siete partidos por Corea y Japón. Ronaldo coronó su redención tras la pesadilla de 1998 con los dos goles de la final contra Alemania."
+  },
+  "players": [
+    {
+      "name": "Marcos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Saint Marcos: he saved the fifth title in the final with a miraculous stop on Neuville's free kick, which then rattled the post."
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain of the fifth title and the only player in history to contest three consecutive World Cup finals (94, 98 and 02); he lifted the trophy shouting '100% Jardim Irene'."
+      }
+    },
+    {
+      "name": "Lúcio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "legado": "Pillar of the fifth title's three-man defence: commanding in the air and on his surging runs out from the back."
+      }
+    },
+    {
+      "name": "Roque Júnior",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A starter in the three-man defence for all seven games of the fifth-title campaign."
+      }
+    },
+    {
+      "name": "Edmílson",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of the bicycle-kick goal against Costa Rica and a reliable piece in Felipão's three-centre-back system."
+      }
+    },
+    {
+      "name": "Roberto Carlos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Absolute master of the fifth title's left flank, named to the Team of the Tournament and runner-up for the 2002 Ballon d'Or, behind only Ronaldo."
+      }
+    },
+    {
+      "name": "Gilberto Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "The invisible defensive midfielder: he shielded the midfield in all seven games and set the 3 R's free to shine."
+      }
+    },
+    {
+      "name": "Kléberson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Breakout of the campaign: he claimed a starting spot in the knockout rounds and was singled out by Felipão as the quiet engine of the final."
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 95,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "The redemption: 8 goals, top scorer of the World Cup and both goals in the final past Kahn, four years after the heartbreak of 98. He took the 2002 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Rivaldo",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "World Player of the Year in 1999, he scored in five straight games of the fifth title and was named to the Team of the Tournament."
+      }
+    },
+    {
+      "name": "Ronaldinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The impossible lob over Seaman in the quarter-final against England; named to the Team of the Tournament and the future World Player of the Year in 2004 and 2005."
+      }
+    },
+    {
+      "name": "Dida",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "Marcos's immediate backup in the fifth title; he would go on to be a European champion with Milan."
+      }
+    },
+    {
+      "name": "Belletti",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Cafu's understudy on the right flank during the fifth-title campaign."
+      }
+    },
+    {
+      "name": "Anderson Polga",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Grêmio centre-back who rounded out the champion squad."
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "A left-flank option, he featured in the group stage of the fifth title."
+      }
+    },
+    {
+      "name": "Denílson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The twelfth man of the fifth title: he came on late to keep hold of the ball with bewildering dribbles."
+      }
+    },
+    {
+      "name": "Vampeta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "A defensive midfielder full of personality in the champion squad across Korea and Japan."
+      }
+    },
+    {
+      "name": "Juninho Paulista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "legado": "He started the World Cup in the lineup, providing creativity in midfield before Kléberson's arrival."
+      }
+    },
+    {
+      "name": "Edílson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The Little Devil: he rotated through the attack in the group stage of the fifth title."
+      }
+    },
+    {
+      "name": "Luizão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "He came on in all three group-stage games as a target-man option in the box."
+      }
+    },
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper of the fifth title and the most famous goal-scoring goalkeeper in the world."
+      }
+    },
+    {
+      "name": "Kaká",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva",
+        "legado": "A 20-year-old prospect in the fifth-title squad; he would go on to be voted World Player of the Year in 2007."
+      }
+    },
+    {
+      "name": "Ricardinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "Left-footed Corinthians midfielder, a creative option on the champion bench."
+      }
+    }
+  ]
+}

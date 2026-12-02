@@ -1,0 +1,244 @@
+{
+  "id": "2025-napoli",
+  "year": 2025,
+  "club": "Napoli",
+  "shortName": "NAP",
+  "title": {
+    "pt": "Serie A 2025",
+    "en": "Serie A 2025",
+    "es": "Serie A 2025"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#12a0d7",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Antonio Conte chegou em junho de 2024 e levou o Napoli ao quarto título italiano, o segundo em três temporadas. A decisão ficou para a última rodada, em 23 de maio de 2025: o 2 a 0 em casa sobre o Cagliari, com gols de Scott McTominay e Romelu Lukaku, deixou o time com 82 pontos, um a mais que a Inter. McTominay foi eleito o melhor jogador do campeonato e Lukaku foi o artilheiro da equipe com 14 gols.",
+    "en": "Antonio Conte was appointed in June 2024 and took Napoli to their fourth league title, the second in three seasons. It was decided on the final day, 23 May 2025: a 2-0 home win over Cagliari, with goals from Scott McTominay and Romelu Lukaku, left Napoli on 82 points, one ahead of Inter. McTominay was named the league's MVP of the season and Lukaku was the team's top scorer with 14 goals.",
+    "es": "Antonio Conte llegó en junio de 2024 y llevó al Napoli a su cuarto título de liga, el segundo en tres temporadas. Todo se definió en la última fecha, el 23 de mayo de 2025: el 2 a 0 en casa sobre el Cagliari, con goles de Scott McTominay y Romelu Lukaku, dejó al equipo con 82 puntos, uno más que el Inter. McTominay fue elegido el mejor jugador del campeonato y Lukaku fue el goleador del equipo con 14 goles."
+  },
+  "players": [
+    {
+      "name": "Alex Meret",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Buongiorno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Juan Jesus",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Billy Gilmour",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Neres",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Scott McTominay",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Noah Okafor",
+      "pos": [
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Romelu Lukaku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amir Rrahmani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Philip Billing",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Rafa Marín",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathías Olivera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni Simeone",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Matteo Politano",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giovanni Di Lorenzo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cyril Ngonge",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Pasquale Mazzocchi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Leonardo Spinazzola",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stanislav Lobotka",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giacomo Raspadori",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Simone Scuffet",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "André-Frank Zambo Anguissa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

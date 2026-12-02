@@ -1,0 +1,365 @@
+{
+  "id": "2006-arsenal",
+  "year": 2006,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice-campeão da Champions League 2006",
+    "en": "Champions League Runner-up 2006",
+    "es": "Subcampeón de la Champions League 2006"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal chegou à sua primeira final de Champions League em 2006 e estabeleceu um recorde da competição ao passar dez jogos sem sofrer gols, antes de perder por 2 a 1 para o Barcelona apesar de jogar a maior parte da final com um a menos.",
+    "en": "Arsenal reached their first Champions League final in 2006 and set a competition record by going ten games without conceding, before losing 2-1 to Barcelona despite playing most of the final a man down.",
+    "es": "El Arsenal alcanzó su primera final de Champions League en 2006 y estableció un récord de la competición al pasar diez partidos sin encajar, antes de perder 2-1 ante el Barcelona pese a jugar la mayor parte de la final con uno menos."
+  },
+  "players": [
+    {
+      "name": "Jens Lehmann",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Germany goalkeeper sent off early in the final after a record clean-sheet run"
+      }
+    },
+    {
+      "name": "Manuel Almunia",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish deputy goalkeeper backing up Jens Lehmann"
+      }
+    },
+    {
+      "name": "Emmanuel Eboue",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "energetic Ivorian right-back who attacked relentlessly down the flank"
+      }
+    },
+    {
+      "name": "Kolo Toure",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "athletic Ivorian centre-back at the heart of the record-breaking defence"
+      }
+    },
+    {
+      "name": "Philippe Senderos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young Swiss defender who stepped up impressively in the run to Paris"
+      }
+    },
+    {
+      "name": "Sol Campbell",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "powerful England centre-half who returned to head Arsenal in front in the final"
+      }
+    },
+    {
+      "name": "Ashley Cole",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England left-back rated among the best in the world in his position"
+      }
+    },
+    {
+      "name": "Mathieu Flamini",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless Frenchman deployed at left-back in the final out of position"
+      }
+    },
+    {
+      "name": "Gilberto Silva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Brazil World Cup winner shielding the defence as 'the Invisible Wall'"
+      }
+    },
+    {
+      "name": "Cesc Fabregas",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "teenage Spanish playmaker already running Arsenal's midfield with maturity"
+      }
+    },
+    {
+      "name": "Gael Clichy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young French left-back offering depth behind Ashley Cole"
+      }
+    },
+    {
+      "name": "Alexander Hleb",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "silky Belarusian dribbler who linked play in the final third"
+      }
+    },
+    {
+      "name": "Robert Pires",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "France winger controversially substituted after Lehmann's red card in the final"
+      }
+    },
+    {
+      "name": "Freddie Ljungberg",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Sweden winger with a knack for arriving late in the box"
+      }
+    },
+    {
+      "name": "Jose Antonio Reyes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gifted Spanish forward providing flair and unpredictability"
+      }
+    },
+    {
+      "name": "Thierry Henry",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "France captain and Arsenal's all-time great who carried the side to Paris"
+      }
+    },
+    {
+      "name": "Robin van Persie",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "elegant young Dutch forward whose talent was beginning to shine"
+      }
+    },
+    {
+      "name": "Emmanuel Adebayor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful Togolese striker signed in January to add presence up top"
+      }
+    },
+    {
+      "name": "Abou Diaby",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "elegant French midfielder whose promise was hampered by injuries"
+      }
+    },
+    {
+      "name": "Johan Djourou",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Swiss defender developing as depth at the back"
+      }
+    },
+    {
+      "name": "Justin Hoyte",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "academy full-back featuring on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Quincy Owusu-Abeyie",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick Dutch-Ghanaian winger added for squad depth in cup competitions"
+      }
+    }
+  ]
+}

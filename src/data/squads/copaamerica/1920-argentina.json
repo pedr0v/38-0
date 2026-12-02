@@ -1,0 +1,193 @@
+{
+  "id": "copaamerica-1920-argentina",
+  "year": 1920,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1920",
+    "en": "1920 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1920"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1920.",
+    "en": "This team finished second in the 1920 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1920."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Atilio Badalini",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Florindo Bearzotti",
+      "no": null,
+      "club": "Belgrano (Rosario)",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodolfo Bruzzone",
+      "no": null,
+      "club": "Sportivo Palermo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pedro Calomino",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio Cortella",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Antonio de Miguel",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Dellavalle",
+      "no": null,
+      "club": "Belgrano (Córdoba)",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Echeverría",
+      "no": null,
+      "club": "Estudiantes (LP)",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Angel Frumento",
+      "no": null,
+      "club": "Banfield",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Julio Libonatti",
+      "no": null,
+      "club": "Newell's Old Boys",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fausto Lucarelli",
+      "no": null,
+      "club": "Banfield",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Presta",
+      "no": null,
+      "club": "Porteño",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Américo Tesoriere",
+      "no": null,
+      "club": "Boca Juniors",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eduardo Uslenghi",
+      "no": null,
+      "club": "Porteño",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

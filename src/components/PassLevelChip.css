@@ -1,0 +1,34 @@
+/* The Passport level of a player (season of the miles): a ranking row and the public profile.
+   The box takes the theme ink and card paper, so it reads in the light and in the dark theme. */
+.pass-level-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font: 400 12px/1 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* The seal "Passaporte completo" fills the box with yellow. Yellow is the same in both themes, so
+   the lettering stays dark in both. */
+.pass-level-chip.has-seal {
+  border-color: #221c13;
+  background: var(--yellow);
+  color: #221c13;
+}
+/* The line of the public profile: the same box with room for the tier and the bonus. */
+.pass-level-chip.is-full {
+  height: auto;
+  min-height: 26px;
+  padding: 4px 10px;
+  font-size: 14px;
+  white-space: normal;
+  text-align: center;
+  text-transform: uppercase;
+}

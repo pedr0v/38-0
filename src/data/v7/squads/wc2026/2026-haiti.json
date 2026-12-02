@@ -1,0 +1,431 @@
+{
+  "id": "2026-haiti",
+  "year": 2026,
+  "club": "Haiti",
+  "shortName": "HAI",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#00209F",
+    "secondary": "#D21034"
+  },
+  "curiosity": {
+    "pt": "O Haiti volta à Copa do Mundo após 1974, classificando-se mesmo jogando longe de casa por questões de segurança.",
+    "en": "Haiti returns to the World Cup after 1974, qualifying even while playing away from home for security reasons.",
+    "es": "Haití vuelve a la Copa del Mundo tras 1974, clasificándose incluso jugando lejos de casa por cuestiones de seguridad."
+  },
+  "players": [
+    {
+      "name": "Johny Placide",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro experiente e veterano da seleção haitiana.",
+          "en": "Experienced, veteran goalkeeper of the Haitian national team.",
+          "es": "Portero experimentado y veterano de la selección haitiana."
+        }
+      }
+    },
+    {
+      "name": "Josué Duverger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva da seleção haitiana.",
+          "en": "Backup goalkeeper of the Haitian national team.",
+          "es": "Portero suplente de la selección haitiana."
+        }
+      }
+    },
+    {
+      "name": "Carlens Arcus",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor com passagem pelo futebol francês e turco.",
+          "en": "Defender with stints in French and Turkish football.",
+          "es": "Defensor con pasos por el fútbol francés y turco."
+        }
+      }
+    },
+    {
+      "name": "Ricardo Adé",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro de força física na defesa do Haiti.",
+          "en": "Physically strong centre-back in Haiti's defence.",
+          "es": "Central de fuerza física en la defensa de Haití."
+        }
+      }
+    },
+    {
+      "name": "Hannes Delcroix",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro de Premier League pelo Burnley, reforço de peso na defesa.",
+          "en": "Premier League centre-back at Burnley, a major boost to the defence.",
+          "es": "Central de Premier League en el Burnley, gran refuerzo en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Jean-Kévin Duverne",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor sólido formado na França.",
+          "en": "Solid defender developed in France.",
+          "es": "Defensor sólido formado en Francia."
+        }
+      }
+    },
+    {
+      "name": "Carl Sainté",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito versátil dos Grenadiers.",
+          "en": "Versatile right-back for the Grenadiers.",
+          "es": "Lateral derecho versátil de los Grenadiers."
+        }
+      }
+    },
+    {
+      "name": "Jean-Ricner Bellegarde",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia do Wolverhampton e principal estrela do Haiti, com técnica e potência no meio-campo.",
+          "en": "Wolverhampton midfielder and Haiti's standout star, blending technique and power in midfield.",
+          "es": "Mediocampista del Wolverhampton y gran estrella de Haití, con técnica y potencia en el mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Danley Jean Jacques",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de boa marcação no meio-campo.",
+          "en": "Defensive midfielder with good marking in midfield.",
+          "es": "Mediocampista defensivo de buena marca en el mediocampo."
+        }
+      }
+    },
+    {
+      "name": "Alexandre Pierre",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro formado no futebol francês, opção entre os palos.",
+          "en": "Goalkeeper developed in French football, an option between the posts.",
+          "es": "Portero formado en el fútbol francés, opción bajo los palos."
+        }
+      }
+    },
+    {
+      "name": "Keeto Thermoncy",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Jovem defensor com passagem pela base do Young Boys.",
+          "en": "Young defender who came through the Young Boys academy.",
+          "es": "Joven defensor con paso por la cantera del Young Boys."
+        }
+      }
+    },
+    {
+      "name": "Martin Expérience",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro com rodagem na segunda divisão francesa pelo Nancy.",
+          "en": "Centre-back with experience in France's second tier at Nancy.",
+          "es": "Central con rodaje en la segunda división francesa con el Nancy."
+        }
+      }
+    },
+    {
+      "name": "Duke Lacroix",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Lateral-direito atuando no futebol norte-americano.",
+          "en": "Right-back playing in North American football.",
+          "es": "Lateral derecho que juega en el fútbol norteamericano."
+        }
+      }
+    },
+    {
+      "name": "Garven Metusala",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Defensor versátil que reforçou a convocação final do Haiti.",
+          "en": "Versatile defender added to Haiti's final call-up.",
+          "es": "Defensor versátil que reforzó la convocatoria final de Haití."
+        }
+      }
+    },
+    {
+      "name": "Wilguens Paugain",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo que atua na Bélgica pelo Zulte Waregem.",
+          "en": "Left-back playing in Belgium for Zulte Waregem.",
+          "es": "Lateral izquierdo que juega en Bélgica con el Zulte Waregem."
+        }
+      }
+    },
+    {
+      "name": "Josué Casimir",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante formado no futebol francês, atuando pelo Auxerre.",
+          "en": "Defensive midfielder developed in France, playing for Auxerre.",
+          "es": "Mediocampista defensivo formado en Francia, juega en el Auxerre."
+        }
+      }
+    },
+    {
+      "name": "Dominique Simon",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante com experiência no futebol do leste europeu.",
+          "en": "Defensive midfielder with experience in Eastern European football.",
+          "es": "Mediocampista defensivo con experiencia en el fútbol del este europeo."
+        }
+      }
+    },
+    {
+      "name": "Woodensky Pierre",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Único jogador da liga local, do Violette AC, na seleção.",
+          "en": "Only home-based player, from Violette AC, in the squad.",
+          "es": "Único jugador de la liga local, del Violette AC, en la selección."
+        }
+      }
+    },
+    {
+      "name": "Derrick Etienne Jr.",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz e driblador com rodagem na MLS, perigo pelos flancos.",
+          "en": "Fast, dribbling winger with MLS experience, a threat down the flanks.",
+          "es": "Extremo veloz y regateador con rodaje en la MLS, peligro por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Frantzdy Pierrot",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante artilheiro e referência ofensiva do Haiti.",
+          "en": "Goalscoring striker and Haiti's attacking focal point.",
+          "es": "Delantero centro goleador y referencia ofensiva de Haití."
+        }
+      }
+    },
+    {
+      "name": "Wilson Isidor",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante do Sunderland que trocou a França pelo Haiti; potência e faro de gol.",
+          "en": "Sunderland striker who switched from France to Haiti; power and a sharp goal instinct.",
+          "es": "Delantero centro del Sunderland que cambió Francia por Haití; potencia y olfato de gol."
+        }
+      }
+    },
+    {
+      "name": "Duckens Nazon",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante goleador histórico recente da seleção.",
+          "en": "Forward who is a recent historic goalscorer for the national team.",
+          "es": "Atacante goleador histórico reciente de la selección."
+        }
+      }
+    },
+    {
+      "name": "Don Deedson Louicius",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta jovem e veloz em ascensão.",
+          "en": "Young, fast winger on the rise.",
+          "es": "Extremo joven y veloz en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Ruben Providence",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante formado no PSG, opção ofensiva.",
+          "en": "Forward developed at PSG, an attacking option.",
+          "es": "Atacante formado en el PSG, opción ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Yassin Fortune",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta jovem atuando no futebol português pelo Vizela.",
+          "en": "Young winger playing in Portuguese football for Vizela.",
+          "es": "Extremo joven que juega en el fútbol portugués con el Vizela."
+        }
+      }
+    },
+    {
+      "name": "Lenny Joseph",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante que defende o Ferencváros, opção de velocidade no ataque.",
+          "en": "Forward at Ferencváros, a pace option in attack.",
+          "es": "Atacante del Ferencváros, opción de velocidad en el ataque."
+        }
+      }
+    }
+  ]
+}

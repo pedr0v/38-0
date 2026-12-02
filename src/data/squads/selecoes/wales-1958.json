@@ -1,0 +1,187 @@
+{
+  "id": "wales-1958",
+  "year": 1958,
+  "club": "Wales",
+  "shortName": "WAL",
+  "title": {
+    "pt": "Quartas de final 1958",
+    "en": "Quarter-finalists 1958",
+    "es": "Cuartos de final 1958"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#D5001C",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Em sua única Copa do Mundo até 2022, o País de Gales chegou às quartas de final na Suécia, mas perdeu seu craque John Charles por lesão, e então caiu por 1 a 0 diante do Brasil com um gol de um Pelé de 17 anos — o primeiro dele numa Copa do Mundo.",
+    "en": "In their only World Cup until 2022, Wales reached the quarter-finals in Sweden but lost their talisman John Charles to injury, then fell 1-0 to Brazil to a goal by a 17-year-old Pelé — his first ever in a World Cup.",
+    "es": "En su único Mundial hasta 2022, Gales llegó a los cuartos de final en Suecia, pero perdió a su estrella John Charles por lesión, y luego cayó por 1 a 0 ante Brasil con un gol de un Pelé de 17 años — el primero de él en un Mundial."
+  },
+  "players": [
+    {
+      "name": "John Charles",
+      "pos": [
+        "CA",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'Gentle Giant' and Juventus great was Wales's totem; injured by Hungary, he missed the quarter-final that Brazil edged 1-0."
+      }
+    },
+    {
+      "name": "Jack Kelsey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Arsenal goalkeeper whose superb display against Brazil kept the score to a single Pelé goal."
+      }
+    },
+    {
+      "name": "Ivor Allchurch",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "The 'Golden Boy of Welsh football', his thunderous volley against Hungary set up the play-off win."
+      }
+    },
+    {
+      "name": "Cliff Jones",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Lightning winger, soon a Tottenham Double-winner, who terrorised full-backs throughout the Sweden campaign."
+      }
+    },
+    {
+      "name": "Terry Medwin",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the only goal in the play-off win over Hungary that sent Wales into the quarter-finals."
+      }
+    },
+    {
+      "name": "Dave Bowen",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and Arsenal wing-half who marshalled Wales through their historic run to the last eight."
+      }
+    },
+    {
+      "name": "Mel Charles",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "John's brother, a versatile and powerful half-back who excelled across the tournament in Sweden."
+      }
+    },
+    {
+      "name": "Mel Hopkins",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Tottenham left-back who held firm against Garrincha in the quarter-final defeat to Brazil."
+      }
+    },
+    {
+      "name": "Stuart Williams",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "West Brom defender who was a dependable presence in the Welsh back line all summer."
+      }
+    },
+    {
+      "name": "Derrick Sullivan",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Cardiff City utility man who filled several roles as Wales navigated the group and play-off."
+      }
+    },
+    {
+      "name": "Colin Webster",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Stepped in to lead the line against Brazil after John Charles's injury ruled the talisman out."
+      }
+    },
+    {
+      "name": "Ron Hewitt",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Forward who featured in the group games as Wales battled to qualify from a tough section."
+      }
+    },
+    {
+      "name": "Vic Crowe",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Aston Villa wing-half who provided midfield cover during the Sweden campaign."
+      }
+    },
+    {
+      "name": "Ken Jones",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Full-back among the squad who supported Wales's only World Cup appearance for 64 years."
+      }
+    }
+  ]
+}

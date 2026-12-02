@@ -1,0 +1,390 @@
+{
+  "id": "2006-sao-paulo",
+  "year": 2006,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Brasileirão 2006",
+    "en": "Brasileirão 2006",
+    "es": "Brasileirão 2006"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Tricolor de Muricy Ramalho liderou 28 das 38 rodadas e confirmou o tetra com empate diante do Athletico-PR no Morumbi.",
+    "en": "Muricy Ramalho's Tricolor led 28 of the 38 matchdays and confirmed its fourth title with a draw against Athletico-PR at the Morumbi.",
+    "es": "El Tricolor de Muricy Ramalho lideró 28 de las 38 jornadas y confirmó el tetra con un empate ante el Athletico-PR en el Morumbi."
+  },
+  "players": [
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "maior goleiro-artilheiro da história, eleito o melhor jogador do Brasileirão 2006"
+      }
+    },
+    {
+      "name": "Bosco",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva imediato e fiel escudeiro de Rogério Ceni"
+      }
+    },
+    {
+      "name": "Ilsinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-driblador, Bola de Prata de 2006"
+      }
+    },
+    {
+      "name": "Alex Silva",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria de Cotia em ascensão no elenco do tetra"
+      }
+    },
+    {
+      "name": "Fabão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "xerife remanescente do Mundial de 2005"
+      }
+    },
+    {
+      "name": "Miranda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 2006 e virou pilar da defesa tricolor"
+      }
+    },
+    {
+      "name": "Edcarlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de rodízio com bom jogo aéreo"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral experiente, campeão mundial pelo clube em 2005"
+      }
+    },
+    {
+      "name": "Fábio Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria de Cotia, anos depois campeão mundial pelo Corinthians"
+      }
+    },
+    {
+      "name": "Mineiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "motorzinho do meio-campo, foi à Copa do Mundo de 2006"
+      }
+    },
+    {
+      "name": "Josué",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de regularidade impressionante, futuro capitão na Seleção"
+      }
+    },
+    {
+      "name": "Denílson",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia vendida ao Arsenal no meio da campanha do tetra"
+      }
+    },
+    {
+      "name": "Danilo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de armação e liderança do tetracampeonato"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia versátil que abria o campo pela direita"
+      }
+    },
+    {
+      "name": "Lenílson",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocista que marcou gol até na final da Libertadores daquele ano"
+      }
+    },
+    {
+      "name": "Thiago Ribeiro",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem útil no rodízio de Muricy"
+      }
+    },
+    {
+      "name": "Aloísio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o 'Boi Bandido', referência de área e Bola de Prata em 2006"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de mobilidade presente no jogo do título"
+      }
+    },
+    {
+      "name": "Flávio Kretzer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "terceiro goleiro do elenco tetracampeão"
+      }
+    },
+    {
+      "name": "André Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou em 2006 e iniciou ali a série de três títulos seguidos"
+      }
+    },
+    {
+      "name": "Reasco",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral equatoriano polivalente do elenco do tetra"
+      }
+    },
+    {
+      "name": "Ramalho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de contenção útil no rodízio de Muricy"
+      }
+    },
+    {
+      "name": "Rodrigo Fabri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia experiente que somou na campanha do tetra"
+      }
+    },
+    {
+      "name": "Alex Dias",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante rodado como opção no elenco campeão"
+      }
+    }
+  ]
+}

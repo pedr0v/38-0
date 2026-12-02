@@ -1,0 +1,274 @@
+{
+  "id": "2015-lyon",
+  "year": 2015,
+  "club": "Lyon",
+  "shortName": "OL",
+  "title": {
+    "pt": "Vice da Ligue 1 2015",
+    "en": "Ligue 1 2015 runners-up",
+    "es": "Subcampeón de la Ligue 1 2015"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#1d3a8f"
+  },
+  "curiosity": {
+    "pt": "Com Hubert Fournier no comando, o Lyon terminou a Ligue 1 2014–15 em segundo, com 75 pontos, oito a menos que o campeão Paris Saint-Germain, contra quem empatou os dois jogos por 1 a 1. Alexandre Lacazette foi o artilheiro do campeonato com 27 gols, 31 na temporada. Na Europa League, o time caiu ainda no play-off diante do Astra Giurgiu.",
+    "en": "With Hubert Fournier in charge, Lyon finished the 2014–15 Ligue 1 in second place on 75 points, eight behind champions Paris Saint-Germain, with whom they drew 1-1 in both meetings. Alexandre Lacazette was the league's top scorer with 27 goals, 31 in all competitions. In the Europa League, Lyon went out in the play-off round against Astra Giurgiu.",
+    "es": "Con Hubert Fournier como técnico, el Lyon terminó segundo en la Ligue 1 2014–15 con 75 puntos, ocho menos que el campeón Paris Saint-Germain, con el que empató 1 a 1 en los dos partidos. Alexandre Lacazette fue el goleador del campeonato con 27 tantos, 31 en la temporada. En la Europa League, el equipo quedó afuera en el play-off ante el Astra Giurgiu."
+  },
+  "players": [
+    {
+      "name": "Anthony Lopes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mehdi Zeffane",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Henri Bedimo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bakary Koné",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Milan Biševac",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gueïda Fofana",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clément Grenier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Yoann Gourcuff",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexandre Lacazette",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rachid Ghezzal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordan Ferri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christophe Jallet",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mouhamadou Dabo",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Steed Malbranque",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nabil Fekir",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohamed Yattara",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Clinton N'Jie",
+      "pos": [
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxime Gonalons",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lindsay Rose",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Samuel Umtiti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Corentin Tolisso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yassine Benzia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxwel Cornet",
+      "pos": [
+        "PE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arnold Mvuemba",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Farès Bahlouli",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

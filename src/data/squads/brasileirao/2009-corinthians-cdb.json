@@ -1,0 +1,361 @@
+{
+  "id": "2009-corinthians-cdb",
+  "year": 2009,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Copa do Brasil 2009",
+    "en": "Copa do Brasil 2009",
+    "es": "Copa do Brasil 2009"
+  },
+  "titleType": "copadobrasil",
+  "league": "brasileirao",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Marca o retorno triunfal do Timão à elite com Ronaldo Fenômeno: mesmo fora de forma, o craque foi decisivo, e o Corinthians de Mano Menezes bateu o Internacional para erguer o tricampeonato da Copa do Brasil.",
+    "en": "It marked the Timão's triumphant return to the elite with Ronaldo Fenômeno: even out of shape, the star was decisive, and Mano Menezes's Corinthians beat Internacional to lift their third Copa do Brasil.",
+    "es": "Marca el regreso triunfal del Timão a la élite con Ronaldo Fenómeno: aun sin estar en forma, el crack fue decisivo, y el Corinthians de Mano Menezes venció al Internacional para levantar el tricampeonato de la Copa do Brasil."
+  },
+  "players": [
+    {
+      "name": "Felipe",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro titular e referência da campanha do tri"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Alessandro",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral direito titular e capitão do título de 2009"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "líder da zaga com gols importantes na campanha"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dupla de zaga no título sobre o Internacional"
+      }
+    },
+    {
+      "name": "André Santos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral ofensivo, futuro Seleção e Arsenal, marcou na campanha"
+      }
+    },
+    {
+      "name": "Cristian",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante argentino de marcação no meio-campo campeão"
+      }
+    },
+    {
+      "name": "Elias",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "motor do meio, futuro Seleção, Atlético de Madri e Sporting"
+      }
+    },
+    {
+      "name": "Douglas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia criativo da armação do tricampeonato"
+      }
+    },
+    {
+      "name": "Jorge Henrique",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pela direita, raça e gols na campanha do tri"
+      }
+    },
+    {
+      "name": "Dentinho",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "joia da base com gols decisivos, depois ídolo do Shakhtar"
+      }
+    },
+    {
+      "name": "Ronaldo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Fenômeno, fora de forma mas decisivo no retorno triunfal"
+      }
+    },
+    {
+      "name": "Boquita",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino de rodízio no meio-campo do título"
+      }
+    },
+    {
+      "name": "Jean",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de rodízio na campanha campeã"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante opção no ataque do tricampeonato"
+      }
+    },
+    {
+      "name": "Edno",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pelos lados no elenco campeão"
+      }
+    },
+    {
+      "name": "Morais",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de reposição na campanha do título"
+      }
+    },
+    {
+      "name": "Diego",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do grupo do tricampeonato"
+      }
+    },
+    {
+      "name": "Otacílio Neto",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil de reposição no elenco campeão"
+      }
+    },
+    {
+      "name": "Marcelinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia jovem completando o grupo do tri"
+      }
+    },
+    {
+      "name": "Diogo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante do banco no título de 2009"
+      }
+    },
+    {
+      "name": "Aldo Bobadilla",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro paraguaio de reserva no elenco campeão"
+      }
+    }
+  ]
+}

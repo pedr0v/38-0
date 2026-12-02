@@ -1,0 +1,362 @@
+{
+  "id": "2006-sport-b",
+  "year": 2006,
+  "club": "Sport",
+  "shortName": "SPT",
+  "title": {
+    "pt": "Série B 2006",
+    "en": "Série B 2006",
+    "es": "Série B 2006"
+  },
+  "titleType": "serieb",
+  "league": "brasileirao",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E30613",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Puxado por Fumagalli, artilheiro do campeonato com 18 gols, o Leão da Ilha do Retiro terminou em segundo com 64 pontos e selou o acesso à Série A de 2007.",
+    "en": "Led by Fumagalli, the championship's top scorer with 18 goals, the Leão da Ilha do Retiro finished second with 64 points and sealed promotion to the 2007 Série A.",
+    "es": "Impulsado por Fumagalli, máximo goleador del campeonato con 18 goles, el Leão da Ilha do Retiro terminó segundo con 64 puntos y selló el ascenso a la Série A de 2007."
+  },
+  "players": [
+    {
+      "name": "Magrão",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro ídolo eterno da Ilha do Retiro, peça-chave do acesso"
+      }
+    },
+    {
+      "name": "Gustavo Nascimento",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco do acesso de 2006"
+      }
+    },
+    {
+      "name": "Marcos Tamandaré",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular da campanha do Leão"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo da defesa do acesso rubro-negro"
+      }
+    },
+    {
+      "name": "Durval",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro líder, multicampeão e ídolo do Sport"
+      }
+    },
+    {
+      "name": "Kleber Romero",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "parceiro de zaga firme na campanha do acesso"
+      }
+    },
+    {
+      "name": "Dão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de revezamento do elenco rubro-negro"
+      }
+    },
+    {
+      "name": "Ney Santos",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral reserva do grupo do acesso de 2006"
+      }
+    },
+    {
+      "name": "Hamilton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante togolês de marcação no meio-campo do Leão"
+      }
+    },
+    {
+      "name": "Ticão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista de equilíbrio da campanha do acesso"
+      }
+    },
+    {
+      "name": "Éverton",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante reserva do elenco rubro-negro de 2006"
+      }
+    },
+    {
+      "name": "Geraldo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "camisa 10 e armador do meio-campo do Leão"
+      }
+    },
+    {
+      "name": "Diego Silva Patriota",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia de criação do elenco do acesso"
+      }
+    },
+    {
+      "name": "Wellington",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia-atacante goleador, fez 11 gols na temporada"
+      }
+    },
+    {
+      "name": "Fumagalli",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro da Série B 2006 com 18 gols, alma do acesso do Leão"
+      }
+    },
+    {
+      "name": "Marco Antônio",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta de velocidade do ataque rubro-negro"
+      }
+    },
+    {
+      "name": "Anderson Aquino",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de referência na campanha do acesso"
+      }
+    },
+    {
+      "name": "Bibi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante de área do grupo do acesso de 2006"
+      }
+    },
+    {
+      "name": "Jadílson",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva de movimentação do Leão"
+      }
+    },
+    {
+      "name": "Bruno Recife",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva do elenco rubro-negro de 2006"
+      }
+    },
+    {
+      "name": "Da Silva",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante reserva do grupo do acesso"
+      }
+    },
+    {
+      "name": "P. Oliveira",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meio-campista reserva do elenco do acesso de 2006"
+      }
+    }
+  ]
+}

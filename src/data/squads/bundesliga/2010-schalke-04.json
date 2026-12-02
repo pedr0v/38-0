@@ -1,0 +1,314 @@
+{
+  "id": "2010-schalke-04",
+  "year": 2010,
+  "club": "Schalke 04",
+  "shortName": "SCH",
+  "title": {
+    "pt": "Vice da Bundesliga 2010",
+    "en": "Bundesliga 2010 runners-up",
+    "es": "Subcampeón de la Bundesliga 2010"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#004d9d",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Na primeira temporada de Felix Magath, um Schalke jovem e em crise financeira chegou à liderança na 28ª rodada, mas a perdeu na seguinte com um 2 a 1 do Bayern em Gelsenkirchen, em abril de 2010. Terminou em segundo, com 65 pontos, cinco atrás do Bayern, o nono segundo lugar da sua história, e voltou à Champions. Kevin Kurányi fez 18 gols. O Bayern também o eliminou na semifinal da Copa, por 1 a 0 na prorrogação.",
+    "en": "In Felix Magath's first season, a young and financially stretched Schalke went top on matchday 28 but lost the lead the following week with a 2-1 home defeat to Bayern in April 2010. They finished second on 65 points, five behind Bayern, the ninth runners-up finish in the club's history, and returned to the Champions League. Kevin Kurányi scored 18 goals. Bayern also beat them 1-0 after extra time in the DFB-Pokal semi-finals.",
+    "es": "En la primera temporada de Felix Magath, un Schalke joven y con problemas financieros llegó a la punta en la jornada 28, pero la perdió en la siguiente con un 2 a 1 del Bayern en Gelsenkirchen, en abril de 2010. Terminó segundo con 65 puntos, cinco menos que el Bayern, el noveno segundo puesto de su historia, y volvió a la Champions. Kevin Kurányi marcó 18 goles. El Bayern también lo eliminó en semifinales de la Copa, 1 a 0 en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Manuel Neuer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Heiko Westermann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tore Reginiussen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Benedikt Höwedes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcelo Bordon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hao Junmin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mineiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Edu",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ivan Rakitić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexander Baumjohann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Peer Kluge",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerald Asamoah",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jan Morávek",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jefferson Farfán",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Gavranović",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vasilios Pliatsikas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lukas Schmitz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Kurányi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Zambrano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Vicente Sánchez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christoph Moritz",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Levan Kenia",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Joël Matip",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Besart Ibraimi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Levan Kobiashvili",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lewis Holtby",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Halil Altıntop",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ľuboš Hanzel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "id": "mexico-1970",
+  "year": 1970,
+  "club": "Mexico",
+  "shortName": "MEX",
+  "title": {
+    "pt": "Quartas de final 1970",
+    "en": "Quarterfinals 1970",
+    "es": "Cuartos de final 1970"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#006847",
+    "secondary": "#CE1126"
+  },
+  "curiosity": {
+    "pt": "Anfitrião do torneio que muitos consideram o maior de todos, o México passou invicto pela sua chave — privado da liderança apenas por sorteio — e chegou às primeiras quartas de final de Copa do Mundo, impulsionado por mais de 100.000 torcedores no Azteca — e o reserva Juan Ignacio Basaguren tornou-se o primeiro substituto a marcar um gol em Copas.",
+    "en": "Hosts of the tournament many call the greatest ever, Mexico went unbeaten through their group — denied top spot only by a drawing of lots — and reached a first World Cup quarterfinal, roared on by over 100,000 at the Azteca — and substitute Juan Ignacio Basaguren became the first sub ever to score a World Cup goal.",
+    "es": "Anfitrión del torneo que muchos consideran el mejor de todos, México pasó invicto por su grupo — privado del primer puesto solo por un sorteo — y llegó a unos primeros cuartos de final de Copa del Mundo, alentado por más de 100.000 espectadores en el Azteca — y el suplente Juan Ignacio Basaguren se convirtió en el primer sustituto en marcar un gol en un Mundial."
+  },
+  "players": [
+    {
+      "name": "Enrique Borja",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Club América's superstar No. 9 and the face of Mexican football, who had announced himself by scoring against France at Wembley in 1966."
+      }
+    },
+    {
+      "name": "Gustavo Peña",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "The captain whose nerveless penalty against Belgium at the Azteca sent the hosts into their first World Cup quarterfinal."
+      }
+    },
+    {
+      "name": "Ignacio Calderón",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Guadalajara's goalkeeper kept clean sheets against the Soviet Union and Belgium to carry the hosts through the group unbeaten."
+      }
+    },
+    {
+      "name": "Javier Guzmán",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Cruz Azul's elegant stopper at the heart of the defence, undone only by a cruel deflected own goal in the quarterfinal against Italy."
+      }
+    },
+    {
+      "name": "Aarón Padilla",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Pumas winger whose pace stretched defences on either flank throughout the hosts' run to the last eight."
+      }
+    },
+    {
+      "name": "José Vantolrá",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Toluca's overlapping right-back, son of Martín Vantolrá who had played for Spain at the 1934 World Cup."
+      }
+    },
+    {
+      "name": "Javier Valdivia",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored twice in the 4-0 rout of El Salvador that set up the hosts' charge out of the group."
+      }
+    },
+    {
+      "name": "Héctor Pulido",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Cruz Azul's tireless ball-winner who anchored the midfield through the unbeaten group stage."
+      }
+    },
+    {
+      "name": "José Luis González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Put Mexico ahead of Italy in the Toluca quarterfinal — for twelve glorious minutes the hosts dreamed of the semifinals."
+      }
+    },
+    {
+      "name": "Antonio Munguía",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Playmaker of the great Cruz Azul side who linked midfield and attack for the hosts."
+      }
+    },
+    {
+      "name": "Mario Pérez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Club América's dependable left-back, a fixture of the back line throughout the home World Cup."
+      }
+    },
+    {
+      "name": "Horacio López Salgado",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": "The 21-year-old baby of the squad who went on to become a Cruz Azul scoring legend of the decade."
+      }
+    },
+    {
+      "name": "Javier Fragoso",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Veteran of 1966 who got on the scoresheet in the 4-0 win over El Salvador at the Azteca."
+      }
+    },
+    {
+      "name": "Isidoro Díaz",
+      "pos": [
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Winger from Guadalajara's 'Campeonísimo' era, at his third straight World Cup after 1962 and 1966."
+      }
+    },
+    {
+      "name": "Mario Velarde",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Pumas midfielder and veteran of the 1962 World Cup who gave the engine room experience before moving into coaching."
+      }
+    },
+    {
+      "name": "Juan Ignacio Basaguren",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench against El Salvador and made history as the first substitute ever to score a World Cup goal."
+      }
+    },
+    {
+      "name": "Guillermo Hernández",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Club América centre-back who provided steel in reserve behind the first-choice pairing."
+      }
+    },
+    {
+      "name": "Marcos Rivas",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Atlante's midfield workhorse, ready to step in whenever the engine room needed fresh legs."
+      }
+    },
+    {
+      "name": "Juan Manuel Alejándrez",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Versatile defender from the all-conquering Cruz Azul side that supplied the spine of the squad."
+      }
+    },
+    {
+      "name": "Francisco Montes",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veracruz defender and the squad's outsider, called up from outside the capital's giants."
+      }
+    },
+    {
+      "name": "Antonio Mota",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Necaxa's goalkeeper, the trusted understudy to Calderón through the home tournament."
+      }
+    },
+    {
+      "name": "Francisco Castrejón",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Pumas' young third-choice goalkeeper, soaking up the atmosphere of a home World Cup."
+      }
+    }
+  ]
+}

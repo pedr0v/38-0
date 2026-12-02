@@ -1,0 +1,367 @@
+{
+  "id": "1968-man-united",
+  "year": 1968,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "European Cup 1968",
+    "en": "European Cup 1968",
+    "es": "European Cup 1968"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Manchester United se tornou o primeiro clube inglês a vencer a Copa dos Campeões da Europa, batendo o Benfica por 4 a 1 em Wembley, dez anos após o desastre aéreo de Munique.",
+    "en": "Manchester United became the first English club to win the European Cup, beating Benfica 4-1 at Wembley ten years after the Munich air disaster.",
+    "es": "El Manchester United se convirtió en el primer club inglés en ganar la Copa de Europa, venciendo al Benfica por 4 a 1 en Wembley, diez años después del desastre aéreo de Múnich."
+  },
+  "players": [
+    {
+      "name": "Alex Stepney",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "goalkeeper whose late save from Eusebio in normal time kept United alive in the 1968 final"
+      }
+    },
+    {
+      "name": "Jimmy Rimmer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve keeper who later won a European Cup of his own at Aston Villa"
+      }
+    },
+    {
+      "name": "Shay Brennan",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Republic of Ireland full-back and Munich survivor at right-back in the 1968 final"
+      }
+    },
+    {
+      "name": "Tony Dunne",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick, reliable Irish left-back and a fixture of the great 1960s United side"
+      }
+    },
+    {
+      "name": "Bill Foulkes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Munich survivor and rock at the heart of defence who scored the vital semi-final goal in Madrid"
+      }
+    },
+    {
+      "name": "Nobby Stiles",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tenacious midfield enforcer who won the 1966 World Cup with England and marked Eusebio out of the final"
+      }
+    },
+    {
+      "name": "David Sadler",
+      "pos": [
+        "ZAG",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "versatile defender-midfielder who slotted in across the back line and scored in the European semi-final"
+      }
+    },
+    {
+      "name": "Pat Crerand",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "cultured Scottish playmaker whose passing dictated the rhythm of the European champions"
+      }
+    },
+    {
+      "name": "Bobby Charlton",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "1966 Ballon d'Or winner, World Cup hero and captain who scored twice in the 1968 European Cup final"
+      }
+    },
+    {
+      "name": "George Best",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the 1968 Ballon d'Or winner, a mesmerising dribbler regarded as Britain's first football superstar"
+      }
+    },
+    {
+      "name": "Denis Law",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "the 1964 Ballon d'Or 'King', a lethal striker who missed the final injured but defined the era"
+      }
+    },
+    {
+      "name": "Brian Kidd",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "local teenager who scored in the final on his 19th birthday"
+      }
+    },
+    {
+      "name": "John Aston",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "flying left winger who tormented Benfica and was United's standout man in the 1968 final"
+      }
+    },
+    {
+      "name": "David Herd",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "prolific Scottish centre-forward of the early 1960s United title sides"
+      }
+    },
+    {
+      "name": "Francis Burns",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "young Scottish full-back who featured heavily in the European campaign"
+      }
+    },
+    {
+      "name": "John Fitzpatrick",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative utility player and squad option across defence and midfield"
+      }
+    },
+    {
+      "name": "Jimmy Ryan",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide squad player who later spent decades as a United coach"
+      }
+    },
+    {
+      "name": "John Aston Sr",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran defender on the fringes of the squad in the late 1960s"
+      }
+    },
+    {
+      "name": "Carlo Sartori",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Italian-born forward who came through the youth ranks at Old Trafford"
+      }
+    },
+    {
+      "name": "Frank Kopel",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back on the bench who later starred for Dundee United"
+      }
+    },
+    {
+      "name": "Don Givens",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish striker prospect in the squad who became a Republic of Ireland regular"
+      }
+    },
+    {
+      "name": "Alan Gowling",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tall part-time amateur forward who broke into the first team in this period"
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "copaamerica-1956-chile",
+  "year": 1956,
+  "club": "Chile",
+  "shortName": "CHI",
+  "title": {
+    "pt": "Vice-campeão da Copa América de 1956",
+    "en": "1956 Copa América runners-up",
+    "es": "Subcampeón de la Copa América de 1956"
+  },
+  "curiosity": {
+    "pt": "Esta seleção terminou em segundo lugar na Copa América de 1956.",
+    "en": "This team finished second in the 1956 Copa América.",
+    "es": "Esta selección terminó segunda en la Copa América de 1956."
+  },
+  "titleType": "copaamericarunnerup",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#0039A6"
+  },
+  "players": [
+    {
+      "name": "Rodolfo Almeyda",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Álvarez",
+      "no": null,
+      "club": "Universidad Católica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Isaac Carrasco",
+      "no": null,
+      "club": "Colo Colo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ramiro Cortés",
+      "no": null,
+      "club": "Audax Italiano",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Cubillos",
+      "no": null,
+      "club": "Unión Española",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Misael Escuti",
+      "no": null,
+      "club": "Colo Colo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Espinoza",
+      "no": null,
+      "club": "Everton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Espinoza",
+      "no": null,
+      "club": "Audax Italiano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Fernández",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Goity",
+      "no": null,
+      "club": "Palestino",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enrique Hormazábal",
+      "no": null,
+      "club": "Colo Colo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "René Meléndez",
+      "no": null,
+      "club": "Everton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Manuel Muñoz",
+      "no": null,
+      "club": "Colo Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Francisco Nitsche",
+      "no": null,
+      "club": "Unión Española",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Ramírez",
+      "no": null,
+      "club": "Colo Colo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonel Sánchez",
+      "no": null,
+      "club": "Universidad de Chile",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

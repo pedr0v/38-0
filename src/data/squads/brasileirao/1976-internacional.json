@@ -1,0 +1,402 @@
+{
+  "id": "1976-internacional",
+  "year": 1976,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Brasileirão 1976",
+    "en": "Brasileirão 1976",
+    "es": "Brasileirão 1976"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Inter de Rubens Minelli venceu o Corinthians por 2 a 0 na decisão e fez o bicampeonato com 84% de aproveitamento, a campanha mais avassaladora do Brasileirão até então.",
+    "en": "Rubens Minelli's Inter beat Corinthians 2-0 in the final and clinched a back-to-back title with an 84% points record, the most overwhelming campaign in the Brasileirão up to that point.",
+    "es": "El Inter de Rubens Minelli venció al Corinthians por 2 a 0 en la final y logró el bicampeonato con un 84% de rendimiento, la campaña más avasalladora del Brasileirão hasta entonces."
+  },
+  "players": [
+    {
+      "name": "Manga",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "aos 39 anos, novamente o goleiro menos vazado do campeonato"
+      }
+    },
+    {
+      "name": "Ilo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro reserva do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Cláudio Duarte",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito do bicampeonato colorado"
+      }
+    },
+    {
+      "name": "Zé Maria",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral que apareceu na equipe na reta final de 1976"
+      }
+    },
+    {
+      "name": "Figueroa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Bola de Ouro de 1976, o chileno era considerado o melhor zagueiro do mundo"
+      }
+    },
+    {
+      "name": "Marinho Peres",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão da Seleção na Copa de 1974, reforço de peso da zaga bicampeã"
+      }
+    },
+    {
+      "name": "Hermínio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano campeão de 1975, virou reserva com a chegada de Marinho Peres"
+      }
+    },
+    {
+      "name": "Vacaria",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-esquerdo titular nas duas conquistas nacionais"
+      }
+    },
+    {
+      "name": "Chico Fraga",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral versátil do elenco bicampeão"
+      }
+    },
+    {
+      "name": "Falcão",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "maestro do bicampeonato, em ascensão para virar um dos maiores meio-campistas do mundo"
+      }
+    },
+    {
+      "name": "Caçapava",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante de equilíbrio nas duas campanhas vitoriosas"
+      }
+    },
+    {
+      "name": "Batista",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ganhou a posição em 1976 e depois chegaria à Seleção em duas Copas"
+      }
+    },
+    {
+      "name": "Carpegiani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia cerebral, referência técnica do time de Minelli"
+      }
+    },
+    {
+      "name": "Jair",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva utilizado nas duas campanhas do bi"
+      }
+    },
+    {
+      "name": "Valdomiro",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "marcou na final contra o Corinthians e foi símbolo da ponta-direita colorada"
+      }
+    },
+    {
+      "name": "Dario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Dadá Maravilha, artilheiro do campeonato com 16 gols e autor de gol na decisão"
+      }
+    },
+    {
+      "name": "Flávio Minuano",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "artilheiro de 1975, perdeu espaço com a chegada de Dario"
+      }
+    },
+    {
+      "name": "Lula",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta-esquerda titular do bicampeonato"
+      }
+    },
+    {
+      "name": "Escurinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante veloz que entrou na decisão contra o Corinthians"
+      }
+    },
+    {
+      "name": "Schneider",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro do elenco bicampeão brasileiro"
+      }
+    },
+    {
+      "name": "Beretta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro reserva nas duas campanhas vitoriosas"
+      }
+    },
+    {
+      "name": "Cedenir",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor versátil do grupo bicampeão de 1976"
+      }
+    },
+    {
+      "name": "Bolinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia reserva do time de Rubens Minelli"
+      }
+    },
+    {
+      "name": "Lino",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta reserva do elenco bicampeão colorado"
+      }
+    },
+    {
+      "name": "Djalma Duarte",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante jovem do grupo campeão de 1976"
+      }
+    }
+  ]
+}

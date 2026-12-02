@@ -1,0 +1,238 @@
+{
+  "id": "2024-leicester",
+  "year": 2024,
+  "club": "Leicester City",
+  "shortName": "LEI",
+  "title": {
+    "pt": "Championship 2024",
+    "en": "Championship 2024",
+    "es": "Championship 2024"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#003090",
+    "secondary": "#FDBE11"
+  },
+  "curiosity": {
+    "pt": "Rebaixado da Premier League no ano anterior, o Leicester de Enzo Maresca venceu o Championship 2023-24 para fazer um retorno imediato à elite.",
+    "en": "Relegated from the Premier League the previous year, Enzo Maresca's Leicester won the 2023-24 Championship to make an immediate return to the top flight.",
+    "es": "Descendido de la Premier League el año anterior, el Leicester de Enzo Maresca ganó el Championship 2023-24 para lograr un regreso inmediato a la élite."
+  },
+  "players": [
+    {
+      "name": "Mads Hermansen",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ball-playing Danish keeper signed to suit the possession style"
+      }
+    },
+    {
+      "name": "James Justin",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile full-back comfortable on either flank"
+      }
+    },
+    {
+      "name": "Jannik Vestergaard",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "towering Danish centre-back who excelled building from the back"
+      }
+    },
+    {
+      "name": "Wout Faes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Belgium international centre-back"
+      }
+    },
+    {
+      "name": "Callum Doyle",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender on loan from Manchester City"
+      }
+    },
+    {
+      "name": "Harry Winks",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "former Tottenham midfielder who orchestrated the possession game"
+      }
+    },
+    {
+      "name": "Kiernan Dewsbury-Hall",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield engine and the season's standout creator with goals and assists"
+      }
+    },
+    {
+      "name": "Wilfred Ndidi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Nigeria international ball-winner who also pushed forward to score"
+      }
+    },
+    {
+      "name": "Stephy Mavididi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "direct left winger and a constant goal threat"
+      }
+    },
+    {
+      "name": "Abdul Fatawu",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "exciting Ghanaian winger who scored a hat-trick in the title run-in"
+      }
+    },
+    {
+      "name": "Jamie Vardy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran former Premier League Golden Boot winner leading the line"
+      }
+    },
+    {
+      "name": "Patson Daka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacy Zambian striker rotating up front"
+      }
+    },
+    {
+      "name": "Ricardo Pereira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Portuguese full-back returning from injury"
+      }
+    },
+    {
+      "name": "Conor Coady",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back adding leadership in defence"
+      }
+    }
+  ]
+}

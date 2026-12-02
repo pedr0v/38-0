@@ -1,0 +1,33 @@
+/* Color roles of the member surfaces: the membership page, the in-place offer and the plan picker.
+   Each role maps to a theme token, so the dark theme adds no new color. The dark values keep the
+   text dark on yellow and on red, and keep the night and the green panels dark. */
+.benefits-page,
+.member-offer,
+.member-plans {
+  --member-night: var(--ink);
+  --member-on-night: var(--paper-card);
+  --member-on-accent: var(--ink);
+  --member-on-green: var(--paper-card);
+  --member-on-red: var(--paper-card);
+  --member-pitch: var(--green-dark);
+  --member-on-pitch: var(--paper);
+  --member-pitch-soft: color-mix(in srgb, var(--member-on-pitch) 80%, var(--member-pitch));
+  --member-pitch-rule: color-mix(in srgb, var(--member-on-pitch) 24%, var(--member-pitch));
+  --member-rule: color-mix(in srgb, var(--ink-soft) 30%, var(--paper-card));
+  --member-cell: color-mix(in srgb, var(--yellow) 45%, var(--paper-card));
+  --member-accent-text: var(--green);
+}
+
+:root[data-theme='dark'] .benefits-page,
+:root[data-theme='dark'] .member-offer,
+:root[data-theme='dark'] .member-plans {
+  --member-night: var(--paper-dark);
+  --member-on-night: var(--ink);
+  --member-on-accent: var(--paper);
+  --member-on-green: var(--ink);
+  --member-on-red: var(--paper);
+  --member-pitch: color-mix(in srgb, var(--green) 40%, var(--paper));
+  --member-on-pitch: var(--ink);
+  --member-cell: color-mix(in srgb, var(--yellow) 28%, var(--paper-card));
+  --member-accent-text: var(--green-dark);
+}

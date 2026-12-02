@@ -1,0 +1,389 @@
+{
+  "id": "2022-internacional-vice",
+  "year": 2022,
+  "club": "Internacional",
+  "shortName": "INT",
+  "title": {
+    "pt": "Vice do Brasileirão 2022",
+    "en": "Brasileirão 2022 Runners-up",
+    "es": "Subcampeón del Brasileirão 2022"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E5050F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Sob Mano Menezes, o Inter fez segundo turno de campeão e chegou aos 73 pontos, mas o Palmeiras de Abel já havia disparado rumo aos 81 do título.",
+    "en": "Under Mano Menezes, Inter played a champion's second half of the season and reached 73 points, but Abel's Palmeiras had already pulled away toward the 81 of the title.",
+    "es": "Bajo Mano Menezes, el Inter hizo una segunda ronda de campeón y llegó a 73 puntos, pero el Palmeiras de Abel ya se había disparado rumbo a los 81 del título."
+  },
+  "players": [
+    {
+      "name": "Daniel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "temporada segura no gol da campanha do vice"
+      }
+    },
+    {
+      "name": "Keiller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cria do clube como segunda opção na meta"
+      }
+    },
+    {
+      "name": "Fabricio Bustos",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "argentino intenso, dono da direita colorada"
+      }
+    },
+    {
+      "name": "Heitor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção da base na lateral direita"
+      }
+    },
+    {
+      "name": "Vitão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "afirmação como zagueiro de nível de Seleção em 2022"
+      }
+    },
+    {
+      "name": "Gabriel Mercado",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veterano argentino liderando a defesa do vice"
+      }
+    },
+    {
+      "name": "Rodrigo Moledo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "remanescente de 2020 no banco colorado"
+      }
+    },
+    {
+      "name": "Kaique Rocha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "jovem zagueiro completando o elenco do vice"
+      }
+    },
+    {
+      "name": "Renê",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "renasceu no Beira-Rio e fez a melhor temporada da carreira"
+      }
+    },
+    {
+      "name": "Moisés",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "alternativa na esquerda do time de Mano"
+      }
+    },
+    {
+      "name": "Edenílson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "capitão e líder de mais uma briga por título"
+      }
+    },
+    {
+      "name": "Johnny",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante moderno revelado no Celeiro de Ases"
+      }
+    },
+    {
+      "name": "Gabriel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "marcação de ofício no meio colorado"
+      }
+    },
+    {
+      "name": "Carlos de Pena",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "canhota uruguaia útil em várias funções"
+      }
+    },
+    {
+      "name": "Rodrigo Dourado",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ídolo de 2020 lutando contra lesões"
+      }
+    },
+    {
+      "name": "Alan Patrick",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou do Shakhtar e foi o maestro absoluto do vice de 2022"
+      }
+    },
+    {
+      "name": "Mauricio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegada de trás e gols importantes na campanha"
+      }
+    },
+    {
+      "name": "Taison",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "talento e raça do filho do Beira-Rio no ano do vice"
+      }
+    },
+    {
+      "name": "Wanderson",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "drible agudo e arrancadas na melhor fase no clube"
+      }
+    },
+    {
+      "name": "Pedro Henrique",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "velocidade pelos lados no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "David",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "atacante versátil completando o elenco"
+      }
+    },
+    {
+      "name": "Alemão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centroavante de luta na campanha do vice"
+      }
+    },
+    {
+      "name": "Braian Romero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "argentino ex-River como aposta para o ataque"
+      }
+    },
+    {
+      "name": "Wesley Moraes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "emprestado pelo Aston Villa em busca de ritmo"
+      }
+    }
+  ]
+}

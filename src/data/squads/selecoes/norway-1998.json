@@ -1,0 +1,181 @@
+{
+  "id": "norway-1998",
+  "year": 1998,
+  "club": "Norway",
+  "shortName": "NOR",
+  "title": {
+    "pt": "Oitavas de final 1998",
+    "en": "Round of 16 1998",
+    "es": "Octavos de final 1998"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#BA0C2F",
+    "secondary": "#00205B"
+  },
+  "curiosity": {
+    "pt": "A Noruega física e direta de Egil Olsen surpreendeu a campeã Brasil por 2-1 em seu último jogo de grupo, com Kjetil Rekdal convertendo um pênalti aos 89 minutos para liderar a chave e chegar às oitavas de final, onde foi batida pela Itália.",
+    "en": "Egil Olsen's physical, direct Norway stunned holders Brazil 2-1 in their final group game, Kjetil Rekdal converting a 89th-minute penalty to top the group and reach the round of 16, where they were beaten by Italy.",
+    "es": "La Noruega física y directa de Egil Olsen sorprendió a la campeona Brasil por 2-1 en su último partido de grupo, con Kjetil Rekdal convirtiendo un penalti al minuto 89 para liderar el grupo y llegar a los octavos de final, donde fue vencida por Italia."
+  },
+  "players": [
+    {
+      "name": "Frode Grodås",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Goalkeeper who kept Norway in matches throughout the group, including the famous win over Brazil."
+      }
+    },
+    {
+      "name": "Henning Berg",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Manchester United and Premier League-winning defender who anchored the back four."
+      }
+    },
+    {
+      "name": "Ronny Johnsen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": "Composed Manchester United centre-back who marshalled Norway's defence in France."
+      }
+    },
+    {
+      "name": "Dan Eggen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Tall, robust defender who added aerial strength to the rearguard."
+      }
+    },
+    {
+      "name": "Stig Inge Bjørnebye",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Liverpool left-back whose deliveries fed Norway's direct attacking style."
+      }
+    },
+    {
+      "name": "Vegard Heggem",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking right-back who provided pace and width down the flank."
+      }
+    },
+    {
+      "name": "Kjetil Rekdal",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain who coolly slotted the 89th-minute penalty to beat Brazil 2-1 and top the group."
+      }
+    },
+    {
+      "name": "Øyvind Leonhardsen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Energetic Liverpool midfielder who covered every blade of grass in the engine room."
+      }
+    },
+    {
+      "name": "Erik Mykland",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Creative playmaker who provided the touch of class in Norway's functional midfield."
+      }
+    },
+    {
+      "name": "Håvard Flo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": "Target man who scored the equaliser against Scotland in the group stage."
+      }
+    },
+    {
+      "name": "Tore André Flo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Chelsea striker who scored the crucial equaliser against Brazil before Rekdal's winning penalty."
+      }
+    },
+    {
+      "name": "Ståle Solbakken",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Midfield option in the squad that famously toppled the reigning world champions."
+      }
+    },
+    {
+      "name": "Steffen Iversen",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Tottenham forward who led the line with pace alongside Tore André Flo."
+      }
+    },
+    {
+      "name": "Bjørn Otto Bragstad",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Defensive cover in the squad that downed the world champions and reached the last 16."
+      }
+    }
+  ]
+}

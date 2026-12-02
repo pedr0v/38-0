@@ -1,0 +1,166 @@
+{
+  "id": "2002-fixture-athletic",
+  "year": 2002,
+  "club": "Fixture Athletic",
+  "shortName": "FAT",
+  "title": {
+    "pt": "Campeão de teste 2002",
+    "en": "Test champion 2002",
+    "es": "Campeón de prueba 2002"
+  },
+  "titleType": "league",
+  "league": "fixtureliga",
+  "colors": {
+    "primary": "#1B458F",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Fixture Athletic 2002: elenco de teste, com nomes falsos.",
+    "en": "Fixture Athletic 2002: a test squad with fake names.",
+    "es": "Fixture Athletic 2002: plantilla de prueba, con nombres falsos."
+  },
+  "players": [
+    {
+      "name": "Fixture Player 01",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 02",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Pláyer 03",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "FIXTURE PLAYER 05",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture-Player 06",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 07",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 08",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 09",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 10",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 11",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fixture Player 12",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fixture Player 13",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Fixture Player 14",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "id": "1967-nottm-forest",
+  "year": 1967,
+  "club": "Nottingham Forest",
+  "shortName": "NFO",
+  "title": {
+    "pt": "First Division 1967",
+    "en": "First Division 1967",
+    "es": "First Division 1967"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#DD0000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Forest viveu sua melhor temporada em décadas, terminando como vice-campeão atrás do Manchester United e chegando às semifinais da FA Cup.",
+    "en": "Forest enjoyed their finest season for decades, finishing runners-up to Manchester United and reaching the FA Cup semi-finals.",
+    "es": "El Forest vivió su mejor temporada en décadas, terminando como subcampeón por detrás del Manchester United y llegando a las semifinales de la FA Cup."
+  },
+  "players": [
+    {
+      "name": "Peter Grummitt",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "consistent and agile goalkeeper, a mainstay of the side"
+      }
+    },
+    {
+      "name": "Alan Hill",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper who later became a respected coach"
+      }
+    },
+    {
+      "name": "Peter Hindley",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady, long-serving right-back"
+      }
+    },
+    {
+      "name": "Joe Wilson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable left-back of the runners-up team"
+      }
+    },
+    {
+      "name": "Bob McKinlay",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "club legend and record appearance maker at centre-half"
+      }
+    },
+    {
+      "name": "Terry Hennessey",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "classy Welsh international wing-half and the team's defensive organiser"
+      }
+    },
+    {
+      "name": "Henry Newton",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic, all-action midfielder and local product"
+      }
+    },
+    {
+      "name": "John Barnwell",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "thoughtful inside-forward who later managed in the top flight"
+      }
+    },
+    {
+      "name": "Ian Storey-Moore",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "brilliant, exciting winger-forward and the star of the side, a feared goalscorer"
+      }
+    },
+    {
+      "name": "Joe Baker",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "prolific England centre-forward who spearheaded the attack"
+      }
+    },
+    {
+      "name": "Frank Wignall",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "strong England forward who partnered Baker up front"
+      }
+    },
+    {
+      "name": "Alan Hinton",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "skilful England winger with a fine left foot"
+      }
+    },
+    {
+      "name": "John Winfield",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover across the back line"
+      }
+    },
+    {
+      "name": "Colin Addison",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "inside-forward who contributed goals from midfield"
+      }
+    },
+    {
+      "name": "Barry Lyons",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "busy right winger who supplied crosses and chased everything"
+      }
+    },
+    {
+      "name": "Bob Chapman",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable squad defender providing cover"
+      }
+    },
+    {
+      "name": "Brian Williams",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad midfielder offering depth in the engine room"
+      }
+    },
+    {
+      "name": "Jim Baxter",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "the supremely gifted Scotland playmaker, past his peak but still capable of magic"
+      }
+    },
+    {
+      "name": "Sammy Chapman",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender breaking into the first team"
+      }
+    },
+    {
+      "name": "Jim Iley",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced wing-half offering midfield cover"
+      }
+    },
+    {
+      "name": "Bob Thomas",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Tommy Jackson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward on the books at the City Ground"
+      }
+    }
+  ]
+}

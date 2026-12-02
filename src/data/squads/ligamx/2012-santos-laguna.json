@@ -1,0 +1,274 @@
+{
+  "id": "2012-santos-laguna",
+  "year": 2012,
+  "club": "Santos Laguna",
+  "shortName": "SAN",
+  "title": {
+    "pt": "Campeonato Mexicano Clausura 2012, vice do Apertura 2011",
+    "en": "Mexican Primera División Clausura 2012, Apertura 2011 runners-up",
+    "es": "Campeonato Mexicano Clausura 2012, subcampeón del Apertura 2011"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#00843d",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Benjamín Galindo assumiu o Santos Laguna em setembro de 2011 e levou o quarto colocado do Apertura 2011 até a final, perdida para o Tigres por 4 a 1 no agregado. No Clausura 2012 o time liderou a fase regular com 36 pontos e decidiu contra o Monterrey: 1 a 1 fora e 2 a 1 no Estadio Corona, gols de Daniel Ludueña e Oribe Peralta, para o quarto título do clube. Peralta fez 35 gols na temporada.",
+    "en": "Benjamín Galindo took over Santos Laguna in September 2011 and led the side that finished fourth in the Apertura 2011 to the final, lost 4-1 on aggregate to Tigres. In the Clausura 2012 they topped the regular phase with 36 points and beat Monterrey in the final: 1-1 away, then 2-1 at the Estadio Corona through Daniel Ludueña and Oribe Peralta, for the club's fourth title. Peralta scored 35 goals in the season.",
+    "es": "Benjamín Galindo asumió en Santos Laguna en septiembre de 2011 y llevó al cuarto lugar del Apertura 2011 hasta la final, perdida ante Tigres por 4 a 1 en el global. En el Clausura 2012 el equipo lideró la fase regular con 36 puntos y venció a Monterrey en la final: 1 a 1 de visita y 2 a 1 en el Estadio Corona, con goles de Daniel Ludueña y Oribe Peralta, para el cuarto título del club. Peralta marcó 35 goles en la temporada."
+  },
+  "players": [
+    {
+      "name": "Oswaldo Sánchez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlos Darwin Quintero",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jorge Iván Estrada",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Aarón Galindo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Cárdenas",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Pablo Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Ochoa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniel Ludueña",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Suárez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jaime Toledo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodolfo Salinas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Hoyos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafael Figueroa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Osmar Mares",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Felipe Baloy",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oribe Peralta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Miguel Becerra",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Antonio Olvera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Adrián Morales",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Carlos Enríquez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Arnulfo González",
+      "pos": [
+        "PD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alonso Escoboza",
+      "pos": [
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marc Crosas",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Ibáñez",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Herculez Gomez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": "2018-juventus",
+  "year": 2018,
+  "club": "Juventus",
+  "shortName": "JUV",
+  "title": {
+    "pt": "Serie A 2018",
+    "en": "Serie A 2018",
+    "es": "Serie A 2018"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O sétimo título seguido, recorde da Serie A, foi garantido em 13 de maio de 2018 com um 0 a 0 fora de casa com a Roma, a uma rodada do fim. A Juventus de Massimiliano Allegri terminou com 95 pontos, quatro à frente de um Napoli que tinha vencido em Turim por 1 a 0 em abril, com gol de Kalidou Koulibaly aos 90 minutos. Quatro dias antes, o 4 a 0 sobre o Milan na final deu a quarta Copa da Itália seguida, e Paulo Dybala fez 22 gols na liga.",
+    "en": "A seventh consecutive title, a league record, was sealed on 13 May 2018 with a 0-0 draw at Roma, with one round to spare. Massimiliano Allegri's Juventus finished on 95 points, four ahead of a Napoli side that had won 1-0 in Turin in April with a 90th-minute goal from Kalidou Koulibaly. Four days before the title, a 4-0 win over Milan in the final brought a fourth Coppa Italia in a row, and Paulo Dybala scored 22 league goals.",
+    "es": "El séptimo título consecutivo, récord de la Serie A, se aseguró el 13 de mayo de 2018 con un 0 a 0 en la visita a la Roma, a una fecha del final. La Juventus de Massimiliano Allegri sumó 95 puntos, cuatro más que un Napoli que había ganado 1 a 0 en Turín en abril, con gol de Kalidou Koulibaly a los 90 minutos. Cuatro días antes, el 4 a 0 sobre el Milan en la final le dio la cuarta Copa Italia seguida, y Paulo Dybala hizo 22 goles en la liga."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Carlo Pinsoglio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Wojciech Szczęsny",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mattia De Sciglio",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Medhi Benatia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alex Sandro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Andrea Barzagli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benedikt Höwedes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Daniele Rugani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stephan Lichtsteiner",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miralem Pjanić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sami Khedira",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Claudio Marchisio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Blaise Matuidi",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kwadwo Asamoah",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Stefano Sturaro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Bentancur",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Juan Cuadrado",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gonzalo Higuaín",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paulo Dybala",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Douglas Costa",
+      "pos": [
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mario Mandžukić",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Federico Bernardeschi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

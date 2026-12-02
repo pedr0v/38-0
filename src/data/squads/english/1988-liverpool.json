@@ -1,0 +1,299 @@
+{
+  "id": "1988-liverpool",
+  "year": 1988,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "First Division 1988",
+    "en": "First Division 1988",
+    "es": "First Division 1988"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Amplamente considerado um dos melhores times da história da liga inglesa, o Liverpool de Kenny Dalglish em 1987-88 ficou 29 jogos invicto na liga desde o início e foi coroado campeão jogando um futebol ofensivo de tirar o fôlego.",
+    "en": "Widely regarded as one of the finest English league sides ever, Kenny Dalglish's 1987-88 Liverpool went 29 league games unbeaten from the start and were crowned champions playing breathtaking attacking football.",
+    "es": "Ampliamente considerado uno de los mejores equipos de la historia de la liga inglesa, el Liverpool de Kenny Dalglish de 1987-88 estuvo 29 partidos invicto en la liga desde el inicio y fue coronado campeón jugando un fútbol ofensivo de quitar el aliento."
+  },
+  "players": [
+    {
+      "name": "Bruce Grobbelaar",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Flamboyant keeper and showman behind the great Liverpool back line"
+      }
+    },
+    {
+      "name": "Mike Hooper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gary Ablett",
+      "pos": [
+        "LD",
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Local lad who would later win FA Cups with both Liverpool and Everton"
+      }
+    },
+    {
+      "name": "Steve Nicol",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Football Writers' Player of the Year, the supremely adaptable Scot"
+      }
+    },
+    {
+      "name": "Gary Gillespie",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Cultured defender who formed a smooth partnership with Hansen"
+      }
+    },
+    {
+      "name": "Alan Hansen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Ice-cool captain who marshalled the meanest defence in the land"
+      }
+    },
+    {
+      "name": "Barry Venison",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alan Kennedy",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "Veteran European Cup hero in his final Liverpool days"
+      }
+    },
+    {
+      "name": "Steve McMahon",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Combative midfield enforcer who gave the side its steel"
+      }
+    },
+    {
+      "name": "Ronnie Whelan",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Smooth Irish midfielder who captained the Republic of Ireland"
+      }
+    },
+    {
+      "name": "Nigel Spackman",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "John Barnes",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "selecao": "titular",
+        "legado": "PFA Player of the Year whose mesmerising wing play lit up the season"
+      }
+    },
+    {
+      "name": "Peter Beardsley",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Impish, inventive playmaker who linked midfield and attack to perfection"
+      }
+    },
+    {
+      "name": "Craig Johnston",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Energetic wide man in his final season before a shock early retirement"
+      }
+    },
+    {
+      "name": "Jan Molby",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Great Dane with a magic passing range, sidelined by injury that season"
+      }
+    },
+    {
+      "name": "John Aldridge",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Ruthless penalty-box poacher and the league's top marksman that year"
+      }
+    },
+    {
+      "name": "Ray Houghton",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Tireless Irish wide midfielder who completed the attacking puzzle"
+      }
+    },
+    {
+      "name": "John Durnin",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Kenny Dalglish",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva",
+        "selecao": "convocado",
+        "legado": "Player-manager who built this team, now mostly directing from the dugout"
+      }
+    },
+    {
+      "name": "Alan Irvine",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mark Seagraves",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ken De Mange",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicky Tanner",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "id": "2020-liverpool",
+  "year": 2020,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Premier League 2020",
+    "en": "Premier League 2020",
+    "es": "Premier League 2020"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#00B2A9"
+  },
+  "curiosity": {
+    "pt": "Os incansáveis Reds de Jurgen Klopp acumularam 99 pontos para encerrar uma espera de 30 anos pelo título da liga, garantindo-o com sete jogos de antecedência, um recorde.",
+    "en": "Jurgen Klopp's relentless Reds amassed 99 points to end a 30-year wait for the league title, clinching it with a record seven games to spare.",
+    "es": "Los incansables Reds de Jurgen Klopp acumularon 99 puntos para terminar una espera de 30 años por el título de la liga, asegurándolo con siete partidos de antelación, un récord."
+  },
+  "players": [
+    {
+      "name": "Alisson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Commanding Brazilian keeper whose sweeping and shot-stopping anchored the champions"
+      }
+    },
+    {
+      "name": "Adrian",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Spanish backup who stepped in capably during Alisson's injury spells"
+      }
+    },
+    {
+      "name": "Trent Alexander-Arnold",
+      "pos": [
+        "LD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Scouse right-back who reinvented the position with record-breaking assists"
+      }
+    },
+    {
+      "name": "Joe Gomez",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quick, composed England defender partnering Van Dijk in rotation"
+      }
+    },
+    {
+      "name": "Virgil van Dijk",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Colossal centre-back who transformed Liverpool into the meanest defence in Europe"
+      }
+    },
+    {
+      "name": "Joel Matip",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Elegant ball-playing defender who stepped out of defence to start attacks"
+      }
+    },
+    {
+      "name": "Dejan Lovren",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Experienced Croatian centre-back providing dependable cover"
+      }
+    },
+    {
+      "name": "Andy Robertson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Tireless Scottish left-back whose overlapping runs powered the attack"
+      }
+    },
+    {
+      "name": "Fabinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "The Brazilian lighthouse who shielded the defence with relentless interceptions"
+      }
+    },
+    {
+      "name": "Jordan Henderson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Captain who lifted the title and was named FWA Footballer of the Year"
+      }
+    },
+    {
+      "name": "Georginio Wijnaldum",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Unsung Dutch midfielder whose intelligence kept the engine room ticking"
+      }
+    },
+    {
+      "name": "Naby Keita",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Dynamic Guinean midfielder offering drive from deep"
+      }
+    },
+    {
+      "name": "Alex Oxlade-Chamberlain",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful England midfielder with an eye for spectacular goals"
+      }
+    },
+    {
+      "name": "James Milner",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Versatile veteran whose professionalism set the tone in the dressing room"
+      }
+    },
+    {
+      "name": "Mohamed Salah",
+      "pos": [
+        "PD"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Egyptian King whose goals fired Liverpool to the title year after year"
+      }
+    },
+    {
+      "name": "Sadio Mane",
+      "pos": [
+        "PE"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Electrifying Senegalese forward whose pace and clutch goals defined the run"
+      }
+    },
+    {
+      "name": "Roberto Firmino",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Selfless false nine whose pressing and link play made the front three sing"
+      }
+    },
+    {
+      "name": "Divock Origi",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Cult hero striker famous for decisive goals off the bench"
+      }
+    },
+    {
+      "name": "Takumi Minamino",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "January signing adding attacking depth to the squad"
+      }
+    },
+    {
+      "name": "Xherdan Shaqiri",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Swiss magician whose set-pieces and finishing offered an impact option"
+      }
+    },
+    {
+      "name": "Neco Williams",
+      "pos": [
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Young Welsh full-back who deputised at right-back during the title run"
+      }
+    },
+    {
+      "name": "Curtis Jones",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Local academy midfielder who broke through during the championship season"
+      }
+    }
+  ]
+}

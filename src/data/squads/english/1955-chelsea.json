@@ -1,0 +1,362 @@
+{
+  "id": "1955-chelsea",
+  "year": 1955,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "First Division 1955",
+    "en": "First Division 1955",
+    "es": "First Division 1955"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chelsea de Ted Drake conquistou o primeiríssimo título de liga do clube na temporada de seu jubileu de ouro, sem um astro do dia a dia, mas com um espírito de equipe incansável.",
+    "en": "Ted Drake's Chelsea won the club's first-ever League Championship in their golden jubilee season, with no everyday star but a tireless team ethic.",
+    "es": "El Chelsea de Ted Drake conquistó el primerísimo título de liga del club en la temporada de su jubileo de oro, sin una estrella cotidiana pero con un incansable espíritu de equipo."
+  },
+  "players": [
+    {
+      "name": "Charlie Thomson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish goalkeeper and ever-present in the title-winning team"
+      }
+    },
+    {
+      "name": "Bill Robertson",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper providing cover during the championship season"
+      }
+    },
+    {
+      "name": "Peter Sillett",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "powerful England right-back whose penalty clinched a key title win over Wolves"
+      }
+    },
+    {
+      "name": "Stan Willemse",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uncompromising left-back of the champions"
+      }
+    },
+    {
+      "name": "Ron Greenwood",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "thoughtful centre-half who later became England manager"
+      }
+    },
+    {
+      "name": "Ken Armstrong",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "all-action wing-half and the engine of the title side"
+      }
+    },
+    {
+      "name": "Derek Saunders",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hard-working left-half and ever-present in the championship season"
+      }
+    },
+    {
+      "name": "Eric Parsons",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fast right winger nicknamed 'The Rabbit', a key creative force"
+      }
+    },
+    {
+      "name": "Frank Blunstone",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "tricky young England left winger of the title team"
+      }
+    },
+    {
+      "name": "Roy Bentley",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "captain, England centre-forward and top scorer who led Chelsea to the title"
+      }
+    },
+    {
+      "name": "Johnny McNichol",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative Scottish inside-forward and provider for Bentley"
+      }
+    },
+    {
+      "name": "Seamus O'Connell",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "amateur inside-forward who famously scored a hat-trick on debut"
+      }
+    },
+    {
+      "name": "Les Stubbs",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "honest inside-forward who chipped in with important goals"
+      }
+    },
+    {
+      "name": "John Harris",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced defender and squad leader providing cover"
+      }
+    },
+    {
+      "name": "Stan Wicks",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half who deputised in the heart of defence"
+      }
+    },
+    {
+      "name": "Jim Lewis",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "amateur England forward who featured in the title run-in"
+      }
+    },
+    {
+      "name": "Bobby Smith",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-forward who later became a Tottenham star"
+      }
+    },
+    {
+      "name": "Sid Tickridge",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced full-back providing defensive cover"
+      }
+    },
+    {
+      "name": "Bobby Campbell",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young wing-half on the fringe of the squad"
+      }
+    },
+    {
+      "name": "Eric Saward",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve inside-forward of the championship squad"
+      }
+    },
+    {
+      "name": "Peter Brabrook",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "promising young winger emerging at Stamford Bridge"
+      }
+    },
+    {
+      "name": "Stan Foord",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back in the title-winning squad"
+      }
+    }
+  ]
+}

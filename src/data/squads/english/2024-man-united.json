@@ -1,0 +1,363 @@
+{
+  "id": "2024-man-united",
+  "year": 2024,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 2024",
+    "en": "FA Cup 2024",
+    "es": "FA Cup 2024"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FBE122"
+  },
+  "curiosity": {
+    "pt": "O United de Erik ten Hag surpreendeu o vizinho City por 2 a 1 na final da FA Cup, com os adolescentes Alejandro Garnacho e Kobbie Mainoo marcando em Wembley.",
+    "en": "Erik ten Hag's United stunned neighbours City 2-1 in the FA Cup final, with teenagers Alejandro Garnacho and Kobbie Mainoo scoring at Wembley.",
+    "es": "El United de Erik ten Hag sorprendió al vecino City por 2 a 1 en la final de la FA Cup, con los adolescentes Alejandro Garnacho y Kobbie Mainoo marcando en Wembley."
+  },
+  "players": [
+    {
+      "name": "Andre Onana",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Ball-playing Cameroonian keeper whose debut season mixed errors and saves"
+      }
+    },
+    {
+      "name": "Altay Bayindir",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Turkish backup keeper providing depth between the posts"
+      }
+    },
+    {
+      "name": "Diogo Dalot",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Energetic Portuguese full-back who played across the back line"
+      }
+    },
+    {
+      "name": "Raphael Varane",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "World Cup-winning Frenchman whose experience steadied a battered defence"
+      }
+    },
+    {
+      "name": "Lisandro Martinez",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Aggressive Argentine defender whose campaign was wrecked by injuries"
+      }
+    },
+    {
+      "name": "Harry Maguire",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England defender who fought back into the side amid the injury crisis"
+      }
+    },
+    {
+      "name": "Victor Lindelof",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Composed Swede pressed into action across defence"
+      }
+    },
+    {
+      "name": "Luke Shaw",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Quality England left-back limited to a handful of appearances by injury"
+      }
+    },
+    {
+      "name": "Aaron Wan-Bissaka",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Excellent one-on-one defender patrolling the right flank"
+      }
+    },
+    {
+      "name": "Casemiro",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Veteran Brazilian anchor whose legs faded across a demanding season"
+      }
+    },
+    {
+      "name": "Kobbie Mainoo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Breakout academy midfielder who scored the winner in the FA Cup final"
+      }
+    },
+    {
+      "name": "Scott McTominay",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Powerful Scot whose knack for goals proved invaluable"
+      }
+    },
+    {
+      "name": "Sofyan Amrabat",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Moroccan midfielder on loan adding defensive cover"
+      }
+    },
+    {
+      "name": "Bruno Fernandes",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Talismanic captain whose goals and assists dragged the team along"
+      }
+    },
+    {
+      "name": "Mason Mount",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Summer signing whose debut season was ruined by injuries"
+      }
+    },
+    {
+      "name": "Christian Eriksen",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Danish playmaker providing experience and passing in midfield"
+      }
+    },
+    {
+      "name": "Marcus Rashford",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "England forward whose form dipped after a prolific previous season"
+      }
+    },
+    {
+      "name": "Alejandro Garnacho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fearless young Argentine who opened the scoring in the FA Cup final"
+      }
+    },
+    {
+      "name": "Antony",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Brazilian winger who struggled to justify his hefty fee"
+      }
+    },
+    {
+      "name": "Rasmus Hojlund",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Young Danish striker who found his scoring touch in his debut season"
+      }
+    },
+    {
+      "name": "Anthony Martial",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "French forward whose season was again disrupted by injury"
+      }
+    },
+    {
+      "name": "Jonny Evans",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Returning veteran who provided emergency cover amid the injury crisis"
+      }
+    }
+  ]
+}

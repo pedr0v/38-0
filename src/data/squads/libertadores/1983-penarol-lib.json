@@ -1,0 +1,213 @@
+{
+  "id": "1983-penarol-lib",
+  "year": 1983,
+  "club": "Peñarol",
+  "shortName": "PEN",
+  "title": {
+    "pt": "Vice da Libertadores 1983",
+    "en": "Libertadores 1983 runners-up",
+    "es": "Subcampeón de la Libertadores 1983"
+  },
+  "titleType": "libertadores",
+  "league": "libertadores",
+  "colors": {
+    "primary": "#FFD700",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Campeão de 1982, o Peñarol de Hugo Bagnulo entrou direto na fase semifinal e venceu seu grupo sem perder, com duas vitórias sobre o rival Nacional. Na final contra o Grêmio, Fernando Morena marcou nos dois jogos: 1 a 1 no Centenario e derrota por 2 a 1 no Olímpico, em Porto Alegre, decidida por um gol de César aos 78 minutos. Venancio Ramos ainda foi expulso no fim da partida de volta.",
+    "en": "As 1982 champions, Hugo Bagnulo's Peñarol entered at the semi-final stage and won their group unbeaten, beating rivals Nacional twice. In the final against Grêmio, Fernando Morena scored in both legs: a 1-1 draw at the Centenario and a 2-1 defeat at the Olímpico in Porto Alegre, settled by a César goal in the 78th minute. Venancio Ramos was sent off late in the second leg.",
+    "es": "Campeón de 1982, el Peñarol de Hugo Bagnulo entró directo en la fase semifinal y ganó su grupo invicto, con dos triunfos sobre su rival Nacional. En la final ante Grêmio, Fernando Morena anotó en los dos partidos: 1 a 1 en el Centenario y derrota 2 a 1 en el Olímpico de Porto Alegre, definida por un gol de César a los 78 minutos. Venancio Ramos fue expulsado sobre el final de la vuelta."
+  },
+  "players": [
+    {
+      "name": "Gustavo Fernández",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Néstor Mario Montelongo",
+      "pos": [
+        "LD",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Walter Olivera",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nelson Gutiérrez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Víctor Diogo",
+      "pos": [
+        "LE",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Peirano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Mario Saralegui",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Miguel Bossio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José Zalazar",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "José Villarreal",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Venancio Ramos",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Walkir Silva",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Fernando Morena",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

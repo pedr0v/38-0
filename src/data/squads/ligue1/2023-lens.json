@@ -1,0 +1,264 @@
+{
+  "id": "2023-lens",
+  "year": 2023,
+  "club": "Lens",
+  "shortName": "RCL",
+  "title": {
+    "pt": "Vice da Ligue 1 2023",
+    "en": "Ligue 1 2023 runners-up",
+    "es": "Subcampeón de la Ligue 1 2023"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffd700",
+    "secondary": "#e2001a"
+  },
+  "curiosity": {
+    "pt": "O Lens de Franck Haise levou a disputa com o Paris Saint-Germain até a penúltima rodada e terminou a apenas um ponto do campeão, com 84. Venceu o PSG por 3 a 1 em 1º de janeiro de 2023, sofreu só 29 gols, a melhor defesa da liga, e fechou a campanha com sete vitórias seguidas. Loïs Openda marcou 21 gols no campeonato, e a Copa da França acabou nas quartas de final, com derrota por 2 a 1 para o Nantes.",
+    "en": "Franck Haise's Lens took the title race with Paris Saint-Germain to the penultimate round and finished just one point behind the champions, on 84. They beat PSG 3-1 on 1 January 2023, conceded only 29 goals, the fewest in the league, and closed the season with seven straight wins. Loïs Openda scored 21 league goals, and the Coupe de France run ended with a 2-1 quarter-final defeat at Nantes.",
+    "es": "El Lens de Franck Haise llevó la pelea con el Paris Saint-Germain hasta la penúltima fecha y terminó a un solo punto del campeón, con 84. Le ganó 3 a 1 al PSG el 1 de enero de 2023, recibió apenas 29 goles, la cifra más baja de la liga, y cerró la temporada con siete victorias seguidas. Loïs Openda marcó 21 goles en el campeonato, y la Copa de Francia terminó en cuartos de final, con una derrota por 2 a 1 ante el Nantes."
+  },
+  "players": [
+    {
+      "name": "Deiver Machado",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin Danso",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jean Onana",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Florian Sotoca",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Seko Fofana",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adam Buksa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Costa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Loïs Openda",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Łukasz Poręba",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Facundo Medina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steven Fortès",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jean-Louis Leca",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alexis Claude-Maurice",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jimmy Cabot",
+      "pos": [
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Angelo Fulgini",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Massadio Haïdara",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Wesley Saïd",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ismaël Boura",
+      "pos": [
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jonathan Gradit",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julien Le Cardinal",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Salis Abdul Samed",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Adrien Thomasson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Przemysław Frankowski",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Brice Samba",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

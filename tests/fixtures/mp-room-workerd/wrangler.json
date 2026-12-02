@@ -1,0 +1,16 @@
+{
+  "name": "mp-room-persistence-fixture",
+  "main": "index.ts",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "MP_TICKET_SECRET": "test-secret-0123456789-abcdefghijklmnop" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "FIXTURE_ROOMS", "class_name": "PersistenceFixture" },
+      { "name": "REAL_ROOMS", "class_name": "RoomProbe" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomProbe", "PersistenceFixture"] }],
+  "r2_buckets": [{ "binding": "REPLAY_POOLS", "bucket_name": "mp-room-fixture-pools" }]
+}

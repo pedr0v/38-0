@@ -1,0 +1,238 @@
+{
+  "id": "2003-toluca",
+  "year": 2003,
+  "club": "Toluca",
+  "shortName": "TOL",
+  "title": {
+    "pt": "Campeonato Mexicano Apertura 2002",
+    "en": "Mexican Primera División Apertura 2002",
+    "es": "Campeonato Mexicano Apertura 2002"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#d50032",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Toluca teve três técnicos no Apertura 2002: Ricardo La Volpe saiu após a 15ª rodada para dirigir a seleção mexicana, Wilson Graniolatti pediu demissão em 7 de dezembro e Alberto Jorge comandou os quatro últimos jogos da liguilla. Segundo na tabela, com 41 pontos e 55 gols em 19 jogos, 29 deles de José Cardozo, o time perdeu a ida da final para o Morelia por 1 a 0 e venceu a volta por 4 a 1 no Estádio Nemesio Díez, em 21 de dezembro de 2002.",
+    "en": "Toluca used three coaches in the Apertura 2002: Ricardo La Volpe left after round 15 to manage the Mexico national team, Wilson Graniolatti resigned on 7 December and Alberto Jorge coached the last four matches of the liguilla. Second in the table with 41 points and 55 goals in 19 games, 29 of them by José Cardozo, they lost the first leg of the final 1-0 at Morelia and won the return 4-1 at the Estadio Nemesio Díez on 21 December 2002.",
+    "es": "Toluca tuvo tres técnicos en el Apertura 2002: Ricardo La Volpe se fue tras la jornada 15 para dirigir a la selección mexicana, Wilson Graniolatti renunció el 7 de diciembre y Alberto Jorge dirigió los últimos cuatro partidos de la liguilla. Segundo con 41 puntos y 55 goles en 19 partidos, 29 de ellos de José Cardozo, perdió 1 a 0 la ida de la final en Morelia y ganó la vuelta 4 a 1 en el Estadio Nemesio Díez el 21 de diciembre de 2002."
+  },
+  "players": [
+    {
+      "name": "Hernán Cristante",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Ramírez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maximiliano Cuberas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hassan Viades",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Israel López",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Octavio Valdez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Salvador Carmona",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rafael García",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José Cardozo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sinha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vicente Sánchez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ariel Franco",
+      "pos": [
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Uzziel Lozano",
+      "pos": [
+        "CA",
+        "PD",
+        "PE"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Miguel Almazán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Manuel Cruzalta",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergio Amaury Ponce",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Erik Espinosa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edgar García",
+      "pos": [
+        "ZAG",
+        "LD",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Édgar González",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mario Albarrán",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josué Castillejos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

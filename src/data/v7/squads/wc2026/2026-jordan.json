@@ -1,0 +1,424 @@
+{
+  "id": "2026-jordan",
+  "year": 2026,
+  "club": "Jordan",
+  "shortName": "JOR",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#007A3D",
+    "secondary": "#CE1126"
+  },
+  "curiosity": {
+    "pt": "A Jordânia disputa sua primeira Copa do Mundo em 2026, embalada pelo vice da Copa da Ásia de 2023.",
+    "en": "Jordan plays its first World Cup in 2026, riding the momentum of its runner-up finish at the 2023 Asian Cup.",
+    "es": "Jordania disputa su primera Copa del Mundo en 2026, impulsada por el subcampeonato de la Copa de Asia de 2023."
+  },
+  "players": [
+    {
+      "name": "Yazeed Abulaila",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro titular do Al-Hussein e da seleção jordaniana na estreia em Copas.",
+          "en": "Al-Hussein and Jordan's first-choice goalkeeper on their World Cup debut.",
+          "es": "Portero titular del Al-Hussein y de Jordania en su debut mundialista."
+        }
+      }
+    },
+    {
+      "name": "Abdallah Al-Fakhouri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva da Jordânia, do Al-Wehdat.",
+          "en": "Jordan's backup goalkeeper, from Al-Wehdat.",
+          "es": "Portero suplente de Jordania, del Al-Wehdat."
+        }
+      }
+    },
+    {
+      "name": "Noor Bani Attiah",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Terceiro goleiro da Jordânia, do Al-Faisaly.",
+          "en": "Jordan's third-choice goalkeeper, from Al-Faisaly.",
+          "es": "Tercer portero de Jordania, del Al-Faisaly."
+        }
+      }
+    },
+    {
+      "name": "Mahmoud Al-Mardi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito de marcação firme do Al-Hussein na seleção jordaniana.",
+          "en": "Tight-marking right-back from Al-Hussein for the Jordan national team.",
+          "es": "Lateral derecho de marca firme del Al-Hussein en la selección jordana."
+        }
+      }
+    },
+    {
+      "name": "Yazan Al-Arab",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do FC Seoul e líder da defesa da Jordânia.",
+          "en": "FC Seoul centre-back and leader of Jordan's defence.",
+          "es": "Central del FC Seoul y líder de la defensa de Jordania."
+        }
+      }
+    },
+    {
+      "name": "Abdallah Nasib",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro de bom jogo aéreo na seleção, atuando pelo Al-Zawraa.",
+          "en": "Centre-back with a strong aerial game for the national team, playing for Al-Zawraa.",
+          "es": "Central con buen juego aéreo en la selección, jugando en el Al-Zawraa."
+        }
+      }
+    },
+    {
+      "name": "Mohammad Abualnadi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro experiente do Selangor, peça regular na zaga jordaniana.",
+          "en": "Experienced Selangor centre-back, a regular in Jordan's backline.",
+          "es": "Central experimentado del Selangor, fijo en la zaga jordana."
+        }
+      }
+    },
+    {
+      "name": "Saed Al-Rosan",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Al-Hussein que dá opção de rodízio na defesa.",
+          "en": "Al-Hussein centre-back providing rotation in defence.",
+          "es": "Central del Al-Hussein que aporta rotación en la defensa."
+        }
+      }
+    },
+    {
+      "name": "Ihsan Haddad",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão e lateral-esquerdo do Al-Hussein, líder da Jordânia na Copa de 2026.",
+          "en": "Captain and Al-Hussein left-back, leading Jordan at the 2026 World Cup.",
+          "es": "Capitán y lateral izquierdo del Al-Hussein, líder de Jordania en el Mundial de 2026."
+        }
+      }
+    },
+    {
+      "name": "Nizar Al-Rashdan",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de recuperação e distribuição no meio-campo, atuando no Catar.",
+          "en": "Defensive midfielder who recovers and distributes in midfield, playing in Qatar.",
+          "es": "Mediocampista defensivo de recuperación y distribución, jugando en Catar."
+        }
+      }
+    },
+    {
+      "name": "Noor Al-Rawabdeh",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia versátil do Selangor que liga defesa e ataque.",
+          "en": "Versatile Selangor midfielder who links defence and attack.",
+          "es": "Mediocampista versátil del Selangor que conecta defensa y ataque."
+        }
+      }
+    },
+    {
+      "name": "Rajaei Ayed",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista do Al-Hussein de boa entrega e leitura de jogo.",
+          "en": "Al-Hussein midfielder with good workrate and game-reading.",
+          "es": "Mediocampista del Al-Hussein de buena entrega y lectura de juego."
+        }
+      }
+    },
+    {
+      "name": "Mousa Al-Tamari",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Estrela do Rennes, ponta veloz e principal nome da Jordânia.",
+          "en": "Rennes star, a quick winger and Jordan's main man.",
+          "es": "Estrella del Rennes, extremo veloz y principal nombre de Jordania."
+        }
+      }
+    },
+    {
+      "name": "Ali Azaizeh",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Al-Shabab que dá velocidade pelos lados.",
+          "en": "Al-Shabab winger bringing pace down the flanks.",
+          "es": "Extremo del Al-Shabab que aporta velocidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Odeh Al-Fakhouri",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante do Pyramids, perigoso pelo lado direito do ataque jordaniano.",
+          "en": "Pyramids attacker, dangerous on the right of Jordan's front line.",
+          "es": "Atacante del Pyramids, peligroso por la derecha del ataque jordano."
+        }
+      }
+    },
+    {
+      "name": "Mohammad Abu Zrayq",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante do Raja Casablanca, opção física no ataque jordaniano.",
+          "en": "Raja Casablanca striker, a physical option in Jordan's attack.",
+          "es": "Delantero centro del Raja Casablanca, opción física en el ataque jordano."
+        }
+      }
+    },
+    {
+      "name": "Ali Olwan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante de faro de gol na seleção, atuando pelo Al-Sailiya.",
+          "en": "Forward with a nose for goal for the national team, playing for Al-Sailiya.",
+          "es": "Delantero con olfato de gol en la selección, jugando en el Al-Sailiya."
+        }
+      }
+    },
+    {
+      "name": "Saleem Obaid",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro do Al-Hussein que reforça as opções defensivas da Jordânia.",
+          "en": "Al-Hussein centre-back adding depth to Jordan's defensive options.",
+          "es": "Central del Al-Hussein que refuerza las opciones defensivas de Jordania."
+        }
+      }
+    },
+    {
+      "name": "Husam Abu Dahab",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Defensor jordaniano de boa marcação, opção pela direita e no miolo.",
+          "en": "Solid-marking Jordan defender, an option at right-back and in the centre.",
+          "es": "Defensor jordano de buena marca, opción por la derecha y en el centro."
+        }
+      }
+    },
+    {
+      "name": "Anas Banawi",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo do Al-Faisaly que cobre a faixa esquerda jordaniana.",
+          "en": "Al-Faisaly left-back covering Jordan's left flank.",
+          "es": "Lateral izquierdo del Al-Faisaly que cubre la banda izquierda jordana."
+        }
+      }
+    },
+    {
+      "name": "Mohannad Abu Taha",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Al-Quwa Al-Jawiya, peça de reserva na defesa jordaniana.",
+          "en": "Al-Quwa Al-Jawiya centre-back, a reserve piece in Jordan's defence.",
+          "es": "Central del Al-Quwa Al-Jawiya, pieza de reserva en la defensa jordana."
+        }
+      }
+    },
+    {
+      "name": "Mohammad Abu Hasheesh",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do Al-Karma que completa o setor defensivo da Jordânia.",
+          "en": "Al-Karma centre-back rounding out Jordan's defensive unit.",
+          "es": "Central del Al-Karma que completa el sector defensivo de Jordania."
+        }
+      }
+    },
+    {
+      "name": "Ibrahim Saadeh",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia do Al-Karma de boa criação no meio-campo jordaniano.",
+          "en": "Al-Karma midfielder with good creativity in Jordan's engine room.",
+          "es": "Mediocampista del Al-Karma con buena creación en el medio jordano."
+        }
+      }
+    },
+    {
+      "name": "Amer Jamous",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Al-Zawraa que dá equilíbrio e marcação ao meio jordaniano.",
+          "en": "Al-Zawraa midfielder bringing balance and bite to Jordan's midfield.",
+          "es": "Mediocentro del Al-Zawraa que aporta equilibrio y marca al medio jordano."
+        }
+      }
+    },
+    {
+      "name": "Mohammad Al-Dawoud",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia-atacante do Al-Wehdat, opção de criação e velocidade pelos lados.",
+          "en": "Al-Wehdat attacking midfielder, an option for creativity and pace out wide.",
+          "es": "Mediapunta del Al-Wehdat, opción de creación y velocidad por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Mohammad Taha",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Ponta convocado às pressas para a Copa de 2026 após a lesão de Ibrahim Sabra.",
+          "en": "Winger called up late for the 2026 World Cup after Ibrahim Sabra's injury.",
+          "es": "Extremo convocado de urgencia al Mundial 2026 tras la lesión de Ibrahim Sabra."
+        }
+      }
+    }
+  ]
+}

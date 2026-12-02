@@ -1,0 +1,274 @@
+{
+  "id": "1982-italy",
+  "year": 1982,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Campeões Mundiais de 1982",
+    "en": "1982 World Champions",
+    "es": "Campeones Mundiales de 1982"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0066B2",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Após uma primeira fase morna com três empates, a Itália de Bearzot despachou Argentina, Brasil e Polônia e venceu a Alemanha por 3–1 na final. Paolo Rossi, recém-saído de uma suspensão, virou herói nacional, e o grito de Tardelli se tornou a imagem definitiva do terceiro título.",
+    "en": "After a sleepy first round with three draws, Bearzot's Italy dispatched Argentina, Brazil and Poland and beat Germany 3–1 in the final. Paolo Rossi, fresh off a ban, became a national hero, and Tardelli's scream became the defining image of the third title.",
+    "es": "Tras una primera fase apagada con tres empates, la Italia de Bearzot despachó a Argentina, Brasil y Polonia y venció a Alemania por 3–1 en la final. Paolo Rossi, recién salido de una sanción, se convirtió en héroe nacional, y el grito de Tardelli se transformó en la imagen definitiva del tercer título."
+  },
+  "players": [
+    {
+      "name": "Dino Zoff",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "legado": "Champion captain at 40, the oldest player to lift the World Cup; his goal-line save against Brazil rescued the title."
+      }
+    },
+    {
+      "name": "Ivano Bordon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Inter goalkeeper, Zoff's loyal backup on the run to the third title."
+      }
+    },
+    {
+      "name": "Giovanni Galli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third-choice goalkeeper in '82, never taking the field."
+      }
+    },
+    {
+      "name": "Giuseppe Bergomi",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Lo Zio: at 18 he shut down Rummenigge in the final and became Italy's youngest world champion."
+      }
+    },
+    {
+      "name": "Claudio Gentile",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "The most feared marker of '82: he smothered Maradona and Zico in back-to-back games on the way to the title."
+      }
+    },
+    {
+      "name": "Antonio Cabrini",
+      "pos": [
+        "LE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Classic left-back of the third title; he missed a penalty in the final and still ended the night a champion."
+      }
+    },
+    {
+      "name": "Gaetano Scirea",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "legado": "A sweeper of unique elegance, a pillar of the third title and a constant fixture in Italy's all-time XIs, ranked alongside Beckenbauer among the greatest in the position."
+      }
+    },
+    {
+      "name": "Fulvio Collovati",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Milan centre-back, a starter in the defence that held off Brazil and Germany on the way to the title."
+      }
+    },
+    {
+      "name": "Franco Baresi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "At 22 he was a champion without playing a minute — the future great Milan sweeper was still awaiting his turn."
+      }
+    },
+    {
+      "name": "Pietro Vierchowod",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "The Tsar: a quick centre-back who would become a giant at Sampdoria, a backup on the run to the third title."
+      }
+    },
+    {
+      "name": "Gabriele Oriali",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Inter's combative defensive midfielder, a quiet starter in the '82 campaign."
+      }
+    },
+    {
+      "name": "Marco Tardelli",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "His wild scream after scoring in the final became the eternal image of Italy's third title."
+      }
+    },
+    {
+      "name": "Giampiero Marini",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Inter defensive midfielder who rotated through the midfield during the campaign."
+      }
+    },
+    {
+      "name": "Giancarlo Antognoni",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Fiorentina's number 10 and maestro guided the team to the semi-final, but missed the final through injury."
+      }
+    },
+    {
+      "name": "Giuseppe Dossena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Torino midfielder, a backup in the three-time champion squad."
+      }
+    },
+    {
+      "name": "Bruno Conti",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Roma's dribbling winger was named by Pelé as the best player of that World Cup."
+      }
+    },
+    {
+      "name": "Franco Causio",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "The Baron, a veteran of '74 and '78, came on in the closing minutes of the final as a gift from Bearzot."
+      }
+    },
+    {
+      "name": "Paolo Rossi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "Pablito: back from a two-year ban, he scored 6 goals — three against Brazil at the Sarriá — and took the World Cup Golden Ball, the Golden Boot and the 1982 Ballon d'Or."
+      }
+    },
+    {
+      "name": "Alessandro Altobelli",
+      "pos": [
+        "CA"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Spillo: came on in the 7th minute of the final for Graziani and scored the third goal of the title win."
+      }
+    },
+    {
+      "name": "Francesco Graziani",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "A battling forward of the third title, he injured his shoulder early in the final and went off in tears."
+      }
+    },
+    {
+      "name": "Daniele Massaro",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A Fiorentina youngster, champion in '82 without playing; he would return to a World Cup final in '94."
+      }
+    },
+    {
+      "name": "Franco Selvaggi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Cagliari centre-forward, he rounded out the champion squad without featuring."
+      }
+    }
+  ]
+}

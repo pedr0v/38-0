@@ -1,0 +1,242 @@
+{
+  "id": "2010-newcastle-united",
+  "year": 2010,
+  "club": "Newcastle United",
+  "shortName": "NEW",
+  "title": {
+    "pt": "Championship 2010",
+    "en": "Championship 2010",
+    "es": "Championship 2010"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#241F20",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Newcastle voltou de imediato com 102 pontos para vencer a Championship de 2009-10 com folga.",
+    "en": "Newcastle bounced straight back with 102 points to win the 2009-10 Championship at a canter.",
+    "es": "El Newcastle regresó de inmediato con 102 puntos para ganar la Championship de 2009-10 con holgura."
+  },
+  "players": [
+    {
+      "name": "Steve Harper",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "loyal one-club keeper and steady presence in goal"
+      }
+    },
+    {
+      "name": "Danny Simpson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "dependable right-back across the title campaign"
+      }
+    },
+    {
+      "name": "Fabricio Coloccini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Argentine centre-back who anchored a dominant defence"
+      }
+    },
+    {
+      "name": "Mike Williamson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "centre-half who slotted in after his winter arrival"
+      }
+    },
+    {
+      "name": "Jose Enrique",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking Spanish left-back and standout performer"
+      }
+    },
+    {
+      "name": "Kevin Nolan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain whose goals from midfield drove the title push"
+      }
+    },
+    {
+      "name": "Joey Barton",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative central midfielder and tempo-setter"
+      }
+    },
+    {
+      "name": "Danny Guthrie",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "neat passer in the centre of the park"
+      }
+    },
+    {
+      "name": "Jonas Gutierrez",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tireless Argentine winger covering every blade of grass"
+      }
+    },
+    {
+      "name": "Wayne Routledge",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey wide man adding spark off the flanks"
+      }
+    },
+    {
+      "name": "Andy Carroll",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "homegrown target man whose goals lit up the season"
+      }
+    },
+    {
+      "name": "Peter Lovenkrands",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Danish forward and dependable scorer"
+      }
+    },
+    {
+      "name": "Shola Ameobi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "long-serving striker offering an aerial outlet"
+      }
+    },
+    {
+      "name": "Ryan Taylor",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender and free-kick specialist"
+      }
+    }
+  ]
+}

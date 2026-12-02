@@ -1,0 +1,317 @@
+{
+  "id": "1992-botafogo-vice",
+  "year": 1992,
+  "club": "Botafogo",
+  "shortName": "BOT",
+  "title": {
+    "pt": "Vice do Brasileirão 1992",
+    "en": "Brasileirão 1992 runners-up",
+    "es": "Subcampeón del Brasileirão 1992"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Dono da melhor campanha e do melhor ataque de 92, o Botafogo precisava de dois empates na final, mas levou 3 a 0 do Flamengo na ida e só arrancou 2 a 2 na volta, diante de mais de 122 mil pagantes no Maracanã.",
+    "en": "Owner of the best campaign and best attack of 92, Botafogo needed two draws in the final, but conceded 3-0 to Flamengo in the first leg and only managed a 2-2 in the return, in front of more than 122,000 paying fans at the Maracanã.",
+    "es": "Dueño de la mejor campaña y del mejor ataque del 92, el Botafogo necesitaba dos empates en la final, pero cayó 3 a 0 ante el Flamengo en la ida y solo arrancó un 2 a 2 en la vuelta, ante más de 122 mil pagantes en el Maracanã."
+  },
+  "players": [
+    {
+      "name": "Ricardo Cruz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "goleiro e capitão alvinegro nas duas finais de 92"
+      }
+    },
+    {
+      "name": "William",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserva em 92, seria o herói da Copa Conmebol de 93"
+      }
+    },
+    {
+      "name": "Odemilson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "lateral-direito titular nas duas decisões contra o Flamengo"
+      }
+    },
+    {
+      "name": "Gilmar Francisco",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reposição da lateral direita no elenco de General Severiano"
+      }
+    },
+    {
+      "name": "Márcio Santos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o zagueiro do vice de 92 seria tetracampeão do mundo em 94"
+      }
+    },
+    {
+      "name": "Renê",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "defensor titular nas duas finais do Maracanã"
+      }
+    },
+    {
+      "name": "Eliomar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "zagueiro de reposição que seguiria no grupo até o título de 95"
+      }
+    },
+    {
+      "name": "Jocimar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "opção da lateral esquerda na campanha de 92"
+      }
+    },
+    {
+      "name": "Válber",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "polivalente das finais de 92; logo seria campeão de tudo no São Paulo"
+      }
+    },
+    {
+      "name": "Carlos Alberto Santos",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante do time da melhor campanha"
+      }
+    },
+    {
+      "name": "Pingo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "equilíbrio do meio-campo alvinegro nas finais"
+      }
+    },
+    {
+      "name": "Djair",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "volante do rodízio que ainda disputaria outra final em 98 pelo Cruzeiro"
+      }
+    },
+    {
+      "name": "Carlos Alberto Dias",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "meia ofensivo titular na primeira final de 92"
+      }
+    },
+    {
+      "name": "Jeferson Gaúcho",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entrou na decisão do Maracanã pelo lado alvinegro"
+      }
+    },
+    {
+      "name": "Renato Gaúcho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "craque e ídolo da campanha, saiu da final no meio da polêmica do churrasco"
+      }
+    },
+    {
+      "name": "Vivinho",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "ponta veterano que começou a segunda final"
+      }
+    },
+    {
+      "name": "Valdeir",
+      "pos": [
+        "PE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "9 gols na campanha e o gol de empate na final do Maracanã"
+      }
+    },
+    {
+      "name": "Pichetti",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "descontou na segunda final; no ano seguinte disputaria outra decisão pelo Vitória"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "artilheiro do Brasileirão 92 com 12 gols pelo melhor ataque do campeonato"
+      }
+    }
+  ]
+}

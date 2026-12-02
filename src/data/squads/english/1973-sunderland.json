@@ -1,0 +1,364 @@
+{
+  "id": "1973-sunderland",
+  "year": 1973,
+  "club": "Sunderland",
+  "shortName": "SUN",
+  "title": {
+    "pt": "FA Cup 1973",
+    "en": "FA Cup 1973",
+    "es": "FA Cup 1973"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#EB172B",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Sunderland, da Second Division, surpreendeu o poderoso Leeds United por 1-0 na final da FA Cup de 1973, uma das maiores zebras na história da competição.",
+    "en": "Second Division Sunderland stunned mighty Leeds United 1-0 in the 1973 FA Cup final, one of the greatest upsets in the competition's history.",
+    "es": "El Sunderland, de la Second Division, sorprendió al poderoso Leeds United por 1-0 en la final de la FA Cup de 1973, una de las mayores sorpresas en la historia de la competición."
+  },
+  "players": [
+    {
+      "name": "Jim Montgomery",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "made the most famous double save in FA Cup final history to defy Leeds"
+      }
+    },
+    {
+      "name": "Trevor Swinburne",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve goalkeeper behind the hero Montgomery"
+      }
+    },
+    {
+      "name": "Dick Malone",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady Scottish right-back of the giant-killing cup side"
+      }
+    },
+    {
+      "name": "Ron Guthrie",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-back who helped shut out the star-studded Leeds attack"
+      }
+    },
+    {
+      "name": "Dave Watson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding centre-half who became a long-serving England international"
+      }
+    },
+    {
+      "name": "Richie Pitt",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "fearless young centre-back who shackled Leeds in the Wembley final"
+      }
+    },
+    {
+      "name": "Micky Horswill",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tenacious local-born midfielder who harried the Leeds engine room"
+      }
+    },
+    {
+      "name": "Bobby Kerr",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "diminutive captain who lifted the FA Cup as 'the little general'"
+      }
+    },
+    {
+      "name": "Ian Porterfield",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "scored the only goal of the 1973 final, the strike that beat Leeds"
+      }
+    },
+    {
+      "name": "Billy Hughes",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "lively Scottish forward and a constant threat on the cup run"
+      }
+    },
+    {
+      "name": "Dennis Tueart",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "exciting winger and future England forward, star of the upset"
+      }
+    },
+    {
+      "name": "Vic Halom",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful centre-forward who led the line through the cup run"
+      }
+    },
+    {
+      "name": "Dave Young",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover in the cup-winning squad"
+      }
+    },
+    {
+      "name": "John Lathan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve striker in the famous cup-winning season"
+      }
+    },
+    {
+      "name": "Brian Chambers",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad midfielder offering depth in the centre of the park"
+      }
+    },
+    {
+      "name": "Joe Bolton",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tough young left-sided defender breaking into the side"
+      }
+    },
+    {
+      "name": "Mick McGiven",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable squad defender and midfield cover"
+      }
+    },
+    {
+      "name": "Jackie Ashurst",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young centre-back coming through during the cup-winning year"
+      }
+    },
+    {
+      "name": "Ritchie Coden",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve full-back providing depth on the flanks"
+      }
+    },
+    {
+      "name": "Keith Coleman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "squad right-back in the giant-killing season"
+      }
+    },
+    {
+      "name": "Bobby Park",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young attacking midfielder on the fringes of the cup squad"
+      }
+    },
+    {
+      "name": "Billy Tones",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve defender in the historic FA Cup-winning squad"
+      }
+    }
+  ]
+}

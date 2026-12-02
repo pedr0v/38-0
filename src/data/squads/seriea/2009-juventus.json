@@ -1,0 +1,284 @@
+{
+  "id": "2009-juventus",
+  "year": 2009,
+  "club": "Juventus",
+  "shortName": "JUV",
+  "title": {
+    "pt": "Vice da Serie A 2009",
+    "en": "Serie A 2009 runners-up",
+    "es": "Subcampeón de la Serie A 2009"
+  },
+  "titleType": "league",
+  "league": "seriea",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Uma série recorde do clube de sete rodadas sem vitória em abril e maio de 2009 derrubou Claudio Ranieri. Ciro Ferrara assumiu para os dois últimos jogos, venceu Siena e Lazio, e a Juventus ficou em segundo com 74 pontos, dez atrás da Inter, à frente do Milan no confronto direto. Na Champions, Alessandro Del Piero, artilheiro do time na liga com 13 gols, marcou duas vezes no Bernabéu, mas o Chelsea eliminou o time nas oitavas.",
+    "en": "A club record run of seven league games without a win in April and May 2009 cost Claudio Ranieri his job. Ciro Ferrara took over for the last two matches, beat Siena and Lazio, and Juventus finished second on 74 points, ten behind Inter, ahead of Milan on head-to-head. In the Champions League, Alessandro Del Piero, the club's top league scorer with 13, struck twice at the Bernabéu, but Chelsea knocked them out in the last 16.",
+    "es": "Una racha récord para el club de siete fechas sin ganar en abril y mayo de 2009 le costó el puesto a Claudio Ranieri. Ciro Ferrara asumió para los dos últimos partidos, venció a Siena y Lazio, y la Juventus terminó segunda con 74 puntos, diez menos que el Inter, por delante del Milan en el duelo directo. En la Champions, Alessandro Del Piero, goleador del equipo en la liga con 13, marcó dos en el Bernabéu, pero el Chelsea lo eliminó en octavos."
+  },
+  "players": [
+    {
+      "name": "Gianluigi Buffon",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Giorgio Chiellini",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Olof Mellberg",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Zebina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristiano Zanetti",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hasan Salihamidžić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Amauri",
+      "pos": [
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vincenzo Iaquinta",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alessandro Del Piero",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Pavel Nedvěd",
+      "pos": [
+        "PE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexander Manninger",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dario Knežević",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mauro Camoranesi",
+      "pos": [
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "David Trezeguet",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christian Poulsen",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Claudio Marchisio",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastian Giovinco",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Zdeněk Grygera",
+      "pos": [
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohamed Sissoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Albin Ekdal",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Molinaro",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Paolo De Ceglie",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tiago",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marco Marchionni",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicola Legrottaglie",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lorenzo Ariaudo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

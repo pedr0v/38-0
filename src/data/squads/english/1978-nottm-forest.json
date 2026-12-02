@@ -1,0 +1,331 @@
+{
+  "id": "1978-nottm-forest",
+  "year": 1978,
+  "club": "Nottingham Forest",
+  "shortName": "NFO",
+  "title": {
+    "pt": "First Division 1978",
+    "en": "First Division 1978",
+    "es": "First Division 1978"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#E53233",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Brian Clough e Peter Taylor levaram o recém-promovido Nottingham Forest a um impressionante e inesperado título da First Division em 1977-78, um dos maiores contos de fadas do futebol.",
+    "en": "Brian Clough and Peter Taylor led newly-promoted Nottingham Forest to a stunning, unexpected First Division title in 1977-78, one of football's greatest fairy tales.",
+    "es": "Brian Clough y Peter Taylor llevaron al recién ascendido Nottingham Forest a un impresionante e inesperado título de la First Division en 1977-78, uno de los mayores cuentos de hadas del fútbol."
+  },
+  "players": [
+    {
+      "name": "Peter Shilton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "supreme England goalkeeper, arguably the finest in the world"
+      }
+    },
+    {
+      "name": "John Middleton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young reserve goalkeeper before the arrival of Shilton"
+      }
+    },
+    {
+      "name": "Viv Anderson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking right-back who became England's first Black international"
+      }
+    },
+    {
+      "name": "Frank Clark",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran left-back who was a calming, experienced presence"
+      }
+    },
+    {
+      "name": "Larry Lloyd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-half who rebuilt his career under Clough"
+      }
+    },
+    {
+      "name": "Kenny Burns",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "converted Scottish striker turned ferocious defender and Footballer of the Year"
+      }
+    },
+    {
+      "name": "Colin Barrett",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover at the back"
+      }
+    },
+    {
+      "name": "John McGovern",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Clough's trusted midfield organiser and undemonstrative captain"
+      }
+    },
+    {
+      "name": "Archie Gemmill",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "dynamic Scottish midfield dynamo and the side's tireless engine"
+      }
+    },
+    {
+      "name": "Ian Bowyer",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable, hard-working midfielder and dependable big-game performer"
+      }
+    },
+    {
+      "name": "Martin O'Neill",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "clever, articulate Northern Ireland midfielder and future title-winning manager"
+      }
+    },
+    {
+      "name": "John Robertson",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "unassuming Scottish winger of genius, the side's creative magician"
+      }
+    },
+    {
+      "name": "Tony Woodcock",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "quick, intelligent England striker who blossomed under Clough"
+      }
+    },
+    {
+      "name": "Peter Withe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "strong, brave target man leading the line in the title season"
+      }
+    },
+    {
+      "name": "John O'Hare",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "intelligent Scottish forward and trusted Clough lieutenant"
+      }
+    },
+    {
+      "name": "Chris Woods",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage goalkeeper who deputised in the League Cup run"
+      }
+    },
+    {
+      "name": "Jeff Bowles",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young midfielder in the squad"
+      }
+    },
+    {
+      "name": "Bryn Gunn",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young versatile defender coming through"
+      }
+    },
+    {
+      "name": "Steve Elliott",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve midfielder providing depth"
+      }
+    },
+    {
+      "name": "David Needham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-half signed as defensive cover mid-season"
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "2016-lyon",
+  "year": 2016,
+  "club": "Lyon",
+  "shortName": "OL",
+  "title": {
+    "pt": "Vice da Ligue 1 2016",
+    "en": "Ligue 1 2016 runners-up",
+    "es": "Subcampeón de la Ligue 1 2016"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#1d3a8f"
+  },
+  "curiosity": {
+    "pt": "O Lyon era nono quando Hubert Fournier foi demitido, em 24 de dezembro de 2015, e Bruno Génésio levou o time ao segundo lugar com 65 pontos, os mesmos do Monaco, mas com saldo de gols melhor. Na 37ª rodada, o Lyon goleou o próprio Monaco por 6 a 1, com três gols de Alexandre Lacazette, que fechou a liga com 21 gols. Em fevereiro de 2016, venceu o Paris Saint-Germain por 2 a 1.",
+    "en": "Lyon were ninth when Hubert Fournier was sacked on 24 December 2015, and Bruno Génésio led them to second place with 65 points, level with Monaco but ahead on goal difference. On matchday 37 they thrashed Monaco 6-1, with a hat-trick from Alexandre Lacazette, who finished the league campaign with 21 goals. In February 2016 they also beat champions Paris Saint-Germain 2-1.",
+    "es": "El Lyon era noveno cuando Hubert Fournier fue despedido, el 24 de diciembre de 2015, y Bruno Génésio lo llevó al segundo puesto con 65 puntos, los mismos que el Mónaco pero con mejor diferencia de gol. En la fecha 37 goleó al propio Mónaco por 6 a 1, con tres goles de Alexandre Lacazette, que cerró la liga con 21 tantos. En febrero de 2016 también le ganó 2 a 1 al Paris Saint-Germain."
+  },
+  "players": [
+    {
+      "name": "Anthony Lopes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mapou Yanga-Mbiwa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Henri Bedimo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bakary Koné",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Clément Grenier",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Corentin Tolisso",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexandre Lacazette",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rachid Ghezzal",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jordan Ferri",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christophe Jallet",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sergi Darder",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jérémy Morel",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steed Malbranque",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Nabil Fekir",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathieu Valbuena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rafael",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maxime Gonalons",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Samuel Umtiti",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maxwel Cornet",
+      "pos": [
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arnold Mvuemba",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathieu Gorgelin",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

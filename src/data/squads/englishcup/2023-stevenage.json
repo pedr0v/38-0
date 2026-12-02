@@ -1,0 +1,240 @@
+{
+  "id": "2023-stevenage",
+  "year": 2023,
+  "club": "Stevenage",
+  "shortName": "STE",
+  "title": {
+    "pt": "League Two 2023 (vice)",
+    "en": "League Two 2023 (vice)",
+    "es": "League Two 2023 (subcampeón)"
+  },
+  "titleType": "leaguetwo",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#E2231A",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Stevenage avançou rumo ao acesso como vice-campeão da League Two em 2022-23 sob o comando de Steve Evans, um ano depois de quase ser rebaixado.",
+    "en": "Stevenage stormed to promotion as League Two runners-up in 2022-23 under Steve Evans, a year after nearly being relegated.",
+    "es": "El Stevenage avanzó con ímpetu hacia el ascenso como subcampeón de la League Two en 2022-23 bajo el mando de Steve Evans, un año después de estar a punto de descender."
+  },
+  "players": [
+    {
+      "name": "Taye Ashby-Hammond",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young keeper on loan who impressed between the posts"
+      }
+    },
+    {
+      "name": "Dan Sweeney",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender at the heart of the back line"
+      }
+    },
+    {
+      "name": "Carl Piergianni",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back and aerial menace at set pieces"
+      }
+    },
+    {
+      "name": "Luther James-Wildin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking right-back with pace to burn"
+      }
+    },
+    {
+      "name": "Terence Vancooten",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Guyana international centre-back, a regular until a winter injury"
+      }
+    },
+    {
+      "name": "Jordan Roberts",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "wide forward stretching defences"
+      }
+    },
+    {
+      "name": "Jamie Reid",
+      "pos": [
+        "CA"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "lead striker and the side's joint top scorer"
+      }
+    },
+    {
+      "name": "Luke Norris",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "nenhum",
+        "legado": "target man who shared top-scorer honours with 14 goals"
+      }
+    },
+    {
+      "name": "Jake Forster-Caskey",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative midfielder dictating play"
+      }
+    },
+    {
+      "name": "Thimothee Lo-Tutala",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Hull loanee who kept goal for the final seven games of the run-in"
+      }
+    },
+    {
+      "name": "Arthur Read",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "neat midfielder contributing energy in the centre"
+      }
+    },
+    {
+      "name": "Max Clark",
+      "pos": [
+        "LE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "first-choice left-back signed in the summer from Rochdale"
+      }
+    },
+    {
+      "name": "Alex Gilbey",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "box-to-box midfielder driving the team forward"
+      }
+    },
+    {
+      "name": "Danny Rose",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "attacking midfielder used as a rotation option"
+      }
+    }
+  ]
+}

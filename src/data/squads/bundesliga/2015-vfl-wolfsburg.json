@@ -1,0 +1,234 @@
+{
+  "id": "2015-vfl-wolfsburg",
+  "year": 2015,
+  "club": "VfL Wolfsburg",
+  "shortName": "WOB",
+  "title": {
+    "pt": "Vice da Bundesliga 2015",
+    "en": "Bundesliga 2015 runners-up",
+    "es": "Subcampeón de la Bundesliga 2015"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#65b32e",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Quinto no ano anterior, o Wolfsburg de Dieter Hecking ficou em segundo com 69 pontos, dez atrás do Bayern, a quem goleou por 4 a 1 em 30 de janeiro de 2015, com dois gols de Bas Dost e dois de Kevin De Bruyne. Dost terminou com 16 gols na liga. Em 30 de maio, o time venceu o Dortmund por 3 a 1 na final da Copa da Alemanha. Na Liga Europa, caiu nas quartas diante do Napoli.",
+    "en": "Fifth the year before, Dieter Hecking's Wolfsburg finished second on 69 points, ten behind Bayern, whom they beat 4-1 on 30 January 2015 with two goals each from Bas Dost and Kevin De Bruyne. Dost ended with 16 league goals. On 30 May they beat Borussia Dortmund 3-1 in the DFB-Pokal final, and in the Europa League they went out to Napoli in the quarter-finals.",
+    "es": "Quinto el año anterior, el Wolfsburg de Dieter Hecking terminó segundo con 69 puntos, diez menos que el Bayern, al que goleó 4 a 1 el 30 de enero de 2015 con dos goles de Bas Dost y dos de Kevin De Bruyne. Dost cerró con 16 goles en la liga. El 30 de mayo venció 3 a 1 al Dortmund en la final de la Copa de Alemania, y en la Europa League cayó en cuartos ante el Napoli."
+  },
+  "players": [
+    {
+      "name": "Diego Benaglio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicklas Bendtner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Schäfer",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Timm Klose",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Daniel Caligiuri",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Vieirinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ivan Perišić",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aaron Hunt",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bas Dost",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kevin De Bruyne",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 92,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Christian Träsch",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "André Schürrle",
+      "pos": [
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Junior Malanda",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Max Grün",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luiz Gustavo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Josuha Guilavogui",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Sebastian Jung",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Naldo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maximilian Arnold",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Robin Knoche",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ricardo Rodríguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

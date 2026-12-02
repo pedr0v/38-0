@@ -1,0 +1,241 @@
+{
+  "id": "2015-barnet",
+  "year": 2015,
+  "club": "Barnet",
+  "shortName": "BAR",
+  "title": {
+    "pt": "Conference Premier 2015",
+    "en": "Conference Premier 2015",
+    "es": "Conference Premier 2015"
+  },
+  "titleType": "nonleague",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#F36F21",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "O Barnet de Martin Allen voltou direto à Football League como campeão, coroando uma temporada forte em sua nova casa, o Hive Stadium.",
+    "en": "Martin Allen's Barnet bounced straight back to the Football League as champions, capping a strong season at their new Hive Stadium home.",
+    "es": "El Barnet de Martin Allen regresó directamente a la Football League como campeón, coronando una temporada fuerte en su nueva casa, el Hive Stadium."
+  },
+  "players": [
+    {
+      "name": "Graham Stack",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 59,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced keeper and a steady last line"
+      }
+    },
+    {
+      "name": "Bondz N'Gala",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "commanding centre-back at the back"
+      }
+    },
+    {
+      "name": "Elliott Johnson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender holding his own in the title run"
+      }
+    },
+    {
+      "name": "Jack Taylor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic right-back getting forward"
+      }
+    },
+    {
+      "name": "Joe Devera",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender comfortable across the back"
+      }
+    },
+    {
+      "name": "Curtis Weston",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "midfield metronome controlling the tempo"
+      }
+    },
+    {
+      "name": "Andy Yiadom",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "athletic midfielder who later reached the Premier League"
+      }
+    },
+    {
+      "name": "Sam Togwell",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "combative holding midfielder"
+      }
+    },
+    {
+      "name": "Mauro Vilhete",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky winger providing flair out wide"
+      }
+    },
+    {
+      "name": "John Akinde",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "powerful striker and the side's leading scorer"
+      }
+    },
+    {
+      "name": "Sam Cox",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "creative option in the final third"
+      }
+    },
+    {
+      "name": "Aaron McLean",
+      "pos": [
+        "CA"
+      ],
+      "overall": 58,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced forward sharing the goal load"
+      }
+    },
+    {
+      "name": "Luke Gambin",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 56,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "diminutive playmaker adding spark from the bench"
+      }
+    },
+    {
+      "name": "Jamie Stephens",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 54,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young back-up keeper"
+      }
+    }
+  ]
+}

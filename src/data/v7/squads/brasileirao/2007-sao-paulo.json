@@ -1,0 +1,393 @@
+{
+  "id": "2007-sao-paulo",
+  "year": 2007,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Brasileirão 2007",
+    "en": "Brasileirão 2007",
+    "es": "Brasileirão 2007"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#CE1126",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Com a defesa menos vazada da competição, o São Paulo confirmou o penta com quatro rodadas de antecedência ao golear o América-RN no Morumbi.",
+    "en": "With the least-breached defense in the competition, São Paulo clinched their fifth title with four rounds to spare by thrashing América-RN at the Morumbi.",
+    "es": "Con la defensa menos batida de la competición, el São Paulo confirmó el pentacampeonato con cuatro fechas de antelación al golear al América-RN en el Morumbi."
+  },
+  "players": [
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "capitão do penta e muralha da defesa recordista de 2007"
+      }
+    },
+    {
+      "name": "Bosco",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva confiável de Rogério Ceni"
+      }
+    },
+    {
+      "name": "Ilsinho",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "brilhou no primeiro semestre antes de ser vendido ao Shakhtar"
+      }
+    },
+    {
+      "name": "Alex Silva",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "peça do sistema defensivo recordista, vendido ao Hamburgo"
+      }
+    },
+    {
+      "name": "Miranda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "marcou no jogo do título e se firmou como zagueiro de elite"
+      }
+    },
+    {
+      "name": "Breno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "revelação Bola de Prata, vendido ao Bayern logo após o título"
+      }
+    },
+    {
+      "name": "André Dias",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reforço que solidificou a linha de três de Muricy"
+      }
+    },
+    {
+      "name": "Edcarlos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "opção de confiança na defesa menos vazada do Brasil"
+      }
+    },
+    {
+      "name": "Júnior",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "veterano presente no jogo do penta"
+      }
+    },
+    {
+      "name": "Richarlyson",
+      "pos": [
+        "VOL",
+        "LE",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "polivalente Bola de Prata, jogava em meio time"
+      }
+    },
+    {
+      "name": "Hernanes",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o Profeta, revelação do penta com gol no jogo do título"
+      }
+    },
+    {
+      "name": "Zé Luís",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante contratado para dar musculatura ao elenco"
+      }
+    },
+    {
+      "name": "Souza",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "remanescente do tetra útil no rodízio"
+      }
+    },
+    {
+      "name": "Jorge Wagner",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "canhoto decisivo no 3-5-2 de Muricy, ex-campeão da América pelo Inter"
+      }
+    },
+    {
+      "name": "Hugo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia chegado em 2007 que cresceria no ano seguinte"
+      }
+    },
+    {
+      "name": "Aloísio",
+      "pos": [
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "referência de área no bicampeonato seguido"
+      }
+    },
+    {
+      "name": "Borges",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reforço de 2007 com faro de gol"
+      }
+    },
+    {
+      "name": "Dagoberto",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "velocidade e gols, inclusive no jogo do penta"
+      }
+    },
+    {
+      "name": "Leandro",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante de beirada presente na campanha do penta"
+      }
+    },
+    {
+      "name": "Josué",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "começou o ano como titular antes de partir para o Wolfsburg"
+      }
+    },
+    {
+      "name": "Reasco",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "equatoriano polivalente remanescente do tetra"
+      }
+    },
+    {
+      "name": "Jadílson",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "opção da lateral esquerda no elenco do penta"
+      }
+    },
+    {
+      "name": "Diego Tardelli",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "voltou da Espanha no meio do ano e reforçou o ataque"
+      }
+    },
+    {
+      "name": "Thiago Ribeiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem do rodízio ofensivo na campanha do penta"
+      }
+    }
+  ]
+}

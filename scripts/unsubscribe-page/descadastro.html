@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descadastro — 38-0</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/fonts/38zero-fonts.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Archivo Narrow', system-ui, sans-serif;
+      background-color: #f1e7d3;
+      background-image: radial-gradient(rgba(34,28,19,.055) 1px, transparent 1px);
+      background-size: 7px 7px;
+      color: #221c13;
+      line-height: 1.55;
+      /* Last resort for a reader with enlarged text: a word wider than the column (the address in
+         the invalid-link text at 200% on a 320px phone) breaks instead of leaving the page. */
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 620px; margin: 0 auto; padding: 28px 22px 80px; }
+    .masthead { border-bottom: 4px solid #221c13; padding-bottom: 8px; }
+    .logo { font-family: 'Anton', sans-serif; font-size: 40px; letter-spacing: .02em; text-decoration: none; color: #221c13; }
+    .logo .g { color: #0e4f27; } .logo .r { color: #bd3327; }
+    /* The title follows the column up to 32px, so that its longest word ("UNSUBSCRIBED", 5.53em)
+       stays whole with the text at 200%: 2 x 5.53em fits the column (100vw - 44px) with 8px spare. */
+    h1 { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(22px, calc((100vw - 52px) / 11.1), 32px); line-height: 1.15; margin: 28px 0 12px; letter-spacing: .01em; }
+    p { font-size: 17.5px; margin: 10px 0; }
+    .note { font-size: 15.5px; color: #4d4435; }
+    a { color: #19713a; }
+    button {
+      display: inline-block; margin-top: 18px; font-family: 'Anton', sans-serif; font-size: 18px;
+      text-transform: uppercase; letter-spacing: .02em; color: #221c13; border: 3px solid #221c13;
+      background: #f0b313; padding: 12px 24px; cursor: pointer; min-height: 48px;
+    }
+    button[disabled] { opacity: .6; cursor: default; }
+    .error { color: #9a2219; font-weight: 700; }
+    .back { display: inline-block; margin-top: 32px; font-size: 15.5px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<!-- The build writes the unsubscribe function URL into data-endpoint (vite.unsubscribe-page.ts). -->
+<body data-endpoint="{{unsubscribe_endpoint}}">
+  <div class="wrap">
+    <header class="masthead">
+      <a class="logo" href="/"><span class="g">38</span>-<span class="r">0</span></a>
+    </header>
+    <main>
+      <h1 id="title">Sair da lista de e-mails</h1>
+      <p id="body">Confirme abaixo e o 38-0 para de enviar e-mails para esta conta: novidades, ofertas e lembretes.</p>
+      <p id="note" class="note">O código de acesso para entrar na sua conta continua chegando quando você pedir.</p>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button id="confirm" type="button" hidden>Confirmar descadastro</button>
+      <noscript><p class="note">Esta página precisa de JavaScript. Se preferir, escreva para pedro@38zero.com.br e nós tiramos o seu e-mail da lista.</p></noscript>
+    </main>
+    <a id="back" class="back" href="/">Voltar ao 38-0</a>
+  </div>
+  <script>
+    (function () {
+      var COPY = {
+        pt: {
+          htmlLang: 'pt-BR',
+          pageTitle: 'Descadastro — 38-0',
+          title: 'Sair da lista de e-mails',
+          body: 'Confirme abaixo e o 38-0 para de enviar e-mails para esta conta: novidades, ofertas e lembretes.',
+          note: 'O código de acesso para entrar na sua conta continua chegando quando você pedir.',
+          confirm: 'Confirmar descadastro',
+          sending: 'Enviando…',
+          doneTitle: 'Pronto, você saiu da lista',
+          doneBody: 'Não vamos mais enviar e-mails para esta conta. O código de acesso continua chegando quando você pedir.',
+          invalidTitle: 'Este link não é válido',
+          invalidBody: 'Não foi possível confirmar o descadastro com este link. Abra o link de descadastro de um e-mail mais recente ou escreva para pedro@38zero.com.br.',
+          error: 'Não deu para concluir agora. Tente de novo em instantes.',
+          back: 'Voltar ao 38-0'
+        },
+        en: {
+          htmlLang: 'en',
+          pageTitle: 'Unsubscribe — 38-0',
+          title: 'Unsubscribe from 38-0 emails',
+          body: 'Confirm below and 38-0 stops sending emails to this account: news, offers and reminders.',
+          note: 'The sign-in code still arrives whenever you ask for it.',
+          confirm: 'Confirm unsubscribe',
+          sending: 'Sending…',
+          doneTitle: 'Done, you are unsubscribed',
+          doneBody: 'We will not send emails to this account anymore. The sign-in code still arrives whenever you ask for it.',
+          invalidTitle: 'This link is not valid',
+          invalidBody: 'We could not confirm the unsubscribe with this link. Open the unsubscribe link of a more recent email or write to pedro@38zero.com.br.',
+          error: 'We could not finish right now. Please try again in a moment.',
+          back: 'Back to 38-0'
+        },
+        es: {
+          htmlLang: 'es',
+          pageTitle: 'Darse de baja — 38-0',
+          title: 'Salir de la lista de correos',
+          body: 'Confirma abajo y 38-0 deja de enviar correos a esta cuenta: novedades, ofertas y recordatorios.',
+          note: 'El código de acceso para entrar en tu cuenta sigue llegando cuando lo pidas.',
+          confirm: 'Confirmar la baja',
+          sending: 'Enviando…',
+          doneTitle: 'Listo, saliste de la lista',
+          doneBody: 'Ya no enviaremos correos a esta cuenta. El código de acceso sigue llegando cuando lo pidas.',
+          invalidTitle: 'Este enlace no es válido',
+          invalidBody: 'No pudimos confirmar la baja con este enlace. Abre el enlace de baja de un correo más reciente o escribe a pedro@38zero.com.br.',
+          error: 'No pudimos terminar ahora. Inténtalo de nuevo en un momento.',
+          back: 'Volver a 38-0'
+        }
+      };
+
+      var params = new URLSearchParams(location.search);
+      var token = params.get('token') || '';
+      var requested = params.get('lang') || '';
+      var browser = (navigator.language || '').slice(0, 2).toLowerCase();
+      // Own keys only: "?lang=constructor" must not pick something off Object.prototype.
+      function known(code) { return Object.prototype.hasOwnProperty.call(COPY, code); }
+      var lang = known(requested) ? requested : (known(browser) ? browser : 'pt');
+      var copy = COPY[lang];
+      var endpoint = document.body.getAttribute('data-endpoint') || '';
+
+      var title = document.getElementById('title');
+      var body = document.getElementById('body');
+      var note = document.getElementById('note');
+      var error = document.getElementById('error');
+      var confirm = document.getElementById('confirm');
+
+      // The token unsubscribes one account. Take it out of the address before anything else can
+      // read the URL (history, a shared screenshot, the edge analytics beacon).
+      try { history.replaceState(null, '', location.pathname + '?lang=' + lang); } catch (e) {}
+
+      document.documentElement.lang = copy.htmlLang;
+      document.title = copy.pageTitle;
+      document.getElementById('back').textContent = copy.back;
+
+      function show(heading, text, withNote) {
+        title.textContent = heading;
+        body.textContent = text;
+        note.hidden = !withNote;
+        note.textContent = copy.note;
+      }
+      function invalid() {
+        show(copy.invalidTitle, copy.invalidBody, false);
+        error.hidden = true;
+        confirm.hidden = true;
+      }
+
+      if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token) || !/^https?:\/\//.test(endpoint)) {
+        invalid();
+        return;
+      }
+
+      show(copy.title, copy.body, true);
+      confirm.textContent = copy.confirm;
+      confirm.hidden = false;
+      confirm.addEventListener('click', function () {
+        if (confirm.disabled) return;
+        confirm.disabled = true;
+        confirm.textContent = copy.sending;
+        error.hidden = true;
+        // The same request a mailbox provider sends for a one-click unsubscribe (RFC 8058).
+        fetch(endpoint + '?token=' + encodeURIComponent(token) + '&lang=' + lang, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'List-Unsubscribe=One-Click',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer'
+        }).then(function (response) {
+          if (response.ok) {
+            show(copy.doneTitle, copy.doneBody, false);
+            confirm.hidden = true;
+            return;
+          }
+          if (response.status === 400) {
+            invalid();
+            return;
+          }
+          throw new Error('unsubscribe-' + response.status);
+        }).catch(function () {
+          confirm.disabled = false;
+          confirm.textContent = copy.confirm;
+          error.textContent = copy.error;
+          error.hidden = false;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

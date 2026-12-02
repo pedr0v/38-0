@@ -1,0 +1,340 @@
+{
+  "id": "copaamerica-2024-argentina",
+  "year": 2024,
+  "club": "Argentina",
+  "shortName": "ARG",
+  "title": {
+    "pt": "Campeão da Copa América de 2024",
+    "en": "2024 Copa América champions",
+    "es": "Campeón de la Copa América de 2024"
+  },
+  "curiosity": {
+    "pt": "Esta seleção venceu a Copa América de 2024.",
+    "en": "This team won the 2024 Copa América.",
+    "es": "Esta selección ganó la Copa América de 2024."
+  },
+  "titleType": "copaamericawinner",
+  "league": "copaamerica",
+  "colors": {
+    "primary": "#75AADB",
+    "secondary": "#FFFFFF"
+  },
+  "players": [
+    {
+      "name": "Franco Armani",
+      "no": "1",
+      "club": "River Plate",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Martínez Quarta",
+      "no": "2",
+      "club": "Fiorentina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Tagliafico",
+      "no": "3",
+      "club": "Lyon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "no": "4",
+      "club": "Nottingham Forest",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leandro Paredes",
+      "no": "5",
+      "club": "Roma",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Germán Pezzella",
+      "no": "6",
+      "club": "Real Betis",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodrigo De Paul",
+      "no": "7",
+      "club": "Atlético Madrid",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcos Acuña",
+      "no": "8",
+      "club": "Sevilla",
+      "pos": [
+        "LE"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julián Alvarez",
+      "no": "9",
+      "club": "Manchester City",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lionel Messi",
+      "no": "10",
+      "club": "Inter Miami",
+      "pos": [
+        "CA"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ángel Di María",
+      "no": "11",
+      "club": "Benfica",
+      "pos": [
+        "MEI",
+        "PD",
+        "PE"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gerónimo Rulli",
+      "no": "12",
+      "club": "Ajax",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Cristian Romero",
+      "no": "13",
+      "club": "Tottenham Hotspur",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "no": "14",
+      "club": "Bayer Leverkusen",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás González",
+      "no": "15",
+      "club": "Fiorentina",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giovani Lo Celso",
+      "no": "16",
+      "club": "Tottenham Hotspur",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alejandro Garnacho",
+      "no": "17",
+      "club": "Manchester United",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Guido Rodríguez",
+      "no": "18",
+      "club": "Real Betis",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nicolás Otamendi",
+      "no": "19",
+      "club": "Benfica",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alexis Mac Allister",
+      "no": "20",
+      "club": "Liverpool",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Valentín Carboni",
+      "no": "21",
+      "club": "Monza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lautaro Martínez",
+      "no": "22",
+      "club": "Inter Milan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emiliano Martínez",
+      "no": "23",
+      "club": "Aston Villa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enzo Fernández",
+      "no": "24",
+      "club": "Chelsea",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lisandro Martínez",
+      "no": "25",
+      "club": "Manchester United",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Nahuel Molina",
+      "no": "26",
+      "club": "Atlético Madrid",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

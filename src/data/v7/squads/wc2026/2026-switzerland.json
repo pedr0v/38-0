@@ -1,0 +1,423 @@
+{
+  "id": "2026-switzerland",
+  "year": 2026,
+  "club": "Switzerland",
+  "shortName": "SUI",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Constante nas oitavas das últimas Copas, a Suíça de Xhaka aposta na solidez para surpreender em 2026.",
+    "en": "A regular in the round of 16 of recent World Cups, Xhaka's Switzerland bet on solidity to spring a surprise in 2026.",
+    "es": "Habitual en los octavos de las últimas Copas, la Suiza de Xhaka apuesta por la solidez para sorprender en 2026."
+  },
+  "players": [
+    {
+      "name": "Gregor Kobel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro do Borussia Dortmund, futuro titular da selecao.",
+          "en": "Borussia Dortmund goalkeeper, the national team's future starter.",
+          "es": "Portero del Borussia Dortmund, futuro titular de la selección."
+        }
+      }
+    },
+    {
+      "name": "Yvon Mvogo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva do Lorient, opcao experiente no banco.",
+          "en": "Backup goalkeeper at Lorient, an experienced option on the bench.",
+          "es": "Portero suplente del Lorient, opción experimentada en el banquillo."
+        }
+      }
+    },
+    {
+      "name": "Marvin Keller",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro jovem do Young Boys, terceira opcao na meta.",
+          "en": "Young Young Boys goalkeeper, the third option in goal.",
+          "es": "Joven portero del Young Boys, tercera opción en la portería."
+        }
+      }
+    },
+    {
+      "name": "Silvan Widmer",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito aplicado e seguro do Mainz.",
+          "en": "Diligent and dependable right-back at Mainz.",
+          "es": "Lateral derecho aplicado y seguro del Mainz."
+        }
+      }
+    },
+    {
+      "name": "Manuel Akanji",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro da Inter, rapido e bom na saida de bola.",
+          "en": "Inter Milan centre-back, fast and good at bringing the ball out.",
+          "es": "Central del Inter, rápido y bueno en la salida del balón."
+        }
+      }
+    },
+    {
+      "name": "Nico Elvedi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Defensor consistente da Bundesliga.",
+          "en": "Consistent Bundesliga defender.",
+          "es": "Defensor consistente de la Bundesliga."
+        }
+      }
+    },
+    {
+      "name": "Eray Comert",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro de reposicao no Valencia, garante profundidade.",
+          "en": "Back-up centre-back at Valencia, provides squad depth.",
+          "es": "Central de recambio en el Valencia, aporta profundidad."
+        }
+      }
+    },
+    {
+      "name": "Aurele Amenda",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro alto e veloz do Eintracht Frankfurt, em ascensao.",
+          "en": "Tall, quick Eintracht Frankfurt centre-back on the rise.",
+          "es": "Central alto y veloz del Eintracht Frankfurt, en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Luca Jaquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro jovem do Stuttgart, promessa da defesa suica.",
+          "en": "Young Stuttgart centre-back, a Swiss defensive prospect.",
+          "es": "Joven central del Stuttgart, promesa de la defensa suiza."
+        }
+      }
+    },
+    {
+      "name": "Ricardo Rodriguez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo veterano e cobrador de faltas, hoje no Betis.",
+          "en": "Veteran left-back and free-kick taker, now at Real Betis.",
+          "es": "Lateral izquierdo veterano y lanzador de faltas, ahora en el Betis."
+        }
+      }
+    },
+    {
+      "name": "Miro Muheim",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-esquerdo do Hamburgo, ofensivo e em ascensao.",
+          "en": "Attack-minded Hamburg left-back on the rise.",
+          "es": "Lateral izquierdo ofensivo del Hamburgo en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Remo Freuler",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de marcacao incansavel do Bologna.",
+          "en": "Tireless ball-winning defensive midfielder at Bologna.",
+          "es": "Mediocampista defensivo de marca incansable del Bologna."
+        }
+      }
+    },
+    {
+      "name": "Granit Xhaka",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitao e cerebro do meio-campo, campeao alemao pelo Leverkusen.",
+          "en": "Captain and brain of the midfield, German champion with Leverkusen.",
+          "es": "Capitán y cerebro del mediocampo, campeón alemán con el Leverkusen."
+        }
+      }
+    },
+    {
+      "name": "Denis Zakaria",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante potente e box-to-box do Monaco.",
+          "en": "Powerful box-to-box defensive midfielder at Monaco.",
+          "es": "Mediocampista potente y de área a área del Mónaco."
+        }
+      }
+    },
+    {
+      "name": "Michel Aebischer",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia versatil do Pisa, util na construcao.",
+          "en": "Versatile Pisa midfielder, useful in build-up play.",
+          "es": "Mediocampista versátil del Pisa, útil en la construcción."
+        }
+      }
+    },
+    {
+      "name": "Fabian Rieder",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia criativo da nova geracao suica.",
+          "en": "Creative midfielder of the new Swiss generation.",
+          "es": "Mediapunta creativo de la nueva generación suiza."
+        }
+      }
+    },
+    {
+      "name": "Ardon Jashari",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meio-campista jovem do Milan, talento promissor.",
+          "en": "Young AC Milan midfielder, a promising talent.",
+          "es": "Joven mediocampista del Milan, talento prometedor."
+        }
+      }
+    },
+    {
+      "name": "Djibril Sow",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante de equilibrio do Sevilla, experiente na selecao.",
+          "en": "Balancing midfielder at Sevilla, experienced for the national team.",
+          "es": "Mediocampista de equilibrio del Sevilla, experimentado en la selección."
+        }
+      }
+    },
+    {
+      "name": "Johan Manzambi",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia jovem do Freiburg, o mais novo da convocacao.",
+          "en": "Young Freiburg midfielder, the youngest in the squad.",
+          "es": "Joven mediocampista del Freiburg, el más joven de la convocatoria."
+        }
+      }
+    },
+    {
+      "name": "Christian Fassnacht",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia-atacante do Young Boys, opcao versatil pelas pontas.",
+          "en": "Young Boys attacking midfielder, a versatile option on the wings.",
+          "es": "Mediapunta del Young Boys, opción versátil por las bandas."
+        }
+      }
+    },
+    {
+      "name": "Ruben Vargas",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta veloz e desequilibrante pelas pontas, no Sevilla.",
+          "en": "Fast winger who breaks games open down the flanks, at Sevilla.",
+          "es": "Extremo veloz y desequilibrante por las bandas, en el Sevilla."
+        }
+      }
+    },
+    {
+      "name": "Dan Ndoye",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Atacante explosivo do Nottingham Forest, em ascensao.",
+          "en": "Explosive Nottingham Forest forward on the rise.",
+          "es": "Atacante explosivo del Nottingham Forest, en ascenso."
+        }
+      }
+    },
+    {
+      "name": "Noah Okafor",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta veloz do Leeds, perigoso no um contra um.",
+          "en": "Fast Leeds winger, dangerous in one-on-ones.",
+          "es": "Extremo veloz del Leeds, peligroso en el uno contra uno."
+        }
+      }
+    },
+    {
+      "name": "Breel Embolo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Centroavante forte e movel, artilheiro da selecao, marcou em 2022 contra Camaroes.",
+          "en": "Strong and mobile striker, the national team's top scorer, scored against Cameroon in 2022.",
+          "es": "Delantero centro fuerte y móvil, máximo goleador de la selección, marcó en 2022 contra Camerún."
+        }
+      }
+    },
+    {
+      "name": "Cedric Itten",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante de area do Fortuna Dusseldorf, faro de gol.",
+          "en": "Penalty-box striker at Fortuna Dusseldorf with a nose for goal.",
+          "es": "Delantero de área del Fortuna Dusseldorf con olfato de gol."
+        }
+      }
+    },
+    {
+      "name": "Zeki Amdouni",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Atacante jovem e oportunista.",
+          "en": "Young, opportunistic forward.",
+          "es": "Atacante joven y oportunista."
+        }
+      }
+    }
+  ]
+}

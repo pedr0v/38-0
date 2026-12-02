@@ -1,0 +1,60 @@
+{
+  "id": "clubworldcup-2000-corinthians",
+  "year": 2000,
+  "club": "Corinthians",
+  "shortName": "COR",
+  "title": {
+    "pt": "Campeão Mundial de Clubes 2000",
+    "en": "2000 Club World Champion",
+    "es": "Campeón Mundial de Clubes 2000"
+  },
+  "titleType": "champions",
+  "league": "clubworldcup",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Corinthians venceu o grupo à frente do Real Madrid e bateu o Vasco nos pênaltis no Maracanã para conquistar o primeiro Mundial de Clubes da FIFA.",
+    "en": "Corinthians topped a group containing Real Madrid and beat Vasco on penalties at the Maracana to win the first FIFA Club World Championship.",
+    "es": "Corinthians ganó un grupo con el Real Madrid y venció al Vasco por penales en el Maracaná para conquistar el primer Mundial de Clubes de la FIFA."
+  },
+  "players": [
+    { "name": "Dida", "pos": ["GOL"], "overall": 90, "facts": { "role": "titular" } },
+    { "name": "Índio", "pos": ["LD"], "overall": 78, "facts": { "role": "titular" } },
+    { "name": "Adílson", "pos": ["ZAG"], "overall": 82, "facts": { "role": "titular" } },
+    { "name": "João Carlos", "pos": ["ZAG"], "overall": 79, "facts": { "role": "rodizio" } },
+    { "name": "Vampeta", "pos": ["VOL"], "overall": 88, "facts": { "role": "titular" } },
+    { "name": "Kléber", "pos": ["LE"], "overall": 81, "facts": { "role": "titular" } },
+    { "name": "Marcelinho Carioca", "pos": ["MEI", "PD"], "overall": 91, "facts": { "role": "titular" } },
+    { "name": "Freddy Rincón", "pos": ["VOL", "MEI"], "overall": 87, "facts": { "role": "titular" } },
+    { "name": "Luizão", "pos": ["CA"], "overall": 87, "facts": { "role": "titular" } },
+    {
+      "name": "Edílson",
+      "pos": ["PD", "CA"],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "legado": {
+          "pt": "Bola de Ouro do torneio e autor dos dois gols contra o Real Madrid.",
+          "en": "Tournament Golden Ball winner who scored twice against Real Madrid.",
+          "es": "Balón de Oro del torneo y autor de los dos goles contra el Real Madrid."
+        }
+      }
+    },
+    { "name": "Ricardinho", "pos": ["MEI"], "overall": 84, "facts": { "role": "titular" } },
+    { "name": "Maurício", "pos": ["GOL"], "overall": 68, "facts": { "role": "reserva" } },
+    { "name": "Daniel Martins", "pos": ["ZAG", "LD"], "overall": 70, "facts": { "role": "reserva" } },
+    { "name": "Márcio Costa", "pos": ["ZAG"], "overall": 74, "facts": { "role": "rodizio" } },
+    { "name": "Yamada", "pos": ["GOL"], "overall": 65, "facts": { "role": "reserva" } },
+    { "name": "Fábio Luciano", "pos": ["ZAG"], "overall": 79, "facts": { "role": "titular" } },
+    { "name": "Fernando Baiano", "pos": ["CA"], "overall": 70, "facts": { "role": "reserva" } },
+    { "name": "Dinei", "pos": ["CA"], "overall": 71, "facts": { "role": "reserva" } },
+    { "name": "Augusto", "pos": ["LE", "ZAG"], "overall": 73, "facts": { "role": "reserva" } },
+    { "name": "Edu", "pos": ["MEI", "VOL"], "overall": 74, "facts": { "role": "rodizio" } },
+    { "name": "Marcos Senna", "pos": ["VOL"], "overall": 73, "facts": { "role": "reserva" } },
+    { "name": "Luís Mário", "pos": ["CA"], "overall": 68, "facts": { "role": "reserva" } },
+    { "name": "Gilmar Fubá", "pos": ["VOL"], "overall": 74, "facts": { "role": "rodizio" } }
+  ]
+}

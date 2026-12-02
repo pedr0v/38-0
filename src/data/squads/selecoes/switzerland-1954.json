@@ -1,0 +1,274 @@
+{
+  "id": "switzerland-1954",
+  "year": 1954,
+  "club": "Switzerland",
+  "shortName": "SUI",
+  "title": {
+    "pt": "Quartas de final 1954",
+    "en": "Quarter-finals 1954",
+    "es": "Cuartos de final 1954"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#D52B1E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Jogando em casa com a famosa defesa 'verrou' (ferrolho) de Karl Rappan, os suíços venceram a Itália duas vezes para chegar às quartas de final — e então derreteram no calor de Lausanne, perdendo por 7 a 5 para a Áustria no que ainda é o jogo com mais gols da história das Copas.",
+    "en": "Playing at home with Karl Rappan's famous 'verrou' bolt defence, the Swiss beat Italy twice to reach the quarter-finals — then melted in the Lausanne heat, losing 7-5 to Austria in what is still the highest-scoring match in World Cup history.",
+    "es": "Jugando en casa con la famosa defensa 'verrou' (cerrojo) de Karl Rappan, los suizos vencieron a Italia dos veces para llegar a los cuartos de final — y luego se derritieron en el calor de Lausana, perdiendo por 7 a 5 ante Austria en lo que sigue siendo el partido con más goles de la historia de los Mundiales."
+  },
+  "players": [
+    {
+      "name": "Josef Hügi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Basel's centre-forward scored six goals on home soil, including a hat-trick in the 7-5 thriller against Austria."
+      }
+    },
+    {
+      "name": "Robert Ballaman",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": "Grasshoppers forward who scored four times in the tournament, twice in the 7-5 quarter-final against Austria."
+      }
+    },
+    {
+      "name": "Jacques Fatton",
+      "pos": [
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Servette's darting left winger, a veteran of 1950 who scored in the 4-1 playoff rout of Italy."
+      }
+    },
+    {
+      "name": "Roger Bocquet",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Lausanne's captain and the heart of the verrou, who famously played through the tournament despite a tumour and was left dazed in the Lausanne heat."
+      }
+    },
+    {
+      "name": "Charles Antenen",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "'Kiki', La Chaux-de-Fonds' two-footed inside-right and one of the most elegant Swiss players of his era."
+      }
+    },
+    {
+      "name": "Roger Vonlanthen",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Grasshoppers inside-forward whose displays at the home World Cup earned him a move to Inter Milan."
+      }
+    },
+    {
+      "name": "Eugène Parlier",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "First-choice goalkeeper in both wins over Italy who suffered sunstroke while conceding seven in the Lausanne furnace."
+      }
+    },
+    {
+      "name": "Willy Kernen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "La Chaux-de-Fonds defender who locked the left side of Rappan's bolt in every match of the campaign."
+      }
+    },
+    {
+      "name": "Olivier Eggimann",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Tireless half-back who did the destroying in front of the verrou so the inside-forwards could run."
+      }
+    },
+    {
+      "name": "André Neury",
+      "pos": [
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced right-back of the bolt defence, a starter in the quarter-final run on home soil."
+      }
+    },
+    {
+      "name": "Charles Casali",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Young Boys half-back who plugged the gaps between defence and midfield throughout the home tournament."
+      }
+    },
+    {
+      "name": "Eugen Meier",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Young Boys inside-forward used by Rappan to freshen the attack during the group stage."
+      }
+    },
+    {
+      "name": "Heinz Bigler",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Versatile half-back who gave the hosts an extra body in midfield when the bolt needed reinforcing."
+      }
+    },
+    {
+      "name": "Roger Mathis",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Full-back option on the left of Rappan's defensive system at the home World Cup."
+      }
+    },
+    {
+      "name": "Marcel Flückiger",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Defensive utility man covering both full-back and stopper roles in the host squad."
+      }
+    },
+    {
+      "name": "Ferdinando Riva",
+      "pos": [
+        "PE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Chiasso's left winger from Ticino, the Italian-speaking flair in Rappan's squad."
+      }
+    },
+    {
+      "name": "Marcel Mauron",
+      "pos": [
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Backup centre-forward kept in reserve behind the in-form Hügi."
+      }
+    },
+    {
+      "name": "Norbert Eschmann",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "The squad's 20-year-old baby from Lausanne, later a professional in Paris and a noted football writer."
+      }
+    },
+    {
+      "name": "Gilbert Fesselet",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Midfield reserve who gave Rappan cover for the half-back line at the home tournament."
+      }
+    },
+    {
+      "name": "Walter Eich",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "legado": "Understudy goalkeeper ready behind Parlier throughout the quarter-final run."
+      }
+    },
+    {
+      "name": "Ivo Frosio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young defensive midfielder named in the host squad as depth for the verrou."
+      }
+    },
+    {
+      "name": "Georges Stuber",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third goalkeeper of the host nation, an unused safety net in the summer of the Lausanne thriller."
+      }
+    }
+  ]
+}

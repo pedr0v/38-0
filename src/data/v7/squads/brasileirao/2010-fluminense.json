@@ -1,0 +1,390 @@
+{
+  "id": "2010-fluminense",
+  "year": 2010,
+  "club": "Fluminense",
+  "shortName": "FLU",
+  "title": {
+    "pt": "Brasileirão 2010",
+    "en": "Brasileirão 2010",
+    "es": "Brasileirão 2010"
+  },
+  "titleType": "brasileirao",
+  "colors": {
+    "primary": "#870A28",
+    "secondary": "#006341"
+  },
+  "curiosity": {
+    "pt": "Após 26 anos de jejum, o título veio na última rodada contra o Guarani, com gol de Emerson Sheik e uma temporada mágica de Conca sob o comando de Muricy Ramalho.",
+    "en": "After a 26-year drought, the title came on the final round against Guarani, with a goal from Emerson Sheik and a magical season from Conca under Muricy Ramalho's command.",
+    "es": "Tras 26 años de sequía, el título llegó en la última fecha contra el Guarani, con gol de Emerson Sheik y una temporada mágica de Conca bajo el mando de Muricy Ramalho."
+  },
+  "players": [
+    {
+      "name": "Fernando Henrique",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "goleiro titular da campanha do tri"
+      }
+    },
+    {
+      "name": "Ricardo Berna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "reserva experiente, herói da virada contra o rebaixamento em 2009"
+      }
+    },
+    {
+      "name": "Mariano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral ofensivo que se valorizou e foi vendido à Europa"
+      }
+    },
+    {
+      "name": "Belletti",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "campeão do mundo em 2002, encerrou a carreira como campeão brasileiro"
+      }
+    },
+    {
+      "name": "Gum",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro símbolo da era vitoriosa tricolor"
+      }
+    },
+    {
+      "name": "Leandro Euzébio",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "parceiro de Gum na defesa do tri"
+      }
+    },
+    {
+      "name": "Digão",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "zagueiro reserva do elenco campeão"
+      }
+    },
+    {
+      "name": "Carlinhos",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "lateral esquerdo titular da campanha de 2010"
+      }
+    },
+    {
+      "name": "Júlio César",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "opção na lateral esquerda do elenco campeão"
+      }
+    },
+    {
+      "name": "Diguinho",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de combate do time de Muricy"
+      }
+    },
+    {
+      "name": "Fernando Bob",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "volante de rodízio na campanha do tri"
+      }
+    },
+    {
+      "name": "Conca",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "craque do Brasileirão 2010: 38 jogos, 9 gols e 20 assistências"
+      }
+    },
+    {
+      "name": "Deco",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "ex-Barcelona e Chelsea, voltou ao Brasil para liderar o tri"
+      }
+    },
+    {
+      "name": "Marquinho",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "meia de chegada que cresceu na reta final"
+      }
+    },
+    {
+      "name": "Tartá",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "cria de Xerém útil no rodízio ofensivo"
+      }
+    },
+    {
+      "name": "Fred",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "mesmo entre lesões, o camisa 9 fez gols decisivos no tri"
+      }
+    },
+    {
+      "name": "Washington",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "o Coração Valente encerrou a carreira erguendo o troféu"
+      }
+    },
+    {
+      "name": "Emerson",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "Sheik fez o gol do título contra o Guarani na última rodada"
+      }
+    },
+    {
+      "name": "Wellington Silva",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "joia de Xerém vendida ao Arsenal"
+      }
+    },
+    {
+      "name": "Kléver",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "jovem goleiro de Xerém no grupo campeão"
+      }
+    },
+    {
+      "name": "Edwin Valencia",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "colombiano de marcação que viraria titular nos anos seguintes"
+      }
+    },
+    {
+      "name": "Ezequiel González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "argentino de toque refinado no banco tricolor"
+      }
+    },
+    {
+      "name": "Alan",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "decisivo no primeiro semestre, vendido ao RB Salzburg durante o título"
+      }
+    },
+    {
+      "name": "Rodriguinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nao",
+        "legado": "atacante do banco na campanha do fim do jejum"
+      }
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "id": "2025-arsenal",
+  "year": 2025,
+  "club": "Arsenal",
+  "shortName": "ARS",
+  "title": {
+    "pt": "Vice da Premier League 2025",
+    "en": "Premier League 2025 runners-up",
+    "es": "Subcampeón de la Premier League 2025"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#EF0107",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Arsenal de Mikel Arteta foi vice da Premier League pela terceira temporada seguida, com 74 pontos, dez atrás do Liverpool, em um ano marcado por lesões. Na Champions League, eliminou o Real Madrid, então campeão europeu, por 5 a 1 no placar agregado, com dois gols de falta de Declan Rice no 3 a 0 da ida, e caiu na semifinal para o Paris Saint-Germain. David Raya dividiu a Luva de Ouro, com 13 jogos sem sofrer gol.",
+    "en": "Mikel Arteta's Arsenal finished second in the Premier League for the third season running, on 74 points, ten behind Liverpool, in a campaign hit by injuries. In the Champions League they knocked out holders Real Madrid 5-1 on aggregate, with two Declan Rice free kicks in the 3-0 first leg, before losing the semi-final to Paris Saint-Germain. David Raya shared the Golden Glove with 13 clean sheets.",
+    "es": "El Arsenal de Mikel Arteta fue subcampeón de la Premier League por tercer año seguido, con 74 puntos, diez menos que el Liverpool, en una temporada marcada por las lesiones. En la Champions League eliminó al Real Madrid, campeón vigente, por 5 a 1 en el global, con dos goles de tiro libre de Declan Rice en el 3 a 0 de la ida, y cayó en la semifinal ante el Paris Saint-Germain. David Raya compartió el Guante de Oro, con 13 vallas invictas."
+  },
+  "players": [
+    {
+      "name": "David Raya",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Played 55 games, the most by an Arsenal goalkeeper since 1993-94, and shared the Golden Glove"
+      }
+    },
+    {
+      "name": "Neto",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "On loan from Bournemouth, played once, in the Champions League"
+      }
+    },
+    {
+      "name": "Jurrien Timber",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "48 appearances, 42 of them as a starter, and two goals"
+      }
+    },
+    {
+      "name": "Ben White",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "26 appearances, 17 as a starter"
+      }
+    },
+    {
+      "name": "William Saliba",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "51 appearances and a place in the PFA Team of the Year"
+      }
+    },
+    {
+      "name": "Gabriel Magalhaes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "PFA Team of the Year centre-back with five goals, his season ended by a hamstring injury in April"
+      }
+    },
+    {
+      "name": "Jakub Kiwior",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "30 appearances and a headed goal against Crystal Palace in April"
+      }
+    },
+    {
+      "name": "Riccardo Calafiori",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Bologna for an initial £33.6 million: 29 appearances and three goals"
+      }
+    },
+    {
+      "name": "Oleksandr Zinchenko",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "23 appearances and a Champions League goal against PSV Eindhoven"
+      }
+    },
+    {
+      "name": "Kieran Tierney",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Opened the scoring at Southampton on the final day, one of his 20 appearances"
+      }
+    },
+    {
+      "name": "Takehiro Tomiyasu",
+      "pos": [
+        "LD",
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "A single substitute appearance in the league all season"
+      }
+    },
+    {
+      "name": "Thomas Partey",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "52 appearances and four league goals"
+      }
+    },
+    {
+      "name": "Declan Rice",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Arsenal's Player of the Season: nine goals, two of them direct free kicks against Real Madrid"
+      }
+    },
+    {
+      "name": "Jorginho",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "27 appearances, 16 as a starter"
+      }
+    },
+    {
+      "name": "Martin Odegaard",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Captain: 45 appearances, six goals and the 90th-minute winner at Southampton on the final day"
+      }
+    },
+    {
+      "name": "Mikel Merino",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Signed from Real Sociedad, scored a career-best nine goals, used as a makeshift striker from February"
+      }
+    },
+    {
+      "name": "Bukayo Saka",
+      "pos": [
+        "PD"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "12 goals in 37 appearances despite a three-month injury lay-off"
+      }
+    },
+    {
+      "name": "Gabriel Martinelli",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "51 appearances and ten goals, one of them the stoppage-time winner at Real Madrid"
+      }
+    },
+    {
+      "name": "Leandro Trossard",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Team-high 56 appearances and ten goals"
+      }
+    },
+    {
+      "name": "Kai Havertz",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Arsenal's top scorer with 15 goals in 36 appearances"
+      }
+    },
+    {
+      "name": "Gabriel Jesus",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Seven goals in 27 appearances, four of them in the EFL Cup"
+      }
+    },
+    {
+      "name": "Raheem Sterling",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "On loan from Chelsea: 28 appearances and one goal, in the EFL Cup"
+      }
+    }
+  ]
+}

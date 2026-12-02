@@ -1,0 +1,266 @@
+{
+  "id": "2009-la-galaxy",
+  "year": 2009,
+  "club": "LA Galaxy",
+  "shortName": "LAG",
+  "title": {
+    "pt": "Vice da MLS 2009",
+    "en": "MLS 2009 runners-up",
+    "es": "Subcampeón de la MLS 2009"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#00245d",
+    "secondary": "#ffd200"
+  },
+  "curiosity": {
+    "pt": "Um ano depois de dividir a última posição da liga, o Los Angeles Galaxy de Bruce Arena, eleito o Técnico do Ano, venceu a Conferência Oeste com 48 pontos. Landon Donovan foi o MVP da MLS e o zagueiro Omar Gonzalez, o Novato do Ano. Depois de eliminar Chivas USA e Houston Dynamo, o time empatou em 1 a 1 com o Real Salt Lake na final em Seattle, com gol de Mike Magee, e perdeu nos pênaltis por 5 a 4.",
+    "en": "A year after finishing joint last in the league, Bruce Arena's Los Angeles Galaxy won the Western Conference with 48 points and Arena was named Coach of the Year. Landon Donovan was the MLS MVP and defender Omar Gonzalez the Rookie of the Year. After eliminating Chivas USA and the Houston Dynamo, they drew 1-1 with Real Salt Lake in the final in Seattle, Mike Magee scoring, and lost 5-4 on penalties.",
+    "es": "Un año después de terminar igualado en el último lugar de la liga, el Los Angeles Galaxy de Bruce Arena, elegido Entrenador del Año, ganó la Conferencia Oeste con 48 puntos. Landon Donovan fue el MVP de la MLS y el defensor Omar Gonzalez, el Novato del Año. Tras eliminar a Chivas USA y al Houston Dynamo, empató 1 a 1 con Real Salt Lake en la final de Seattle, con gol de Mike Magee, y perdió 5 a 4 en los penales."
+  },
+  "players": [
+    {
+      "name": "Donovan Ricketts",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Todd Dunivant",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonard Griffin",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Omar Gonzalez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Eddie Lewis",
+      "pos": [
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Chris Klein",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dema Kovalenko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jovan Kirovski",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Landon Donovan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alecko Eskandarian",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josh Saunders",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Edson Buddle",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Stefani Miglioranzi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Gregg Berhalter",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tristan Bowen",
+      "pos": [
+        "PD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mike Magee",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "A. J. DeLaGarza",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alan Gordon",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tony Sanneh",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Beckham",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Bryan Jordan",
+      "pos": [
+        "PE"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sean Franklin",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Kyle Patterson",
+      "pos": [
+        "PD"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Chris Birchall",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    }
+  ]
+}

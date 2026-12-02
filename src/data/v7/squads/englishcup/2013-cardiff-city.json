@@ -1,0 +1,242 @@
+{
+  "id": "2013-cardiff-city",
+  "year": 2013,
+  "club": "Cardiff City",
+  "shortName": "CAR",
+  "title": {
+    "pt": "Championship 2013",
+    "en": "Championship 2013",
+    "es": "Championship 2013"
+  },
+  "titleType": "championship",
+  "league": "english",
+  "cupOnly": true,
+  "colors": {
+    "primary": "#0070B5",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Cardiff venceu a Championship de 2012-13 para chegar à Premier League pela primeira vez em sua história.",
+    "en": "Cardiff won the 2012-13 Championship to reach the Premier League for the first time in their history.",
+    "es": "El Cardiff ganó la Championship de 2012-13 para llegar a la Premier League por primera vez en su historia."
+  },
+  "players": [
+    {
+      "name": "David Marshall",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Scottish keeper whose saves underpinned the title win"
+      }
+    },
+    {
+      "name": "Kevin McNaughton",
+      "pos": [
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable Scottish full-back and long-serving stalwart"
+      }
+    },
+    {
+      "name": "Mark Hudson",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "captain and rock at the centre of defence"
+      }
+    },
+    {
+      "name": "Ben Turner",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "big centre-half dominant in the air"
+      }
+    },
+    {
+      "name": "Andrew Taylor",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "steady left-back throughout the promotion season"
+      }
+    },
+    {
+      "name": "Aron Gunnarsson",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Icelandic midfield warrior and long-throw weapon"
+      }
+    },
+    {
+      "name": "Peter Whittingham",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed midfielder with a sublime set-piece delivery"
+      }
+    },
+    {
+      "name": "Don Cowie",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tidy and tireless central midfielder"
+      }
+    },
+    {
+      "name": "Craig Conway",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "winger providing width and crosses"
+      }
+    },
+    {
+      "name": "Craig Bellamy",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "hometown hero whose experience and drive inspired the title"
+      }
+    },
+    {
+      "name": "Heidar Helguson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Icelandic target man leading the line"
+      }
+    },
+    {
+      "name": "Fraizer Campbell",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "pacey striker whose goals helped seal promotion"
+      }
+    },
+    {
+      "name": "Joe Mason",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward chipping in with goals off the bench"
+      }
+    },
+    {
+      "name": "Matthew Connolly",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender providing cover across the back line"
+      }
+    }
+  ]
+}

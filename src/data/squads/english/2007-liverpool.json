@@ -1,0 +1,360 @@
+{
+  "id": "2007-liverpool",
+  "year": 2007,
+  "club": "Liverpool",
+  "shortName": "LIV",
+  "title": {
+    "pt": "Vice da Champions League 2007",
+    "en": "Champions League 2007 runners-up",
+    "es": "Subcampeón de la Champions League 2007"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#C8102E",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Liverpool chegou à final da Champions League de 2007 para uma revanche com o AC Milan, mas perdeu por 2 a 1 em Atenas, com Filippo Inzaghi vingando o colapso dos italianos em Istambul dois anos antes.",
+    "en": "Liverpool reached the 2007 Champions League final for a rematch with AC Milan, but lost 2-1 in Athens as Filippo Inzaghi avenged the Italians' Istanbul collapse of two years earlier.",
+    "es": "El Liverpool alcanzó la final de la Champions League de 2007 para una revancha con el AC Milan, pero perdió 2-1 en Atenas, con Filippo Inzaghi vengando el colapso de los italianos en Estambul dos años antes."
+  },
+  "players": [
+    {
+      "name": "Pepe Reina",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "agile Spanish goalkeeper and a reliable last line throughout the European run"
+      }
+    },
+    {
+      "name": "Jerzy Dudek",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Polish Istanbul hero in his final season as back-up at Anfield"
+      }
+    },
+    {
+      "name": "Steve Finnan",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "consistent Irish right-back and an unsung mainstay of the side"
+      }
+    },
+    {
+      "name": "Jamie Carragher",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fiercely committed England defender and the soul of the back line"
+      }
+    },
+    {
+      "name": "Sami Hyypia",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "towering Finnish centre-half dominant in the air on the big stage"
+      }
+    },
+    {
+      "name": "Daniel Agger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "cultured young Dane who scored a memorable goal in the semi-final"
+      }
+    },
+    {
+      "name": "John Arne Riise",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Norwegian left-back renowned for his ferocious left-foot strikes"
+      }
+    },
+    {
+      "name": "Alvaro Arbeloa",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Spanish full-back who excelled marking Lionel Messi in the knockout rounds"
+      }
+    },
+    {
+      "name": "Fabio Aurelio",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "left-footed Brazilian offering balance and quality on the flank"
+      }
+    },
+    {
+      "name": "Steven Gerrard",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "talismanic England captain who dragged Liverpool through the Champions League again"
+      }
+    },
+    {
+      "name": "Xabi Alonso",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "metronomic Spanish playmaker spraying passes from the base of midfield"
+      }
+    },
+    {
+      "name": "Javier Mascherano",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tenacious Argentine ball-winner who transformed the midfield after joining mid-season"
+      }
+    },
+    {
+      "name": "Momo Sissoko",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "all-energy Malian destroyer covering huge ground in midfield"
+      }
+    },
+    {
+      "name": "Jermaine Pennant",
+      "pos": [
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "tricky English winger who started the final providing width on the right"
+      }
+    },
+    {
+      "name": "Boudewijn Zenden",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "experienced Dutch wide man chipping in with craft and goals"
+      }
+    },
+    {
+      "name": "Mark Gonzalez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "quick Chilean winger used as an impact option from the bench"
+      }
+    },
+    {
+      "name": "Dirk Kuyt",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "tireless Dutch forward who scored Liverpool's goal in the Athens final"
+      }
+    },
+    {
+      "name": "Peter Crouch",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "lanky England striker whose aerial threat unlocked tight games"
+      }
+    },
+    {
+      "name": "Craig Bellamy",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "fiery Welsh forward whose pace stretched defences in cup ties"
+      }
+    },
+    {
+      "name": "Robbie Fowler",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Anfield idol in the final months of his emotional second spell"
+      }
+    },
+    {
+      "name": "Jan Kromkamp",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Dutch full-back providing depth on the right flank"
+      }
+    },
+    {
+      "name": "Sebastian Leto",
+      "pos": [
+        "PE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Argentine winger added late in the campaign for squad depth"
+      }
+    }
+  ]
+}

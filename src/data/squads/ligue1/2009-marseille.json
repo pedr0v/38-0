@@ -1,0 +1,284 @@
+{
+  "id": "2009-marseille",
+  "year": 2009,
+  "club": "Marseille",
+  "shortName": "MAR",
+  "title": {
+    "pt": "Vice da Ligue 1 2009",
+    "en": "Ligue 1 2009 runners-up",
+    "es": "Subcampeón de la Ligue 1 2009"
+  },
+  "titleType": "league",
+  "league": "ligue1",
+  "colors": {
+    "primary": "#2faee0",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Marseille de Eric Gerets disputou o título com o Bordeaux até as últimas rodadas, mas perdeu em casa para o Lyon por 3 a 1 em 17 de maio de 2009 e terminou em segundo com 77 pontos, três atrás. Mamadou Niang fez 13 gols na liga e 20 na temporada, e o time caiu nas quartas da Copa da UEFA para o Shakhtar Donetsk. Gerets anunciou a saída em abril, e Didier Deschamps foi escolhido para substituí-lo.",
+    "en": "Eric Gerets' Marseille fought Bordeaux for the title into the final weeks, but a 3-1 home defeat to Lyon on 17 May 2009 left them second on 77 points, three behind. Mamadou Niang scored 13 league goals and 20 in all competitions, and Shakhtar Donetsk knocked the team out in the UEFA Cup quarter-finals. Gerets announced his departure in April, and Didier Deschamps was named as his successor.",
+    "es": "El Olympique de Marsella de Eric Gerets peleó el título con el Burdeos hasta las últimas fechas, pero perdió 3 a 1 en casa ante el Lyon el 17 de mayo de 2009 y terminó segundo con 77 puntos, tres menos. Mamadou Niang marcó 13 goles en la liga y 20 en la temporada, y el equipo cayó en cuartos de la Copa de la UEFA ante el Shakhtar Donetsk. Gerets anunció su salida en abril y Didier Deschamps fue elegido para reemplazarlo."
+  },
+  "players": [
+    {
+      "name": "Rudy Riou",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renato Civelli",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Taye Taiwo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julien Rodriguez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Hilton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Karim Ziani",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Benoît Cheyrou",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Tyrone Mears",
+      "pos": [
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Brandão",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Boudewijn Zenden",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mamadou Niang",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Charles Kaboré",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Bakari Koné",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ronald Zubar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Mamadou Samassa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lorik Cana",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Hatem Ben Arfa",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sylvain Wiltord",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Modeste M'bami",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Laurent Bonnart",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Mohamed Amine Dennoun",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mathieu Valbuena",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Steve Mandanda",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guy Gnabouyou",
+      "pos": [
+        "CA"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Djibril Cissé",
+      "pos": [
+        "CA"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Elliot Grandin",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "id": "2001-sao-caetano-vice",
+  "year": 2001,
+  "club": "São Caetano",
+  "shortName": "SCA",
+  "title": {
+    "pt": "Vice do Brasileirão 2001",
+    "en": "Brasileirão 2001 runners-up",
+    "es": "Subcampeón del Brasileirão 2001"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#0066B3",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Dono da melhor defesa do campeonato, com apenas 31 gols sofridos, o Azulão de Jair Picerni chegou à segunda final nacional seguida, mas caiu diante do Athletico-PR de Alex Mineiro.",
+    "en": "Owner of the best defense in the championship, with only 31 goals conceded, Jair Picerni's Azulão reached its second straight national final, but fell to Alex Mineiro's Athletico-PR.",
+    "es": "Dueño de la mejor defensa del campeonato, con solo 31 goles recibidos, el Azulão de Jair Picerni llegó a su segunda final nacional consecutiva, pero cayó ante el Athletico-PR de Alex Mineiro."
+  },
+  "players": [
+    {
+      "name": "Sílvio Luiz",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Goleiro da defesa menos vazada de 2001, ídolo máximo do Azulão"
+      }
+    },
+    {
+      "name": "Luciano",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cobertura experiente de Sílvio Luiz no elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Mancini",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Titular da lateral direita nas duas finais contra o Furacão"
+      }
+    },
+    {
+      "name": "Japinha",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Remanescente da campanha de 2000 no rodízio da direita"
+      }
+    },
+    {
+      "name": "Daniel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Pilar da melhor defesa do Brasileirão 2001"
+      }
+    },
+    {
+      "name": "Dininho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro-líder que segurou os grandes por duas temporadas"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Guerreiro da defesa azul, titular na decisão da Arena da Baixada"
+      }
+    },
+    {
+      "name": "Bechara",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrou no jogo da volta da final de 2001"
+      }
+    },
+    {
+      "name": "Marcos Paulo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Lateral esquerdo titular das finais contra o Athletico"
+      }
+    },
+    {
+      "name": "Marlon",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Acionado por Picerni na decisão do Brasileirão 2001"
+      }
+    },
+    {
+      "name": "Simão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Primeiro volante do time da melhor defesa do país"
+      }
+    },
+    {
+      "name": "Claudecir",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Volante de confiança desde a campanha da João Havelange"
+      }
+    },
+    {
+      "name": "Iriney",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Marcador que depois brilharia no futebol espanhol"
+      }
+    },
+    {
+      "name": "Adãozinho",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Cérebro do Azulão nas duas finais nacionais seguidas"
+      }
+    },
+    {
+      "name": "Aílton",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia de movimentação do elenco vice-campeão"
+      }
+    },
+    {
+      "name": "Roger Guerreiro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem meia que anos depois jogaria Eurocopa pela Polônia"
+      }
+    },
+    {
+      "name": "Magrão",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Titular no meio-campo das finais contra o Furacão"
+      }
+    },
+    {
+      "name": "Esquerdinha",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Canhota refinada que comandou o ataque azul em 2001"
+      }
+    },
+    {
+      "name": "Anaílson",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "De herói do banco a titular das finais de 2001"
+      }
+    },
+    {
+      "name": "Wagner",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante remanescente do time que encantou em 2000"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Tricampeão mundial pelo São Paulo, entrou na decisão aos 35 anos"
+      }
+    }
+  ]
+}

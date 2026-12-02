@@ -1,0 +1,244 @@
+{
+  "id": "2020-monterrey",
+  "year": 2020,
+  "club": "Monterrey",
+  "shortName": "MTY",
+  "title": {
+    "pt": "Liga MX Apertura 2019",
+    "en": "Liga MX Apertura 2019",
+    "es": "Liga MX Apertura 2019"
+  },
+  "titleType": "league",
+  "league": "ligamx",
+  "colors": {
+    "primary": "#002d62",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Antonio Mohamed assumiu em 9 de outubro de 2019, com o time em 14º, e o Monterrey entrou na liguilla em oitavo, com 27 pontos. Eliminou o líder Santos Laguna por 6 a 3 no agregado e o Necaxa por 3 a 1, e decidiu com o América em 26 e 29 de dezembro de 2019. Vitória por 2 a 1 no Estádio BBVA, derrota por 2 a 1 no Estádio Azteca e 4 a 2 nos pênaltis para o quinto título de liga do clube. Rogelio Funes Mori marcou nos dois jogos.",
+    "en": "Antonio Mohamed took over on 9 October 2019 with the team 14th, and Monterrey squeezed into the liguilla in eighth place with 27 points. They beat the leaders Santos Laguna 6-3 on aggregate and Necaxa 3-1, and met América in the final on 26 and 29 December 2019. A 2-1 win at the Estadio BBVA and a 2-1 defeat at the Estadio Azteca left it 3-3, and Monterrey won 4-2 on penalties for their fifth league title. Rogelio Funes Mori scored in both legs.",
+    "es": "Antonio Mohamed asumió el 9 de octubre de 2019, con el equipo en el lugar 14, y Monterrey entró a la liguilla como octavo, con 27 puntos. Eliminó al líder Santos Laguna por 6 a 3 en el global y a Necaxa por 3 a 1, y definió ante América el 26 y el 29 de diciembre de 2019. Ganó 2 a 1 en el Estadio BBVA, perdió 2 a 1 en el Estadio Azteca y se impuso 4 a 2 en penales para su quinto título de liga. Rogelio Funes Mori anotó en los dos partidos."
+  },
+  "players": [
+    {
+      "name": "Marcelo Barovero",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "César Montes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Sánchez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edson Gutiérrez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Leonel Vangioni",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "José María Basanta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Miguel Layún",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Johan Vásquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Stefan Medina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Celso Ortiz",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jesús Gallardo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Rodolfo Pizarro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Alfonso González",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan González",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Carlos Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Maximiliano Meza",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rogelio Funes Mori",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dorlan Pabón",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vincent Janssen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Urretaviscaya",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ángel Zaldívar",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Avilés Hurtado",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

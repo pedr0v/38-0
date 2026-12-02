@@ -1,0 +1,185 @@
+{
+  "id": "australia-2006",
+  "year": 2006,
+  "club": "Australia",
+  "shortName": "AUS",
+  "title": {
+    "pt": "Oitavas de final 2006",
+    "en": "Round of 16 2006",
+    "es": "Octavos de final 2006"
+  },
+  "titleType": "wcdarkhorse",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#00843D",
+    "secondary": "#FFCD00"
+  },
+  "curiosity": {
+    "pt": "A geração dourada de Guus Hiddink encerrou em grande estilo uma ausência de 32 anos em Copas do Mundo, reagindo de uma desvantagem de 1 a 0 para vencer o Japão por 3 a 1 com três gols nos oito minutos finais, antes de cair diante da Itália apenas por um pênalti de Totti aos 95 minutos nas oitavas de final.",
+    "en": "Guus Hiddink's golden generation ended a 32-year World Cup absence in style, roaring back from 1–0 down to beat Japan 3–1 with three goals in the final eight minutes, then falling to Italy only on a 95th-minute Totti penalty in the round of 16.",
+    "es": "La generación dorada de Guus Hiddink puso fin a 32 años de ausencia en Copas del Mundo con estilo, remontando un 1–0 en contra para vencer a Japón 3–1 con tres goles en los ocho minutos finales, antes de caer ante Italia solo por un penal de Totti al minuto 95 en los octavos de final."
+  },
+  "players": [
+    {
+      "name": "Harry Kewell",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "The Liverpool winger scored the late equaliser against Croatia that sent the Socceroos through to the knockout stage."
+      }
+    },
+    {
+      "name": "Tim Cahill",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Came off the bench to score Australia's first-ever World Cup goals, a quickfire double that turned the Japan match 2–1."
+      }
+    },
+    {
+      "name": "Mark Viduka",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Captain and target man whose hold-up play led the line throughout the run to the last 16."
+      }
+    },
+    {
+      "name": "Mark Schwarzer",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Commanding Middlesbrough goalkeeper who kept Australia in every game during the tournament."
+      }
+    },
+    {
+      "name": "Lucas Neill",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Tough defender whose contested challenge on Grosso gifted Italy the stoppage-time penalty that ended the run."
+      }
+    },
+    {
+      "name": "Craig Moore",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Converted the penalty that secured the crucial 2–2 draw with Croatia to reach the second round."
+      }
+    },
+    {
+      "name": "Brett Emerton",
+      "pos": [
+        "PD",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Powerful Blackburn wide man who covered every blade of grass on the right flank."
+      }
+    },
+    {
+      "name": "Jason Culina",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Hiddink-coached PSV midfielder who provided the legs and discipline in central midfield."
+      }
+    },
+    {
+      "name": "Vince Grella",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "The defensive midfield anchor who broke up play in front of the back four."
+      }
+    },
+    {
+      "name": "Scott Chipperfield",
+      "pos": [
+        "LE",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Hard-running Basel man who covered the entire left flank in defence and attack."
+      }
+    },
+    {
+      "name": "Tony Popovic",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Experienced Crystal Palace centre-back who helped lock down the defence in Germany."
+      }
+    },
+    {
+      "name": "John Aloisi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Scored Australia's third in the Japan comeback; his earlier qualifying shootout penalty had sealed the World Cup berth."
+      }
+    },
+    {
+      "name": "Josip Skoko",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Tidy Wigan midfielder who added control off the bench during the campaign."
+      }
+    },
+    {
+      "name": "Joshua Kennedy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "Towering 1.94m striker used as an aerial impact substitute up front."
+      }
+    }
+  ]
+}

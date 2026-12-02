@@ -1,0 +1,290 @@
+{
+  "id": "1994-sao-paulo-lib-vice",
+  "year": 1994,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice da Libertadores 1994",
+    "en": "Libertadores 1994 runners-up",
+    "es": "Subcampeón de la Libertadores 1994"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#D40000",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Campeão em 1992 e 1993, o São Paulo de Telê Santana buscava o terceiro título seguido e eliminou o Palmeiras nas oitavas e o Olimpia nos pênaltis na semifinal. Na final contra o Vélez Sarsfield, perdeu por 1 a 0 em Buenos Aires e devolveu o placar no Morumbi com pênalti de Müller, diante de mais de 92 mil pessoas. Nas cobranças, Palhinha desperdiçou a sua, o goleiro Chilavert converteu e os argentinos venceram por 5 a 3.",
+    "en": "Champions in 1992 and 1993, Telê Santana's São Paulo were chasing a third straight title and knocked out Palmeiras in the round of 16 and Olimpia on penalties in the semi-final. Against Vélez Sarsfield they lost 1-0 in Buenos Aires and won by the same score at the Morumbi with a Müller penalty, in front of more than 92,000. In the shoot-out Palhinha missed, goalkeeper José Luis Chilavert scored his kick and the Argentines won 5-3.",
+    "es": "Campeón en 1992 y 1993, el São Paulo de Telê Santana buscaba el tercer título seguido y eliminó a Palmeiras en octavos y a Olimpia por penales en la semifinal. En la final ante Vélez Sarsfield perdió 1 a 0 en Buenos Aires y devolvió el resultado en el Morumbi con un penal de Müller, ante más de 92 mil personas. En la definición, Palhinha falló su remate, el arquero Chilavert convirtió el suyo y los argentinos ganaron 5 a 3."
+  },
+  "players": [
+    {
+      "name": "Zetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Capitão do São Paulo nos dois jogos da final contra o Vélez"
+      }
+    },
+    {
+      "name": "Rogério Ceni",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Reserva de Zetti, ficou no banco nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Vítor",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Lateral-direito nos dois jogos da final, com Cafu deslocado para o meio-campo"
+      }
+    },
+    {
+      "name": "Cafu",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Campeão do mundo em 1994, jogou a final como meio-campista"
+      }
+    },
+    {
+      "name": "Júnior Baiano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Gilmar",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Marcelo Bordon",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Nem",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Thiago Gama",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "André Luiz",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu sua cobrança na decisão por pênaltis, no Morumbi"
+      }
+    },
+    {
+      "name": "Válber",
+      "pos": [
+        "VOL",
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Axel",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Doriva",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    },
+    {
+      "name": "Palhinha",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Perdeu sua cobrança na decisão por pênaltis contra o Vélez"
+      }
+    },
+    {
+      "name": "Juninho Paulista",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Saiu do banco nos dois jogos da final"
+      }
+    },
+    {
+      "name": "Müller",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Fez de pênalti o gol do 1 a 0 no Morumbi e converteu sua cobrança na disputa final"
+      }
+    },
+    {
+      "name": "Euller",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Converteu sua cobrança na decisão por pênaltis contra o Vélez"
+      }
+    },
+    {
+      "name": "Caio Ribeiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum"
+      }
+    }
+  ]
+}

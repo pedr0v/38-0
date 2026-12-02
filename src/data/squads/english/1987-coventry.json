@@ -1,0 +1,270 @@
+{
+  "id": "1987-coventry",
+  "year": 1987,
+  "club": "Coventry City",
+  "shortName": "COV",
+  "title": {
+    "pt": "FA Cup 1987",
+    "en": "FA Cup 1987",
+    "es": "FA Cup 1987"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#78D0F1",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O modesto Coventry City conquistou o único grande troféu de sua história em 1987, batendo o Tottenham por 3 a 2 numa emocionante final da FA Cup decidida pelo infeliz gol contra de Gary Mabbutt na prorrogação.",
+    "en": "Unfancied Coventry City won the only major trophy in their history in 1987, beating Tottenham 3-2 in a thrilling FA Cup final settled by Gary Mabbutt's unfortunate own goal in extra time.",
+    "es": "El modesto Coventry City conquistó el único gran trofeo de su historia en 1987, venciendo al Tottenham por 3-2 en una emocionante final de la FA Cup decidida por el desafortunado gol en contra de Gary Mabbutt en la prórroga."
+  },
+  "players": [
+    {
+      "name": "Steve Ogrizovic",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Towering, ever-present keeper and a true Coventry legend"
+      }
+    },
+    {
+      "name": "Dave Bennett",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Tricky winger who scored Coventry's opening goal in the final"
+      }
+    },
+    {
+      "name": "Brian Kilcline",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "legado": "Moustachioed captain, Killer, who hobbled up to lift the cup"
+      }
+    },
+    {
+      "name": "Trevor Peake",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Steady, dependable centre-back partner to the captain"
+      }
+    },
+    {
+      "name": "Greg Downs",
+      "pos": [
+        "LE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Hard-working left-back in the cup-winning side"
+      }
+    },
+    {
+      "name": "Brian Borrows",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": "Composed, classy full-back nicknamed Bugsy"
+      }
+    },
+    {
+      "name": "Lloyd McGrath",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Tenacious midfielder whose run won the corner for the winning goal"
+      }
+    },
+    {
+      "name": "Nick Pickering",
+      "pos": [
+        "MEI",
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Energetic left-sided midfielder and former England cap"
+      }
+    },
+    {
+      "name": "Micky Gynn",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "titular",
+        "legado": "Diminutive, busy midfielder who scored in the semi-final win"
+      }
+    },
+    {
+      "name": "Cyrille Regis",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Powerful, pioneering striker and a barrier-breaking icon of his era"
+      }
+    },
+    {
+      "name": "Keith Houchen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": "Scored the iconic diving header that defined Coventry's cup final"
+      }
+    },
+    {
+      "name": "Dave Phillips",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Reliable Welsh international who covered every blade of grass"
+      }
+    },
+    {
+      "name": "Graham Rodger",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jim Mortimer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steve Sedgley",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Promising young defender who later joined Tottenham"
+      }
+    },
+    {
+      "name": "Keith Thompson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Williams",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Martin Jol",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Dutch midfield enforcer who later managed Tottenham"
+      }
+    },
+    {
+      "name": "Gary McAllister",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Cultured young Scot who would become a major star elsewhere"
+      }
+    },
+    {
+      "name": "Tony Sealy",
+      "pos": [
+        "CA"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "David Smith",
+      "pos": [
+        "LE",
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Paul Edwards",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

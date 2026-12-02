@@ -1,0 +1,70 @@
+.club-crest{display:inline-flex;align-items:center;justify-content:center;width:48px;height:57px;flex:none;vertical-align:middle;filter:drop-shadow(0 2px 1px #0002)}
+.club-crest svg{display:block;width:100%;height:100%;overflow:visible}
+.club-stadium{min-height:42px;padding:12px;color:#fff;background-color:#265c39;background-image:repeating-linear-gradient(90deg,transparent 0 28px,#ffffff13 28px 56px);font:700 11px/1.4 'Courier Prime',monospace;text-transform:uppercase}
+.club-stadium.is-plain{background-image:none}.club-stadium.is-checkered{background-image:repeating-conic-gradient(#ffffff14 0% 25%,transparent 0% 50%);background-size:40px 40px}.club-stadium.is-circles{background-image:repeating-radial-gradient(circle at center,transparent 0 18px,#ffffff14 18px 36px)}
+.club-stadium>span{background:#143721dc;padding:4px 7px;box-decoration-break:clone}.club-player-title{display:block;font:700 10px/1.4 'Courier Prime',monospace;text-transform:uppercase;color:var(--ink-soft)}
+.player-seat .club-crest{width:30px;height:34px;grid-row:1 / span 2}.player-seat .club-crest>span{font-size:10px}.club-seat-name{grid-column:2/-1;font:12px/1.3 'Archivo Narrow',sans-serif;color:var(--ink-soft)}
+.club-broadcast-side{display:flex;align-items:center;gap:8px;justify-content:center}.club-broadcast-side .club-crest{width:30px;height:34px}.club-broadcast-side .club-crest>span{font-size:10px}
+.club-entry{position:fixed;z-index:90;bottom:max(80px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;display:flex;gap:12px;align-items:center;width:max-content;max-width:min(calc(100vw - 32px),400px);box-sizing:border-box;padding:16px 24px;background:var(--paper);border:3px solid var(--club-primary);box-shadow:5px 5px 0 var(--ink);animation:club-arrive 2.8s both;color:var(--ink)}
+.club-entry strong{font:24px/1.1 'Anton',sans-serif}.club-entry small{display:block;font:11px/1.4 'Courier Prime',monospace}
+.club-entry{isolation:isolate;animation:club-banner 2.8s both;border-width:1px;border-radius:3px;box-shadow:0 5px 18px #0002;gap:14px}
+.club-entry-copy{min-width:0}.club-entry strong{font-size:21px;overflow-wrap:anywhere}.club-entry small{margin-top:5px;opacity:.75}
+.club-entry-fx{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.club-entry.is-whistle{animation:club-whistle-in 2.8s both;border-left:4px solid var(--club-primary);padding-left:54px}
+.club-entry.is-whistle .club-entry-fx{z-index:0;inset:auto;left:13px;top:calc(50% - 14px);width:29px;height:28px;color:var(--club-primary);animation:club-whistle-tilt 2.8s both}
+.club-entry.is-whistle .club-entry-fx svg{width:100%;height:100%;overflow:visible}
+.club-entry.is-flare{animation:club-flare-in 2.8s both;border-bottom:3px solid var(--club-primary)}
+.club-entry.is-flare .club-entry-fx{inset:-10px;overflow:hidden;border-radius:16px}
+.club-entry.is-flare .club-entry-fx i{position:absolute;left:calc(var(--i)*13% - 5%);bottom:-22px;width:65px;height:65px;border-radius:50%;background:var(--club-primary);filter:blur(17px);opacity:0;animation:club-smoke 2.5s calc(var(--i)*.045s) both}
+.club-entry.is-banner{border-left:5px solid var(--club-primary);border-right:5px solid var(--club-primary);border-radius:0;animation:club-banner 2.8s both}
+.club-entry.is-banner .club-entry-fx{background:linear-gradient(90deg,transparent,var(--club-secondary),transparent);opacity:.13}
+.club-entry.is-fireworks{animation:club-firework-in 2.8s both;border-top:3px solid var(--club-primary)}
+.club-entry.is-fireworks .club-entry-fx{width:0;height:0;left:48px;top:50%;z-index:1}
+.club-entry.is-fireworks .club-entry-fx i{position:absolute;width:4px;height:10px;background:var(--club-primary);border-radius:2px;animation:club-burst 1s .12s both;--angle:calc(var(--i)*45deg)}
+.club-entry.is-fireworks .club-entry-fx i:nth-child(even){background:var(--club-secondary)}
+@keyframes club-whistle-in{0%{opacity:0;translate:55px 0}10%,80%{opacity:1;translate:0 0}100%{opacity:0;translate:15px 0}}
+@keyframes club-whistle-tilt{0%,12%{rotate:-25deg;scale:.7}20%,80%{rotate:0deg;scale:1}100%{opacity:0}}
+@keyframes club-flare-in{0%{opacity:0;translate:0 15px;filter:blur(3px)}25%,80%{opacity:1;translate:0 0;filter:blur(0)}100%{opacity:0;translate:0 -7px}}
+@keyframes club-smoke{0%{opacity:0;translate:0 18px;scale:.5}35%{opacity:.3}75%{opacity:.15}100%{opacity:0;translate:10px -95px;scale:1.8}}
+@keyframes club-banner{0%{opacity:0;clip-path:inset(0 50%)}22%,82%{opacity:1;clip-path:inset(0 0)}100%{opacity:0;clip-path:inset(0 0);translate:0 6px}}
+@keyframes club-firework-in{0%{opacity:0;scale:.92}14%{opacity:1;scale:1.02}22%,82%{opacity:1;scale:1}100%{opacity:0;scale:.98}}
+@keyframes club-burst{0%{opacity:0;transform:rotate(var(--angle)) translateY(-15px) scale(.2)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-66px) scale(.4)}}
+/* Papel picado: paper bits in the club colours fall across the card. */
+.club-entry.is-confetti{animation:club-firework-in 2.8s both;border-top:3px solid var(--club-secondary);border-bottom:3px solid var(--club-primary)}
+.club-entry.is-confetti .club-entry-fx{inset:-14px -6px;overflow:hidden;border-radius:6px}
+.club-entry.is-confetti .club-entry-fx i{position:absolute;top:-14px;left:calc(var(--i)*6.2% + 1%);width:7px;height:11px;border-radius:1px;background:var(--club-primary);opacity:0;--drift:-12px;animation:club-confetti 2.4s calc(var(--i)*.045s + .1s) both}
+.club-entry.is-confetti .club-entry-fx i:nth-child(odd){--drift:10px}.club-entry.is-confetti .club-entry-fx i:nth-child(5n){--drift:2px}
+.club-entry.is-confetti .club-entry-fx i:nth-child(3n){background:var(--club-secondary);outline:1px solid #0002}
+.club-entry.is-confetti .club-entry-fx i:nth-child(4n+1){width:5px;height:8px}
+/* Mosaico: the stand turns its cards over, one column after another, in the club colours. */
+.club-entry.is-tifo{animation:club-banner 2.8s both;border:0;border-radius:0;padding:18px 26px;box-shadow:0 5px 18px #0003}
+.club-entry.is-tifo .club-entry-copy{background:var(--paper);padding:4px 10px;border-radius:2px}
+.club-entry.is-tifo .club-entry-fx{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:2px;background:var(--ink)}
+.club-entry.is-tifo .club-entry-fx i{background:var(--club-primary);transform-origin:50% 50%;animation:club-tifo-flip 2.6s calc(var(--i)*.07s) both}
+.club-entry.is-tifo .club-entry-fx i:nth-child(n+7){animation-delay:calc((var(--i) - 6)*.07s)}
+.club-entry.is-tifo .club-entry-fx i:nth-child(odd){background:var(--club-secondary)}
+.club-entry.is-tifo .club-entry-fx i:nth-child(n+7):nth-child(odd){background:var(--club-primary)}
+.club-entry.is-tifo .club-entry-fx i:nth-child(n+7):nth-child(even){background:var(--club-secondary)}
+/* Bateria: the crest beats and three rings leave it on the beat. */
+.club-entry.is-drums{animation:club-flare-in 2.8s both;border-left:4px solid var(--club-primary)}
+.club-entry.is-drums .club-crest{animation:club-drum-beat .5s 3 .2s both}
+.club-entry.is-drums .club-entry-fx{inset:auto;left:48px;top:50%;width:0;height:0;z-index:0}
+.club-entry.is-drums .club-entry-fx i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:3px solid var(--club-primary);opacity:0;animation:club-drum-ring 1.5s calc(var(--i)*.5s + .2s) both}
+.club-entry.is-drums .club-entry-fx i:nth-child(2){border-color:var(--club-secondary)}
+/* Refletores: two floodlights sweep in from the top corners and settle on the card. */
+.club-entry.is-floodlights{animation:club-flare-in 2.8s both;border-top:3px solid var(--club-primary);background:linear-gradient(180deg,color-mix(in srgb,var(--club-primary) 10%,var(--paper)),var(--paper) 60%)}
+.club-entry.is-floodlights .club-entry-fx{inset:-24px -8px 0;overflow:hidden}
+.club-entry.is-floodlights .club-entry-fx i{position:absolute;top:0;width:58%;height:140%;background:linear-gradient(180deg,color-mix(in srgb,var(--club-secondary) 55%,#fff),transparent 82%);opacity:0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(2px);animation:club-floodlight 2.6s .05s both}
+.club-entry.is-floodlights .club-entry-fx i:first-child{left:-12%;transform-origin:50% 0;--sweep:-28deg}
+.club-entry.is-floodlights .club-entry-fx i:last-child{right:-12%;transform-origin:50% 0;--sweep:28deg}
+@keyframes club-confetti{0%{opacity:0;translate:0 0;rotate:0deg}12%{opacity:1}85%{opacity:1}100%{opacity:0;translate:var(--drift) 112px;rotate:calc(220deg + var(--i)*37deg)}}
+@keyframes club-tifo-flip{0%{transform:scaleY(0);opacity:.2}18%,84%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes club-drum-beat{0%,100%{scale:1}35%{scale:1.12}}
+@keyframes club-drum-ring{0%{opacity:0;scale:.6}15%{opacity:.75}100%{opacity:0;scale:2.6}}
+@keyframes club-floodlight{0%{opacity:0;rotate:var(--sweep)}25%{opacity:.85}60%,82%{opacity:.6;rotate:0deg}100%{opacity:0;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.club-entry,.club-entry *{animation:none!important}.club-entry-fx{display:none}}
+.club-entry-toggle{display:flex;align-items:center;gap:8px;font:12px/1.4 'Courier Prime',monospace;color:var(--ink-soft);margin:8px 0}.club-entry-toggle input{accent-color:var(--green)}
+
+.club-featured-medal{display:block;font:11px/1.5 monospace;overflow-wrap:anywhere}
+
+.club-broadcast-side>span{min-width:0;overflow-wrap:anywhere}.club-broadcast-side small{display:block;margin-top:4px;font:14px/1.3 'Archivo Narrow',sans-serif;text-transform:none;letter-spacing:0}

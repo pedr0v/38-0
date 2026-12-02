@@ -1,0 +1,358 @@
+{
+ "2026-brazil": {
+  "danilo santos": {
+   "name": "danilo",
+   "squadId": "2026-botafogo"
+  }
+ },
+ "1999-boca-juniors": {
+  "christian traverso": {
+   "name": "Cristian Traverso",
+   "squadId": "2000-boca-juniors-lib"
+  }
+ },
+ "2002-river-plate": {
+  "andres d'alessandro": {
+   "name": "D'Alessandro",
+   "squadId": "2010-internacional-lib"
+  }
+ },
+ "2015-boca-juniors": {
+  "jonathan calleri": {
+   "name": "Calleri",
+   "squadId": "2023-sao-paulo-cdb"
+  }
+ },
+ "2019-racing-club": {
+  "jonatan cristaldo": {
+   "name": "Cristaldo",
+   "squadId": "2015-palmeiras-cdb"
+  }
+ },
+ "2005-corinthians": {
+  "tevez": {
+   "name": "Carlos Tevez",
+   "squadId": "2003-boca-juniors-lib"
+  }
+ },
+ "2010-internacional-lib": {
+  "abbondanzieri": {
+   "name": "Roberto Abbondanzieri",
+   "squadId": "2000-boca-juniors-lib"
+  }
+ },
+ "2024-flamengo-cdb": {
+  "rossi": {
+   "name": "Agustín Rossi",
+   "squadId": "2018-boca-juniors-lib"
+  },
+  "de la cruz": {
+   "name": "Nicolas De La Cruz",
+   "squadId": "2025-flamengo"
+  }
+ },
+ "1980-flamengo": {
+  "raul": {
+   "name": "Raul Plassmann",
+   "squadId": "1977-cruzeiro-lib-vice"
+  }
+ },
+ "1981-flamengo-lib": {
+  "raul": {
+   "name": "Raul Plassmann",
+   "squadId": "1977-cruzeiro-lib-vice"
+  }
+ },
+ "1982-flamengo": {
+  "raul": {
+   "name": "Raul Plassmann",
+   "squadId": "1977-cruzeiro-lib-vice"
+  }
+ },
+ "1983-flamengo": {
+  "raul": {
+   "name": "Raul Plassmann",
+   "squadId": "1977-cruzeiro-lib-vice"
+  }
+ },
+ "copaamerica-1975-brazil": {
+  "raul plassman": {
+   "name": "Raul Plassmann",
+   "squadId": "1977-cruzeiro-lib-vice"
+  },
+  "jose morais": {
+   "name": "Morais",
+   "squadId": "1977-cruzeiro-lib-vice"
+  },
+  "vanderlei lazaro": {
+   "name": "Vanderlei",
+   "squadId": "1977-cruzeiro-lib-vice"
+  },
+  "eduardo amorim": {
+   "name": "Eduardo",
+   "squadId": "1977-cruzeiro-lib-vice"
+  }
+ },
+ "1971-sao-paulo-vice": {
+  "forlan": {
+   "name": "Pablo Forlán",
+   "squadId": "1966-penarol-lib"
+  }
+ },
+ "1973-sao-paulo-vice": {
+  "forlan": {
+   "name": "Pablo Forlán",
+   "squadId": "1966-penarol-lib"
+  }
+ },
+ "1974-sao-paulo-lib-vice": {
+  "forlan": {
+   "name": "Pablo Forlán",
+   "squadId": "1966-penarol-lib"
+  }
+ },
+ "1976-cruzeiro-lib": {
+  "forlan": {
+   "name": "Pablo Forlán",
+   "squadId": "1966-penarol-lib"
+  }
+ },
+ "2018-liverpool": {
+  "andy robertson": {
+   "name": "Andrew Robertson",
+   "squadId": "2025-liverpool"
+  }
+ },
+ "2019-liverpool": {
+  "andy robertson": {
+   "name": "Andrew Robertson",
+   "squadId": "2025-liverpool"
+  },
+  "alisson becker": {
+   "name": "Alisson",
+   "squadId": "2019-liverpool"
+  }
+ },
+ "2020-liverpool": {
+  "andy robertson": {
+   "name": "Andrew Robertson",
+   "squadId": "2025-liverpool"
+  }
+ },
+ "2022-liverpool": {
+  "andy robertson": {
+   "name": "Andrew Robertson",
+   "squadId": "2025-liverpool"
+  },
+  "alisson becker": {
+   "name": "Alisson",
+   "squadId": "2022-liverpool"
+  }
+ },
+ "copaamerica-1967-uruguay": {
+  "juan mugica": {
+   "name": "Juan Mujica",
+   "squadId": "1967-nacional-lib"
+  },
+  "julio montero": {
+   "name": "Julio Montero Castillo",
+   "squadId": "1967-nacional-lib"
+  }
+ },
+ "1975-internacional": {
+  "figueroa": {
+   "name": "Elías Figueroa",
+   "squadId": "1970-penarol-lib"
+  }
+ },
+ "1976-internacional": {
+  "figueroa": {
+   "name": "Elías Figueroa",
+   "squadId": "1970-penarol-lib"
+  }
+ },
+ "1957-fiorentina": {
+  "julinho": {
+   "name": "Julinho Botelho",
+   "squadId": "1961-palmeiras-lib-vice"
+  }
+ },
+ "copaamerica-1979-brazil": {
+  "paulo roberto falcao": {
+   "name": "Falcão",
+   "squadId": "1980-internacional-lib-vice"
+  }
+ },
+ "1981-gremio": {
+  "de leon": {
+   "name": "Hugo De León",
+   "squadId": "1980-nacional-lib"
+  }
+ },
+ "1982-gremio-vice": {
+  "de leon": {
+   "name": "Hugo De León",
+   "squadId": "1980-nacional-lib"
+  },
+  "paulo cesar": {
+   "name": "Paulo César Magalhães",
+   "squadId": "1983-gremio-lib"
+  }
+ },
+ "1983-gremio-lib": {
+  "de leon": {
+   "name": "Hugo De León",
+   "squadId": "1980-nacional-lib"
+  }
+ },
+ "1984-gremio-lib-vice": {
+  "de leon": {
+   "name": "Hugo De León",
+   "squadId": "1980-nacional-lib"
+  }
+ },
+ "copaamerica-1987-colombia": {
+  "antony de avila": {
+   "name": "Anthony de Ávila",
+   "squadId": "1985-america-de-cali-lib"
+  }
+ },
+ "2000-galatasaray": {
+  "bruno everton quadros": {
+   "name": "Bruno Quadros",
+   "squadId": "2002-sao-caetano-lib-vice"
+  }
+ },
+ "2007-gremio-lib-vice": {
+  "everton": {
+   "name": "Everton Costa",
+   "squadId": "2010-internacional-lib"
+  }
+ },
+ "copaamerica-2011-uruguay": {
+  "egidio arevalo": {
+   "name": "Egidio Arévalo Ríos",
+   "squadId": "uruguay-2010"
+  }
+ },
+ "2022-eintracht-frankfurt": {
+  "rafael borre": {
+   "name": "Rafael Santos Borré",
+   "squadId": "2019-river-plate-lib"
+  }
+ },
+ "2019-santos-vice": {
+  "soteldo": {
+   "name": "Yeferson Soteldo",
+   "squadId": "2026-fluminense"
+  }
+ },
+ "2020-santos-lib-vice": {
+  "soteldo": {
+   "name": "Yeferson Soteldo",
+   "squadId": "2026-fluminense"
+  }
+ },
+ "2026-arsenal": {
+  "gabriel": {
+   "name": "Gabriel Magalhaes",
+   "squadId": "2026-arsenal"
+  }
+ },
+ "2026-japan": {
+  "tomiyasu takehiro": {
+   "name": "Takehiro Tomiyasu",
+   "squadId": "2025-arsenal"
+  }
+ },
+ "2026-norway": {
+  "martin ødegaard": {
+   "name": "Martin Odegaard",
+   "squadId": "2026-arsenal"
+  }
+ },
+ "2024-spain": {
+  "alex grimaldo": {
+   "name": "Alejandro Grimaldo",
+   "squadId": "2026-spain"
+  }
+ },
+ "1988-internacional-vice": {
+  "luis carlos martins": {
+   "name": "Luís Carlos",
+   "squadId": "1984-gremio-lib-vice"
+  }
+ },
+ "1989-atletico-nacional-lib": {
+  "jose ricardo perez": {
+   "name": "Ricardo Pérez",
+   "squadId": "copaamerica-1987-colombia"
+  }
+ },
+ "2003-river-plate": {
+  "andres d'alessandro": {
+   "name": "D'Alessandro",
+   "squadId": "2010-internacional-lib"
+  }
+ },
+ "2017-river-plate": {
+  "andres d'alessandro": {
+   "name": "D'Alessandro",
+   "squadId": "2010-internacional-lib"
+  }
+ },
+ "copaamerica-2004-argentina": {
+  "andres d'alessandro": {
+   "name": "D'Alessandro",
+   "squadId": "2010-internacional-lib"
+  }
+ },
+ "1998-boca-juniors": {
+  "christian traverso": {
+   "name": "Cristian Traverso",
+   "squadId": "2000-boca-juniors-lib"
+  }
+ },
+ "2022-sao-paulo-sula": {
+  "jonathan calleri": {
+   "name": "Calleri",
+   "squadId": "2023-sao-paulo-cdb"
+  }
+ },
+ "2026-sao-paulo": {
+  "jonathan calleri": {
+   "name": "Calleri",
+   "squadId": "2023-sao-paulo-cdb"
+  }
+ },
+ "2024-bayer-leverkusen": {
+  "alex grimaldo": {
+   "name": "Alejandro Grimaldo",
+   "squadId": "2026-spain"
+  }
+ },
+ "2025-bayer-leverkusen": {
+  "alex grimaldo": {
+   "name": "Alejandro Grimaldo",
+   "squadId": "2026-spain"
+  }
+ },
+ "2019-lille": {
+  "gabriel": {
+   "name": "Gabriel Magalhaes",
+   "squadId": "2026-arsenal"
+  }
+ },
+ "2024-palmeiras-vice": {
+  "flaco lopez": {
+   "name": "José Manuel López",
+   "squadId": "2023-palmeiras"
+  }
+ },
+ "2025-palmeiras-vice": {
+  "flaco lopez": {
+   "name": "José Manuel López",
+   "squadId": "2023-palmeiras"
+  }
+ }
+}

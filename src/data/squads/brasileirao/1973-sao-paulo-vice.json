@@ -1,0 +1,317 @@
+{
+  "id": "1973-sao-paulo-vice",
+  "year": 1973,
+  "club": "São Paulo",
+  "shortName": "SAO",
+  "title": {
+    "pt": "Vice do Brasileirão 1973",
+    "en": "Brasileirão 1973 runners-up",
+    "es": "Subcampeón del Brasileirão 1973"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#E60000",
+    "secondary": "#1A1A1A"
+  },
+  "curiosity": {
+    "pt": "Dois anos depois do vice de 1971, o São Paulo de José Poy voltou a uma decisão e empatou em 0 a 0 com o Palmeiras no Morumbi, mas a melhor campanha alviverde deu o bicampeonato ao rival e mais um vice ao tricolor.",
+    "en": "Two years after the 1971 runners-up finish, José Poy's São Paulo returned to a final and drew 0-0 with Palmeiras at the Morumbi, but the green-and-white side's better campaign gave the rival a back-to-back title and the tricolor another runners-up spot.",
+    "es": "Dos años después del subcampeonato de 1971, el São Paulo de José Poy volvió a una final y empató a 0 con el Palmeiras en el Morumbi, pero la mejor campaña del alviverde le dio el bicampeonato al rival y otro subcampeonato al tricolor."
+  },
+  "players": [
+    {
+      "name": "Waldir Peres",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Assumiu de vez o gol tricolor e seria o goleiro da Seleção na Copa de 1982"
+      }
+    },
+    {
+      "name": "Sérgio",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Titular do vice de 1971, virou reserva de Waldir Peres"
+      }
+    },
+    {
+      "name": "Pascoalim",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Terceiro goleiro do elenco de 1973"
+      }
+    },
+    {
+      "name": "Forlán",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Pablo Forlán, lateral da seleção uruguaia, titular na decisão contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Nelsinho",
+      "pos": [
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Nelsinho Baptista entrou na final; depois viraria treinador renomado"
+      }
+    },
+    {
+      "name": "Paranhos",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Zagueiro titular na decisão do Morumbi"
+      }
+    },
+    {
+      "name": "Arlindo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Remanescente do vice de 1971, firme na zaga tricolor"
+      }
+    },
+    {
+      "name": "Samuel",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Zagueiro do rodízio defensivo da campanha de 1973"
+      }
+    },
+    {
+      "name": "Roberto Dias",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Zagueiro-craque e ídolo de uma década, em fim de ciclo no Morumbi"
+      }
+    },
+    {
+      "name": "Gilberto Sorriso",
+      "pos": [
+        "LE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Lateral-esquerdo titular nas decisões de 1971 e 1973"
+      }
+    },
+    {
+      "name": "Zé Luiz",
+      "pos": [
+        "LE"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Defensor reserva do elenco vice-campeão de 1973"
+      }
+    },
+    {
+      "name": "Chicão",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Dono do meio-campo na decisão; quatro anos depois ergueria a taça de 1977 como capitão"
+      }
+    },
+    {
+      "name": "Paulo Nani",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Volante do rodízio tricolor desde a campanha de 1971"
+      }
+    },
+    {
+      "name": "Teodoro",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Meio-campista presente nos vices de 71 e 73 e no título de 77"
+      }
+    },
+    {
+      "name": "Pedro Rocha",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Craque uruguaio, maestro do tricolor na decisão contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Ratinho",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Entrou no segundo tempo da final de 1973"
+      }
+    },
+    {
+      "name": "Muricy",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Jovem meia que décadas depois seria técnico multicampeão pelo clube"
+      }
+    },
+    {
+      "name": "Terto",
+      "pos": [
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta-direita histórico, titular nas decisões de 1971 e 1973"
+      }
+    },
+    {
+      "name": "Piau",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Ponta driblador, titular na decisão contra o Palmeiras"
+      }
+    },
+    {
+      "name": "Mirandinha",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Comandou o ataque tricolor na decisão de 1973"
+      }
+    },
+    {
+      "name": "Zé Carlos",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "selecao": "nenhum",
+        "legado": "Titular na final, substituído por Ratinho no Morumbi"
+      }
+    },
+    {
+      "name": "Toninho Guerreiro",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "nenhum",
+        "legado": "Centroavante artilheiro do vice de 1971, em fim de ciclo no clube"
+      }
+    },
+    {
+      "name": "Everaldo",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Atacante reserva das campanhas de 1971 e 1973"
+      }
+    },
+    {
+      "name": "Serginho",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "selecao": "nenhum",
+        "legado": "Garoto Serginho Chulapa, futuro maior artilheiro da história do clube"
+      }
+    }
+  ]
+}

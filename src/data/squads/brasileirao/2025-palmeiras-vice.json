@@ -1,0 +1,390 @@
+{
+  "id": "2025-palmeiras-vice",
+  "year": 2025,
+  "club": "Palmeiras",
+  "shortName": "PAL",
+  "title": {
+    "pt": "Vice do Brasileirão 2025",
+    "en": "Brasileirão 2025 runners-up",
+    "es": "Subcampeón del Brasileirão 2025"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#006437",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "Ano de quase tudo: o Palmeiras liderou trechos do Brasileirão e chegou à final da Libertadores, mas perdeu as duas disputas para o mesmo Flamengo, ficando com o vice nacional puxado pelos 25 gols de Flaco López.",
+    "en": "A year of so close to everything: Palmeiras led stretches of the Brasileirão and reached the Libertadores final, but lost both showdowns to the same Flamengo, settling for the national runners-up spot driven by Flaco López's 25 goals.",
+    "es": "Un año de casi todo: el Palmeiras lideró tramos del Brasileirão y llegó a la final de la Libertadores, pero perdió las dos disputas ante el mismo Flamengo, quedándose con el subcampeonato nacional impulsado por los 25 goles de Flaco López."
+  },
+  "players": [
+    {
+      "name": "Weverton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o paredão da era Abel ainda firme no gol alviverde"
+      }
+    },
+    {
+      "name": "Carlos Miguel",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "gigante contratado do Nottingham Forest para disputar a meta"
+      }
+    },
+    {
+      "name": "Agustín Giay",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "explodiu em 2025 e virou dono absoluto da direita"
+      }
+    },
+    {
+      "name": "Khellven",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou do CSKA no meio do ano para reforçar a lateral"
+      }
+    },
+    {
+      "name": "Gustavo Gómez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "capitão e zagueiro-artilheiro de mais uma campanha de ponta"
+      }
+    },
+    {
+      "name": "Murilo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "sequência sólida ao lado de Gómez no vice de 2025"
+      }
+    },
+    {
+      "name": "Bruno Fuchs",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reforço do CSKA no rodízio da zaga alviverde"
+      }
+    },
+    {
+      "name": "Micael",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "voltou da MLS para somar na briga pelo título"
+      }
+    },
+    {
+      "name": "Joaquín Piquerez",
+      "pos": [
+        "LE"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "um dos melhores laterais do continente na campanha do vice"
+      }
+    },
+    {
+      "name": "Jefté",
+      "pos": [
+        "LE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou do Rangers como sombra de Piquerez"
+      }
+    },
+    {
+      "name": "Aníbal Moreno",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "primeiro volante de elite do time de Abel"
+      }
+    },
+    {
+      "name": "Emiliano Martínez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "uruguaio do Midtjylland que se firmou no meio-campo"
+      }
+    },
+    {
+      "name": "Richard Ríos",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia temporada antes da venda milionária ao Benfica"
+      }
+    },
+    {
+      "name": "Lucas Evangelista",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "chegou do Bragantino para qualificar a rotação"
+      }
+    },
+    {
+      "name": "Maurício",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "gols decisivos e a melhor temporada da carreira"
+      }
+    },
+    {
+      "name": "Raphael Veiga",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o histórico camisa 23 alternando entre banco e gols"
+      }
+    },
+    {
+      "name": "Andreas Pereira",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "voltou da Premier League para a reta final da temporada"
+      }
+    },
+    {
+      "name": "Estêvão",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "meia temporada de mágica antes de se apresentar ao Chelsea"
+      }
+    },
+    {
+      "name": "Facundo Torres",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "uruguaio do Orlando City com gols importantes no ano"
+      }
+    },
+    {
+      "name": "Paulinho",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "entre cirurgias na perna, decidiu jogos grandes na temporada"
+      }
+    },
+    {
+      "name": "Ramón Sosa",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "paraguaio veloz contratado para a reta final do ano"
+      }
+    },
+    {
+      "name": "Allan",
+      "pos": [
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "juventude e intensidade saindo do banco alviverde"
+      }
+    },
+    {
+      "name": "Flaco López",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "25 gols na temporada, seleção do Brasileirão e camisa da Argentina"
+      }
+    },
+    {
+      "name": "Vitor Roque",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "o Tigrinho renasceu após o Barcelona com 20 gols no ano"
+      }
+    }
+  ]
+}

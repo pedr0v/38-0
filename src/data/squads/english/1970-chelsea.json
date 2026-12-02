@@ -1,0 +1,366 @@
+{
+  "id": "1970-chelsea",
+  "year": 1970,
+  "club": "Chelsea",
+  "shortName": "CHE",
+  "title": {
+    "pt": "FA Cup 1970",
+    "en": "FA Cup 1970",
+    "es": "FA Cup 1970"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#034694",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Chelsea venceu a FA Cup pela primeira vez, batendo o Leeds por 2-1 em uma brutal partida de desempate em Old Trafford, assistida por 28 milhões pela televisão.",
+    "en": "Chelsea won the FA Cup for the first time, beating Leeds 2-1 in a brutal Old Trafford replay watched by 28 million on television.",
+    "es": "El Chelsea ganó la FA Cup por primera vez, venciendo al Leeds por 2-1 en un brutal partido de desempate en Old Trafford, visto por 28 millones por televisión."
+  },
+  "players": [
+    {
+      "name": "Peter Bonetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "'The Cat', a brilliant, agile England goalkeeper renowned for his shot-stopping"
+      }
+    },
+    {
+      "name": "Tommy Hughes",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reserve keeper at Stamford Bridge"
+      }
+    },
+    {
+      "name": "David Webb",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile, combative defender who headed the winning goal in the cup final replay"
+      }
+    },
+    {
+      "name": "Eddie McCreadie",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "quick, attacking Scottish left-back and a real fan favourite"
+      }
+    },
+    {
+      "name": "John Dempsey",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "dependable Republic of Ireland centre-half who anchored the defence"
+      }
+    },
+    {
+      "name": "Ron Harris",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Chopper' Harris, the ferociously hard captain and the club's record appearance maker"
+      }
+    },
+    {
+      "name": "John Hollins",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "energetic, ever-present England midfielder and the engine of the team"
+      }
+    },
+    {
+      "name": "Peter Houseman",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "unsung, hard-working left-sided midfielder who scored in the final"
+      }
+    },
+    {
+      "name": "Charlie Cooke",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the mesmerising Scottish dribbler whose cross set up the cup-winning goal"
+      }
+    },
+    {
+      "name": "Peter Osgood",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "the 'King of Stamford Bridge', a supremely gifted forward who scored in every round"
+      }
+    },
+    {
+      "name": "Ian Hutchinson",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "brave target man famous for his enormous long throw that created the replay equaliser"
+      }
+    },
+    {
+      "name": "John Phillips",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "Welsh goalkeeper signed as cover and deputy to Bonetti"
+      }
+    },
+    {
+      "name": "Tommy Baldwin",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "'Sponge', a tireless forward who shared the goalscoring burden"
+      }
+    },
+    {
+      "name": "Marvin Hinton",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "cultured, calm defender providing experienced cover"
+      }
+    },
+    {
+      "name": "Alan Hudson",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "the gifted young playmaker injured for the final, a star in the making"
+      }
+    },
+    {
+      "name": "John Boyle",
+      "pos": [
+        "VOL",
+        "LD"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile Scottish utility man who came on in the final"
+      }
+    },
+    {
+      "name": "Paddy Mulligan",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "Irish full-back offering defensive options"
+      }
+    },
+    {
+      "name": "Keith Weller",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "skilful winger and goal threat, later an England international elsewhere"
+      }
+    },
+    {
+      "name": "Stewart Houston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young Scottish full-back coming through the ranks"
+      }
+    },
+    {
+      "name": "Alan Birchenall",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "forward providing attacking depth"
+      }
+    },
+    {
+      "name": "Derek Smethurst",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "South African striker on the fringes of the squad"
+      }
+    },
+    {
+      "name": "Gary Locke",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young defender coming through the Stamford Bridge youth ranks"
+      }
+    }
+  ]
+}

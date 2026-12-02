@@ -1,0 +1,279 @@
+{
+  "id": "1978-netherlands",
+  "year": 1978,
+  "club": "Netherlands",
+  "shortName": "NED",
+  "title": {
+    "pt": "Vice-campeão da Copa do Mundo de 1978",
+    "en": "1978 World Cup runners-up",
+    "es": "Subcampeón de la Copa del Mundo de 1978"
+  },
+  "titleType": "wcrunnerup",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#F36C21",
+    "secondary": "#21468B"
+  },
+  "curiosity": {
+    "pt": "Mesmo sem Cruyff, que se recusou a viajar à Argentina, a Laranja Mecânica chegou à sua segunda final consecutiva. No último minuto do tempo normal, o chute de Rensenbrink bateu na trave — e na prorrogação o título ficou em casa, com os argentinos.",
+    "en": "Even without Cruyff, who refused to travel to Argentina, the Clockwork Orange reached its second consecutive final. In the last minute of normal time, Rensenbrink's shot hit the post — and in extra time the title stayed at home, with the Argentinians.",
+    "es": "Incluso sin Cruyff, que se negó a viajar a Argentina, la Naranja Mecánica llegó a su segunda final consecutiva. En el último minuto del tiempo normal, el disparo de Rensenbrink pegó en el palo — y en la prórroga el título se quedó en casa, con los argentinos."
+  },
+  "players": [
+    {
+      "name": "Piet Schrijvers",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Ajax goalkeeper who started the World Cup as the first choice until he was injured against Italy."
+      }
+    },
+    {
+      "name": "Jan Jongbloed",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "At 37, he took over in goal down the stretch and played his second consecutive World Cup final."
+      }
+    },
+    {
+      "name": "Pim Doesburg",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": "Third goalkeeper of the runners-up squad, without a single minute on the pitch."
+      }
+    },
+    {
+      "name": "Wim Jansen",
+      "pos": [
+        "LD",
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Feyenoord veteran and a player in the '74 final, improvised at right-back in the Buenos Aires decider."
+      }
+    },
+    {
+      "name": "Wim Suurbier",
+      "pos": [
+        "LD"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Full-back from the Total Football side of '74, he came on in the '78 final — his farewell to the Oranje."
+      }
+    },
+    {
+      "name": "Ruud Krol",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "legado": "Elegant sweeper and captain of the Clockwork Orange, runner-up in '74 and '78; a fixture in the Netherlands' all-time XIs."
+      }
+    },
+    {
+      "name": "Ernie Brandts",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Against Italy, he scored an own goal and then the go-ahead goal — finding the net at both ends in the same decisive match."
+      }
+    },
+    {
+      "name": "Jan Poortvliet",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "PSV defender, a starter throughout the campaign and in the final at the Monumental."
+      }
+    },
+    {
+      "name": "Wim Rijsbergen",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Centre-back in the '74 final, he started the '78 World Cup in the side until he was ruled out by injury."
+      }
+    },
+    {
+      "name": "Adrie van Kraay",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Defender for the PSV side that won the UEFA Cup in '78, used in the first round."
+      }
+    },
+    {
+      "name": "Hugo Hovenkamp",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "reserva",
+        "legado": "AZ centre-back called up for the World Cup, but kept off the pitch by injury."
+      }
+    },
+    {
+      "name": "Piet Wildschut",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Young Twente player who rounded out the runners-up squad."
+      }
+    },
+    {
+      "name": "Johan Neeskens",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "Engine of the Dutch midfield in the '74 and '78 finals, a symbol of the grit and technique of Total Football."
+      }
+    },
+    {
+      "name": "Arie Haan",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Scorer of two historic long-range screamers in '78, against West Germany and past Zoff in the win over Italy."
+      }
+    },
+    {
+      "name": "Willy van de Kerkhof",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "One of the PSV twins, tireless in midfield from the campaign through to the final."
+      }
+    },
+    {
+      "name": "René van de Kerkhof",
+      "pos": [
+        "PD",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Central figure in the cast incident in the final: the Argentinians delayed the match complaining about the protection on his arm."
+      }
+    },
+    {
+      "name": "Dick Schoenaker",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "Ajax midfielder, a substitute in the runners-up campaign."
+      }
+    },
+    {
+      "name": "Johan Boskamp",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Midfielder who was building his career in Belgium, a reserve in the '78 squad."
+      }
+    },
+    {
+      "name": "Johnny Rep",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Forward in both lost finals, scorer of decisive goals in the '78 campaign."
+      }
+    },
+    {
+      "name": "Rob Rensenbrink",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "legado": "3rd in the 1978 Ballon d'Or and 5 goals at the World Cup — his shot off the post in the last minute of the final is the most famous 'so close' in history."
+      }
+    },
+    {
+      "name": "Dick Nanninga",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Came off the bench and headed in the equalising goal in the final against Argentina."
+      }
+    },
+    {
+      "name": "Harry Lubse",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva",
+        "legado": "PSV forward, a back-up who had no real part to play at the World Cup."
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+// mp-api: HTTPS API of the multiplayer refactor (issue #1, Phase 2).
+//
+// Deploy only through `npm run mp:deploy -- --env <staging|production>`: it passes SUPABASE_URL,
+// which is not in git, and deploys mp-rooms first. The top level is the local `wrangler dev`
+// Worker: it has its own name and no route, so a bare `wrangler deploy` cannot replace production.
+//
+// vars, kv_namespaces, analytics_engine_datasets, ratelimits and durable_objects are not inherited
+// by an environment, so each environment repeats them.
+//
+// ROOMS is RoomDO of mp-rooms (the Worker of the same environment, `script_name`): the room routes
+// (src/rooms.ts) forward a WebSocket to it. mp-api declares no migration for it; mp-rooms owns the
+// class. mp-rooms binds back to this Worker's RoomAuth entrypoint (MP_AUTH): see workers/README.md,
+// "Room routes", for the order of a first deploy. MP_TICKET_SECRET is a Worker secret (`wrangler
+// secret put`, on mp-api and mp-rooms), never here.
+//
+// Rate limits, per minute: IP_LIMIT 120 per address on the other routes; ROOM_IP_LIMIT 600 per
+// address on the room routes (a room of 64 behind one address asks for 64 tickets and opens 64
+// sockets at once); TICKET_LIMIT 60 tickets per account; CREATE_LIMIT 20 room creates per account
+// (a host keeps one live room; the rest are retries of one create).
+//
+// triggers: every minute the cron delivers the deletion queue of the rooms (src/roomDeletions.ts,
+// migration 0255). Unlike the bindings, `triggers` is inherited: it is written once, at the top
+// level, and every environment runs it (tests/mp-workers-deploy.test.ts reads each one).
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mp-api-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  // postgres.js (the read API, src/db.ts) needs the Node compatibility layer.
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": { "MP_ENV": "dev" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO", "script_name": "mp-rooms-dev" }] },
+  "triggers": { "crons": ["* * * * *"] },
+  "env": {
+    "staging": {
+      "name": "mp-api-staging",
+      "routes": [{ "pattern": "mp-staging.38zero.com.br", "custom_domain": true }],
+      "vars": {
+        "MP_ENV": "staging",
+        // The test site and a local `npm run dev` may call staging.
+        "ALLOWED_ORIGINS": "https://38nil-test.pages.dev,http://localhost:5173"
+      },
+      // No id: wrangler creates the namespace on the first deploy and keeps using it.
+      "kv_namespaces": [{ "binding": "FLAGS" }],
+      "analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "mp_metrics_staging" }],
+      // namespace_id is a number this account picks; it only has to be unique in the account.
+      "ratelimits": [
+        { "name": "IP_LIMIT", "namespace_id": "3802", "simple": { "limit": 120, "period": 60 } },
+        { "name": "ROOM_IP_LIMIT", "namespace_id": "3812", "simple": { "limit": 600, "period": 60 } },
+        { "name": "TICKET_LIMIT", "namespace_id": "3822", "simple": { "limit": 60, "period": 60 } },
+        { "name": "CREATE_LIMIT", "namespace_id": "3832", "simple": { "limit": 20, "period": 60 } }
+      ],
+      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO", "script_name": "mp-rooms-staging" }] }
+    },
+    "production": {
+      "name": "mp-api",
+      "routes": [{ "pattern": "mp.38zero.com.br", "custom_domain": true }],
+      "vars": { "MP_ENV": "production" },
+      "kv_namespaces": [{ "binding": "FLAGS" }],
+      "analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "mp_metrics" }],
+      "ratelimits": [
+        { "name": "IP_LIMIT", "namespace_id": "3801", "simple": { "limit": 120, "period": 60 } },
+        { "name": "ROOM_IP_LIMIT", "namespace_id": "3811", "simple": { "limit": 600, "period": 60 } },
+        { "name": "TICKET_LIMIT", "namespace_id": "3821", "simple": { "limit": 60, "period": 60 } },
+        { "name": "CREATE_LIMIT", "namespace_id": "3831", "simple": { "limit": 20, "period": 60 } }
+      ],
+      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO", "script_name": "mp-rooms" }] }
+    }
+  }
+}

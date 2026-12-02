@@ -1,0 +1,350 @@
+{
+  "id": "1979-nottm-forest",
+  "year": 1979,
+  "club": "Nottingham Forest",
+  "shortName": "NFO",
+  "title": {
+    "pt": "European Cup 1979",
+    "en": "European Cup 1979",
+    "es": "European Cup 1979"
+  },
+  "titleType": "league",
+  "league": "english",
+  "colors": {
+    "primary": "#E53233",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Nottingham Forest de Brian Clough, campeão da Inglaterra um ano após a promoção, venceu o Malmo por 1 a 0 em Munique para conquistar a primeira de duas European Cups consecutivas.",
+    "en": "Brian Clough's Nottingham Forest, champions of England a year after promotion, beat Malmo 1-0 in Munich to win the first of back-to-back European Cups.",
+    "es": "El Nottingham Forest de Brian Clough, campeón de Inglaterra un año después del ascenso, venció al Malmo por 1 a 0 en Múnich para conquistar la primera de dos European Cups consecutivas."
+  },
+  "players": [
+    {
+      "name": "Peter Shilton",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "England's record-capped goalkeeper, an outstanding last line of defence"
+      }
+    },
+    {
+      "name": "Chris Woods",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young understudy who would become an England goalkeeper himself"
+      }
+    },
+    {
+      "name": "Viv Anderson",
+      "pos": [
+        "LD"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "attacking right-back who became England's first black international"
+      }
+    },
+    {
+      "name": "Frank Clark",
+      "pos": [
+        "LE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "veteran left-back who won the European Cup in his final season"
+      }
+    },
+    {
+      "name": "Larry Lloyd",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "commanding centre-half who resurrected his career under Clough"
+      }
+    },
+    {
+      "name": "Kenny Burns",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "converted striker turned superb defender, FWA Player of the Year 1978"
+      }
+    },
+    {
+      "name": "Colin Barrett",
+      "pos": [
+        "LE",
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "versatile defender whose goal stunned Liverpool in the European run"
+      }
+    },
+    {
+      "name": "David Needham",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced centre-back deputising in the title-winning defence"
+      }
+    },
+    {
+      "name": "John McGovern",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "understated captain who lifted both the league and European Cup"
+      }
+    },
+    {
+      "name": "Ian Bowyer",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "reliable midfielder whose header beat Cologne to reach the 1979 final"
+      }
+    },
+    {
+      "name": "Archie Gemmill",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "scuttling Scottish midfielder of the league-winning season"
+      }
+    },
+    {
+      "name": "Martin O'Neill",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "clever Northern Ireland midfielder and future title-winning manager"
+      }
+    },
+    {
+      "name": "John Robertson",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "the magical left-winger whose cross set up the goal that won Munich"
+      }
+    },
+    {
+      "name": "Tony Woodcock",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "titular",
+        "legado": "sharp England striker and a key scorer of the championship side"
+      }
+    },
+    {
+      "name": "Garry Birtles",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "convocado",
+        "legado": "unheralded striker who became a European Cup hero from non-league football"
+      }
+    },
+    {
+      "name": "Trevor Francis",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Britain's first £1m player who headed the winner in the Munich final"
+      }
+    },
+    {
+      "name": "Steve Elliott",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "young forward providing cover in the European Cup squad"
+      }
+    },
+    {
+      "name": "Frank Gray",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "titular",
+        "legado": "Scottish left-back who joined to add depth to the defence"
+      }
+    },
+    {
+      "name": "Bryn Gunn",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "homegrown defender on the fringe of the European Cup squad"
+      }
+    },
+    {
+      "name": "Gary Mills",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "teenage midfielder who would star in the 1980 European Cup final"
+      }
+    },
+    {
+      "name": "John O'Hare",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "nenhum",
+        "legado": "experienced Clough favourite providing veteran depth up front"
+      }
+    }
+  ]
+}

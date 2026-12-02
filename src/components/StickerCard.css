@@ -1,0 +1,286 @@
+/* Album sticker (redesign "Direção 1A", design 3D): a big OVR at the top left, the position tag at
+   the top right, then the player name.
+   The draft, the manager-mode draft and the mid-season window all render this sticker.
+   index.css still has the old sticker rules for the same class names. Every selector here starts
+   with .sticker-shell, so these rules have a higher specificity and win in any load order. */
+
+.sticker-shell {
+  position: relative;
+  min-width: 0;
+}
+
+.sticker-shell .sticker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.07s, box-shadow 0.07s;
+}
+
+/* A star or a legend gets the gold edge of a shiny sticker. */
+.sticker-shell .sticker.is-star,
+.sticker-shell .sticker.is-legend {
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+
+.sticker-shell .sticker:not(:disabled):hover {
+  z-index: 2;
+  transform: translate(-2px, -2px) rotate(-0.6deg);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.sticker-shell .sticker.is-star:not(:disabled):hover,
+.sticker-shell .sticker.is-legend:not(:disabled):hover {
+  box-shadow: 5px 5px 0 var(--yellow);
+}
+
+.sticker-shell .sticker:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.sticker-shell .sticker:disabled {
+  background: var(--paper-dark);
+  box-shadow: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sticker-shell .sticker-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sticker-shell .sticker .sticker-rating {
+  flex: none;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Anton', sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  text-align: left;
+}
+
+/* The OVR colors stay as before the redesign (see src/ovrTier.ts): green for a star, red for a
+   legend. The fill turns the number into a stamp. */
+.sticker-shell .sticker .sticker-rating.star,
+.sticker-shell .sticker .sticker-rating.legend {
+  padding: 2px 5px 1px;
+  color: var(--paper-card);
+}
+
+.sticker-shell .sticker .sticker-rating.star { background: var(--green); }
+.sticker-shell .sticker .sticker-rating.legend { background: var(--red); }
+
+/* index.css paints the old yellow rating pip dark in the dark theme. The new plain OVR has no
+   fill, so it keeps the theme ink. */
+:root[data-theme='dark'] .sticker-shell .sticker .sticker-rating { color: var(--ink); }
+:root[data-theme='dark'] .sticker-shell .sticker .sticker-rating.star,
+:root[data-theme='dark'] .sticker-shell .sticker .sticker-rating.legend { color: var(--ink); }
+
+.sticker-shell .sticker .sticker-pos {
+  flex: none;
+  max-width: 64%;
+  overflow: hidden;
+  padding: 1px 4px;
+  border: 1px solid currentColor;
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sticker-shell .sticker .sticker-name {
+  display: -webkit-box;
+  overflow: hidden;
+  padding: 0;
+  font-family: 'Archivo Narrow', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sticker-shell .sticker.has-overall-menu .sticker-name { padding-right: 30px; }
+
+/* The "⋯" button opens the OVR suggestion menu. It sits over the bottom right corner. */
+.sticker-shell .sticker-more {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 4;
+  min-width: 26px;
+  padding: 0 5px 2px;
+  border: 1px solid rgba(var(--ink-rgb), 0.5);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 16px/1 'Courier Prime', monospace;
+  cursor: pointer;
+}
+
+.sticker-shell .sticker-more:hover,
+.sticker-shell .sticker-more:focus-visible,
+.sticker-shell .sticker-more[aria-expanded='true'] {
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: #1a160e;
+}
+
+.sticker-shell .sticker-menu {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: 4px;
+  z-index: 8;
+  width: max-content;
+  max-width: min(250px, 80vw);
+  padding: 4px;
+  border: 2px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sticker-shell .sticker-menu button {
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 11px/1.25 'Courier Prime', monospace;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sticker-shell .sticker-menu button:hover,
+.sticker-shell .sticker-menu button:focus-visible {
+  background: var(--yellow);
+  color: #1a160e;
+}
+
+/* The back of the sticker: the legacy blurb. It opens on hover (mouse) or after the first tap
+   (touch, the .flipped state). */
+.sticker-shell .sticker .sticker-legacy {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  right: -2px;
+  z-index: 5;
+  margin-top: 1px;
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11.5px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.sticker-shell .sticker:not(:disabled):hover .sticker-legacy,
+.sticker-shell .sticker:focus-visible .sticker-legacy,
+.sticker-shell .sticker.flipped .sticker-legacy {
+  display: block;
+}
+
+:root[data-theme='dark'] .sticker-shell .sticker .sticker-legacy {
+  border-color: var(--ink);
+  background: #000;
+  color: var(--ink);
+}
+
+/* The flip hint ("tocar ⤿") and the pick CTA ("✓ Escalar") sit in the flow under the name, so
+   they never cover the OVR or the position tag. A mouse does not need them. */
+.sticker-shell .sticker:not(.flipped) .sticker-cta,
+.sticker-shell .sticker.flipped .sticker-cta {
+  display: none;
+  position: static;
+  align-self: flex-start;
+  opacity: 1;
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  .sticker-shell .sticker:not(.flipped) .sticker-cta {
+    display: block;
+    color: var(--ink-soft);
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  /* A finger needs a 44px target. The name keeps clear of the taller button. */
+  .sticker-shell .sticker-more {
+    right: 2px;
+    bottom: 2px;
+    min-width: 32px;
+    min-height: 44px;
+  }
+
+  .sticker-shell .sticker.has-overall-menu .sticker-name { padding-right: 34px; }
+}
+
+.sticker-shell .sticker.flipped .sticker-cta {
+  display: block;
+  padding: 3px 8px;
+  background: var(--green);
+  color: var(--paper-card);
+  font-family: 'Anton', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+:root[data-theme='dark'] .sticker-shell .sticker.flipped .sticker-cta { color: var(--ink); }
+
+@media (max-width: 640px) {
+  .sticker-shell .sticker {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .sticker-shell .sticker .sticker-rating { font-size: 24px; }
+
+  .sticker-shell .sticker .sticker-rating.star,
+  .sticker-shell .sticker .sticker-rating.legend { padding: 2px 4px 1px; }
+
+  .sticker-shell .sticker .sticker-pos {
+    padding: 0;
+    border: 0;
+    font-size: 9px;
+  }
+
+  .sticker-shell .sticker .sticker-name { font-size: 13px; }
+}
+
+/* Keep the open description above adjacent cards. */
+.sticker-shell:has(.sticker:hover),
+.sticker-shell:has(.sticker:focus-visible),
+.sticker-shell:has(.sticker.flipped),
+.sticker-shell:has(.sticker-more[aria-expanded="true"]) { z-index: 6; }

@@ -1,0 +1,304 @@
+{
+  "id": "2025-platense",
+  "year": 2025,
+  "club": "Platense",
+  "shortName": "PLA",
+  "title": {
+    "pt": "Campeonato Argentino Apertura 2025",
+    "en": "Argentine Primera División Apertura 2025",
+    "es": "Campeonato Argentino Apertura 2025"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#6b3e26",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "Sexto da sua zona no Apertura 2025, o Platense ganhou o primeiro título de primeira divisão da sua história sem jogar nenhum mata-mata em casa: 1 a 0 no Racing, pênaltis contra o River no Monumental, 1 a 0 no San Lorenzo e 1 a 0 no Huracán na final de 1º de junho, em Santiago del Estero, gol de Guido Mainero. A dupla de técnicos era Favio Orsi e Sergio Gómez. Em dezembro, perdeu o Trofeo de Campeones para o Estudiantes por 2 a 1.",
+    "en": "Sixth in their zone of the 2025 Apertura, Platense won the first top-flight title in their history without playing a single knockout tie at home: 1-0 at Racing, penalties against River Plate at the Monumental, 1-0 at San Lorenzo and 1-0 over Huracán in the final on 1 June in Santiago del Estero, Guido Mainero scoring. They were coached by the duo of Favio Orsi and Sergio Gómez. In December they lost the Trofeo de Campeones 2-1 to Estudiantes.",
+    "es": "Sexto de su zona en el Apertura 2025, Platense ganó el primer título de primera división de su historia sin jugar un solo cruce de local: 1 a 0 a Racing, penales contra River en el Monumental, 1 a 0 a San Lorenzo y 1 a 0 a Huracán en la final del 1 de junio en Santiago del Estero, con gol de Guido Mainero. Lo dirigía la dupla de Favio Orsi y Sergio Gómez. En diciembre perdió el Trofeo de Campeones ante Estudiantes por 2 a 1."
+  },
+  "players": [
+    {
+      "name": "Juan Pablo Pignani",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tomás Silva",
+      "pos": [
+        "LE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Edgar Elizalde",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Herrera",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Oscar Salomón",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Guido Mainero",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Fernando Juárez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maximiliano Rodríguez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 67,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Franco Zapiola",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jonathan Bay",
+      "pos": [
+        "LE"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ignacio Vázquez",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonel Picco",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Vicente Taborda",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Santiago Toloza",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Márquez",
+      "pos": [
+        "PE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Augusto Lotti",
+      "pos": [
+        "CA"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Raúl Lozano",
+      "pos": [
+        "LD"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Enzo Roldán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 61,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Bautista Barros Schelotto",
+      "pos": [
+        "LD"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Ignacio Saborido",
+      "pos": [
+        "LD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ignacio Schor",
+      "pos": [
+        "PD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Franco Minerva",
+      "pos": [
+        "PE"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tobías Cervera",
+      "pos": [
+        "CA"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Juan Pablo Cozzani",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Franco Baldassarra",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gonzalo Goñi",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 60,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ronaldo Martínez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Orsini",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

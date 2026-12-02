@@ -1,0 +1,273 @@
+{
+  "id": "1938-italy",
+  "year": 1938,
+  "club": "Italy",
+  "shortName": "ITA",
+  "title": {
+    "pt": "Campeã Mundial de 1938",
+    "en": "1938 World Champions",
+    "es": "Campeona Mundial de 1938"
+  },
+  "titleType": "wcwinner",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#0066B2",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "A Itália de Pozzo se tornou a primeira nação a vencer Copas do Mundo consecutivas, batendo a Hungria por 4–2 em Paris com dois gols de Piola e dois de Colaussi — um feito que só seria igualado pelo Brasil em 1962.",
+    "en": "Pozzo's Italy became the first nation to win back-to-back World Cups, beating Hungary 4–2 in Paris with two goals from Piola and two from Colaussi — a feat that would only be matched by Brazil in 1962.",
+    "es": "La Italia de Pozzo se convirtió en la primera nación en ganar Copas del Mundo consecutivas, venciendo a Hungría 4–2 en París con dos goles de Piola y dos de Colaussi — una hazaña que solo igualaría Brasil en 1962."
+  },
+  "players": [
+    {
+      "name": "Aldo Olivieri",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "Heroic goalkeeper of the second title, decisive in the semi-final against Leônidas's Brazil."
+      }
+    },
+    {
+      "name": "Carlo Ceresoli",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva",
+        "legado": "A top-class backup in goal, famous for saving a penalty against England in the 'Battle of Highbury'."
+      }
+    },
+    {
+      "name": "Guido Masetti",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "A two-time world champion without playing a single minute: backup to Combi in 1934 and to Olivieri in 1938."
+      }
+    },
+    {
+      "name": "Alfredo Foni",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Starting right-back for the second title and an Olympic gold medallist with Italy in 1936."
+      }
+    },
+    {
+      "name": "Pietro Rava",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Left-back of the second title and Olympic gold in 1936, Foni's inseparable partner."
+      }
+    },
+    {
+      "name": "Eraldo Monzeglio",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva",
+        "legado": "A starter in the 1934 title, he went to the 1938 World Cup as a reserve without taking the field."
+      }
+    },
+    {
+      "name": "Michele Andreolo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "A naturalised Uruguayan centre-half who ruled the midfield of the second title."
+      }
+    },
+    {
+      "name": "Pietro Serantoni",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "A combative half-back who started every match of the 1938 title."
+      }
+    },
+    {
+      "name": "Ugo Locatelli",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular",
+        "legado": "Olympic gold in 1936 and a starter in the world-champion midfield of 1938."
+      }
+    },
+    {
+      "name": "Mario Genta",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mario Perazzolo",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Aldo Donati",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Renato Olmi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Giuseppe Meazza",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 90,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "Captain of the second title: no longer at his 1934 peak after a serious injury, he converted the decisive penalty in the semi-final against Brazil while holding up his torn shorts."
+      }
+    },
+    {
+      "name": "Giovanni Ferrari",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "legado": "A two-time world champion: one of the only players to lift both the 1934 and 1938 trophies."
+      }
+    },
+    {
+      "name": "Bruno Chizzo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Sergio Bertoni",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Amedeo Biavati",
+      "pos": [
+        "PD"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "Inventor of the step-over, he supplied Piola down the right throughout the second-title campaign."
+      }
+    },
+    {
+      "name": "Piero Pasinati",
+      "pos": [
+        "PD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Featured in the hard-fought opener against Norway, won in extra time."
+      }
+    },
+    {
+      "name": "Silvio Piola",
+      "pos": [
+        "CA"
+      ],
+      "overall": 91,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "legado": "Two goals in the final against Hungary and 5 in the tournament: the 1938 Silver Ball and the consensus of the era as the best centre-forward in the world."
+      }
+    },
+    {
+      "name": "Gino Colaussi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "legado": "Two goals in the Paris final and four across the campaign: the left winger of the second title."
+      }
+    },
+    {
+      "name": "Pietro Ferraris",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Scored as early as the 2nd minute in the opener against Norway."
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "1985-man-united",
+  "year": 1985,
+  "club": "Manchester United",
+  "shortName": "MUN",
+  "title": {
+    "pt": "FA Cup 1985",
+    "en": "FA Cup 1985",
+    "es": "FA Cup 1985"
+  },
+  "titleType": "facup",
+  "league": "english",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#FFE500"
+  },
+  "curiosity": {
+    "pt": "O Manchester United venceu a FA Cup de 1985 com dez homens, depois que Kevin Moran se tornou o primeiro jogador expulso numa final da FA Cup em Wembley, e então Norman Whiteside encobriu um gol espetacular para vencer o Everton, que caçava a dobradinha, por 1 a 0.",
+    "en": "Manchester United won the 1985 FA Cup with ten men, after Kevin Moran became the first player ever sent off in a Wembley FA Cup final, then Norman Whiteside curled in a stunning winner to beat double-chasing Everton 1-0.",
+    "es": "El Manchester United ganó la FA Cup de 1985 con diez hombres, después de que Kevin Moran se convirtiera en el primer jugador expulsado en una final de la FA Cup en Wembley, y luego Norman Whiteside colgó un gol espectacular para vencer al Everton, que perseguía el doblete, por 1-0."
+  },
+  "players": [
+    {
+      "name": "Gary Bailey",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Agile England keeper between the posts at Wembley"
+      }
+    },
+    {
+      "name": "Jeff Wealands",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "John Gidman",
+      "pos": [
+        "LD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": "Attacking right-back and seasoned campaigner"
+      }
+    },
+    {
+      "name": "Mike Duxbury",
+      "pos": [
+        "LD",
+        "LE",
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Versatile England defender who could cover several roles"
+      }
+    },
+    {
+      "name": "Kevin Moran",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Brave Irish stopper, infamously the first man sent off in an FA Cup final"
+      }
+    },
+    {
+      "name": "Paul McGrath",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Magnificent, languid defender despite chronic knees, an Irish hero"
+      }
+    },
+    {
+      "name": "Graeme Hogg",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Arthur Albiston",
+      "pos": [
+        "LE"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "selecao": "convocado",
+        "legado": "Dependable Scottish left-back and three-time FA Cup winner"
+      }
+    },
+    {
+      "name": "Bryan Robson",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Captain Marvel, the inspirational driving force and England's totem"
+      }
+    },
+    {
+      "name": "Remi Moses",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": "Combative ball-winner who shielded the back four"
+      }
+    },
+    {
+      "name": "Gordon Strachan",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Fiery, tricky Scot who supplied craft and goals from the right"
+      }
+    },
+    {
+      "name": "Jesper Olsen",
+      "pos": [
+        "PE",
+        "MEI"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Nimble Danish winger with quick feet and a low centre of gravity"
+      }
+    },
+    {
+      "name": "Norman Whiteside",
+      "pos": [
+        "MEI",
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Curled in the wonder goal that won the final; a prodigy who peaked terribly young"
+      }
+    },
+    {
+      "name": "Mark Hughes",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "artilheiro": true,
+        "selecao": "convocado",
+        "legado": "Sparky, the explosive Welsh striker and PFA Young Player of the Year"
+      }
+    },
+    {
+      "name": "Frank Stapleton",
+      "pos": [
+        "CA"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "selecao": "titular",
+        "legado": "Classy Irish target man and proven big-game performer"
+      }
+    },
+    {
+      "name": "Alan Brazil",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "reserva",
+        "legado": "Scottish striker used in rotation"
+      }
+    },
+    {
+      "name": "Arnold Muhren",
+      "pos": [
+        "MEI",
+        "PE"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "selecao": "convocado",
+        "legado": "Cultured Dutch passer with a sumptuous left foot"
+      }
+    },
+    {
+      "name": "Clayton Blackmore",
+      "pos": [
+        "LD",
+        "MEI"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": "Welsh youngster emerging from the ranks"
+      }
+    },
+    {
+      "name": "Mark Higgins",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Billy Garton",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Norman Davies",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Peter Barnes",
+      "pos": [
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": "Former England winger in his second United spell"
+      }
+    }
+  ]
+}

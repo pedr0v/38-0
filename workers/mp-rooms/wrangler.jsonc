@@ -1,0 +1,58 @@
+// mp-rooms: the Durable Object classes of the multiplayer refactor (issue #1, Phase 3).
+//
+// No route and no workers.dev address: only mp-api reaches it, through a Durable Object binding.
+// A deploy restarts every room, so deploy it outside the Arena windows and while no Weekend room
+// is live. Deploy only through `npm run mp:deploy`. The top level is the local `wrangler dev`
+// Worker, with its own name, so a bare `wrangler deploy` cannot replace production.
+//
+// MP_AUTH and EFFECTS are service bindings to named entrypoints of mp-api (the Worker of the same
+// environment): RoomAuth, which the room asks for the authorization versions, roles and bans of its
+// accounts, and RoomEffects, where the alarm sends the outbox (workers/README.md, "Effect sink").
+// mp-api binds back to RoomDO (ROOMS): see workers/README.md, "Room routes", for the order of a
+// first deploy. `services` is not inherited by an environment: each one repeats it.
+// MP_TICKET_SECRET (and MP_TICKET_SECRET_PREVIOUS while it rotates) are Worker secrets.
+//
+// REPLAY_POOLS is the R2 bucket of the replay pools (`v<engine>/<group>.json`, the files of the
+// Storage bucket `replay-pools`): a room draws its draft from the file of its competition and
+// engine version (src/roomPools.ts). One bucket per environment, never shared, and not inherited
+// by an environment either. A deploy fails while the bucket of its environment does not exist
+// (workers/README.md, "Replay pools").
+//
+// Migrations are append-only. A SQLite class cannot become a key-value class later, and the free
+// Workers plan accepts SQLite classes only.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mp-rooms-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDO"] }],
+  "services": [
+    { "binding": "MP_AUTH", "service": "mp-api-dev", "entrypoint": "RoomAuth" },
+    { "binding": "EFFECTS", "service": "mp-api-dev", "entrypoint": "RoomEffects" }
+  ],
+  "r2_buckets": [{ "binding": "REPLAY_POOLS", "bucket_name": "mp-replay-pools-dev" }],
+  "env": {
+    "staging": {
+      "name": "mp-rooms-staging",
+      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO" }] },
+      "services": [
+        { "binding": "MP_AUTH", "service": "mp-api-staging", "entrypoint": "RoomAuth" },
+        { "binding": "EFFECTS", "service": "mp-api-staging", "entrypoint": "RoomEffects" }
+      ],
+      "r2_buckets": [{ "binding": "REPLAY_POOLS", "bucket_name": "mp-replay-pools-staging" }]
+    },
+    "production": {
+      "name": "mp-rooms",
+      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO" }] },
+      "services": [
+        { "binding": "MP_AUTH", "service": "mp-api", "entrypoint": "RoomAuth" },
+        { "binding": "EFFECTS", "service": "mp-api", "entrypoint": "RoomEffects" }
+      ],
+      "r2_buckets": [{ "binding": "REPLAY_POOLS", "bucket_name": "mp-replay-pools" }]
+    }
+  }
+}

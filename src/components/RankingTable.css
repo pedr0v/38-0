@@ -1,0 +1,541 @@
+/* The shared ranking table (Ranking, Ligas, Séries) and the podium. Direção 1A: a box with a hard
+   ink border and an offset shadow, an ink header row, a yellow score column, a framed avatar in
+   the name cell, and the player's own row pinned at the bottom of the box.
+   The old `.ranking-table` rules in index.css stay for the head-to-head card. Every rule here
+   sits under `.ranking-list` or `.ranking-podium`, so it wins over them. */
+
+.ranking-list,
+.ranking-podium {
+  --ranking-rule: rgba(var(--ink-rgb), 0.2);
+  --ranking-head-bg: var(--ink);
+  --ranking-head-ink: var(--paper);
+  --ranking-own-bg: var(--green-dark);
+  --ranking-own-ink: var(--paper);
+  --ranking-score-wash: color-mix(in srgb, var(--yellow) 22%, transparent);
+  --ranking-shadow: var(--ink);
+  --podium-gold: #9a6d00;
+  --podium-silver: var(--ink-soft);
+  --podium-bronze: #8a542e;
+}
+:root[data-theme='dark'] .ranking-list,
+:root[data-theme='dark'] .ranking-podium {
+  --ranking-head-bg: var(--paper-dark);
+  --ranking-head-ink: var(--ink);
+  --ranking-own-bg: color-mix(in srgb, var(--green) 42%, var(--paper));
+  --ranking-own-ink: var(--ink);
+  --ranking-shadow: rgba(0, 0, 0, 0.72);
+  --podium-gold: var(--yellow);
+  --podium-bronze: #d9905a;
+}
+
+.ranking-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ───────────── the box and the table ───────────── */
+.ranking-list {
+  border: 3px solid var(--ink);
+  background: var(--paper-card);
+  box-shadow: 6px 6px 0 var(--ranking-shadow);
+  margin: 0 6px 6px 0;
+}
+.ranking-list .ranking-table-wrap {
+  overflow-x: auto;
+}
+/* Fixed columns: the table and the pinned own row share the widths, so their columns line up. */
+.ranking-list .ranking-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+}
+.ranking-list col.ranking-col-pos { width: 60px; }
+.ranking-list col[data-col] { width: 120px; }
+.ranking-list col[data-col='score'] { width: 132px; }
+.ranking-list .ranking-table th[data-col],
+.ranking-list .ranking-table td[data-col] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ranking-list .ranking-table th {
+  border: 0;
+  background: var(--ranking-head-bg);
+  color: var(--ranking-head-ink);
+  padding: 12px 14px;
+  text-align: left;
+  font: 700 12px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: normal;
+}
+.ranking-list .ranking-table th[data-col='score'] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+:root[data-theme='dark'] .ranking-list .ranking-table th[data-col='score'] { color: var(--paper); }
+.ranking-list .ranking-table td {
+  height: 58px;
+  border: 0;
+  border-top: 1px solid var(--ranking-rule);
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  font: 400 15px/1.2 'Courier Prime', monospace;
+}
+.ranking-list .ranking-table tbody tr:first-child td { border-top: 0; }
+.ranking-list .ranking-table td[data-col='score'] {
+  background: var(--ranking-score-wash);
+  font: 400 21px/1 'Anton', sans-serif;
+}
+.ranking-list .ranking-table td[data-col='score'] strong { font-weight: 400; }
+.ranking-list .ranking-pos {
+  color: var(--ink);
+  font: 400 21px/1 'Anton', sans-serif;
+}
+.ranking-list .ranking-name-cell {
+  min-width: 220px;
+  max-width: 380px;
+  font-family: 'Archivo Narrow', sans-serif;
+}
+.ranking-list .ranking-row.is-current-user td {
+  background-color: color-mix(in srgb, var(--green) 12%, transparent);
+}
+.ranking-list .ranking-row.is-current-user td[data-col='score'] {
+  background-color: color-mix(in srgb, var(--yellow) 30%, transparent);
+}
+
+/* The name cell: the avatar, then the name line and the phone line under it. */
+.ranking-name-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ranking-name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+/* A narrow name column (a board with many columns, or a phone) moves the chips under the name.
+   The cell does not clip: the framed avatar ring, its ✦ badge and the PATRONO glow reach past
+   it on a phone, where the cell has no padding. */
+.ranking-name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.ranking-list .ranking-name-text {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 48px;
+  max-width: min(240px, 38vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 17px/1.2 'Archivo Narrow', sans-serif;
+}
+.ranking-list .link-btn.ranking-name-text {
+  color: var(--ink);
+  text-decoration-color: rgba(var(--ink-rgb), 0.35);
+  text-underline-offset: 3px;
+}
+.ranking-list .ranking-row.is-member .ranking-name-text { color: var(--green-dark); }
+.ranking-name-line .daily-ranking-you,
+.ranking-name-line .daily-ranking-member,
+.ranking-name-line .mp-series-chip,
+.ranking-name-line .pass-level-chip {
+  flex: none;
+  margin-left: 0;
+}
+.ranking-list .ranking-name-line .mp-series-chip {
+  min-width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+/* On a phone this line holds the first detail column and the division. CSS writes it, so the
+   page text keeps one copy of each value. */
+.ranking-name-sub { display: none; }
+.ranking-name-sub::before { content: attr(data-sub); }
+
+/* ───────────── the framed avatar ───────────── */
+/* PlayerFrame paints the ring with the frame classes. These rules only cut it to a circle. */
+.ranking-avatar {
+  position: relative;
+  flex: none;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: var(--paper-card);
+}
+.ranking-avatar-initial {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 50%;
+  font: 400 14px/1 'Anton', sans-serif;
+}
+.ranking-avatar.player-actions-profile-frame.has-equipped-frame {
+  width: 36px;
+  max-width: none;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 50%;
+  clip-path: none;
+}
+.ranking-avatar.has-equipped-frame .ranking-avatar-initial {
+  background: var(--green-dark);
+  color: var(--paper-card);
+}
+/* A Patrono frame fills the ring with its scene, so the initial floats on it. */
+.ranking-avatar.is-patron-frame .ranking-avatar-initial {
+  background: transparent;
+  color: inherit;
+}
+.ranking-avatar.player-actions-profile-frame::after { border-radius: 50%; }
+.ranking-avatar.is-patron-frame-aurora::after,
+.ranking-avatar.is-patron-frame-eclipse::after { inset: -6px; }
+.ranking-avatar.is-patron-frame-relva::after { display: none; }
+.ranking-avatar .player-seat-frame-icon,
+.ranking-podium-card .player-seat-frame-icon {
+  color: var(--ink);
+}
+.ranking-avatar.is-patron-frame .player-seat-frame-icon,
+.ranking-podium-card.is-patron-frame .player-seat-frame-icon {
+  border-color: color-mix(in srgb, var(--medal-highlight) 70%, transparent);
+  background: rgba(6, 4, 24, 0.86);
+  color: #ffffff;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--medal-highlight) 60%, transparent);
+}
+.ranking-avatar .player-seat-frame-icon {
+  top: -7px;
+  right: auto;
+  left: -7px;
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+  z-index: 2;
+}
+.ranking-avatar .player-frame-medal-seal.is-seat {
+  right: -7px;
+  bottom: -7px;
+  width: 17px;
+  height: 17px;
+  border-width: 1px;
+  font-size: 8px;
+}
+
+/* ───────────── the own row ───────────── */
+.ranking-list > .ranking-table-wrap + .ranking-own {
+  border-top: 3px solid var(--ink);
+}
+.ranking-list .ranking-own .ranking-table { background: var(--ranking-own-bg); }
+.ranking-list .ranking-own .ranking-table td {
+  height: 56px;
+  border-top: 0;
+  background: transparent;
+  color: var(--ranking-own-ink);
+}
+.ranking-list .ranking-own .ranking-row.is-current-user td { background-color: transparent; }
+.ranking-list .ranking-own .ranking-pos,
+.ranking-list .ranking-own .ranking-name-text,
+.ranking-list .ranking-own .link-btn.ranking-name-text,
+.ranking-list .ranking-own .ranking-row.is-member .ranking-name-text {
+  color: var(--ranking-own-ink);
+}
+.ranking-list .ranking-own .ranking-table td[data-col='score'] {
+  background: transparent;
+  color: var(--yellow);
+}
+.ranking-list .ranking-own .daily-ranking-you { color: var(--yellow); }
+.ranking-list .ranking-own .mp-series-chip,
+.ranking-list .ranking-own .pass-level-chip {
+  border-color: currentColor;
+  background: transparent;
+  color: var(--yellow);
+  animation: none;
+}
+.ranking-list .ranking-own .ranking-avatar:not(.has-equipped-frame) {
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+
+/* ───────────── the podium ───────────── */
+.ranking-podium {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 14px 6px 6px 12px;
+}
+.ranking-podium-slot { min-width: 0; }
+.ranking-podium-slot.is-place-1 { order: 2; }
+.ranking-podium-slot.is-place-2 { order: 1; }
+.ranking-podium-slot.is-place-3 { order: 3; }
+.ranking-podium.has-1 .ranking-podium-slot.is-place-1 { grid-column: 2; }
+.ranking-podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  padding: 16px 12px 14px;
+  color: var(--ink);
+  text-align: center;
+}
+.ranking-podium-card:not(.has-equipped-frame) {
+  background: var(--paper);
+  box-shadow: 5px 5px 0 var(--ranking-shadow);
+}
+.ranking-podium-slot.is-place-1 .ranking-podium-card { padding: 22px 14px 18px; }
+.ranking-podium-slot.is-place-1 .ranking-podium-card:not(.has-equipped-frame) { background: var(--paper-card); }
+.ranking-podium-card > :not(.player-seat-frame-icon):not(.player-frame-medal-seal) {
+  position: relative;
+  z-index: 1;
+}
+/* A framed card keeps the frame paint. These rules only size the card. */
+.ranking-podium-card.player-actions-profile-frame.has-equipped-frame {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-width: 6px;
+  padding: 16px 12px 14px;
+}
+.ranking-podium-slot.is-place-1 .ranking-podium-card.player-actions-profile-frame.has-equipped-frame {
+  padding: 22px 14px 18px;
+}
+.ranking-podium-card.is-patron-frame-mare.has-equipped-frame { padding-bottom: 26px; }
+.ranking-podium-card .player-seat-frame-icon {
+  top: 8px;
+  right: auto;
+  left: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  z-index: 3;
+}
+.ranking-podium-card .player-frame-medal-seal.is-seat {
+  right: 8px;
+  bottom: 8px;
+}
+.ranking-podium-place {
+  color: var(--podium-bronze);
+  font: 400 40px/1 'Anton', sans-serif;
+}
+.ranking-podium-slot.is-place-1 .ranking-podium-place {
+  color: var(--podium-gold);
+  font-size: 56px;
+}
+.ranking-podium-slot.is-place-2 .ranking-podium-place { color: var(--podium-silver); }
+.ranking-podium-avatar {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: var(--paper-card);
+  font: 400 24px/1 'Anton', sans-serif;
+}
+.ranking-podium-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+.ranking-podium .ranking-name-text {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 19px/1.15 'Archivo Narrow', sans-serif;
+}
+.ranking-podium .link-btn.ranking-name-text {
+  color: inherit;
+  text-decoration-color: rgba(var(--ink-rgb), 0.35);
+  text-underline-offset: 3px;
+}
+.ranking-podium .daily-ranking-member { margin-left: 0; }
+.ranking-podium-score {
+  font: 400 30px/1 'Anton', sans-serif;
+}
+.ranking-podium-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--ink-soft);
+  font: 700 11px/1.3 'Courier Prime', monospace;
+  text-transform: uppercase;
+}
+.ranking-podium-detail .mp-series-chip { margin-left: 0; }
+.ranking-podium-stat-value { color: var(--ink); }
+/* A Patrono scene is dark in both themes, so the card text takes the light frame ink. */
+.ranking-podium-card.is-patron-frame.has-equipped-frame .ranking-podium-place,
+.ranking-podium-card.is-patron-frame.has-equipped-frame .ranking-podium-detail,
+.ranking-podium-card.is-patron-frame.has-equipped-frame .ranking-podium-stat-value,
+.ranking-podium-card.is-patron-frame.has-equipped-frame .ranking-name-text {
+  color: inherit;
+}
+.ranking-podium-card.is-current-user:not(.has-equipped-frame) {
+  border-color: var(--green);
+  box-shadow: 5px 5px 0 var(--green);
+}
+
+@media (max-width: 640px) {
+  /* The phone list: position, avatar and name, and the score. The other columns hide, like
+     before. The phone line under the name carries the first of them. */
+  .ranking-list {
+    box-shadow: none;
+    margin: 0;
+  }
+  .ranking-list .ranking-table,
+  .ranking-list .ranking-table tbody {
+    display: block;
+    min-width: 0;
+  }
+  .ranking-list .ranking-table colgroup { display: none; }
+  .ranking-list .ranking-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ranking-list .ranking-table tr {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    border-top: 1px solid var(--ranking-rule);
+    padding: 8px 10px;
+  }
+  .ranking-list .ranking-table tbody tr:first-child { border-top: 0; }
+  .ranking-list .ranking-table td {
+    display: block;
+    height: auto;
+    border: 0;
+    padding: 0;
+  }
+  .ranking-list .ranking-table td[data-col]:not([data-col='score']) { display: none; }
+  .ranking-list .ranking-table td[data-col='score'] {
+    padding: 3px 8px 2px;
+    font-size: 18px;
+  }
+  .ranking-list .ranking-pos {
+    width: auto;
+    font-size: 17px;
+  }
+  .ranking-list .ranking-name-cell {
+    min-width: 0;
+    max-width: none;
+  }
+  .ranking-name-inner { gap: 8px; }
+  .ranking-list .ranking-name-text {
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .ranking-list .ranking-name-line .mp-series-chip,
+  .ranking-list .ranking-name-line .pass-level-chip { display: none; }
+  .ranking-list .ranking-name-sub {
+    display: block;
+    overflow: hidden;
+    color: var(--ink-soft);
+    font: 700 10px/1.2 'Courier Prime', monospace;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ranking-list .ranking-own .ranking-name-sub { color: var(--ranking-own-ink); }
+  .ranking-avatar,
+  .ranking-avatar.player-actions-profile-frame.has-equipped-frame {
+    width: 28px;
+    height: 28px;
+  }
+  .ranking-avatar.player-actions-profile-frame.has-equipped-frame { border-width: 2px; }
+  .ranking-avatar-initial { font-size: 11px; }
+  .ranking-avatar .player-seat-frame-icon {
+    top: -6px;
+    left: -6px;
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+  }
+  .ranking-list .ranking-own .ranking-table tr { border-top: 0; }
+  .ranking-list .ranking-own .ranking-table td { height: auto; }
+
+  .ranking-podium {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 0 0 6px;
+  }
+  .ranking-podium-card,
+  .ranking-podium-card.player-actions-profile-frame.has-equipped-frame {
+    gap: 3px;
+    border-width: 2px;
+    box-shadow: none;
+    padding: 10px 6px 8px;
+  }
+  .ranking-podium-card.player-actions-profile-frame.has-equipped-frame { border-width: 4px; }
+  .ranking-podium-slot.is-place-1 .ranking-podium-card,
+  .ranking-podium-slot.is-place-1 .ranking-podium-card.player-actions-profile-frame.has-equipped-frame {
+    padding: 14px 6px 10px;
+  }
+  .ranking-podium-card .player-seat-frame-icon {
+    top: 4px;
+    left: 4px;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  .ranking-podium-card .player-frame-medal-seal.is-seat {
+    right: 4px;
+    bottom: 4px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  .ranking-podium-place,
+  .ranking-podium-slot.is-place-1 .ranking-podium-place { font-size: 22px; }
+  .ranking-podium-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+  .ranking-podium .ranking-name-text { font-size: 12px; }
+  .ranking-podium .daily-ranking-member,
+  .ranking-podium .daily-ranking-you,
+  .ranking-podium .pass-level-chip { display: none; }
+  .ranking-podium-score { font-size: 18px; }
+  .ranking-podium-detail { display: none; }
+}

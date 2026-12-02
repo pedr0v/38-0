@@ -1,0 +1,426 @@
+{
+  "id": "2026-cape-verde",
+  "year": 2026,
+  "club": "Cape Verde",
+  "shortName": "CPV",
+  "title": {
+    "pt": "Copa 2026",
+    "en": "Copa 2026",
+    "es": "Copa 2026"
+  },
+  "titleType": "wc2026",
+  "league": "wc2026",
+  "colors": {
+    "primary": "#003893",
+    "secondary": "#CF2027"
+  },
+  "curiosity": {
+    "pt": "Cabo Verde, uma das menores nações a se classificar, disputa sua primeira Copa do Mundo em 2026.",
+    "en": "Cape Verde, one of the smallest nations to qualify, plays its first World Cup in 2026.",
+    "es": "Cabo Verde, una de las naciones más pequeñas en clasificar, disputa su primera Copa del Mundo en 2026."
+  },
+  "players": [
+    {
+      "name": "Vozinha",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Goleiro veterano e segurança da meta cabo-verdiana.",
+          "en": "Veteran goalkeeper and the bedrock of the Cape Verdean goal.",
+          "es": "Portero veterano y la seguridad de la portería caboverdiana."
+        }
+      }
+    },
+    {
+      "name": "Marcio Rosa",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro reserva da seleção.",
+          "en": "Backup goalkeeper for the national team.",
+          "es": "Portero suplente de la selección."
+        }
+      }
+    },
+    {
+      "name": "Steven Moreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-direito com passagem pelo futebol europeu e MLS.",
+          "en": "Right-back with experience in European football and the MLS.",
+          "es": "Lateral derecho con paso por el fútbol europeo y la MLS."
+        }
+      }
+    },
+    {
+      "name": "Wagner Pina",
+      "pos": [
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Lateral-direito do Trabzonspor, opção de velocidade pela direita.",
+          "en": "Right-back at Trabzonspor, a pacy option down the right flank.",
+          "es": "Lateral derecho del Trabzonspor, opción de velocidad por la derecha."
+        }
+      }
+    },
+    {
+      "name": "Roberto Lopes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro capitão, líder da defesa dos Tubarões Azuis.",
+          "en": "Captain centre-back, leader of the Blue Sharks' defence.",
+          "es": "Central capitán, líder de la defensa de los Tiburones Azules."
+        }
+      }
+    },
+    {
+      "name": "Logan Costa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Zagueiro do Villarreal, o defensor de maior nível técnico da seleção.",
+          "en": "Villarreal centre-back, the most technically gifted defender in the squad.",
+          "es": "Central del Villarreal, el defensor de mayor nivel técnico de la selección."
+        }
+      }
+    },
+    {
+      "name": "Diney",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Zagueiro de marcação firme na seleção.",
+          "en": "Centre-back with firm marking for the national team.",
+          "es": "Central de marcaje firme en la selección."
+        }
+      }
+    },
+    {
+      "name": "Sidny Cabral",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Jovem defensor formado no Benfica, versátil na linha de fundo.",
+          "en": "Young Benfica-developed defender, versatile across the backline.",
+          "es": "Joven defensor formado en el Benfica, versátil en la última línea."
+        }
+      }
+    },
+    {
+      "name": "Stopira",
+      "pos": [
+        "LE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Lateral-esquerdo histórico e capitão veterano de Cabo Verde.",
+          "en": "Historic left-back and veteran captain of Cape Verde.",
+          "es": "Lateral izquierdo histórico y capitán veterano de Cabo Verde."
+        }
+      }
+    },
+    {
+      "name": "Kevin Pina",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Volante de qualidade técnica no meio-campo.",
+          "en": "Defensive midfielder with technical quality in the middle of the park.",
+          "es": "Mediocampista defensivo con calidad técnica en el centro del campo."
+        }
+      }
+    },
+    {
+      "name": "Jamiro Monteiro",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meio-campista experiente, com passagem pela MLS e Eredivisie.",
+          "en": "Experienced midfielder, with spells in the MLS and the Eredivisie.",
+          "es": "Mediocampista experimentado, con paso por la MLS y la Eredivisie."
+        }
+      }
+    },
+    {
+      "name": "Deroy Duarte",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Meia criativo na armação da seleção.",
+          "en": "Creative midfielder orchestrating the national team's play.",
+          "es": "Mediapunta creativo en la creación de juego de la selección."
+        }
+      }
+    },
+    {
+      "name": "Telmo Arcanjo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Meia do Vitória de Guimarães, criatividade jovem no meio-campo.",
+          "en": "Vitória de Guimarães midfielder, youthful creativity in the middle.",
+          "es": "Mediapunta del Vitória de Guimarães, creatividad joven en el centro del campo."
+        }
+      }
+    },
+    {
+      "name": "Ryan Mendes",
+      "pos": [
+        "PD",
+        "PE"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Capitão e maior artilheiro histórico, ponta-direita técnico e referência ofensiva.",
+          "en": "Captain and all-time top scorer, a technical right winger and attacking reference point.",
+          "es": "Capitán y máximo goleador histórico, extremo derecho técnico y referencia ofensiva."
+        }
+      }
+    },
+    {
+      "name": "Garry Rodrigues",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "legado": {
+          "pt": "Ponta-esquerda driblador, ex-Galatasaray.",
+          "en": "Dribbling left winger, formerly of Galatasaray.",
+          "es": "Extremo izquierdo driblador, ex-Galatasaray."
+        }
+      }
+    },
+    {
+      "name": "Jovane Cabral",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante veloz formado no Sporting, perigo pelos flancos e pelo meio.",
+          "en": "Quick forward developed at Sporting, a threat out wide and through the middle.",
+          "es": "Delantero veloz formado en el Sporting, peligro por las bandas y por el centro."
+        }
+      }
+    },
+    {
+      "name": "Dailon Livramento",
+      "pos": [
+        "CA",
+        "PD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante jovem em ascensão, decisivo nas Eliminatórias.",
+          "en": "Young forward on the rise, decisive in the qualifiers.",
+          "es": "Delantero joven en ascenso, decisivo en las Eliminatorias."
+        }
+      }
+    },
+    {
+      "name": "Gilson Benchimol",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Centroavante do Akron Togliatti, presença de área na seleção.",
+          "en": "Akron Togliatti striker, a penalty-box presence for the national team.",
+          "es": "Delantero centro del Akron Togliatti, presencia de área en la selección."
+        }
+      }
+    },
+    {
+      "name": "Nuno da Costa",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Centroavante experiente do Istanbul Basaksehir, com passagem pela França.",
+          "en": "Experienced striker at Istanbul Basaksehir, with a spell in France.",
+          "es": "Delantero centro experimentado del Estambul Basaksehir, con paso por Francia."
+        }
+      }
+    },
+    {
+      "name": "CJ dos Santos",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Goleiro do San Diego, terceira opção entre os postes.",
+          "en": "San Diego goalkeeper, the third option between the posts.",
+          "es": "Portero del San Diego, tercera opción bajo los palos."
+        }
+      }
+    },
+    {
+      "name": "João Paulo Fernandes",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Defensor do FCSB, opção sólida na linha de fundo.",
+          "en": "FCSB defender, a solid option across the backline.",
+          "es": "Defensor del FCSB, opción sólida en la última línea."
+        }
+      }
+    },
+    {
+      "name": "Kelvin Pires",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Zagueiro do SJK, reserva na defesa dos Tubarões Azuis.",
+          "en": "SJK centre-back, a reserve in the Blue Sharks' defence.",
+          "es": "Central del SJK, suplente en la defensa de los Tiburones Azules."
+        }
+      }
+    },
+    {
+      "name": "Laros Duarte",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Volante do Puskás Akadémia, equilíbrio e recuperação no meio-campo.",
+          "en": "Puskás Akadémia midfielder, balance and ball-winning in midfield.",
+          "es": "Mediocampista del Puskás Akadémia, equilibrio y recuperación en el medio."
+        }
+      }
+    },
+    {
+      "name": "Yannick Semedo",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva",
+        "legado": {
+          "pt": "Meia do Farense, criatividade vinda do banco.",
+          "en": "Farense midfielder, creativity from the bench.",
+          "es": "Mediapunta del Farense, creatividad desde el banco."
+        }
+      }
+    },
+    {
+      "name": "Willy Semedo",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Atacante do Omonia, faro de gol e mobilidade no ataque.",
+          "en": "Omonia forward, a goal threat with movement up front.",
+          "es": "Delantero del Omonia, olfato de gol y movilidad en ataque."
+        }
+      }
+    },
+    {
+      "name": "Hélio Varela",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "legado": {
+          "pt": "Ponta do Maccabi Tel Aviv, velocidade e drible pelos flancos.",
+          "en": "Maccabi Tel Aviv winger, pace and dribbling out wide.",
+          "es": "Extremo del Maccabi Tel Aviv, velocidad y regate por las bandas."
+        }
+      }
+    }
+  ]
+}

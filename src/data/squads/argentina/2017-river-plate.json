@@ -1,0 +1,305 @@
+{
+  "id": "2017-river-plate",
+  "year": 2017,
+  "club": "River Plate",
+  "shortName": "RIV",
+  "title": {
+    "pt": "Vice do Campeonato Argentino 2017",
+    "en": "Argentine Primera División 2017 runners-up",
+    "es": "Subcampeón del Campeonato Argentino 2017"
+  },
+  "titleType": "league",
+  "league": "argentina",
+  "colors": {
+    "primary": "#FFFFFF",
+    "secondary": "#D40000"
+  },
+  "curiosity": {
+    "pt": "O River de Marcelo Gallardo terminou o campeonato de 2016–17 com 56 pontos, sete atrás do Boca, e ficou em segundo pelo saldo de gols, à frente do Estudiantes. Sebastián Driussi fez 17 gols, só menos que Darío Benedetto, e Lucas Alario marcou 12. O título da temporada veio na Copa Argentina: na final de 15 de dezembro de 2016, em Córdoba, o River venceu o Rosario Central por 4 a 3, com três gols de Alario e um de Iván Alonso.",
+    "en": "Marcelo Gallardo's River finished the 2016–17 league on 56 points, seven behind Boca Juniors, and took second place on goal difference ahead of Estudiantes. Sebastián Driussi scored 17 goals, beaten only by Darío Benedetto, and Lucas Alario added 12. The season's trophy came in the Copa Argentina: in the final in Córdoba on 15 December 2016, River beat Rosario Central 4-3 with a hat-trick from Alario and a goal from Iván Alonso.",
+    "es": "El River de Marcelo Gallardo terminó el campeonato 2016–17 con 56 puntos, siete menos que Boca, y fue segundo por diferencia de gol, por delante de Estudiantes. Sebastián Driussi hizo 17 goles, solo superado por Darío Benedetto, y Lucas Alario marcó 12. El título de la temporada llegó en la Copa Argentina: en la final del 15 de diciembre de 2016, en Córdoba, River le ganó 4 a 3 a Rosario Central con tres goles de Alario y uno de Iván Alonso."
+  },
+  "players": [
+    {
+      "name": "Augusto Batalla",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jonatan Maidana",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Arturo Mina",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Jorge Moreira",
+      "pos": [
+        "LD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nicolás Domingo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luciano Lollo",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rodrigo Mora",
+      "pos": [
+        "CA"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Denis Rodríguez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Marcelo Larrondo",
+      "pos": [
+        "CA"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Pity Martínez",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sebastián Driussi",
+      "pos": [
+        "CA"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Alario",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joaquin Arzura",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Exequiel Palacios",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Camilo Mayada",
+      "pos": [
+        "LD"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ivan Alonso",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milton Casco",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Iván Rossi",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Andrés D'Alessandro",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Leonardo Ponzio",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Enrique Bologna",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Ignacio Fernandez",
+      "pos": [
+        "VOL",
+        "MEI"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lucas Martínez Quarta",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Gonzalo Montiel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Luis Olivera",
+      "pos": [
+        "LE"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Tomas Andrade",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Carlos Auzqui",
+      "pos": [
+        "PD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Ariel Rojas",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

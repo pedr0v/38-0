@@ -1,0 +1,314 @@
+{
+  "id": "1999-atletico-mg-vice",
+  "year": 1999,
+  "club": "Atlético-MG",
+  "shortName": "CAM",
+  "title": {
+    "pt": "Vice do Brasileirão 1999",
+    "en": "Brasileirão 1999 runners-up",
+    "es": "Subcampeón del Brasileirão 1999"
+  },
+  "titleType": "vice",
+  "colors": {
+    "primary": "#000000",
+    "secondary": "#FFFFFF"
+  },
+  "curiosity": {
+    "pt": "O Galo de Marques, Bola de Ouro, e Guilherme, artilheiro com 28 gols, venceu a ida da final por 3 a 2 no Mineirão, mas viu Luizão decidir o título para o Corinthians no Morumbi.",
+    "en": "The Galo of Marques, Bola de Ouro, and Guilherme, top scorer with 28 goals, won the first leg of the final 3-2 at the Mineirão, but watched Luizão decide the title for Corinthians at the Morumbi.",
+    "es": "El Galo de Marques, Bola de Ouro, y Guilherme, goleador con 28 goles, ganó la ida de la final por 3 a 2 en el Mineirão, pero vio a Luizão decidir el título para el Corinthians en el Morumbi."
+  },
+  "players": [
+    {
+      "name": "Velloso",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ídolo do Palmeiras que defendeu o gol alvinegro na decisão do Morumbi"
+      }
+    },
+    {
+      "name": "Kléber",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Titular na vitória por 3 a 2 sobre o Corinthians no Mineirão"
+      }
+    },
+    {
+      "name": "Belletti",
+      "pos": [
+        "LD",
+        "PD"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ala de 5 gols na campanha, futuro herói de Champions pelo Barcelona"
+      }
+    },
+    {
+      "name": "Mancini",
+      "pos": [
+        "PD",
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Jovem ala que entrou na final antes de brilhar na Roma"
+      }
+    },
+    {
+      "name": "Cláudio Caçapa",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Pilar da zaga vice-campeã, futuro capitão do Lyon"
+      }
+    },
+    {
+      "name": "Carlos Galván",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Argentino de marcação dura nas duas finais contra o Corinthians"
+      }
+    },
+    {
+      "name": "Bruno Heleno",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Zagueiro do trio defensivo que levou o Galo à decisão"
+      }
+    },
+    {
+      "name": "Ronildo",
+      "pos": [
+        "LE"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Dono da lateral esquerda alvinegra na campanha do vice"
+      }
+    },
+    {
+      "name": "Edgar",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrou em campo na decisão do Morumbi"
+      }
+    },
+    {
+      "name": "Gallo",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Capitão de marcação, anos depois técnico formador de seleções de base"
+      }
+    },
+    {
+      "name": "Valdir Benedito",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Veterano incansável na cabeça de área do vice de 99"
+      }
+    },
+    {
+      "name": "Robert",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Meia das duas finais, seria campeão brasileiro pelo Santos em 2002"
+      }
+    },
+    {
+      "name": "Cairo",
+      "pos": [
+        "MEI",
+        "LD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Entrou no Mineirão na vitória sobre o Corinthians"
+      }
+    },
+    {
+      "name": "Lincoln",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Garoto de Cataguases que despontou rumo à Bundesliga"
+      }
+    },
+    {
+      "name": "Marques",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 87,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Bola de Ouro de 1999, velocidade e gols que levaram o Galo à final"
+      }
+    },
+    {
+      "name": "Guilherme",
+      "pos": [
+        "CA"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": true,
+        "selecao": "não convocado",
+        "legado": "Artilheiro do Brasileirão com 28 gols, incluindo os três da final no Mineirão"
+      }
+    },
+    {
+      "name": "Curê",
+      "pos": [
+        "CA"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Começou a decisão do Morumbi no lugar do lesionado Marques"
+      }
+    },
+    {
+      "name": "Valdir Bigode",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Atacante rodado que reforçou o rodízio ofensivo do vice"
+      }
+    },
+    {
+      "name": "Kim",
+      "pos": [
+        "PE",
+        "CA"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva",
+        "bolaDeOuro": false,
+        "bolaDePrata": false,
+        "artilheiro": false,
+        "selecao": "não convocado",
+        "legado": "Ponta do elenco que depois faria história no Furacão"
+      }
+    }
+  ]
+}

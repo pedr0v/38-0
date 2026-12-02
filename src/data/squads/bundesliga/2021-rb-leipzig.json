@@ -1,0 +1,264 @@
+{
+  "id": "2021-rb-leipzig",
+  "year": 2021,
+  "club": "RB Leipzig",
+  "shortName": "RBL",
+  "title": {
+    "pt": "Vice da Bundesliga 2021",
+    "en": "Bundesliga 2021 runners-up",
+    "es": "Subcampeón de la Bundesliga 2021"
+  },
+  "titleType": "league",
+  "league": "bundesliga",
+  "colors": {
+    "primary": "#dd0741",
+    "secondary": "#ffffff"
+  },
+  "curiosity": {
+    "pt": "O Leipzig de Julian Nagelsmann teve a melhor defesa da Bundesliga 2020–21, com 32 gols sofridos, e terminou em segundo, com 65 pontos, 13 atrás do Bayern de Munique. A disputa pelo título acabou em 8 de maio de 2021, com a derrota por 3 a 2 para o Borussia Dortmund, e cinco dias depois o mesmo adversário venceu por 4 a 1 a final da Copa da Alemanha. Nenhum jogador do time chegou a dez gols na liga: o artilheiro foi Marcel Sabitzer, com oito.",
+    "en": "Julian Nagelsmann's Leipzig had the best defence of the 2020–21 Bundesliga, conceding 32 goals, and finished second with 65 points, 13 behind Bayern Munich. The title race ended on 8 May 2021 with a 3-2 defeat at Borussia Dortmund, and five days later the same opponent beat them 4-1 in the DFB-Pokal final. No Leipzig player reached double figures in the league: Marcel Sabitzer was the top scorer with eight goals.",
+    "es": "El Leipzig de Julian Nagelsmann tuvo la mejor defensa de la Bundesliga 2020–21, con 32 goles en contra, y terminó segundo con 65 puntos, a 13 del Bayern Múnich. La pelea por el título se acabó el 8 de mayo de 2021, con la derrota por 3 a 2 ante el Borussia Dortmund, y cinco días después el mismo rival le ganó 4 a 1 la final de la Copa de Alemania. Ningún jugador del equipo llegó a diez goles en la liga: el goleador fue Marcel Sabitzer, con ocho."
+  },
+  "players": [
+    {
+      "name": "Péter Gulácsi",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Angeliño",
+      "pos": [
+        "LE"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Willi Orbán",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Dayot Upamecano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Ibrahima Konaté",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Marcel Sabitzer",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Amadou Haidara",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yussuf Poulsen",
+      "pos": [
+        "CA"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Emil Forsberg",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Hwang Hee-chan",
+      "pos": [
+        "CA"
+      ],
+      "overall": 66,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Tyler Adams",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Lukas Klostermann",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Christopher Nkunku",
+      "pos": [
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexander Sørloth",
+      "pos": [
+        "CA"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Lazar Samardžić",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Justin Kluivert",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Nordi Mukiele",
+      "pos": [
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Marcel Halstenberg",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Dani Olmo",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Konrad Laimer",
+      "pos": [
+        "LD"
+      ],
+      "overall": 63,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Josep Martínez",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 62,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Benjamin Henrichs",
+      "pos": [
+        "LD"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Kampl",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Joscha Wosz",
+      "pos": [
+        "PE"
+      ],
+      "overall": 57,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

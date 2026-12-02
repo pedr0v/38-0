@@ -1,0 +1,5 @@
+.club-kit { display:inline-grid; place-items:center; flex:none; width:var(--club-kit-size, 48px); height:var(--club-kit-size, 48px); line-height:0; }
+.club-kit svg { display:block; width:100%; height:100%; overflow:visible; }
+/* 1px in the text color around it: ink on light paper, light on dark paper, the midnight profile
+   theme and a pressed customizer button. */
+.club-kit-outline { stroke:currentColor; stroke-width:1px; stroke-linejoin:round; }

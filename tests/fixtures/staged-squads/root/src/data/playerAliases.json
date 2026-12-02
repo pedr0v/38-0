@@ -1,0 +1,14 @@
+{
+  "1970-fixture-albion": {
+    "fixture player 13": {
+      "name": "Fixture Player 12",
+      "squadId": "1971-fixture-borough"
+    }
+  },
+  "1972-fixture-county": {
+    "fixture player 02": {
+      "name": "Fixture Player 03",
+      "squadId": "1970-fixture-albion"
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "id": "1966-portugal",
+  "year": 1966,
+  "club": "Portugal",
+  "shortName": "POR",
+  "title": {
+    "pt": "Os Magriços — 1966",
+    "en": "The Magriços — 1966",
+    "es": "Los Magriços — 1966"
+  },
+  "titleType": "wcicon",
+  "league": "selecoes",
+  "colors": {
+    "primary": "#DA291C",
+    "secondary": "#046A38"
+  },
+  "curiosity": {
+    "pt": "Na primeira Copa do Mundo de sua história, Portugal eliminou o Brasil de Pelé, virou um inacreditável 3 a 0 contra a Coreia do Norte com quatro gols de Eusébio e terminou em terceiro lugar — a campanha dos Magriços, com a Pantera Negra como artilheiro, com 9 gols.",
+    "en": "In the first World Cup of their history, Portugal knocked out Pelé's Brazil, came back from an unbelievable 3–0 deficit against North Korea with four Eusébio goals, and finished third — the campaign of the Magriços, with the Black Panther as top scorer with 9 goals.",
+    "es": "En la primera Copa del Mundo de su historia, Portugal eliminó al Brasil de Pelé, remontó un increíble 3 a 0 contra Corea del Norte con cuatro goles de Eusébio y terminó en tercer lugar — la campaña de los Magriços, con la Pantera Negra como goleador, con 9 goles."
+  },
+  "players": [
+    {
+      "name": "José Pereira",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Belenenses goalkeeper, a starter throughout the historic third-place campaign."
+      }
+    },
+    {
+      "name": "Américo",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva",
+        "legado": "FC Porto goalkeeper, José Pereira's immediate backup in England."
+      }
+    },
+    {
+      "name": "Joaquim Carvalho",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Alberto Festa",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "FC Porto full-back, a starter in the Magriços' defence in England."
+      }
+    },
+    {
+      "name": "João Morais",
+      "pos": [
+        "LD",
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Sporting defender who went down in history for the wrong reasons: the fouls that knocked Pelé out of the 1966 World Cup."
+      }
+    },
+    {
+      "name": "Germano",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular",
+        "legado": "Classic Benfica centre-back, the mainstay of the Portuguese defence until he was injured midway through the tournament."
+      }
+    },
+    {
+      "name": "Alexandre Baptista",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular",
+        "legado": "Sporting centre-back who took over Germano's spot and held the defence together in the decisive stages."
+      }
+    },
+    {
+      "name": "Vicente Lucas",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Relentless Belenenses marker, regarded as one of the best Portuguese centre-backs of all time."
+      }
+    },
+    {
+      "name": "José Carlos",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Sporting defender, used in the decisive matches of the bronze-medal campaign."
+      }
+    },
+    {
+      "name": "Hilário",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular",
+        "legado": "Sporting left-back, a starter throughout the Magriços' historic campaign."
+      }
+    },
+    {
+      "name": "Fernando Cruz",
+      "pos": [
+        "LE",
+        "ZAG"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Jaime Graça",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular",
+        "legado": "Midfield engine from Vitória de Setúbal, a starter alongside Coluna throughout the World Cup."
+      }
+    },
+    {
+      "name": "Mário Coluna",
+      "pos": [
+        "MEI",
+        "VOL"
+      ],
+      "overall": 89,
+      "facts": {
+        "role": "titular",
+        "bolaDePrata": true,
+        "legado": "The Sacred Monster: captain of the Magriços and of the great Benfica side, named in the 1966 Team of the Tournament — the maestro who orchestrated Eusébio."
+      }
+    },
+    {
+      "name": "Fernando Peres",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio",
+        "legado": "Creative Sporting midfielder, a rotation option in the Magriços' midfield."
+      }
+    },
+    {
+      "name": "Custódio Pinto",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "José Augusto",
+      "pos": [
+        "PD"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Benfica right winger, 3 goals at the 1966 World Cup — including two on the opening day against Hungary."
+      }
+    },
+    {
+      "name": "Ernesto Figueiredo",
+      "pos": [
+        "PD",
+        "CA"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lourenço",
+      "pos": [
+        "PE",
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "António Simões",
+      "pos": [
+        "PE"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular",
+        "legado": "The little giant of the left wing: 1.58m of pace and crosses that fed Eusébio and Torres."
+      }
+    },
+    {
+      "name": "Eusébio",
+      "pos": [
+        "CA",
+        "MEI"
+      ],
+      "overall": 94,
+      "facts": {
+        "role": "titular",
+        "bolaDeOuro": true,
+        "bolaDePrata": true,
+        "artilheiro": true,
+        "legado": "The Black Panther: top scorer of the World Cup with 9 goals, four of them in the epic comeback against North Korea — 1965 Ballon d'Or winner and the soul of the Magriços."
+      }
+    },
+    {
+      "name": "José Torres",
+      "pos": [
+        "CA"
+      ],
+      "overall": 85,
+      "facts": {
+        "role": "titular",
+        "legado": "Benfica's 1.91m tower: 3 goals at the World Cup, including the one in the win over the Soviet Union that sealed third place."
+      }
+    },
+    {
+      "name": "Manuel Duarte",
+      "pos": [
+        "CA",
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "reserva"
+      }
+    }
+  ]
+}

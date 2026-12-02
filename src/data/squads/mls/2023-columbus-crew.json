@@ -1,0 +1,288 @@
+{
+  "id": "2023-columbus-crew",
+  "year": 2023,
+  "club": "Columbus Crew",
+  "shortName": "CLB",
+  "title": {
+    "pt": "MLS 2023",
+    "en": "MLS 2023",
+    "es": "MLS 2023"
+  },
+  "titleType": "league",
+  "league": "mls",
+  "colors": {
+    "primary": "#fedd00",
+    "secondary": "#000000"
+  },
+  "curiosity": {
+    "pt": "Terceiro do Leste com 57 pontos, o Columbus Crew de Wilfried Nancy ganhou sua terceira MLS Cup ao bater o Los Angeles FC, então campeão, por 2 a 1 no Lower.com Field. Cucho Hernández, artilheiro do time com 16 gols na liga, abriu o placar de pênalti, Yeboah ampliou quatro minutos depois e o colombiano foi o MVP da final. Antes, o Crew eliminou Orlando e o Cincinnati, dono do Supporters' Shield, ambos na prorrogação e fora de casa.",
+    "en": "Third in the East with 57 points, Wilfried Nancy's Columbus Crew won a third MLS Cup by beating holders Los Angeles FC 2-1 at Lower.com Field. Cucho Hernández, the team's top scorer with 16 league goals, opened the scoring from the penalty spot, Yeboah added a second four minutes later and the Colombian was named MVP of the final. Earlier the Crew knocked out Orlando and Supporters' Shield winners Cincinnati, both in extra time away from home.",
+    "es": "Tercero del Este con 57 puntos, el Columbus Crew de Wilfried Nancy ganó su tercera MLS Cup al vencer 2 a 1 al Los Angeles FC, vigente campeón, en el Lower.com Field. Cucho Hernández, goleador del equipo con 16 tantos en la liga, abrió el marcador de penal, Yeboah amplió cuatro minutos después y el colombiano fue el MVP de la final. Antes, el Crew eliminó a Orlando y al Cincinnati, dueño del Supporters' Shield, ambos en tiempo extra y de visita."
+  },
+  "players": [
+    {
+      "name": "Philip Quinton",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 76,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Rudy Camacho",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 78,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Darlington Nagbe",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 86,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Julian Gressel",
+      "pos": [
+        "LD"
+      ],
+      "overall": 75,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Aidan Morris",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 84,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Cucho Hernández",
+      "pos": [
+        "CA"
+      ],
+      "overall": 88,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Diego Rossi",
+      "pos": [
+        "PE"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Gustavo Vallecilla",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 74,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Kevin Molino",
+      "pos": [
+        "PD"
+      ],
+      "overall": 71,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Yaw Yeboah",
+      "pos": [
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Isaiah Parente",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 68,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Christian Ramirez",
+      "pos": [
+        "CA"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Malte Amundsen",
+      "pos": [
+        "ZAG",
+        "LE"
+      ],
+      "overall": 80,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jacen Russell-Rowe",
+      "pos": [
+        "CA"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Alexandru Mățan",
+      "pos": [
+        "MEI",
+        "PD"
+      ],
+      "overall": 82,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Yevhen Cheberko",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 69,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Keegan Hughes",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 64,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Mohamed Farsi",
+      "pos": [
+        "LD"
+      ],
+      "overall": 79,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Sean Zawadzki",
+      "pos": [
+        "ZAG",
+        "VOL"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Maximilian Arfsten",
+      "pos": [
+        "PE"
+      ],
+      "overall": 72,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Patrick Schulte",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 81,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Will Sands",
+      "pos": [
+        "LE"
+      ],
+      "overall": 70,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Steven Moreira",
+      "pos": [
+        "ZAG",
+        "LD"
+      ],
+      "overall": 83,
+      "facts": {
+        "role": "titular"
+      }
+    },
+    {
+      "name": "Jimmy Medranda",
+      "pos": [
+        "LE"
+      ],
+      "overall": 65,
+      "facts": {
+        "role": "reserva"
+      }
+    },
+    {
+      "name": "Lucas Zelarayán",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 77,
+      "facts": {
+        "role": "rodizio"
+      }
+    },
+    {
+      "name": "Milos Degenek",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 73,
+      "facts": {
+        "role": "rodizio"
+      }
+    }
+  ]
+}

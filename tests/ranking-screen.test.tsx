@@ -2,7 +2,7 @@
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { openSeason7 } from './season7'
-import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER } from './pass-fixtures'
+import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER, levelsPassAnswer } from './pass-fixtures'
 
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn() }))
 
@@ -1342,6 +1342,21 @@ describe('Ranking: the Passport miles', () => {
     const bar = within(top.card).getByRole('progressbar')
     expect(bar.getAttribute('aria-valuenow')).toBe('100')
     expect(bar.getAttribute('aria-label')).toBe('Último nível do Passaporte')
+  })
+
+  it('goes on past level 30 with a server of the levels after it (0265), with the bonus of 30', async () => {
+    const past = await passportCard(levelsPassAnswer(2_235))
+    expect(past.card.querySelector('.ranking-passport-card-count')?.textContent).toBe('Nível 38')
+    expect(lines(past.card)).toEqual(['2.235 milhas · Embaixador ×1,10 · até 20 de dez.', 'Faltam 165 milhas para o nível 40'])
+    const bar = within(past.card).getByRole('progressbar')
+    expect(bar.getAttribute('aria-label')).toBe('Progresso para o nível 39')
+    expect(bar.getAttribute('aria-valuetext')).toBe('75 de 120 milhas')
+    cleanup()
+
+    const top = await passportCard(levelsPassAnswer(9_000))
+    expect(top.card.querySelector('.ranking-passport-card-count')?.textContent).toBe('Nível 60')
+    expect(lines(top.card)).toEqual(['9.000 milhas · Embaixador ×1,10 · até 20 de dez.'])
+    expect(within(top.card).getByRole('progressbar').getAttribute('aria-label')).toBe('Último nível do Passaporte')
   })
 
   it.each([

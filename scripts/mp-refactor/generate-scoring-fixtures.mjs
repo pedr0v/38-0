@@ -534,7 +534,11 @@ select 'JSON:' || json_build_object(
     'required', (select to_json(public.multiplayer_pass_required_families(public.multiplayer_pass_starts_at()))),
     'levels', (select json_agg(json_build_array(g.miles, public.multiplayer_pass_level(g.miles::bigint), public.multiplayer_pass_bonus(public.multiplayer_pass_level(g.miles::bigint))::text) order by g.miles)
       from generate_series(0, 1400) as g(miles)),
-    'levelMiles', (select json_agg(public.multiplayer_pass_level_miles(g.level) order by g.level) from generate_series(-1, 31) as g(level))),
+    'levelMiles', (select json_agg(public.multiplayer_pass_level_miles(g.level) order by g.level) from generate_series(-1, 31) as g(level)),
+    -- The levels of the Passport above 30 (0265): every level start and the mile before it.
+    'progressLevels', (select json_agg(json_build_array(g.miles, public.multiplayer_pass_progress_level(g.miles::bigint)) order by g.miles)
+      from generate_series(0, 9000) as g(miles) where g.miles % 20 in (0, 19)),
+    'progressLevelMiles', (select json_agg(public.multiplayer_pass_progress_level_miles(g.level) order by g.level) from generate_series(-1, 61) as g(level))),
   'totalsAt', (select json_agg(json_build_object('at', p.at, 'rows', (select json_agg(row_to_json(t) order by t.user_id)
       from public.multiplayer_ranking_totals_for_users_at(${arr(users.slice(0, 12), 'uuid')}, p.at::timestamptz) t)))
     from unnest(array['2026-10-25T12:00:00Z', '2026-09-10T12:00:00Z', '2026-08-25T12:00:00Z']) as p(at)),

@@ -453,7 +453,12 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
   // The numbers of the player, when the server sent them.
   const milesPass = milesMode && pass?.active ? pass : null
   const passMarks = pass?.marks ?? defaultPassMarks()
+  // The last level of the season (30): the bonus, the frames and the title.
   const passMaxLevel = pass?.maxLevel ?? PASS_MAX_LEVEL
+  // The last level of the Passport and its marks after 30: the server's word only. A server before
+  // them, and a page with no answer (a visitor, a failed read), stop at 30 as before.
+  const passTopLevel = pass?.topLevel ?? PASS_MAX_LEVEL
+  const passProgressMarks = pass?.progressMarks ?? []
   const passRequired: readonly string[] = pass?.requiredCompetitions ?? PASS_REQUIRED_FAMILIES
   const seasonNumber = table?.seasonNumber ?? pass?.seasonNumber ?? null
   const seasonEndsAt = table?.seasonEndsAt ?? pass?.seasonEndsAt ?? passport.value[0]?.season_ends_at
@@ -540,6 +545,7 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
   const masterTitle = clubTitle('passport_master')
   const missing = passportMissingStamps(bonusRows)
   const lastLevel = fmtNum(passMaxLevel)
+  const topLevel = fmtNum(passTopLevel)
   const milesToTitle = milesPass ? Math.max(0, (passMarks[passMarks.length - 1]?.miles ?? 0) - milesPass.miles) : 0
   const titleCopy = milesMode
     ? milesPass && milesPass.level >= passMaxLevel
@@ -600,9 +606,9 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
   const lead = milesMode
     ? [
       L(
-        `Toda sala válida rende milhas, e as milhas sobem seu Passaporte até o nível ${lastLevel}. O bônus dos pontos da temporada vem em degraus: ${passBonusStepsText(passMarks)}.`,
-        `Every valid room earns miles, and miles take your Passport up to level ${lastLevel}. The bonus on your season points comes in steps: ${passBonusStepsText(passMarks)}.`,
-        `Cada sala válida da millas, y las millas suben tu Pasaporte hasta el nivel ${lastLevel}. El bono de los puntos de la temporada llega por escalones: ${passBonusStepsText(passMarks)}.`,
+        `Toda sala válida rende milhas, e as milhas sobem seu Passaporte até o nível ${topLevel}. O bônus dos pontos da temporada vem em degraus: ${passBonusStepsText(passMarks)}.`,
+        `Every valid room earns miles, and miles take your Passport up to level ${topLevel}. The bonus on your season points comes in steps: ${passBonusStepsText(passMarks)}.`,
+        `Cada sala válida da millas, y las millas suben tu Pasaporte hasta el nivel ${topLevel}. El bono de los puntos de la temporada llega por escalones: ${passBonusStepsText(passMarks)}.`,
       ),
       L(
         'Competição nova vale mais: jogue campeonatos diferentes para subir mais rápido.',
@@ -717,7 +723,8 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
           milesMode={milesMode}
           milesPass={milesPass}
           passMarks={passMarks}
-          passMaxLevel={passMaxLevel}
+          passProgressMarks={passProgressMarks}
+          passTopLevel={passTopLevel}
           passRules={pass?.rules ?? PASS_RULES}
           passRequired={passRequired}
           sealMissing={sealMissing}
@@ -759,7 +766,7 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
           </p>
           <h1 className="display passport-title">
             {milesPass
-              ? passLevelLabel(milesPass.level)
+              ? passLevelLabel(milesPass.progressLevel)
               : stampsReady && !milesMode
                 ? L(`${fmtNum(totals.stamps)} de ${fmtNum(totals.total)} carimbos`, `${fmtNum(totals.stamps)} of ${fmtNum(totals.total)} stamps`, `${fmtNum(totals.stamps)} de ${fmtNum(totals.total)} sellos`)
                 : L('Seu passaporte', 'Your passport', 'Tu pasaporte')}
@@ -806,7 +813,8 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
         <>
           <PassportTrail
             marks={passMarks}
-            maxLevel={passMaxLevel}
+            progressMarks={passProgressMarks}
+            topLevel={passTopLevel}
             pass={milesPass}
             seasonNumber={seasonNumber}
             isMember={member}

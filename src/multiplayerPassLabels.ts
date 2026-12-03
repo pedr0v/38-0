@@ -6,6 +6,7 @@ import {
   passLevelLabel,
   passMilesLabel,
   passNextMark,
+  passNextProgressMark,
   passTier,
   passTierLabel,
   type MultiplayerPassMark,
@@ -54,13 +55,21 @@ export function passSummaryLabel(level: number): string {
     .join(' · ')
 }
 
-/** "Faltam 160 milhas para o nível 20 (×1,05)". Null at the last mark. */
-export function passNextMarkLine(pass: Pick<MultiplayerPassStatus, 'miles' | 'level' | 'marks'>): string | null {
-  const mark = passNextMark(pass)
+/**
+ * "Faltam 160 milhas para o nível 20 (×1,05)". After level 30, the next mark of the Passport,
+ * which has no bonus: "Faltam 300 milhas para o nível 40". Null at the last mark.
+ */
+export function passNextMarkLine(
+  pass: Pick<MultiplayerPassStatus, 'miles' | 'level' | 'marks'> & Partial<Pick<MultiplayerPassStatus, 'progressLevel' | 'progressMarks'>>,
+): string | null {
+  const bonusMark = passNextMark(pass)
+  const progressMark = bonusMark || !pass.progressMarks ? null
+    : passNextProgressMark({ progressLevel: pass.progressLevel ?? pass.level, progressMarks: pass.progressMarks })
+  const mark = bonusMark ?? progressMark
   const left = mark ? mark.miles - pass.miles : 0
   if (!mark || left <= 0) return null
   const level = fmtNum(mark.level)
-  const bonus = passBonusLabel(mark.bonus)
+  const bonus = bonusMark ? passBonusLabel(bonusMark.bonus) : ''
   const step = bonus ? ` (${bonus})` : ''
   return L(
     `${left === 1 ? 'Falta' : 'Faltam'} ${passMilesLabel(left)} para o nível ${level}${step}`,

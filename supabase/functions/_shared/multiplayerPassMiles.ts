@@ -5,7 +5,9 @@
 // public.multiplayer_pass_rows_for_users (supabase/migrations/0225_passport_miles.sql) and its
 // port passStanding in ./mpScoring/index.ts. This module holds what both of them and the screens
 // read: PASS_RULES mirrors public.multiplayer_pass_rules(), passLevel / passLevelMiles / passBonus
-// mirror multiplayer_pass_level / multiplayer_pass_level_miles / multiplayer_pass_bonus, and
+// mirror multiplayer_pass_level / multiplayer_pass_level_miles / multiplayer_pass_bonus,
+// passProgressLevel / passProgressLevelMiles mirror multiplayer_pass_progress_level /
+// multiplayer_pass_progress_level_miles (0265, the levels after 30), and
 // PASS_REQUIRED_FAMILIES mirrors multiplayer_pass_required_families. db:verify generates the
 // golden fixtures from the SQL and tests/mp-scoring.test.ts compares the port with them, so a
 // number changed on one side only fails there.
@@ -39,6 +41,11 @@ export const PASS_RULES = {
 
 export type PassRules = { readonly [K in keyof typeof PASS_RULES]: number }
 
+/**
+ * The last level that counts for the season: the bonus, the tie-break, the snapshots, the frames
+ * and the title read the level up to here (passLevel). The Passport itself goes on to
+ * PASS_TOP_LEVEL (passProgressLevel).
+ */
 export const PASS_MAX_LEVEL = 30
 
 /** Level of a number of miles: 20 miles a level up to 10, 40 up to 20, 60 up to 30. */
@@ -55,6 +62,50 @@ export function passLevelMiles(level: number): number {
   if (clamped <= 10) return clamped * 20
   if (clamped <= 20) return 200 + (clamped - 10) * 40
   return 600 + (clamped - 20) * 60
+}
+
+/**
+ * The levels of the Passport after level 30 (migration 0265): progress only. They give no bonus,
+ * no frame, no title and break no tie; the season reads passLevel. Each entry is the last level of
+ * a leg and the miles each level of the leg costs, from where the previous leg ends (level 30 at
+ * 1,200 miles). Mirrors multiplayer_pass_progress_level / multiplayer_pass_progress_level_miles.
+ */
+export const PASS_PROGRESS_LEGS = [
+  { level: 40, cost: 120 },
+  { level: 50, cost: 200 },
+  { level: 60, cost: 300 },
+] as const
+
+/** The last level of the Passport. */
+export const PASS_TOP_LEVEL = PASS_PROGRESS_LEGS[PASS_PROGRESS_LEGS.length - 1].level
+
+/** Level of the Passport for a number of miles, 0 to PASS_TOP_LEVEL. Up to 30 it is passLevel. */
+export function passProgressLevel(miles: number): number {
+  const total = Number.isFinite(miles) ? Math.max(0, Math.floor(miles)) : 0
+  let level = PASS_MAX_LEVEL
+  let start = passLevelMiles(PASS_MAX_LEVEL)
+  if (total < start) return passLevel(total)
+  for (const leg of PASS_PROGRESS_LEGS) {
+    const end = start + (leg.level - level) * leg.cost
+    if (total < end) return level + Math.floor((total - start) / leg.cost)
+    level = leg.level
+    start = end
+  }
+  return PASS_TOP_LEVEL
+}
+
+/** Miles at which a level of the Passport starts (0 to PASS_TOP_LEVEL; anything else is clamped). */
+export function passProgressLevelMiles(level: number): number {
+  const clamped = Number.isFinite(level) ? Math.min(PASS_TOP_LEVEL, Math.max(0, Math.floor(level))) : 0
+  if (clamped <= PASS_MAX_LEVEL) return passLevelMiles(clamped)
+  let from = PASS_MAX_LEVEL
+  let miles = passLevelMiles(PASS_MAX_LEVEL)
+  for (const leg of PASS_PROGRESS_LEGS) {
+    if (clamped <= leg.level) return miles + (clamped - from) * leg.cost
+    miles += (leg.level - from) * leg.cost
+    from = leg.level
+  }
+  return miles
 }
 
 /** The marks of the trail: the level, the name of the category and the bonus of the season total. */

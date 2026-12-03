@@ -66,7 +66,7 @@ import type { MultiplayerPassportRow } from '../src/overallRanking'
 import { Passport, PASSPORT_UPSELL_SURFACE } from '../src/screens/Passport'
 import { PASS_REQUIRED_FAMILIES, PASS_RULES } from '../supabase/functions/_shared/multiplayerPassMiles'
 import { createCssResolver } from './css-computed'
-import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER } from './pass-fixtures'
+import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER, levelsPassAnswer } from './pass-fixtures'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
 // Who would create the room (src/multiplayerCreateLock.ts): a Patrono is always a member too.
@@ -1709,6 +1709,83 @@ describe('Passport of the miles (season 7 on)', () => {
       .toBe('12/12 competições: +150 milhas e o selo no seu perfil e no Ranking.')
     expect(complete.querySelector('.passport-goal-missing')).toBeNull()
     expect(screen.getByText('Título Mestre do Passaporte: nível 30 alcançado, ele é seu para sempre.')).toBeTruthy()
+  })
+
+  // Migration 0265: past level 30 the Passport goes on to 60 with the miles the player already has,
+  // with no bonus, frame or title of its own. A server before it (the test above) stops at 30.
+  it.each([
+    ['pt', 'Nível 38', '2.235 milhas', 'faltam 45 para o nível 39', 'Progresso para o nível 39', 'Nível 38 de 60', 'até o nível 60',
+      'Só progresso do Passaporte: os pontos seguem ×1,10, sem bônus nem prêmio a mais', 'faltam 165 milhas',
+      'Níveis 31 a 40: 120 milhas cada · 2.400 no total', 'nível 30 alcançado, ele é seu para sempre.'],
+    ['en', 'Level 38', '2,235 miles', '45 to level 39', 'Progress to level 39', 'Level 38 of 60', 'up to level 60',
+      'Passport progress only: your points stay ×1.10, with no extra bonus or prize', '165 miles left',
+      'Levels 31 to 40: 120 miles each · 2,400 in total', 'level 30 reached, it is yours forever.'],
+    ['es', 'Nivel 38', '2,235 millas', 'faltan 45 para el nivel 39', 'Progreso hacia el nivel 39', 'Nivel 38 de 60', 'hasta el nivel 60',
+      'Solo progreso del Pasaporte: los puntos siguen ×1,10, sin bono ni premio extra', 'faltan 165 millas',
+      'Niveles 31 a 40: 120 millas cada uno · 2,400 en total', 'nivel 30 alcanzado, es tuyo para siempre.'],
+  ] as const)('goes on past level 30 with the miles the player has, in %s', async (lang, heading, miles, left, bar, note, lead, prize, legLeft, cost, title) => {
+    setLang(lang)
+    mockRpc(playedOnce([...PASS_REQUIRED_FAMILIES]), season7Series(), levelsPassAnswer(2235, { required_played: 12, all_competitions: true }))
+    const { container } = renderPassport(authValue())
+
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe(heading)
+    const card = container.querySelector('.passport-status-card') as HTMLElement
+    expect(within(card).getByText(miles)).toBeTruthy()
+    expect(within(card).getByText(left)).toBeTruthy()
+    expect(within(card).queryByText(/máximo|top level/)).toBeNull()
+    // 2,235 miles: level 38 starts at 2,160 and 39 at 2,280.
+    expect(within(card).getByRole('progressbar', { name: bar }).getAttribute('aria-valuenow')).toBe('63')
+    // The bonus stays the one of level 30.
+    expect(card.querySelector('.passport-miles-bonus')?.textContent).toMatch(/×1[,.]10/)
+
+    const trail = container.querySelector('.passport-trail') as HTMLElement
+    expect(trail.querySelector('.passport-section-note')?.textContent).toBe(note)
+    const legs = [...trail.querySelectorAll('.passport-leg')]
+    expect(legs).toHaveLength(6)
+    expect(legs.map((leg) => leg.classList.contains('is-reached'))).toEqual([true, true, true, false, false, false])
+    // The legs after 30 have no frame and no prize: progress only.
+    const after = legs.slice(3)
+    expect(after.every((leg) => leg.classList.contains('is-progress') && !leg.querySelector('.passport-leg-frame'))).toBe(true)
+    expect(legs.slice(0, 3).every((leg) => leg.querySelector('.passport-leg-frame'))).toBe(true)
+    expect(after.map((leg) => leg.querySelector('.passport-leg-prize')?.textContent)).toEqual([prize, prize, prize])
+    expect(after[0].querySelector('.passport-leg-state')?.textContent).toBe(legLeft)
+    expect(after[0].querySelector('.passport-leg-cost')?.textContent).toBe(cost)
+    expect(container.querySelectorAll('.passport-step')).toHaveLength(60)
+    expect(container.querySelectorAll('.passport-step.is-reached')).toHaveLength(38)
+    expect([...container.querySelectorAll('.passport-step.is-next')].map((step) => step.textContent)).toEqual(['39'])
+    expect(container.querySelector('.passport-lead')?.textContent).toContain(lead)
+    // The title is the one of level 30, already reached.
+    expect(container.querySelector('.passport-prize')?.textContent).toContain(title)
+  })
+
+  it('says top level only at level 60, with the miles above it', async () => {
+    mockRpc(playedOnce([...PASS_REQUIRED_FAMILIES]), season7Series(), levelsPassAnswer(9000))
+    const { container } = renderPassport(authValue())
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Nível 60')
+    const card = container.querySelector('.passport-status-card') as HTMLElement
+    expect(within(card).getByText('9.000 milhas')).toBeTruthy()
+    expect(within(card).getByText('nível máximo')).toBeTruthy()
+    expect(within(card).getByRole('progressbar', { name: 'Último nível do Passaporte' }).getAttribute('aria-valuenow')).toBe('100')
+    expect(container.querySelectorAll('.passport-step.is-reached')).toHaveLength(60)
+    expect(container.querySelectorAll('.passport-step.is-next')).toHaveLength(0)
+    expect([...container.querySelectorAll('.passport-leg')].every((leg) => leg.classList.contains('is-reached'))).toBe(true)
+  })
+
+  it('reads level 30 and its next level the same way at 1,200 miles', async () => {
+    // Exactly at 1,200 the season is at its last level and the Passport goes on to 31.
+    mockRpc(playedOnce([...PASS_REQUIRED_FAMILIES]), season7Series(), levelsPassAnswer(1200))
+    const { container } = renderPassport(authValue())
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Nível 30')
+    const card = container.querySelector('.passport-status-card') as HTMLElement
+    expect(within(card).getByText('faltam 120 para o nível 31')).toBeTruthy()
+    expect(within(card).getByText('Seus pontos da temporada estão valendo ×1,10.')).toBeTruthy()
+    cleanup()
+    mockRpc(playedOnce([...PASS_REQUIRED_FAMILIES]), season7Series(), levelsPassAnswer(1199))
+    const before = renderPassport(authValue())
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('Nível 29')
+    const beforeCard = before.container.querySelector('.passport-status-card') as HTMLElement
+    expect(within(beforeCard).getByText('faltam 1 para o nível 30')).toBeTruthy()
+    expect(within(beforeCard).getByText('Seus pontos da temporada estão valendo ×1,05.')).toBeTruthy()
   })
 
   describe('the Libertadores in the seal: a competition a member creates the room of', () => {

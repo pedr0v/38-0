@@ -4,10 +4,12 @@ import { listText } from './listText'
 import {
   PASS_MARKS,
   PASS_MAX_LEVEL,
+  PASS_PROGRESS_LEGS,
   PASS_REQUIRED_FAMILIES,
   PASS_RULES,
   passBonus,
   passLevelMiles,
+  passProgressLevelMiles,
   passTier,
   type PassRules,
   type PassTier,
@@ -19,6 +21,11 @@ import { multiplayerSeasonStartMs } from '../supabase/functions/_shared/multipla
 // 10, x1.05 at 20, x1.10 at 30). The server owns the rule and the count
 // (public.multiplayer_pass_status, migration 0225). This module reads that answer and writes the
 // labels. The Passport screen, the Ranking and the profile share it.
+//
+// From migration 0265 the Passport goes on past level 30 (to 60), with the same miles: those levels
+// are progress only (no bonus, frame, title or tie-break). `level` stays the level of the season,
+// up to 30; `progressLevel` is the level the Passport shows. A server before 0265 sends no
+// `progress_*` keys: then the Passport stops at 30, as it did.
 //
 // A server without the migration has no such function, and a season before the miles answers
 // `active: false`: in both cases the screens keep the Passport of the stamps.
@@ -35,6 +42,12 @@ export interface MultiplayerPassMark {
   /** The factor as the text the server multiplies by: "1.02". */
   bonus: string
   tier: PassTier | null
+}
+
+/** A mark of the Passport after level 30: the level and the miles it starts at. No bonus. */
+export interface MultiplayerPassProgressMark {
+  level: number
+  miles: number
 }
 
 /** Where the miles of the season came from. */
@@ -57,16 +70,28 @@ export interface MultiplayerPassStatus {
   seasonNumber: number | null
   seasonEndsAt: string | null
   rules: PassRules
+  /** The last level of the season (30): the bonus, the frames and the title stop here. */
   maxLevel: number
   marks: MultiplayerPassMark[]
+  /** The last level of the Passport: 60 from migration 0265, `maxLevel` with a server before it. */
+  topLevel: number
+  /** The marks of the Passport after `maxLevel` (40, 50, 60): progress only, no bonus. */
+  progressMarks: MultiplayerPassProgressMark[]
   /** The competitions "Passaporte completo" asks for. */
   requiredCompetitions: string[]
   miles: number
+  /** The level of the season, 0 to `maxLevel`: the one the bonus, the Ranking and the frames read. */
   level: number
   /** Miles at which the current level starts. */
   levelMiles: number
   /** Miles at which the next level starts; null at the last level. */
   nextLevelMiles: number | null
+  /** The level the Passport shows, 0 to `topLevel`. Up to `maxLevel` it is `level`. */
+  progressLevel: number
+  /** Miles at which `progressLevel` starts. */
+  progressLevelMiles: number
+  /** Miles at which the next level of the Passport starts; null at `topLevel`. */
+  progressNextLevelMiles: number | null
   /** The bonus of the season total at the current level: "1", "1.02", "1.05" or "1.10". */
   bonus: string
   /** The week of the season, from 1. */
@@ -143,9 +168,27 @@ function shapeMarks(value: unknown): MultiplayerPassMark[] {
   return marks.length > 0 ? marks : defaultPassMarks()
 }
 
+/** The marks after level 30 this bundle was built with: the ones a server of 0265 sends. */
+export function defaultPassProgressMarks(): MultiplayerPassProgressMark[] {
+  return PASS_PROGRESS_LEGS.map((leg) => ({ level: leg.level, miles: passProgressLevelMiles(leg.level) }))
+}
+
+/** The marks after `maxLevel` the server sent, up to `topLevel`, in order. */
+function shapeProgressMarks(value: unknown, maxLevel: number, topLevel: number): MultiplayerPassProgressMark[] {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((entry): MultiplayerPassProgressMark[] => {
+    const row = record(entry)
+    const level = row ? count(row.level) : 0
+    if (!row || level <= maxLevel || level > topLevel) return []
+    return [{ level, miles: count(row.miles, passProgressLevelMiles(level)) }]
+  }).sort((first, second) => first.level - second.level)
+}
+
 /**
  * The answer of multiplayer_pass_status() in the shape the screens read. Null when it is not an
  * object. Every field the server leaves out (an inactive season sends only the rule) reads as zero.
+ * A server before migration 0265 sends no `progress_*` keys: the Passport then stops at `maxLevel`
+ * (`topLevel` = `maxLevel`, `progressLevel` = `level`), exactly as before.
  */
 export function shapeMultiplayerPass(data: unknown): MultiplayerPassStatus | null {
   const row = record(Array.isArray(data) ? data[0] : data)
@@ -157,7 +200,14 @@ export function shapeMultiplayerPass(data: unknown): MultiplayerPassStatus | nul
     ? row.required_competitions.filter((family): family is string => typeof family === 'string')
     : [...PASS_REQUIRED_FAMILIES]
   const maxLevel = rules && 'max_level' in rules ? count(rules.max_level, PASS_MAX_LEVEL) : PASS_MAX_LEVEL
+  const topLevel = rules && 'progress_max_level' in rules ? Math.max(maxLevel, count(rules.progress_max_level, maxLevel)) : maxLevel
   const weeks = Math.max(1, count(row.weeks, 3))
+  const seasonLevel = Math.min(level, maxLevel)
+  const levelMiles = count(row.level_miles, passLevelMiles(level))
+  const nextLevelMiles = level >= maxLevel ? null
+    : row.next_level_miles == null ? passLevelMiles(level + 1) : count(row.next_level_miles, passLevelMiles(level + 1))
+  const extended = 'progress_level' in row && topLevel > maxLevel
+  const progressLevel = extended ? Math.min(Math.max(count(row.progress_level), seasonLevel), topLevel) : seasonLevel
   return {
     active: row.active === true,
     startsAt: text(row.starts_at),
@@ -167,12 +217,19 @@ export function shapeMultiplayerPass(data: unknown): MultiplayerPassStatus | nul
     rules: shapeRules(rules),
     maxLevel,
     marks: shapeMarks(rules?.marks),
+    topLevel,
+    progressMarks: topLevel > maxLevel ? shapeProgressMarks(rules?.progress_marks, maxLevel, topLevel) : [],
     requiredCompetitions: required,
     miles: count(row.miles),
-    level: Math.min(level, maxLevel),
-    levelMiles: count(row.level_miles, passLevelMiles(level)),
-    nextLevelMiles: level >= maxLevel ? null
-      : row.next_level_miles == null ? passLevelMiles(level + 1) : count(row.next_level_miles, passLevelMiles(level + 1)),
+    level: seasonLevel,
+    levelMiles,
+    nextLevelMiles,
+    progressLevel,
+    progressLevelMiles: extended ? count(row.progress_level_miles, passProgressLevelMiles(progressLevel)) : levelMiles,
+    progressNextLevelMiles: !extended ? nextLevelMiles
+      : progressLevel >= topLevel ? null
+        : row.progress_next_level_miles == null ? passProgressLevelMiles(progressLevel + 1)
+          : count(row.progress_next_level_miles, passProgressLevelMiles(progressLevel + 1)),
     bonus: 'bonus' in row ? bonusText(row.bonus) : passBonus(level),
     week: Math.min(Math.max(1, count(row.week, 1)), weeks),
     weeks,
@@ -250,14 +307,21 @@ export function passNextMark(pass: Pick<MultiplayerPassStatus, 'level' | 'marks'
   return pass.marks.find((mark) => pass.level < mark.level) ?? null
 }
 
+/** The next mark of the Passport after level 30 (40, 50, 60), or null at the last one. */
+export function passNextProgressMark(
+  pass: Pick<MultiplayerPassStatus, 'progressLevel' | 'progressMarks'>,
+): MultiplayerPassProgressMark | null {
+  return pass.progressMarks.find((mark) => pass.progressLevel < mark.level) ?? null
+}
+
 /** The mark that sits on a level of the trail, if any. */
 export function passMarkAt(pass: Pick<MultiplayerPassStatus, 'marks'>, level: number): MultiplayerPassMark | null {
   return pass.marks.find((mark) => mark.level === level) ?? null
 }
 
 /** A leg of the trail: the levels that lead to one mark, and how many of them the level covers. */
-export interface PassTrailLeg {
-  mark: MultiplayerPassMark
+export interface PassTrailLeg<Mark extends { level: number } = MultiplayerPassMark> {
+  mark: Mark
   /** The first level of the leg: the one after the mark before it. */
   from: number
   /** How many levels the leg has; at least 1. */
@@ -268,10 +332,13 @@ export interface PassTrailLeg {
   reached: boolean
 }
 
-/** The trail as its legs, one for each mark, for a level (0 = no level yet). */
-export function passTrailLegs(marks: readonly MultiplayerPassMark[], level: number): PassTrailLeg[] {
+/**
+ * The trail as its legs, one for each mark, for a level (0 = no level yet). The first leg starts
+ * after `startLevel`: 0 for the marks of the bonus, 30 for the marks of the Passport after it.
+ */
+export function passTrailLegs<Mark extends { level: number }>(marks: readonly Mark[], level: number, startLevel = 0): PassTrailLeg<Mark>[] {
   return marks.map((mark, index) => {
-    const from = (marks[index - 1]?.level ?? 0) + 1
+    const from = (marks[index - 1]?.level ?? startLevel) + 1
     const steps = Math.max(1, mark.level - from + 1)
     return { mark, from, steps, done: Math.min(steps, Math.max(0, level - from + 1)), reached: level >= mark.level }
   })
@@ -296,6 +363,13 @@ export function passLevelProgress(
   const span = Math.max(1, pass.nextLevelMiles - pass.levelMiles)
   const into = Math.min(span, Math.max(0, pass.miles - pass.levelMiles))
   return { into, span, left: span - into, share: Math.round((into / span) * 100) }
+}
+
+/** How far the player is inside the level the Passport shows (past 30 too); last at `topLevel`. */
+export function passProgressInLevel(
+  pass: Pick<MultiplayerPassStatus, 'miles' | 'progressLevelMiles' | 'progressNextLevelMiles'>,
+): PassLevelProgress {
+  return passLevelProgress({ miles: pass.miles, levelMiles: pass.progressLevelMiles, nextLevelMiles: pass.progressNextLevelMiles })
 }
 
 /** The medal key of the Passport frame a level gives at the end of the season, or null under level 10. */

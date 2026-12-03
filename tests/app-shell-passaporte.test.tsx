@@ -39,7 +39,7 @@ import {
 import { OVERALL_RANKING_LIMIT, type MultiplayerPassportRow } from '../src/overallRanking'
 import { Passport, PASSPORT_UPSELL_SURFACE } from '../src/screens/Passport'
 import { passportSeasonClosesLabel } from '../src/screens/passportPageText'
-import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER } from './pass-fixtures'
+import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER, levelsPassAnswer } from './pass-fixtures'
 import { openSeason7, SEASON_7_DAY, SEASON_8_DAY } from './season7'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
@@ -503,6 +503,42 @@ describe('the Passaporte tab in a season of the miles', () => {
     await waitFor(() => expect(level()).toBe('Nível 30'))
     expect(card().querySelector('.pass-card-next')?.textContent).toBe('Próximo marco nível máximo e Passaporte completo')
     expect(within(card()).getByText('★ Passaporte completo')).toBeTruthy()
+  })
+
+  it('goes on past level 30 with a server of the levels after it (0265)', async () => {
+    const level = () => document.querySelector('.pass-card-rank strong')?.textContent
+    milesServer({ pass: levelsPassAnswer(2235) })
+    mount()
+    await waitFor(() => expect(level()).toBe('Nível 38'))
+    // The tier and the bonus stay the ones of level 30.
+    expect(card().querySelector('.pass-card-rank span')?.textContent).toBe('Embaixador ×1,10')
+    expect(within(card()).getByText('faltam 45 para o nível 39')).toBeTruthy()
+    expect(within(card()).queryByText('nível máximo')).toBeNull()
+    expect(card().querySelector('.pass-card-next')?.textContent).toBe('Próximo marco Faltam 165 milhas para o nível 40')
+    // Past 30 the short trail of the card shows the legs after 30.
+    expect([...card().querySelectorAll('.pass-card-leg')].map((leg) => [leg.querySelector('.pass-card-leg-name')?.textContent, leg.querySelector('.pass-card-leg-level')?.textContent]))
+      .toEqual([['Nível 40', '2.400 milhas'], ['Nível 50', '4.400 milhas'], ['Nível 60', '7.400 milhas']])
+    fireEvent.click(within(card()).getByRole('button', { name: 'Trilha e metas' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Trilha, metas e regras' })
+    expect(dialog.querySelectorAll('.passport-trail .passport-leg')).toHaveLength(6)
+    // Three frames, those of 10, 20 and 30: the levels after 30 give none.
+    expect(dialog.querySelectorAll('.passport-trail .passport-leg-frame')).toHaveLength(3)
+    expect(dialog.querySelector('.passport-trail .passport-section-note')?.textContent).toBe('Nível 38 de 60')
+    cleanup()
+
+    // Under 30 the card keeps the three marks of the bonus.
+    milesServer({ pass: levelsPassAnswer(440) })
+    mount()
+    await waitFor(() => expect(level()).toBe('Nível 16'))
+    expect([...card().querySelectorAll('.pass-card-leg-name')].map((name) => name.textContent)).toEqual(['✓ Viajante', 'Explorador', 'Embaixador'])
+    cleanup()
+
+    // At level 60 with the seal: the top.
+    milesServer({ pass: levelsPassAnswer(7400, { required_played: 12, all_competitions: true }) })
+    mount()
+    await waitFor(() => expect(level()).toBe('Nível 60'))
+    expect(within(card()).getByText('nível máximo')).toBeTruthy()
+    expect(card().querySelector('.pass-card-next')?.textContent).toBe('Próximo marco nível máximo e Passaporte completo')
   })
 
   it('shows the série alone when the miles do not come, and never the stamps first', async () => {

@@ -52,12 +52,17 @@ import {
 } from '../supabase/functions/_shared/mpScoring/index.ts'
 import {
   PASS_MARKS,
+  PASS_MAX_LEVEL,
+  PASS_PROGRESS_LEGS,
   PASS_REQUIRED_FAMILIES,
   PASS_RULES,
+  PASS_TOP_LEVEL,
   passBonus,
   passLevel,
   passLevelMiles,
   passPageStamps,
+  passProgressLevel,
+  passProgressLevelMiles,
 } from '../supabase/functions/_shared/multiplayerPassMiles.ts'
 
 // Golden fixtures come from the production SQL functions on PostgreSQL 17:
@@ -380,6 +385,19 @@ describe('mp-scoring golden fixtures (SQL on PostgreSQL 17)', () => {
     }
     expect(Array.from({ length: 33 }, (_, index) => passLevelMiles(index - 1))).toEqual(golden.pass.levelMiles)
     expect(PASS_MARKS.map((mark) => [mark.level, passLevelMiles(mark.level), mark.bonus])).toEqual([[10, 200, '1.02'], [20, 600, '1.05'], [30, 1200, '1.10']])
+  })
+
+  it('matches the levels of the Passport above 30 (0265) and keeps the level of the season at 30', () => {
+    const levels = golden.pass.progressLevels as Array<[number, number]>
+    expect(levels).toHaveLength(901)
+    for (const [miles, level] of levels) {
+      expect(passProgressLevel(miles), String(miles)).toBe(level)
+      // The level the season reads (bonus, tie-break, frames) stops at 30 whatever the miles.
+      expect(passLevel(miles), String(miles)).toBe(Math.min(level, PASS_MAX_LEVEL))
+    }
+    expect(Array.from({ length: 63 }, (_, index) => passProgressLevelMiles(index - 1))).toEqual(golden.pass.progressLevelMiles)
+    expect([PASS_MAX_LEVEL, PASS_TOP_LEVEL]).toEqual([30, 60])
+    expect(PASS_PROGRESS_LEGS.map((leg) => [leg.level, leg.cost, passProgressLevelMiles(leg.level)])).toEqual([[40, 120, 2400], [50, 200, 4400], [60, 300, 7400]])
   })
 
   it('counts the stamps of a page like multiplayer_family_portfolio, without the scores', () => {

@@ -500,6 +500,10 @@
 .pass-info-sheet .passport-trail,
 .pass-info-sheet .passport-goals { margin-bottom: 0; }
 
+/* The sheet is 560px wide on a desktop too: three legs side by side clip their titles and squeeze
+   the ten steps, so the legs stack there as they do on a phone. */
+.pass-info-sheet .passport-trail-legs { grid-template-columns: minmax(0, 1fr); }
+
 /* The sheet is on the card colour, a step lighter than the page by day and by night: the gold and
    the red of the site blocks read 4.5:1 on it only one shade further out. */
 .pass-info-sheet { --passport-gold: #7f5a00; }

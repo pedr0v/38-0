@@ -1,5 +1,6 @@
-// Answers of public.multiplayer_pass_status() (migration 0225) as the server sends them, for the
-// tests of the screens that read the Passport miles.
+// Answers of public.multiplayer_pass_status() (migrations 0225 and 0265) as the server sends them,
+// for the tests of the screens that read the Passport miles. ACTIVE_PASS_ANSWER is an answer of
+// 0225 (a server before the levels after 30); levelsPassAnswer is an answer of 0265.
 
 const RULES = {
   room_miles: 10,
@@ -60,4 +61,46 @@ export const ACTIVE_PASS_ANSWER = {
   required_played: 5,
   all_competitions: false,
   sources: { rooms: 90, days: 30, competitions: 240, styles: 30, complete: 0, weeks: 50, small_rooms: 0 },
+}
+
+/** The rule as the server sends it from migration 0265: the levels of the Passport after 30. */
+export const LEVELS_RULES = {
+  ...RULES,
+  progress_max_level: 60,
+  progress_marks: [
+    { level: 40, miles: 2400 },
+    { level: 50, miles: 4400 },
+    { level: 60, miles: 7400 },
+  ],
+}
+
+const passLevelOf = (miles: number) => (miles < 200 ? Math.floor(miles / 20) : miles < 600 ? 10 + Math.floor((miles - 200) / 40) : Math.min(30, 20 + Math.floor((miles - 600) / 60)))
+const passLevelStart = (level: number) => (level <= 10 ? level * 20 : level <= 20 ? 200 + (level - 10) * 40 : 600 + (level - 20) * 60)
+const progressLevelOf = (miles: number) => (miles < 1200 ? passLevelOf(miles) : miles < 2400 ? 30 + Math.floor((miles - 1200) / 120)
+  : miles < 4400 ? 40 + Math.floor((miles - 2400) / 200) : Math.min(60, 50 + Math.floor((miles - 4400) / 300)))
+const progressLevelStart = (level: number) => (level <= 30 ? passLevelStart(level) : level <= 40 ? 1200 + (level - 30) * 120
+  : level <= 50 ? 2400 + (level - 40) * 200 : 4400 + (level - 50) * 300)
+
+/**
+ * The answer of the status of migration 0265 for a number of miles, written out by hand from the
+ * rule of the migration (the SQL itself is pinned by supabase/tests/passport-levels-after.sql):
+ * every key of ACTIVE_PASS_ANSWER, the level of the season up to 30 and the level of the Passport
+ * up to 60.
+ */
+export function levelsPassAnswer(miles: number, extra: Record<string, unknown> = {}) {
+  const level = passLevelOf(miles)
+  const progress = progressLevelOf(miles)
+  return {
+    ...ACTIVE_PASS_ANSWER,
+    rules: LEVELS_RULES,
+    miles,
+    level,
+    level_miles: passLevelStart(level),
+    next_level_miles: level < 30 ? passLevelStart(level + 1) : null,
+    bonus: level >= 30 ? 1.1 : level >= 20 ? 1.05 : level >= 10 ? 1.02 : 1,
+    progress_level: progress,
+    progress_level_miles: progressLevelStart(progress),
+    progress_next_level_miles: progress < 60 ? progressLevelStart(progress + 1) : null,
+    ...extra,
+  }
 }

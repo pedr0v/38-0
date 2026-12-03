@@ -4,12 +4,13 @@ import {
   passBonusLabel,
   passFrameKey,
   passLevelLabel,
-  passLevelProgress,
   passMilesLabel,
+  passProgressInLevel,
   passRuleLines,
   passTierLabel,
   passTrailLegs,
   type MultiplayerPassMark,
+  type MultiplayerPassProgressMark,
   type MultiplayerPassStatus,
   type PassRules,
 } from '../multiplayerPass'
@@ -18,14 +19,17 @@ import { clubTitle } from './ClubIdentity'
 import { PlayerFrame } from './PlayerFrame'
 
 // The Passport of a season that counts miles (multiplayer season 7 on): the level and its bar, the
-// trail of 30 levels in three legs, the week goal, the "Passaporte completo" seal and the rule. The
-// Passport screen draws them above the pages of the competitions. Every number comes from
-// multiplayer_pass_status(); a visitor without an account reads the rule alone.
+// trail (the 30 levels of the bonus in three legs, then the levels after 30, progress only), the
+// week goal, the "Passaporte completo" seal and the rule. The Passport screen draws them above the
+// pages of the competitions. Every number comes from multiplayer_pass_status(); a visitor without
+// an account reads the rule alone.
 
 /** The bar of the current level and the two lines under it, inside the season card. */
 export function PassportMilesStatus({ pass }: { pass: MultiplayerPassStatus }) {
-  const progress = passLevelProgress(pass)
-  const last = pass.nextLevelMiles === null
+  // The level the Passport shows: past 30 from migration 0265, up to `topLevel`.
+  const level = pass.progressLevel
+  const progress = passProgressInLevel(pass)
+  const last = pass.progressNextLevelMiles === null
   const bonus = passBonusLabel(pass.bonus)
   return (
     <>
@@ -34,7 +38,7 @@ export function PassportMilesStatus({ pass }: { pass: MultiplayerPassStatus }) {
         role="progressbar"
         aria-label={last
           ? L('Último nível do Passaporte', 'Last Passport level', 'Último nivel del Pasaporte')
-          : L(`Progresso para o nível ${fmtNum(pass.level + 1)}`, `Progress to level ${fmtNum(pass.level + 1)}`, `Progreso hacia el nivel ${fmtNum(pass.level + 1)}`)}
+          : L(`Progresso para o nível ${fmtNum(level + 1)}`, `Progress to level ${fmtNum(level + 1)}`, `Progreso hacia el nivel ${fmtNum(level + 1)}`)}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress.share}
@@ -47,9 +51,9 @@ export function PassportMilesStatus({ pass }: { pass: MultiplayerPassStatus }) {
           {last
             ? L('nível máximo', 'top level', 'nivel máximo')
             : L(
-              `faltam ${fmtNum(progress.left)} para o nível ${fmtNum(pass.level + 1)}`,
-              `${fmtNum(progress.left)} to level ${fmtNum(pass.level + 1)}`,
-              `faltan ${fmtNum(progress.left)} para el nivel ${fmtNum(pass.level + 1)}`,
+              `faltam ${fmtNum(progress.left)} para o nível ${fmtNum(level + 1)}`,
+              `${fmtNum(progress.left)} to level ${fmtNum(level + 1)}`,
+              `faltan ${fmtNum(progress.left)} para el nivel ${fmtNum(level + 1)}`,
             )}
         </span>
       </div>
@@ -85,24 +89,61 @@ function markPrize(mark: MultiplayerPassMark, last: boolean): string {
 }
 
 /**
- * The trail: one leg for each mark, ten levels a leg. `pass` null draws the trail of a visitor, with
- * no level reached.
+ * The trail: one leg for each mark, ten levels a leg. The marks of the bonus (10, 20, 30) come
+ * first, then the marks of the Passport after level 30 (40, 50, 60), which give no bonus and no
+ * prize. `pass` null draws the trail of a visitor, with no level reached.
  */
 export function PassportTrail({
   marks,
-  maxLevel,
+  progressMarks = [],
+  topLevel,
   pass,
   seasonNumber,
   isMember,
 }: {
   marks: readonly MultiplayerPassMark[]
-  maxLevel: number
+  /** The marks after level 30; empty with a server before them. */
+  progressMarks?: readonly MultiplayerPassProgressMark[]
+  /** The last level of the Passport. */
+  topLevel: number
   pass: MultiplayerPassStatus | null
   seasonNumber: number | null
   isMember: boolean
 }) {
-  const level = pass?.level ?? 0
+  // The level the Passport shows, past 30 too.
+  const level = pass?.progressLevel ?? 0
   const miles = pass?.miles ?? 0
+  const lastMark = marks[marks.length - 1]
+  const legState = (reached: boolean, left: number, markMiles: number) => reached
+    ? `✓ ${L('conquistado', 'reached', 'alcanzado')}`
+    : pass
+      ? L(`faltam ${fmtNum(left)} milhas`, `${fmtNum(left)} miles left`, `faltan ${fmtNum(left)} millas`)
+      : passMilesLabel(markMiles)
+  const legSteps = (from: number, steps: number, markLevel: number) => (
+    // Thirty boxes say nothing one by one: the section title carries the level.
+    <ol className="passport-leg-steps" aria-hidden="true">
+      {Array.from({ length: steps }, (_, step) => {
+        const stepLevel = from + step
+        const classes = [
+          'passport-step',
+          stepLevel <= level ? 'is-reached' : '',
+          stepLevel === level + 1 && pass ? 'is-next' : '',
+          stepLevel === markLevel ? 'is-mark' : '',
+        ].filter(Boolean).join(' ')
+        return <li key={stepLevel} className={classes}>{stepLevel === markLevel ? '★' : stepLevel}</li>
+      })}
+    </ol>
+  )
+  const legCost = (from: number, markLevel: number, cost: number, markMiles: number) => (
+    <p className="passport-leg-cost">
+      {L(
+        `Níveis ${fmtNum(from)} a ${fmtNum(markLevel)}: ${fmtNum(cost)} milhas cada · ${fmtNum(markMiles)} no total`,
+        `Levels ${fmtNum(from)} to ${fmtNum(markLevel)}: ${fmtNum(cost)} miles each · ${fmtNum(markMiles)} in total`,
+        `Niveles ${fmtNum(from)} a ${fmtNum(markLevel)}: ${fmtNum(cost)} millas cada uno · ${fmtNum(markMiles)} en total`,
+      )}
+    </p>
+  )
+  const keptBonus = lastMark ? passBonusLabel(lastMark.bonus) : ''
   return (
     <section className="passport-trail" aria-labelledby="passport-trail-title">
       <header className="passport-section-head">
@@ -111,8 +152,8 @@ export function PassportTrail({
         </h2>
         <p className="passport-section-note">
           {pass
-            ? L(`${passLevelLabel(level)} de ${fmtNum(maxLevel)}`, `${passLevelLabel(level)} of ${fmtNum(maxLevel)}`, `${passLevelLabel(level)} de ${fmtNum(maxLevel)}`)
-            : L(`${fmtNum(maxLevel)} níveis`, `${fmtNum(maxLevel)} levels`, `${fmtNum(maxLevel)} niveles`)}
+            ? L(`${passLevelLabel(level)} de ${fmtNum(topLevel)}`, `${passLevelLabel(level)} of ${fmtNum(topLevel)}`, `${passLevelLabel(level)} de ${fmtNum(topLevel)}`)
+            : L(`${fmtNum(topLevel)} níveis`, `${fmtNum(topLevel)} levels`, `${fmtNum(topLevel)} niveles`)}
         </p>
       </header>
       <div className="passport-trail-legs">
@@ -135,34 +176,41 @@ export function PassportTrail({
                   </h3>
                   <p className="passport-leg-prize">{markPrize(mark, last)}</p>
                 </div>
-                <span className="passport-leg-state">
-                  {reached
-                    ? `✓ ${L('conquistado', 'reached', 'alcanzado')}`
-                    : pass
-                      ? L(`faltam ${fmtNum(left)} milhas`, `${fmtNum(left)} miles left`, `faltan ${fmtNum(left)} millas`)
-                      : passMilesLabel(mark.miles)}
-                </span>
+                <span className="passport-leg-state">{legState(reached, left, mark.miles)}</span>
               </header>
-              {/* Thirty boxes say nothing one by one: the section title carries the level. */}
-              <ol className="passport-leg-steps" aria-hidden="true">
-                {Array.from({ length: steps }, (_, step) => {
-                  const stepLevel = from + step
-                  const classes = [
-                    'passport-step',
-                    stepLevel <= level ? 'is-reached' : '',
-                    stepLevel === level + 1 && pass ? 'is-next' : '',
-                    stepLevel === mark.level ? 'is-mark' : '',
-                  ].filter(Boolean).join(' ')
-                  return <li key={stepLevel} className={classes}>{stepLevel === mark.level ? '★' : stepLevel}</li>
-                })}
-              </ol>
-              <p className="passport-leg-cost">
-                {L(
-                  `Níveis ${fmtNum(from)} a ${fmtNum(mark.level)}: ${fmtNum(cost)} milhas cada · ${fmtNum(mark.miles)} no total`,
-                  `Levels ${fmtNum(from)} to ${fmtNum(mark.level)}: ${fmtNum(cost)} miles each · ${fmtNum(mark.miles)} in total`,
-                  `Niveles ${fmtNum(from)} a ${fmtNum(mark.level)}: ${fmtNum(cost)} millas cada uno · ${fmtNum(mark.miles)} en total`,
-                )}
-              </p>
+              {legSteps(from, steps, mark.level)}
+              {legCost(from, mark.level, cost, mark.miles)}
+            </article>
+          )
+        })}
+        {lastMark && passTrailLegs(progressMarks, level, lastMark.level).map(({ mark, from, steps, reached }, index) => {
+          const fromMiles = progressMarks[index - 1]?.miles ?? lastMark.miles
+          const cost = Math.round((mark.miles - fromMiles) / steps)
+          const left = Math.max(0, mark.miles - miles)
+          return (
+            <article key={mark.level} className={`passport-leg is-progress ${reached ? 'is-reached' : ''}`.trim()}>
+              <header className="passport-leg-head">
+                <div className="passport-leg-copy">
+                  <h3 className="passport-leg-title">{passLevelLabel(mark.level)}</h3>
+                  {/* Progress only: the bonus, the frames and the title end at level 30. */}
+                  <p className="passport-leg-prize">
+                    {keptBonus
+                      ? L(
+                        `Só progresso do Passaporte: os pontos seguem ${keptBonus}, sem bônus nem prêmio a mais`,
+                        `Passport progress only: your points stay ${keptBonus}, with no extra bonus or prize`,
+                        `Solo progreso del Pasaporte: los puntos siguen ${keptBonus}, sin bono ni premio extra`,
+                      )
+                      : L(
+                        'Só progresso do Passaporte, sem bônus nem prêmio a mais',
+                        'Passport progress only, with no extra bonus or prize',
+                        'Solo progreso del Pasaporte, sin bono ni premio extra',
+                      )}
+                  </p>
+                </div>
+                <span className="passport-leg-state">{legState(reached, left, mark.miles)}</span>
+              </header>
+              {legSteps(from, steps, mark.level)}
+              {legCost(from, mark.level, cost, mark.miles)}
             </article>
           )
         })}

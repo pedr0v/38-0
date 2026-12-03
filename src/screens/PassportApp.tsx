@@ -17,9 +17,11 @@ import {
 } from '../multiplayerPassport'
 import {
   passLevelLabel,
+  passMilesLabel,
   passTierLabel,
   passTrailLegs,
   type MultiplayerPassMark,
+  type MultiplayerPassProgressMark,
   type MultiplayerPassStatus,
   type PassRules,
 } from '../multiplayerPass'
@@ -65,7 +67,10 @@ interface Props {
   /** The miles of the player, when the server sent them. */
   milesPass: MultiplayerPassStatus | null
   passMarks: readonly MultiplayerPassMark[]
-  passMaxLevel: number
+  /** The marks of the Passport after level 30 (progress only). */
+  passProgressMarks: readonly MultiplayerPassProgressMark[]
+  /** The last level of the Passport. */
+  passTopLevel: number
   passRules: PassRules
   passRequired: readonly string[]
   /** The competitions the seal still asks for, by name. */
@@ -97,17 +102,35 @@ interface Props {
   desk?: boolean
 }
 
-/** The three marks of the trail as three short bars: how much of each leg the level covers. */
-function CardTrail({ marks, level }: { marks: readonly MultiplayerPassMark[]; level: number }) {
+/**
+ * The marks of the trail as short bars: how much of each leg the level covers. Up to level 30 the
+ * three marks of the bonus; from there on, the marks of the Passport after 30.
+ */
+function CardTrail({
+  marks,
+  progressMarks,
+  level,
+}: {
+  marks: readonly MultiplayerPassMark[]
+  progressMarks: readonly MultiplayerPassProgressMark[]
+  level: number
+}) {
+  const lastMark = marks[marks.length - 1]
+  const beyond = lastMark !== undefined && progressMarks.length > 0 && level >= lastMark.level
+  const legs = beyond
+    ? passTrailLegs(progressMarks, level, lastMark.level)
+      .map((leg) => ({ ...leg, name: passLevelLabel(leg.mark.level), detail: passMilesLabel(leg.mark.miles) }))
+    : passTrailLegs(marks, level)
+      .map((leg) => ({ ...leg, name: leg.mark.tier ? passTierLabel(leg.mark.tier) : passLevelLabel(leg.mark.level), detail: passLevelLabel(leg.mark.level) }))
   return (
     <ol className="pass-card-trail" aria-label={L('Trilha da temporada', 'Season trail', 'Ruta de la temporada')}>
-      {passTrailLegs(marks, level).map(({ mark, steps, done, reached }) => (
+      {legs.map(({ mark, steps, done, reached, name, detail }) => (
         <li key={mark.level} className={`pass-card-leg${reached ? ' is-reached' : ''}`}>
           <span className="pass-card-leg-bar" aria-hidden="true"><i style={{ width: `${Math.round((done / steps) * 100)}%` }} /></span>
           <span className="pass-card-leg-name">
-            {reached && '✓ '}{mark.tier ? passTierLabel(mark.tier) : passLevelLabel(mark.level)}
+            {reached && '✓ '}{name}
           </span>
-          <span className="pass-card-leg-level">{passLevelLabel(mark.level)}</span>
+          <span className="pass-card-leg-level">{detail}</span>
         </li>
       ))}
     </ol>
@@ -180,7 +203,8 @@ export function PassportApp({
   milesMode,
   milesPass,
   passMarks,
-  passMaxLevel,
+  passProgressMarks,
+  passTopLevel,
   passRules,
   passRequired,
   sealMissing,
@@ -293,13 +317,13 @@ export function PassportApp({
     <div className="pass-card-miles">
       <div className="pass-card-rank">
         <p>
-          <strong>{passLevelLabel(milesPass.level)}</strong>
+          <strong>{passLevelLabel(milesPass.progressLevel)}</strong>
           {tierBonus && <span>{tierBonus}</span>}
         </p>
         {trailLink}
       </div>
       <PassportMilesStatus pass={milesPass} />
-      <CardTrail marks={passMarks} level={milesPass.level} />
+      <CardTrail marks={passMarks} progressMarks={milesPass.progressMarks} level={milesPass.progressLevel} />
       <p className="pass-card-next">
         <b>{L('Próximo marco', 'Next milestone', 'Próximo hito')}</b>{' '}
         {nextMark
@@ -466,7 +490,7 @@ export function PassportApp({
       {milesMode && (
         <>
           {milesPass && <PassportMilesGoals pass={milesPass} missingCompetitions={sealMissing} />}
-          <PassportTrail marks={passMarks} maxLevel={passMaxLevel} pass={milesPass} seasonNumber={seasonNumber} isMember={member} />
+          <PassportTrail marks={passMarks} progressMarks={passProgressMarks} topLevel={passTopLevel} pass={milesPass} seasonNumber={seasonNumber} isMember={member} />
           <PassportMilesRules rules={passRules} requiredCount={passRequired.length} pass={milesPass} />
         </>
       )}

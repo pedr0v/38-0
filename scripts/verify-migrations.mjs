@@ -16,6 +16,7 @@ const weekendSmokePath = resolve(root, 'supabase/tests/weekend-league.sql')
 // The read switch of Multiplayer Phase 1: the ranking reads take their numbers from the standings.
 const readSwitchMigration = '0244_multiplayer_standings_read_switch.sql'
 const milestoneUpgradeMigration = '0262_seasonal_milestone_upgrades.sql'
+const passLevelsMigration = '0265_passport_levels_above_30.sql'
 const noDockerExitCode = 2
 // Keep gotrue and realtime. The migrations call auth.jwt(), auth.uid() and
 // realtime.send(), so their schemas must exist before the chain applies.
@@ -458,6 +459,7 @@ try {
 
   for (const migration of migrations) {
     const readSwitch = basename(migration) === readSwitchMigration
+    const passLevels = basename(migration) === passLevelsMigration
     // The read switch keeps the grants and metadata of every read it replaces, and its rollback
     // gives back the bodies main had right before it.
     if (readSwitch) runSqlFile(containerName, resolve(root, 'supabase/tests/read-switch-before.sql'), 'Read switch capture')
@@ -470,11 +472,21 @@ try {
       runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/seasonal-milestone-silver.sql'), 'Seasonal milestone Silver test')
     }
     console.log(`Applying migration ${basename(migration)}...`)
+    if (passLevels) runSqlFile(containerName, resolve(root, 'supabase/tests/passport-levels-before.sql'), 'Passport levels capture')
     runSqlFile(containerName, migration, 'Migration')
     if (readSwitch) runSqlFile(containerName, resolve(root, 'supabase/tests/read-switch-after.sql'), 'Read switch ACL check')
+    // The Passport levels above 30 change the status alone: compare it and the catalog with the ones
+    // right before the migration, on accounts that already have the miles.
+    if (passLevels) {
+      console.log('Checking the Passport levels above 30 against the catalog and the status before them...')
+      runSqlFile(containerName, resolve(root, 'supabase/tests/passport-levels-after.sql'), 'Passport levels test')
+    }
   }
   if (!migrations.some((migration) => basename(migration) === readSwitchMigration)) {
     throw new Error(`${readSwitchMigration} not found: update readSwitchMigration in this script.`)
+  }
+  if (!migrations.some((migration) => basename(migration) === passLevelsMigration)) {
+    throw new Error(`${passLevelsMigration} not found: update passLevelsMigration in this script.`)
   }
 
   console.log(`Applied ${migrations.length} migrations from scratch.`)

@@ -26,7 +26,7 @@ vi.mock('../src/multiplayerPass', async (importOriginal) => ({
 import { forgetAccountPlayerSnapshots, loadAccountPlayerSnapshot } from '../src/accountPlayerSnapshot'
 import { passportStampProgress } from '../src/overallRanking'
 import { shapeMultiplayerPass } from '../src/multiplayerPass'
-import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER } from './pass-fixtures'
+import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER, LEVELS_RULES, levelsPassAnswer } from './pass-fixtures'
 
 const season = { rank: 9, displayName: 'Craque', isMember: true, totalPoints: 1_240, titles: 3, roomsPlayed: 11, familiesPlayed: 5, passportComplete: false, seasonKey: 's4', seasonEndsAt: '2026-10-10T00:00:00Z' }
 const seriesTable = {
@@ -115,6 +115,32 @@ describe('account player snapshot', () => {
     expect(update).toHaveBeenCalledWith(expect.objectContaining({ passLevel: 16 }))
     await loadAccountPlayerSnapshot('user-5:member', 'user-5')
     expect(mocks.pass).toHaveBeenCalledOnce()
+  })
+
+  it('shows the level of the Passport screen, not the season level that stops at 30', async () => {
+    // 2,235 miles: the season level (bonus, tie-break, ranking rows) is 30, the Passport shows 38.
+    const answer = levelsPassAnswer(2_235)
+    expect(answer).toMatchObject({ level: 30, progress_level: 38 })
+    mocks.pass.mockResolvedValue({ ok: true, pass: shapeMultiplayerPass(answer) })
+    const update = vi.fn()
+    const snapshot = await loadAccountPlayerSnapshot('user-7:member', 'user-7', update)
+
+    expect(snapshot.passLevel).toBe(38)
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ passLevel: 38 }))
+    expect(update).not.toHaveBeenCalledWith(expect.objectContaining({ passLevel: 30 }))
+    expect(mocks.pass).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the season level from a server before the levels after 30, and no level when the miles are off', async () => {
+    // A server before migration 0265 sends no progress keys: the card shows 30, as before.
+    const oldAnswer: Record<string, unknown> = { ...levelsPassAnswer(2_235), rules: ACTIVE_PASS_ANSWER.rules }
+    for (const key of ['progress_level', 'progress_level_miles', 'progress_next_level_miles']) delete oldAnswer[key]
+    mocks.pass.mockResolvedValueOnce({ ok: true, pass: shapeMultiplayerPass(oldAnswer) })
+    expect((await loadAccountPlayerSnapshot('user-8:member', 'user-8')).passLevel).toBe(30)
+
+    // A season before the miles on a server with the levels after 30: no level, the stamps stay.
+    mocks.pass.mockResolvedValueOnce({ ok: true, pass: shapeMultiplayerPass({ ...INACTIVE_PASS_ANSWER, rules: LEVELS_RULES }) })
+    expect(await loadAccountPlayerSnapshot('user-9:member', 'user-9')).toMatchObject({ passLevel: null, passport: { stamps: 5, total: 9 } })
   })
 
   it('keeps the stamps when the miles do not answer, and reads again on the next open', async () => {

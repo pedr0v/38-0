@@ -9,8 +9,8 @@ import {
 } from '../multiplayerPassport'
 import {
   passLevelLabel,
-  passLevelProgress,
   passMilesLabel,
+  passProgressInLevel,
   type MultiplayerPassStatus,
 } from '../multiplayerPass'
 import { passNextMarkLine, passSealLabel, passTierBonusLabel } from '../multiplayerPassLabels'
@@ -87,14 +87,16 @@ function RankingPassCard({
   seasonEnd: string | null
   onOpen?: () => void
 }) {
-  const progress = passLevelProgress(pass)
-  const lastLevel = pass.nextLevelMiles === null
+  // The level the Passport shows, past 30 too; the tier and the bonus stay the ones of the season.
+  const level = pass.progressLevel
+  const progress = passProgressInLevel(pass)
+  const lastLevel = pass.progressNextLevelMiles === null
   const nextMark = passNextMarkLine(pass)
   return (
     <button type="button" className="ranking-side-card ranking-passport-card is-miles" onClick={onOpen}>
       <span className="ranking-passport-card-head">
         <span className="ranking-passport-card-title">{L('Passaporte', 'Passport', 'Pasaporte')}</span>
-        <span className="ranking-passport-card-count">{passLevelLabel(pass.level)}</span>
+        <span className="ranking-passport-card-count">{passLevelLabel(level)}</span>
       </span>
       <span
         className="ranking-passport-card-progress"
@@ -102,9 +104,9 @@ function RankingPassCard({
         aria-label={lastLevel
           ? L('Último nível do Passaporte', 'Last Passport level', 'Último nivel del Pasaporte')
           : L(
-            `Progresso para o nível ${fmtNum(pass.level + 1)}`,
-            `Progress to level ${fmtNum(pass.level + 1)}`,
-            `Progreso hacia el nivel ${fmtNum(pass.level + 1)}`,
+            `Progresso para o nível ${fmtNum(level + 1)}`,
+            `Progress to level ${fmtNum(level + 1)}`,
+            `Progreso hacia el nivel ${fmtNum(level + 1)}`,
           )}
         aria-valuemin={0}
         aria-valuemax={100}

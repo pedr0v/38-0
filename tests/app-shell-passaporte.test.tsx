@@ -39,6 +39,7 @@ import {
 import { OVERALL_RANKING_LIMIT, type MultiplayerPassportRow } from '../src/overallRanking'
 import { Passport, PASSPORT_UPSELL_SURFACE } from '../src/screens/Passport'
 import { passportSeasonClosesLabel } from '../src/screens/passportPageText'
+import { createCssResolver } from './css-computed'
 import { ACTIVE_PASS_ANSWER, INACTIVE_PASS_ANSWER, levelsPassAnswer } from './pass-fixtures'
 import { openSeason7, SEASON_7_DAY, SEASON_8_DAY } from './season7'
 
@@ -524,6 +525,22 @@ describe('the Passaporte tab in a season of the miles', () => {
     // Three frames, those of 10, 20 and 30: the levels after 30 give none.
     expect(dialog.querySelectorAll('.passport-trail .passport-leg-frame')).toHaveLength(3)
     expect(dialog.querySelector('.passport-trail .passport-section-note')?.textContent).toBe('Nível 38 de 60')
+    // The sheet is 560px wide on a desktop too: its legs stack at every width, ten steps a row, while
+    // the trail of the page keeps three legs side by side from 861px.
+    const stylesheets = ['../src/screens/Passport.css', '../src/screens/PassportApp.css'].map((path) => readFileSync(resolve(__dirname, path), 'utf8'))
+    const legs = dialog.querySelector('.passport-trail-legs') as HTMLElement
+    const page = document.createElement('div')
+    page.className = 'passport-trail-legs'
+    document.body.append(page)
+    for (const width of [390, 640, 641, 860, 861, 1024, 1280, 1440]) {
+      const css = createCssResolver(stylesheets, { width })
+      expect(css.winners(legs).get('grid-template-columns')?.value, `sheet at ${width}px`).toBe('minmax(0, 1fr)')
+      // The gap stays the one of the page at that width.
+      expect(css.winners(legs).get('gap')?.value, `sheet gap at ${width}px`).toBe(css.winners(page).get('gap')?.value)
+      expect(css.winners(dialog.querySelector('.passport-leg-steps') as HTMLElement).get('grid-template-columns')?.value).toBe('repeat(10, minmax(0, 1fr))')
+      expect(css.winners(page).get('grid-template-columns')?.value, `page at ${width}px`).toBe(width > 860 ? 'repeat(3, minmax(0, 1fr))' : 'minmax(0, 1fr)')
+    }
+    page.remove()
     cleanup()
 
     // Under 30 the card keeps the three marks of the bonus.

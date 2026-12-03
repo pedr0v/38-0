@@ -1771,6 +1771,24 @@ describe('Passport of the miles (season 7 on)', () => {
     expect([...container.querySelectorAll('.passport-leg')].every((leg) => leg.classList.contains('is-reached'))).toBe(true)
   })
 
+  // The bar is full only with no mile left: 1 mile short of 50 or 60 it reads 99, on the mark it
+  // starts again (50) or is the full bar of the last level (60).
+  it.each([
+    [4399, 'Nível 49', 'faltam 1 para o nível 50', 'Progresso para o nível 50', '99'],
+    [4400, 'Nível 50', 'faltam 300 para o nível 51', 'Progresso para o nível 51', '0'],
+    [7399, 'Nível 59', 'faltam 1 para o nível 60', 'Progresso para o nível 60', '99'],
+    [7400, 'Nível 60', 'nível máximo', 'Último nível do Passaporte', '100'],
+  ] as const)('fills the bar at %i miles only when no mile is left', async (miles, heading, left, bar, share) => {
+    mockRpc(playedOnce([...PASS_REQUIRED_FAMILIES]), season7Series(), levelsPassAnswer(miles))
+    const { container } = renderPassport(authValue())
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe(heading)
+    const card = container.querySelector('.passport-status-card') as HTMLElement
+    expect(within(card).getByText(left)).toBeTruthy()
+    const progress = within(card).getByRole('progressbar', { name: bar })
+    expect(progress.getAttribute('aria-valuenow')).toBe(share)
+    expect((progress.firstElementChild as HTMLElement).style.width).toBe(`${share}%`)
+  })
+
   it('reads level 30 and its next level the same way at 1,200 miles', async () => {
     // Exactly at 1,200 the season is at its last level and the Passport goes on to 31.
     mockRpc(playedOnce([...PASS_REQUIRED_FAMILIES]), season7Series(), levelsPassAnswer(1200))

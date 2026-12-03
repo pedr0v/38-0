@@ -319,6 +319,29 @@ describe('Passport miles: the levels after 30', () => {
     else expect(progress.left).toBe(next - miles)
   })
 
+  // Levels of 200 and 300 miles: 1 mile short rounds to 100 (99.5 and 99.7), so the bar is held
+  // at 99 until no mile is left. On the mark the bar starts again, and the top level is full.
+  it.each([
+    [4399, 49, { into: 199, span: 200, left: 1, share: 99 }],
+    [4400, 50, { into: 0, span: 300, left: 300, share: 0 }],
+    [4402, 50, { into: 2, span: 300, left: 298, share: 1 }],
+    [7399, 59, { into: 299, span: 300, left: 1, share: 99 }],
+    [7400, 60, { into: 0, span: 0, left: 0, share: 100 }],
+  ] as const)('fills the bar only when no mile is left, at %i miles', (miles, level, progress) => {
+    const pass = shapeMultiplayerPass(levelsPassAnswer(miles))!
+    expect(pass.progressLevel).toBe(level)
+    expect(passProgressInLevel(pass)).toEqual(progress)
+  })
+
+  it('keeps the ordinary rounding of the bar under the last mile', () => {
+    // Levels of 40 (before 30): 39 of 40 is 97.5, rounded to 98 as before.
+    expect(passLevelProgress({ miles: 479, levelMiles: 440, nextLevelMiles: 480 }).share).toBe(98)
+    expect(passLevelProgress({ miles: 480, levelMiles: 440, nextLevelMiles: 480 })).toEqual({ into: 40, span: 40, left: 0, share: 100 })
+    // 1 mile of 1,000 left: 99.9 is still short of full; 1 of 1,000 in is 0.1, rounded to 0.
+    expect(passLevelProgress({ miles: 1999, levelMiles: 1000, nextLevelMiles: 2000 })).toEqual({ into: 999, span: 1000, left: 1, share: 99 })
+    expect(passLevelProgress({ miles: 1001, levelMiles: 1000, nextLevelMiles: 2000 }).share).toBe(0)
+  })
+
   it('clamps what a server sends out of line', () => {
     // A level above the top, a level under the one of the season and marks out of range.
     const odd = shapeMultiplayerPass(levelsPassAnswer(9000, {

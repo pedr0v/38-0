@@ -351,7 +351,7 @@ export interface PassLevelProgress {
   span: number
   /** Miles left for the next level; 0 at the last level. */
   left: number
-  /** 0 to 100. The last level is full. */
+  /** 0 to 100. Only the last level, or no mile left, is full. */
   share: number
 }
 
@@ -362,7 +362,10 @@ export function passLevelProgress(
   if (pass.nextLevelMiles === null) return { into: 0, span: 0, left: 0, share: 100 }
   const span = Math.max(1, pass.nextLevelMiles - pass.levelMiles)
   const into = Math.min(span, Math.max(0, pass.miles - pass.levelMiles))
-  return { into, span, left: span - into, share: Math.round((into / span) * 100) }
+  const left = span - into
+  // A level of 200 miles or more rounds 1 mile short to 100: the bar stays short of full while a
+  // mile is left, as the line beside it says.
+  return { into, span, left, share: left === 0 ? 100 : Math.min(99, Math.round((into / span) * 100)) }
 }
 
 /** How far the player is inside the level the Passport shows (past 30 too); last at `topLevel`. */

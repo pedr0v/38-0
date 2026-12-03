@@ -7,7 +7,8 @@ import { fetchMultiplayerPassport, passportStampProgress } from './overallRankin
 // - multiplayer_my_public_profile gives the equipped frame and medal (the server applies the
 //   member and Patrono rules) and the current season row (points, rooms, titles).
 // - multiplayer_passport_status gives the Passport stamps of the current season.
-// - multiplayer_pass_status gives the Passport level, in a season that counts miles.
+// - multiplayer_pass_status gives the Passport level (the one of the Passport screen), in a season
+//   that counts miles.
 // - multiplayer_series_table gives the série of the caller, the position and the zone.
 // The server computes every number. The client does not score anything.
 // A player can open the drawer many times in one visit. So this module reads each account (and
@@ -25,6 +26,9 @@ export interface AccountPlayerSnapshot {
   passport: { stamps: number; total: number } | null
   /**
    * The Passport level, in a season that counts miles: the card shows it in place of the stamps.
+   * It is the level the Passport screen shows (`progressLevel`, up to 60 from migration 0265), not
+   * the season level that stops at 30 for the bonus and the tie-break. A server before 0265 sends
+   * no progress, and the parser then gives the season level. Only the card reads this field.
    * Null in a season of the stamps and when the read failed.
    */
   passLevel: number | null
@@ -63,7 +67,7 @@ export function loadAccountPlayerSnapshot(key: string, userId: string, onUpdate?
       return ok
     }),
     fetchMultiplayerPass().catch(() => null).then((result) => {
-      publish({ passLevel: result?.ok && result.pass.active ? result.pass.level : null })
+      publish({ passLevel: result?.ok && result.pass.active ? result.pass.progressLevel : null })
       return result?.ok === true
     }),
     fetchMultiplayerSeriesTable(null, userId, 1).catch(() => null).then((result) => {

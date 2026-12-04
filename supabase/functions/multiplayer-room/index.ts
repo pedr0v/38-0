@@ -496,9 +496,9 @@ const PLAYER_PRESENCE_SELECT = 'presence:multiplayer_presence!multiplayer_presen
 // draft_ops (up to 180 kB in a 48-seat room), and the seats with the token hash that proves a seat.
 // For actions that only need the room id, its status and settings and the caller's seat.
 const SESSION_LEAN_PLAYER_SELECT = `${SNAPSHOT_VERSION_PLAYER_SELECT},guest_token_hash`
-// Live draft requests read only the columns of the seat check and the XI commit, and the version
-// their answers carry.
-const LIVE_DRAFT_ROOM_SELECT = 'id,code,competition,status,settings,started_at,capacity,engine_version'
+// Live draft requests read only the columns needed for the seat check, catalog validation,
+// XI commit and response version.
+const LIVE_DRAFT_ROOM_SELECT = 'id,code,competition,status,settings,started_at,capacity,engine_version,replay_pool_hash'
 const LIVE_DRAFT_PLAYER_SELECT = 'id,room_id,slot_number,draft_status,is_cpu,auth_user_id,guest_token_hash'
 const LIVE_DRAFT_SELECT = 'room_id,version,core,state'
 const LIVE_DRAFT_HEAVY_SELECT = 'room_id,version,core,state,heavy'

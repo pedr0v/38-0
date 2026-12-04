@@ -23,6 +23,7 @@
 //                 `is.null`, `json->key=not.is.null`), its `order` and its `limit` to the rows; other
 //                 filters keep the row. Off by default: the older scenarios rely on every GET
 //                 returning the whole table.
+//   projectTables  apply SELECT column and embedding projections to reads of these tables.
 //   storage   { <bucket>/<object path>: <file on disk> } served by GET /storage/v1/object/...
 //   afterRpc  { <rpc name>: { <table>: rows } }: once the RPC is called, later reads of those
 //             tables return these rows (the write the RPC made)
@@ -56,6 +57,7 @@ type Scenario = {
   failReads?: string[]
   requests: { body: Row; auth?: boolean; now?: string }[]
   filterTables?: boolean
+  projectTables?: string[]
   storage?: Record<string, string>
   afterRpc?: Record<string, Record<string, Row[]>>
   unique?: Record<string, string[][]>
@@ -198,39 +200,71 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     }
     const inserted = request.method === 'POST' ? scenario.inserts?.[table[1]] : request.method === 'PATCH' ? scenario.updates?.[table[1]] : undefined
     const stored = reads ? filteredRows(scenario.tables?.[table[1]] ?? [], url.searchParams) : inserted ? [inserted] : []
-    const rows = stored.map((row) => withJsonProjections(row, url.searchParams.get('select')))
+    const select = url.searchParams.get('select')
+    const rows = stored.map((row) => reads && select && scenario.projectTables?.includes(table[1])
+      ? projectSelect(row, select)
+      : withJsonProjections(row, select))
     const wantsObject = (request.headers.get('Accept') ?? '').includes('vnd.pgrst.object')
     return json(wantsObject ? rows[0] ?? null : rows)
   }
   return json([])
 }) as typeof fetch
 
-// The fake returns whole rows whatever the select lists. It does add what only the select can
-// name: `alias:column->key` (the JSON value) and `alias:column->>key` (its text) of the row itself,
-// as the lean room read projects from live_state.
+function selectItems(select: string): string[] {
+  const items: string[] = []
+  let depth = 0
+  let start = 0
+  for (let i = 0; i < select.length; i++) {
+    if (select[i] === '(') depth++
+    if (select[i] === ')') depth--
+    if (select[i] === ',' && depth === 0) {
+      items.push(select.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  items.push(select.slice(start).trim())
+  return items
+}
+
+// Opt-in: return only the requested columns, including columns of embedded fixture rows.
+function projectSelect(row: Row, select: string): Row {
+  const projected: Row = {}
+  for (const item of selectItems(select)) {
+    if (item === '*') {
+      Object.assign(projected, row)
+      continue
+    }
+    const embed = item.match(/^(\w+)(?::\w+(?:!\w+)?)?\((.+)\)$/)
+    if (embed) {
+      const [, key, childSelect] = embed
+      const value = row[key]
+      projected[key] = Array.isArray(value)
+        ? value.map((child) => projectSelect(child, childSelect))
+        : value && typeof value === 'object' ? projectSelect(value as Row, childSelect) : null
+      continue
+    }
+    const column = item.match(/^(\w+)(?::\w+(?:->>?\w+)?)?$/)?.[1]
+    if (!column) throw new Error(`harness: unsupported SELECT item ${item}`)
+    if (item.includes('->')) projected[column] = withJsonProjections(row, item)[column]
+    else projected[column] = row[item.split(':').at(-1)!]
+  }
+  return projected
+}
+
+// By default, return whole rows, with any top-level JSON aliases added as the lean room read needs.
 function withJsonProjections(row: Row, select: string | null): Row {
   if (!select || !select.includes('->')) return row
   const projected: Row = { ...row }
-  let depth = 0
-  let item = ''
-  const close = () => {
-    const match = item.trim().match(/^([a-z_]+):([a-z_]+)(->>?)([A-Za-z]+)$/)
-    item = ''
-    if (!match) return
+  for (const item of selectItems(select)) {
+    const match = item.match(/^([a-z_]+):([a-z_]+)(->>?)([A-Za-z]+)$/)
+    if (!match) continue
     const [, alias, column, operator, key] = match
     // A scenario row can name the alias itself; then it is the answer.
-    if (alias in row) return
+    if (alias in row) continue
     const source = row[column]
     const value = source && typeof source === 'object' ? (source as Row)[key] ?? null : null
     projected[alias] = operator === '->' || value === null || typeof value === 'string' ? value : JSON.stringify(value)
   }
-  for (const char of select) {
-    if (char === '(') depth++
-    if (char === ')') depth--
-    if (char === ',' && depth === 0) close()
-    else if (depth === 0 && char !== ')') item += char
-  }
-  close()
   return projected
 }
 

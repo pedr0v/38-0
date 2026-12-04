@@ -25,7 +25,9 @@ import { mulberry32 } from '../src/engine/rng'
 import { engineSkew, noteServerEngine, resetEngineSkew } from '../src/engineSkew'
 import { MULTIPLAYER_ROOM_SIZES, MULTIPLAYER_TIMING, deriveMultiplayerDraftSeed, multiplayerCompetitionConfig, type MultiplayerCompetition } from '../src/multiplayer'
 import type { MultiplayerDraftTraceOp } from '../src/multiplayerDraft'
-import { LIVE_DRAFT_TIMING, LIVE_DRAFT_VERSION } from '../src/multiplayerLiveDraft'
+import {
+  LIVE_DRAFT_TIMING, LIVE_DRAFT_VERSION, advanceLiveDraft, applyLiveDraftAct, initialLiveDraftState, type LiveDraftCore, type LiveDraftHeavy,
+} from '../src/multiplayerLiveDraft'
 import {
   BUNDESLIGA_HISTORY_CATALOG_REVISION, BUNDESLIGA_POSITIONS_CATALOG_REVISION, LEGACY_CATALOG_REVISION, POSITION_CATALOG_REVISION, SUDAMERICANA_EXPANSION_CATALOG_REVISION,
 } from '../supabase/functions/_shared/catalogRevision'
@@ -72,6 +74,7 @@ type Scenario = {
   // A request can carry the rows the fake holds from it on (`tables`) and its own moment (`now`).
   requests: { body: Row; auth?: boolean; now?: string; tables?: Record<string, Row[]> }[]
   filterTables?: boolean
+  projectTables?: string[]
   storage?: Record<string, string>
   afterRpc?: Record<string, Record<string, Row[]>>
   // Unique indexes of a table, and rows another request committed while this run went on (the
@@ -292,6 +295,90 @@ describe.skipIf(!denoAvailable)('multiplayer-room router (Deno)', () => {
       expect(step.body.clientBuildId).toBe(CLIENT_BUILD_ID)
       expect(step.body.acceptedClientBuildIds).toEqual([...ACCEPTED_CLIENT_BUILD_IDS])
     }
+  })
+
+  describe('live draft catalog pin', () => {
+    const poolHash = catalogPoolRef('multi-weekend', LEGACY_CATALOG_REVISION)!.contentHash
+    const startsAt = Date.parse('2026-10-24T16:00:00Z')
+    const core: LiveDraftCore = {
+      v: LIVE_DRAFT_VERSION, rules: 3, startsAt,
+      humans: [seatId, targetId].map((playerId, seat) => ({
+        playerId, seat, displayName: `Fixture seat ${seat + 1}`,
+        slots: ['GOL', 'LD', 'ZAG', 'ZAG', 'LE', 'VOL', 'VOL', 'MEI', 'PD', 'PE', 'CA'],
+      })),
+    }
+    const heavy: LiveDraftHeavy = {
+      fillers: {},
+      deck: [{ id: 'fixture-squad', club: 'Fixture FC', year: 2000, players: [
+        { i: 0, name: 'Fixture Keeper', overall: 80, pos: ['GOL'] },
+        { i: 1, name: 'Fixture Forward', overall: 79, pos: ['CA'] },
+      ] }],
+    }
+    const priority = advanceLiveDraft(core, initialLiveDraftState(core), heavy, startsAt).state
+    const targetChose = applyLiveDraftAct(core, priority, targetId, [0, 1], startsAt + 1).state
+    const raceAt = startsAt + LIVE_DRAFT_TIMING.chooseMs + LIVE_DRAFT_TIMING.revealMs
+    const race = advanceLiveDraft(core, targetChose, heavy, raceAt).state
+
+    function act(phase: 'priority' | 'race', hash: string | null) {
+      const [step] = run({
+        now: new Date(phase === 'priority' ? startsAt + 1 : raceAt + 1).toISOString(),
+        user, filterTables: true, projectTables: ['multiplayer_rooms', 'multiplayer_live_drafts'],
+        tables: {
+          multiplayer_rooms: [{
+            ...room(), competition: 'weekend', capacity: 16, status: 'drafting', engine_version: 8,
+            started_at: new Date(startsAt - LIVE_DRAFT_TIMING.introMs).toISOString(),
+            settings: { liveDraft: LIVE_DRAFT_VERSION, catalogRevision: LEGACY_CATALOG_REVISION },
+            replay_pool_hash: hash,
+          }],
+          multiplayer_live_drafts: [{ room_id: roomId, core, heavy, state: phase === 'priority' ? priority : race, version: 4 }],
+        },
+        updates: { multiplayer_live_drafts: { room_id: roomId } },
+        requests: [{ auth: true, body: {
+          action: 'live_draft_act', code: roomCode, playerId: seatId, playerToken: seatToken,
+          clientBuildId: CLIENT_BUILD_ID, round: 1,
+          ...(phase === 'priority' ? { squadIndexes: [0, 1] } : { squadIndex: 1 }),
+        } }],
+      })
+      return step
+    }
+
+    it.each([
+      { phase: 'priority', result: 'chosen', state: { rounds: [expect.objectContaining({ lists: { [seatId]: [0, 1] } })] } },
+      { phase: 'race', result: 'claimed', state: { picks: expect.arrayContaining([
+        expect.objectContaining({ playerId: targetId, source: 'priority', squadIndex: 0 }),
+        expect.objectContaining({ playerId: seatId, source: 'race', squadIndex: 1 }),
+      ]) } },
+    ] as const)('persists a $phase act for a valid pin', ({ phase, result, state }) => {
+      const step = act(phase, poolHash)
+      expect(step.body, `Handler error: ${String(step.body.error)}`).toMatchObject({
+        ok: true, roomStatus: 'drafting', result, liveDraft: { version: 5 },
+      })
+      expect(step.status).toBe(200)
+      expect(step.writes).toHaveLength(1)
+      expect(step.writes[0]).toMatchObject({ method: 'PATCH', table: 'multiplayer_live_drafts', body: { state, version: 5 } })
+      expect(step.selects).toEqual([
+        expect.stringMatching(/^multiplayer_rooms:[^*]+$/),
+        'multiplayer_live_drafts:room_id,version,core,state',
+      ])
+      expect(step.calls.filter((call) => call.startsWith('GET /rest/') || call.startsWith('GET /storage/'))).toEqual([
+        'GET /rest/v1/multiplayer_rooms',
+        'GET /rest/v1/multiplayer_live_drafts',
+      ])
+      const wire = JSON.stringify(step.body)
+      expect(wire).not.toContain('replay_pool_hash')
+      expect(wire).not.toContain(poolHash)
+    })
+
+    it.each([
+      ['missing', null],
+      ['mismatched', '0'.repeat(64)],
+    ] as const)('refuses a %s hash before any mutation', (_label, hash) => {
+      const step = act('priority', hash)
+      expect(step.body).toMatchObject({ ok: false, error: 'catalog-pool-unavailable' })
+      expect(step.warns).toContainEqual(expect.stringContaining('"reason":"hash-not-in-manifest"'))
+      expect(step.writes).toEqual([])
+      expect(step.rpcCalls).toEqual([])
+    })
   })
 
   it('makes the client reach the same verdict as the server gate from a real response', () => {

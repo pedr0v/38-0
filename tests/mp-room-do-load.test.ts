@@ -6,7 +6,7 @@ import { createServer, type RequestListener } from 'node:http'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterAll, describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it, vi } from 'vitest'
 
 import {
   DO_STAGING_HOST,
@@ -16,6 +16,7 @@ import {
   ROOM_UPGRADE_BURST,
   accountsOfTokens,
   assertDoTarget,
+  createPlayerAdmission,
   doConfig,
   expectedRefusal,
   formatDoComparison,
@@ -32,6 +33,7 @@ import {
   quantiles,
   runDoLoad,
   setupLocalAccounts,
+  startFixtureHarness,
   summarizeActions,
   summarizeRecoveries,
   summarizeWorkerLogs,
@@ -419,7 +421,7 @@ describe('frames as the driver reads them', () => {
     expect(seen.closed[1]).toMatchObject({ by: 'client', code: 1000, answeredMs: null })
   })
 
-  it('a cut socket ends without a close frame, and one still closing is ended when the run stops', () => {
+  it('a cut socket ends without a close frame, and one still closing is ended when the run stops', async () => {
     const { Socket, seen } = measured()
     const cut = new Socket('ws://127.0.0.1:8787/v1/rooms/ABC2345/ws')
     const inner = FakeSocket.last
@@ -443,9 +445,14 @@ describe('frames as the driver reads them', () => {
     const closing = new Socket('ws://127.0.0.1:8787/v1/rooms/ABC2345/ws')
     const second = FakeSocket.last
     closing.close(1000, 'bye')
-    closing.dispose()
+    const closed = vi.fn()
+    const disposal = closing.dispose().then(closed)
     expect(second.terminated).toBe(true)
+    await Promise.resolve()
+    expect(closed).not.toHaveBeenCalled()
     second.emit('close', { code: 1006, reason: '' })
+    await disposal
+    expect(closed).toHaveBeenCalledOnce()
     // Ended by the driver: not an answer of the room.
     expect(seen.closed[1]).toMatchObject({ by: 'client', code: 1000, answeredMs: null })
   })
@@ -765,6 +772,66 @@ describe('the verdict and the report of a run', () => {
   })
 })
 
+describe('player admission shutdown', () => {
+  it('cancels a scheduled join and drains preparation that finishes after the deadline', async () => {
+    let now = 1000
+    let releaseImport!: () => void
+    const imported = new Promise<void>((resolve) => { releaseImport = resolve })
+    const admission = createPlayerAdmission(1050, () => now)
+    const prepareScheduled = vi.fn()
+    const admit = vi.fn()
+
+    const scheduled = admission.start(60_000, prepareScheduled, admit)
+    const importing = admission.start(0, () => imported, admit)
+    await Promise.resolve()
+    now = 1050
+    const onDrained = vi.fn()
+    const draining = admission.close().then(onDrained)
+    await scheduled
+    expect(prepareScheduled).not.toHaveBeenCalled()
+    expect(onDrained).not.toHaveBeenCalled()
+    releaseImport()
+    await Promise.all([importing, draining])
+    expect(admit).not.toHaveBeenCalled()
+    expect(onDrained).toHaveBeenCalledOnce()
+  })
+
+  it('rejects a completed preparation at the deadline even before shutdown runs', async () => {
+    let now = 1000
+    const admission = createPlayerAdmission(1050, () => now)
+    const admit = vi.fn()
+    await admission.start(0, () => { now = 1050 }, admit)
+    expect(admit).not.toHaveBeenCalled()
+    await admission.close()
+  })
+})
+
+describe.runIf(process.env.MP_ROOM_DO_LOAD_E2E === '1')('fixture bindings in workerd', () => {
+  it('uses synthetic bindings even when Wrangler is configured to inherit the process environment', async () => {
+    vi.stubEnv('CLOUDFLARE_INCLUDE_PROCESS_ENV', 'true')
+    vi.stubEnv('CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV', 'true')
+    vi.stubEnv('MP_TICKET_SECRET_PREVIOUS', 'synthetic-local-previous')
+    vi.stubEnv('MP_ADMIN_SECRET', 'synthetic-local-unrelated')
+    vi.stubEnv('SUPABASE_URL', 'http://127.0.0.1:9999')
+    let fixture: Awaited<ReturnType<typeof startFixtureHarness>> | undefined
+    try {
+      fixture = await startFixtureHarness()
+      const api = await fixture.harness.getWorker().getEnv()
+      const rooms = await fixture.harness.getWorker(fixture.roomsName).getEnv()
+      expect(api.SUPABASE_URL === 'http://127.0.0.1:9').toBe(true)
+      expect(api.MP_TICKET_SECRET === fixture.secret && rooms.MP_TICKET_SECRET === fixture.secret).toBe(true)
+      for (const env of [api, rooms]) {
+        expect(Object.hasOwn(env, 'MP_TICKET_SECRET_PREVIOUS')).toBe(false)
+        expect(Object.hasOwn(env, 'MP_ADMIN_SECRET')).toBe(false)
+      }
+      expect(Object.hasOwn(rooms, 'SUPABASE_URL')).toBe(false)
+    } finally {
+      await fixture?.close()
+      vi.unstubAllEnvs()
+    }
+  }, 30_000)
+})
+
 // Over 2 minutes of broadcasts, so it is not part of the whole suite: `npm run mp:check` runs it
 // (scripts/mp-workers.mjs sets MP_ROOM_DO_LOAD_E2E), and so does
 // `MP_ROOM_DO_LOAD_E2E=1 npx vitest run tests/mp-room-do-load.test.ts`.
@@ -773,6 +840,25 @@ describe.runIf(process.env.MP_ROOM_DO_LOAD_E2E === '1')('a small room through th
   afterAll(() => {
     if (outDir) rmSync(outDir, { recursive: true, force: true })
   })
+
+  it('reports the players admitted before the deadline and cancels the scheduled join', async () => {
+    const kind = { competition: 'copaamerica', league: 'copaamerica', mode: 'copaamerica', capacity: 16 }
+    const pool = await roomPoolFile(kind, leagueEngineVersionAtStart(kind.league, activeEngineVersion()))
+    const dir = mkdtempSync(join(tmpdir(), 'mp-room-do-load-deadline-'))
+    const input = { competition: 'copaamerica', clients: 2, joinWindowS: 60, maxMinutes: 0.03, lingerS: 0, label: 'deadline' }
+    const config = doConfig(input, MULTIPLAYER_ROOM_SIZES)
+    expect(playerPlan(config, input.joinWindowS, mulberry32)[1].offsetMs).toBeGreaterThan(8_000)
+    try {
+      const result = await runDoLoad(input, { outDir: dir, poolText: pool.body })
+      expect(result.outcome).toMatchObject({ finished: false, joined: 1 })
+      expect(result.sockets).toMatchObject({ connections: 1, welcomed: 1 })
+      expect(result.rooms[0].observer).toMatchObject({ status: 'lobby', humans: 1 })
+      const report = JSON.parse(readFileSync(join(dir, 'room-load-do-2x1-deadline.json'), 'utf8'))
+      expect(report.outcome).toEqual(result.outcome)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }, 30_000)
 
   // The smallest format a room has: 16 seats and 6 rounds. A round cannot be shorter than its
   // broadcast (90 minutes at 60 ms a minute, more with extra time and a shootout, plus the hold of

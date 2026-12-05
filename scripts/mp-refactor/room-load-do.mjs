@@ -7,9 +7,9 @@
 //
 // Two targets:
 //   --target fixture (the default)
-//     Everything on this machine, started by the driver: both Workers from their own
-//     wrangler.jsonc in workerd (wrangler's createTestHarness, what tests/mp-workers-runtime.test.ts
-//     uses). No Docker, no Supabase, no network. mp-api has no Postgres there, so its create and
+//     Everything on this machine: the driver starts both Workers in workerd (Wrangler's
+//     createTestHarness) with isolated configuration and synthetic bindings. No Docker,
+//     no Supabase, no network. mp-api has no Postgres there, so its create and
 //     ticket routes cannot answer (503 `db-unavailable`). The driver then does what the workerd
 //     tests do: it creates the room with RoomDO's own `create` RPC through mp-api's ROOMS binding,
 //     with the init mp-api's create route builds, and signs every ticket itself with the fake
@@ -70,10 +70,12 @@
 // --out-dir=<dir>`; the fixture target exports it itself when absent).
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
+import { setTimeout as delay } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { MP_CLIENT_PARSE_ERRORS, MP_EVENT_TYPES, MP_OPS } from '../../supabase/functions/_shared/mpCore/protocol.ts'
@@ -423,9 +425,13 @@ export function measuredSocketCtor({ Base, baseOptions, origin, tap, now = () =>
       return true
     }
 
-    dispose() {
+    async dispose() {
       this.disposed = true
-      if (this.inner.readyState !== 3 && typeof this.inner.terminate === 'function') this.inner.terminate()
+      if (this.inner.readyState === 3) return
+      await new Promise((done) => {
+        this.inner.addEventListener('close', done, { once: true })
+        this.inner.terminate()
+      })
     }
   }
 }
@@ -957,38 +963,133 @@ async function exportPools(outDir, engineVersion) {
   return dir
 }
 
-/** Both Workers in workerd on this machine, with a fake ticket secret of this run. */
-async function startFixture({ poolKey, poolText }) {
-  // Miniflare would otherwise ask Cloudflare for a `Request.cf` sample, and wrangler for metrics:
-  // nothing of this target leaves the machine.
+/** Both Workers in workerd on this machine, with explicit fixture-only bindings. */
+export async function startFixtureHarness() {
+  // Miniflare would otherwise ask Cloudflare for a Request.cf sample, and Wrangler for metrics.
   process.env.CLOUDFLARE_CF_FETCH_ENABLED = 'false'
   process.env.WRANGLER_SEND_METRICS = 'false'
   const { createTestHarness } = await import(pathToFileURL(requireFromRoot.resolve('wrangler')).href)
   const secret = `fixture-${randomUUID()}-${randomUUID()}`
-  const harness = createTestHarness({
-    workers: [
-      // No token route is called here, so no JWKS document is ever asked from this address.
-      { configPath: join(root, 'workers', 'mp-api', 'wrangler.jsonc'), env: 'staging', vars: { SUPABASE_URL: 'http://127.0.0.1:9', MP_TICKET_SECRET: secret } },
-      { configPath: join(root, 'workers', 'mp-rooms', 'wrangler.jsonc'), env: 'staging', vars: { MP_TICKET_SECRET: secret } },
-    ],
-  })
-  const { url } = await harness.listen()
-  const apiEnv = await harness.getWorker().getEnv()
-  // The socket route answers only under a Durable Object runtime (flags are read every 30 s).
-  await apiEnv.FLAGS.put('MP_ROOM_RUNTIME', 'do-staff')
-  const roomsEnv = await harness.getWorker('mp-rooms-staging').getEnv()
-  // The pool file and its copy by hash, as `npm run mp:pools` writes them.
-  await roomsEnv.REPLAY_POOLS.put(replayPoolPinnedKey(poolKey, replayPoolFileHash(poolText)), poolText)
-  await roomsEnv.REPLAY_POOLS.put(poolKey, poolText)
+  const dir = mkdtempSync(join(tmpdir(), 'mp-room-load-config-'))
+  let harness
+  const close = async () => {
+    try {
+      await harness?.close()
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }
+  try {
+    // An empty .dev.vars in a fresh directory blocks both dotenv and process-env bindings.
+    writeFileSync(join(dir, '.dev.vars'), '')
+    const apiName = 'mp-api-load-fixture'
+    const roomsName = 'mp-rooms-load-fixture'
+    const configPath = (worker, config) => {
+      const path = join(dir, `${worker}.json`)
+      writeFileSync(path, JSON.stringify({
+        main: join(root, 'workers', worker, 'src', 'index.ts'),
+        compatibility_date: '2026-07-01',
+        workers_dev: false,
+        ...config,
+      }))
+      return path
+    }
+    const apiConfig = configPath('mp-api', {
+      name: apiName,
+      compatibility_flags: ['nodejs_compat'],
+      kv_namespaces: [{ binding: 'FLAGS' }],
+      analytics_engine_datasets: [{ binding: 'METRICS', dataset: 'mp_load_fixture' }],
+      ratelimits: Object.entries({
+        IP_LIMIT: MP_API_LIMITS.ipPerMinute,
+        ROOM_IP_LIMIT: MP_API_LIMITS.roomIpPerMinute,
+        TICKET_LIMIT: MP_API_LIMITS.ticketsPerAccountPerMinute,
+        CREATE_LIMIT: MP_API_LIMITS.createsPerAccountPerMinute,
+      }).map(([name, limit], index) => ({
+        name, namespace_id: String(index + 1), simple: { limit, period: 60 },
+      })),
+      durable_objects: { bindings: [{ name: 'ROOMS', class_name: 'RoomDO', script_name: roomsName }] },
+    })
+    const roomsConfig = configPath('mp-rooms', {
+      name: roomsName,
+      durable_objects: { bindings: [{ name: 'ROOMS', class_name: 'RoomDO' }] },
+      migrations: [{ tag: 'v1', new_sqlite_classes: ['RoomDO'] }],
+      services: [
+        { binding: 'MP_AUTH', service: apiName, entrypoint: 'RoomAuth' },
+        { binding: 'EFFECTS', service: apiName, entrypoint: 'RoomEffects' },
+      ],
+      r2_buckets: [{ binding: 'REPLAY_POOLS', bucket_name: 'mp-load-fixture-pools' }],
+    })
+    harness = createTestHarness({
+      workers: [
+        // No token route is called here, so no JWKS document is asked from this address.
+        { configPath: apiConfig, vars: { MP_ENV: 'dev', SUPABASE_URL: 'http://127.0.0.1:9' }, secrets: { MP_TICKET_SECRET: secret } },
+        { configPath: roomsConfig, secrets: { MP_TICKET_SECRET: secret } },
+      ],
+    })
+    const { url } = await harness.listen()
+    return { harness, roomsName, origin: assertDoTarget(url).origin, secret, close }
+  } catch (error) {
+    await close()
+    throw error
+  }
+}
+
+async function startFixture({ poolKey, poolText }) {
+  const { harness, roomsName, origin, secret, close } = await startFixtureHarness()
+  try {
+    const apiEnv = await harness.getWorker().getEnv()
+    // The socket route answers only under a Durable Object runtime (flags are read every 30 s).
+    await apiEnv.FLAGS.put('MP_ROOM_RUNTIME', 'do-staff')
+    const roomsEnv = await harness.getWorker(roomsName).getEnv()
+    // The pool file and its copy by hash, as `npm run mp:pools` writes them.
+    await roomsEnv.REPLAY_POOLS.put(replayPoolPinnedKey(poolKey, replayPoolFileHash(poolText)), poolText)
+    await roomsEnv.REPLAY_POOLS.put(poolKey, poolText)
+    return {
+      origin,
+      secret,
+      createRoom: async (code, init) => {
+        const answer = await apiEnv.ROOMS.getByName(code).create(init)
+        return { committed: answer?.committed === true, error: answer?.error == null ? null : String(answer.error) }
+      },
+      logs: () => harness.getLogs(),
+      close,
+    }
+  } catch (error) {
+    await close()
+    throw error
+  }
+}
+
+/** Cancels scheduled joins and waits for preparation and admitted starts to settle. */
+export function createPlayerAdmission(deadline, now = Date.now) {
+  const controller = new AbortController()
+  const { signal } = controller
+  const starts = []
+  const isOpen = () => !signal.aborted && now() < deadline
   return {
-    origin: assertDoTarget(url).origin,
-    secret,
-    createRoom: async (code, init) => {
-      const answer = await apiEnv.ROOMS.getByName(code).create(init)
-      return { committed: answer?.committed === true, error: answer?.error == null ? null : String(answer.error) }
+    signal,
+    isOpen,
+    seal: () => controller.abort(),
+    start(offsetMs, prepare, admit) {
+      const start = (async () => {
+        if (offsetMs > 0) {
+          try {
+            await delay(offsetMs, undefined, { signal })
+          } catch (error) {
+            if (!signal.aborted) throw error
+          }
+        }
+        if (!isOpen()) return
+        const ready = await prepare()
+        if (isOpen()) await admit(ready)
+      })()
+      starts.push(start)
+      return start
     },
-    logs: () => harness.getLogs(),
-    close: () => harness.close(),
+    async close() {
+      controller.abort()
+      await Promise.allSettled(starts)
+    },
   }
 }
 
@@ -1042,6 +1143,7 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
   mkdirSync(outDir, { recursive: true })
   const restoreStorage = withFlagStorage()
   let fixture = null
+  let stopRun
   try {
     log('bundling the simulated player')
     // A request that forgot its origin goes to this dead local port, never to production.
@@ -1121,6 +1223,8 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     const joinedRooms = new Array(config.rooms).fill(0)
     const startedAt = Date.now()
     const startedPerf = performance.now()
+    const deadline = startedAt + config.maxMinutes * 60_000
+    const admission = createPlayerAdmission(deadline)
     const marksByRoom = Array.from({ length: config.rooms }, () => [{ phase: 'lobby', at: startedAt }])
     const phaseOfRoom = (room) => marksByRoom[room].at(-1).phase
     const mark = (room, phase) => {
@@ -1211,14 +1315,15 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     const Base = requireFromRoot('ws')
     const targetFetch = guardedFetch(origin)
     const addressOf = (index) => fixture && !oneAddress ? PLAYER_ADDRESS(index) : null
-    const timedFetchOf = (player) => async (input, init) => {
+    const timedFetchOf = (player, admissionSignal) => async (input, init) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
       const action = /\/v1\/rooms\/[^/]+\/ticket$/.test(new URL(url).pathname) ? 'ticket' : 'create_room'
       const requestStarted = performance.now()
       const address = addressOf(player.index)
       const headers = address ? { ...(init?.headers ?? {}), 'CF-Connecting-IP': address } : init?.headers
       try {
-        const response = await targetFetch(input, { ...init, headers })
+        const signal = admissionSignal && init?.signal ? AbortSignal.any([admissionSignal, init.signal]) : admissionSignal ?? init?.signal
+        const response = await targetFetch(input, { ...init, headers, signal })
         const buffer = await response.arrayBuffer()
         const head = new TextDecoder().decode(buffer.slice(0, 256))
         const failed = !response.ok || head.includes('"ok":false')
@@ -1277,9 +1382,7 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     loopWindow.enable()
     const cpuBefore = process.cpuUsage()
     const timeline = []
-    let sampling = true
-    let stopSampler = () => {}
-    const samplerStopped = new Promise((done) => { stopSampler = done })
+    const samplerStop = new AbortController()
     const readWorkerd = async () => {
       if (!fixture) return null
       try {
@@ -1291,8 +1394,12 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     const workerdStart = await readWorkerd()
     const sampler = (async () => {
       let previous = { at: Date.now(), cpu: process.cpuUsage(), workerd: workerdStart, requests: 0 }
-      while (sampling) {
-        await Promise.race([sleep(SAMPLE_MS), samplerStopped])
+      while (!samplerStop.signal.aborted) {
+        try {
+          await delay(SAMPLE_MS, undefined, { signal: samplerStop.signal })
+        } catch (error) {
+          if (!samplerStop.signal.aborted) throw error
+        }
         const at = Date.now()
         const cpu = process.cpuUsage()
         const workerd = await readWorkerd()
@@ -1325,27 +1432,60 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
       readyClickDelayMs: config.readyClickDelayMs,
       chatMeanMs: config.chatMeanS * 1000,
     })
-    const startError = (error) => countInto(screenErrors, `enter: ${diagnosticCode(error instanceof Error ? error.message : error)}`)
+    const startError = (error) => {
+      if (!admission.signal.aborted) countInto(screenErrors, `enter: ${diagnosticCode(error instanceof Error ? error.message : error)}`)
+    }
+    let stopping
+    stopRun = (states = []) => {
+      stopping ??= (async () => {
+        const draining = admission.close()
+        try {
+          await Promise.all([
+            draining,
+            Promise.allSettled(roomReady),
+            Promise.allSettled(players.map((player, index) => player.client?.stop({ leave: states[index]?.status === 'finished' }))),
+          ])
+          // Give the room a chance to answer the player's close frame, then wait for TCP teardown.
+          if (measuredSockets.length > 0) await sleep(Math.min(2_000, config.lingerS * 1000))
+          await Promise.all(measuredSockets.map((socket) => socket.dispose()))
+        } finally {
+          samplerStop.abort()
+          await sampler
+          loopDelay.disable()
+          loopWindow.disable()
+        }
+      })()
+      return stopping
+    }
     if (config.target === 'api') {
       // Each room's host asks mp-api for it; the others wait for its code.
       for (let room = 0; room < config.rooms; room += 1) {
         const host = players[room * config.clients]
         roomReady.push((async () => {
           host.module = await import(`${bundleUrl}?player=${host.index}&run=${startedAt}`)
+          if (!admission.isOpen()) return null
           const created = await host.module.createRoomOnApi({
             competition: config.competition, visibility: config.visibility, capacity: config.capacity, clientRequestId: `load-${randomUUID()}`, speed: 'fast',
-          }, host.account, origin, timedFetchOf(host))
+          }, host.account, origin, timedFetchOf(host, admission.signal))
           if (created.kind !== 'created') throw new DriverError(`room ${room + 1} was not created: ${diagnosticCode(created.kind === 'legacy' ? created.reason : created.error)}`)
           roomCodes[room] = created.code
           return { code: created.code, ticket: created.ticket }
-        })())
+        })().catch((error) => {
+          startError(error)
+          return null
+        }))
       }
     }
-    const starts = players.map(async (player) => {
-      try {
-        const [made] = await Promise.all([roomReady[player.room], sleep(player.offsetMs)])
-        player.code = made.code
+    for (const player of players) {
+      void admission.start(player.offsetMs, async () => {
+        const made = await roomReady[player.room]
+        if (!made || !admission.isOpen()) return null
         const module = player.module ?? await import(`${bundleUrl}?player=${player.index}&run=${startedAt}`)
+        return { made, module }
+      }, async (ready) => {
+        if (!ready) return
+        const { made, module } = ready
+        player.code = made.code
         const address = addressOf(player.index)
         player.client = module.createDoSimClient({
           index: player.index,
@@ -1365,10 +1505,8 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
           bytesIn: () => player.bytesIn,
         })
         await player.client.start()
-      } catch (error) {
-        startError(error)
-      }
-    })
+      }).catch(startError)
+    }
 
     // The reconnect scenario, once per room.
     const dropped = new Array(config.rooms).fill(false)
@@ -1383,10 +1521,10 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
       log(`room ${room + 1}: reconnect scenario, ${roomCuts} of ${selected.length} planned sockets cut`)
     }
 
-    const deadline = startedAt + config.maxMinutes * 60_000
     let allFinishedAt = null
     while (Date.now() < deadline) {
-      await sleep(250)
+      await sleep(Math.min(250, Math.max(0, deadline - Date.now())))
+      if (!admission.isOpen()) break
       for (let room = 0; room < config.rooms; room += 1) {
         const at = marksByRoom[room].find((item) => item.phase === config.dropAt)?.at
         const wanted = config.dropShare > 0
@@ -1399,6 +1537,7 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
         if (Date.now() - allFinishedAt >= config.lingerS * 1000) break
       }
     }
+    admission.seal()
     const endedAt = Date.now()
     const endedPerf = performance.now()
     if (plannedCuts > 0) log(`reconnect scenario total: ${cut} of ${plannedCuts} planned sockets cut`)
@@ -1407,51 +1546,38 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     const observe = (code) => new Promise((done) => {
       if (!code) return done(null)
       const socket = guardedSocket(Base, `${origin.replace(/^http/, 'ws')}/v1/rooms/${code}/ws`, origin)
-      const timer = setTimeout(() => finish(null), 5_000)
-      const finish = (value) => {
+      let view = null
+      const timer = setTimeout(() => socket.terminate(), 5_000)
+      socket.addEventListener('close', () => {
         clearTimeout(timer)
-        try {
-          socket.close(1000, 'bye')
-        } catch {
-          // Already closed.
-        }
-        done(value)
-      }
+        done(view)
+      })
       socket.addEventListener('open', () => socket.send(JSON.stringify({ type: 'hello', v: 1, clientBuildId: 'load-observer', engineVersion, engineFingerprint: '0'.repeat(64) })))
       socket.addEventListener('message', (event) => {
         try {
           const frame = JSON.parse(String(event.data))
           if (frame.type !== 'welcome') return
           const seats = frame.snapshot.players
-          finish({
+          view = {
             status: ROOM_STATUSES.has(frame.snapshot.room.status) ? frame.snapshot.room.status : 'unknown',
             round: Number(frame.snapshot.room.current_round) || 0,
             humans: seats.filter((seat) => !seat.is_cpu && seat.draft_status !== 'left').length,
             cpus: seats.filter((seat) => seat.is_cpu).length,
             left: seats.filter((seat) => seat.draft_status === 'left').length,
-          })
+          }
+          socket.close(1000, 'bye')
         } catch {
-          finish(null)
+          socket.terminate()
         }
       })
-      socket.addEventListener('error', () => finish(null))
-      socket.addEventListener('close', () => finish(null))
+      socket.addEventListener('error', () => socket.terminate())
     })
     const observed = await Promise.all(roomCodes.map((code) => observe(code)))
 
     const states = players.map((player) => player.client?.state() ?? null)
     log(`stopping (${marksByRoom.map((marks) => marks.at(-1).phase).join(', ')})`)
-    await Promise.all(players.map((player, index) => player.client?.stop({ leave: states[index]?.status === 'finished' }).catch(() => {})))
-    await Promise.race([Promise.all(starts), sleep(5_000)])
-    // A moment for the room to answer the close frames, then nothing stays half closed.
-    await sleep(Math.min(2_000, config.lingerS * 1000))
-    for (const socket of measuredSockets) socket.dispose()
+    await stopRun(states)
     const stoppedAt = Date.now()
-    sampling = false
-    stopSampler()
-    await sampler
-    loopDelay.disable()
-    loopWindow.disable()
     const cpuAfter = process.cpuUsage(cpuBefore)
     // The log lines of a Worker reach the harness a moment later.
     if (fixture) await sleep(1_000)
@@ -1611,8 +1737,12 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     log(`wrote ${name}.{json,md} to the output directory`)
     return result
   } finally {
-    restoreStorage()
-    if (fixture) await fixture.close().catch(() => {})
+    try {
+      await stopRun?.()
+    } finally {
+      restoreStorage()
+      if (fixture) await fixture.close()
+    }
   }
 }
 

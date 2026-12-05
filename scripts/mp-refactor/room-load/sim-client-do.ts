@@ -239,7 +239,7 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
   }
 
   const setSnapshot = (next: MultiplayerSnapshot) => {
-    if (left) return
+    if (stopped || left) return
     snapshot = next
     const room = next.room
     const key = room.status === 'live' && room.live_state
@@ -531,15 +531,16 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
     })
     // A room this account created: its socket opens with the creator's ticket (src/mpRoomCreateFlow.ts `settle`).
     if (options.firstTicket) await primeMpRoomSocket(code, options.firstTicket, options.formationId)
+    if (stopped) return
     touch()
     // `joinRoom` of the screen: the creator of the room joins it as anyone does.
     const res = await request('join_room', { ...(options.formationId ? { formationId: options.formationId } : {}) })
+    if (stopped) return
     if (!res.ok || !res.snapshot || !res.session) throw new Error(res.error ?? 'join-room-failed')
     session = res.session
     hostStart = { fullAt: null, pressed: false, joinedAt: serverNow() }
     event('joined', { playerId: res.session.playerId })
     setSnapshot(res.snapshot)
-    if (stopped) return
 
     const joined = res.session
     draftSync = createMultiplayerDraftSync({
@@ -612,13 +613,13 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
 
   const stop = async (stopOptions: { leave?: boolean } = {}): Promise<void> => {
     if (stopped) return
+    stopped = true
+    if (screenTimer) clearInterval(screenTimer)
+    if (chatTimer) clearTimeout(chatTimer)
     if (stopOptions.leave && session) {
       // What the screen sends when the player leaves a finished room.
       await request('leave_room', { ...seat(), abandon: true }).catch(() => {})
     }
-    stopped = true
-    if (screenTimer) clearInterval(screenTimer)
-    if (chatTimer) clearTimeout(chatTimer)
     draftSync?.reset()
     connection?.dispose()
     // Closes every socket of this player's copy of the transport.

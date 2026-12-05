@@ -95,6 +95,7 @@ import { soloCompetitions, type SoloCompetition } from '../soloCompetitions'
 import type { WeekendPoolKind } from '../weekendRotation'
 import { freeDraftName } from '../practiceRun'
 import { HomeJogar } from './HomeJogar'
+import type { CareerCompetition, CareerCompetitionResult } from '../career/types'
 import { jogarStreak } from './jogarData'
 import type { DailyRematchRun, DailyReplayKind } from '../dailyReplayRun'
 import './Home.css'
@@ -137,6 +138,10 @@ export interface GameConfig {
   engineVersion?: number
   // Immutable v8 catalog for future pool reads. Historic v8 saves without a pin use v8-legacy.
   catalogRevision?: string
+  /** Prototype career id; only present on a solo Manager Mode season. */
+  careerId?: string
+  careerCompetition?: CareerCompetition
+  careerResults?: CareerCompetitionResult[]
   // A practice run of the Patrono (src/practiceRun.ts): the XI is hand-picked (no draw) and the
   // campaign counts for nothing. Its saves keep the flag, so a resumed run is still a practice run.
   practice?: true
@@ -166,6 +171,7 @@ interface Props {
   // whether it started (false: the Daily of today cannot be played now).
   dailyRequest?: number | null
   onDailyRequestHandled?: (started: boolean) => void
+  onCareer?: () => void
 }
 
 type LeaderboardState = {
@@ -499,6 +505,7 @@ export function Home({
   onFocusSectionHandled,
   dailyRequest = null,
   onDailyRequestHandled,
+  onCareer,
 }: Props) {
   const nativeExperience = isNativeExperience()
   // A native bundle without a store sells nothing: the Home makes no member call there (the member
@@ -1602,6 +1609,7 @@ export function Home({
           onCampaignOptions={() => openConfigAt('format', true)}
           onCampaignPreload={preloadSelectedPool}
           onCampaignStart={startCurrentGame}
+          onCareer={onCareer}
           onFreeDraft={() => setFreeDraftOpen(true)}
           edition={shellRail ? (
             <>

@@ -111,6 +111,8 @@ interface HomeJogarProps extends JogarDailyHandlers {
   onCampaignStart: () => void
   /** Opens the practice run of the Patrono ("Draft livre (treino)"). Without it the row stays out. */
   onFreeDraft?: () => void
+  /** Opens the first local prototype of Manager Career. */
+  onCareer?: () => void
   /** What closes the tab: the guides of the site, the notice of a member, the ad. */
   children?: ReactNode
   /** Beside the side rail of a desktop: the edition line under the head of the page. */
@@ -476,8 +478,8 @@ function CompetitionCards({ competitions, onPickCompetition }: Pick<HomeJogarPro
 }
 
 function NewCampaign({
-  competitions, onPickCompetition, campaign, onCampaignOptions, onCampaignPreload, onCampaignStart, onFreeDraft, minor, desk = false,
-}: Pick<HomeJogarProps, 'competitions' | 'onPickCompetition' | 'campaign' | 'onCampaignOptions' | 'onCampaignPreload' | 'onCampaignStart' | 'onFreeDraft'> & { minor: boolean; desk?: boolean }) {
+  competitions, onPickCompetition, campaign, onCampaignOptions, onCampaignPreload, onCampaignStart, onFreeDraft, onCareer, minor, desk = false,
+}: Pick<HomeJogarProps, 'competitions' | 'onPickCompetition' | 'campaign' | 'onCampaignOptions' | 'onCampaignPreload' | 'onCampaignStart' | 'onFreeDraft' | 'onCareer'> & { minor: boolean; desk?: boolean }) {
   const chipsRef = useRef<HTMLDivElement | null>(null)
   const selected = competitions.find((item) => item.selected)?.id ?? ''
   // The chosen competition starts in view. Only the row of chips moves, never the page.
@@ -521,6 +523,15 @@ function NewCampaign({
       />
     </AppGroup>
   )
+  const careerEntry = onCareer && (
+    <AppGroup className="jogar-career-entry">
+      <AppRow
+        title={L('Carreira de técnico', 'Manager career', 'Carrera de entrenador')}
+        sub={L('Crie uma carreira e acompanhe uma temporada por vez', 'Create a career and play one season at a time', 'Crea una carrera y juega una temporada a la vez')}
+        onClick={onCareer}
+      />
+    </AppGroup>
+  )
   return (
     <div id="campeonatos" tabIndex={-1} className={`jogar-anchor${minor ? ' is-minor' : ''}`}>
       <AppSection
@@ -538,6 +549,7 @@ function NewCampaign({
               {start}
             </div>
             {freeDraft}
+            {careerEntry}
           </>
         ) : (
           <>
@@ -556,6 +568,7 @@ function NewCampaign({
             {options}
             {start}
             {freeDraft}
+            {careerEntry}
           </>
         )}
       </AppSection>
@@ -566,7 +579,7 @@ function NewCampaign({
 export function HomeJogar({
   onDailyArchive,
   userId, playerName, daily, onDailyPlay, onDailyPreload, onDailyUnlock, onDailyRetryOffer, onRanking, otherDaily, onOtherDaily, onMultiplayer, onQuickPlay, save, onContinue, competitions, onPickCompetition, campaign,
-  onCampaignOptions, onCampaignPreload, onCampaignStart, onFreeDraft, children, edition, band, aside,
+  onCampaignOptions, onCampaignPreload, onCampaignStart, onFreeDraft, onCareer, children, edition, band, aside,
 }: HomeJogarProps) {
   const [moreOpen, setMoreOpen] = useState(false)
   // Beside the side rail of a desktop: the same sections, in two columns.
@@ -643,6 +656,7 @@ export function HomeJogar({
       onCampaignPreload={onCampaignPreload}
       onCampaignStart={onCampaignStart}
       onFreeDraft={onFreeDraft}
+      onCareer={onCareer}
       minor={!!save}
       desk={desk}
     />

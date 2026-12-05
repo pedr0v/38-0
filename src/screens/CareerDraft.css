@@ -1,0 +1,333 @@
+.career-draft {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 24px 18px max(48px, var(--safe-bottom));
+  color: var(--ink);
+  display: grid;
+  gap: 18px;
+}
+
+.career-draft-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 16px;
+}
+
+.career-draft-kicker {
+  margin: 0 0 6px;
+  color: var(--green-dark);
+  font: 700 0.76rem/1.3 var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+}
+
+.career-draft-head h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.career-draft-sub {
+  margin: 8px 0 0;
+  color: rgba(var(--ink-rgb), 0.78);
+  font-size: 0.95rem;
+  max-width: 64ch;
+}
+
+.career-draft-bars {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(260px, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-card);
+  box-shadow: var(--shadow);
+}
+
+.career-draft-stat {
+  display: grid;
+  gap: 6px;
+}
+
+.career-draft-stat > span {
+  font-size: 0.8rem;
+  color: rgba(var(--ink-rgb), 0.72);
+  font-weight: 700;
+}
+
+.career-draft-stat > strong.is-danger {
+  color: var(--red);
+}
+
+.career-draft-meter {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(var(--ink-rgb), 0.14);
+  overflow: hidden;
+}
+
+.career-draft-meter-fill {
+  height: 100%;
+  background: var(--green);
+  transition: width 0.2s ease;
+}
+
+.career-draft-meter-fill.is-danger {
+  background: var(--red);
+}
+
+.career-draft-sectors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.career-draft-sectors > div {
+  display: grid;
+  place-items: center;
+  padding: 6px 4px;
+  border: 1px solid rgba(var(--ink-rgb), 0.28);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.career-draft-sectors > div.is-warn {
+  border-color: var(--red);
+  background: rgba(210, 45, 45, 0.08);
+}
+
+.career-draft-sectors span {
+  font: 700 0.7rem/1.2 var(--font-mono, monospace);
+  color: rgba(var(--ink-rgb), 0.7);
+}
+
+.career-draft-sectors strong {
+  font-size: 1.15rem;
+}
+
+.career-draft-alert {
+  margin: 0;
+  padding: 10px 14px;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  background: rgba(210, 45, 45, 0.08);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.career-draft-board {
+  display: grid;
+  gap: 12px;
+}
+
+.career-draft-board-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.career-draft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.career-draft-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-card);
+  box-shadow: var(--shadow);
+}
+
+.career-draft-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.career-draft-pos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.career-draft-pos {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  font: 800 0.74rem/1.2 var(--font-mono, monospace);
+  background: var(--paper);
+}
+
+.career-draft-pos.is-gol { background: #ffe08a; color: #1b1b1b; }
+.career-draft-pos.is-def { background: #cde8ff; color: #112233; }
+.career-draft-pos.is-mid { background: #d6f5d6; color: #123012; }
+.career-draft-pos.is-att { background: #ffd6d6; color: #3a1010; }
+
+.career-draft-ovr {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--yellow);
+  color: #111;
+}
+
+.career-draft-ovr span {
+  font: 800 0.68rem/1 var(--font-mono, monospace);
+}
+
+.career-draft-ovr strong {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.career-draft-card-body {
+  display: grid;
+  gap: 6px;
+}
+
+.career-draft-card-body h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.career-draft-origin {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(var(--ink-rgb), 0.72);
+}
+
+.career-draft-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.career-draft-meta span {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(var(--ink-rgb), 0.08);
+}
+
+.career-draft-meta span.is-upside {
+  background: rgba(32, 148, 72, 0.18);
+  color: var(--green-dark);
+}
+
+.career-draft-econ {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.22);
+}
+
+.career-draft-econ small {
+  display: block;
+  font-size: 0.73rem;
+  color: rgba(var(--ink-rgb), 0.68);
+}
+
+.career-draft-econ strong {
+  font-size: 0.9rem;
+}
+
+.career-draft-pick-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.career-draft-done-box {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--paper-card);
+  box-shadow: var(--shadow);
+}
+
+.career-draft-done-box h2 {
+  margin: 0;
+}
+
+.career-draft-done-box p {
+  margin: 0;
+  line-height: 1.5;
+  color: rgba(var(--ink-rgb), 0.8);
+}
+
+.career-draft-roster {
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-card);
+  display: grid;
+  gap: 10px;
+}
+
+.career-draft-roster h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.career-draft-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.career-draft-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 0.8rem;
+}
+
+.career-draft-chip small {
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.career-draft-chip em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+@media (max-width: 680px) {
+  .career-draft-bars {
+    grid-template-columns: 1fr;
+  }
+
+  .career-draft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .career-draft-head {
+    flex-direction: column;
+  }
+}

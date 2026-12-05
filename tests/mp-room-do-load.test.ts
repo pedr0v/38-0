@@ -797,7 +797,14 @@ describe('the verdict and the report of a run', () => {
       runtime: summarizeRuntimeLines([]),
       transitions: [{ key: 'live:1', firstAt: 3_000, reached: 2, missing: 0, p50: 200, p95: 400, max: 400 }],
     }
-    const rows = formatDoComparison([legacy, doResult()]).split('\n')
+    const reconnects = {
+      drop: { planned: 1, cut: 1 },
+      rows: [{
+        cause: 'cut by the driver (a network that went away)', count: 1, recovered: 1, notRecovered: 0,
+        p50: 225, p95: 225, max: 225,
+      }],
+    }
+    const rows = formatDoComparison([{ ...legacy, reconnects }, doResult({ reconnects })]).split('\n')
     const row = (title: string) => rows.find((line) => line.startsWith(`| ${title} |`))
     expect(rows[2]).toBe('| | 2 legacy | 2 unit |')
     expect(row('Runtime')).toBe('| Runtime | legacy (Edge Function) | Durable Object (fixture) |')
@@ -807,6 +814,9 @@ describe('the verdict and the report of a run', () => {
     expect(row('Failed requests')).toBe('| Failed requests | 0 | 0 |')
     expect(row('join_room: p50 / p95 / p99 / max ms (calls)')).toBe('| join_room: p50 / p95 / p99 / max ms (calls) | 300 / 300 / - / 300 (1) | 40 / 40 / 40 / 40 (1) |')
     expect(row('get_room: p50 / p95 / p99 / max ms (calls)')).toBe('| get_room: p50 / p95 / p99 / max ms (calls) | 700 / 700 / - / 700 (1) | - |')
+    expect(row('Socket cuts performed / planned')).toBe('| Socket cuts performed / planned | 1 / 1 | 1 / 1 |')
+    expect(row('Cut recovery: p50 / p95 / max ms')).toBe('| Cut recovery: p50 / p95 / max ms | 225 / 225 / 225 | 225 / 225 / 225 |')
+    expect(row('Recovery measured until')).toBe('| Recovery measured until | Realtime room channel resubscribed | room welcome after reconnect |')
     expect(row('Slowest room change, max ms')).toBe('| Slowest room change, max ms | 400 | 1 |')
   })
 })

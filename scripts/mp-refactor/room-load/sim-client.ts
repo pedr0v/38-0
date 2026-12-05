@@ -11,7 +11,7 @@
 //   that src/screens/Multiplayer.tsx takes in React effects (start the draft when the lobby fills,
 //   kick the round off, ready up after the broadcast) are repeated here by hand; each block names
 //   the effect it follows. When that screen changes, this file has to follow it.
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient, type SupabaseClientOptions } from '@supabase/supabase-js'
 import { setLoadTestSupabase } from './supabase-shim'
 import { connectMultiplayerRoom, multiplayerRequest, type RoomConnection } from '../../../src/multiplayerClient'
 import { createMultiplayerDraftSync, type MultiplayerDraftSync } from '../../../src/multiplayerDraftSync'
@@ -101,6 +101,8 @@ export interface SimClientOptions {
   behaviour: SimBehaviour
   seed: number
   record: (event: SimEvent) => void
+  realtimeTransport?: NonNullable<SupabaseClientOptions<'public'>['realtime']>['transport']
+  onRealtimeStatus?: (connected: boolean) => void
 }
 
 export interface SimClient {
@@ -211,14 +213,17 @@ export function createSimClient(options: SimClientOptions): SimClient {
   let readyClick: { key: string; at: number } | null = null
   let rejoinAttempted = false
 
+  const origin = new URL(options.supabaseUrl).origin
   const timedFetch: typeof fetch = async (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-    if (!url.includes(FUNCTION_PATH)) return fetch(input, init)
+    if (new URL(url).origin !== origin) throw new Error('refusing a request outside the local endpoint')
+    const requestInit: RequestInit = { ...init, redirect: 'error' }
+    if (!url.includes(FUNCTION_PATH)) return fetch(input, requestInit)
     const requestBody = typeof init?.body === 'string' ? init.body : ''
     const action = /"action":"([a-z_]+)"/.exec(requestBody)?.[1] ?? 'unknown'
     const startedAt = performance.now()
     try {
-      const response = await fetch(input, init)
+      const response = await fetch(input, requestInit)
       const buffer = await response.arrayBuffer()
       const ms = performance.now() - startedAt
       const head = new TextDecoder().decode(buffer.slice(0, 256))
@@ -516,6 +521,7 @@ export function createSimClient(options: SimClientOptions): SimClient {
     const client = createClient(options.supabaseUrl, options.anonKey, {
       auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: false },
       global: { fetch: timedFetch },
+      realtime: { transport: options.realtimeTransport },
     })
     supabase = client
     // Count every broadcast this player receives, next to the handlers of the room connection.
@@ -569,6 +575,7 @@ export function createSimClient(options: SimClientOptions): SimClient {
       onChat: () => {},
       onRealtimeStatus: (connected) => {
         realtimeConnected = connected
+        options.onRealtimeStatus?.(connected)
         record({ type: 'realtime', at: Date.now(), client: index, connected })
       },
       onError: async (error, requestClass) => {

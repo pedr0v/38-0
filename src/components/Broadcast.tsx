@@ -222,11 +222,21 @@ interface MatchBroadcastTickerProps {
   shootout?: readonly BroadcastShootoutKick[]
   finishWithoutShootout?: boolean
   holdMsAtMinute: (minute: number) => number
-  onMinute?: (minute: number) => void
+  presentationCountAtMinute?: (minute: number) => number
+  onPresentationTimeout?: () => void
+  presentationTimeoutMs?: number
+  onPresentation?: (minute: number, index: number) => void
+  onMinute?: (minute: number, presented: number) => void
   onShootoutKick?: (kick: BroadcastShootoutKick, index: number) => void
   onFinish?: () => void
   onProgress?: (progress: MatchBroadcastProgress) => void
-  children: (progress: MatchBroadcastProgress) => ReactNode
+  children: (progress: MatchBroadcastProgress, presentation: MatchMinutePresentation | null) => ReactNode
+}
+
+export interface MatchMinutePresentation {
+  minute: number
+  shown: number
+  showNext: (index: number) => void
 }
 
 interface InternalMatchBroadcastProgress {
@@ -234,6 +244,9 @@ interface InternalMatchBroadcastProgress {
   hold: number
   kicksShown: number
   ended: boolean
+  presentation: { minute: number; shown: number; held: boolean; waitedMs: number } | null
+  presentationFailed: boolean
+  presentedAtClock: number
 }
 
 export function MatchBroadcastTicker({
@@ -246,6 +259,10 @@ export function MatchBroadcastTicker({
   shootout,
   finishWithoutShootout = false,
   holdMsAtMinute,
+  presentationCountAtMinute,
+  onPresentation,
+  onPresentationTimeout,
+  presentationTimeoutMs = 30_000,
   onMinute,
   onShootoutKick,
   onFinish,
@@ -257,17 +274,25 @@ export function MatchBroadcastTicker({
     hold: 0,
     kicksShown: initialKicksShown,
     ended: false,
+    presentation: null,
+    presentationFailed: false,
+    presentedAtClock: 0,
   }))
   const processedClockRef = useRef(initialClock)
   const processedKicksRef = useRef(initialKicksShown)
   const finishedRef = useRef(false)
+  const processedPresentationRef = useRef({ minute: initialClock, shown: 0 })
   const tickMs = speed === 'normal' ? 240 : 60
 
   useEffect(() => {
-    setProgress({ clock: initialClock, hold: 0, kicksShown: initialKicksShown, ended: false })
+    setProgress({
+      clock: initialClock, hold: 0, kicksShown: initialKicksShown, ended: false,
+      presentation: null, presentationFailed: false, presentedAtClock: 0,
+    })
     processedClockRef.current = initialClock
     processedKicksRef.current = initialKicksShown
     finishedRef.current = false
+    processedPresentationRef.current = { minute: initialClock, shown: 0 }
   }, [resetKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -287,22 +312,49 @@ export function MatchBroadcastTicker({
           return { ...current, ended: true }
         }
         const clock = current.clock + 1
+        const count = current.presentationFailed ? 0 : presentationCountAtMinute?.(clock) ?? 0
+        const shown = current.presentation?.shown ?? 0
+        if (shown < count) {
+          if (!current.presentation) return { ...current, presentation: { minute: clock, shown: 0, held: false, waitedMs: 0 } }
+          const waitedMs = current.presentation.waitedMs + tickMs
+          if (waitedMs >= presentationTimeoutMs) return { ...current, presentationFailed: true }
+          return { ...current, presentation: { ...current.presentation, waitedMs } }
+        }
         const holdMs = holdMsAtMinute(clock)
+        const hold = holdMs > 0 ? Math.max(1, Math.round(holdMs / tickMs)) : 0
+        // Keep a goal on screen before the interval, final whistle or other minute effects.
+        if (current.presentation && shown > 0 && !current.presentation.held && hold > 0) {
+          return { ...current, hold: hold - 1, presentation: { ...current.presentation, held: true } }
+        }
         return {
           ...current,
           clock,
-          hold: holdMs > 0 ? Math.max(1, Math.round(holdMs / tickMs)) : 0,
+          hold: current.presentation?.held ? 0 : hold,
+          presentation: null,
+          presentedAtClock: shown,
         }
       })
     }, tickMs)
     return () => window.clearInterval(timer)
-  }, [paused, progress.ended, matchEnd, shootout, tickMs, holdMsAtMinute])
+  }, [paused, progress.ended, matchEnd, shootout, tickMs, holdMsAtMinute, presentationCountAtMinute, presentationTimeoutMs])
+
+  useEffect(() => {
+    const minute = progress.presentation?.minute ?? progress.clock
+    const shown = progress.presentation?.shown ?? progress.presentedAtClock
+    const processed = processedPresentationRef.current
+    for (let index = processed.minute === minute ? processed.shown : 0; index < shown; index += 1) {
+      onPresentation?.(minute, index)
+    }
+    processedPresentationRef.current = { minute, shown }
+  }, [progress.clock, progress.presentation, progress.presentedAtClock, onPresentation])
 
   useEffect(() => {
     if (progress.clock <= processedClockRef.current) return
-    for (let minute = processedClockRef.current + 1; minute <= progress.clock; minute += 1) onMinute?.(minute)
+    for (let minute = processedClockRef.current + 1; minute <= progress.clock; minute += 1) {
+      onMinute?.(minute, minute === progress.clock ? progress.presentedAtClock : 0)
+    }
     processedClockRef.current = progress.clock
-  }, [progress.clock, onMinute])
+  }, [progress.clock, progress.presentedAtClock, onMinute])
 
   useEffect(() => {
     if (progress.kicksShown <= processedKicksRef.current) return
@@ -329,7 +381,21 @@ export function MatchBroadcastTicker({
     onFinish?.()
   }, [progress.ended, shootout, finishWithoutShootout, onFinish])
 
-  return children(publicProgress)
+  useEffect(() => {
+    if (progress.presentationFailed) onPresentationTimeout?.()
+  }, [progress.presentationFailed, onPresentationTimeout])
+
+  const presentation = progress.presentation
+  return children(publicProgress, presentation && {
+    minute: presentation.minute,
+    shown: presentation.shown,
+    showNext: (index) => {
+      setProgress((current) => {
+        if (current.presentation?.minute !== presentation.minute || current.presentation.shown !== index) return current
+        return { ...current, presentation: { ...current.presentation, shown: index + 1, waitedMs: 0 } }
+      })
+    },
+  })
 }
 
 interface BroadcastClockProps {

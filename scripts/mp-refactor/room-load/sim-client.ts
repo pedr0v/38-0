@@ -123,12 +123,12 @@ function clientRequestId(prefix: string): string {
 }
 
 // src/screens/Multiplayer.tsx `multiplayerQueueRoom`.
-function queueRoom(room: MultiplayerRoom): boolean {
+export function queueRoom(room: MultiplayerRoom): boolean {
   return room.competition === 'weekend' || !!room.settings?.dailyChallenge?.key
 }
 
 // src/screens/Multiplayer.tsx `liveClockFrom`.
-function liveClockFrom(createdAt: string, speed: MultiplayerLiveSpeed, duration: number, now: number, fixture: MultiplayerLiveFixture): number {
+export function liveClockFrom(createdAt: string, speed: MultiplayerLiveSpeed, duration: number, now: number, fixture: MultiplayerLiveFixture): number {
   const created = Date.parse(createdAt)
   if (!Number.isFinite(created)) return 0
   let elapsed = Math.max(0, now - created)
@@ -147,7 +147,7 @@ function liveClockFrom(createdAt: string, speed: MultiplayerLiveSpeed, duration:
   return clock
 }
 
-function broadcastComplete(liveState: MultiplayerLiveState, now: number): boolean {
+export function broadcastComplete(liveState: MultiplayerLiveState, now: number): boolean {
   return multiplayerLiveStateBroadcastComplete(liveState, (fixture) => liveClockFrom(
     liveState.createdAt,
     liveState.speed ?? 'normal',
@@ -158,7 +158,7 @@ function broadcastComplete(liveState: MultiplayerLiveState, now: number): boolea
 }
 
 // src/screens/Multiplayer.tsx `isPlayerCampaignOver`.
-function campaignOver(liveState: MultiplayerLiveState | null, playerId: string): boolean {
+export function campaignOver(liveState: MultiplayerLiveState | null, playerId: string): boolean {
   if (!liveState || liveState.phase === 'league') return false
   if (liveState.championPlayerId === playerId) return false
   if (liveState.eliminatedPlayerIds?.includes(playerId)) return true
@@ -168,7 +168,7 @@ function campaignOver(liveState: MultiplayerLiveState | null, playerId: string):
 }
 
 // The simulated player takes the best player of the current squad that still fits the XI.
-function bestPick(draft: DraftState): { playerIndex: number; slotIndex: number } | null {
+export function bestPick(draft: DraftState): { playerIndex: number; slotIndex: number } | null {
   let best: { playerIndex: number; slotIndex: number; overall: number } | null = null
   draft.current.players.forEach((player, playerIndex) => {
     const slots = eligibleSlotsFor(player, draft)

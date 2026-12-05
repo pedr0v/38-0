@@ -59,12 +59,12 @@ import { promisify } from 'node:util'
 import { percentile } from './phase0-baseline.mjs'
 
 const run = promisify(execFile)
-const PHASES = ['lobby', 'draft', 'matches', 'end']
+export const PHASES = ['lobby', 'draft', 'matches', 'end']
 const SERVICES = ['edge_runtime', 'db', 'rest', 'realtime', 'auth', 'kong']
 const SAMPLE_MS = 5_000
 // Answers the app treats as normal: a seat that asks to start before the queue room is full.
 const EXPECTED_ERRORS = new Set(['arena-waiting'])
-const P95_TARGET_MS = 1_000
+export const P95_TARGET_MS = 1_000
 
 /** The load test only ever talks to a stack on this machine. */
 export function assertLocalApi(url) {
@@ -276,15 +276,15 @@ export function verdict(result) {
   return { pass: reasons.length === 0, reasons }
 }
 
-function ms(value) {
+export function ms(value) {
   return value == null ? '-' : String(Math.round(value))
 }
 
-function kb(bytes) {
+export function kb(bytes) {
   return bytes >= 1024 ? `${(bytes / 1024).toFixed(bytes >= 102_400 ? 0 : 1)} kB` : `${bytes} B`
 }
 
-function errorList(codes) {
+export function errorList(codes) {
   const entries = Object.entries(codes)
   return entries.length ? entries.map(([code, count]) => `${code} ×${count}`).join(', ') : '-'
 }
@@ -394,7 +394,7 @@ export function formatComparison(results) {
 // ---------------------------------------------------------------------------------------------
 // Everything below talks to the local stack.
 
-function option(args, name, fallback) {
+export function option(args, name, fallback) {
   const index = args.indexOf(name)
   if (index < 0) return fallback
   const value = args[index + 1]
@@ -402,7 +402,7 @@ function option(args, name, fallback) {
   return value
 }
 
-function sleep(msDelay) {
+export function sleep(msDelay) {
   return new Promise((done) => setTimeout(done, msDelay))
 }
 
@@ -413,33 +413,40 @@ function poolGroup(competition) {
   return `multi-${competition}`
 }
 
-async function buildSimBundle(outDir) {
-  const { build } = await import('esbuild')
-  const outfile = join(outDir, 'sim-client.mjs')
+// `entry` is a file of room-load/: this tool's own player, or the one of room-load-do.mjs, which
+// also adds values to the bundle's `import.meta.env`.
+export async function buildSimBundle(outDir, entry = 'sim-client.ts', env = {}) {
+  // Use the same SSR bundling mode as the replay-pool exporter to resolve the catalog's Vite globs.
+  const { build } = await import('vite')
+  const filename = entry.replace(/\.ts$/, '.mjs')
   await build({
-    entryPoints: [join(import.meta.dirname, 'room-load', 'sim-client.ts')],
-    outfile,
-    bundle: true,
-    platform: 'node',
-    format: 'esm',
-    target: 'node22',
+    root: resolve(import.meta.dirname, '../..'),
+    configFile: false,
+    envFile: false,
+    publicDir: false,
     logLevel: 'error',
     define: {
-      'import.meta.env': JSON.stringify({ SSR: true, DEV: false, PROD: true, MODE: 'load-test' }),
+      ...Object.fromEntries(Object.entries(env).map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)])),
       __BUILD_SHA__: JSON.stringify('load-test'),
     },
-    plugins: [{
-      name: 'load-test-supabase',
-      setup(plugin) {
-        plugin.onResolve({ filter: /\/lib\/supabase$/ }, () => ({ path: join(import.meta.dirname, 'room-load', 'supabase-shim.ts') }))
-      },
-    }],
+    resolve: {
+      alias: [{ find: /.*\/lib\/supabase$/, replacement: join(import.meta.dirname, 'room-load', 'supabase-shim.ts') }],
+    },
+    ssr: { noExternal: true },
+    build: {
+      ssr: join(import.meta.dirname, 'room-load', entry),
+      outDir,
+      emptyOutDir: false,
+      minify: false,
+      target: 'node22',
+      rollupOptions: { output: { entryFileNames: filename, codeSplitting: false } },
+    },
   })
-  return outfile
+  return join(outDir, filename)
 }
 
-async function api(env, path, { method = 'GET', body, headers = {} } = {}) {
-  const response = await fetch(`${env.API_URL}${path}`, {
+export async function api(env, path, { method = 'GET', body, headers = {}, fetchImpl = fetch } = {}) {
+  const response = await fetchImpl(`${env.API_URL}${path}`, {
     method,
     headers: {
       apikey: env.SERVICE_ROLE_KEY,

@@ -42,8 +42,10 @@ import {
   workerdOf,
 } from '../scripts/mp-refactor/room-load-do.mjs'
 import { summarizeRequests, summarizeRuntimeLines, summarizeServerLogs } from '../scripts/mp-refactor/room-load.mjs'
+import { createDoSimClient, type DoSimClientOptions } from '../scripts/mp-refactor/room-load/sim-client-do'
 import { mulberry32 } from '../src/engine/rng'
 import { activeEngineVersion } from '../src/engineSchedule'
+import { REMOTE_FLAGS_OVERRIDE_KEY, resetRemoteFlagsForTests } from '../src/remoteFlags'
 import { leagueEngineVersionAtStart } from '../supabase/functions/_shared/competitionLaunch.ts'
 import { encodeClientMessage, encodeServerMessage } from '../supabase/functions/_shared/mpCore/protocol.ts'
 import { MULTIPLAYER_ROOM_SIZES } from '../supabase/functions/_shared/multiplayerRoomCreate.ts'
@@ -328,7 +330,7 @@ describe('frames as the driver reads them', () => {
     terminate() { this.terminated = true }
   }
 
-  function measured(origin = 'http://127.0.0.1:8787') {
+  function measured(origin = 'http://127.0.0.1:8787', canJoin = () => true) {
     let clock = 1_000
     const seen: { connections: Record<string, unknown>[]; frames: unknown[][]; closed: Record<string, unknown>[] } = { connections: [], frames: [], closed: [] }
     const Socket = measuredSocketCtor({
@@ -341,9 +343,26 @@ describe('frames as the driver reads them', () => {
         closed: (conn: Record<string, unknown>) => { seen.closed.push(conn) },
       },
       now: () => clock,
+      canJoin,
     })
     return { Socket, seen, tick: (ms: number) => { clock += ms } }
   }
+
+  it('blocks a join at the wire deadline and keeps other frames available for shutdown', () => {
+    let now = 1000
+    const admission = createPlayerAdmission(1050, () => now)
+    const { Socket, seen } = measured(undefined, admission.isOpen)
+    const socket = new Socket('ws://127.0.0.1:8787/v1/rooms/ABC2345/ws')
+    const id = 'aaaaaaaa-aaaa-4aaa-8aaa-000000000001'
+    const joinSeat = encodeClientMessage({ type: 'cmd', id, op: 'join_seat', args: {} })
+    socket.send(joinSeat)
+    now = 1050
+    expect(() => socket.send(joinSeat)).toThrow('player admission closed')
+    const leave = encodeClientMessage({ type: 'cmd', id, op: 'leave', args: {} })
+    socket.send(leave)
+    expect(FakeSocket.last.sent).toEqual([joinSeat, leave])
+    expect(seen.frames.map(([, kind]) => kind)).toEqual(['cmd:join_seat', 'cmd:leave'])
+  })
 
   it('a measured socket counts frames and bytes both ways, the handshake and the welcome', () => {
     const { Socket, seen, tick } = measured()
@@ -773,6 +792,99 @@ describe('the verdict and the report of a run', () => {
 })
 
 describe('player admission shutdown', () => {
+  function simulatedPlayer(admission: ReturnType<typeof createPlayerAdmission>, overrides: Partial<DoSimClientOptions> = {}) {
+    const sockets: Socket[] = []
+    class Socket {
+      onopen: ((event: unknown) => void) | null = null
+      onmessage: ((event: { data: unknown }) => void) | null = null
+      onclose = null
+      onerror = null
+      send = vi.fn()
+      close = vi.fn()
+      constructor() { sockets.push(this) }
+    }
+    const record = vi.fn()
+    const client = createDoSimClient({
+      index: 0, room: 0, code: 'ABC2345', account: { userId: 'test-player', accessToken: 'synthetic-token' },
+      origin: 'http://127.0.0.1:9', WebSocket: Socket, admission, expectedHumans: 1, pool: [], seed: 1, record,
+      behaviour: {
+        autoReady: false, afkInDraft: false, hostAutoStart: false, hostStartDelayMs: 0, hostStartMaxWaitMs: 0,
+        pickDelayMs: [0, 0], rerollChance: 0, readyClickDelayMs: [0, 0], chatMeanMs: 0,
+      },
+      ...overrides,
+    })
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => key === REMOTE_FLAGS_OVERRIDE_KEY ? JSON.stringify({ mp_room_do: true }) : null,
+    })
+    resetRemoteFlagsForTests()
+    return { client, sockets, record }
+  }
+
+  async function stopSimulatedPlayer(client: ReturnType<typeof createDoSimClient>) {
+    await client.stop()
+    vi.unstubAllGlobals()
+    resetRemoteFlagsForTests()
+  }
+
+  it('closes an already-started client before a late first welcome can send join_seat', async () => {
+    let now = 1000
+    const admission = createPlayerAdmission(1050, () => now)
+    const { client, sockets, record } = simulatedPlayer(admission, {
+      ticket: async () => ({ ticket: 'synthetic-ticket', expiresAt: new Date(Date.now() + 60_000).toISOString() }),
+    })
+    const started = admission.start(0, () => null, () => client.start())
+    // Attach immediately so cleanup on a failing assertion cannot leave a rejected promise.
+    void started.catch(() => {})
+    try {
+      await vi.waitFor(() => expect(sockets).toHaveLength(1))
+      const [socket] = sockets
+      socket.onopen?.({})
+      expect(socket.send.mock.calls.map(([text]) => frameKind(text).kind)).toEqual(['hello'])
+      now = 1050
+      const draining = admission.close()
+      socket.onmessage?.({ data: encodeServerMessage({
+        type: 'welcome', v: 1, role: 'spectator', seq: 0, serverTime: Date.now(), capabilities: {},
+        snapshot: { room: { id: 'room', status: 'lobby' }, players: [] }, chat: [],
+      }) })
+      await Promise.resolve()
+      expect(socket.send.mock.calls.map(([text]) => frameKind(text).kind)).toEqual(['hello'])
+      expect(socket.close).toHaveBeenCalledOnce()
+      await draining
+      expect(record.mock.calls.some(([event]) => event.type === 'joined')).toBe(false)
+    } finally {
+      await stopSimulatedPlayer(client)
+      await admission.close()
+    }
+  })
+
+  it('aborts and drains a pending ticket fetch before admission closes', async () => {
+    const admission = createPlayerAdmission(Infinity)
+    let ticketSignal: AbortSignal | null | undefined
+    let finishFetch!: () => void
+    const fetchTicket = vi.fn<typeof fetch>((_input, init) => new Promise((_resolve, reject) => {
+      ticketSignal = init?.signal
+      finishFetch = () => reject(new DOMException('Canceled', 'AbortError'))
+    }))
+    const { client, sockets } = simulatedPlayer(admission, { fetch: fetchTicket })
+    const started = admission.start(0, () => null, () => client.start())
+    void started.catch(() => {})
+    try {
+      await vi.waitFor(() => expect(fetchTicket).toHaveBeenCalledOnce())
+      const onDrained = vi.fn()
+      const draining = admission.close().then(onDrained)
+      expect(ticketSignal?.aborted).toBe(true)
+      await new Promise<void>((resolve) => setImmediate(resolve))
+      expect(onDrained).not.toHaveBeenCalled()
+      finishFetch()
+      await draining
+      expect(fetchTicket).toHaveBeenCalledOnce()
+      expect(sockets).toHaveLength(0)
+    } finally {
+      finishFetch?.()
+      await stopSimulatedPlayer(client)
+    }
+  })
+
   it('cancels a scheduled join and drains preparation that finishes after the deadline', async () => {
     let now = 1000
     let releaseImport!: () => void

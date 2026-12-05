@@ -332,7 +332,7 @@ export function frameKind(text) {
  * went away (no close frame), once it is open and welcomed; `dispose()` ends one that is
  * still closing when the run stops.
  */
-export function measuredSocketCtor({ Base, baseOptions, origin, tap, now = () => performance.now() }) {
+export function measuredSocketCtor({ Base, baseOptions, origin, tap, now = () => performance.now(), canJoin = () => true }) {
   return class MeasuredSocket {
     /** @type {((event: unknown) => void) | null} */
     onopen = null
@@ -403,11 +403,14 @@ export function measuredSocketCtor({ Base, baseOptions, origin, tap, now = () =>
 
     send(data) {
       const text = String(data)
+      const kind = frameKind(text)
+      // The deadline can elapse before the shutdown timer runs, including during a reconnect.
+      if (kind.op === 'join_seat' && !canJoin()) throw new DriverError('player admission closed')
       const bytes = Buffer.byteLength(text)
       this.inner.send(text)
       this.conn.framesOut += 1
       this.conn.bytesOut += bytes
-      tap.frame(this.conn, 'out', frameKind(text), bytes)
+      tap.frame(this.conn, 'out', kind, bytes)
     }
 
     close(code, reason) {
@@ -1060,7 +1063,7 @@ async function startFixture({ poolKey, poolText }) {
   }
 }
 
-/** Cancels scheduled joins and waits for preparation and admitted starts to settle. */
+/** Cancels scheduled and active joins and waits for their preparation and cleanup. */
 export function createPlayerAdmission(deadline, now = Date.now) {
   const controller = new AbortController()
   const { signal } = controller
@@ -1069,7 +1072,6 @@ export function createPlayerAdmission(deadline, now = Date.now) {
   return {
     signal,
     isOpen,
-    seal: () => controller.abort(),
     start(offsetMs, prepare, admit) {
       const start = (async () => {
         if (offsetMs > 0) {
@@ -1493,7 +1495,11 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
           code: made.code,
           account: { userId: player.account.userId, accessToken: player.account.accessToken },
           origin,
-          WebSocket: measuredSocketCtor({ Base, baseOptions: address ? { headers: { 'CF-Connecting-IP': address } } : undefined, origin, tap: tapOf(player) }),
+          WebSocket: measuredSocketCtor({
+            Base, baseOptions: address ? { headers: { 'CF-Connecting-IP': address } } : undefined,
+            origin, tap: tapOf(player), canJoin: admission.isOpen,
+          }),
+          admission,
           ...(fixture ? { ticket: (code, _account, formationId) => signTicket(player, code, formationId) } : {}),
           fetch: timedFetchOf(player),
           firstTicket: player.host ? made.ticket : null,
@@ -1537,10 +1543,10 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
         if (Date.now() - allFinishedAt >= config.lingerS * 1000) break
       }
     }
-    admission.seal()
     const endedAt = Date.now()
     const endedPerf = performance.now()
     if (plannedCuts > 0) log(`reconnect scenario total: ${cut} of ${plannedCuts} planned sockets cut`)
+    await Promise.all([admission.close(), Promise.allSettled(roomReady)])
 
     // The room as a socket that comes now reads it: no ticket, the welcome's snapshot.
     const observe = (code) => new Promise((done) => {

@@ -1,5 +1,5 @@
 // One simulated human seat of a Durable Object room, for the load driver of the new runtime
-// (scripts/mp-refactor/room-load-do.mjs). Not part of the app or of the test suite. `tsc -b`
+// (scripts/mp-refactor/room-load-do.mjs). Not part of the app. `tsc -b`
 // typechecks it through tsconfig.scripts.json; the driver bundles it with esbuild and loads the
 // bundle once per player, so every player has its own copy of the client modules (the socket
 // table of src/mpRoomTransport.ts, the create memory of src/mpRoomApi.ts, the server clock).
@@ -25,6 +25,7 @@
 //   are repeated here by hand; each block names the effect it follows. When that screen changes,
 //   this file has to follow it, as scripts/mp-refactor/room-load/sim-client.ts does for the
 //   legacy runtime (the helpers both players share are imported from there).
+import { setTimeout as delay } from 'node:timers/promises'
 import { CLIENT_BUILD_ID } from '../../../src/clientBuild'
 import { ENGINE_FINGERPRINT } from '../../../src/engine/engineFingerprint.generated'
 import { activeEngineVersion } from '../../../src/engineSchedule'
@@ -51,10 +52,10 @@ import {
 } from '../../../src/multiplayer'
 import { nextMultiplayerRoundAvailable } from '../../../src/multiplayerLive'
 import { multiplayerLobbyAutoStartKey } from '../../../src/multiplayerPolling'
-import { createMpRoom, mpRoomSocketUrl, type MpRoomCreateInput, type MpRoomCreateResult } from '../../../src/mpRoomApi'
+import { createMpRoom, mpRoomSocketUrl, mpRoomTicketSource, type MpRoomCreateInput, type MpRoomCreateResult } from '../../../src/mpRoomApi'
 import { mpRoomPlayerConnected } from '../../../src/mpRoomPresence'
 import { openMpRoomSocket, type MpRoomTicket, type MpWebSocketCtor } from '../../../src/mpRoomSocket'
-import { primeMpRoomSocket, setMpRoomTransportDepsForTests, type MpRoomAccount } from '../../../src/mpRoomTransport'
+import { primeMpRoomSocket, setMpRoomTransportDepsForTests, type MpRoomAccount, type MpRoomTransportDeps } from '../../../src/mpRoomTransport'
 import { isDraftDone, pickPlayer, potPicksFor, reroll, rerollBudget, startDraft, type DraftState } from '../../../src/engine/draft'
 import { xiFromDraft } from '../../../src/engine/dailyReplay'
 import { FORMATIONS } from '../../../src/engine/formations'
@@ -114,6 +115,7 @@ export interface DoSimClientOptions {
   origin: string
   /** The driver's measured WebSocket class of this player. */
   WebSocket: MpWebSocketCtor
+  admission: { signal: AbortSignal; isOpen: () => boolean }
   /** Fixture target: the ticket of a connect, signed by the driver. Absent: mp-api's ticket route. */
   ticket?: (code: string, account: MpRoomAccount, formationId: string | undefined) => Promise<MpRoomTicket | null>
   /** The driver's timed fetch (tickets). */
@@ -166,6 +168,10 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
   let session: MultiplayerSession | null = null
   let snapshot: MultiplayerSnapshot | null = null
   let stopped = false
+  let stopping: Promise<void> | undefined
+  const tickets = new Set<Promise<MpRoomTicket | null>>()
+  const ticketController = new AbortController()
+  const ticketSignal = ticketController.signal
   let busy = false
   let linked = false
   let left: string | null = null
@@ -514,28 +520,50 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
     }, delay)
   }
 
-  const start = async (): Promise<void> => {
-    // The seams of src/mpRoomTransport.ts. `open` is its own default (`defaultOpen`) with the
-    // measured WebSocket class in place of the global one.
-    setMpRoomTransportDepsForTests({
-      session: async () => options.account,
-      ...(options.ticket ? { ticket: options.ticket } : {}),
-      open: (roomCode, socketOptions, handlers) => openMpRoomSocket({
+  // Each bundle owns its transport. Closing it wakes joins still waiting for a welcome or ack.
+  const transport: MpRoomTransportDeps = {
+    session: async () => ticketSignal.aborted ? null : options.account,
+    async ticket(roomCode, account, formationId) {
+      ticketSignal.throwIfAborted()
+      const pending = options.ticket
+        ? options.ticket(roomCode, account, formationId)
+        : mpRoomTicketSource(roomCode, {
+          accessToken: async () => account.accessToken,
+          origin: options.origin,
+          sleep: (ms) => delay(ms, undefined, { signal: ticketSignal }),
+          fetch: (input, init) => {
+            ticketSignal.throwIfAborted()
+            const signal = init?.signal ? AbortSignal.any([ticketSignal, init.signal]) : ticketSignal
+            return (options.fetch ?? fetch)(input, { ...init, signal })
+          },
+        }, () => formationId)()
+      tickets.add(pending)
+      try {
+        return await pending
+      } finally {
+        tickets.delete(pending)
+      }
+    },
+    open(roomCode, socketOptions, handlers) {
+      ticketSignal.throwIfAborted()
+      return openMpRoomSocket({
         url: mpRoomSocketUrl(roomCode, options.origin),
         hello: { clientBuildId: CLIENT_BUILD_ID, engineVersion: activeEngineVersion(), engineFingerprint: ENGINE_FINGERPRINT },
         ...socketOptions,
         WebSocket: options.WebSocket,
-      }, handlers),
-      fetch: options.fetch,
-      origin: options.origin,
-    })
+      }, handlers)
+    },
+  }
+
+  const enter = async (): Promise<void> => {
+    setMpRoomTransportDepsForTests(transport)
     // A room this account created: its socket opens with the creator's ticket (src/mpRoomCreateFlow.ts `settle`).
     if (options.firstTicket) await primeMpRoomSocket(code, options.firstTicket, options.formationId)
-    if (stopped) return
+    if (stopped || !options.admission.isOpen()) return
     touch()
     // `joinRoom` of the screen: the creator of the room joins it as anyone does.
     const res = await request('join_room', { ...(options.formationId ? { formationId: options.formationId } : {}) })
-    if (stopped) return
+    if (stopped || !options.admission.isOpen()) return
     if (!res.ok || !res.snapshot || !res.session) throw new Error(res.error ?? 'join-room-failed')
     session = res.session
     hostStart = { fullAt: null, pressed: false, joinedAt: serverNow() }
@@ -611,8 +639,7 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
     scheduleChat()
   }
 
-  const stop = async (stopOptions: { leave?: boolean } = {}): Promise<void> => {
-    if (stopped) return
+  const stop = (stopOptions: { leave?: boolean } = {}): Promise<void> => stopping ??= (async () => {
     stopped = true
     if (screenTimer) clearInterval(screenTimer)
     if (chatTimer) clearTimeout(chatTimer)
@@ -622,8 +649,25 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
     }
     draftSync?.reset()
     connection?.dispose()
-    // Closes every socket of this player's copy of the transport.
-    setMpRoomTransportDepsForTests(null)
+    ticketController.abort()
+    // Keep this client's closed dependencies installed for any async transport continuation.
+    setMpRoomTransportDepsForTests(transport)
+    await Promise.allSettled(tickets)
+  })()
+
+  const start = async (): Promise<void> => {
+    if (stopped || !options.admission.isOpen()) return
+    const { signal } = options.admission
+    const cancelJoin = () => {
+      if (!session) void stop()
+    }
+    signal.addEventListener('abort', cancelJoin, { once: true })
+    try {
+      await enter()
+    } finally {
+      signal.removeEventListener('abort', cancelJoin)
+      if (!session) await stop()
+    }
   }
 
   return {

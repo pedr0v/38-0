@@ -327,7 +327,8 @@ export function frameKind(text) {
  * A socket the client closes is closed for the record at that moment, as it is for the client
  * (src/mpRoomSocket.ts never waits for the close event); `answeredMs` says how long the room took
  * to answer the close frame, null while it has not. `drop()` cuts the socket as a network that
- * went away (no close frame); `dispose()` ends one that is still closing when the run stops.
+ * went away (no close frame), once it is open and welcomed; `dispose()` ends one that is
+ * still closing when the run stops.
  */
 export function measuredSocketCtor({ Base, baseOptions, origin, tap, now = () => performance.now() }) {
   return class MeasuredSocket {
@@ -415,8 +416,8 @@ export function measuredSocketCtor({ Base, baseOptions, origin, tap, now = () =>
     }
 
     drop() {
-      if (this.conn.closedAt != null) return false
-      this.conn.by ??= 'drop'
+      if (this.inner.readyState !== 1 || this.conn.welcomeMs == null || this.conn.by != null || this.conn.closedAt != null) return false
+      this.conn.by = 'drop'
       if (typeof this.inner.terminate === 'function') this.inner.terminate()
       else this.inner.close()
       return true
@@ -471,16 +472,18 @@ export function summarizeActions(requests, marksByRoom) {
   return rows.sort((a, b) => a.action.localeCompare(b.action) || a.phase.localeCompare(b.phase))
 }
 
+const DRIVER_CUT_CAUSE = 'cut by the driver (a network that went away)'
+
 function closeLabel(conn) {
-  if (conn.by === 'drop') return 'cut by the driver (a network that went away)'
+  if (conn.by === 'drop') return DRIVER_CUT_CAUSE
   if (conn.http != null) return `upgrade refused: HTTP ${conn.http}`
   return `closed by the ${conn.by === 'client' ? 'client' : 'room'}: ${conn.code}${conn.reason ? ` ${diagnosticCode(conn.reason)}` : ''}`
 }
 
 /**
  * Every socket a player lost before the run stopped it, by cause, and whether the app's client
- * came back by itself: a later socket of the same player got its welcome. `recoveryMs` runs from
- * the close to that welcome. `connections` are the records of measuredSocketCtor with `client`
+ * came back by itself: a later socket of the same player got its welcome before the run ended.
+ * `recoveryMs` runs from the close to that welcome. `connections` are the records of measuredSocketCtor with `client`
  * added; a close the client asked for with 1000 (it left, or the run ended) is not a loss.
  */
 export function summarizeRecoveries(connections, stoppedAt) {
@@ -503,7 +506,7 @@ export function summarizeRecoveries(connections, stoppedAt) {
       const group = groups.get(cause) ?? { cause, count: 0, recovered: 0, notRecovered: 0, ms: [], tries: [] }
       group.count += 1
       const later = list.slice(index + 1)
-      const backAt = later.findIndex((next) => next.welcomeMs != null)
+      const backAt = later.findIndex((next) => next.welcomeMs != null && next.createdAt + next.welcomeMs < stoppedAt)
       if (backAt < 0) group.notRecovered += 1
       else {
         group.recovered += 1
@@ -628,8 +631,8 @@ export function isDoResult(result) {
 
 /**
  * The pass rule, the one of the legacy driver where it applies: every room ends, every player gets
- * its seat, no unexpected failure, every socket that was lost came back, p95 of every request under
- * 1 s. A generator that could not keep up makes the run inconclusive, not failed.
+ * its seat, no unexpected failure, every planned cut took place, every socket that was lost came
+ * back, p95 of every request under 1 s. A generator that could not keep up makes the run inconclusive.
  */
 export function verdictDo(result) {
   const reasons = []
@@ -641,6 +644,10 @@ export function verdictDo(result) {
   const rows = result.client.filter((row) => row.phase === 'all')
   const unexpected = rows.reduce((sum, row) => sum + row.unexpectedErrors, 0)
   if (unexpected > 0) reasons.push(`${unexpected} failed requests`)
+  const { planned, cut } = result.reconnects.drop
+  if (cut !== planned) reasons.push(`${cut} of ${planned} planned socket cuts were performed`)
+  const recordedCuts = result.reconnects.rows.find((row) => row.cause === DRIVER_CUT_CAUSE)?.count ?? 0
+  if (cut > 0 && recordedCuts !== cut) reasons.push(`${recordedCuts} of ${cut} performed socket cuts were recorded before the run ended`)
   const lost = result.reconnects.rows.reduce((sum, row) => sum + row.notRecovered, 0)
   if (lost > 0) reasons.push(`${lost} sockets were lost and did not come back`)
   const slow = rows.filter((row) => row.p95 > P95_TARGET_MS).map((row) => `${row.action} ${Math.round(row.p95)} ms`)
@@ -1273,7 +1280,6 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     let sampling = true
     let stopSampler = () => {}
     const samplerStopped = new Promise((done) => { stopSampler = done })
-    let stoppedPerf = Infinity
     const readWorkerd = async () => {
       if (!fixture) return null
       try {
@@ -1366,12 +1372,15 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
 
     // The reconnect scenario, once per room.
     const dropped = new Array(config.rooms).fill(false)
+    const plannedCuts = players.filter((player) => player.cut).length
     let cut = 0
     const dropNow = (room) => {
       dropped[room] = true
-      for (const player of players) {
-        if (player.room === room && player.cut && player.socket?.drop()) cut += 1
-      }
+      const selected = players.filter((player) => player.room === room && player.cut)
+      let roomCuts = 0
+      for (const player of selected) if (player.socket?.drop()) roomCuts += 1
+      cut += roomCuts
+      log(`room ${room + 1}: reconnect scenario, ${roomCuts} of ${selected.length} planned sockets cut`)
     }
 
     const deadline = startedAt + config.maxMinutes * 60_000
@@ -1383,7 +1392,6 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
         const wanted = config.dropShare > 0
         if (wanted && !dropped[room] && at != null && phaseOfRoom(room) === config.dropAt && Date.now() >= at + config.dropAfterS * 1000) {
           dropNow(room)
-          log(`room ${room + 1}: reconnect scenario, ${players.filter((player) => player.room === room && player.cut).length} sockets cut`)
         }
       }
       if (marksByRoom.every((marks) => marks.at(-1).phase === 'end')) {
@@ -1392,6 +1400,8 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
       }
     }
     const endedAt = Date.now()
+    const endedPerf = performance.now()
+    if (plannedCuts > 0) log(`reconnect scenario total: ${cut} of ${plannedCuts} planned sockets cut`)
 
     // The room as a socket that comes now reads it: no ticket, the welcome's snapshot.
     const observe = (code) => new Promise((done) => {
@@ -1432,7 +1442,6 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     const states = players.map((player) => player.client?.state() ?? null)
     log(`stopping (${marksByRoom.map((marks) => marks.at(-1).phase).join(', ')})`)
     await Promise.all(players.map((player, index) => player.client?.stop({ leave: states[index]?.status === 'finished' }).catch(() => {})))
-    stoppedPerf = performance.now()
     await Promise.race([Promise.all(starts), sleep(5_000)])
     // A moment for the room to answer the close frames, then nothing stays half closed.
     await sleep(Math.min(2_000, config.lingerS * 1000))
@@ -1570,8 +1579,8 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
       fanout,
       transitions,
       reconnects: {
-        drop: { planned: players.filter((player) => player.cut).length, cut },
-        rows: summarizeRecoveries(connections, stoppedPerf),
+        drop: { planned: plannedCuts, cut },
+        rows: summarizeRecoveries(connections, endedPerf),
       },
       rateLimits: { http429, ackRateLimited, close4429 },
       server: logs && {

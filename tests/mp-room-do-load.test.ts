@@ -423,7 +423,17 @@ describe('frames as the driver reads them', () => {
     const { Socket, seen } = measured()
     const cut = new Socket('ws://127.0.0.1:8787/v1/rooms/ABC2345/ws')
     const inner = FakeSocket.last
+    expect(cut.drop()).toBe(false)
+    inner.readyState = 1
+    inner.emit('open')
+    expect(cut.drop()).toBe(false)
+    inner.emit('message', { data: '{"type":"welcome"}' })
+    inner.readyState = 2
+    expect(cut.drop()).toBe(false)
+    expect(inner.terminated).toBe(false)
+    inner.readyState = 1
     expect(cut.drop()).toBe(true)
+    expect(cut.drop()).toBe(false)
     expect(inner.terminated).toBe(true)
     expect(inner.closed).toBeNull()
     inner.emit('close', { code: 1006, reason: '' })
@@ -526,6 +536,14 @@ describe('the summaries of a run', () => {
       { cause: 'closed by the client: 4000 no-pong', count: 1, recovered: 1, notRecovered: 0, p50: 620, p95: 620, max: 620, maxTries: 1 },
       { cause: 'closed by the room: 4429 pending-full', count: 1, recovered: 1, notRecovered: 0, p50: 2_050, p95: 2_050, max: 2_050, maxTries: 1 },
     ])
+  })
+
+  it('ignores a welcome that arrives after the measurement window', () => {
+    const rows = summarizeRecoveries([
+      conn(0, 0, { welcomeMs: 10, closedAt: 1_000, code: 1006, by: 'drop' }),
+      conn(0, 1_500, { welcomeMs: 600 }),
+    ], 2_000)
+    expect(rows).toMatchObject([{ count: 1, recovered: 0, notRecovered: 1 }])
   })
 
   it('counts the Workers\' log lines by what happened, and keeps no id', () => {
@@ -691,6 +709,14 @@ describe('the verdict and the report of a run', () => {
     expect(verdictDo(doResult({ client: slow })).reasons).toEqual(['p95 over 1000 ms: mark_live_ready 1001 ms'])
   })
 
+  it.each([
+    { planned: 1, cut: 0, reason: '0 of 1 planned socket cuts were performed' },
+    { planned: 1, cut: 1, reason: '0 of 1 performed socket cuts were recorded before the run ended' },
+  ])('fails when $reason', ({ planned, cut, reason }) => {
+    const result = doResult({ reconnects: { drop: { planned, cut }, rows: [] } })
+    expect(verdictDo(result)).toEqual({ pass: false, inconclusive: false, reasons: [reason] })
+  })
+
   it('a generator that could not keep up makes the run inconclusive, whatever the times say', () => {
     const generator = { ...doResult().generator, loopDelayP99Ms: GENERATOR_LOOP_LIMIT_MS + 1 }
     const check = verdictDo(doResult({ generator }))
@@ -797,6 +823,7 @@ describe.runIf(process.env.MP_ROOM_DO_LOAD_E2E === '1')('a small room through th
     expect(result.commandsUnanswered).toBe(0)
 
     // The socket that was cut came back by itself, with a new ticket.
+    expect(progress).toContain('room 1: reconnect scenario, 1 of 1 planned sockets cut')
     expect(result.reconnects.drop).toMatchObject({ planned: 1, cut: 1 })
     expect(result.reconnects.rows).toHaveLength(1)
     expect(result.reconnects.rows[0]).toMatchObject({ cause: 'cut by the driver (a network that went away)', count: 1, recovered: 1, notRecovered: 0 })

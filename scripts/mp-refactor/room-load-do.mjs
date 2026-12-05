@@ -83,6 +83,7 @@ import { replayPoolFileHash, replayPoolPinnedKey } from '../mp-workers.mjs'
 import { percentile } from './phase0-baseline.mjs'
 import {
   P95_TARGET_MS,
+  DRIVER_CUT_CAUSE,
   PHASES,
   api,
   buildSimBundle,
@@ -93,6 +94,7 @@ import {
   option,
   parseEnvFile,
   phaseAt,
+  playerPlan,
   sleep,
   summarizeRequests,
   summarizeTransitions,
@@ -481,8 +483,6 @@ export function summarizeActions(requests, marksByRoom) {
   return rows.sort((a, b) => a.action.localeCompare(b.action) || a.phase.localeCompare(b.phase))
 }
 
-const DRIVER_CUT_CAUSE = 'cut by the driver (a network that went away)'
-
 function closeLabel(conn) {
   if (conn.by === 'drop') return DRIVER_CUT_CAUSE
   if (conn.http != null) return `upgrade refused: HTTP ${conn.http}`
@@ -818,6 +818,18 @@ export function formatDoComparison(results) {
       return item ? `${ms(item.p50)} / ${ms(item.p95)} / ${ms(item.p99)} / ${ms(item.max)} (${item.calls})` : '-'
     })
   }
+  const cutRow = (result) => result.reconnects?.rows.find((entry) => entry.cause === DRIVER_CUT_CAUSE)
+  row('Recovery measured until', (result) => result.reconnects?.drop.planned
+    ? isDoResult(result) ? 'room welcome after reconnect' : 'Realtime room channel resubscribed'
+    : '-')
+  row('Socket cuts performed / planned', (result) => result.reconnects?.drop.planned
+    ? `${result.reconnects.drop.cut} / ${result.reconnects.drop.planned}`
+    : '-')
+  row('Cut sockets recovered', (result) => result.reconnects?.drop.planned ? (cutRow(result)?.recovered ?? 0) : '-')
+  row('Cut recovery: p50 / p95 / max ms', (result) => {
+    const entry = cutRow(result)
+    return entry ? `${ms(entry.p50)} / ${ms(entry.p95)} / ${ms(entry.max)}` : '-'
+  })
   row('Slowest room change, max ms', (result) => ms(Math.max(0, ...result.transitions.map((item) => item.max ?? 0))))
   row('Generator: event loop p99 ms, cores, MB', (result) => `${ms(result.generator.loopDelayP99Ms)}, ${result.generator.cpuCores.toFixed(2)}, ${result.generator.rssMb}`)
   return lines.join('\n')
@@ -923,27 +935,7 @@ function inputOfArgs(args) {
   }
 }
 
-/**
- * Who does what, drawn from the seed before anything starts, so two runs with the same seed and
- * options make the same people: when each player arrives, who has auto ready on, who never picks,
- * whose socket is cut. Player 0 of each room hosts it and always drafts.
- */
-export function playerPlan(config, joinWindowS, mulberry32) {
-  const random = mulberry32(config.seed >>> 0)
-  const players = []
-  for (let room = 0; room < config.rooms; room += 1) {
-    const cut = Math.round(config.dropShare * config.clients)
-    const order = Array.from({ length: config.clients }, (_, seat) => ({ seat, draw: random() })).sort((a, b) => a.draw - b.draw)
-    const cutSeats = new Set(order.slice(0, cut).map((entry) => entry.seat))
-    for (let seat = 0; seat < config.clients; seat += 1) {
-      const offsetMs = seat === 0 ? 0 : random() * joinWindowS * 1000
-      const autoReady = random() < config.autoReadyShare
-      const afk = random() < config.afkShare
-      players.push({ index: room * config.clients + seat, room, seat, host: seat === 0, offsetMs, autoReady, afkInDraft: seat !== 0 && afk, cut: cutSeats.has(seat) })
-    }
-  }
-  return players
-}
+export { playerPlan }
 
 // A storage that holds one thing: the QA override of src/remoteFlags.ts that turns `mp_room_do`
 // on for this device (REMOTE_FLAGS_OVERRIDE_KEY). The app reads it as a browser's localStorage;

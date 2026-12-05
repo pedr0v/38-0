@@ -614,16 +614,27 @@ export function parsePsTime(text) {
   return (Number(match[1] ?? 0) * 24 + Number(match[2] ?? 0)) * 3600 + Number(match[3]) * 60 + Number(match[4])
 }
 
-/** The workerd processes this process started, from `ps -A -o pid=,ppid=,rss=,time=,comm=`: CPU seconds and RSS in kB. */
-export function workerdOf(psOutput, parentPid) {
+/** Linux /proc/<pid>/stat fields 14 and 15 count user and system CPU in CLK_TCK units. */
+export function parseProcCpuTime(stat, ticksPerSecond, parentPid) {
+  // The process name is parenthesized and may itself contain spaces or a closing parenthesis.
+  const nameEnd = stat.lastIndexOf(')')
+  if (nameEnd < 0) return null
+  const fields = stat.slice(nameEnd + 1).trim().split(/\s+/) // Starts at field 3 (state).
+  const [userTicks, systemTicks] = fields.slice(11, 13)
+  if (Number(fields[1]) !== parentPid || !/^\d+$/.test(userTicks ?? '') || !/^\d+$/.test(systemTicks ?? '')) return null
+  return (Number(userTicks) + Number(systemTicks)) / ticksPerSecond
+}
+
+/** Select the driver's workerd processes from ps and total their CPU seconds and RSS in kB. */
+export function workerdOf(psOutput, parentPid, cpuOf = (_pid, time) => parsePsTime(time)) {
   let cpuSeconds = 0
   let rssKb = 0
   let found = 0
   for (const line of psOutput.split('\n')) {
     const match = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(.+)$/.exec(line)
     if (!match || Number(match[2]) !== parentPid || !/(^|\/)workerd$/.test(match[5].trim())) continue
-    const cpu = parsePsTime(match[4])
-    if (cpu == null) continue
+    const cpu = cpuOf(Number(match[1]), match[4])
+    if (cpu == null) return null
     found += 1
     cpuSeconds += cpu
     rssKb += Number(match[3])
@@ -766,7 +777,7 @@ export function formatDoResult(result) {
     lines.push('Not reachable from here: the logs of a deployed Worker are read with `wrangler tail` or in the dashboard, by whoever runs the gate.')
   } else {
     const workerd = result.server.workerd
-    if (workerd) lines.push(`workerd (both Workers and every room, one process): ${workerd.cpuSeconds.toFixed(1)} s of CPU, ${workerd.cores.toFixed(2)} cores on average, ${workerd.peakCores.toFixed(2)} in the busiest ${SAMPLE_MS / 1000} s, ${workerd.rssMb} MB at its peak.`, '')
+    if (workerd) lines.push(`workerd (both Workers and every room, one process): ${workerd.cpuSeconds.toFixed(2)} s of CPU, ${workerd.cores.toFixed(2)} cores on average, ${workerd.peakCores.toFixed(2)} in the busiest ${SAMPLE_MS / 1000} s, ${workerd.rssMb} MB at its peak.`, '')
     lines.push('| Route (mp-api\'s own log) | Calls | p50 ms | p95 ms | max ms | Status |', '|---|---|---|---|---|---|')
     for (const row of result.server.routes) lines.push(`| ${row.route} | ${row.calls} | ${ms(row.p50)} | ${ms(row.p95)} | ${ms(row.max)} | ${codeList(row.statuses)} |`)
     lines.push('', '| Worker | Log line | Level | What | Lines |', '|---|---|---|---|---|')
@@ -1385,10 +1396,19 @@ export async function runDoLoad(input, io = {}, log = () => {}) {
     const cpuBefore = process.cpuUsage()
     const timeline = []
     const samplerStop = new AbortController()
+    // Linux ps prints cumulative CPU time in whole seconds. Read native CPU ticks instead.
+    const linuxFixture = fixture && process.platform === 'linux'
+    const ticksPerSecond = linuxFixture
+      ? await run('getconf', ['CLK_TCK']).then(({ stdout }) => Number(stdout.trim()), () => NaN)
+      : null
+    const cpuOf = linuxFixture
+      ? (pid) => parseProcCpuTime(readFileSync(`/proc/${pid}/stat`, 'utf8'), ticksPerSecond, process.pid)
+      : undefined
     const readWorkerd = async () => {
       if (!fixture) return null
+      if (linuxFixture && (!Number.isSafeInteger(ticksPerSecond) || ticksPerSecond <= 0)) return null
       try {
-        return workerdOf((await run('ps', ['-A', '-o', 'pid=,ppid=,rss=,time=,comm='])).stdout, process.pid)
+        return workerdOf((await run('ps', ['-A', '-o', 'pid=,ppid=,rss=,time=,comm='])).stdout, process.pid, cpuOf)
       } catch {
         return null
       }

@@ -28,6 +28,7 @@ import {
   joinPlan,
   measuredSocketCtor,
   onTarget,
+  parseProcCpuTime,
   parsePsTime,
   playerPlan,
   quantiles,
@@ -631,6 +632,25 @@ describe('the summaries of a run', () => {
     ].join('\n')
     expect(workerdOf(ps, 100)).toEqual({ cpuSeconds: 13, rssKb: 205_824 })
     expect(workerdOf(ps, 42)).toBeNull()
+  })
+
+  it('keeps subsecond CPU samples even when ps only prints whole seconds', () => {
+    const ps = [
+      '  200   100 204800   00:00:00 workerd',
+      '  201   100   1024   00:00:00 workerd',
+      '  300   999 409600   00:00:00 workerd',
+    ].join('\n')
+    const stats = new Map([
+      [200, '200 (workerd) S 100 1 1 0 -1 0 0 0 0 0 21 4 18 6'],
+      [201, '201 (work) erd) R 100 1 1 0 -1 0 0 0 0 0 11 2 8 6'],
+    ])
+    const readCpu = vi.fn((pid: number) => parseProcCpuTime(stats.get(pid) ?? '', 100, 100))
+    expect(workerdOf(ps, 100, readCpu)).toEqual({ cpuSeconds: 0.38, rssKb: 205_824 })
+    expect(readCpu.mock.calls).toEqual([[200, '00:00:00'], [201, '00:00:00']])
+    expect(parseProcCpuTime(stats.get(200) ?? '', 250, 100)).toBe(0.1)
+    expect(parseProcCpuTime(stats.get(200) ?? '', 100, 999)).toBeNull()
+    stats.delete(201)
+    expect(workerdOf(ps, 100, readCpu)).toBeNull()
   })
 })
 

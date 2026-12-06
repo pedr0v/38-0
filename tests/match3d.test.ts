@@ -1,0 +1,877 @@
+import { describe, expect, it } from 'vitest'
+import type { GoalEvent } from '../src/engine/season'
+import { BALL_RADIUS, createBallPhysics, FIXED_DT, launchBallToTarget, launchGroundPass, stepBallPhysics } from '../src/match3d/physics'
+import { buildMatchVisualScript, scoreFromGoalEvents } from '../src/match3d/script'
+import { createSim3DState, stepSim3D, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty } from '../src/match3d/sim3d'
+import { createPeriodEnding, periodClock, stepPeriodEnding } from '../src/match3d/period'
+import { broadcastCameraTarget, isWebGLAvailable, PENALTY_ARC_ANGLE, PITCH_LENGTH_M, PITCH_WIDTH_M, pitchToWorld } from '../src/match3d/support'
+
+describe('3D match simulation and viewer', () => {
+  const sampleEvents: GoalEvent[] = [
+    { minute: 12, team: 'user', scorer: 'Zico' },
+    { minute: 34, team: 'opp', scorer: 'Careca' },
+    { minute: 67, team: 'user', scorer: 'Bebeto', assist: 'Zico' },
+    { minute: 88, team: 'opp', scorer: 'Müller', penalty: true },
+    { minute: 109, team: 'user', scorer: 'Romário' },
+  ]
+
+  it('maintains 100% score parity with the match engine at every minute (home and away)', () => {
+    for (const home of [true, false]) {
+      const script = buildMatchVisualScript(sampleEvents, 120, home, 42)
+      expect(script.finalScore.user).toBe(3)
+      expect(script.finalScore.opp).toBe(2)
+      expect(script.finalScore.left).toBe(home ? 3 : 2)
+      expect(script.finalScore.right).toBe(home ? 2 : 3)
+
+      for (let m = 0; m <= 120; m++) {
+        const expected = scoreFromGoalEvents(sampleEvents, m, home)
+        const frame = script.sampleFrame(m)
+        expect(frame.score).toEqual(expected)
+        expect(script.scoreAt(m)).toEqual(expected)
+      }
+    }
+  })
+
+  it('is deterministic and keeps ball and all 22 players within pitch bounds', () => {
+    const a = buildMatchVisualScript(sampleEvents, 90, true, 999)
+    const b = buildMatchVisualScript(sampleEvents, 90, true, 999)
+
+    for (const minute of [0, 11, 12, 34, 45, 66, 67, 90]) {
+      const frameA = a.sampleFrame(minute)
+      const frameB = b.sampleFrame(minute)
+      expect(frameA).toEqual(frameB)
+      expect(frameA.leftPlayers).toHaveLength(11)
+      expect(frameA.rightPlayers).toHaveLength(11)
+      expect(frameA.ball.x).toBeGreaterThanOrEqual(0)
+      expect(frameA.ball.x).toBeLessThanOrEqual(100)
+      expect(frameA.ball.y).toBeGreaterThanOrEqual(0)
+      expect(frameA.ball.y).toBeLessThanOrEqual(64)
+      for (const dot of [...frameA.leftPlayers, ...frameA.rightPlayers]) {
+        expect(dot.x).toBeGreaterThanOrEqual(0)
+        expect(dot.x).toBeLessThanOrEqual(100)
+        expect(dot.y).toBeGreaterThanOrEqual(0)
+        expect(dot.y).toBeLessThanOrEqual(64)
+      }
+    }
+
+    expect(a.sampleFrame(12).activeGoal?.scorer).toBe('Zico')
+    expect(a.sampleFrame(12).phase).toBe('goal-left')
+    expect(a.sampleFrame(34).activeGoal?.scorer).toBe('Careca')
+    expect(a.sampleFrame(34).phase).toBe('goal-right')
+  })
+
+  it('reflects manager tactics (offensive vs defensive block) and avoids ball swarming', () => {
+    const offensive = buildMatchVisualScript([], 90, true, 17, { formationId: '4-2-4', style: 'offensive' })
+    const defensive = buildMatchVisualScript([], 90, true, 17, { formationId: '4-4-2', style: 'defensive' })
+
+    const avgOutfieldX = (players: { x: number; role: string }[]) => {
+      const outfield = players.filter((p) => p.role !== 'gk')
+      return outfield.reduce((sum, p) => sum + p.x, 0) / outfield.length
+    }
+
+    const offFrame = offensive.sampleFrame(25)
+    const defFrame = defensive.sampleFrame(25)
+
+    expect(avgOutfieldX(offFrame.leftPlayers)).toBeGreaterThan(avgOutfieldX(defFrame.leftPlayers) + 5)
+    expect(offFrame.carrierId).toBeTruthy()
+    expect(offFrame.presserId).toBeTruthy()
+    expect(offFrame.carrierId?.[0]).not.toBe(offFrame.presserId?.[0])
+    expect(offFrame.leftPlayers[0].y).toBeGreaterThanOrEqual(24)
+    expect(offFrame.leftPlayers[0].y).toBeLessThanOrEqual(40)
+  })
+
+  it('maps normalized pitch coordinates symmetrically into world meters and puts goals inside the net', () => {
+    expect(pitchToWorld(50, 32)).toEqual({ x: 0, y: 0, z: 0 })
+    expect(pitchToWorld(2, 32)).toEqual({ x: -PITCH_LENGTH_M / 2, y: 0, z: 0 })
+    expect(pitchToWorld(98, 32)).toEqual({ x: PITCH_LENGTH_M / 2, y: 0, z: 0 })
+    expect(pitchToWorld(50, 2)).toEqual({ x: 0, y: 0, z: -PITCH_WIDTH_M / 2 })
+    expect(pitchToWorld(50, 62, 1.5)).toEqual({ x: 0, y: 1.5, z: PITCH_WIDTH_M / 2 })
+    expect(pitchToWorld(99.2, 32).x).toBeGreaterThan(PITCH_LENGTH_M / 2)
+    expect(pitchToWorld(0.8, 32).x).toBeLessThan(-PITCH_LENGTH_M / 2)
+  })
+
+  it('keeps the broadcast camera on the sideline and zooms in on goals', () => {
+    const openPlay = broadcastCameraTarget({ x: 20, y: 0, z: 10 }, false)
+    const goalZoom = broadcastCameraTarget({ x: 48, y: 0, z: 2 }, true)
+
+    expect(openPlay.position.y).toBeGreaterThan(25)
+    expect(openPlay.position.z).toBeGreaterThan(35)
+    expect(goalZoom.position.y).toBeLessThan(openPlay.position.y)
+    expect(goalZoom.position.z).toBeLessThan(openPlay.position.z)
+    expect(goalZoom.lookAt.x).toBeGreaterThan(openPlay.lookAt.x)
+  })
+
+  it('safely detects missing WebGL in Node environments', () => {
+    expect(isWebGLAvailable()).toBe(false)
+  })
+
+  it('starts the second half from the center spot with the other team taking kickoff', () => {
+    const firstHalf = createSim3DState(true, 17)
+    const secondHalf = createSim3DState(true, 17, '4-3-3', 'balanced', 'right')
+    const upcomingGoal: Sim3DGoal = {
+      event: { minute: 46, team: 'user', scorer: 'QA scorer', penalty: true },
+      index: 0,
+      ready: true,
+    }
+
+    expect(firstHalf.possession).toBe('left')
+    const taker = secondHalf.players[secondHalf.carrierIndex]
+    for (let frame = 0; frame < 15; frame += 1) {
+      stepSim3D(secondHalf, 45, 90, upcomingGoal)
+      expect(secondHalf.action).toBe('kickoff')
+      expect(secondHalf.ball).toEqual(createBallPhysics())
+      expect(Math.hypot(taker.x, taker.z)).toBeLessThan(0.9)
+    }
+    for (let frame = 0; frame < 60 && secondHalf.action === 'kickoff'; frame += 1) {
+      expect(secondHalf.ball).toEqual(createBallPhysics())
+      expect(secondHalf.possession).toBe('right')
+      expect(stepSim3D(secondHalf, 45, 90, upcomingGoal)).toBeUndefined()
+    }
+    expect(secondHalf.action).toBe('short-pass')
+    expect(secondHalf.players[secondHalf.passerIndex]).toBe(taker)
+    expect(taker.side).toBe('right')
+    expect(taker.kickTimer).toBeGreaterThan(0)
+    expect(secondHalf.ball.x).toBe(0)
+    expect(secondHalf.ball.z).toBe(0)
+    stepSim3D(secondHalf, 46, 90, upcomingGoal)
+    expect(secondHalf.queuedGoal?.event).toBe(upcomingGoal.event)
+  })
+
+  it('keeps the ball on the spot after a goal until the kickoff taker can reach it', () => {
+    const sim = createSim3DState(true, 17)
+    const goal: Sim3DGoal = { event: { minute: 44, team: 'user', scorer: 'Scorer' }, index: 0, ready: true }
+    sim.action = 'dribble'
+    sim.ballState = 'carried'
+    sim.carrierIndex = 9
+    sim.players[9].x = 35
+    sim.players[9].z = 2
+    sim.ball = createBallPhysics(35, 2)
+    for (let frame = 0; frame < 180 && !sim.activeGoal; frame += 1) stepSim3D(sim, 43, 90, goal)
+    for (let frame = 0; frame < 180 && sim.action !== 'goal'; frame += 1) stepSim3D(sim, 43, 90, goal)
+    expect(sim.action).toBe('goal')
+
+    const taker = sim.players[20]
+    for (let frame = 0; frame < 120 && sim.action === 'goal'; frame += 1) stepSim3D(sim, 44, 90, null)
+    expect(sim.action).toBe('kickoff')
+    expect(sim.ball).toEqual(createBallPhysics())
+    // Goal reset puts all 22 players cleanly back in their own kickoff halves
+    for (const player of sim.players) {
+      if (player.side === 'left') expect(player.x).toBeLessThanOrEqual(0)
+      else expect(player.x).toBeGreaterThanOrEqual(0)
+    }
+
+    // If a kickoff taker is not yet on the spot, the ball still waits on center
+    taker.x = 42
+    taker.z = 12
+    let waitedForTaker = false
+    for (let frame = 0; frame < 600 && sim.action === 'kickoff'; frame += 1) {
+      const distance = Math.hypot(taker.x, taker.z)
+      expect(sim.ball).toEqual(createBallPhysics())
+      stepSim3D(sim, 44, 90, null)
+      if (sim.kickoffTimer <= 0 && distance > 0.9) {
+        expect(sim.ballState).toBe('kickoff-setup')
+        waitedForTaker = true
+      }
+    }
+    expect(waitedForTaker).toBe(true)
+    expect(sim.action).toBe('short-pass')
+    expect(sim.players[sim.passerIndex]).toBe(taker)
+    expect(Math.hypot(taker.x, taker.z)).toBeLessThan(1)
+    expect(taker.kickTimer).toBeGreaterThan(0)
+  })
+
+  it('keeps ground passes flat on the grass while lofted passes curve in the air and goals settle in the net', () => {
+    // 1. Driven ground pass NEVER leaves the grass (no balloon passes)
+    const ground = createBallPhysics(0, 0)
+    const duration = launchGroundPass(ground, 16, 4, 5.5)
+    expect(duration).toBeGreaterThan(0.5)
+    let maxGroundY = 0
+    for (let i = 0; i < Math.ceil(duration / FIXED_DT); i++) {
+      stepBallPhysics(ground, FIXED_DT)
+      if (ground.y > maxGroundY) maxGroundY = ground.y
+    }
+    expect(maxGroundY).toBe(BALL_RADIUS)
+    expect(Math.hypot(ground.x - 16, ground.z - 4)).toBeLessThan(1.5)
+
+    // 2. Lofted curling switch rises cleanly in the air and curves via Magnus spin
+    const pass = createBallPhysics(0, 0)
+    launchBallToTarget(pass, 24, BALL_RADIUS, 0, 1.0, 2.5, 0.9)
+    let peakY = 0
+    for (let i = 0; i < 60; i++) {
+      stepBallPhysics(pass, FIXED_DT)
+      if (pass.y > peakY) peakY = pass.y
+    }
+    expect(peakY).toBeGreaterThan(1.0)
+    expect(pass.y).toBeGreaterThanOrEqual(BALL_RADIUS)
+
+    // 3. Shot into goal crosses goal line (+52.5m) and settles inside the net (<= 54.7m)
+    const shot = createBallPhysics(40, 1)
+    launchBallToTarget(shot, 54.2, 1.2, 1.5, 0.45, 1.1, 0)
+    for (let i = 0; i < 60; i++) stepBallPhysics(shot, FIXED_DT)
+    expect(shot.x).toBeGreaterThan(PITCH_LENGTH_M / 2)
+    expect(shot.x).toBeLessThanOrEqual(PITCH_LENGTH_M / 2 + 2.2)
+  })
+
+  it('builds up goals inside the penalty box instead of shooting from midfield', () => {
+    const script = buildMatchVisualScript(sampleEvents, 120, true, 42)
+    const preShot = script.sampleFrame(11)
+    expect(preShot.ball.x).toBeGreaterThan(75)
+    expect(preShot.leftPlayers[9].x).toBeGreaterThan(75)
+
+    const prePen = script.sampleFrame(87)
+    expect(prePen.ball.x).toBeLessThan(20)
+  })
+
+  it('runs a continuous 60Hz 3D match with zero player teleportation, active dribbling velocity, and goals entering the net', () => {
+    const sim = createSim3DState(true, 101, '4-3-3', 'offensive')
+    const seenActions = new Set<string>()
+    let goalEnteredNet = false
+    let carrierMovedWithVelocity = false
+    let maxPlayerStep = 0
+
+    let sawGoalKickoffReset = false
+    for (let step = 0; step < 60 * 24; step++) {
+      const prevPositions = sim.players.map((p) => ({ x: p.x, z: p.z }))
+      const prevAction = sim.action
+      const clock = 10 + (step / (60 * 6)) // smoothly spans 10.0 -> 14.0 across Zico's 12' goal
+      const goal = { event: sampleEvents[0], index: 0, ready: clock >= 12 }
+      const scored = stepSim3D(sim, clock, 90, goal)
+      if (scored) expect(clock).toBeGreaterThanOrEqual(12)
+      seenActions.add(sim.action)
+
+      if (prevAction === 'goal' && sim.action === 'kickoff') {
+        sawGoalKickoffReset = true
+        for (const p of sim.players) {
+          if (p.side === 'left') expect(p.x).toBeLessThanOrEqual(0)
+          else expect(p.x).toBeGreaterThanOrEqual(0)
+        }
+      } else {
+        for (let i = 0; i < 22; i++) {
+          const d = Math.hypot(sim.players[i].x - prevPositions[i].x, sim.players[i].z - prevPositions[i].z)
+          if (d > maxPlayerStep) maxPlayerStep = d
+        }
+      }
+      if (sim.ballState === 'carried' && sim.action === 'dribble') {
+        const c = sim.players[sim.carrierIndex]
+        if (Math.hypot(c.vx, c.vz) > 1.5) carrierMovedWithVelocity = true
+      }
+      if (sim.action === 'goal' && sim.ball.x > PITCH_LENGTH_M / 2) {
+        goalEnteredNet = true
+      }
+    }
+
+    // Never teleports any player across the field in play (< 0.45m per 1/60s frame), while resetting cleanly after goals
+    expect(sawGoalKickoffReset).toBe(true)
+    expect(maxPlayerStep).toBeLessThan(0.45)
+    expect(carrierMovedWithVelocity).toBe(true)
+    expect(seenActions.has('short-pass') || seenActions.has('through-ball') || seenActions.has('switch')).toBe(true)
+    expect(goalEnteredNet).toBe(true)
+  })
+
+  it('reports each requested goal only when the entire ball crosses the line', () => {
+    const events: GoalEvent[] = [
+      { minute: 1, team: 'opp', scorer: 'First scorer' },
+      { minute: 8, team: 'user', scorer: 'Second scorer' },
+      { minute: 8, team: 'opp', scorer: 'Third scorer' },
+      { minute: 45, team: 'user', scorer: 'Penalty taker', penalty: true },
+      { minute: 90, team: 'opp', scorer: 'Final scorer' },
+    ]
+    for (const home of [true, false]) {
+      const sim = createSim3DState(home, 777, '4-3-3', 'balanced')
+      let clock = 0
+      for (const [index, event] of events.entries()) {
+        const request: Sim3DGoal = { event, index: index === 2 ? 1 : 0, ready: false }
+        // The fast ticker advances once per 60ms, while the scene steps at 2.2x speed.
+        while (clock < event.minute - 1) {
+          for (let frame = 0; frame < 8; frame += 1) {
+            expect(stepSim3D(sim, clock, 90, event.minute <= clock + 4 ? request : null)).toBeUndefined()
+          }
+          clock += 1
+        }
+        const scoringLeft = home === (event.team === 'user')
+        const direction = scoringLeft ? 1 : -1
+        let scored: Sim3DGoal | undefined
+        for (let frame = 0; frame < 60 * 12 && !scored; frame += 1) {
+          const previousX = sim.ball.x
+          scored = stepSim3D(sim, clock, 90, { ...request, ready: true })
+          if (!scored) continue
+          const line = PITCH_LENGTH_M / 2 + BALL_RADIUS
+          expect(scored.event).toBe(event)
+          expect(scored.index).toBe(request.index)
+          expect(previousX * direction).toBeLessThan(line)
+          expect(sim.ball.x * direction).toBeGreaterThanOrEqual(line)
+          expect(Math.abs(sim.ball.z) + BALL_RADIUS).toBeLessThanOrEqual(3.66)
+          expect(sim.ball.y + BALL_RADIUS).toBeLessThanOrEqual(2.62)
+        }
+        expect(scored?.event).toBe(event)
+        for (let frame = 0; frame < 60; frame += 1) {
+          expect(stepSim3D(sim, clock, 90, { ...request, ready: true })).toBeUndefined()
+        }
+      }
+    }
+  })
+
+  it('drops a provisional goal after a tactical change replaces future events', () => {
+    const sim = createSim3DState(true, 42)
+    const request = { event: sampleEvents[0], index: 0, ready: false }
+    for (let frame = 0; frame < 480; frame += 1) {
+      expect(stepSim3D(sim, 11, 90, request)).toBeUndefined()
+      expect(sim.shotWillScore).toBe(false)
+    }
+    for (let frame = 0; frame < 480; frame += 1) {
+      expect(stepSim3D(sim, 12, 90, null)).toBeUndefined()
+      expect(sim.activeGoal).toBeNull()
+    }
+  })
+
+  it('never scores phantom goals in a 0-0 match and never aims passes at an opponent', () => {
+    const sim = createSim3DState(true, 2026, '4-3-3', 'balanced')
+    for (let step = 0; step < 60 * 40; step++) {
+      const clock = 1 + Math.floor(step / 30)
+      expect(stepSim3D(sim, clock, 90, null)).toBeUndefined()
+      if (Math.abs(sim.ball.z) <= 3.66 && sim.ball.y <= 2.6) {
+        expect(Math.abs(sim.ball.x)).toBeLessThanOrEqual(PITCH_LENGTH_M / 2)
+      }
+
+      // Every non-shot pass in flight is strictly aimed at a teammate on the passer's own side
+      if (sim.ballState === 'in-flight' && sim.action !== 'shot' && sim.action !== 'header' && sim.targetPlayerIndex !== null) {
+        const passer = sim.players[sim.passerIndex]
+        const receiver = sim.players[sim.targetPlayerIndex]
+        expect(receiver.side).toBe(passer.side)
+      }
+    }
+  })
+
+  it('simulates a visible foul, yellow card stoppage, and free-kick restart when a booking occurs', () => {
+    for (const home of [true, false]) {
+      const sim = createSim3DState(home, 91, '4-3-3', 'balanced')
+      const foul: Sim3DFoul = {
+        incident: { minute: 18, icon: '🟨', text: 'Zagueiro amarelado (1/3)' },
+        index: 0,
+        team: 'user',
+        playerName: 'Zagueiro',
+        slotIndex: 3,
+        card: 'yellow',
+        ready: false,
+      }
+      const triggered: Sim3DFoul[] = []
+
+      // Before the booking minute arrives, no foul triggers prematurely.
+      for (let frame = 0; frame < 180; frame += 1) {
+        stepSim3D(sim, 16, 90, null, FIXED_DT, foul, (hit) => triggered.push(hit))
+        expect(triggered).toHaveLength(0)
+        expect(sim.action).not.toBe('foul')
+      }
+
+      // At the booking minute, the fouler challenges the opponent, draws the card, and play restarts with a free kick without teleporting anyone.
+      let sawFoul = false
+      let sawTackleAndFall = false
+      let sawFreeKick = false
+      let maxBookingStep = 0
+      let prevPlayers = sim.players.map((p) => ({ x: p.x, z: p.z }))
+      let prevBall = { x: sim.ball.x, z: sim.ball.z }
+      for (let frame = 0; frame < 60 * 6; frame += 1) {
+        stepSim3D(sim, 18, 90, null, FIXED_DT, { ...foul, ready: true }, (hit) => triggered.push(hit))
+        for (let i = 0; i < 22; i++) {
+          const stepDist = Math.hypot(sim.players[i].x - prevPlayers[i].x, sim.players[i].z - prevPlayers[i].z)
+          if (stepDist > maxBookingStep) maxBookingStep = stepDist
+        }
+        if (sim.action === 'foul' && sim.activeFoul) {
+          if (!sawFoul) {
+            expect(Math.hypot(sim.ball.x - prevBall.x, sim.ball.z - prevBall.z)).toBeLessThan(0.5)
+          }
+          sawFoul = true
+          expect(sim.ballState).toBe('dead-ball')
+          expect(sim.activeFoul.playerName).toBe('Zagueiro')
+          expect(sim.activeFoul.card).toBe('yellow')
+          const fouler = sim.players[sim.activeFoul.foulerIndex]
+          const victim = sim.players[sim.activeFoul.victimIndex]
+          expect(fouler.side).toBe(home ? 'left' : 'right')
+          expect(fouler.slotIndex).toBe(3)
+          expect(victim.side).toBe(home ? 'right' : 'left')
+          if (fouler.tackleTimer > 0 && victim.fallenTimer > 0) sawTackleAndFall = true
+        } else if (sawFoul && sim.action === 'free-kick') {
+          sawFreeKick = true
+          expect(sim.possession).toBe(home ? 'right' : 'left')
+          expect(sim.activeFoul).toBeNull()
+        }
+        prevPlayers = sim.players.map((p) => ({ x: p.x, z: p.z }))
+        prevBall = { x: sim.ball.x, z: sim.ball.z }
+      }
+
+      expect(maxBookingStep).toBeLessThan(0.45)
+      expect(triggered).toHaveLength(1)
+      expect(triggered[0].playerName).toBe('Zagueiro')
+      expect(sawFoul).toBe(true)
+      expect(sawTackleAndFall).toBe(true)
+      expect(sawFreeKick).toBe(true)
+    }
+  })
+
+  it('stops a pass at the foul whistle and takes the free kick before the next event', () => {
+    const sim = createSim3DState(true, 91)
+    const foul: Sim3DFoul = {
+      incident: { minute: 18, icon: '🟨', text: 'Defender booked (1/3)' },
+      index: 0,
+      team: 'user',
+      playerName: 'Defender',
+      slotIndex: 3,
+      card: 'yellow',
+      ready: true,
+    }
+    sim.action = 'short-pass'
+    sim.ballState = 'in-flight'
+    sim.flightTimer = 2
+    stepSim3D(sim, 17, 90, null, FIXED_DT, foul)
+    sim.foulWaitTimer = 1.25 - FIXED_DT / 2
+    sim.flightTimer = FIXED_DT / 2
+
+    const bookings: Sim3DFoul[] = []
+    stepSim3D(sim, 17, 90, null, FIXED_DT, foul, (booking) => bookings.push(booking))
+    expect(bookings).toEqual([])
+    expect(sim.action).toBe('foul')
+    expect(sim.ballState).toBe('dead-ball')
+    expect(sim.activeFoul?.cardShown).toBe(false)
+    const spot = { x: sim.ball.x, y: sim.ball.y, z: sim.ball.z }
+    const penalty: Sim3DGoal = { event: { minute: 19, team: 'user', scorer: 'Forward', penalty: true }, index: 0, ready: true }
+
+    for (let frame = 0; frame < 45; frame += 1) {
+      stepSim3D(sim, 18, 90, null, FIXED_DT, foul, (booking) => bookings.push(booking))
+    }
+    expect(bookings).toEqual([])
+    expect(sim.players[sim.activeFoul!.victimIndex].fallenTimer).toBeGreaterThan(0)
+    while (sim.foulTimer > 0) stepSim3D(sim, 18, 90, penalty, FIXED_DT, foul, (booking) => bookings.push(booking))
+    expect(bookings).toEqual([foul])
+    expect(sim.action).toBe('free-kick')
+    expect(sim.possession).toBe('right')
+    expect(sim.ball).toMatchObject(spot)
+    for (let frame = 0; frame < 60 && sim.action === 'free-kick'; frame += 1) {
+      expect(stepSim3D(sim, 18, 90, penalty)).toBeUndefined()
+    }
+    expect(['short-pass', 'through-ball', 'switch', 'cross']).toContain(sim.action)
+    expect(sim.ballState).toBe('in-flight')
+    expect(sim.ball).toMatchObject(spot)
+    expect(sim.passDestX).toBeLessThan(spot.x)
+  })
+
+  it('plays free kicks forward into attack and whips crosses from advanced wide spots', () => {
+    for (const home of [true, false]) {
+      const sim = createSim3DState(home, 77)
+      const attackingSide: 'left' | 'right' = home ? 'left' : 'right'
+      const dir = attackingSide === 'left' ? 1 : -1
+
+      // 1. Midfield / defensive-half free kick goes forward toward attacking teammates (never back to defense)
+      sim.action = 'free-kick'
+      sim.ballState = 'carried'
+      sim.possession = attackingSide
+      sim.carrierIndex = (attackingSide === 'left' ? 0 : 11) + 5
+      sim.holdTimer = 0
+      sim.ball = createBallPhysics(-8 * dir, 4)
+      sim.players[sim.carrierIndex].x = -8.7 * dir
+      sim.players[sim.carrierIndex].z = 4
+      stepSim3D(sim, 22, 90, null)
+      expect(['short-pass', 'through-ball', 'switch']).toContain(sim.action)
+      expect(sim.ballState).toBe('in-flight')
+      expect((sim.passDestX - (-8 * dir)) * dir).toBeGreaterThan(2)
+      expect(sim.players[sim.targetPlayerIndex!].role).not.toBe('gk')
+
+      // 2. Wide attacking-third free kick whips a cross into the box for a header
+      const crossSim = createSim3DState(home, 77)
+      crossSim.action = 'free-kick'
+      crossSim.ballState = 'carried'
+      crossSim.possession = attackingSide
+      crossSim.carrierIndex = (attackingSide === 'left' ? 0 : 11) + 8
+      crossSim.holdTimer = 0
+      crossSim.ball = createBallPhysics(28 * dir, 20)
+      crossSim.players[crossSim.carrierIndex].x = 27.3 * dir
+      crossSim.players[crossSim.carrierIndex].z = 20
+      const strikerIdx = (attackingSide === 'left' ? 0 : 11) + 9
+      crossSim.players[strikerIdx].x = 34 * dir
+      crossSim.players[strikerIdx].z = 1
+      stepSim3D(crossSim, 35, 90, null)
+      expect(crossSim.action).toBe('cross')
+      expect(crossSim.pendingHeader).toBe(true)
+      expect(crossSim.passDestX * dir).toBeGreaterThan(32)
+    }
+  })
+
+  it('delivers a driven 20m pass in about a second while keeping it flat', () => {
+    const ball = createBallPhysics()
+    const flight = launchGroundPass(ball, 20, 0)
+    expect(flight).toBeLessThan(1.25)
+    expect(ball.vx).toBeGreaterThan(20)
+    for (let frame = 0; frame < Math.round(flight / FIXED_DT); frame += 1) stepBallPhysics(ball)
+    expect(ball.x).toBeCloseTo(20, 0)
+    expect(ball.y).toBe(BALL_RADIUS)
+    expect(ball.vx).toBeGreaterThan(11)
+  })
+
+  it('connects crosses to a jumping teammate before launching the header', () => {
+    for (const home of [true, false]) {
+      const sim = createSim3DState(home, 101)
+      sim.action = 'dribble'
+      sim.carrierIndex = 8
+      sim.holdTimer = 0
+      sim.players[8].x = 33
+      sim.players[8].z = 24
+      sim.players[9].x = 37
+      sim.players[9].z = 1
+      sim.players[12].x = 40
+      sim.ball = createBallPhysics(33, 24)
+      stepSim3D(sim, 30, 90, null)
+      expect(sim.action).toBe('cross')
+      const receiver = sim.players[sim.targetPlayerIndex!]
+      expect(receiver.side).toBe(sim.possession)
+      let headed = false
+      for (let frame = 0; frame < 180; frame += 1) {
+        const previousAction = sim.action
+        stepSim3D(sim, 30, 90, null)
+        if (previousAction === 'cross' && sim.action === 'header') {
+          expect(receiver.jumpTimer).toBeGreaterThan(0)
+          expect(Math.hypot(sim.ball.x - receiver.x, sim.ball.z - receiver.z)).toBeLessThan(1.5)
+          expect(sim.ball.y).toBeGreaterThan(1.4)
+          headed = true
+          break
+        }
+      }
+      expect(headed).toBe(true)
+    }
+  })
+
+  it('keeps the defending back line compact while the attacking team uses both wings', () => {
+    const sim = createSim3DState(true, 12)
+    sim.action = 'dribble'
+    sim.carrierIndex = 5
+    sim.holdTimer = 100
+    sim.players[5].x = 10
+    sim.players[5].z = 0
+    sim.ball = createBallPhysics(10, 0)
+    for (let frame = 0; frame < 180; frame += 1) {
+      sim.holdTimer = 100
+      stepSim3D(sim, 25, 90, null)
+    }
+    const defenders = sim.players.slice(12, 16).filter((_, index) => index + 12 !== sim.presserIndex)
+    expect(Math.max(...defenders.map((player) => player.x)) - Math.min(...defenders.map((player) => player.x))).toBeLessThan(6)
+    expect(sim.players[8].z).toBeLessThan(-18)
+    expect(sim.players[10].z).toBeGreaterThan(18)
+  })
+
+  it('joins both ends of the penalty arc to the penalty-area line', () => {
+    for (const sign of [-1, 1]) {
+      const endX = 11 + 9.15 * Math.cos(sign * PENALTY_ARC_ANGLE)
+      expect(endX).toBeCloseTo(16.5, 8)
+      expect(Math.abs(9.15 * Math.sin(sign * PENALTY_ARC_ANGLE))).toBeLessThan(40.32 / 2)
+    }
+  })
+
+  it('plays added time and finishes the last delivery before either period whistle', () => {
+    for (const minute of [45, 90] as const) {
+      const sim = createSim3DState(true, 18)
+      sim.action = 'cross'
+      sim.ballState = 'in-flight'
+      const request = { minute, index: 2, addedMinutes: 3 }
+      const period = createPeriodEnding(request, sim)
+      expect(periodClock(period, 0)).toBe(`${minute}+1′`)
+      for (let frame = 0; frame < 600; frame += 1) {
+        expect(stepPeriodEnding(period, sim, FIXED_DT)).toBe(false)
+      }
+      expect(periodClock(period, period.elapsed)).toBe(`${minute}+3′`)
+      sim.action = 'save'
+      sim.ballState = 'carried'
+      expect(stepPeriodEnding(period, sim, FIXED_DT)).toBe(true)
+      expect(sim.action).toBe(minute === 45 ? 'halftime' : 'fulltime')
+      expect(stepPeriodEnding(period, sim, FIXED_DT)).toBe(false)
+    }
+
+    // Holds whistle during an attacking dribble near the box, then blows once play returns to midfield
+    const liveSim = createSim3DState(true, 18)
+    liveSim.action = 'dribble'
+    liveSim.ballState = 'carried'
+    liveSim.ball.x = 28
+    const latePeriod = createPeriodEnding({ minute: 90, index: 1, addedMinutes: 2 }, liveSim)
+    for (let frame = 0; frame < 60 * 6; frame += 1) {
+      expect(stepPeriodEnding(latePeriod, liveSim, FIXED_DT)).toBe(false)
+    }
+    liveSim.ball.x = 6
+    expect(stepPeriodEnding(latePeriod, liveSim, FIXED_DT)).toBe(true)
+    expect(liveSim.action).toBe('fulltime')
+
+    // Also blows cleanly right after a goal celebration resets to center kickoff
+    const goalResetSim = createSim3DState(true, 18)
+    goalResetSim.action = 'kickoff'
+    goalResetSim.ballState = 'kickoff-setup'
+    const goalPeriod = createPeriodEnding({ minute: 90, index: 2, addedMinutes: 1 }, goalResetSim)
+    for (let frame = 0; frame < 60 * 5; frame += 1) {
+      if (stepPeriodEnding(goalPeriod, goalResetSim, FIXED_DT)) break
+    }
+    expect(goalPeriod.completed).toBe(true)
+    expect(goalResetSim.action).toBe('fulltime')
+  })
+
+  it('whistles offside when an attacker receives a forward pass beyond the second-last opponent and restarts forward', () => {
+    const sim = createSim3DState(true, 15)
+    sim.action = 'dribble'
+    sim.possession = 'left'
+    sim.carrierIndex = 6
+    sim.holdTimer = 0
+    sim.offsideCooldown = 0
+    sim.players[6].x = 10
+    sim.players[6].z = 2
+    sim.ball = createBallPhysics(10, 2)
+    // Put all opposing outfield defenders behind x=22 on the opposite side so the lane to striker #9 is clean
+    for (let i = 12; i < 22; i++) {
+      sim.players[i].x = 20
+      sim.players[i].z = -15
+    }
+    for (let i = 1; i < 11; i++) {
+      if (i !== 6 && i !== 9) {
+        sim.players[i].x = -42
+        sim.players[i].z = -25
+      }
+    }
+    sim.players[9].x = 30
+    sim.players[9].z = 14
+
+    let sawOffside = false
+    let sawRestart = false
+    let restartLineX = 0
+    for (let frame = 0; frame < 60 * 5; frame += 1) {
+      stepSim3D(sim, 25, 90, null)
+      if (sim.action === 'offside' && sim.activeOffside) {
+        sawOffside = true
+        restartLineX = sim.offsideLineX
+        expect(sim.ballState).toBe('dead-ball')
+        expect(sim.activeOffside.playerIndex).toBe(9)
+        expect(sim.offsideLineX).toBeLessThan(23)
+        expect(sim.ball.x).toBeCloseTo(restartLineX, 4)
+        expect(sim.activeOffside.x).toBeCloseTo(restartLineX, 4)
+      } else if (sawOffside && sim.action === 'free-kick') {
+        sawRestart = true
+        expect(sim.possession).toBe('right')
+        expect(sim.ball.x).toBeCloseTo(restartLineX, 4)
+        break
+      }
+    }
+    expect(sawOffside).toBe(true)
+    expect(sawRestart).toBe(true)
+  })
+
+  it('disallows offside goals even when a goal is ready and restarts on the offside line', () => {
+    const sim = createSim3DState(true, 15)
+    sim.action = 'dribble'
+    sim.possession = 'left'
+    sim.carrierIndex = 6
+    sim.holdTimer = 0.05
+    sim.offsideCooldown = 0
+    sim.players[6].x = 18
+    sim.players[6].z = 1
+    sim.ball = createBallPhysics(18, 1)
+    for (let i = 12; i < 22; i++) {
+      sim.players[i].x = 24
+      sim.players[i].z = -18
+    }
+    for (let i = 1; i < 11; i++) {
+      if (i !== 6 && i !== 9) {
+        sim.players[i].x = -42
+        sim.players[i].z = -25
+      }
+    }
+    sim.players[9].x = 40
+    sim.players[9].z = 1
+    const pendingGoal: Sim3DGoal = { event: { minute: 26, team: 'user', scorer: 'Striker', assist: 'Mid' }, index: 0, ready: true }
+
+    // Even with a ready goal event, passing into an offside position must not stand as a goal.
+    sim.targetPlayerIndex = 9
+    sim.passerIndex = 6
+    sim.ballState = 'in-flight'
+    sim.action = 'through-ball'
+    sim.queuedGoal = { ...pendingGoal, key: '26:0', side: 'left' }
+    // Simulate a pass launched directly while #9 is offside past the 2nd-last defender (x=24)
+    sim.offsideLineX = 24
+    sim.pendingOffside = { side: 'left', playerIndex: 9, x: 24, z: 1, lineX: 24, triggerIn: 0.12 }
+    sim.passDestX = 42
+    sim.passDestZ = 1
+    sim.flightTimer = 0.35
+
+    let sawDisallowedOffside = false
+    let sawLineRestart = false
+    for (let frame = 0; frame < 60 * 5; frame += 1) {
+      const scored = stepSim3D(sim, 26, 90, pendingGoal)
+      if (!sawDisallowedOffside) expect(scored).toBeUndefined()
+      if (sim.action === 'offside' && sim.activeOffside) {
+        sawDisallowedOffside = true
+        expect(sim.ball.x).toBeCloseTo(24, 4)
+        expect(sim.activeGoal).toBeNull()
+      } else if (sawDisallowedOffside && sim.action === 'free-kick') {
+        sawLineRestart = true
+        expect(sim.possession).toBe('right')
+        expect(sim.ball.x).toBeCloseTo(24, 4)
+        break
+      }
+    }
+    expect(sawDisallowedOffside).toBe(true)
+    expect(sawLineRestart).toBe(true)
+  })
+
+  it('scores a direct curling free-kick goal over the wall when a goal is ready in shooting range', () => {
+    for (const home of [true, false]) {
+      const sim = createSim3DState(home, 88)
+      const side: 'left' | 'right' = home ? 'left' : 'right'
+      const dir = side === 'left' ? 1 : -1
+      const goal: Sim3DGoal = { event: { minute: 55, team: 'user', scorer: 'Zico' }, index: 0, ready: true }
+
+      sim.action = 'free-kick'
+      sim.ballState = 'carried'
+      sim.possession = side
+      sim.carrierIndex = (side === 'left' ? 0 : 11) + 9
+      sim.holdTimer = 0
+      sim.ball = createBallPhysics(26 * dir, 4)
+      sim.players[sim.carrierIndex].x = 25.3 * dir
+      sim.players[sim.carrierIndex].z = 4
+
+      let scored: Sim3DGoal | undefined
+      let sawGoal = false
+      for (let frame = 0; frame < 120 && !scored; frame += 1) {
+        scored = stepSim3D(sim, 55, 90, goal)
+        if (scored) sawGoal = true
+      }
+      expect(sawGoal).toBe(true)
+      expect(sim.isFreeKickGoal).toBe(true)
+      expect(sim.action).toBe('goal')
+    }
+  })
+
+  it('never awards penalties spontaneously outside the box and triggers a foul inside the penalty box before scored and saved penalties', () => {
+    // 1. Midfield / outside-the-box tackle challenge must NEVER award a spontaneous penalty
+    const midfieldSim = createSim3DState(true, 44)
+    const earlyCall: Sim3DPenalty = {
+      incident: { minute: 15, icon: '⚪', text: 'PÊNALTI! Striker ajeita a bola...', team: 'user', penalty: 'call', taker: 'Striker' },
+      index: 0,
+      kind: 'call',
+      team: 'user',
+      takerName: 'Striker',
+      ready: true,
+    }
+    for (let frame = 0; frame < 150; frame += 1) {
+      if (Math.abs(midfieldSim.ball.x) > PITCH_LENGTH_M / 2 - 18) break
+      stepSim3D(midfieldSim, 15, 90, null, FIXED_DT, null, undefined, earlyCall)
+      if (Math.abs(midfieldSim.ball.x) <= PITCH_LENGTH_M / 2 - 16.5) {
+        expect(midfieldSim.activeFoul?.isPenalty).not.toBe(true)
+        expect(midfieldSim.action).not.toBe('penalty')
+      }
+    }
+
+    // 2. Real build-up into the box -> defender foul inside the box -> penalty kick -> goal / save
+    for (const kind of ['scored', 'missed'] as const) {
+      const sim = createSim3DState(true, 44)
+      const callPenalty: Sim3DPenalty = {
+        incident: { minute: 32, icon: '⚪', text: 'PÊNALTI! Striker ajeita a bola...', team: 'user', penalty: 'call', taker: 'Striker' },
+        index: 0,
+        kind: 'call',
+        team: 'user',
+        takerName: 'Striker',
+        ready: true,
+      }
+      const fired: Sim3DPenalty[] = []
+      let sawBoxFoul = false
+
+      let prevPlayers = sim.players.map((p) => ({ x: p.x, z: p.z }))
+      let maxStep = 0
+      for (let frame = 0; frame < 60 * 10 && fired.length === 0; frame += 1) {
+        const prevBallInBox = sim.ball.x > PITCH_LENGTH_M / 2 - 16.5 && Math.abs(sim.ball.z) < 20.16
+        stepSim3D(sim, 32, 90, null, FIXED_DT, null, undefined, callPenalty, (p) => fired.push(p))
+        for (let i = 0; i < 22; i++) {
+          const d = Math.hypot(sim.players[i].x - prevPlayers[i].x, sim.players[i].z - prevPlayers[i].z)
+          if (d > maxStep) maxStep = d
+        }
+        prevPlayers = sim.players.map((p) => ({ x: p.x, z: p.z }))
+        if (sim.action === 'foul' && sim.activeFoul?.isPenalty) {
+          if (!sawBoxFoul) expect(prevBallInBox).toBe(true)
+          sawBoxFoul = true
+          expect(Math.abs(sim.activeFoul.x)).toBeGreaterThan(PITCH_LENGTH_M / 2 - 16.5)
+          expect(Math.abs(sim.activeFoul.z)).toBeLessThan(20.16)
+          expect(sim.players[sim.activeFoul.victimIndex].fallenTimer).toBeGreaterThan(0)
+        }
+      }
+      expect(maxStep).toBeLessThan(0.45)
+      expect(sawBoxFoul).toBe(true)
+      expect(fired).toEqual([callPenalty])
+      expect(sim.action).toBe('penalty')
+      expect(sim.ball.x).toBeCloseTo(PITCH_LENGTH_M / 2 - 11, 5)
+
+      if (kind === 'scored') {
+        const penGoal: Sim3DGoal = { event: { minute: 33, team: 'user', scorer: 'Striker', penalty: true }, index: 0, ready: true }
+        let scored: Sim3DGoal | undefined
+        for (let frame = 0; frame < 180 && !scored; frame += 1) {
+          scored = stepSim3D(sim, 33, 90, penGoal)
+        }
+        expect(scored?.event).toBe(penGoal.event)
+        expect(sim.action).toBe('goal')
+      } else {
+        const missPenalty: Sim3DPenalty = {
+          incident: { minute: 33, icon: '🧤', text: 'Striker bate... DEFENDE!', team: 'user', penalty: 'missed', taker: 'Striker' },
+          index: 0,
+          kind: 'missed',
+          team: 'user',
+          takerName: 'Striker',
+          ready: true,
+        }
+        const missFired: Sim3DPenalty[] = []
+        for (let frame = 0; frame < 180 && missFired.length === 0; frame += 1) {
+          expect(stepSim3D(sim, 33, 90, null, FIXED_DT, null, undefined, missPenalty, (p) => missFired.push(p))).toBeUndefined()
+        }
+        expect(missFired).toEqual([missPenalty])
+        expect(sim.action).toBe('save')
+      }
+    }
+  })
+
+  it('never teleports players across the pitch on yellow/red bookings even across different slots', () => {
+    for (const [card, team, slotIndex] of [
+      ['yellow', 'user', 1] as const,
+      ['yellow', 'opp', 8] as const,
+      ['red', 'user', 4] as const,
+    ]) {
+      const sim = createSim3DState(true, 137 + slotIndex, '4-3-3', 'high_press')
+      const foul: Sim3DFoul = {
+        incident: { minute: 24, icon: card === 'red' ? '🟥' : '🟨', text: 'Falta tática' },
+        index: 0,
+        team,
+        playerName: 'Volante',
+        slotIndex,
+        card,
+        ready: true,
+      }
+      const triggered: Sim3DFoul[] = []
+      let maxPlayerStep = 0
+      let prevPlayers = sim.players.map((p) => ({ x: p.x, z: p.z }))
+      for (let frame = 0; frame < 60 * 10; frame += 1) {
+        stepSim3D(sim, 24, 90, null, FIXED_DT, foul, (hit) => triggered.push(hit))
+        for (let i = 0; i < 22; i++) {
+          const stepDist = Math.hypot(sim.players[i].x - prevPlayers[i].x, sim.players[i].z - prevPlayers[i].z)
+          if (stepDist > maxPlayerStep) maxPlayerStep = stepDist
+        }
+        prevPlayers = sim.players.map((p) => ({ x: p.x, z: p.z }))
+      }
+      expect(triggered).toHaveLength(1)
+      expect(maxPlayerStep).toBeLessThan(0.45)
+    }
+  })
+})
+
+
+it('changes tactics without resetting player positions or the current ball action', async () => {
+  const { createSim3DState, updateSim3DTactics } = await import('../src/match3d/sim3d')
+  const sim = createSim3DState(true, 77)
+  sim.ball.x = 17
+  sim.action = 'dribble'
+  const players = sim.players.map(({ x, z, vx, vz }) => ({ x, z, vx, vz }))
+  const rng = sim.rngState
+  updateSim3DTactics(sim, '4-4-2', 'offensive')
+  expect(sim.leftFormation).toBe('4-4-2')
+  expect(sim.leftStyleBias).toBe(7)
+  expect(sim.players.map(({ x, z, vx, vz }) => ({ x, z, vx, vz }))).toEqual(players)
+  expect(sim.ball.x).toBe(17)
+  expect(sim.action).toBe('dribble')
+  expect(sim.rngState).toBe(rng)
+})

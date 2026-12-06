@@ -1,0 +1,68 @@
+// @vitest-environment jsdom
+import './dom-setup'
+import { useEffect } from 'react'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { setLang } from '../src/i18n'
+import { Season } from '../src/screens/Season'
+import { FORMATIONS } from '../src/engine/formations'
+import { mulberry32 } from '../src/engine/rng'
+import { autoPickLineup, lineupToXI, type RosterPlayer } from '../src/engine/roster'
+import { buildSeasonFromConfig, buildUserTeam } from '../src/engine/dailyReplay'
+import type { GameConfig } from '../src/screens/Home'
+import { POOLS } from './harness'
+
+const flags = vi.hoisted(() => ({ enabled: true }))
+vi.mock('../src/match3d/flag', () => ({ get MATCH_3D_ENABLED() { return flags.enabled } }))
+beforeEach(() => { flags.enabled = true })
+vi.mock('../src/components/MatchPitchViewer', () => ({
+  MatchPitchViewer: (props: Parameters<typeof import('../src/components/MatchPitchViewer')['MatchPitchViewer']>[0]) => {
+    const { matchKey, onStatusChange } = props
+    useEffect(() => {
+      onStatusChange({ matchKey, replaying: false })
+      return () => onStatusChange(null)
+    }, [matchKey, onStatusChange])
+    return <div data-testid="viewer">Viewer mounted</div>
+  },
+}))
+
+afterEach(async () => { await vi.dynamicImportSettled() })
+
+function start(practice = false) {
+  setLang('en')
+  localStorage.clear()
+  const pool = POOLS.english()
+  const roster: RosterPlayer[] = pool.slice(0, 2).flatMap((squad) => squad.players.slice(0, 13).map((player) => ({
+    name: `${player.name} ${squad.year}`, pos: [...player.pos], overall: player.overall,
+    club: squad.club, year: squad.year, squadId: squad.id,
+    yellowCards: 0, suspendedGames: 0, injuredGames: 0, fatigue: 0,
+  })))
+  const formation = FORMATIONS.find((item) => item.id === '4-3-3')!
+  const lineup = autoPickLineup(roster, formation)
+  const xi = lineupToXI(roster, lineup, formation)
+  const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: true, stars: false, seed: 77, ...(practice ? { practice: true } : {}) }
+  const rng = mulberry32(77)
+  const { season } = buildSeasonFromConfig(config, buildUserTeam(config, xi), xi, rng, null, { pool: () => pool })
+  render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
+    manager={{ roster, style: 'balanced', initialFormationId: formation.id }} initialLineup={lineup}
+    rng={rng} onChange={() => {}} onHome={() => {}} onRematch={() => {}} />)
+  fireEvent.click(screen.getByRole('button', { name: 'Play round 1' }))
+}
+
+it('mounts the opted-in viewer during a real Manager Season broadcast', async () => {
+  start()
+  expect(await screen.findByTestId('viewer')).toBeTruthy()
+})
+
+it('keeps practice matches on radio even with the 3D flag enabled', async () => {
+  start(true)
+  await vi.dynamicImportSettled()
+  expect(screen.queryByTestId('viewer')).toBeNull()
+})
+
+it('keeps the viewer absent when its independent flag is off', async () => {
+  flags.enabled = false
+  start()
+  await vi.dynamicImportSettled()
+  expect(screen.queryByTestId('viewer')).toBeNull()
+})

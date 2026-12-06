@@ -36,7 +36,6 @@ import {
 } from './persistence'
 import type { CareerDraftState } from './career/careerDraft'
 import type { CareerOfferBid } from './career/market'
-import { CAREER_MODE_ENABLED } from './career/flag'
 import type { CareerDivision, CareerPlayer, CareerPressChoiceId, CareerRegion, CareerState, CareerTactics, ScoutSector, TrainingPlan } from './career/types'
 import { L, getLang, setLang, type Lang } from './i18n'
 import type { OverallRankingMode } from './overallRanking'
@@ -138,6 +137,7 @@ import { HomeFirstPaintShell } from './components/home/HomeFirstPaintShell'
 import { JogarMasthead } from './components/home/JogarMasthead'
 import { APP_SHELL_FLAG_WAIT_MS, AppShellProvider, appTabLabel, nativeAppShellOn, webAppShell, type AppShellVariant } from './appShell'
 import {
+  isCareerPath,
   shellBack,
   shellColdNav,
   shellHistoryState,
@@ -162,7 +162,7 @@ import { AppTabBar } from './components/appShell/AppTabBar'
 import { ConfirmSheetHost } from './components/ConfirmSheet'
 import { askConfirm, confirmThen } from './confirm'
 import { fanGameNote } from './siteLinks'
-import { remoteFlagsReady } from './remoteFlags'
+import { remoteFlag, remoteFlagsReady } from './remoteFlags'
 import { FIRST_OPEN_FLAG_WAIT_MS, FIRST_OPEN_SPLASH_LIMIT_MS, firstOpenCandidate, nativeBootPlan } from './onboarding'
 import { useOnboardingFlow } from './onboardingFlow'
 
@@ -301,9 +301,9 @@ const League = lazyWithChunkRecovery(() => import('./screens/League').then(({ Le
 const SquadBank = lazyWithChunkRecovery(() => import('./screens/SquadBank').then(({ SquadBank }) => ({ default: SquadBank })))
 const DailyArchive = lazyWithChunkRecovery(() => import('./screens/DailyArchive').then(({ DailyArchive }) => ({ default: DailyArchive })))
 const DailyRematch = lazyWithChunkRecovery(() => import('./screens/DailyRematch').then(({ DailyRematch }) => ({ default: DailyRematch })))
-const CareerHub = import.meta.env.DEV && CAREER_MODE_ENABLED ? lazyWithChunkRecovery(() => import('./screens/CareerHub').then(({ CareerHub }) => ({ default: CareerHub }))) : null
-const CareerDraft = import.meta.env.DEV && CAREER_MODE_ENABLED ? lazyWithChunkRecovery(() => import('./screens/CareerDraft').then(({ CareerDraft }) => ({ default: CareerDraft }))) : null
-const CareerSeasonDesk = import.meta.env.DEV && CAREER_MODE_ENABLED ? lazyWithChunkRecovery(() => import('./components/career/CareerSeasonDesk').then(({ CareerSeasonDesk }) => ({ default: CareerSeasonDesk }))) : null
+const CareerHub = lazyWithChunkRecovery(() => import('./screens/CareerHub').then(({ CareerHub }) => ({ default: CareerHub })))
+const CareerDraft = lazyWithChunkRecovery(() => import('./screens/CareerDraft').then(({ CareerDraft }) => ({ default: CareerDraft })))
+const CareerSeasonDesk = lazyWithChunkRecovery(() => import('./components/career/CareerSeasonDesk').then(({ CareerSeasonDesk }) => ({ default: CareerSeasonDesk })))
 const Subscription = lazyWithChunkRecovery(() => import('./screens/Subscription').then(({ Subscription }) => ({ default: Subscription })))
 // The first screen of the Perfil tab of the app shell (src/appShell.ts).
 const ProfileHub = lazyWithChunkRecovery(() => import('./components/appShell/ProfileHub').then(({ ProfileHub }) => ({ default: ProfileHub })))
@@ -349,7 +349,7 @@ const SCREEN_CODE: Record<Screen, readonly object[]> = {
   careerStats: [CareerStats],
   dailyArchive: [DailyArchive],
   dailyRematch: [DailyRematch],
-  careerHub: CareerHub ? [CareerHub] : [],
+  careerHub: [CareerHub],
 }
 
 /** Null when the code of the screen is loaded, else the promise of it (it never rejects). */
@@ -417,7 +417,7 @@ function isChallengeUrl(url: URL): boolean {
     || parseShareRoute(url.pathname)?.kind === 'challenge'
 }
 
-export function screenFromUrl(url: URL, playScreen: Screen = 'home', rootScreen: Screen = 'home'): Screen {
+export function screenFromUrl(url: URL, playScreen: Screen = 'home', rootScreen: Screen = 'home', careerEnabled = false): Screen {
   const path = normalizedPath(url.pathname)
   if (isAdminPath(path)) return 'admin'
   if (path === '/multi/profile' || /^\/multi\/user\//i.test(path)) return 'playerProfile'
@@ -437,7 +437,7 @@ export function screenFromUrl(url: URL, playScreen: Screen = 'home', rootScreen:
   if (path === '/arquivo') return 'dailyArchive'
   if (path === '/revanches') return 'dailyRematch'
   if (path === '/play') return playScreen === 'draft' || playScreen === 'season' ? playScreen : 'home'
-  if ((path === '/carreira' || path === '/carreira/jogo') && CAREER_MODE_ENABLED) return 'careerHub'
+  if (isCareerPath(path)) return careerEnabled ? 'careerHub' : 'home'
   if (isChallengeUrl(url)) return 'challenge'
   return path === '/' ? rootScreen : 'home'
 }
@@ -454,7 +454,7 @@ export function urlForScreen(
   switch (screen) {
     case 'home': url.pathname = '/'; break
     case 'draft':
-    case 'season': url.pathname = CAREER_MODE_ENABLED && careerRun ? '/carreira/jogo' : '/play'; break
+    case 'season': url.pathname = careerRun ? '/carreira/jogo' : '/play'; break
     case 'careerHub': url.pathname = '/carreira'; break
     case 'trophies': url.pathname = '/trophies'; break
     case 'ranking': url.pathname = '/ranking'; break
@@ -743,6 +743,7 @@ function headerCrumb(screen: Screen): string | null {
 function menuItemFor(screen: Screen): SiteMenuItemId | null {
   switch (screen) {
     case 'home': return 'home'
+    case 'careerHub': return 'career'
     case 'multiplayer':
     case 'leagues':
     case 'league': return 'multiplayer'
@@ -761,7 +762,27 @@ function shellEntryTitle(entry: ShellEntry): string {
   return rootTab ? appTabLabel(rootTab) : headerCrumb(entry.screen) ?? ''
 }
 
+// The first Career URL must wait for the flag before history is seeded. Other screens
+// can render while the tab's availability is resolved.
 export default function App() {
+  const [careerUrlAtBoot] = useState(() => typeof location !== 'undefined' && isCareerPath(normalizedPath(location.pathname)))
+  const [careerMode, setCareerMode] = useState<boolean | null>(null)
+  useEffect(() => {
+    let active = true
+    void remoteFlagsReady().then(() => {
+      if (active) setCareerMode(remoteFlag('career_mode'))
+    })
+    return () => { active = false }
+  }, [])
+
+  if (careerUrlAtBoot && careerMode === null) {
+    return <div className="loading" role="status">{L('Carregando…', 'Loading…', 'Cargando…')}</div>
+  }
+  return <GameApp careerMode={careerMode} />
+}
+
+function GameApp({ careerMode }: { careerMode: boolean | null }) {
+  const careerEnabled = careerMode === true
   const auth = useAuth()
   // A Patrono's streak shield is spent as soon as the app knows the tier (src/streakShield.ts).
   useAutomaticStreakShield(auth)
@@ -777,7 +798,7 @@ export default function App() {
   const [initialScreen] = useState<Screen>(() => {
     if (typeof location === 'undefined') return bootDraft ? 'draft' : bootGame ? 'season' : 'home'
     const playScreen: Screen = bootDraft ? 'draft' : bootGame ? 'season' : !auth.ready && initialPathIsPlay ? 'season' : 'home'
-    return screenFromUrl(new URL(location.href), playScreen, bootDraft ? 'draft' : 'home')
+    return screenFromUrl(new URL(location.href), playScreen, bootDraft ? 'draft' : 'home', careerEnabled)
   })
   const [screen, setScreen] = useState<Screen>(initialScreen)
   // The app shell (src/appShell.ts). The site reads the flag of the width it has (a phone, a desktop;
@@ -807,10 +828,11 @@ export default function App() {
   // ahead of it by the frame a transition waits, and is what the next move starts from.
   const [shellNav, setShellNav] = useState<ShellNav | null>(() => {
     if (!shellOn || typeof location === 'undefined') return null
-    const restored = shellNavFromHistoryState(history.state, isScreen)
+    const url = !careerEnabled && isCareerPath(normalizedPath(location.pathname)) ? urlForScreen('home') : locationUrl()
+    const restored = shellNavFromHistoryState(history.state, isScreen, careerEnabled)
     return restored && shellTop(restored).screen === initialScreen
-      ? shellTopAt(restored, locationUrl())
-      : shellColdNav(initialScreen, locationUrl())
+      ? shellTopAt(restored, url)
+      : shellColdNav(initialScreen, url)
   })
   const shellNavRef = useRef<ShellNav | null>(shellNav)
   // Where the page of each stack entry was left, by entry id.
@@ -914,6 +936,7 @@ export default function App() {
       leagueKey?: string | null
     } = {},
   ) => {
+    if (!careerEnabled && nextScreen === 'careerHub') return
     // In the app shell the screen lands in a tab and its stack, and may come in with a transition.
     let move: ShellMove = 'none'
     let nextNav: ShellNav | null = null
@@ -926,7 +949,7 @@ export default function App() {
         : nextScreen === 'profile'
           ? options.profileUserKey ?? options.profileSlug
           : null
-      const nextUrl = urlForScreen(nextScreen, options.multiplayerCode, profileIdentifier, options.leagueKey, options.careerRun)
+      const nextUrl = urlForScreen(nextScreen, options.multiplayerCode, profileIdentifier, options.leagueKey, careerEnabled && options.careerRun)
       const replace = options.replace || nextUrl === locationUrl()
       const nextIndex = replace ? navigationIndexRef.current : navigationIndexRef.current + 1
       let state = appHistoryState(nextIndex, nextScreen)
@@ -956,7 +979,7 @@ export default function App() {
       setLeagueKey(nextScreen === 'league' ? normalizeLeagueKey(options.leagueKey) : null)
       setScreen(nextScreen)
     }, screenCodeReady(nextScreen, move))
-  }, [screenScroll, leaveShellEntry, commitShellNav])
+  }, [screenScroll, leaveShellEntry, commitShellNav, careerEnabled])
   /** Opens the Ranking screen on the board the player came from. */
   const openRanking = useCallback((initialMode?: OverallRankingMode, initialView?: 'weekend') => {
     setRankingInitialView(initialView)
@@ -1127,21 +1150,21 @@ export default function App() {
   // Invalidate even when A signs out and signs back in before a request finishes.
   const careerOwnerLifetime = useRef<AbortController | null>(null)
   useLayoutEffect(() => {
-    if (!CAREER_MODE_ENABLED || !auth.ready || storageOwner !== auth.userId) return
+    if (!careerEnabled || !auth.ready || storageOwner !== auth.userId) return
     const lifetime = new AbortController()
     careerOwnerLifetime.current = lifetime
     return () => lifetime.abort()
-  }, [auth.ready, auth.userId, storageOwner])
+  }, [auth.ready, auth.userId, storageOwner, careerEnabled])
 
   const careerOwnerGuard = () => {
     const lifetime = careerOwnerLifetime.current
     return () => !!lifetime && !lifetime.signal.aborted && activeStorageUser() === storageOwner
   }
 
-  const adoptingAnonymousCareer = import.meta.env.DEV && CAREER_MODE_ENABLED && auth.ready &&
+  const adoptingAnonymousCareer = careerMode !== false && auth.ready &&
     storageOwner === null && auth.userId !== null && hasAnonymousCareerSave()
   useEffect(() => {
-    if (!import.meta.env.DEV || !CAREER_MODE_ENABLED || careerApi || careerRuntimeFailed) return
+    if (!careerEnabled || careerApi || careerRuntimeFailed) return
     if (!adoptingAnonymousCareer && screen !== 'careerHub' && !config?.careerId) return
     let active = true
     void import('./career/runtime').then(
@@ -1153,13 +1176,13 @@ export default function App() {
       },
     )
     return () => { active = false }
-  }, [adoptingAnonymousCareer, screen, config?.careerId, careerApi, careerRuntimeFailed])
+  }, [adoptingAnonymousCareer, screen, config?.careerId, careerApi, careerRuntimeFailed, careerEnabled])
 
   useEffect(() => {
-    if (!CAREER_MODE_ENABLED || !careerApi || storageOwner !== auth.userId) return
+    if (!careerEnabled || !careerApi || storageOwner !== auth.userId) return
     setCareer(careerApi.loadCareer(storageOwner))
     setCareerDraft(careerApi.loadCareerDraft(storageOwner))
-  }, [careerApi, storageOwner, auth.userId])
+  }, [careerApi, storageOwner, auth.userId, careerEnabled])
 
   const restoreSavedGame = useCallback(async (save: SaveData, owner: string | null, ownerStillCurrent?: () => boolean): Promise<boolean> => {
     const { newMatchRng, restoreMatchRng } = await import('./gameFlow')
@@ -1184,6 +1207,10 @@ export default function App() {
   useEffect(() => {
     if (typeof history === 'undefined' || typeof location === 'undefined') return
     const existing = appNavigationEntry(history.state)
+    if (!careerEnabled && isCareerPath(normalizedPath(location.pathname))) {
+      history.replaceState(appHistoryState(0, 'home'), '', urlForScreen('home'))
+      return
+    }
     if (existing) {
       navigationIndexRef.current = existing.index
       if (existing.screen === 'draft' || existing.screen === 'season') playScreenRef.current = existing.screen
@@ -1221,20 +1248,20 @@ export default function App() {
       if (shellNav) setShellNav(null)
       return
     }
-    const known = shellNav ?? shellNavFromHistoryState(history.state, isScreen)
+    const known = shellNav ?? shellNavFromHistoryState(history.state, isScreen, careerEnabled)
     const next = !known
       ? shellColdNav(screen, locationUrl())
       : shellTop(known).screen === screen ? known : shellPlace(known, screen, locationUrl()).nav
     if (next === shellNav) return
     commitShellNav(next, navigationIndexRef.current)
     setShellNav(next)
-  }, [shellOn, shellNav, screen, commitShellNav])
+  }, [shellOn, shellNav, screen, commitShellNav, careerEnabled])
   useEffect(() => {
     if (!shell || typeof history === 'undefined') return
-    if (shellNavFromHistoryState(history.state, isScreen) && shellTrailRef.current.has(navigationIndexRef.current)) return
+    if (shellNavFromHistoryState(history.state, isScreen, careerEnabled) && shellTrailRef.current.has(navigationIndexRef.current)) return
     history.replaceState(shellHistoryState(appHistoryState(navigationIndexRef.current, screen), shell), '', locationUrl())
     shellTrailRef.current.set(navigationIndexRef.current, shellSignature(shell))
-  }, [shell, screen])
+  }, [shell, screen, careerEnabled])
 
   useEffect(() => {
     if (screen === 'draft' || screen === 'season') playScreenRef.current = screen
@@ -1371,7 +1398,7 @@ export default function App() {
     // A failed import must still allow sign-in and leaves the anonymous save untouched.
     if (adoptingAnonymousCareer && !careerApi && !careerRuntimeFailed) return
     const anonymousClaim = nextOwner ? pendingAnonymousGameClaimResult(nextOwner) : null
-    const adoptingCareer = CAREER_MODE_ENABLED && careerApi && previousOwner === null && nextOwner
+    const adoptingCareer = careerEnabled && careerApi && previousOwner === null && nextOwner
       ? careerApi.adoptAnonymousCareer(nextOwner) : false
     setStorageOwner(nextOwner)
     setCareerDraftPool(null)
@@ -1408,6 +1435,7 @@ export default function App() {
       currentUrl,
       restoredDraft ? 'draft' : restoredGame ? 'season' : 'home',
       restoredDraft ? 'draft' : 'home',
+      careerEnabled,
     )
     setConfig(restoredDraft?.config ?? restoredGame?.config ?? null)
     setDraft(restoredDraft?.draft ?? null)
@@ -1659,6 +1687,7 @@ export default function App() {
   // A tap on the tab bar. The tab on view goes back to its first screen; on that screen, the page
   // goes to its top.
   const selectShellTab = useCallback((tab: AppTab) => {
+    if (tab === 'career' && !careerEnabled) return
     const nav = leaveShellEntry()
     if (!nav) return
     trackTabSwitch(nav.tab, tab)
@@ -1668,7 +1697,7 @@ export default function App() {
       return
     }
     showShellStep(step)
-  }, [leaveShellEntry, showShellStep])
+  }, [leaveShellEntry, showShellStep, careerEnabled])
 
   // A short link landed. /s/<code> was already rewritten to the invite URL, so only log it (no room
   // code reaches analytics). /d/<id> resolves its payload.
@@ -2150,13 +2179,13 @@ export default function App() {
 
   // Hydrate CareerDraft config/pool if the browser reloaded directly on /draft mid-career-draft.
   useEffect(() => {
-    if (!CAREER_MODE_ENABLED || !careerApi || screen !== 'draft' || !career || career.status !== 'drafting' || !careerDraft) return
+    if (!careerEnabled || !careerApi || screen !== 'draft' || !career || career.status !== 'drafting' || !careerDraft) return
     if (!config && careerApi) setConfig(careerApi.careerGameConfig(career, career.activeSeed ?? careerDraft.seed))
     void ensureCareerDraftPool().catch(() => null)
   }, [screen, career, careerDraft, config]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const careerMatchOffset = config?.careerResults?.reduce((total, result) => total + result.matches, 0) ?? 0
-  const careerCalendarEntries = CAREER_MODE_ENABLED && careerApi && career ? careerApi!.careerCalendar(career) : []
+  const careerCalendarEntries = careerEnabled && careerApi && career ? careerApi!.careerCalendar(career) : []
   const activeCareerCompetition = config?.careerCompetition
   const nextCareerCompetition = activeCareerCompetition
     ? careerCalendarEntries[careerCalendarEntries.indexOf(activeCareerCompetition) + 1]
@@ -2166,7 +2195,7 @@ export default function App() {
   const [careerAdvancePending, setCareerAdvancePending] = useState(false)
 
   useEffect(() => {
-    if (!CAREER_MODE_ENABLED || !careerApi || screen !== 'season' || seasonBroadcastActive) return
+    if (!careerEnabled || !careerApi || screen !== 'season' || seasonBroadcastActive) return
     if (!season || !config?.careerId || !career || career.id !== config.careerId || career.status !== 'in-season' ||
         career.activeSeed !== config.seed) return
     const startIdx = Math.max(0, career.matchesPlayedInSeason - careerMatchOffset)
@@ -2278,7 +2307,7 @@ export default function App() {
 
   const careerCompletionRef = useRef<string | null>(null)
   useEffect(() => {
-    if (!CAREER_MODE_ENABLED || !careerApi || screen !== 'season' || !config?.careerId || !season ||
+    if (!careerEnabled || !careerApi || screen !== 'season' || !config?.careerId || !season ||
         !careerCompetitionDone || nextCareerCompetition || seasonBroadcastActive) return
     if (!career || career.id !== config.careerId || career.status !== 'in-season' || config.seed === undefined ||
         career.activeSeed !== config.seed || career.matchesPlayedInSeason < careerMatchOffset + season.history.length) return
@@ -2304,12 +2333,12 @@ export default function App() {
     setCareer(next)
     careerApi!.clearCareerSeason(storageOwner)
     navigateToScreen('careerHub', { replace: true })
-  }, [screen, config, season, seasonBroadcastActive, career, roster, storageOwner, navigateToScreen,
+  }, [careerEnabled, screen, config, season, seasonBroadcastActive, career, roster, storageOwner, navigateToScreen,
       activeCareerCompetition, careerCompetitionDone, careerMatchOffset, nextCareerCompetition, careerApi])
 
   const careerResumeRef = useRef(typeof location !== 'undefined' && location.pathname === '/carreira/jogo')
   useEffect(() => {
-    if (!CAREER_MODE_ENABLED || !careerApi || !career || !careerResumeRef.current) return
+    if (!careerEnabled || !careerApi || !career || !careerResumeRef.current) return
     careerResumeRef.current = false
     if (career.status === 'in-season') void handleContinueCareerSeason()
     else if (career.status === 'drafting') void handleContinueCareerDraft()
@@ -2395,9 +2424,8 @@ export default function App() {
         // A rematch is the Patrono's invitation: the friend plays it free, whatever the competition.
         ? dailyChallengeAccess(cfg.league, cfg.mode, paidAtStart || rematchStart, now)
         : competitionAccess(cfg.league, cfg.mode, paidAtStart, now)
-      // The local Career prototype must be playable in development regardless of billing
-      // configuration. This branch is stripped from production builds with CAREER_MODE_ENABLED.
-      if (!access.canEnter && !(CAREER_MODE_ENABLED && cfg.careerId)) {
+      // Career seasons use the Career access rule, independently of solo competition locks.
+      if (!access.canEnter && !(careerEnabled && cfg.careerId)) {
         if (access.shouldUpsell) openSoloLockOffer(cfg)
         else {
           // A challenge link of a competition before its date, or of one this store binary does not
@@ -2469,7 +2497,7 @@ export default function App() {
         : null
       setDailyTrace(nextDailyTrace)
       if (streakShield) await streakShield
-      const storedCareer = CAREER_MODE_ENABLED && gameCfg.careerId ? careerApi!.loadCareer(owner) : null
+      const storedCareer = careerEnabled && gameCfg.careerId ? careerApi!.loadCareer(owner) : null
       const savedCareerSquad = storedCareer && storedCareer.id === gameCfg.careerId &&
         storedCareer.status === 'ready' && storedCareer.squad.length >= (careerApi?.MIN_CAREER_SQUAD_SIZE ?? 16)
         ? storedCareer
@@ -2546,7 +2574,7 @@ export default function App() {
       setSavedLineup(undefined)
       setSavedWorldCupDraft(null)
       setRng(() => started.rng)
-      if (CAREER_MODE_ENABLED && careerApi && gameCfg.careerId && career?.id === gameCfg.careerId && career.status === 'ready') {
+      if (careerEnabled && careerApi && gameCfg.careerId && career?.id === gameCfg.careerId && career.status === 'ready') {
         const draftingCareer = careerApi!.beginCareerSeasonDraft(career, seed)
         if (careerApi!.saveCareer(draftingCareer, owner)) setCareer(draftingCareer)
         else window.alert(L('O draft começou, mas não foi possível salvar o estado da carreira.', 'The draft started, but the career state could not be saved.', 'El draft comenzó, pero no se pudo guardar el estado de la carrera.'))
@@ -2939,7 +2967,9 @@ export default function App() {
       const entryPlayScreen = entry?.screen === 'draft' || entry?.screen === 'season'
         ? entry.screen
         : playScreenRef.current
-      const nextScreen = screenFromUrl(new URL(location.href), entryPlayScreen, 'home')
+      const blockedCareer = !careerEnabled && isCareerPath(normalizedPath(location.pathname))
+      const nextScreen = screenFromUrl(new URL(location.href), entryPlayScreen, 'home', careerEnabled)
+      if (blockedCareer) history.replaceState(null, '', urlForScreen('home'))
       const previousIndex = navigationIndexRef.current
       const nextIndex = entry?.index ?? (nextScreen === 'home' ? 0 : Math.max(1, previousIndex))
       screenScroll.leave(previousIndex)
@@ -2955,7 +2985,7 @@ export default function App() {
       let landing: number | undefined
       let carried = false
       if (leftNav) {
-        const restored = shellNavFromHistoryState(event.state, isScreen)
+        const restored = shellNavFromHistoryState(event.state, isScreen, careerEnabled)
         carried = !!restored && shellTop(restored).screen === nextScreen
         nextNav = carried && restored ? shellTopAt(restored, locationUrl()) : shellPlace(leftNav, nextScreen, locationUrl()).nav
         landing = shellScrollRef.current.get(shellTop(nextNav).id)
@@ -2967,7 +2997,7 @@ export default function App() {
         commitShellNav(nextNav, nextIndex)
       }
       navigationIndexRef.current = nextIndex
-      if (!entry || (nextNav && !carried)) {
+      if (blockedCareer || !entry || (nextNav && !carried)) {
         const state = appHistoryState(nextIndex, nextScreen)
         history.replaceState(nextNav ? shellHistoryState(state, nextNav) : state, '', locationUrl())
       }
@@ -2982,7 +3012,7 @@ export default function App() {
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [screenScroll, leaveShellEntry, commitShellNav, showLocation])
+  }, [screenScroll, leaveShellEntry, commitShellNav, showLocation, careerEnabled])
 
   useEffect(() => {
     if (!nativeRuntime) return
@@ -3083,6 +3113,7 @@ export default function App() {
     notifications: () => setNotificationsOpen(true),
     home: () => { goHome() },
     daily: () => openHomeSection('daily'),
+    ...(careerEnabled ? { career: () => navigateToScreen('careerHub') } : {}),
     multiplayer: () => openMultiplayer(null),
     solo: () => openHomeSection('solo'),
     ranking: () => openRanking(),
@@ -3287,7 +3318,7 @@ export default function App() {
     shellTitle = shellRootTab === 'play'
       ? <AppLogo />
       : shellCampaign && config
-        ? (CAREER_MODE_ENABLED && career && config.careerId === career.id && config.careerCompetition
+        ? (careerEnabled && career && config.careerId === career.id && config.careerCompetition
             ? careerApi!.careerCompetitionName(config.careerCompetition, career)
             : competitionName(config.league, config.mode))
         : shellEntryTitle({ ...shellTopEntry, screen })
@@ -3308,6 +3339,7 @@ export default function App() {
       {shell && (shellRail ? (
         <AppRail
           tab={shell.tab}
+          careerEnabled={careerEnabled}
           onSelect={selectShellTab}
           badges={{ multi: friendsWaiting }}
           onHome={() => { goHome() }}
@@ -3349,7 +3381,7 @@ export default function App() {
       {config && (screen === 'draft' || screen === 'season') && (
         <div className="edition-strip">
           <span>
-            {`${config.teamName} · ${CAREER_MODE_ENABLED && career && config.careerId === career.id && config.careerCompetition ? careerApi!.careerCompetitionName(config.careerCompetition, career) : competitionName(config.league, config.mode)} · ${config.formationId}${config.manager ? L(' · técnico', ' · manager', ' · entrenador') : ''}${countsForRecords(config) ? '' : L(' · treino', ' · practice', ' · práctica')}`}
+            {`${config.teamName} · ${careerEnabled && career && config.careerId === career.id && config.careerCompetition ? careerApi!.careerCompetitionName(config.careerCompetition, career) : competitionName(config.league, config.mode)} · ${config.formationId}${config.manager ? L(' · técnico', ' · manager', ' · entrenador') : ''}${countsForRecords(config) ? '' : L(' · treino', ' · practice', ' · práctica')}`}
           </span>
           {/* A replay says what it is from the first pick to the final paper. */}
           {isDailyReplay(config) && config.daily !== undefined && (
@@ -3363,8 +3395,8 @@ export default function App() {
             (aria-hidden, inert) and painting it proves nothing about the bundle's health. */}
         {!(screen === 'home' && !storageOwnerSettled) && <RealScreenReady />}
         {screen === 'home' && !storageOwnerSettled && <HomeFirstPaintShell />}
-        {storageOwnerSettled && screen === 'home' && <Home key={auth.userId ?? 'anonymous'} onStart={handleStart} onContinue={handleContinue} onTrophies={() => navigateToScreen('trophies')} onMultiplayer={(code) => openMultiplayer(code ?? null)} onQuickPlay={openQuickPlay} onFriends={() => navigateToScreen('friends')} friendsUnread={friendsUnread} onRanking={() => openRanking()} onDailyRanking={() => openRanking('daily')} onSquadBank={() => navigateToScreen('squadBank')} onUpsell={openBenefitsScreen} onSignIn={openAccount} onDailyArchive={() => navigateToScreen('dailyArchive')} onCareer={CAREER_MODE_ENABLED ? () => navigateToScreen('careerHub') : undefined} focusSection={homeFocus} onFocusSectionHandled={clearHomeFocus} dailyRequest={onboarding.dailyRequest} onDailyRequestHandled={onboarding.onDailyRequestHandled} />}
-        {storageOwnerSettled && screen === 'careerHub' && CAREER_MODE_ENABLED && !careerApi && (
+        {storageOwnerSettled && screen === 'home' && <Home key={auth.userId ?? 'anonymous'} onStart={handleStart} onContinue={handleContinue} onTrophies={() => navigateToScreen('trophies')} onMultiplayer={(code) => openMultiplayer(code ?? null)} onQuickPlay={openQuickPlay} onFriends={() => navigateToScreen('friends')} friendsUnread={friendsUnread} onRanking={() => openRanking()} onDailyRanking={() => openRanking('daily')} onSquadBank={() => navigateToScreen('squadBank')} onUpsell={openBenefitsScreen} onSignIn={openAccount} onDailyArchive={() => navigateToScreen('dailyArchive')} focusSection={homeFocus} onFocusSectionHandled={clearHomeFocus} dailyRequest={onboarding.dailyRequest} onDailyRequestHandled={onboarding.onDailyRequestHandled} />}
+        {storageOwnerSettled && screen === 'careerHub' && careerEnabled && !careerApi && (
           careerRuntimeFailed ? (
             <AppErrorCard
               title={L('Não foi possível abrir a Carreira', 'Could not open Career', 'No se pudo abrir la Carrera')}
@@ -3377,7 +3409,7 @@ export default function App() {
             <div className="loading" role="status">{L('Carregando Carreira…', 'Loading Career…', 'Cargando Carrera…')}</div>
           )
         )}
-        {storageOwnerSettled && screen === 'careerHub' && CAREER_MODE_ENABLED && CareerHub && careerApi && (
+        {storageOwnerSettled && screen === 'careerHub' && careerEnabled && careerApi && (
           <CareerHub
             career={career}
             onCreate={handleCreateCareer}
@@ -3459,7 +3491,7 @@ export default function App() {
         ) : (
           <div className="loading" role="status">{L('Carregando elencos…', 'Loading squads…', 'Cargando plantillas…')}</div>
         ))}
-        {storageOwnerSettled && playPoolReady && screen === 'draft' && CAREER_MODE_ENABLED && CareerDraft && careerApi && careerDraft && career && config?.careerId === career.id && (
+        {storageOwnerSettled && playPoolReady && screen === 'draft' && careerEnabled && careerApi && careerDraft && career && config?.careerId === career.id && (
           <CareerDraft
             career={career}
             draft={careerDraft}
@@ -3469,10 +3501,10 @@ export default function App() {
             onBack={() => navigateToScreen('careerHub')}
           />
         )}
-        {storageOwnerSettled && playPoolReady && screen === 'draft' && !(CAREER_MODE_ENABLED && careerDraft && career && config?.careerId === career.id) && draft && config && !countsForRecords(config) && (
+        {storageOwnerSettled && playPoolReady && screen === 'draft' && !(careerEnabled && careerDraft && career && config?.careerId === career.id) && draft && config && !countsForRecords(config) && (
           <FreeDraft draft={draft} config={config} onChange={setDraft} onDone={handleDraftDone} />
         )}
-        {storageOwnerSettled && playPoolReady && screen === 'draft' && !(CAREER_MODE_ENABLED && careerDraft && career && config?.careerId === career.id) && draft && config && !config.manager && countsForRecords(config) && (
+        {storageOwnerSettled && playPoolReady && screen === 'draft' && !(careerEnabled && careerDraft && career && config?.careerId === career.id) && draft && config && !config.manager && countsForRecords(config) && (
           <Draft
             draft={draft}
             teamName={config.teamName}
@@ -3496,7 +3528,7 @@ export default function App() {
             }}
           />
         )}
-        {storageOwnerSettled && playPoolReady && screen === 'draft' && !(CAREER_MODE_ENABLED && careerDraft && career && config?.careerId === career.id) && rosterDraft && config && config.manager && (
+        {storageOwnerSettled && playPoolReady && screen === 'draft' && !(careerEnabled && careerDraft && career && config?.careerId === career.id) && rosterDraft && config && config.manager && (
           <RosterDraft
             draft={rosterDraft}
             teamName={config.teamName}
@@ -3521,15 +3553,15 @@ export default function App() {
             }
             initialLineup={savedLineup}
             externalLineupRevision={careerLineupRev}
-            careerCompetitionLabel={CAREER_MODE_ENABLED && career && config.careerId === career.id && config.careerCompetition ? careerApi!.careerCompetitionName(config.careerCompetition, career) : undefined}
+            careerCompetitionLabel={careerEnabled && career && config.careerId === career.id && config.careerCompetition ? careerApi!.careerCompetitionName(config.careerCompetition, career) : undefined}
             onLineupChange={config.careerId ? setSavedLineup : undefined}
             onFormationChange={(formationId) => {
-              if (CAREER_MODE_ENABLED && CAREER_MODE_ENABLED && careerApi && config.careerId && career?.id === config.careerId && career.tactics.formationId !== formationId) {
+              if (careerEnabled && careerApi && config.careerId && career?.id === config.careerId && career.tactics.formationId !== formationId) {
                 handleCareerTacticsChange({ formationId })
               }
             }}
             careerNextCompetition={
-              CAREER_MODE_ENABLED && career && config.careerId === career.id && nextCareerCompetition && careerCompetitionDone && !seasonBroadcastActive
+              careerEnabled && career && config.careerId === career.id && nextCareerCompetition && careerCompetitionDone && !seasonBroadcastActive
                 ? <button
                     type="button"
                     className="btn green"
@@ -3541,7 +3573,7 @@ export default function App() {
                 : undefined
             }
             careerDesk={
-              CAREER_MODE_ENABLED && CareerSeasonDesk && careerApi && CAREER_MODE_ENABLED && careerApi && config.careerId && career?.id === config.careerId && career.status === 'in-season'
+              careerEnabled && careerApi && config.careerId && career?.id === config.careerId && career.status === 'in-season'
                 ? (
                   <CareerSeasonDesk
                     career={career}
@@ -3686,7 +3718,7 @@ export default function App() {
         <DrawLoading variant="boot" onCycleComplete={finishNativeBootCycle} />
       )}
       </div>
-      {shell && shellTabBar && <AppTabBar tab={shell.tab} onSelect={selectShellTab} badges={{ multi: friendsWaiting }} />}
+      {shell && shellTabBar && <AppTabBar careerEnabled={careerEnabled} tab={shell.tab} onSelect={selectShellTab} badges={{ multi: friendsWaiting }} />}
       {/* The questions of src/confirm.ts, as a sheet while the shell is on. */}
       <ConfirmSheetHost />
     </AppShellProvider>

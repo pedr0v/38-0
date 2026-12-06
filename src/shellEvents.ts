@@ -13,7 +13,12 @@ export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
 export type OnboardingAction = 'viewed' | 'done' | 'skipped'
 
 export const APP_TABS = ['play', 'multi', 'passport', 'profile'] as const
-export type AppTab = (typeof APP_TABS)[number]
+const CAREER_TABS = ['play', 'career', 'multi', 'passport', 'profile'] as const
+export type AppTab = (typeof CAREER_TABS)[number]
+
+export function appTabs(careerEnabled: boolean): readonly AppTab[] {
+  return careerEnabled ? CAREER_TABS : APP_TABS
+}
 
 const SLUG = /^[a-z][a-z0-9_]{0,39}$/
 

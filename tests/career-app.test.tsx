@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { AuthValue } from '../src/authContext'
 
@@ -22,18 +22,19 @@ vi.mock('../src/share', async (original) => ({
   ...await original<typeof import('../src/share')>(),
   createShortLink,
 }))
+const trackScreen = vi.hoisted(() => vi.fn<typeof import('../src/analytics').trackScreen>())
 const trackEvent = vi.hoisted(() => vi.fn<typeof import('../src/analytics').trackEvent>())
 vi.mock('../src/analytics', async (original) => ({
   ...await original<typeof import('../src/analytics')>(),
   trackEvent,
+  trackScreen,
 }))
-vi.mock('../src/career/flag', () => ({ get CAREER_MODE_ENABLED() { return flags.enabled } }))
 vi.mock('../src/career/runtime', async (original) => {
   flags.runtimeLoads++
   return original<typeof import('../src/career/runtime')>()
 })
 vi.mock('../src/screens/Home', () => ({
-  Home: ({ onCareer }: { onCareer?: () => void }) => <div>Home{onCareer && <button onClick={onCareer}>Manager career</button>}</div>,
+  Home: () => <div>Home</div>,
 }))
 vi.mock('../src/screens/CareerHub', () => ({
   CareerHub: (props: Parameters<typeof import('../src/screens/CareerHub')['CareerHub']>[0]) => <div>
@@ -99,6 +100,7 @@ beforeEach(async () => {
   flags.realSeason = false
   createShortLink.mockClear()
   trackEvent.mockClear()
+  trackScreen.mockClear()
   localStorage.clear()
   history.replaceState(null, '', '/')
   Object.defineProperty(window, 'scrollTo', { configurable: true, value: vi.fn() })
@@ -108,14 +110,29 @@ beforeEach(async () => {
 afterEach(async () => {
   cleanup()
   vi.restoreAllMocks()
+  document.documentElement.className = ''
   await vi.dynamicImportSettled()
   vi.resetModules()
 })
 
-async function mount(path = '/', userId: string | null = null) {
+async function mount(path = '/', userId: string | null = null, layout: 'phone' | 'rail' | 'site' = 'phone', lang: 'pt' | 'en' | 'es' = 'en') {
+  vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+    matches: (layout === 'phone' && query === '(max-width: 640px)') ||
+      (layout === 'rail' && query === '(min-width: 1024px)') || query === '(prefers-reduced-motion: reduce)',
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }))
+  const { REMOTE_FLAGS_OVERRIDE_KEY, refreshRemoteFlags } = await import('../src/remoteFlags')
+  localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ career_mode: flags.enabled }))
+  await refreshRemoteFlags()
   history.replaceState(null, '', path)
   const [{ default: App }, { AuthCtx }, { setLang }] = await Promise.all([import('../src/App'), import('../src/authContext'), import('../src/i18n')])
-  setLang('en')
+  setLang(lang)
   const auth = {
     ready: true, paidResolved: true, session: null, userId, email: null,
     isRegistered: false, paid: false, cloudEnabled: false, wakeAuth: () => {},
@@ -132,14 +149,57 @@ async function mount(path = '/', userId: string | null = null) {
   }
 }
 
-it('does not expose the Career route or Home entry, or import its controller, with the flag off', async () => {
+it.each([
+  ['phone', '/carreira'],
+  ['rail', '/carreira/jogo'],
+] as const)('falls back to Home without loading Career on %s when the flag is off', async (layout, path) => {
   flags.enabled = false
-  await mount('/carreira')
+  await mount(path, null, layout)
   expect(await screen.findByText('Home')).toBeTruthy()
-  expect(screen.queryByRole('button', { name: 'Manager career' })).toBeNull()
+  expect(location.pathname).toBe('/')
+  expect(document.querySelector('[data-tab="career"]')).toBeNull()
   await vi.dynamicImportSettled()
   expect(flags.runtimeLoads).toBe(0)
-  expect(document.querySelector('.match-pitch-viewer')).toBeNull()
+  expect(trackScreen.mock.calls.map(([name]) => name)).not.toContain('career_mode')
+})
+
+it.each([
+  ['phone', 'pt', 'Carreira'],
+  ['phone', 'en', 'Career'],
+  ['phone', 'es', 'Carrera'],
+  ['rail', 'pt', 'Carreira'],
+  ['rail', 'en', 'Career'],
+  ['rail', 'es', 'Carrera'],
+] as const)('opens the dedicated %s tab in %s', async (layout, lang, label) => {
+  await mount('/', null, layout, lang)
+  const tab = await screen.findByRole(layout === 'phone' ? 'button' : 'link', { name: label })
+  const tabs = Array.from(document.querySelectorAll(layout === 'phone' ? '.app-tabbar [data-tab]' : '.app-rail-nav [data-tab]'))
+  expect(tabs.map((item) => item.getAttribute('data-tab'))).toEqual(['play', 'career', 'multi', 'passport', 'profile'])
+  expect(tab.querySelector('svg[aria-hidden="true"]')).toBeTruthy()
+  expect(tab.getAttribute('aria-current')).toBeNull()
+  if (layout === 'rail') expect(tab.getAttribute('href')).toBe('/carreira')
+  expect(screen.queryByText('Career hub: new')).toBeNull()
+  fireEvent.click(tab)
+  expect(await screen.findByText('Career hub: new')).toBeTruthy()
+  expect(location.pathname).toBe('/carreira')
+  expect(tab.getAttribute('aria-current')).toBe('page')
+  expect(trackScreen.mock.calls.map(([name]) => name)).toContain('career_mode')
+})
+
+it.each(['phone', 'rail'] as const)('selects Career on a direct link in the %s shell', async (layout) => {
+  await mount('/carreira', null, layout)
+  expect(await screen.findByText('Career hub: new')).toBeTruthy()
+  expect(document.querySelector('[data-tab="career"]')?.getAttribute('aria-current')).toBe('page')
+})
+
+it('keeps Career accessible in the site menu without the shell', async () => {
+  await mount('/', null, 'site')
+  await screen.findByText('Home')
+  fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+  const menu = await screen.findByRole('dialog')
+  fireEvent.click(await within(menu).findByRole('button', { name: 'Career' }))
+  expect(await screen.findByText('Career hub: new')).toBeTruthy()
+  expect(location.pathname).toBe('/carreira')
 })
 
 it.each([false, true])('handles a fresh Home sign-in with existing account Career=%s', async (hasAccountCareer) => {
@@ -151,8 +211,8 @@ it.each([false, true])('handles a fresh Home sign-in with existing account Caree
   if (hasAccountCareer) expect(saveCareer(account, 'account-a')).toBe(true)
 
   const view = await mount()
-  const careerButton = () => screen.findByRole('button', { name: 'Manager career' })
-  const beforeSignIn = await careerButton()
+  const careerButton = () => screen.findByRole('button', { name: 'Career' })
+  const beforeSignIn = await screen.findByText('Home')
   expect(screen.queryByText(/Career hub:/)).toBeNull()
 
   await view.setUser('account-a')
@@ -312,8 +372,8 @@ it('settles authenticated Home after a Career runtime failure and offers recover
   vi.doMock('../src/career/runtime', rejectRuntime)
   try {
     const view = await mount()
-    const careerButton = () => screen.findByRole('button', { name: 'Manager career' })
-    const guestEntry = await careerButton()
+    const careerButton = () => screen.findByRole('button', { name: 'Career' })
+    const guestEntry = await screen.findByText('Home')
     await view.setUser('account-a')
     await waitFor(() => expect(guestEntry.isConnected).toBe(false))
     fireEvent.click(await careerButton())
@@ -393,6 +453,10 @@ it.each([
   fireEvent.click(await screen.findByRole('button', { name: action }))
   await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
   if (interveningAction) fireEvent.click(screen.getByRole('button', { name: interveningAction }))
+  if (interveningAction === 'Delete Career') {
+    const confirmation = await screen.findByRole('dialog', { name: /Delete the career at/ })
+    await act(async () => { fireEvent.click(within(confirmation).getByRole('button', { name: 'Confirm' })) })
+  }
   const current = loadCareer(accountId)
   if (interveningAction === 'Delete Career') {
     expect(current).toBeNull()

@@ -177,23 +177,6 @@ afterEach(() => {
   media = null
 })
 
-it.each([
-  ['pt', 'Carreira de técnico'],
-  ['en', 'Manager career'],
-  ['es', 'Carrera de entrenador'],
-] as const)('opens Career from the site Home in %s with the shells off', (lang, label) => {
-  width(768)
-  setLang(lang)
-  const onCareer = vi.fn()
-  const auth = authValue()
-  const { props, rerender } = renderHome('off', auth)
-  expect(screen.queryByRole('button', { name: label })).toBeNull()
-
-  rerender(tree('off', auth, props, { onCareer }))
-  fireEvent.click(screen.getByRole('button', { name: label }))
-  expect(onCareer).toHaveBeenCalledOnce()
-})
-
 describe('the Jogar tab in the phone shell', () => {
   it('draws the sections of the new design in order, with the anchors the menu scrolls to', () => {
     renderHome('phone')

@@ -11,6 +11,12 @@ const ICONS: Record<AppTab, ReactNode> = {
       <path d="M13 3v5.2M22.4 10.2l-5 1.2M18.8 21l-3.1-4.5M7.2 21l3.1-4.5M3.6 10.2l5 1.2" />
     </svg>
   ),
+  career: (
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+      <path className="app-tab-fill" d="M3 8h20v14H3z" />
+      <path d="M9 8V4h8v4M3 14h20m-12 0v3h4v-3" />
+    </svg>
+  ),
   multi: (
     <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
       <circle className="app-tab-fill" cx="9.5" cy="9" r="3.6" />

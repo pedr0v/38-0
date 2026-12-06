@@ -102,7 +102,7 @@ async function mount(path = '/', userId: string | null = null) {
   const view = render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
   return {
     ...view,
-    async signIn(nextUser: string) {
+    async setUser(nextUser: string | null) {
       setActiveStorageUser(nextUser)
       view.rerender(<AuthCtx.Provider value={{ ...auth, userId: nextUser }}><App /></AuthCtx.Provider>)
     },
@@ -132,7 +132,7 @@ it.each([false, true])('handles a fresh Home sign-in with existing account Caree
   const beforeSignIn = await careerButton()
   expect(screen.queryByText(/Career hub:/)).toBeNull()
 
-  await view.signIn('account-a')
+  await view.setUser('account-a')
   // Home is keyed by the authenticated user. Wait for the new Home before opening Career.
   await waitFor(() => expect(beforeSignIn.isConnected).toBe(false))
   const expected = hasAccountCareer ? account : anonymous
@@ -158,7 +158,7 @@ it('drives the App create → 22-player draft → league → cup → next-season
   view.unmount()
   const restored = await mount('/carreira/jogo')
   await screen.findByText('Playing league')
-  await restored.signIn('account-a')
+  await restored.setUser('account-a')
   await waitFor(() => expect(localStorage.getItem('38-0:career:user:account-a')).not.toBeNull())
   expect(localStorage.getItem('38-0:career')).toBeNull()
   expect(localStorage.getItem('38-0:career-season:v1:user:account-a')).not.toBeNull()
@@ -230,7 +230,7 @@ it.each(['Refresh market', 'Send scout', 'Start Career', 'Resume draft'])(
     fireEvent.click(screen.getByRole('button', { name: action }))
     await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
 
-    await view.signIn('account-b')
+    await view.setUser('account-b')
     expect(await screen.findByText('Career hub: 3')).toBeTruthy()
     await act(async () => { pending.resolve(pool) })
 
@@ -243,6 +243,43 @@ it.each(['Refresh market', 'Send scout', 'Start Career', 'Resume draft'])(
   },
 )
 
+it('discards a pending Career draft after signing out and back into the same account', async () => {
+  const { createCareer } = await import('../src/career/create')
+  const { loadCareer, loadCareerDraft, saveCareer } = await import('../src/career/persistence')
+  const { careerLeaguePoolFor } = await import('../src/career/calendar')
+  const { loadCatalogPool } = await import('../src/catalogPools')
+  const { ENGINE_VERSION } = await import('../src/engine/engineVersion')
+  const { LEGACY_CATALOG_REVISION } = await import('../supabase/functions/_shared/catalogRevision')
+  const pool = await loadCatalogPool(careerLeaguePoolFor('brazil'), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+  const pending = Promise.withResolvers<typeof pool>()
+  catalog.override = vi.fn(() => pending.promise)
+
+  const accountId = 'account-a'
+  const previous = createCareer({ managerName: 'Test Manager', clubName: 'Account FC', region: 'brazil', seed: 5 })
+  const current = { ...previous, seasonNumber: 2 }
+  expect(saveCareer(previous, accountId)).toBe(true)
+
+  const view = await mount('/carreira', accountId)
+  expect(await screen.findByText('Career hub: 1')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Start Career' }))
+  await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
+
+  await view.setUser(null)
+  expect(await screen.findByText('Career hub: new')).toBeTruthy()
+  // Represent progress saved by a new session while the previous request is still pending.
+  expect(saveCareer(current, accountId)).toBe(true)
+  await view.setUser(accountId)
+  expect(await screen.findByText('Career hub: 2')).toBeTruthy()
+  await act(async () => { pending.resolve(pool) })
+
+  expect(screen.getByText('Career hub: 2')).toBeTruthy()
+  expect(location.pathname).toBe('/carreira')
+  expect(loadCareer(accountId)).toEqual(current)
+  expect(loadCareerDraft(accountId)).toBeNull()
+  expect(loadCareer(null)).toBeNull()
+  expect(loadCareerDraft(null)).toBeNull()
+})
+
 it('settles authenticated Home after a Career runtime failure and offers recovery', async () => {
   const { createCareer } = await import('../src/career/create')
   const { loadCareer, saveCareer } = await import('../src/career/persistence')
@@ -254,7 +291,7 @@ it('settles authenticated Home after a Career runtime failure and offers recover
     const view = await mount()
     const careerButton = () => screen.findByRole('button', { name: 'Manager career' })
     const guestEntry = await careerButton()
-    await view.signIn('account-a')
+    await view.setUser('account-a')
     await waitFor(() => expect(guestEntry.isConnected).toBe(false))
     fireEvent.click(await careerButton())
     expect(await screen.findByText('Could not open Career')).toBeTruthy()
@@ -262,6 +299,40 @@ it('settles authenticated Home after a Career runtime failure and offers recover
     expect(rejectRuntime).toHaveBeenCalledOnce()
     expect(loadCareer(null)).toEqual(anonymous)
     expect(loadCareer('account-a')).toBeNull()
+  } finally {
+    vi.doUnmock('../src/career/runtime')
+  }
+})
+
+it('opens the saved Career on a fresh page load after the runtime becomes available', async () => {
+  const { createCareer } = await import('../src/career/create')
+  const { loadCareer, saveCareer } = await import('../src/career/persistence')
+  const accountId = 'account-a'
+  const career = { ...createCareer({ managerName: 'Test Manager', clubName: 'Account FC', seed: 9 }), seasonNumber: 3 }
+  expect(saveCareer(career, accountId)).toBe(true)
+  const rejectRuntime = vi.fn(async () => { throw new Error('test: Career chunk unavailable') })
+  vi.doMock('../src/career/runtime', rejectRuntime)
+  try {
+    const view = await mount('/carreira', accountId)
+    expect(await screen.findByText('Could not open Career')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Reload page' })).toBeTruthy()
+    expect(rejectRuntime).toHaveBeenCalledOnce()
+    expect(loadCareer(accountId)).toEqual(career)
+
+    // jsdom cannot reload the document. Reboot App and its modules at the same URL,
+    // retaining the browser's storage and signed-in account.
+    const path = location.pathname
+    view.unmount()
+    await vi.dynamicImportSettled()
+    vi.doUnmock('../src/career/runtime')
+    vi.resetModules()
+    await mount(path, accountId)
+
+    expect(await screen.findByText('Career hub: 3')).toBeTruthy()
+    expect(screen.queryByText('Could not open Career')).toBeNull()
+    expect(location.pathname).toBe('/carreira')
+    expect(loadCareer(accountId)).toEqual(career)
+    expect(loadCareer(null)).toBeNull()
   } finally {
     vi.doUnmock('../src/career/runtime')
   }

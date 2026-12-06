@@ -328,8 +328,8 @@ function pools(args) {
   }
 }
 
-function run(command, args) {
-  const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell: false })
+function run(command, args, env = process.env) {
+  const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell: false, env })
   return result.status ?? 1
 }
 
@@ -343,10 +343,11 @@ function check() {
   const vitest = resolve(root, 'node_modules/vitest/vitest.mjs')
   const steps = [
     [process.execPath, [tsc, '-b', 'tsconfig.workers.json']],
-    [process.execPath, [vitest, 'run', 'tests/mp-api.test.ts', 'tests/mp-api-read.test.ts', 'tests/mp-api-rooms.test.ts', 'tests/mp-api-create.test.ts', 'tests/mp-api-room-lists.test.ts', 'tests/mp-api-effects.test.ts', 'tests/mp-api-settlement.test.ts', 'tests/mp-api-chat.test.ts', 'tests/mp-api-name-reset.test.ts', 'tests/mp-api-gifts.test.ts', 'tests/mp-api-deletions.test.ts', 'tests/mp-workers-runtime.test.ts', 'tests/mp-workers-deploy.test.ts', 'tests/mp-hyperdrive.test.ts', 'tests/mp-room-storage.test.ts', 'tests/mp-room-runtime.test.ts', 'tests/mp-room-sockets.test.ts', 'tests/mp-room-ticket.test.ts', 'tests/mp-room-engine-rounds.test.ts', 'tests/mp-room-auto-drafts.test.ts', 'tests/mp-room-pools.test.ts', 'tests/mp-room-full-league.test.ts', 'tests/mp-room-view.test.ts', 'tests/mp-room-socket.test.ts']],
+    [process.execPath, [vitest, 'run', 'tests/mp-api.test.ts', 'tests/mp-api-read.test.ts', 'tests/mp-api-rooms.test.ts', 'tests/mp-api-create.test.ts', 'tests/mp-api-room-lists.test.ts', 'tests/mp-api-effects.test.ts', 'tests/mp-api-settlement.test.ts', 'tests/mp-api-chat.test.ts', 'tests/mp-api-name-reset.test.ts', 'tests/mp-api-gifts.test.ts', 'tests/mp-api-deletions.test.ts', 'tests/mp-workers-runtime.test.ts', 'tests/mp-workers-deploy.test.ts', 'tests/mp-hyperdrive.test.ts', 'tests/mp-room-storage.test.ts', 'tests/mp-room-runtime.test.ts', 'tests/mp-room-sockets.test.ts', 'tests/mp-room-ticket.test.ts', 'tests/mp-room-engine-rounds.test.ts', 'tests/mp-room-auto-drafts.test.ts', 'tests/mp-room-pools.test.ts', 'tests/mp-room-full-league.test.ts', 'tests/mp-room-view.test.ts', 'tests/mp-room-socket.test.ts', 'tests/mp-room-do-load.test.ts'], { ...process.env, MP_ROOM_DO_LOAD_E2E: '1' }],
   ]
-  for (const [command, args] of steps) {
-    const status = run(command, args)
+  // Run the full room fixture here; the regular suite runs only the fast driver tests.
+  for (const [command, args, env] of steps) {
+    const status = run(command, args, env)
     if (status !== 0) return status
   }
   return 0

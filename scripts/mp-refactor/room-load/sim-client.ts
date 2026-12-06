@@ -11,7 +11,7 @@
 //   that src/screens/Multiplayer.tsx takes in React effects (start the draft when the lobby fills,
 //   kick the round off, ready up after the broadcast) are repeated here by hand; each block names
 //   the effect it follows. When that screen changes, this file has to follow it.
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient, type SupabaseClientOptions } from '@supabase/supabase-js'
 import { setLoadTestSupabase } from './supabase-shim'
 import { connectMultiplayerRoom, multiplayerRequest, type RoomConnection } from '../../../src/multiplayerClient'
 import { createMultiplayerDraftSync, type MultiplayerDraftSync } from '../../../src/multiplayerDraftSync'
@@ -101,6 +101,8 @@ export interface SimClientOptions {
   behaviour: SimBehaviour
   seed: number
   record: (event: SimEvent) => void
+  realtimeTransport?: NonNullable<SupabaseClientOptions<'public'>['realtime']>['transport']
+  onRealtimeStatus?: (connected: boolean) => void
 }
 
 export interface SimClient {
@@ -123,12 +125,12 @@ function clientRequestId(prefix: string): string {
 }
 
 // src/screens/Multiplayer.tsx `multiplayerQueueRoom`.
-function queueRoom(room: MultiplayerRoom): boolean {
+export function queueRoom(room: MultiplayerRoom): boolean {
   return room.competition === 'weekend' || !!room.settings?.dailyChallenge?.key
 }
 
 // src/screens/Multiplayer.tsx `liveClockFrom`.
-function liveClockFrom(createdAt: string, speed: MultiplayerLiveSpeed, duration: number, now: number, fixture: MultiplayerLiveFixture): number {
+export function liveClockFrom(createdAt: string, speed: MultiplayerLiveSpeed, duration: number, now: number, fixture: MultiplayerLiveFixture): number {
   const created = Date.parse(createdAt)
   if (!Number.isFinite(created)) return 0
   let elapsed = Math.max(0, now - created)
@@ -147,7 +149,7 @@ function liveClockFrom(createdAt: string, speed: MultiplayerLiveSpeed, duration:
   return clock
 }
 
-function broadcastComplete(liveState: MultiplayerLiveState, now: number): boolean {
+export function broadcastComplete(liveState: MultiplayerLiveState, now: number): boolean {
   return multiplayerLiveStateBroadcastComplete(liveState, (fixture) => liveClockFrom(
     liveState.createdAt,
     liveState.speed ?? 'normal',
@@ -158,7 +160,7 @@ function broadcastComplete(liveState: MultiplayerLiveState, now: number): boolea
 }
 
 // src/screens/Multiplayer.tsx `isPlayerCampaignOver`.
-function campaignOver(liveState: MultiplayerLiveState | null, playerId: string): boolean {
+export function campaignOver(liveState: MultiplayerLiveState | null, playerId: string): boolean {
   if (!liveState || liveState.phase === 'league') return false
   if (liveState.championPlayerId === playerId) return false
   if (liveState.eliminatedPlayerIds?.includes(playerId)) return true
@@ -168,7 +170,7 @@ function campaignOver(liveState: MultiplayerLiveState | null, playerId: string):
 }
 
 // The simulated player takes the best player of the current squad that still fits the XI.
-function bestPick(draft: DraftState): { playerIndex: number; slotIndex: number } | null {
+export function bestPick(draft: DraftState): { playerIndex: number; slotIndex: number } | null {
   let best: { playerIndex: number; slotIndex: number; overall: number } | null = null
   draft.current.players.forEach((player, playerIndex) => {
     const slots = eligibleSlotsFor(player, draft)
@@ -211,14 +213,17 @@ export function createSimClient(options: SimClientOptions): SimClient {
   let readyClick: { key: string; at: number } | null = null
   let rejoinAttempted = false
 
+  const origin = new URL(options.supabaseUrl).origin
   const timedFetch: typeof fetch = async (input, init) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
-    if (!url.includes(FUNCTION_PATH)) return fetch(input, init)
+    if (new URL(url).origin !== origin) throw new Error('refusing a request outside the local endpoint')
+    const requestInit: RequestInit = { ...init, redirect: 'error' }
+    if (!url.includes(FUNCTION_PATH)) return fetch(input, requestInit)
     const requestBody = typeof init?.body === 'string' ? init.body : ''
     const action = /"action":"([a-z_]+)"/.exec(requestBody)?.[1] ?? 'unknown'
     const startedAt = performance.now()
     try {
-      const response = await fetch(input, init)
+      const response = await fetch(input, requestInit)
       const buffer = await response.arrayBuffer()
       const ms = performance.now() - startedAt
       const head = new TextDecoder().decode(buffer.slice(0, 256))
@@ -516,6 +521,7 @@ export function createSimClient(options: SimClientOptions): SimClient {
     const client = createClient(options.supabaseUrl, options.anonKey, {
       auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: false },
       global: { fetch: timedFetch },
+      realtime: { transport: options.realtimeTransport },
     })
     supabase = client
     // Count every broadcast this player receives, next to the handlers of the room connection.
@@ -569,6 +575,7 @@ export function createSimClient(options: SimClientOptions): SimClient {
       onChat: () => {},
       onRealtimeStatus: (connected) => {
         realtimeConnected = connected
+        options.onRealtimeStatus?.(connected)
         record({ type: 'realtime', at: Date.now(), client: index, connected })
       },
       onError: async (error, requestClass) => {

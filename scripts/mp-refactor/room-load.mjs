@@ -46,12 +46,15 @@
 // waiting 5 minutes), --afk-share 0.1 (players who never pick), --auto-ready-share 0.3,
 // --chat-mean-s 600 (mean gap between two messages of one player; 0 = no chat; production sent
 // 339 messages in all rooms on 18/11),
+// --drop-share 0 (fraction of seats whose Realtime WebSocket is cut once),
+// --drop-at lobby|draft|matches (default matches), --drop-after-s 5,
 // --linger-s 20 (players stay this long after the end), --max-minutes 25, --seed 1,
 // --entry join_room|enter_daily (enter_daily is the Arena button; it needs an open Arena window
 // and today's competition, so the default seeds the daily room and every player joins it).
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
 import { pathToFileURL } from 'node:url'
@@ -59,12 +62,14 @@ import { promisify } from 'node:util'
 import { percentile } from './phase0-baseline.mjs'
 
 const run = promisify(execFile)
-const PHASES = ['lobby', 'draft', 'matches', 'end']
+const require = createRequire(import.meta.url)
+export const PHASES = ['lobby', 'draft', 'matches', 'end']
 const SERVICES = ['edge_runtime', 'db', 'rest', 'realtime', 'auth', 'kong']
 const SAMPLE_MS = 5_000
 // Answers the app treats as normal: a seat that asks to start before the queue room is full.
 const EXPECTED_ERRORS = new Set(['arena-waiting'])
-const P95_TARGET_MS = 1_000
+export const P95_TARGET_MS = 1_000
+export const DRIVER_CUT_CAUSE = 'cut by the driver (a network that went away)'
 
 /** The load test only ever talks to a stack on this machine. */
 export function assertLocalApi(url) {
@@ -101,6 +106,89 @@ export function phaseAt(marks, at) {
 function summarizeLatencies(values) {
   const sorted = [...values].sort((a, b) => a - b)
   return { p50: percentile(sorted, 50), p95: percentile(sorted, 95), max: sorted.at(-1) ?? null }
+}
+
+/**
+ * Who does what, drawn from the seed before anything starts, so two runs with the same seed and
+ * options make the same people: when each player arrives, who has auto ready on, who never picks,
+ * whose socket is cut. Player 0 of each room hosts it and always drafts.
+ */
+export function playerPlan(config, joinWindowS, mulberry32) {
+  const random = mulberry32(config.seed >>> 0)
+  const players = []
+  for (let room = 0; room < config.rooms; room += 1) {
+    const cut = Math.round(config.dropShare * config.clients)
+    const order = Array.from({ length: config.clients }, (_, seat) => ({ seat, draw: random() })).sort((a, b) => a.draw - b.draw)
+    const cutSeats = new Set(order.slice(0, cut).map((entry) => entry.seat))
+    for (let seat = 0; seat < config.clients; seat += 1) {
+      const offsetMs = seat === 0 ? 0 : random() * joinWindowS * 1000
+      const autoReady = random() < config.autoReadyShare
+      const afk = random() < config.afkShare
+      players.push({ index: room * config.clients + seat, room, seat, host: seat === 0, offsetMs, autoReady, afkInDraft: seat !== 0 && afk, cut: cutSeats.has(seat) })
+    }
+  }
+  return players
+}
+
+/**
+ * Cut only an open WebSocket that the real client has subscribed on. The app and Supabase
+ * reconnect on their own. An open replacement socket alone does not restore the subscription.
+ */
+export function trackRealtimeRecovery(Base, apiUrl, now = Date.now) {
+  const endpoint = new URL('/realtime/v1/websocket', assertLocalApi(apiUrl))
+  endpoint.protocol = endpoint.protocol === 'https:' ? 'wss:' : 'ws:'
+  let current = null
+  let subscribed = null
+  let cutSocket = null
+  const measurement = { performed: false, closedAt: null, recoveredAt: null }
+
+  class Transport extends Base {
+    constructor(address, protocols) {
+      const url = new URL(address)
+      if (url.origin !== endpoint.origin || url.pathname !== endpoint.pathname || url.username || url.password) {
+        throw new Error('refusing a Realtime socket outside the local endpoint')
+      }
+      super(url, protocols, { followRedirects: false })
+      current = this
+    }
+  }
+
+  return {
+    Transport,
+    onRealtimeStatus(connected) {
+      subscribed = connected ? current : null
+      if (cutSocket && connected && current !== cutSocket && current?.readyState === 1
+          && measurement.closedAt != null && measurement.recoveredAt == null) {
+        measurement.recoveredAt = now()
+      }
+    },
+    drop() {
+      if (cutSocket || current == null || subscribed !== current || current.readyState !== 1) return false
+      cutSocket = current
+      cutSocket.once('close', () => { measurement.closedAt = now() })
+      cutSocket.terminate()
+      measurement.performed = true
+      return true
+    },
+    measurement,
+  }
+}
+
+export function summarizeRealtimeRecoveries(planned, measurements, endedAt) {
+  const cut = measurements.filter((entry) => entry.performed).length
+  const closed = measurements.filter((entry) => entry.closedAt != null && entry.closedAt < endedAt)
+  const times = closed.filter((entry) => entry.recoveredAt != null && entry.recoveredAt < endedAt)
+    .map((entry) => entry.recoveredAt - entry.closedAt)
+  return {
+    drop: { planned, cut },
+    rows: closed.length ? [{
+      cause: DRIVER_CUT_CAUSE,
+      count: closed.length,
+      recovered: times.length,
+      notRecovered: closed.length - times.length,
+      ...summarizeLatencies(times),
+    }] : [],
+  }
 }
 
 function countInto(map, key) {
@@ -270,21 +358,30 @@ export function verdict(result) {
   const rows = result.client.filter((row) => row.phase === 'all')
   const unexpected = rows.reduce((sum, row) => sum + row.unexpectedErrors, 0)
   if (unexpected > 0) reasons.push(`${unexpected} failed requests`)
+  if (result.reconnects) {
+    const { planned, cut } = result.reconnects.drop
+    const summary = result.reconnects.rows.find((row) => row.cause === DRIVER_CUT_CAUSE)
+    const recorded = summary?.count ?? 0
+    const recovered = summary?.recovered ?? 0
+    if (cut !== planned) reasons.push(`${cut} of ${planned} planned socket cuts were performed`)
+    if (recorded !== cut) reasons.push(`${recorded} of ${cut} performed socket cuts closed before the run ended`)
+    if (recovered !== recorded) reasons.push(`${recovered} of ${recorded} closed sockets resubscribed before the run ended`)
+  }
   if (result.runtime.killed > 0) reasons.push(`${result.runtime.killed} worker kill or error lines in the Edge log`)
   const slow = rows.filter((row) => row.p95 > P95_TARGET_MS).map((row) => `${row.action} ${Math.round(row.p95)} ms`)
   if (slow.length) reasons.push(`p95 over ${P95_TARGET_MS} ms: ${slow.join(', ')}`)
   return { pass: reasons.length === 0, reasons }
 }
 
-function ms(value) {
+export function ms(value) {
   return value == null ? '-' : String(Math.round(value))
 }
 
-function kb(bytes) {
+export function kb(bytes) {
   return bytes >= 1024 ? `${(bytes / 1024).toFixed(bytes >= 102_400 ? 0 : 1)} kB` : `${bytes} B`
 }
 
-function errorList(codes) {
+export function errorList(codes) {
   const entries = Object.entries(codes)
   return entries.length ? entries.map(([code, count]) => `${code} ×${count}`).join(', ') : '-'
 }
@@ -346,6 +443,14 @@ export function formatResult(result) {
   }
   lines.push('', `Sent by event: ${errorList(result.realtime.sentByEvent)}. Players without a Realtime channel at the end: ${result.realtime.disconnectedAtEnd}.`)
 
+  if (result.reconnects?.drop.planned) {
+    const { planned, cut } = result.reconnects.drop
+    const row = result.reconnects.rows[0]
+    lines.push('', '### Realtime recovery after a socket cut', '')
+    lines.push(`${cut}/${planned} planned cuts performed ${config.dropAfterS} s into "${config.dropAt}". ${row?.count ?? 0} sockets closed and ${row?.recovered ?? 0} room channels resubscribed before the run ended.`)
+    lines.push(`Close to room channel resubscription: p50 ${ms(row?.p50)} ms, p95 ${ms(row?.p95)} ms, max ${ms(row?.max)} ms. HTTP polling stays available during the cut.`)
+  }
+
   lines.push('', '### How long a room change takes to reach every player (ms after the first player)', '')
   lines.push('| Change | Players reached | p50 | p95 | max |', '|---|---|---|---|---|')
   for (const row of result.transitions) {
@@ -394,7 +499,7 @@ export function formatComparison(results) {
 // ---------------------------------------------------------------------------------------------
 // Everything below talks to the local stack.
 
-function option(args, name, fallback) {
+export function option(args, name, fallback) {
   const index = args.indexOf(name)
   if (index < 0) return fallback
   const value = args[index + 1]
@@ -402,7 +507,7 @@ function option(args, name, fallback) {
   return value
 }
 
-function sleep(msDelay) {
+export function sleep(msDelay) {
   return new Promise((done) => setTimeout(done, msDelay))
 }
 
@@ -413,34 +518,42 @@ function poolGroup(competition) {
   return `multi-${competition}`
 }
 
-async function buildSimBundle(outDir) {
-  const { build } = await import('esbuild')
-  const outfile = join(outDir, 'sim-client.mjs')
+// `entry` is a file of room-load/: this tool's own player, or the one of room-load-do.mjs, which
+// also adds values to the bundle's `import.meta.env`.
+export async function buildSimBundle(outDir, entry = 'sim-client.ts', env = {}) {
+  // Use the same SSR bundling mode as the replay-pool exporter to resolve the catalog's Vite globs.
+  const { build } = await import('vite')
+  const filename = entry.replace(/\.ts$/, '.mjs')
   await build({
-    entryPoints: [join(import.meta.dirname, 'room-load', 'sim-client.ts')],
-    outfile,
-    bundle: true,
-    platform: 'node',
-    format: 'esm',
-    target: 'node22',
+    root: resolve(import.meta.dirname, '../..'),
+    configFile: false,
+    envFile: false,
+    publicDir: false,
     logLevel: 'error',
     define: {
-      'import.meta.env': JSON.stringify({ SSR: true, DEV: false, PROD: true, MODE: 'load-test' }),
+      ...Object.fromEntries(Object.entries(env).map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)])),
       __BUILD_SHA__: JSON.stringify('load-test'),
     },
-    plugins: [{
-      name: 'load-test-supabase',
-      setup(plugin) {
-        plugin.onResolve({ filter: /\/lib\/supabase$/ }, () => ({ path: join(import.meta.dirname, 'room-load', 'supabase-shim.ts') }))
-      },
-    }],
+    resolve: {
+      alias: [{ find: /.*\/lib\/supabase$/, replacement: join(import.meta.dirname, 'room-load', 'supabase-shim.ts') }],
+    },
+    ssr: { noExternal: true },
+    build: {
+      ssr: join(import.meta.dirname, 'room-load', entry),
+      outDir,
+      emptyOutDir: false,
+      minify: false,
+      target: 'node22',
+      rollupOptions: { output: { entryFileNames: filename, codeSplitting: false } },
+    },
   })
-  return outfile
+  return join(outDir, filename)
 }
 
-async function api(env, path, { method = 'GET', body, headers = {} } = {}) {
-  const response = await fetch(`${env.API_URL}${path}`, {
+export async function api(env, path, { method = 'GET', body, headers = {}, fetchImpl = fetch } = {}) {
+  const response = await fetchImpl(`${env.API_URL}${path}`, {
     method,
+    redirect: 'error',
     headers: {
       apikey: env.SERVICE_ROLE_KEY,
       Authorization: `Bearer ${env.SERVICE_ROLE_KEY}`,
@@ -521,8 +634,14 @@ async function runLoad(args) {
     lingerS: Number(option(args, '--linger-s', '20')),
     maxMinutes: Number(option(args, '--max-minutes', '25')),
     seed: Number(option(args, '--seed', '1')),
+    dropShare: Number(option(args, '--drop-share', '0')),
+    dropAt: option(args, '--drop-at', 'matches'),
+    dropAfterS: Number(option(args, '--drop-after-s', '5')),
   }
   if (!Number.isInteger(config.clients) || config.clients < 2) throw new Error('--clients needs an integer of 2 or more')
+  if (!Number.isFinite(config.dropShare) || config.dropShare < 0 || config.dropShare > 1) throw new Error('--drop-share must be between 0 and 1')
+  if (!PHASES.slice(0, -1).includes(config.dropAt)) throw new Error('--drop-at is lobby, draft or matches')
+  if (!Number.isFinite(config.dropAfterS) || config.dropAfterS < 0) throw new Error('--drop-after-s must be nonnegative')
   const outDir = resolve(option(args, '--out', join(process.env.TMPDIR ?? '.', 'mp-room-load')))
   mkdirSync(outDir, { recursive: true })
   const containers = Object.fromEntries(SERVICES.map((service) => [service, `supabase_${service}_${projectId}`]))
@@ -628,6 +747,7 @@ async function runLoad(args) {
   // happens before the measurement.
   await fetch(`${env.API_URL}/functions/v1/multiplayer-room`, {
     method: 'POST',
+    redirect: 'error',
     headers: { apikey: env.ANON_KEY, Authorization: `Bearer ${env.ANON_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ action: 'list_public' }),
   }).then((response) => response.arrayBuffer())
@@ -640,14 +760,12 @@ async function runLoad(args) {
   const seenEvents = []
   const screenErrors = {}
   const deliveredPerSecond = new Map()
-  const realtimeState = new Map()
   let joined = 0
   const record = (event) => {
     if (event.type === 'request') requests.push(event)
     else if (event.type === 'seen') seenEvents.push(event)
     else if (event.type === 'screen-error') countInto(screenErrors, `${event.action}: ${event.error}`)
     else if (event.type === 'broadcast') deliveredPerSecond.set(Math.floor(event.at / 1000), (deliveredPerSecond.get(Math.floor(event.at / 1000)) ?? 0) + 1)
-    else if (event.type === 'realtime') realtimeState.set(event.client, event.connected)
     else if (event.type === 'joined') joined += 1
   }
 
@@ -680,10 +798,17 @@ async function runLoad(args) {
 
   // Players arrive over the join window, in a random order of gaps.
   const randomGap = sim.mulberry32(config.seed)
-  const offsets = Array.from({ length: config.clients }, (_, index) => index === 0 ? 0 : randomGap() * config.joinWindowS * 1000).sort((a, b) => a - b)
+  const scenario = config.dropShare > 0
+    ? playerPlan({ ...config, rooms: 1 }, config.joinWindowS, sim.mulberry32)
+    : Array.from({ length: config.clients }, (_, index) => index === 0 ? 0 : randomGap() * config.joinWindowS * 1000)
+      .sort((a, b) => a - b).map((offsetMs, index) => ({ index, offsetMs }))
+  const selected = scenario.filter((player) => player.cut)
+  const RealtimeSocket = selected.length ? require('ws') : null
+  const recoveries = new Map(selected.map(({ index }) => [index, trackRealtimeRecovery(RealtimeSocket, env.API_URL)]))
   const clients = []
-  const starts = offsets.map(async (offset, index) => {
-    await sleep(offset)
+  const starts = scenario.map(async ({ index, offsetMs, autoReady, afkInDraft }) => {
+    await sleep(offsetMs)
+    const recovery = recoveries.get(index)
     const module = await import(`${pathToFileURL(bundle).href}?player=${index}`)
     const client = module.createSimClient({
       index,
@@ -697,9 +822,11 @@ async function runLoad(args) {
       pool,
       seed: config.seed,
       record,
+      realtimeTransport: recovery?.Transport,
+      onRealtimeStatus: recovery?.onRealtimeStatus,
       behaviour: {
-        autoReady: randomGap() < config.autoReadyShare,
-        afkInDraft: randomGap() < config.afkShare,
+        autoReady: autoReady ?? randomGap() < config.autoReadyShare,
+        afkInDraft: afkInDraft ?? randomGap() < config.afkShare,
         pickDelayMs: [4_000, 12_000],
         rerollChance: 0.12,
         readyClickDelayMs: [1_000, 25_000],
@@ -715,6 +842,7 @@ async function runLoad(args) {
     }
   })
 
+  let dropAttempted = false
   let lobbyMovedAt = null
   let everyoneInAt = null
   let finishedAt = null
@@ -733,6 +861,14 @@ async function runLoad(args) {
       mark('end')
       finishedAt ??= Date.now()
       if (Date.now() - finishedAt >= config.lingerS * 1000) break
+    }
+    const now = Date.now()
+    const currentPhase = marks.at(-1)
+    if (recoveries.size && !dropAttempted && now < deadline
+        && currentPhase.phase === config.dropAt && now >= currentPhase.at + config.dropAfterS * 1000) {
+      dropAttempted = true
+      const cut = [...recoveries.values()].filter((recovery) => recovery.drop()).length
+      log(`reconnect scenario: ${cut} of ${recoveries.size} planned Realtime sockets cut`)
     }
     if (room.status === 'lobby' && joined >= config.clients) {
       everyoneInAt ??= Date.now()
@@ -822,6 +958,9 @@ async function runLoad(args) {
       sentByEvent,
       disconnectedAtEnd: clients.filter((client) => !client.state().realtime).length,
     },
+    ...(recoveries.size ? {
+      reconnects: summarizeRealtimeRecoveries(recoveries.size, [...recoveries.values()].map((recovery) => recovery.measurement), Math.min(endedAt, deadline)),
+    } : {}),
     transitions: summarizeTransitions(seenEvents, config.clients),
     statements,
     screenErrors,

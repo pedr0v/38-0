@@ -1,3 +1,4 @@
+import { EventEmitter } from 'node:events'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -14,6 +15,8 @@ import {
   summarizeRuntimeLines,
   summarizeServerLogs,
   summarizeTransitions,
+  summarizeRealtimeRecoveries,
+  trackRealtimeRecovery,
   verdict,
 } from '../scripts/mp-refactor/room-load.mjs'
 
@@ -59,6 +62,67 @@ describe('multiplayer room load test (scripts/mp-refactor/room-load.mjs)', () =>
     expect(() => assertLocalApi('http://127.0.0.1.example.com')).toThrow(/only runs against a local stack/)
     expect(() => assertLocalApi('http://localhost.example.com')).toThrow(/only runs against a local stack/)
     expect(() => assertLocalApi('')).toThrow(/not a URL/)
+  })
+
+  it('cuts the established local socket and waits for a subscription on a replacement', () => {
+    class Socket extends EventEmitter {
+      readyState = 0
+      closeRequested = false
+
+      constructor(readonly url: URL, readonly protocols: string[], readonly options: object) {
+        super()
+      }
+
+      terminate() {
+        this.readyState = 2
+        this.closeRequested = true
+      }
+    }
+    let time = 100
+    const host = 'ws://127.0.0.1:54321/realtime/v1/websocket'
+    const recovery = trackRealtimeRecovery(Socket, 'http://127.0.0.1:54321', () => time)
+    expect(() => new recovery.Transport('ws://localhost:54321/realtime/v1/websocket', [])).toThrow(/outside the local endpoint/)
+    expect(() => new recovery.Transport('ws://127.0.0.1:54321/functions/v1/websocket', [])).toThrow(/outside the local endpoint/)
+
+    const socket = new recovery.Transport(host, ['test'])
+    expect(socket.options).toEqual({ followRedirects: false })
+    expect(socket.protocols).toEqual(['test'])
+    socket.readyState = 1
+    expect(recovery.drop()).toBe(false)
+    recovery.onRealtimeStatus(true)
+    expect(recovery.drop()).toBe(true)
+    expect(socket.closeRequested).toBe(true)
+    expect(recovery.drop()).toBe(false)
+    socket.emit('close')
+    recovery.onRealtimeStatus(false)
+    const replacement = new recovery.Transport(host, ['test'])
+    replacement.readyState = 1
+    expect(recovery.measurement.recoveredAt).toBeNull()
+    time = 325
+    recovery.onRealtimeStatus(true)
+
+    const report = summarizeRealtimeRecoveries(1, [recovery.measurement], 350)
+    expect(report.drop).toEqual({ planned: 1, cut: 1 })
+    expect(report.rows).toMatchObject([{ count: 1, recovered: 1, notRecovered: 0, p50: 225, p95: 225, max: 225 }])
+    expect(verdict(resultWith({ reconnects: report }))).toEqual({ pass: true, reasons: [] })
+  })
+
+  it('fails the scenario for missing cuts, closes or timely resubscriptions', () => {
+    const report = summarizeRealtimeRecoveries(4, [
+      { performed: true, closedAt: 200, recoveredAt: 550 },
+      { performed: true, closedAt: 220, recoveredAt: 300 },
+      { performed: true, closedAt: 500, recoveredAt: null },
+    ], 500)
+    expect(report.drop).toEqual({ planned: 4, cut: 3 })
+    expect(report.rows).toMatchObject([{ count: 2, recovered: 1, notRecovered: 1, p95: 80 }])
+    expect(verdict(resultWith({ reconnects: report }))).toEqual({
+      pass: false,
+      reasons: [
+        '3 of 4 planned socket cuts were performed',
+        '2 of 3 performed socket cuts closed before the run ended',
+        '1 of 2 closed sockets resubscribed before the run ended',
+      ],
+    })
   })
 
   it('reads the `supabase status -o env` file', () => {

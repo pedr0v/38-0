@@ -856,12 +856,7 @@ export default function App() {
   const [careerApi, setCareerApi] = useState<typeof import('./career/runtime') | null>(null)
   const [career, setCareer] = useState<CareerState | null>(null)
   const [careerDraft, setCareerDraft] = useState<CareerDraftState | null>(null)
-  useEffect(() => {
-    if (!import.meta.env.DEV || !CAREER_MODE_ENABLED || careerApi || (screen !== 'careerHub' && !config?.careerId)) return
-    let active = true
-    void import('./career/runtime').then((api) => { if (active) setCareerApi(api) })
-    return () => { active = false }
-  }, [screen, config?.careerId, careerApi])
+  const [careerRuntimeFailed, setCareerRuntimeFailed] = useState(false)
   const [careerDraftPool, setCareerDraftPool] = useState<readonly Squad[] | null>(null)
   const [careerLineupRev, setCareerLineupRev] = useState(0)
   const [draft, setDraft] = useState<DraftState | null>(bootDraft?.draft ?? null)
@@ -1128,6 +1123,18 @@ export default function App() {
   const shortChallengeRequestRef = useRef(0)
   const [storageOwner, setStorageOwner] = useState<string | null | undefined>(auth.ready ? auth.userId : undefined)
 
+  const adoptingAnonymousCareer = auth.ready && storageOwner === null && auth.userId !== null
+  useEffect(() => {
+    if (!import.meta.env.DEV || !CAREER_MODE_ENABLED || careerApi || careerRuntimeFailed) return
+    if (!adoptingAnonymousCareer && screen !== 'careerHub' && !config?.careerId) return
+    let active = true
+    void import('./career/runtime').then(
+      (api) => { if (active) setCareerApi(api) },
+      () => { if (active) setCareerRuntimeFailed(true) },
+    )
+    return () => { active = false }
+  }, [adoptingAnonymousCareer, screen, config?.careerId, careerApi, careerRuntimeFailed])
+
   useEffect(() => {
     if (!CAREER_MODE_ENABLED || !careerApi || storageOwner !== auth.userId) return
     setCareer(careerApi.loadCareer(storageOwner))
@@ -1340,6 +1347,9 @@ export default function App() {
       if (nextOwner) clearAnonymousGameClaimResult(nextOwner)
       return
     }
+    // Keep the previous owner until the lazy runtime can examine the anonymous save.
+    // A failed import must still allow sign-in and leaves the anonymous save untouched.
+    if (import.meta.env.DEV && CAREER_MODE_ENABLED && adoptingAnonymousCareer && !careerApi && !careerRuntimeFailed) return
     const anonymousClaim = nextOwner ? pendingAnonymousGameClaimResult(nextOwner) : null
     const adoptingCareer = CAREER_MODE_ENABLED && careerApi && previousOwner === null && nextOwner
       ? careerApi.adoptAnonymousCareer(nextOwner) : false
@@ -1403,7 +1413,7 @@ export default function App() {
       if (nextScreen === 'draft' || nextScreen === 'season') playScreenRef.current = nextScreen
       setScreen(nextScreen)
     }
-  }, [auth.ready, auth.userId, storageOwner]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [auth.ready, auth.userId, storageOwner, adoptingAnonymousCareer, careerApi, careerRuntimeFailed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fetch the published Daily data once per boot.
   //

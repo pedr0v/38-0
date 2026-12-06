@@ -100,6 +100,29 @@ it('does not expose the Career route or Home entry, or import its controller, wi
   expect(document.querySelector('.match-pitch-viewer')).toBeNull()
 })
 
+it.each([false, true])('handles a fresh Home sign-in with existing account Career=%s', async (hasAccountCareer) => {
+  const { createCareer } = await import('../src/career/create')
+  const { loadCareer, saveCareer } = await import('../src/career/persistence')
+  const anonymous = { ...createCareer({ managerName: 'Test Manager', clubName: 'Visitor FC', seed: 2 }), seasonNumber: 2 }
+  const account = { ...createCareer({ managerName: 'Test Manager', clubName: 'Account FC', seed: 3 }), seasonNumber: 3 }
+  expect(saveCareer(anonymous, null)).toBe(true)
+  if (hasAccountCareer) expect(saveCareer(account, 'account-a')).toBe(true)
+
+  const view = await mount()
+  const careerButton = () => screen.findByRole('button', { name: 'Manager career' })
+  const beforeSignIn = await careerButton()
+  expect(screen.queryByText(/Career hub:/)).toBeNull()
+
+  await view.signIn('account-a')
+  // Home is keyed by the authenticated user. Wait for the new Home before opening Career.
+  await waitFor(() => expect(beforeSignIn.isConnected).toBe(false))
+  const expected = hasAccountCareer ? account : anonymous
+  await waitFor(() => expect(loadCareer('account-a')).toEqual(expected))
+  expect(loadCareer(null)).toEqual(hasAccountCareer ? anonymous : null)
+  fireEvent.click(await careerButton())
+  expect(await screen.findByText(`Career hub: ${expected.seasonNumber}`)).toBeTruthy()
+})
+
 it('drives the App create → 22-player draft → league → cup → next-season hub flow without replacing a campaign', async () => {
   // Even an unrelated opaque campaign record must not be touched by the Career flow.
   localStorage.setItem('38-0:save', '{"regular-campaign":"preserve"}')

@@ -32,6 +32,7 @@ import {
   saveGame,
   rankedDailyRunInProgress,
   hasAnonymousCareerSave,
+  type DraftSnapshot,
   type SaveData,
 } from './persistence'
 import type { CareerDraftState } from './career/careerDraft'
@@ -801,6 +802,9 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     return screenFromUrl(new URL(location.href), playScreen, bootDraft ? 'draft' : 'home', careerEnabled)
   })
   const [screen, setScreen] = useState<Screen>(initialScreen)
+  const [careerResume, setCareerResume] = useState<object | null>(() =>
+    careerEnabled && typeof location !== 'undefined' && normalizedPath(location.pathname) === '/carreira/jogo' ? {} : null,
+  )
   // The app shell (src/appShell.ts). The site reads the flag of the width it has (a phone, a desktop;
   // between the two it stays as it is) and follows a resize. The store app waits for the answer
   // about its flags under the boot loader, then decides once.
@@ -828,7 +832,8 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   // ahead of it by the frame a transition waits, and is what the next move starts from.
   const [shellNav, setShellNav] = useState<ShellNav | null>(() => {
     if (!shellOn || typeof location === 'undefined') return null
-    const url = !careerEnabled && isCareerPath(normalizedPath(location.pathname)) ? urlForScreen('home') : locationUrl()
+    const url = initialScreen === 'careerHub' ? urlForScreen('careerHub')
+      : !careerEnabled && isCareerPath(normalizedPath(location.pathname)) ? urlForScreen('home') : locationUrl()
     const restored = shellNavFromHistoryState(history.state, isScreen, careerEnabled)
     return restored && shellTop(restored).screen === initialScreen
       ? shellTopAt(restored, url)
@@ -912,7 +917,8 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   const leaveShellEntry = useCallback((syncUrl = true): ShellNav | null => {
     const nav = shellNavRef.current
     if (!nav || typeof window === 'undefined') return nav
-    const left = syncUrl ? shellTopAt(nav, locationUrl()) : nav
+    const pendingCareer = shellTop(nav).screen === 'careerHub' && normalizedPath(location.pathname) === '/carreira/jogo'
+    const left = syncUrl && !pendingCareer ? shellTopAt(nav, locationUrl()) : nav
     shellScrollRef.current.set(shellTop(left).id, Math.round(window.scrollY || 0))
     shellNavRef.current = left
     return left
@@ -977,6 +983,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
         ? options.profileSlug
         : null)
       setLeagueKey(nextScreen === 'league' ? normalizeLeagueKey(options.leagueKey) : null)
+      setCareerResume(null)
       setScreen(nextScreen)
     }, screenCodeReady(nextScreen, move))
   }, [screenScroll, leaveShellEntry, commitShellNav, careerEnabled])
@@ -1224,12 +1231,9 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     const initialProfileIdentifier = initialScreen === 'playerProfile'
       ? initialMultiplayerProfileSlug
       : initialProfileUserKey ?? initialShortProfileSlug
-    const requestedUrl = urlForScreen(
-      initialScreen,
-      initialMultiplayerCode,
-      initialProfileIdentifier,
-      initialLeagueKey,
-    )
+    const requestedUrl = initialScreen === 'careerHub' && normalizedPath(location.pathname) === '/carreira/jogo'
+      ? locationUrl()
+      : urlForScreen(initialScreen, initialMultiplayerCode, initialProfileIdentifier, initialLeagueKey)
     const homeUrl = seededHomeUrl(location.href)
     history.replaceState(appHistoryState(0, 'home'), '', homeUrl)
     history.pushState(appHistoryState(1, initialScreen, null), '', requestedUrl)
@@ -1633,10 +1637,27 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     })()
   }, [])
 
-  // Shows the screen of an address: everything a screen reads comes from its URL. Back and Forward
-  // of the browser use it, and so does the app shell when it shows an entry of a stack again.
-  const showLocation = useCallback((nextScreen: Screen, href: string) => {
+  // Play and Career share the live game state, but save in separate slots. On return to Play,
+  // hydrate an ordinary draft or land on Home, where an ordinary season can be resumed.
+  const playReturn = useCallback((href: string, target: Screen): DraftSnapshot | null | undefined => {
+    if (!config?.careerId || normalizedPath(new URL(href, location.origin).pathname) !== '/play') return
+    const saved = target === 'draft' && auth.ready && storageOwner === auth.userId ? loadDraftSnapshot(storageOwner) : null
+    return saved && !saved.config.careerId ? saved : null
+  }, [config?.careerId, storageOwner, auth.ready, auth.userId])
+
+  // Browser history and retained shell entries use the same restoration paths.
+  const showLocation = useCallback((nextScreen: Screen, href: string, playDraft?: DraftSnapshot | null) => {
     const url = new URL(href, location.origin)
+    setCareerResume(careerEnabled && normalizedPath(url.pathname) === '/carreira/jogo' ? {} : null)
+    if (playDraft) {
+      setConfig(playDraft.config)
+      setDraft(playDraft.draft)
+      setRosterDraft(playDraft.rosterDraft)
+      setDailyTrace(playDraft.dailyTrace ?? null)
+      setSeason(null)
+      setSavedLineup(undefined)
+      setRng(null)
+    }
     setMultiplayerCode(nextScreen === 'multiplayer' ? multiplayerCodeFromUrl(url.href) : null)
     setMultiplayerProfileSlug(nextScreen === 'playerProfile' ? multiplayerProfileSlugFromUrl(url.href) : null)
     setProfileUserKey(nextScreen === 'profile' ? profileUserKeyFromUrl(url.href) : null)
@@ -1647,14 +1668,22 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (shareRoute?.kind === 'challenge') resolveShortChallenge(shareRoute.id, false)
     if (nextScreen === 'draft' || nextScreen === 'season') playScreenRef.current = nextScreen
     setScreen(nextScreen)
-  }, [resolveShortChallenge])
+  }, [careerEnabled, resolveShortChallenge])
 
   // The app shell shows the entry on top of `step`: Back, or a tap on the tab bar. The page comes
   // back where that entry was left. When the history entry under this one already shows exactly
   // that, the step is a history Back, so the browser's own Back button stays in line.
   const showShellStep = useCallback((step: ShellStep) => {
     if (typeof history === 'undefined') return
-    const top = shellTop(step.nav)
+    const entry = shellTop(step.nav)
+    const careerGame = careerEnabled && normalizedPath(new URL(entry.url, location.origin).pathname) === '/carreira/jogo'
+    const playDraft = playReturn(entry.url, entry.screen)
+    const nextScreen = careerGame ? 'careerHub' : playDraft ? 'draft' : playDraft === null ? 'home' : entry.screen
+    const href = playDraft === null ? urlForScreen('home') : entry.url
+    const nav = nextScreen === entry.screen && href === entry.url
+      ? step.nav
+      : shellPlace(step.nav, nextScreen, careerGame ? urlForScreen('careerHub') : href).nav
+    const top = shellTop(nav)
     const index = navigationIndexRef.current
     screenScroll.leave(index)
     if (index > 0 && shellTrailRef.current.get(index - 1) === shellSignature(step.nav)) {
@@ -1662,16 +1691,16 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       return
     }
     const nextIndex = index + 1
-    history.pushState(shellHistoryState(appHistoryState(nextIndex, top.screen), step.nav), '', top.url)
+    history.pushState(shellHistoryState(appHistoryState(nextIndex, nextScreen), nav), '', href)
     navigationIndexRef.current = nextIndex
-    commitShellNav(step.nav, nextIndex)
+    commitShellNav(nav, nextIndex)
     const landing = shellScrollRef.current.get(top.id) ?? 0
     runShellTransition(step.move, () => {
-      setShellNav(step.nav)
+      setShellNav(nav)
       screenScroll.land(landing)
-      showLocation(top.screen, top.url)
-    }, screenCodeReady(top.screen, step.move))
-  }, [screenScroll, commitShellNav, showLocation])
+      showLocation(nextScreen, href, playDraft)
+    }, screenCodeReady(nextScreen, step.move))
+  }, [screenScroll, commitShellNav, showLocation, careerEnabled, playReturn])
   // Back in the app shell: down the stack of the tab on view, then from the first screen of another
   // tab to Jogar. False on the first screen of Jogar: nothing is under it.
   const shellGoBack = useCallback((): boolean => {
@@ -1715,7 +1744,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   // Virtual pageview on every screen change. trackScreen also closes the previous screen's active
   // engagement timer, so Paths and screen-duration reports share the same transition boundary.
   useEffect(() => {
-    if (screen === 'admin') return
+    if (screen === 'admin' || careerResume) return
     trackScreen(
       screen === 'squadBank' ? 'squad_bank' : screen === 'playerProfile' ? 'player_profile' : screen === 'careerStats' ? 'career_stats' : screen === 'careerHub' ? 'career_mode'
         : screen === 'dailyArchive' ? 'daily_archive' : screen === 'dailyRematch' ? 'daily_rematch' : screen,
@@ -1727,7 +1756,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
           }
         : undefined,
     )
-  }, [screen, lang, config])
+  }, [screen, lang, config, careerResume])
 
   const handleContinue = async () => {
     const owner = auth.userId
@@ -1792,52 +1821,62 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     void handleStart(careerApi!.careerGameConfig(active, seed))
   }
 
+  const restoreCareerSeason = async (active: CareerState, stillCurrent: () => boolean) => {
+    const save = careerApi!.resumableCareerSeason(active, storageOwner)
+    return save?.config.careerId === active.id && save.config.seed === active.activeSeed
+      && await restoreSavedGame(save, auth.userId, stillCurrent)
+  }
+
   const handleContinueCareerSeason = async () => {
     if (!careerApi || !career || career.status !== 'in-season') return
-    const owner = auth.userId
     const ownerStillCurrent = careerOwnerGuard()
     if (!ownerStillCurrent()) return
-    const save = careerApi!.resumableCareerSeason(career, owner)
-    if (save && save.config.careerId === career.id && save.config.seed === career.activeSeed) {
-      if (await restoreSavedGame(save, owner, ownerStillCurrent) && ownerStillCurrent()) {
-        navigateToScreen('season', { careerRun: true })
-        return
-      }
+    if (await restoreCareerSeason(career, ownerStillCurrent) && ownerStillCurrent()) {
+      navigateToScreen('season', { careerRun: true })
+      return
     }
     if (!ownerStillCurrent()) return
     window.alert(L('O progresso desta temporada não está disponível. A carreira foi preservada; nenhum resultado será reiniciado.', 'This season checkpoint is unavailable. Your career is preserved; no results will be restarted.', 'El progreso de esta temporada no está disponible. Se conserva la carrera sin reiniciar resultados.'))
   }
 
-  const ensureCareerDraftPool = async (): Promise<readonly Squad[]> => {
+  const ensureCareerDraftPool = async (region = career?.region): Promise<readonly Squad[]> => {
     if (careerDraftPool && careerDraftPool.length > 0) return careerDraftPool
     const ownerStillCurrent = careerOwnerGuard()
     const { loadCatalogPool } = await import('./catalogPools')
-    const league = careerApi!.careerLeaguePoolFor(career?.region)
+    const league = careerApi!.careerLeaguePoolFor(region)
     const pool = await loadCatalogPool(league, false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
     if (ownerStillCurrent()) setCareerDraftPool(pool)
     return pool
+  }
+
+  const restoreCareerDraft = async (active: CareerState, saved: CareerDraftState, stillCurrent: () => boolean) => {
+    if (active.activeSeed !== saved.seed) return false
+    await ensureCareerDraftPool(active.region)
+    if (!stillCurrent()) return false
+    setCareerDraft(saved)
+    setConfig(careerApi!.careerGameConfig(active, saved.seed))
+    setDraft(null)
+    setRosterDraft(null)
+    setSeason(null)
+    return true
   }
 
   const handleContinueCareerDraft = async () => {
     if (!careerApi || !career || career.status !== 'drafting') return
     const ownerStillCurrent = careerOwnerGuard()
     if (!ownerStillCurrent()) return
-    const saved = careerDraft ?? careerApi!.loadCareerDraft(storageOwner)
-    if (saved) {
-      try {
-        await ensureCareerDraftPool()
-        if (!ownerStillCurrent()) return
-        setCareerDraft(saved)
-        setConfig(careerApi!.careerGameConfig(career, career.activeSeed ?? saved.seed))
+    const saved = careerDraft ?? careerApi.loadCareerDraft(storageOwner)
+    try {
+      if (saved && await restoreCareerDraft(career, saved, ownerStillCurrent) && ownerStillCurrent()) {
         navigateToScreen('draft', { careerRun: true })
         return
-      } catch {
-        if (!ownerStillCurrent()) return
-        window.alert(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
-        return
       }
+    } catch {
+      if (!ownerStillCurrent()) return
+      window.alert(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
+      return
     }
-    // Self-heal if draft snapshot was cleared: restart the 22-player draft cleanly.
+    if (!ownerStillCurrent()) return
     window.alert(L('O draft salvo não está disponível. A carreira foi preservada.', 'The saved draft is unavailable. Your career is preserved.', 'El draft guardado no está disponible. Se conserva la carrera.'))
   }
 
@@ -2336,14 +2375,38 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   }, [careerEnabled, screen, config, season, seasonBroadcastActive, career, roster, storageOwner, navigateToScreen,
       activeCareerCompetition, careerCompetitionDone, careerMatchOffset, nextCareerCompetition, careerApi])
 
-  const careerResumeRef = useRef(typeof location !== 'undefined' && location.pathname === '/carreira/jogo')
   useEffect(() => {
-    if (!careerEnabled || !careerApi || !career || !careerResumeRef.current) return
-    careerResumeRef.current = false
-    if (career.status === 'in-season') void handleContinueCareerSeason()
-    else if (career.status === 'drafting') void handleContinueCareerDraft()
-    else navigateToScreen('careerHub', { replace: true })
-  }, [careerApi, career]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!careerResume || !careerEnabled || !auth.ready || storageOwner !== auth.userId) return
+    if (!careerApi && !careerRuntimeFailed) return
+    const index = navigationIndexRef.current
+    const ownerStillCurrent = careerOwnerGuard()
+    let live = true
+    const stillCurrent = () => live && ownerStillCurrent() && index === navigationIndexRef.current &&
+      normalizedPath(location.pathname) === '/carreira/jogo'
+    void (async () => {
+      if (!stillCurrent()) return
+      const active = careerApi?.loadCareer(storageOwner) ?? null
+      setCareer(active)
+      try {
+        if (active?.status === 'in-season') {
+          if (await restoreCareerSeason(active, stillCurrent) && stillCurrent()) {
+            navigateToScreen('season', { careerRun: true, replace: true })
+            return
+          }
+        } else if (active?.status === 'drafting') {
+          const saved = careerApi?.loadCareerDraft(storageOwner)
+          if (saved && await restoreCareerDraft(active, saved, stillCurrent) && stillCurrent()) {
+            navigateToScreen('draft', { careerRun: true, replace: true })
+            return
+          }
+        }
+      } catch (error: unknown) {
+        if (stillCurrent()) console.warn('[career] Saved game could not be resumed', error)
+      }
+      if (stillCurrent()) navigateToScreen('careerHub', { replace: true })
+    })()
+    return () => { live = false }
+  }, [careerResume, careerEnabled, auth.ready, auth.userId, storageOwner, careerApi, careerRuntimeFailed]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // A new campaign that asks for a membership, met outside the Home (a challenge link, "play
   // again"): the Libertadores opens its own member offer and logs the click under its surface, as
@@ -2967,9 +3030,13 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       const entryPlayScreen = entry?.screen === 'draft' || entry?.screen === 'season'
         ? entry.screen
         : playScreenRef.current
-      const blockedCareer = !careerEnabled && isCareerPath(normalizedPath(location.pathname))
-      const nextScreen = screenFromUrl(new URL(location.href), entryPlayScreen, 'home', careerEnabled)
-      if (blockedCareer) history.replaceState(null, '', urlForScreen('home'))
+      const path = normalizedPath(location.pathname)
+      const blockedCareer = !careerEnabled && isCareerPath(path)
+      const careerGame = careerEnabled && path === '/carreira/jogo'
+      const playDraft = playReturn(location.href, entryPlayScreen)
+      const nextScreen = playDraft ? 'draft' : playDraft === null ? 'home'
+        : screenFromUrl(new URL(location.href), entryPlayScreen, 'home', careerEnabled)
+      if (blockedCareer || playDraft === null) history.replaceState(null, '', urlForScreen('home'))
       const previousIndex = navigationIndexRef.current
       const nextIndex = entry?.index ?? (nextScreen === 'home' ? 0 : Math.max(1, previousIndex))
       screenScroll.leave(previousIndex)
@@ -2986,8 +3053,10 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       let carried = false
       if (leftNav) {
         const restored = shellNavFromHistoryState(event.state, isScreen, careerEnabled)
-        carried = !!restored && shellTop(restored).screen === nextScreen
-        nextNav = carried && restored ? shellTopAt(restored, locationUrl()) : shellPlace(leftNav, nextScreen, locationUrl()).nav
+        carried = !careerGame && !!restored && shellTop(restored).screen === nextScreen
+        nextNav = carried && restored
+          ? shellTopAt(restored, locationUrl())
+          : shellPlace(careerGame ? restored ?? leftNav : leftNav, nextScreen, careerGame ? urlForScreen('careerHub') : locationUrl()).nav
         landing = shellScrollRef.current.get(shellTop(nextNav).id)
         // A swipe of the browser already showed its own transition.
         const browserMoved = (event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition === true
@@ -2997,7 +3066,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
         commitShellNav(nextNav, nextIndex)
       }
       navigationIndexRef.current = nextIndex
-      if (blockedCareer || !entry || (nextNav && !carried)) {
+      if (blockedCareer || careerGame || playDraft !== undefined || !entry || (nextNav && !carried)) {
         const state = appHistoryState(nextIndex, nextScreen)
         history.replaceState(nextNav ? shellHistoryState(state, nextNav) : state, '', locationUrl())
       }
@@ -3007,12 +3076,12 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
         else if (landing !== undefined) screenScroll.land(landing)
         else screenScroll.traverse(nextIndex)
         if (nextNav) setShellNav(nextNav)
-        showLocation(nextScreen, href)
+        showLocation(nextScreen, href, playDraft)
       }, screenCodeReady(nextScreen, move))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [screenScroll, leaveShellEntry, commitShellNav, showLocation, careerEnabled])
+  }, [screenScroll, leaveShellEntry, commitShellNav, showLocation, careerEnabled, playReturn])
 
   useEffect(() => {
     if (!nativeRuntime) return
@@ -3409,7 +3478,10 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
             <div className="loading" role="status">{L('Carregando Carreira…', 'Loading Career…', 'Cargando Carrera…')}</div>
           )
         )}
-        {storageOwnerSettled && screen === 'careerHub' && careerEnabled && careerApi && (
+        {storageOwnerSettled && screen === 'careerHub' && careerEnabled && careerApi && careerResume && (
+          <div className="loading" role="status">{L('Carregando Carreira…', 'Loading Career…', 'Cargando Carrera…')}</div>
+        )}
+        {storageOwnerSettled && screen === 'careerHub' && careerEnabled && careerApi && !careerResume && (
           <CareerHub
             career={career}
             onCreate={handleCreateCareer}

@@ -3,6 +3,7 @@ import './dom-setup'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { AuthValue } from '../src/authContext'
+import type { GameConfig } from '../src/screens/Home'
 
 const catalog = vi.hoisted(() => ({
   override: undefined as typeof import('../src/catalogPools').loadCatalogPool | undefined,
@@ -33,8 +34,20 @@ vi.mock('../src/career/runtime', async (original) => {
   flags.runtimeLoads++
   return original<typeof import('../src/career/runtime')>()
 })
+const ordinaryConfig: GameConfig = {
+  league: 'brasileirao', mode: 'roundRobin', formationId: '4-3-3', style: 'balanced',
+  teamName: 'Ordinary FC', encyclopedia: false, manager: false, stars: false, seed: 11,
+}
+
 vi.mock('../src/screens/Home', () => ({
-  Home: () => <div>Home</div>,
+  Home: (props: Parameters<typeof import('../src/screens/Home')['Home']>[0]) => <div>
+    <span>Home</span>
+    <button onClick={() => props.onStart(ordinaryConfig)}>Start ordinary draft</button>
+    {localStorage.getItem('38-0:save') && <button onClick={props.onContinue}>Resume ordinary season</button>}
+  </div>,
+}))
+vi.mock('../src/screens/Draft', () => ({
+  Draft: () => <div>Ordinary draft</div>,
 }))
 vi.mock('../src/screens/CareerHub', () => ({
   CareerHub: (props: Parameters<typeof import('../src/screens/CareerHub')['CareerHub']>[0]) => <div>
@@ -78,7 +91,7 @@ vi.mock('../src/screens/Season', async (original) => {
       isOver: ['champion', 'eliminated', 'failed'].includes(props.season.phase),
     })
     return <div>
-      <span>Playing {props.config.careerCompetition}</span>
+      <span>Playing {props.config.careerCompetition ?? props.config.teamName}</span>
       <button onClick={() => {
         const season = structuredClone(props.season)
         for (let count = 0; count < 200 && !['champion', 'eliminated', 'failed'].includes(season.phase); count++) {
@@ -553,3 +566,111 @@ it('finishes the league in real Season without publishing an ordinary campaign r
     expect.objectContaining({ competition: 'league', matches: 38 }),
   ])
 }, 60_000)
+
+
+async function startCareerGame(stage: 'draft' | 'season') {
+  fireEvent.click(await screen.findByRole('button', { name: 'Create Career' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Start Career' }))
+  const picks = stage === 'draft' ? 1 : 22
+  for (let count = 0; count < picks; count++) {
+    await screen.findByText(`Picked: ${count}`)
+    fireEvent.click(await screen.findByRole('button', { name: 'Pick player' }))
+  }
+  if (stage === 'season') fireEvent.click(await screen.findByRole('button', { name: 'Finish draft' }))
+  const marker = stage === 'draft' ? 'Picked: 1' : 'Playing league'
+  await screen.findByText(marker)
+  return marker
+}
+
+it.each(['draft', 'season'] as const)('restores each draft or season in its own tab (%s)', async (stage) => {
+  await mount('/carreira', null, 'rail')
+  const marker = await startCareerGame(stage)
+  fireEvent.click(screen.getByRole('link', { name: 'Play' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Start ordinary draft' }))
+  await screen.findByText('Ordinary draft')
+  fireEvent.click(screen.getByRole('link', { name: 'Career' }))
+  expect(await screen.findByText(marker)).toBeTruthy()
+  expect(location.pathname).toBe('/carreira/jogo')
+  expect(screen.queryByText('Ordinary draft')).toBeNull()
+  fireEvent.click(screen.getByRole('link', { name: 'Play' }))
+  expect(await screen.findByText('Ordinary draft')).toBeTruthy()
+  expect(location.pathname).toBe('/play')
+})
+
+it('returns to the Play root with the ordinary season still resumable', async () => {
+  const { startSeason, POOLS } = await import('./harness')
+  const { saveGame } = await import('../src/persistence')
+  const { s: season } = startSeason('roundRobin', 'brasileirao', POOLS.brasileirao(), 11, 0)!
+  expect(saveGame({
+    config: ordinaryConfig,
+    season,
+    picks: [],
+    userXI: season.xiByTeam[season.userIndex],
+    userTeam: season.teams[season.userIndex],
+    savedAt: 'now',
+  }, null)).toBe(true)
+  await mount('/carreira', null, 'rail')
+  fireEvent.click(await screen.findByRole('link', { name: 'Play' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Resume ordinary season' }))
+  await screen.findByText('Playing Ordinary FC')
+  fireEvent.click(screen.getByRole('link', { name: 'Career' }))
+  const marker = await startCareerGame('draft')
+  expect(screen.getByText(marker)).toBeTruthy()
+  fireEvent.click(screen.getByRole('link', { name: 'Play' }))
+  const resume = await screen.findByRole('button', { name: 'Resume ordinary season' })
+  expect(location.pathname).toBe('/')
+  expect(screen.queryByText(marker)).toBeNull()
+  fireEvent.click(resume)
+  expect(await screen.findByText('Playing Ordinary FC')).toBeTruthy()
+  expect(location.pathname).toBe('/play')
+})
+
+it.each([['rail', 'draft'], ['phone', 'season'], ['site', 'draft']] as const)(
+  'retains the Career game entry on Back and Forward in %s (%s)',
+  async (layout, stage) => {
+    await mount('/carreira', null, layout)
+    const marker = await startCareerGame(stage)
+    if (layout === 'rail') {
+      fireEvent.click(await screen.findByRole('link', { name: 'Multi' }))
+      await waitFor(() => expect(location.pathname).toBe('/multi'))
+      history.back()
+      await waitFor(() => expect(location.pathname).toBe('/carreira/jogo'))
+      expect(await screen.findByText(marker)).toBeTruthy()
+    }
+    history.back()
+    await waitFor(() => expect(location.pathname).toBe('/carreira'))
+    await screen.findByRole('button', { name: stage === 'draft' ? 'Resume draft' : 'Resume Career' })
+    history.forward()
+    await waitFor(() => expect(location.pathname).toBe('/carreira/jogo'))
+    expect(await screen.findByText(marker)).toBeTruthy()
+  },
+)
+
+it('redirects historical game entries without loading Career when the flag is off', async () => {
+  flags.enabled = false
+  await mount()
+  await screen.findByText('Home')
+  history.pushState(null, '', '/carreira/jogo')
+  history.pushState(null, '', '/multi')
+  history.back()
+  await waitFor(() => {
+    expect(location.pathname).toBe('/')
+    expect(history.state?.__38zeroNavigation?.screen).toBe('home')
+  })
+  await vi.dynamicImportSettled()
+  expect(flags.runtimeLoads).toBe(0)
+})
+
+it('replaces a historical Career game URL when there is no resumable run', async () => {
+  await mount('/carreira')
+  await screen.findByText('Career hub: new')
+  history.pushState(null, '', '/carreira/jogo')
+  history.pushState(null, '', '/multi')
+  history.back()
+  await waitFor(() => {
+    // The popstate handler must actually have visited the game entry before rewriting it.
+    expect(history.state?.__38zeroNavigation?.screen).toBe('careerHub')
+    expect(location.pathname).toBe('/carreira')
+  })
+  expect(screen.getByText('Career hub: new')).toBeTruthy()
+})

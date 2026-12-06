@@ -9,6 +9,7 @@ import { unavailableReason } from '../components/lockerRoomRules'
 import { StickerCard } from '../components/StickerCard'
 import { DialogOverlay } from '../components/DialogOverlay'
 import { MatchResultMark } from '../components/MatchResultMark'
+import { ManagerMatchPitch } from '../components/ManagerMatchPitch'
 import { PitchMap, type PitchMapSlot } from '../components/PitchMap'
 import { AppBottomBar } from '../components/appShell/AppBottomBar'
 import { AppSection } from '../components/appShell/AppKit'
@@ -2302,6 +2303,22 @@ export function Season({
       neutralVenue,
     )
     const city = cityByLabel(label, opponent)
+    const pitch = import.meta.env.DEV && import.meta.env.VITE_MATCH_3D === '1' &&
+      manager && !config.daily && !config.practice && (rail || !shell || matchSegment === 'plays') ? (
+        <ManagerMatchPitch
+          key={`${season.id}-${season.history.length}-${label}`}
+          clock={clock}
+          paused={Boolean(liveMatch?.paused || live?.paused || options.halftime)}
+          home={home || neutralVenue}
+          formation={formation}
+          style={manager.style}
+          lineup={lineup}
+          events={events}
+          incidents={incidents}
+          userName={userDisplayName}
+          opponentName={season.teams[opponent].name}
+        />
+      ) : null
     const shootoutPresentation = shootout && clock >= matchEnd && (() => {
           const shown = shootout.slice(0, kicksShown)
           const usK = shown.filter((k) => k.side === 'us')
@@ -2388,6 +2405,7 @@ export function Season({
                 <span>{L('mais recente em cima', 'latest on top', 'lo más reciente arriba')}</span>
               </div>
               <div className="broadcast-edition match-feed">
+                {pitch}
                 {shootoutPresentation}
                 {commentary}
               </div>
@@ -2423,6 +2441,7 @@ export function Season({
             />
           </div>
           <div className="match-seg-panel broadcast-edition match-feed" {...appSegmentPanel('match', 'plays')} hidden={matchSegment !== 'plays'}>
+            {pitch}
             {shootoutPresentation}
             {commentary}
           </div>
@@ -2447,6 +2466,7 @@ export function Season({
     }
     return (
       <BroadcastFrame {...board}>
+        {pitch}
         {shootoutPresentation}
         {commentary}
         {options.footer}
@@ -2685,7 +2705,7 @@ export function Season({
       matchEnd={90}
       holdMsAtMinute={(minute) => incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.holdMs ?? 0}
       onMinute={(minute) => {
-        incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.sound()
+        if (minute < 90) incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.sound()
         goalHaptics(liveMatch.events, minute)
         handleManagerMinute(minute)
       }}

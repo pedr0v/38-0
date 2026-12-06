@@ -1,0 +1,47 @@
+.manager-match-pitch {
+  margin-block: 0 0.75rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #101a17;
+  color: #f3f5f0;
+}
+
+.manager-match-pitch canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.manager-match-pitch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem;
+}
+
+.manager-match-pitch-controls .btn {
+  color: inherit;
+}
+
+.manager-match-pitch-teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-inline-start: auto;
+  font-size: 0.78rem;
+}
+
+.manager-match-pitch-teams span::before {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-end: 0.35em;
+  border-radius: 50%;
+  background: #ffd34e;
+  content: '';
+}
+
+.manager-match-pitch-teams span + span::before {
+  background: #55a9ff;
+}

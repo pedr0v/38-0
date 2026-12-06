@@ -241,7 +241,7 @@ html.app-shell .app-tabbar.has-career-tab { grid-template-columns: repeat(5, min
   white-space: nowrap;
 }
 
-@media (max-width: 359px) {
+@media (max-width: 360px) {
   html.app-shell .app-tabbar.has-career-tab .app-tab-label {
     font-size: 10px;
     letter-spacing: 0.02em;

@@ -887,6 +887,8 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   const [careerRuntimeFailed, setCareerRuntimeFailed] = useState(false)
   const [careerDraftPool, setCareerDraftPool] = useState<readonly Squad[] | null>(null)
   const [careerLineupRev, setCareerLineupRev] = useState(0)
+  const [careerError, setCareerError] = useState<string | null>(null)
+  const [playDraftOffer, setPlayDraftOffer] = useState<{ owner: string | null; config: GameConfig } | null>(null)
   const [draft, setDraft] = useState<DraftState | null>(bootDraft?.draft ?? null)
   const [rosterDraft, setRosterDraft] = useState<RosterDraftState | null>(bootDraft?.rosterDraft ?? null)
   const [roster, setRoster] = useState<RosterPlayer[]>(bootGame?.roster ?? [])
@@ -904,6 +906,11 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   const [accountCheckoutAfterSignIn, setAccountCheckoutAfterSignIn] = useState(false)
   const [discordReturn, setDiscordReturn] = useState<DiscordReturn | null>(discordReturnFromUrl)
   const navigationIndexRef = useRef(0)
+  const careerNavigationRef = useRef(0)
+  const beginNavigation = useCallback(() => {
+    careerNavigationRef.current += 1
+    setCareerError(null)
+  }, [])
   const playScreenRef = useRef<Screen>(initialScreen === 'draft' || initialScreen === 'season' ? initialScreen : 'home')
   // A screen opens at its top; Back and Forward return to where the entry was left (screenScroll.ts).
   // A season is one view per campaign, so a rematch opens at its top too.
@@ -943,6 +950,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     } = {},
   ) => {
     if (!careerEnabled && nextScreen === 'careerHub') return
+    beginNavigation()
     // In the app shell the screen lands in a tab and its stack, and may come in with a transition.
     let move: ShellMove = 'none'
     let nextNav: ShellNav | null = null
@@ -986,7 +994,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       setCareerResume(null)
       setScreen(nextScreen)
     }, screenCodeReady(nextScreen, move))
-  }, [screenScroll, leaveShellEntry, commitShellNav, careerEnabled])
+  }, [screenScroll, leaveShellEntry, commitShellNav, careerEnabled, beginNavigation])
   /** Opens the Ranking screen on the board the player came from. */
   const openRanking = useCallback((initialMode?: OverallRankingMode, initialView?: 'weekend') => {
     setRankingInitialView(initialView)
@@ -1036,6 +1044,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       shellBackRef.current()
       return
     }
+    beginNavigation()
     if (typeof history !== 'undefined' && navigationIndexRef.current > 0) {
       history.back()
       return
@@ -1051,7 +1060,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     setLeagueKey(null)
     setChallenge(null)
     setScreen('home')
-  }, [])
+  }, [beginNavigation])
   const navigateHome = useCallback(() => {
     // In the app shell the Home is the first screen of the Jogar tab.
     if (shellNavRef.current) {
@@ -1060,6 +1069,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       navigateToScreen('home')
       return
     }
+    beginNavigation()
     if (typeof history !== 'undefined' && navigationIndexRef.current > 0) {
       homeStepAtRef.current = Date.now()
       history.go(-navigationIndexRef.current)
@@ -1076,7 +1086,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     setLeagueKey(null)
     setChallenge(null)
     setScreen('home')
-  }, [navigateToScreen])
+  }, [navigateToScreen, beginNavigation])
   const wakeAuth = auth.wakeAuth
   const openAccount = useCallback(() => {
     wakeAuth()
@@ -1166,6 +1176,12 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   const careerOwnerGuard = () => {
     const lifetime = careerOwnerLifetime.current
     return () => !!lifetime && !lifetime.signal.aborted && activeStorageUser() === storageOwner
+  }
+
+  const careerNavigationGuard = () => {
+    const ownerStillCurrent = careerOwnerGuard()
+    const navigation = careerNavigationRef.current
+    return () => ownerStillCurrent() && navigation === careerNavigationRef.current
   }
 
   const adoptingAnonymousCareer = careerMode !== false && auth.ready &&
@@ -1405,6 +1421,8 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     const adoptingCareer = careerEnabled && careerApi && previousOwner === null && nextOwner
       ? careerApi.adoptAnonymousCareer(nextOwner) : false
     setStorageOwner(nextOwner)
+    setCareerError(null)
+    setPlayDraftOffer(null)
     setCareerDraftPool(null)
     setCareer(careerApi?.loadCareer(nextOwner) ?? null)
     setCareerDraft(careerApi?.loadCareerDraft(nextOwner) ?? null)
@@ -1645,19 +1663,21 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     return saved && !saved.config.careerId ? saved : null
   }, [config?.careerId, storageOwner, auth.ready, auth.userId])
 
+  const restorePlayDraft = useCallback((saved: DraftSnapshot) => {
+    setConfig(saved.config)
+    setDraft(saved.draft)
+    setRosterDraft(saved.rosterDraft)
+    setDailyTrace(saved.dailyTrace ?? null)
+    setSeason(null)
+    setSavedLineup(undefined)
+    setRng(null)
+  }, [])
+
   // Browser history and retained shell entries use the same restoration paths.
   const showLocation = useCallback((nextScreen: Screen, href: string, playDraft?: DraftSnapshot | null) => {
     const url = new URL(href, location.origin)
     setCareerResume(careerEnabled && normalizedPath(url.pathname) === '/carreira/jogo' ? {} : null)
-    if (playDraft) {
-      setConfig(playDraft.config)
-      setDraft(playDraft.draft)
-      setRosterDraft(playDraft.rosterDraft)
-      setDailyTrace(playDraft.dailyTrace ?? null)
-      setSeason(null)
-      setSavedLineup(undefined)
-      setRng(null)
-    }
+    if (playDraft) restorePlayDraft(playDraft)
     setMultiplayerCode(nextScreen === 'multiplayer' ? multiplayerCodeFromUrl(url.href) : null)
     setMultiplayerProfileSlug(nextScreen === 'playerProfile' ? multiplayerProfileSlugFromUrl(url.href) : null)
     setProfileUserKey(nextScreen === 'profile' ? profileUserKeyFromUrl(url.href) : null)
@@ -1668,13 +1688,14 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (shareRoute?.kind === 'challenge') resolveShortChallenge(shareRoute.id, false)
     if (nextScreen === 'draft' || nextScreen === 'season') playScreenRef.current = nextScreen
     setScreen(nextScreen)
-  }, [careerEnabled, resolveShortChallenge])
+  }, [careerEnabled, resolveShortChallenge, restorePlayDraft])
 
   // The app shell shows the entry on top of `step`: Back, or a tap on the tab bar. The page comes
   // back where that entry was left. When the history entry under this one already shows exactly
   // that, the step is a history Back, so the browser's own Back button stays in line.
   const showShellStep = useCallback((step: ShellStep) => {
     if (typeof history === 'undefined') return
+    beginNavigation()
     const entry = shellTop(step.nav)
     const careerGame = careerEnabled && normalizedPath(new URL(entry.url, location.origin).pathname) === '/carreira/jogo'
     const playDraft = playReturn(entry.url, entry.screen)
@@ -1700,7 +1721,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       screenScroll.land(landing)
       showLocation(nextScreen, href, playDraft)
     }, screenCodeReady(nextScreen, step.move))
-  }, [screenScroll, commitShellNav, showLocation, careerEnabled, playReturn])
+  }, [screenScroll, commitShellNav, showLocation, careerEnabled, playReturn, beginNavigation])
   // Back in the app shell: down the stack of the tab on view, then from the first screen of another
   // tab to Jogar. False on the first screen of Jogar: nothing is under it.
   const shellGoBack = useCallback((): boolean => {
@@ -1758,14 +1779,25 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     )
   }, [screen, lang, config, careerResume])
 
+  const offeredDraft = careerEnabled && playDraftOffer?.owner === auth.userId ? playDraftOffer.config : null
   const handleContinue = async () => {
     const owner = auth.userId
+    if (offeredDraft) {
+      const saved = loadDraftSnapshot(owner)
+      setPlayDraftOffer(null)
+      if (saved && !saved.config.careerId) {
+        restorePlayDraft(saved)
+        navigateToScreen('draft')
+        return
+      }
+    }
     const save = loadGame(owner)
     if (!save) return
     if (await restoreSavedGame(save, owner)) navigateToScreen('season')
   }
 
   const handleCreateCareer = (details: { managerName: string; clubName: string; division: CareerDivision; region: CareerRegion }) => {
+    setCareerError(null)
     const seed = (Date.now() >>> 0)
     const created = careerApi!.createCareer({
       managerName: details.managerName,
@@ -1775,7 +1807,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       seed,
     })
     if (!careerApi!.saveCareer(created, storageOwner)) {
-      window.alert(L('Não foi possível salvar a carreira neste dispositivo.', 'Could not save the career on this device.', 'No se pudo guardar la carrera en este dispositivo.'))
+      setCareerError(L('Não foi possível salvar a carreira neste dispositivo.', 'Could not save the career on this device.', 'No se pudo guardar la carrera en este dispositivo.'))
       return
     }
     setCareer(created)
@@ -1784,8 +1816,9 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   const handleStartCareerSeason = async (overrideCareer?: CareerState) => {
     const active = overrideCareer ?? career
     if (!active || active.status !== 'ready') return
-    const ownerStillCurrent = careerOwnerGuard()
+    const ownerStillCurrent = careerNavigationGuard()
     if (!ownerStillCurrent()) return
+    setCareerError(null)
     const { newGameSeed } = await import('./gameFlow')
     if (!ownerStillCurrent()) return
     const seed = newGameSeed()
@@ -1800,7 +1833,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
         const nextCareerDraft = careerApi!.startCareerPlayerDraft(pool, seed, auth.paid ? 4 : 3)
         const draftingCareer = careerApi!.beginCareerSeasonDraft(active, seed)
         if (!careerApi!.saveCareerDraft(nextCareerDraft, storageOwner) || !careerApi!.saveCareer(draftingCareer, storageOwner)) {
-          window.alert(L('Não foi possível salvar o draft da carreira.', 'Could not save the career draft.', 'No se pudo guardar el draft de carrera.'))
+          setCareerError(L('Não foi possível salvar o draft da carreira.', 'Could not save the career draft.', 'No se pudo guardar el draft de carrera.'))
           return
         }
         setCareerDraftPool(pool)
@@ -1813,7 +1846,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
         navigateToScreen('draft', { careerRun: true })
       } catch {
         if (!ownerStillCurrent()) return
-        window.alert(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
+        setCareerError(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
       }
       return
     }
@@ -1829,14 +1862,19 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
 
   const handleContinueCareerSeason = async () => {
     if (!careerApi || !career || career.status !== 'in-season') return
-    const ownerStillCurrent = careerOwnerGuard()
-    if (!ownerStillCurrent()) return
-    if (await restoreCareerSeason(career, ownerStillCurrent) && ownerStillCurrent()) {
-      navigateToScreen('season', { careerRun: true })
-      return
+    const stillCurrent = careerNavigationGuard()
+    if (!stillCurrent()) return
+    setCareerError(null)
+    try {
+      if (await restoreCareerSeason(career, stillCurrent) && stillCurrent()) {
+        navigateToScreen('season', { careerRun: true })
+        return
+      }
+    } catch (error: unknown) {
+      if (stillCurrent()) console.warn('[career] Saved season could not be resumed', error)
     }
-    if (!ownerStillCurrent()) return
-    window.alert(L('O progresso desta temporada não está disponível. A carreira foi preservada; nenhum resultado será reiniciado.', 'This season checkpoint is unavailable. Your career is preserved; no results will be restarted.', 'El progreso de esta temporada no está disponible. Se conserva la carrera sin reiniciar resultados.'))
+    if (!stillCurrent()) return
+    setCareerError(L('O progresso desta temporada não está disponível. A carreira foi preservada; nenhum resultado será reiniciado.', 'This season checkpoint is unavailable. Your career is preserved; no results will be restarted.', 'El progreso de esta temporada no está disponible. Se conserva la carrera sin reiniciar resultados.'))
   }
 
   const ensureCareerDraftPool = async (region = career?.region): Promise<readonly Squad[]> => {
@@ -1863,32 +1901,34 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
 
   const handleContinueCareerDraft = async () => {
     if (!careerApi || !career || career.status !== 'drafting') return
-    const ownerStillCurrent = careerOwnerGuard()
-    if (!ownerStillCurrent()) return
+    const stillCurrent = careerNavigationGuard()
+    if (!stillCurrent()) return
+    setCareerError(null)
     const saved = careerDraft ?? careerApi.loadCareerDraft(storageOwner)
     try {
-      if (saved && await restoreCareerDraft(career, saved, ownerStillCurrent) && ownerStillCurrent()) {
+      if (saved && await restoreCareerDraft(career, saved, stillCurrent) && stillCurrent()) {
         navigateToScreen('draft', { careerRun: true })
         return
       }
     } catch {
-      if (!ownerStillCurrent()) return
-      window.alert(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
+      if (!stillCurrent()) return
+      setCareerError(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
       return
     }
-    if (!ownerStillCurrent()) return
-    window.alert(L('O draft salvo não está disponível. A carreira foi preservada.', 'The saved draft is unavailable. Your career is preserved.', 'El draft guardado no está disponible. Se conserva la carrera.'))
+    if (!stillCurrent()) return
+    setCareerError(L('O draft salvo não está disponível. A carreira foi preservada.', 'The saved draft is unavailable. Your career is preserved.', 'El draft guardado no está disponible. Se conserva la carrera.'))
   }
 
   const persistCareerDraft = (next: CareerDraftState) => {
     if (!careerApi!.saveCareerDraft(next, storageOwner)) {
-      window.alert(L(
+      setCareerError(L(
         'Não foi possível salvar o draft da carreira. Tente a ação novamente.',
         'Could not save the career draft. Try the action again.',
         'No se pudo guardar el draft de carrera. Vuelve a intentar la acción.',
       ))
       return
     }
+    setCareerError(null)
     setCareerDraft(next)
   }
 
@@ -1976,7 +2016,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
         rngState: rngState(liveRng) ?? undefined,
         savedAt: formatSaveTimestamp(),
       }, owner) || !careerApi!.saveCareer(activeCareer, owner)) {
-        window.alert(L('Não foi possível salvar o estado da carreira.', 'Could not save the career state.', 'No se pudo guardar el estado de la carrera.'))
+        setCareerError(L('Não foi possível salvar o estado da carreira.', 'Could not save the career state.', 'No se pudo guardar el estado de la carrera.'))
         return
       }
       careerApi!.clearCareerDraft(owner)
@@ -2006,12 +2046,12 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (!career) return
     const renewed = careerApi!.renewCareerPlayer(career.squad, career.finances, playerId)
     if (!renewed) {
-      window.alert(L('A folha salarial não comporta esse reajuste. Ajuste o elenco antes de renovar.', 'The wage budget cannot cover this raise. Adjust the squad before renewing.', 'El presupuesto salarial no cubre el aumento. Ajusta la plantilla antes de renovar.'))
+      setCareerError(L('A folha salarial não comporta esse reajuste. Ajuste o elenco antes de renovar.', 'The wage budget cannot cover this raise. Adjust the squad before renewing.', 'El presupuesto salarial no cubre el aumento. Ajusta la plantilla antes de renovar.'))
       return
     }
     const next = { ...career, ...renewed, morale: careerApi!.adjustMorale(career.morale, 3) }
     if (!careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('Não foi possível salvar a renovação.', 'Could not save the contract renewal.', 'No se pudo guardar la renovación del contrato.'))
+      setCareerError(L('Não foi possível salvar a renovação.', 'Could not save the contract renewal.', 'No se pudo guardar la renovación del contrato.'))
       return
     }
     setCareer(next)
@@ -2030,7 +2070,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     const next = careerApi!.runCareerTrainingWeek(career)
     if (!next) return
     if (!careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('Não foi possível salvar a semana de treino.', 'Could not save the training week.', 'No se pudo guardar la semana de entrenamiento.'))
+      setCareerError(L('Não foi possível salvar a semana de treino.', 'Could not save the training week.', 'No se pudo guardar la semana de entrenamiento.'))
       return
     }
     setCareer(next)
@@ -2060,7 +2100,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (career.status === 'in-season') {
       const queued = careerApi!.startDelayedScoutMission(career, sector)
       if (!queued) {
-        window.alert(L('Caixa insuficiente ou limite de 3 missões simultâneas atingido.', 'Not enough cash or limit of 3 active scout missions reached.', 'Caja insuficiente o límite de 3 misiones activas alcanzado.'))
+        setCareerError(L('Caixa insuficiente ou limite de 3 missões simultâneas atingido.', 'Not enough cash or limit of 3 active scout missions reached.', 'Caja insuficiente o límite de 3 misiones activas alcanzado.'))
         return
       }
       if (careerApi!.saveCareer(queued, storageOwner)) setCareer(queued)
@@ -2074,17 +2114,17 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       if (!careerStillCurrent()) return
       const next = careerApi!.runCareerScoutMission(career, pool, sector)
       if (!next) {
-        window.alert(L('Caixa insuficiente para enviar o olheiro.', 'Not enough cash to send a scout.', 'Caja insuficiente para enviar al ojeador.'))
+        setCareerError(L('Caixa insuficiente para enviar o olheiro.', 'Not enough cash to send a scout.', 'Caja insuficiente para enviar al ojeador.'))
         return
       }
       if (!careerApi!.saveCareer(next, storageOwner)) {
-        window.alert(L('Não foi possível salvar o relatório do olheiro.', 'Could not save the scout report.', 'No se pudo guardar el informe del ojeador.'))
+        setCareerError(L('Não foi possível salvar o relatório do olheiro.', 'Could not save the scout report.', 'No se pudo guardar el informe del ojeador.'))
         return
       }
       setCareer(next)
     } catch {
       if (!careerStillCurrent()) return
-      window.alert(L('Os olheiros não estão disponíveis agora.', 'Scouting is unavailable right now.', 'Los ojeadores no están disponibles ahora.'))
+      setCareerError(L('Os olheiros não estão disponíveis agora.', 'Scouting is unavailable right now.', 'Los ojeadores no están disponibles ahora.'))
     }
   }
 
@@ -2099,11 +2139,11 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (!career || (career.status !== 'ready' && career.status !== 'in-season')) return
     const next = careerApi!.promoteYouthProspect(career, prospectId)
     if (!next) {
-      window.alert(L('A folha salarial ou o tamanho do elenco não permite promover esse jovem.', 'The wage budget or squad size does not allow this promotion.', 'El presupuesto salarial o el tamaño de la plantilla no permite promocionar a este joven.'))
+      setCareerError(L('A folha salarial ou o tamanho do elenco não permite promover esse jovem.', 'The wage budget or squad size does not allow this promotion.', 'El presupuesto salarial o el tamaño de la plantilla no permite promocionar a este joven.'))
       return
     }
     if (!careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('Não foi possível salvar a promoção.', 'Could not save the promotion.', 'No se pudo guardar la promoción.'))
+      setCareerError(L('Não foi possível salvar a promoção.', 'Could not save the promotion.', 'No se pudo guardar la promoción.'))
       return
     }
     setCareer(next)
@@ -2121,13 +2161,13 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       if (!careerStillCurrent()) return
       const next = { ...career, marketOffers: careerApi!.generateCareerMarketOffers(career, pool) }
       if (!careerApi!.saveCareer(next, storageOwner)) {
-        window.alert(L('Não foi possível salvar as ofertas do mercado.', 'Could not save the market offers.', 'No se pudieron guardar las ofertas del mercado.'))
+        setCareerError(L('Não foi possível salvar as ofertas do mercado.', 'Could not save the market offers.', 'No se pudieron guardar las ofertas del mercado.'))
         return
       }
       setCareer(next)
     } catch {
       if (!careerStillCurrent()) return
-      window.alert(L('O mercado não está disponível agora. Tente novamente.', 'The transfer market is unavailable right now. Try again.', 'El mercado de fichajes no está disponible ahora. Inténtalo de nuevo.'))
+      setCareerError(L('O mercado não está disponível agora. Tente novamente.', 'The transfer market is unavailable right now. Try again.', 'El mercado de fichajes no está disponible ahora. Inténtalo de nuevo.'))
     }
   }
 
@@ -2135,11 +2175,11 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (!career) return
     const next = careerApi!.submitCareerOfferBid(career, offerId, bid)
     if (!next) {
-      window.alert(L('Informe uma proposta válida (e certifique-se de que a janela está aberta).', 'Enter a valid offer (and make sure the transfer window is open).', 'Introduce una oferta válida (con el mercado abierto).'))
+      setCareerError(L('Informe uma proposta válida (e certifique-se de que a janela está aberta).', 'Enter a valid offer (and make sure the transfer window is open).', 'Introduce una oferta válida (con el mercado abierto).'))
       return
     }
     if (!careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('Não foi possível salvar a negociação.', 'Could not save the negotiation.', 'No se pudo guardar la negociación.'))
+      setCareerError(L('Não foi possível salvar a negociação.', 'Could not save the negotiation.', 'No se pudo guardar la negociación.'))
       return
     }
     setCareer(next)
@@ -2149,12 +2189,12 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (!career) return
     const offer = career.marketOffers.find((entry) => entry.id === offerId)
     if (!offer || !careerApi!.canSignMarketOffer(career, offer)) {
-      window.alert(L('Verifique orçamento, folha salarial, limite do elenco ou abertura da janela.', 'Check budget, wage cap, squad size, or transfer window status.', 'Revisa presupuesto, tope salarial, tamaño de plantilla o apertura del mercado.'))
+      setCareerError(L('Verifique orçamento, folha salarial, limite do elenco ou abertura da janela.', 'Check budget, wage cap, squad size, or transfer window status.', 'Revisa presupuesto, tope salarial, tamaño de plantilla o apertura del mercado.'))
       return
     }
     const next = careerApi!.signCareerMarketOffer(career, offerId)
     if (!next || !careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('Não foi possível concluir a contratação.', 'Could not complete the signing.', 'No se pudo completar el fichaje.'))
+      setCareerError(L('Não foi possível concluir a contratação.', 'Could not complete the signing.', 'No se pudo completar el fichaje.'))
       return
     }
     setCareer(next)
@@ -2166,11 +2206,11 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     const removedIdx = career.squad.findIndex((p) => p.id === playerId)
     const next = careerApi!.sellCareerPlayer(career, playerId)
     if (!next) {
-      window.alert(L('Para vender, a janela deve estar aberta e o elenco precisa manter ao menos 11 jogadores e 1 goleiro.', 'To sell, the transfer window must be open and the squad must keep at least 11 players and 1 goalkeeper.', 'Para vender, el mercado debe estar abierto y debes mantener al menos 11 jugadores y 1 portero.'))
+      setCareerError(L('Para vender, a janela deve estar aberta e o elenco precisa manter ao menos 11 jogadores e 1 goleiro.', 'To sell, the transfer window must be open and the squad must keep at least 11 players and 1 goalkeeper.', 'Para vender, el mercado debe estar abierto y debes mantener al menos 11 jugadores y 1 portero.'))
       return
     }
     if (!careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('Não foi possível salvar a venda.', 'Could not save the sale.', 'No se pudo guardar la venta.'))
+      setCareerError(L('Não foi possível salvar a venda.', 'Could not save the sale.', 'No se pudo guardar la venta.'))
       return
     }
     setCareer(next)
@@ -2336,7 +2376,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       await restoreSavedGame(nextSave, owner, ownerStillCurrent)
     } catch {
       if (ownerStillCurrent()) {
-        window.alert(L('Não foi possível abrir a próxima competição. Tente novamente.', 'Could not open the next competition. Try again.', 'No se pudo abrir la próxima competición. Inténtalo de nuevo.'))
+        setCareerError(L('Não foi possível abrir a próxima competição. Tente novamente.', 'Could not open the next competition. Try again.', 'No se pudo abrir la próxima competición. Inténtalo de nuevo.'))
       }
     } finally {
       setCareerAdvancePending(false)
@@ -2365,7 +2405,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       roster: career.squad.length >= (careerApi?.MIN_CAREER_SQUAD_SIZE ?? 16) ? career.squad : careerApi!.mergeCareerRoster(career.seed, roster, career.squad),
     })
     if (!next || !careerApi!.saveCareer(next, storageOwner)) {
-      window.alert(L('A temporada terminou, mas não foi possível salvar a carreira. Libere espaço no dispositivo e tente novamente.', 'The season ended, but the career could not be saved. Free some device storage and try again.', 'La temporada terminó, pero no se pudo guardar la carrera. Libera espacio en el dispositivo e inténtalo de nuevo.'))
+      setCareerError(L('A temporada terminou, mas não foi possível salvar a carreira. Libere espaço no dispositivo e tente novamente.', 'The season ended, but the career could not be saved. Free some device storage and try again.', 'La temporada terminó, pero no se pudo guardar la carrera. Libera espacio en el dispositivo e inténtalo de nuevo.'))
       return
     }
     careerCompletionRef.current = completionKey
@@ -2378,11 +2418,9 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   useEffect(() => {
     if (!careerResume || !careerEnabled || !auth.ready || storageOwner !== auth.userId) return
     if (!careerApi && !careerRuntimeFailed) return
-    const index = navigationIndexRef.current
-    const ownerStillCurrent = careerOwnerGuard()
+    const ownerStillCurrent = careerNavigationGuard()
     let live = true
-    const stillCurrent = () => live && ownerStillCurrent() && index === navigationIndexRef.current &&
-      normalizedPath(location.pathname) === '/carreira/jogo'
+    const stillCurrent = () => live && ownerStillCurrent() && normalizedPath(location.pathname) === '/carreira/jogo'
     void (async () => {
       if (!stillCurrent()) return
       const active = careerApi?.loadCareer(storageOwner) ?? null
@@ -2423,7 +2461,8 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     if (!releaseStart) return
     const owner = auth.userId
     const paidAtStart = auth.paid
-    const ownerStillCurrent = requested.careerId ? careerOwnerGuard() : () => activeStorageUser() === owner
+    const ownerStillCurrent = requested.careerId ? careerNavigationGuard() : () => activeStorageUser() === owner
+    if (!requested.careerId) setPlayDraftOffer(null)
     const now = Date.now()
     // A practice run is rebuilt from its five choices: it is never also a Daily, a friend challenge
     // or a manager game, whatever the object that asked for it carried.
@@ -2608,7 +2647,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
           rngState: rngState(liveRng) ?? undefined,
           savedAt: formatSaveTimestamp(),
         }, owner) || !careerApi!.saveCareer(activeCareer, owner)) {
-          window.alert(L('Não foi possível salvar o estado da carreira.', 'Could not save the career state.', 'No se pudo guardar el estado de la carrera.'))
+          setCareerError(L('Não foi possível salvar o estado da carreira.', 'Could not save the career state.', 'No se pudo guardar el estado de la carrera.'))
           return
         }
         setCareer(activeCareer)
@@ -2637,10 +2676,11 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       setSavedLineup(undefined)
       setSavedWorldCupDraft(null)
       setRng(() => started.rng)
+      let careerDraftSaveFailed = false
       if (careerEnabled && careerApi && gameCfg.careerId && career?.id === gameCfg.careerId && career.status === 'ready') {
         const draftingCareer = careerApi!.beginCareerSeasonDraft(career, seed)
         if (careerApi!.saveCareer(draftingCareer, owner)) setCareer(draftingCareer)
-        else window.alert(L('O draft começou, mas não foi possível salvar o estado da carreira.', 'The draft started, but the career state could not be saved.', 'El draft comenzó, pero no se pudo guardar el estado de la carrera.'))
+        else careerDraftSaveFailed = true
       }
       // Taking on today's challenge locks that pool for the day and keeps the streak alive — and
       // fires the daily_challenge analytics event (pool, competition, #N, streak).
@@ -2691,6 +2731,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
       setDraft(started.draft)
       setRosterDraft(started.rosterDraft)
       navigateToScreen('draft', { replace: navigation === 'replace' })
+      if (careerDraftSaveFailed) setCareerError(L('O draft começou, mas não foi possível salvar o estado da carreira.', 'The draft started, but the career state could not be saved.', 'El draft comenzó, pero no se pudo guardar el estado de la carrera.'))
     } catch (error) {
       if ((cfg.careerId && !ownerStillCurrent()) || (error instanceof Error && error.message === 'gameplay-owner-changed')) return
       if (error instanceof Error &&
@@ -2874,9 +2915,16 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     setSeason(null)
     setDraft(null)
     setRosterDraft(null)
-    clearDraftSnapshot(auth.userId) // abandoned — drop the resume
+    const gameplay = screen === 'draft' || screen === 'season'
+    if (gameplay && config?.careerId && auth.ready && storageOwner === auth.userId) {
+      const saved = loadDraftSnapshot(storageOwner)
+      setPlayDraftOffer(saved && !saved.config.careerId ? { owner: storageOwner, config: saved.config } : null)
+    } else if (screen === 'draft' && config && auth.ready && storageOwner === auth.userId) {
+      clearDraftSnapshot(storageOwner)
+      setPlayDraftOffer(null)
+    }
     navigateHome()
-  }, [auth.userId, navigateHome])
+  }, [auth.ready, auth.userId, config, screen, navigateHome, storageOwner])
   // Returns false when the player keeps the campaign instead of leaving it. In the app shell the
   // question is a sheet (src/confirm.ts), so this returns false at once: the campaign is left, and
   // `afterSheet` runs, when the player says yes there.
@@ -3026,6 +3074,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
   // through the same screen map used by clicks and native hardware Back.
   useEffect(() => {
     const onPopState = (event: PopStateEvent) => {
+      beginNavigation()
       const entry = appNavigationEntry(event.state)
       const entryPlayScreen = entry?.screen === 'draft' || entry?.screen === 'season'
         ? entry.screen
@@ -3081,7 +3130,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
-  }, [screenScroll, leaveShellEntry, commitShellNav, showLocation, careerEnabled, playReturn])
+  }, [screenScroll, leaveShellEntry, commitShellNav, showLocation, careerEnabled, playReturn, beginNavigation])
 
   useEffect(() => {
     if (!nativeRuntime) return
@@ -3464,7 +3513,11 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
             (aria-hidden, inert) and painting it proves nothing about the bundle's health. */}
         {!(screen === 'home' && !storageOwnerSettled) && <RealScreenReady />}
         {screen === 'home' && !storageOwnerSettled && <HomeFirstPaintShell />}
-        {storageOwnerSettled && screen === 'home' && <Home key={auth.userId ?? 'anonymous'} onStart={handleStart} onContinue={handleContinue} onTrophies={() => navigateToScreen('trophies')} onMultiplayer={(code) => openMultiplayer(code ?? null)} onQuickPlay={openQuickPlay} onFriends={() => navigateToScreen('friends')} friendsUnread={friendsUnread} onRanking={() => openRanking()} onDailyRanking={() => openRanking('daily')} onSquadBank={() => navigateToScreen('squadBank')} onUpsell={openBenefitsScreen} onSignIn={openAccount} onDailyArchive={() => navigateToScreen('dailyArchive')} focusSection={homeFocus} onFocusSectionHandled={clearHomeFocus} dailyRequest={onboarding.dailyRequest} onDailyRequestHandled={onboarding.onDailyRequestHandled} />}
+        {storageOwnerSettled && screen === 'home' && <Home key={auth.userId ?? 'anonymous'} onStart={handleStart} onContinue={handleContinue} resumeDraft={offeredDraft} onTrophies={() => navigateToScreen('trophies')} onMultiplayer={(code) => openMultiplayer(code ?? null)} onQuickPlay={openQuickPlay} onFriends={() => navigateToScreen('friends')} friendsUnread={friendsUnread} onRanking={() => openRanking()} onDailyRanking={() => openRanking('daily')} onSquadBank={() => navigateToScreen('squadBank')} onUpsell={openBenefitsScreen} onSignIn={openAccount} onDailyArchive={() => navigateToScreen('dailyArchive')} focusSection={homeFocus} onFocusSectionHandled={clearHomeFocus} dailyRequest={onboarding.dailyRequest} onDailyRequestHandled={onboarding.onDailyRequestHandled} />}
+        {storageOwnerSettled && careerEnabled && careerError &&
+          (screen === 'careerHub' || (playConfig?.careerId && (screen === 'draft' || screen === 'season'))) && (
+            <AppErrorCard title={careerError} />
+        )}
         {storageOwnerSettled && screen === 'careerHub' && careerEnabled && !careerApi && (
           careerRuntimeFailed ? (
             <AppErrorCard

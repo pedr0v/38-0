@@ -44,11 +44,22 @@ vi.mock('../src/screens/Home', () => ({
     <span>Home</span>
     <button onClick={() => props.onStart(ordinaryConfig)}>Start ordinary draft</button>
     {localStorage.getItem('38-0:save') && <button onClick={props.onContinue}>Resume ordinary season</button>}
+    {props.resumeDraft && <button onClick={props.onContinue}>Resume ordinary draft</button>}
   </div>,
 }))
-vi.mock('../src/screens/Draft', () => ({
-  Draft: () => <div>Ordinary draft</div>,
-}))
+vi.mock('../src/screens/Draft', async () => {
+  const { eligibleSlotsFor, pickPlayer } = await import('../src/engine/draft')
+  return {
+    Draft: ({ draft, onChange }: Parameters<typeof import('../src/screens/Draft')['Draft']>[0]) => {
+      const player = draft.current.players.find((candidate) => eligibleSlotsFor(candidate, draft).length > 0)
+      return <div>
+        <span>Ordinary draft</span>
+        <span>Play picks: {draft.picks.filter(Boolean).length}</span>
+        {player && <button onClick={() => onChange(pickPlayer(draft, player, eligibleSlotsFor(player, draft)[0]))}>Pick ordinary player</button>}
+      </div>
+    },
+  }
+})
 vi.mock('../src/screens/CareerHub', () => ({
   CareerHub: (props: Parameters<typeof import('../src/screens/CareerHub')['CareerHub']>[0]) => <div>
     <span>Career hub: {props.career?.seasonNumber ?? 'new'}</span>
@@ -281,7 +292,8 @@ it('reports a missing checkpoint without resetting the season or its rewards', a
   const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
   await mount('/carreira')
   fireEvent.click(await screen.findByRole('button', { name: 'Resume Career' }))
-  await waitFor(() => expect(alert).toHaveBeenCalledOnce())
+  expect((await screen.findByRole('alert')).textContent).toContain('This season checkpoint is unavailable.')
+  expect(alert).not.toHaveBeenCalled()
   expect(loadCareer(null)).toEqual(career)
   expect(screen.queryByText('Playing league')).toBeNull()
   alert.mockRestore()
@@ -511,7 +523,7 @@ it.each(['pick', 'reroll'] as const)('keeps the saved Career draft when a %s wri
   expect.soft(screen.queryByRole('heading', { name: 'Pick 1 of 22' })).toBeTruthy()
   expect.soft(screen.queryByRole('button', { name: /Reroll options \(3\)/ })).toBeTruthy()
   expect.soft(options()).toEqual(saved.options.map((option) => option.name))
-  expect(alert).toHaveBeenCalledWith('Could not save the career draft. Try the action again.')
+  expect((await screen.findByRole('alert')).textContent).toContain('Could not save the career draft. Try the action again.')
 
   write.mockRestore()
   await act(async () => { fireEvent.click(actionButton()) })
@@ -520,7 +532,8 @@ it.each(['pick', 'reroll'] as const)('keeps the saved Career draft when a %s wri
   expect(updated.rerolls).toBe(action === 'reroll' ? 2 : 3)
   expect(screen.getByRole('heading', { name: `Pick ${updated.picked.length + 1} of 22` })).toBeTruthy()
   expect(options()).toEqual(updated.options.map((option) => option.name))
-  expect(alert).toHaveBeenCalledOnce()
+  expect(alert).not.toHaveBeenCalled()
+  expect(screen.queryByRole('alert')).toBeNull()
 })
 
 it('finishes the league in real Season without publishing an ordinary campaign result', async () => {
@@ -582,6 +595,86 @@ async function startCareerGame(stage: 'draft' | 'season') {
   return marker
 }
 
+it.each(['draft', 'season'] as const)('cancels manual Career %s resume after switching to Play', async (stage) => {
+  const first = await mount('/carreira', null, 'rail')
+  const marker = await startCareerGame(stage)
+  first.unmount()
+  const { loadCatalogPool } = await import('../src/catalogPools')
+  const { careerLeaguePoolFor } = await import('../src/career/calendar')
+  const { ENGINE_VERSION } = await import('../src/engine/engineVersion')
+  const { LEGACY_CATALOG_REVISION } = await import('../supabase/functions/_shared/catalogRevision')
+  const pool = await loadCatalogPool(careerLeaguePoolFor('brazil'), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+  const pending = Promise.withResolvers<typeof pool>()
+  if (stage === 'draft') catalog.override = vi.fn(() => pending.promise)
+  await mount('/carreira', null, 'rail')
+  const resumeName = stage === 'draft' ? 'Resume draft' : 'Resume Career'
+  const resume = await screen.findByRole('button', { name: resumeName })
+  const play = screen.getByRole('link', { name: 'Play' })
+  if (stage === 'draft') {
+    fireEvent.click(resume)
+    await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
+    fireEvent.click(play)
+    await screen.findByText('Home')
+    await act(async () => { pending.resolve(pool) })
+  } else {
+    await act(async () => {
+      fireEvent.click(resume)
+      fireEvent.click(play)
+      await vi.dynamicImportSettled()
+    })
+  }
+  expect(screen.getByText('Home')).toBeTruthy()
+  expect(location.pathname).toBe('/')
+  expect(play.getAttribute('aria-current')).toBe('page')
+  expect(screen.queryByText(marker)).toBeNull()
+
+  catalog.override = undefined
+  fireEvent.click(screen.getByRole('link', { name: 'Career' }))
+  fireEvent.click(await screen.findByRole('button', { name: resumeName }))
+  expect(await screen.findByText(marker)).toBeTruthy()
+  expect(location.pathname).toBe('/carreira/jogo')
+  expect(screen.getByRole('link', { name: 'Career' }).getAttribute('aria-current')).toBe('page')
+})
+
+it('shows an in-app error when the club cannot be saved and can retry', async () => {
+  const { loadCareer } = await import('../src/career/persistence')
+  const nativeAlert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  await mount('/carreira')
+  const create = await screen.findByRole('button', { name: 'Create Career' })
+  const store = Object.hasOwn(localStorage, 'setItem') ? localStorage : Storage.prototype
+  const setItem = store.setItem
+  const write = vi.spyOn(store, 'setItem').mockImplementation(function (this: Storage, key, value) {
+    if (key === '38-0:career') throw new DOMException('Storage full', 'QuotaExceededError')
+    setItem.call(this, key, value)
+  })
+  fireEvent.click(create)
+  expect((await screen.findByRole('alert')).textContent).toContain('Could not save the career on this device.')
+  expect(nativeAlert).not.toHaveBeenCalled()
+  expect(loadCareer(null)).toBeNull()
+  write.mockRestore()
+  fireEvent.click(create)
+  expect(await screen.findByText('Career hub: 1')).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
+it('shows an in-app error when a saved draft catalog cannot load and can retry', async () => {
+  const first = await mount('/carreira', null, 'rail')
+  await startCareerGame('draft')
+  first.unmount()
+  const nativeAlert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  catalog.override = vi.fn(async () => { throw new Error('Catalog unavailable') })
+  await mount('/carreira', null, 'rail')
+  const resume = await screen.findByRole('button', { name: 'Resume draft' })
+  fireEvent.click(resume)
+  expect((await screen.findByRole('alert')).textContent).toContain('Could not load draft squads.')
+  expect(location.pathname).toBe('/carreira')
+  expect(nativeAlert).not.toHaveBeenCalled()
+  catalog.override = undefined
+  fireEvent.click(resume)
+  expect(await screen.findByText('Picked: 1')).toBeTruthy()
+  expect(screen.queryByRole('alert')).toBeNull()
+})
+
 it.each(['draft', 'season'] as const)('restores each draft or season in its own tab (%s)', async (stage) => {
   await mount('/carreira', null, 'rail')
   const marker = await startCareerGame(stage)
@@ -596,6 +689,43 @@ it.each(['draft', 'season'] as const)('restores each draft or season in its own 
   expect(await screen.findByText('Ordinary draft')).toBeTruthy()
   expect(location.pathname).toBe('/play')
 })
+
+it.each([['rail', 'draft'], ['site', 'season']] as const)(
+  'preserves the Play picks when using the %s logo to leave a Career %s',
+  async (layout, stage) => {
+    const { loadDraftSnapshot } = await import('../src/persistence')
+    const play = await mount('/', null, 'rail')
+    fireEvent.click(await screen.findByRole('button', { name: 'Start ordinary draft' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Pick ordinary player' }))
+    await screen.findByText('Play picks: 1')
+    const picks = loadDraftSnapshot(null)?.draft?.picks
+    expect(picks?.filter(Boolean)).toHaveLength(1)
+
+    if (layout === 'rail') {
+      fireEvent.click(screen.getByRole('link', { name: 'Career' }))
+    } else {
+      play.unmount()
+      await mount('/carreira', null, 'site')
+    }
+    await startCareerGame(stage)
+    if (layout === 'rail') {
+      fireEvent.click(screen.getByRole('link', { name: '38-0, home' }))
+      const confirm = await screen.findByRole('dialog', { name: 'Abandon the campaign and go back to the start?' })
+      fireEvent.click(within(confirm).getByRole('button', { name: 'Abandon the campaign' }))
+    } else {
+      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
+      fireEvent.click(screen.getByRole('button', { name: 'Back to home' }))
+      expect(confirm).toHaveBeenCalledOnce()
+    }
+    await screen.findByText('Home')
+    expect(loadDraftSnapshot(null)?.draft?.picks).toEqual(picks)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Resume ordinary draft' }))
+    expect(await screen.findByText('Play picks: 1')).toBeTruthy()
+    expect(location.pathname).toBe('/play')
+    expect(loadDraftSnapshot(null)?.draft?.picks).toEqual(picks)
+  },
+)
 
 it('returns to the Play root with the ordinary season still resumable', async () => {
   const { startSeason, POOLS } = await import('./harness')

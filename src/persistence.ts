@@ -45,7 +45,13 @@ export interface SaveData {
 }
 
 const SAVE_KEY = '38-0:save'
+export const CAREER_KEY = '38-0:career'
 const CAREER_SEASON_KEY = '38-0:career-season:v1'
+
+// App can decide whether to wait for Career adoption without loading the runtime.
+export function hasAnonymousCareerSave(): boolean {
+  try { return localStorage.getItem(CAREER_KEY) !== null } catch { return false }
+}
 
 // A game saved before engine v8 carries no engine version: it is a v7 game (storedEngineVersion),
 // and so are its draft states. Stamping on load keeps the rest of the app on one rule: every config

@@ -1,5 +1,5 @@
 import { CLUBS } from '../data/clubs'
-import { clearCareerSeason, loadCareerSeason, type SaveData } from '../persistence'
+import { CAREER_KEY, clearCareerSeason, loadCareerSeason, type SaveData } from '../persistence'
 import { scopedStorageKey, type StorageScope } from '../storageScope'
 import type { CareerDraftState } from './careerDraft'
 import { isCareerCompetitionResults, isCareerRegion } from './calendar'
@@ -9,7 +9,6 @@ import type {
   TrainingGrowthEntry, TrainingPlan, YouthProspect,
 } from './types'
 
-const CAREER_KEY = '38-0:career'
 const CAREER_DRAFT_KEY = '38-0:career-draft'
 const CLUB_IDS = new Set(CLUBS.map((club) => club.id))
 const OUTCOMES = new Set(['champion', 'eliminated', 'failed'])

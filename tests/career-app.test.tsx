@@ -1,8 +1,20 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { AuthValue } from '../src/authContext'
+
+const catalog = vi.hoisted(() => ({
+  override: undefined as typeof import('../src/catalogPools').loadCatalogPool | undefined,
+}))
+vi.mock('../src/catalogPools', async (original) => {
+  const module = await original<typeof import('../src/catalogPools')>()
+  return {
+    ...module,
+    loadCatalogPool: (...args: Parameters<typeof module.loadCatalogPool>) =>
+      (catalog.override ?? module.loadCatalogPool)(...args),
+  }
+})
 
 const flags = vi.hoisted(() => ({ enabled: true, runtimeLoads: 0 }))
 vi.mock('../src/career/flag', () => ({ get CAREER_MODE_ENABLED() { return flags.enabled } }))
@@ -18,7 +30,12 @@ vi.mock('../src/screens/CareerHub', () => ({
     <span>Career hub: {props.career?.seasonNumber ?? 'new'}</span>
     {!props.career && <button onClick={() => props.onCreate({ managerName: 'Test Manager', clubName: 'Test FC', division: 'A', region: 'brazil' })}>Create Career</button>}
     {props.career?.status === 'ready' && <button onClick={props.onStartSeason}>Start Career</button>}
+    {props.career?.status === 'drafting' && <button onClick={props.onContinueDraft}>Resume draft</button>}
     {props.career?.status === 'in-season' && <button onClick={props.onContinueSeason}>Resume Career</button>}
+    {props.career?.status === 'ready' && <>
+      <button onClick={props.onRefreshMarket}>Refresh market</button>
+      <button onClick={() => props.onRunScout('ATT')}>Send scout</button>
+    </>}
   </div>,
 }))
 vi.mock('../src/screens/CareerDraft', () => ({
@@ -58,6 +75,7 @@ vi.mock('../src/screens/Season', async () => {
 
 beforeEach(async () => {
   flags.enabled = true
+  catalog.override = undefined
   flags.runtimeLoads = 0
   localStorage.clear()
   history.replaceState(null, '', '/')
@@ -79,11 +97,12 @@ async function mount(path = '/', userId: string | null = null) {
     ready: true, paidResolved: true, session: null, userId, email: null,
     isRegistered: false, paid: false, cloudEnabled: false, wakeAuth: () => {},
   } as AuthValue
+  const { setActiveStorageUser } = await import('../src/storageScope')
+  setActiveStorageUser(userId)
   const view = render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
   return {
     ...view,
     async signIn(nextUser: string) {
-      const { setActiveStorageUser } = await import('../src/storageScope')
       setActiveStorageUser(nextUser)
       view.rerender(<AuthCtx.Provider value={{ ...auth, userId: nextUser }}><App /></AuthCtx.Provider>)
     },
@@ -170,4 +189,80 @@ it('reports a missing checkpoint without resetting the season or its rewards', a
   expect(loadCareer(null)).toEqual(career)
   expect(screen.queryByText('Playing league')).toBeNull()
   alert.mockRestore()
+})
+
+it.each(['Refresh market', 'Send scout', 'Start Career', 'Resume draft'])(
+  'discards pending catalog work for %s after an account switch',
+  async (action) => {
+    const { createCareer, beginCareerSeasonDraft } = await import('../src/career/create')
+    const { loadCareer, loadCareerDraft, saveCareer, saveCareerDraft } = await import('../src/career/persistence')
+    const { startCareerPlayerDraft } = await import('../src/career/careerDraft')
+    const { careerLeaguePoolFor } = await import('../src/career/calendar')
+    const { careerPlayersFromRoster } = await import('../src/career/economy')
+    const { loadCatalogPool } = await import('../src/catalogPools')
+    const { ENGINE_VERSION } = await import('../src/engine/engineVersion')
+    const { LEGACY_CATALOG_REVISION } = await import('../supabase/functions/_shared/catalogRevision')
+    const pool = await loadCatalogPool(careerLeaguePoolFor('brazil'), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+    const pending = Promise.withResolvers<typeof pool>()
+    catalog.override = vi.fn(() => pending.promise)
+
+    let first = createCareer({ managerName: 'First Manager', clubName: 'First FC', division: 'A', region: 'brazil', seed: 5 })
+    const second = { ...createCareer({ managerName: 'Second Manager', clubName: 'Second FC', seed: 7 }), seasonNumber: 3 }
+    if (action === 'Refresh market') {
+      first = {
+        ...first,
+        squad: careerPlayersFromRoster(first.seed, Array.from({ length: 16 }, (_, index) => ({
+          name: `Player ${index}`, pos: ['MEI'], overall: 75, club: 'First FC', year: 2000,
+          squadId: 'first-fc-2000', yellowCards: 0, suspendedGames: 0, injuredGames: 0, fatigue: 0,
+        }))),
+      }
+    }
+    const firstDraft = action === 'Resume draft' ? startCareerPlayerDraft(pool, 5, 3) : null
+    if (firstDraft) {
+      first = beginCareerSeasonDraft(first, 5)
+      expect(saveCareerDraft(firstDraft, 'account-a')).toBe(true)
+    }
+    expect(saveCareer(first, 'account-a')).toBe(true)
+    expect(saveCareer(second, 'account-b')).toBe(true)
+
+    const view = await mount('/carreira', 'account-a')
+    expect(await screen.findByText('Career hub: 1')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: action }))
+    await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
+
+    await view.signIn('account-b')
+    expect(await screen.findByText('Career hub: 3')).toBeTruthy()
+    await act(async () => { pending.resolve(pool) })
+
+    expect(screen.getByText('Career hub: 3')).toBeTruthy()
+    expect(location.pathname).toBe('/carreira')
+    expect(loadCareer('account-a')).toEqual(first)
+    expect(loadCareer('account-b')).toEqual(second)
+    expect(loadCareerDraft('account-a')).toEqual(firstDraft)
+    expect(loadCareerDraft('account-b')).toBeNull()
+  },
+)
+
+it('settles authenticated Home after a Career runtime failure and offers recovery', async () => {
+  const { createCareer } = await import('../src/career/create')
+  const { loadCareer, saveCareer } = await import('../src/career/persistence')
+  const anonymous = createCareer({ managerName: 'Visitor Manager', clubName: 'Visitor FC', seed: 9 })
+  expect(saveCareer(anonymous, null)).toBe(true)
+  const rejectRuntime = vi.fn(async () => { throw new Error('test: Career chunk unavailable') })
+  vi.doMock('../src/career/runtime', rejectRuntime)
+  try {
+    const view = await mount()
+    const careerButton = () => screen.findByRole('button', { name: 'Manager career' })
+    const guestEntry = await careerButton()
+    await view.signIn('account-a')
+    await waitFor(() => expect(guestEntry.isConnected).toBe(false))
+    fireEvent.click(await careerButton())
+    expect(await screen.findByText('Could not open Career')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Reload page' })).toBeTruthy()
+    expect(rejectRuntime).toHaveBeenCalledOnce()
+    expect(loadCareer(null)).toEqual(anonymous)
+    expect(loadCareer('account-a')).toBeNull()
+  } finally {
+    vi.doUnmock('../src/career/runtime')
+  }
 })

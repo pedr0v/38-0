@@ -31,6 +31,7 @@ import {
   promoteDraftToGame,
   saveGame,
   rankedDailyRunInProgress,
+  hasAnonymousCareerSave,
   type SaveData,
 } from './persistence'
 import type { CareerDraftState } from './career/careerDraft'
@@ -1123,14 +1124,33 @@ export default function App() {
   const shortChallengeRequestRef = useRef(0)
   const [storageOwner, setStorageOwner] = useState<string | null | undefined>(auth.ready ? auth.userId : undefined)
 
-  const adoptingAnonymousCareer = auth.ready && storageOwner === null && auth.userId !== null
+  // Invalidate even when A signs out and signs back in before a request finishes.
+  const careerOwnerLifetime = useRef<AbortController | null>(null)
+  useLayoutEffect(() => {
+    if (!CAREER_MODE_ENABLED || !auth.ready || storageOwner !== auth.userId) return
+    const lifetime = new AbortController()
+    careerOwnerLifetime.current = lifetime
+    return () => lifetime.abort()
+  }, [auth.ready, auth.userId, storageOwner])
+
+  const careerOwnerGuard = () => {
+    const lifetime = careerOwnerLifetime.current
+    return () => !!lifetime && !lifetime.signal.aborted && activeStorageUser() === storageOwner
+  }
+
+  const adoptingAnonymousCareer = import.meta.env.DEV && CAREER_MODE_ENABLED && auth.ready &&
+    storageOwner === null && auth.userId !== null && hasAnonymousCareerSave()
   useEffect(() => {
     if (!import.meta.env.DEV || !CAREER_MODE_ENABLED || careerApi || careerRuntimeFailed) return
     if (!adoptingAnonymousCareer && screen !== 'careerHub' && !config?.careerId) return
     let active = true
     void import('./career/runtime').then(
       (api) => { if (active) setCareerApi(api) },
-      () => { if (active) setCareerRuntimeFailed(true) },
+      (error: unknown) => {
+        if (!active) return
+        console.warn('[career] Runtime could not be loaded', error)
+        setCareerRuntimeFailed(true)
+      },
     )
     return () => { active = false }
   }, [adoptingAnonymousCareer, screen, config?.careerId, careerApi, careerRuntimeFailed])
@@ -1141,9 +1161,9 @@ export default function App() {
     setCareerDraft(careerApi.loadCareerDraft(storageOwner))
   }, [careerApi, storageOwner, auth.userId])
 
-  const restoreSavedGame = useCallback(async (save: SaveData, owner: string | null): Promise<boolean> => {
+  const restoreSavedGame = useCallback(async (save: SaveData, owner: string | null, ownerStillCurrent?: () => boolean): Promise<boolean> => {
     const { newMatchRng, restoreMatchRng } = await import('./gameFlow')
-    if (activeStorageUser() !== owner) return false
+    if (activeStorageUser() !== owner || (ownerStillCurrent && !ownerStillCurrent())) return false
     setRng(() => save.rngState === undefined ? newMatchRng() : restoreMatchRng(save.rngState))
     setConfig(save.config)
     setRoster(save.roster ?? [])
@@ -1349,11 +1369,12 @@ export default function App() {
     }
     // Keep the previous owner until the lazy runtime can examine the anonymous save.
     // A failed import must still allow sign-in and leaves the anonymous save untouched.
-    if (import.meta.env.DEV && CAREER_MODE_ENABLED && adoptingAnonymousCareer && !careerApi && !careerRuntimeFailed) return
+    if (adoptingAnonymousCareer && !careerApi && !careerRuntimeFailed) return
     const anonymousClaim = nextOwner ? pendingAnonymousGameClaimResult(nextOwner) : null
     const adoptingCareer = CAREER_MODE_ENABLED && careerApi && previousOwner === null && nextOwner
       ? careerApi.adoptAnonymousCareer(nextOwner) : false
     setStorageOwner(nextOwner)
+    setCareerDraftPool(null)
     setCareer(careerApi?.loadCareer(nextOwner) ?? null)
     setCareerDraft(careerApi?.loadCareerDraft(nextOwner) ?? null)
     if (config?.careerId && previousOwner === null && nextOwner) {
@@ -1705,7 +1726,10 @@ export default function App() {
   const handleStartCareerSeason = async (overrideCareer?: CareerState) => {
     const active = overrideCareer ?? career
     if (!active || active.status !== 'ready') return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const { newGameSeed } = await import('./gameFlow')
+    if (!ownerStillCurrent()) return
     const seed = newGameSeed()
 
     // Season 1 onboarding: open the 22-player Free-Choice Career Draft!
@@ -1714,6 +1738,7 @@ export default function App() {
         const gameCfg = careerApi!.careerGameConfig(active, seed)
         const { loadCatalogPool } = await import('./catalogPools')
         const pool = await loadCatalogPool(gameCfg.league, false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+        if (!ownerStillCurrent()) return
         const nextCareerDraft = careerApi!.startCareerPlayerDraft(pool, seed, auth.paid ? 4 : 3)
         const draftingCareer = careerApi!.beginCareerSeasonDraft(active, seed)
         if (!careerApi!.saveCareerDraft(nextCareerDraft, storageOwner) || !careerApi!.saveCareer(draftingCareer, storageOwner)) {
@@ -1729,6 +1754,7 @@ export default function App() {
         setSeason(null)
         navigateToScreen('draft', { careerRun: true })
       } catch {
+        if (!ownerStillCurrent()) return
         window.alert(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
       }
       return
@@ -1740,36 +1766,44 @@ export default function App() {
   const handleContinueCareerSeason = async () => {
     if (!careerApi || !career || career.status !== 'in-season') return
     const owner = auth.userId
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const save = careerApi!.resumableCareerSeason(career, owner)
     if (save && save.config.careerId === career.id && save.config.seed === career.activeSeed) {
-      if (await restoreSavedGame(save, owner)) {
+      if (await restoreSavedGame(save, owner, ownerStillCurrent) && ownerStillCurrent()) {
         navigateToScreen('season', { careerRun: true })
         return
       }
     }
+    if (!ownerStillCurrent()) return
     window.alert(L('O progresso desta temporada não está disponível. A carreira foi preservada; nenhum resultado será reiniciado.', 'This season checkpoint is unavailable. Your career is preserved; no results will be restarted.', 'El progreso de esta temporada no está disponible. Se conserva la carrera sin reiniciar resultados.'))
   }
 
   const ensureCareerDraftPool = async (): Promise<readonly Squad[]> => {
     if (careerDraftPool && careerDraftPool.length > 0) return careerDraftPool
+    const ownerStillCurrent = careerOwnerGuard()
     const { loadCatalogPool } = await import('./catalogPools')
     const league = careerApi!.careerLeaguePoolFor(career?.region)
     const pool = await loadCatalogPool(league, false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
-    setCareerDraftPool(pool)
+    if (ownerStillCurrent()) setCareerDraftPool(pool)
     return pool
   }
 
   const handleContinueCareerDraft = async () => {
     if (!careerApi || !career || career.status !== 'drafting') return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const saved = careerDraft ?? careerApi!.loadCareerDraft(storageOwner)
     if (saved) {
       try {
         await ensureCareerDraftPool()
+        if (!ownerStillCurrent()) return
         setCareerDraft(saved)
         setConfig(careerApi!.careerGameConfig(career, career.activeSeed ?? saved.seed))
         navigateToScreen('draft', { careerRun: true })
         return
       } catch {
+        if (!ownerStillCurrent()) return
         window.alert(L('Não foi possível carregar os elencos do draft.', 'Could not load draft squads.', 'No se pudieron cargar las plantillas del draft.'))
         return
       }
@@ -1780,7 +1814,10 @@ export default function App() {
 
   const handlePickCareerDraftPlayer = async (playerId: string) => {
     if (!careerDraft) return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const pool = await ensureCareerDraftPool()
+    if (!ownerStillCurrent()) return
     const next = careerApi!.pickCareerDraftPlayer(careerDraft, pool, playerId)
     if (next === careerDraft) return
     careerApi!.saveCareerDraft(next, storageOwner)
@@ -1789,7 +1826,10 @@ export default function App() {
 
   const handleRerollCareerDraft = async () => {
     if (!careerDraft) return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const pool = await ensureCareerDraftPool()
+    if (!ownerStillCurrent()) return
     const next = careerApi!.rerollCareerDraftOptions(careerDraft, pool)
     if (next === careerDraft) return
     careerApi!.saveCareerDraft(next, storageOwner)
@@ -1798,6 +1838,8 @@ export default function App() {
 
   const handleFinishCareerDraft = async () => {
     if (!career || !careerDraft || !careerApi!.isCareerDraftDone(careerDraft)) return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const release = acquireSingleFlight(startingRef)
     if (!release) return
     const owner = auth.userId
@@ -1810,7 +1852,7 @@ export default function App() {
         import('./engine/formations'),
         ensureCareerDraftPool(),
       ])
-      if (activeStorageUser() !== owner) return
+      if (!ownerStillCurrent()) return
       const request = careerApi!.careerGameConfig(career, seed)
       const engineVersion = engineVersionForNewGame(request)
       const gameCfg: GameConfig = {
@@ -1842,7 +1884,7 @@ export default function App() {
       const xi = lineupToXI(matchRoster, lineup, formation)
       const team = buildUserTeam(gameCfg, xi)
       const built = await buildSeasonFlow(gameCfg, team, xi, null, null)
-      if (activeStorageUser() !== owner) return
+      if (!ownerStillCurrent()) return
 
       const liveRng = built.liveRng ?? newMatchRng()
       if (!saveGame({
@@ -1929,6 +1971,8 @@ export default function App() {
 
   const handleRunScoutMission = async (sector: ScoutSector) => {
     if (!career) return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     if (career.status === 'in-season') {
       const queued = careerApi!.startDelayedScoutMission(career, sector)
       if (!queued) {
@@ -1942,6 +1986,7 @@ export default function App() {
     try {
       const { loadCatalogPool } = await import('./catalogPools')
       const pool = await loadCatalogPool(careerApi!.careerLeaguePoolFor(career.region), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+      if (!ownerStillCurrent()) return
       const next = careerApi!.runCareerScoutMission(career, pool, sector)
       if (!next) {
         window.alert(L('Caixa insuficiente para enviar o olheiro.', 'Not enough cash to send a scout.', 'Caja insuficiente para enviar al ojeador.'))
@@ -1953,6 +1998,7 @@ export default function App() {
       }
       setCareer(next)
     } catch {
+      if (!ownerStillCurrent()) return
       window.alert(L('Os olheiros não estão disponíveis agora.', 'Scouting is unavailable right now.', 'Los ojeadores no están disponibles ahora.'))
     }
   }
@@ -1981,9 +2027,12 @@ export default function App() {
 
   const handleRefreshCareerMarket = async () => {
     if (!career || (career.status !== 'ready' && career.status !== 'in-season') || career.squad.length < (careerApi?.MIN_CAREER_SQUAD_SIZE ?? 16)) return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     try {
       const { loadCatalogPool } = await import('./catalogPools')
       const pool = await loadCatalogPool(careerApi!.careerLeaguePoolFor(career.region), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+      if (!ownerStillCurrent()) return
       const next = { ...career, marketOffers: careerApi!.generateCareerMarketOffers(career, pool) }
       if (!careerApi!.saveCareer(next, storageOwner)) {
         window.alert(L('Não foi possível salvar as ofertas do mercado.', 'Could not save the market offers.', 'No se pudieron guardar las ofertas del mercado.'))
@@ -1991,6 +2040,7 @@ export default function App() {
       }
       setCareer(next)
     } catch {
+      if (!ownerStillCurrent()) return
       window.alert(L('O mercado não está disponível agora. Tente novamente.', 'The transfer market is unavailable right now. Try again.', 'El mercado de fichajes no está disponible ahora. Inténtalo de nuevo.'))
     }
   }
@@ -2067,12 +2117,13 @@ export default function App() {
   const handleDeleteCareer = () => {
     if (!career || !careerApi) return
     const owner = storageOwner
+    const ownerStillCurrent = careerOwnerGuard()
     confirmThen({
       title: L(`Apagar a carreira no ${career.clubName}?`, `Delete the career at ${career.clubName}?`, `¿Borrar la carrera en ${career.clubName}?`),
       text: L('O histórico local será perdido.', 'Local career history will be lost.', 'Se perderá el historial local.'),
       danger: true, surface: 'career',
     }, () => {
-      if (activeStorageUser() !== owner) return
+      if (!ownerStillCurrent()) return
       careerApi.deleteCareer(owner)
       setCareerDraft(null)
       setCareer(null)
@@ -2103,6 +2154,8 @@ export default function App() {
     const startIdx = Math.max(0, career.matchesPlayedInSeason - careerMatchOffset)
     if (season.history.length <= startIdx) return
 
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     let cancelled = false
     void (async () => {
       const targetLen = season.history.length
@@ -2117,7 +2170,7 @@ export default function App() {
           pool = undefined
         }
       }
-      if (cancelled) return
+      if (cancelled || !ownerStillCurrent()) return
 
       const playedIndices = new Set((savedLineup ?? []).filter((idx): idx is number => idx !== null))
       let updated = career
@@ -2153,6 +2206,8 @@ export default function App() {
         career.activeSeed !== config.seed || career.matchesPlayedInSeason < careerMatchOffset + season.history.length) return
     const result = careerApi!.careerCompetitionResult(activeCareerCompetition, season)
     if (!result) return
+    const ownerStillCurrent = careerOwnerGuard()
+    if (!ownerStillCurrent()) return
     const release = acquireSingleFlight(startingRef)
     if (!release) return
     const owner = auth.userId
@@ -2160,7 +2215,7 @@ export default function App() {
     try {
       const [{ buildSeasonFlow, buildUserTeam, engineVersionForNewGame, newMatchRng }, { FORMATIONS }, { autoPickLineup, lineupToXI }] =
         await Promise.all([import('./gameFlow'), import('./engine/formations'), import('./engine/roster')])
-      if (activeStorageUser() !== owner) return
+      if (!ownerStillCurrent()) return
       const request = careerApi!.careerGameConfig(career, config.seed, nextCareerCompetition, [...(config.careerResults ?? []), result])
       const engineVersion = engineVersionForNewGame(request)
       const gameCfg: GameConfig = {
@@ -2179,7 +2234,7 @@ export default function App() {
       const xi = lineupToXI(roster, lineup, formation)
       const team = buildUserTeam(gameCfg, xi)
       const built = await buildSeasonFlow(gameCfg, team, xi)
-      if (activeStorageUser() !== owner) return
+      if (!ownerStillCurrent()) return
       const nextSave: SaveData = {
         config: gameCfg,
         season: built.season,
@@ -2192,9 +2247,9 @@ export default function App() {
         savedAt: formatSaveTimestamp(),
       }
       if (!saveGame(nextSave, owner)) throw new Error('career-competition-save-failed')
-      await restoreSavedGame(nextSave, owner)
+      await restoreSavedGame(nextSave, owner, ownerStillCurrent)
     } catch {
-      if (activeStorageUser() === owner) {
+      if (ownerStillCurrent()) {
         window.alert(L('Não foi possível abrir a próxima competição. Tente novamente.', 'Could not open the next competition. Try again.', 'No se pudo abrir la próxima competición. Inténtalo de nuevo.'))
       }
     } finally {
@@ -2258,7 +2313,7 @@ export default function App() {
     if (!releaseStart) return
     const owner = auth.userId
     const paidAtStart = auth.paid
-    const ownerStillCurrent = () => activeStorageUser() === owner
+    const ownerStillCurrent = requested.careerId ? careerOwnerGuard() : () => activeStorageUser() === owner
     const now = Date.now()
     // A practice run is rebuilt from its five choices: it is never also a Daily, a friend challenge
     // or a manager game, whatever the object that asked for it carried.
@@ -2371,6 +2426,7 @@ export default function App() {
       // Every campaign carries a seed, so any of them can be shared as a "beat this" challenge later.
       // The seed fixes the draft deal and draw; Daily traces derive match RNG from seed + decisions.
       const { buildSeasonFlow, buildUserTeam, engineVersionForNewGame, newGameSeed, newMatchRng, startDraftFlow, startFreeDraftFlow } = await import('./gameFlow')
+      if (cfg.careerId && !ownerStillCurrent()) return
       const seed = cfg.seed ?? newGameSeed()
       const engineVersion = engineVersionForNewGame(cfg)
       const gameCfg: GameConfig = {
@@ -2403,6 +2459,7 @@ export default function App() {
       if (savedCareerSquad) {
         const { autoPickLineup, lineupToXI } = await import('./engine/roster')
         const { FORMATIONS } = await import('./engine/formations')
+        if (!ownerStillCurrent()) return
         const formation = FORMATIONS.find((item) => item.id === gameCfg.formationId)!
         const { squad: trainedSquad, report: trainingReport } = careerApi!.applyCareerTrainingDetailed(
           savedCareerSquad.squad,
@@ -2526,7 +2583,7 @@ export default function App() {
       setRosterDraft(started.rosterDraft)
       navigateToScreen('draft', { replace: navigation === 'replace' })
     } catch (error) {
-      if (error instanceof Error && error.message === 'gameplay-owner-changed') return
+      if ((cfg.careerId && !ownerStillCurrent()) || (error instanceof Error && error.message === 'gameplay-owner-changed')) return
       if (error instanceof Error &&
           (error.message === 'daily-draft-persistence-failed' || error.message === 'daily-attempt-persistence-failed')) {
         // Starting a Daily could not persist its resumable draft / attempt charge (storage full or
@@ -3289,6 +3346,19 @@ export default function App() {
         {!(screen === 'home' && !storageOwnerSettled) && <RealScreenReady />}
         {screen === 'home' && !storageOwnerSettled && <HomeFirstPaintShell />}
         {storageOwnerSettled && screen === 'home' && <Home key={auth.userId ?? 'anonymous'} onStart={handleStart} onContinue={handleContinue} onTrophies={() => navigateToScreen('trophies')} onMultiplayer={(code) => openMultiplayer(code ?? null)} onQuickPlay={openQuickPlay} onFriends={() => navigateToScreen('friends')} friendsUnread={friendsUnread} onRanking={() => openRanking()} onDailyRanking={() => openRanking('daily')} onSquadBank={() => navigateToScreen('squadBank')} onUpsell={openBenefitsScreen} onSignIn={openAccount} onDailyArchive={() => navigateToScreen('dailyArchive')} onCareer={CAREER_MODE_ENABLED ? () => navigateToScreen('careerHub') : undefined} focusSection={homeFocus} onFocusSectionHandled={clearHomeFocus} dailyRequest={onboarding.dailyRequest} onDailyRequestHandled={onboarding.onDailyRequestHandled} />}
+        {storageOwnerSettled && screen === 'careerHub' && CAREER_MODE_ENABLED && !careerApi && (
+          careerRuntimeFailed ? (
+            <AppErrorCard
+              title={L('Não foi possível abrir a Carreira', 'Could not open Career', 'No se pudo abrir la Carrera')}
+              onRetry={() => location.reload()}
+              retryLabel={L('Recarregar página', 'Reload page', 'Recargar página')}
+            >
+              {L('Seu progresso continua salvo.', 'Your progress is still saved.', 'Tu progreso sigue guardado.')}
+            </AppErrorCard>
+          ) : (
+            <div className="loading" role="status">{L('Carregando Carreira…', 'Loading Career…', 'Cargando Carrera…')}</div>
+          )
+        )}
         {storageOwnerSettled && screen === 'careerHub' && CAREER_MODE_ENABLED && CareerHub && careerApi && (
           <CareerHub
             career={career}

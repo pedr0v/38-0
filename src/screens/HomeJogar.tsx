@@ -477,6 +477,26 @@ function CompetitionCards({ competitions, onPickCompetition }: Pick<HomeJogarPro
   )
 }
 
+export function HomeCareerEntry({ onClick, shell = false }: { onClick: () => void; shell?: boolean }) {
+  const title = L('Carreira de técnico', 'Manager career', 'Carrera de entrenador')
+  if (shell) {
+    return (
+      <AppGroup className="jogar-career-entry">
+        <AppRow
+          title={title}
+          sub={L('Crie uma carreira e acompanhe uma temporada por vez', 'Create a career and play one season at a time', 'Crea una carrera y juega una temporada a la vez')}
+          onClick={onClick}
+        />
+      </AppGroup>
+    )
+  }
+  return (
+    <button type="button" className="btn ghost" onClick={onClick}>
+      {title} <span aria-hidden="true">→</span>
+    </button>
+  )
+}
+
 function NewCampaign({
   competitions, onPickCompetition, campaign, onCampaignOptions, onCampaignPreload, onCampaignStart, onFreeDraft, onCareer, minor, desk = false,
 }: Pick<HomeJogarProps, 'competitions' | 'onPickCompetition' | 'campaign' | 'onCampaignOptions' | 'onCampaignPreload' | 'onCampaignStart' | 'onFreeDraft' | 'onCareer'> & { minor: boolean; desk?: boolean }) {
@@ -523,15 +543,6 @@ function NewCampaign({
       />
     </AppGroup>
   )
-  const careerEntry = onCareer && (
-    <AppGroup className="jogar-career-entry">
-      <AppRow
-        title={L('Carreira de técnico', 'Manager career', 'Carrera de entrenador')}
-        sub={L('Crie uma carreira e acompanhe uma temporada por vez', 'Create a career and play one season at a time', 'Crea una carrera y juega una temporada a la vez')}
-        onClick={onCareer}
-      />
-    </AppGroup>
-  )
   return (
     <div id="campeonatos" tabIndex={-1} className={`jogar-anchor${minor ? ' is-minor' : ''}`}>
       <AppSection
@@ -549,7 +560,7 @@ function NewCampaign({
               {start}
             </div>
             {freeDraft}
-            {careerEntry}
+            {onCareer && <HomeCareerEntry onClick={onCareer} shell />}
           </>
         ) : (
           <>
@@ -568,7 +579,7 @@ function NewCampaign({
             {options}
             {start}
             {freeDraft}
-            {careerEntry}
+            {onCareer && <HomeCareerEntry onClick={onCareer} shell />}
           </>
         )}
       </AppSection>

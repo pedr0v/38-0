@@ -94,7 +94,7 @@ import { SQUAD_COLLECTION } from '../data/poolStats'
 import { soloCompetitions, type SoloCompetition } from '../soloCompetitions'
 import type { WeekendPoolKind } from '../weekendRotation'
 import { freeDraftName } from '../practiceRun'
-import { HomeJogar } from './HomeJogar'
+import { HomeCareerEntry, HomeJogar } from './HomeJogar'
 import type { CareerCompetition, CareerCompetitionResult } from '../career/types'
 import { jogarStreak } from './jogarData'
 import type { DailyRematchRun, DailyReplayKind } from '../dailyReplayRun'
@@ -1930,6 +1930,7 @@ export function Home({
                 <span className="h1a-free-draft-desc">{L('monte qualquer time, sem sorteio', 'build any team, no draw', 'arma cualquier equipo, sin sorteo')}</span>
                 <span className="h1a-free-draft-go" aria-hidden="true">→</span>
               </button>
+              {onCareer && <HomeCareerEntry onClick={onCareer} />}
             </section>
 
             {showAds && adPlacements.lead && <HomeAd placement={adPlacements.lead} onRemoveAds={openRemoveAds} />}

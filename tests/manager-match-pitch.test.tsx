@@ -11,7 +11,7 @@ import { POOLS, startSeason } from './harness'
 
 const calls = vi.hoisted(() => ({
   loadPitch: vi.fn(), whistle: vi.fn(), roar: vi.fn(), card: vi.fn(), impact: vi.fn(async () => {}),
-  finalMinute: 90,
+  finalMinute: 90, lateManagerGoal: false,
 }))
 
 vi.mock('../src/components/ManagerMatchPitchScene', async () => {
@@ -21,7 +21,11 @@ vi.mock('../src/components/ManagerMatchPitchScene', async () => {
 
 vi.mock('../src/engine/liveMatch', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/engine/liveMatch')>()),
-  simulateSegment: () => ({ goals: [{ minute: 1, team: 'user', scorer: 'Opening Goal' }], incidents: [] }),
+  simulateSegment: (...args: Parameters<typeof import('../src/engine/liveMatch').simulateSegment>) => {
+    if (!calls.lateManagerGoal) return { goals: [{ minute: 1, team: 'user', scorer: 'Opening Goal' }], incidents: [] }
+    const toMinute = args[6]
+    return { goals: toMinute === 90 ? [{ minute: 90, team: 'user', scorer: 'Late Manager Goal' }] : [], incidents: [] }
+  },
 }))
 
 vi.mock('../src/engine/roster', async (importOriginal) => ({
@@ -97,6 +101,7 @@ beforeEach(() => {
   localStorage.clear()
   setLang('en')
   calls.finalMinute = 90
+  calls.lateManagerGoal = false
   vi.clearAllMocks()
 })
 afterEach(() => {
@@ -121,6 +126,22 @@ it.each([90, 120])('gives the fan radio whistle priority at minute %i and still 
   expect(calls.card).not.toHaveBeenCalled()
   expect(calls.impact).toHaveBeenCalledWith('HEAVY')
   expect(screen.getByText(/Late Goal/)).toBeTruthy()
+  expect(calls.loadPitch).not.toHaveBeenCalled()
+})
+
+it('gives the Manager ticker final whistle priority over a 90th-minute goal sound and keeps the haptic with 3D off', async () => {
+  calls.lateManagerGoal = true
+  vi.stubEnv('VITE_MATCH_3D', '0')
+  vi.useFakeTimers()
+  kickOff({ withManager: true, shell: true })
+  await act(async () => { await vi.advanceTimersByTimeAsync(45 * 240) })
+  fireEvent.click(screen.getByRole('button', { name: /Play on/ }))
+  calls.impact.mockClear()
+  await act(async () => { await vi.advanceTimersByTimeAsync(45 * 240) })
+
+  expect(calls.whistle).toHaveBeenCalledOnce()
+  expect(calls.roar).not.toHaveBeenCalled()
+  expect(calls.impact).toHaveBeenCalledWith('HEAVY')
   expect(calls.loadPitch).not.toHaveBeenCalled()
 })
 

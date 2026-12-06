@@ -2705,7 +2705,7 @@ export function Season({
       matchEnd={90}
       holdMsAtMinute={(minute) => incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.holdMs ?? 0}
       onMinute={(minute) => {
-        incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.sound()
+        if (minute < 90) incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.sound()
         goalHaptics(liveMatch.events, minute)
         handleManagerMinute(minute)
       }}

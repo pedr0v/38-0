@@ -421,6 +421,10 @@
   gap: 10px;
 }
 
+.career-board > .career-note {
+  overflow-wrap: anywhere;
+}
+
 .career-board h3,
 .career-tactics h3,
 .career-scouts h3,

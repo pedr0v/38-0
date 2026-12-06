@@ -66,8 +66,8 @@ function presentScene(canvas: HTMLCanvasElement, read: () => ManagerMatchPitchPr
     canvas.removeEventListener('webglcontextlost', loss)
     for (const geometry of geometries) geometry.dispose()
     for (const material of materials.values()) material.dispose()
+    // Strict Mode reuses this canvas when it restarts the effect.
     renderer.dispose()
-    renderer.forceContextLoss()
   }
 
   try {

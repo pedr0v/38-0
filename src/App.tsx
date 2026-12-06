@@ -1812,6 +1812,18 @@ export default function App() {
     window.alert(L('O draft salvo não está disponível. A carreira foi preservada.', 'The saved draft is unavailable. Your career is preserved.', 'El draft guardado no está disponible. Se conserva la carrera.'))
   }
 
+  const persistCareerDraft = (next: CareerDraftState) => {
+    if (!careerApi!.saveCareerDraft(next, storageOwner)) {
+      window.alert(L(
+        'Não foi possível salvar o draft da carreira. Tente a ação novamente.',
+        'Could not save the career draft. Try the action again.',
+        'No se pudo guardar el draft de carrera. Vuelve a intentar la acción.',
+      ))
+      return
+    }
+    setCareerDraft(next)
+  }
+
   const handlePickCareerDraftPlayer = async (playerId: string) => {
     if (!careerDraft) return
     const ownerStillCurrent = careerOwnerGuard()
@@ -1820,8 +1832,7 @@ export default function App() {
     if (!ownerStillCurrent()) return
     const next = careerApi!.pickCareerDraftPlayer(careerDraft, pool, playerId)
     if (next === careerDraft) return
-    careerApi!.saveCareerDraft(next, storageOwner)
-    setCareerDraft(next)
+    persistCareerDraft(next)
   }
 
   const handleRerollCareerDraft = async () => {
@@ -1832,8 +1843,7 @@ export default function App() {
     if (!ownerStillCurrent()) return
     const next = careerApi!.rerollCareerDraftOptions(careerDraft, pool)
     if (next === careerDraft) return
-    careerApi!.saveCareerDraft(next, storageOwner)
-    setCareerDraft(next)
+    persistCareerDraft(next)
   }
 
   const handleFinishCareerDraft = async () => {

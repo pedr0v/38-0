@@ -16,11 +16,16 @@ vi.mock('../src/catalogPools', async (original) => {
   }
 })
 
-const flags = vi.hoisted(() => ({ enabled: true, runtimeLoads: 0, realSeason: false }))
+const flags = vi.hoisted(() => ({ enabled: true, runtimeLoads: 0, realDraft: false, realSeason: false }))
 const createShortLink = vi.hoisted(() => vi.fn(async () => null))
 vi.mock('../src/share', async (original) => ({
   ...await original<typeof import('../src/share')>(),
   createShortLink,
+}))
+const trackEvent = vi.hoisted(() => vi.fn<typeof import('../src/analytics').trackEvent>())
+vi.mock('../src/analytics', async (original) => ({
+  ...await original<typeof import('../src/analytics')>(),
+  trackEvent,
 }))
 vi.mock('../src/career/flag', () => ({ get CAREER_MODE_ENABLED() { return flags.enabled } }))
 vi.mock('../src/career/runtime', async (original) => {
@@ -45,13 +50,16 @@ vi.mock('../src/screens/CareerHub', () => ({
     </>}
   </div>,
 }))
-vi.mock('../src/screens/CareerDraft', () => ({
-  CareerDraft: (props: Parameters<typeof import('../src/screens/CareerDraft')['CareerDraft']>[0]) => <div>
-    <span>Picked: {props.draft.picked.length}</span>
-    {props.draft.options[0] && <button onClick={() => props.onPick(props.draft.options[0].id)}>Pick player</button>}
-    {props.draft.picked.length === 22 && <button onClick={props.onFinish}>Finish draft</button>}
-  </div>,
-}))
+vi.mock('../src/screens/CareerDraft', async (original) => {
+  const { CareerDraft } = await original<typeof import('../src/screens/CareerDraft')>()
+  return {
+    CareerDraft: (props: Parameters<typeof CareerDraft>[0]) => flags.realDraft ? <CareerDraft {...props} /> : <div>
+      <span>Picked: {props.draft.picked.length}</span>
+      {props.draft.options[0] && <button onClick={() => props.onPick(props.draft.options[0].id)}>Pick player</button>}
+      {props.draft.picked.length === 22 && <button onClick={props.onFinish}>Finish draft</button>}
+    </div>,
+  }
+})
 vi.mock('../src/components/career/CareerSeasonDesk', () => ({ CareerSeasonDesk: () => null }))
 vi.mock('../src/screens/Season', async (original) => {
   const { Season: RealSeason } = await original<typeof import('../src/screens/Season')>()
@@ -87,8 +95,10 @@ beforeEach(async () => {
   flags.enabled = true
   catalog.override = undefined
   flags.runtimeLoads = 0
+  flags.realDraft = false
   flags.realSeason = false
   createShortLink.mockClear()
+  trackEvent.mockClear()
   localStorage.clear()
   history.replaceState(null, '', '/')
   Object.defineProperty(window, 'scrollTo', { configurable: true, value: vi.fn() })
@@ -398,6 +408,44 @@ it.each([
   else expect(result?.scouts).toHaveLength(3)
 })
 
+it.each(['pick', 'reroll'] as const)('keeps the saved Career draft when a %s write fails and can retry', async (action) => {
+  flags.realDraft = true
+  const { loadCareerDraft } = await import('../src/career/persistence')
+  const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  await mount('/carreira')
+  fireEvent.click(await screen.findByRole('button', { name: 'Create Career' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Start Career' }))
+  await screen.findByRole('heading', { name: 'Pick 1 of 22' })
+  const saved = loadCareerDraft(null)!
+  const options = () => [...document.querySelectorAll('.career-draft-card h2')].map((card) => card.textContent)
+  const actionButton = () => action === 'pick'
+    ? screen.getAllByRole('button', { name: /Draft to squad/ })[0]
+    : screen.getByRole('button', { name: /Reroll options \(3\)/ })
+
+  const store = Object.hasOwn(localStorage, 'setItem') ? localStorage : Storage.prototype
+  const setItem = store.setItem
+  const write = vi.spyOn(store, 'setItem').mockImplementation(function (this: Storage, key, value) {
+    if (key === '38-0:career-draft') throw new DOMException('Storage full', 'QuotaExceededError')
+    setItem.call(this, key, value)
+  })
+  await act(async () => { fireEvent.click(actionButton()) })
+  expect(write).toHaveBeenCalledWith('38-0:career-draft', expect.any(String))
+  expect(loadCareerDraft(null)).toEqual(saved)
+  expect.soft(screen.queryByRole('heading', { name: 'Pick 1 of 22' })).toBeTruthy()
+  expect.soft(screen.queryByRole('button', { name: /Reroll options \(3\)/ })).toBeTruthy()
+  expect.soft(options()).toEqual(saved.options.map((option) => option.name))
+  expect(alert).toHaveBeenCalledWith('Could not save the career draft. Try the action again.')
+
+  write.mockRestore()
+  await act(async () => { fireEvent.click(actionButton()) })
+  const updated = loadCareerDraft(null)!
+  expect(updated.picked).toEqual(action === 'pick' ? [saved.options[0]] : [])
+  expect(updated.rerolls).toBe(action === 'reroll' ? 2 : 3)
+  expect(screen.getByRole('heading', { name: `Pick ${updated.picked.length + 1} of 22` })).toBeTruthy()
+  expect(options()).toEqual(updated.options.map((option) => option.name))
+  expect(alert).toHaveBeenCalledOnce()
+})
+
 it('finishes the league in real Season without publishing an ordinary campaign result', async () => {
   flags.realSeason = true
   const { loadCareer } = await import('../src/career/persistence')
@@ -430,6 +478,10 @@ it('finishes the league in real Season without publishing an ordinary campaign r
   expect.soft(loadRecords(null)).toEqual([])
   expect.soft(loadCampaignStats(null)).toEqual(initialStats)
   expect.soft(createShortLink).not.toHaveBeenCalled()
+  const events = trackEvent.mock.calls.map(([event]) => event)
+  expect(events).toContain('fast_forward_used')
+  expect.soft(events).not.toContain('season_completed')
+  expect.soft(events).not.toContain('practice_completed')
 
   fireEvent.click(next)
   await waitFor(() => expect(loadCareerSeason(null)?.config.careerCompetition).toBe('domesticCup'))

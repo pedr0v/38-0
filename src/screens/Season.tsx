@@ -582,7 +582,7 @@ export function Season({
   /** The Daily number the events of a ranked run carry; a replay sends none. */
   const rankedDailyId = rankedDaily ? config.daily : undefined
   // A practice run (src/practiceRun.ts) leaves no record, link or offer behind, and its events say so.
-  const counts = countsForRecords(config)
+  const counts = !config.careerId && countsForRecords(config)
   const practiceFlag = practiceEventFlag(config)
   const nextSeasonFixture = seasonMode(season) && season.phase === 'league' ? season.seasonSchedule?.[season.round] : undefined
   const nextSeasonCompetition = nextSeasonFixture ? seasonFixtureCompetition(nextSeasonFixture.label, season.league) : null
@@ -1308,6 +1308,8 @@ export function Season({
   useEffect(() => {
     if (persistenceReady && isOver && !savedRef.current && !broadcasting) {
       savedRef.current = true
+      // Career progress is handled by App and the dedicated autosave slot.
+      if (config.careerId) return
       // Funnel: the campaign is over. One event with the headline result; daily / deep-link runs also
       // close out their own funnels. No player names — just the scoreline.
       const result = {
@@ -1558,7 +1560,7 @@ export function Season({
   // link — the share just brags the score and points friends to today's daily. A NORMAL campaign gets
   // a personal "beat this" link: a self-contained payload that replays the same draft deal + draw.
   // The short link /d/<id> carries the same token once createShortLink() made it (effect below).
-  // A practice run makes no link: its hand-picked XI is no challenge to replay.
+  // Practice and Career do not produce campaign challenge links.
   // A seed link replays on A (gameFlow, catalogRevisionForConfig): a campaign of any other catalog
   // revision (B, C, D) makes none, or the friend would play another pool under the same seed.
   const canShareSeed = config.catalogRevision === undefined || config.catalogRevision === LEGACY_CATALOG_REVISION
@@ -1715,7 +1717,7 @@ export function Season({
   // when the account turns out to be a Patrono, or stops being one.
   const terminal = season.phase === 'champion' || season.phase === 'eliminated' || season.phase === 'failed'
   useEffect(() => {
-    // The final paper of a practice run has no share button, so it needs no card.
+    // The final papers for practice and Career have no share button.
     if (!terminal || !counts) return
     let alive = true
     const patron = auth.patron
@@ -3484,7 +3486,7 @@ export function Season({
               </button>
             </div>
             {dailyTag && <div className="daily-final-stamp">⚡ {dailyTag}</div>}
-            {!counts && <div className="daily-final-stamp practice-final-stamp" role="note">{practiceRunNotice()}</div>}
+            {config.practice && <div className="daily-final-stamp practice-final-stamp" role="note">{practiceRunNotice()}</div>}
             {outcome === 'PERFEITO' && <div style={{ marginTop: 16 }} className="perfect-stamp">★ {rec.w}-0 ★</div>}
             <p className="campaign-team">{teamName}</p>
             <h1 className={`final-headline ${headlineTone}`} id={shell ? 'season-paper-title' : undefined}>{finalHeadline}</h1>
@@ -3611,7 +3613,7 @@ export function Season({
             <div className="final-actions">
               {careerNextCompetition}
               {/* A practice run shares nothing: no challenge link, no headline card. */}
-              {counts && !config.careerId && <>
+              {counts && <>
               {/* The primary share button leads. Both labels sit in one grid cell, so the button keeps
                   its size when "Copiado" replaces the label. aria-live reads the change aloud. */}
               <button type="button" className="btn green share-primary" onClick={() => void sharePrimary()} aria-live="polite">

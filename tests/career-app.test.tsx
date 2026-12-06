@@ -16,7 +16,12 @@ vi.mock('../src/catalogPools', async (original) => {
   }
 })
 
-const flags = vi.hoisted(() => ({ enabled: true, runtimeLoads: 0 }))
+const flags = vi.hoisted(() => ({ enabled: true, runtimeLoads: 0, realSeason: false }))
+const createShortLink = vi.hoisted(() => vi.fn(async () => null))
+vi.mock('../src/share', async (original) => ({
+  ...await original<typeof import('../src/share')>(),
+  createShortLink,
+}))
 vi.mock('../src/career/flag', () => ({ get CAREER_MODE_ENABLED() { return flags.enabled } }))
 vi.mock('../src/career/runtime', async (original) => {
   flags.runtimeLoads++
@@ -35,6 +40,8 @@ vi.mock('../src/screens/CareerHub', () => ({
     {props.career?.status === 'ready' && <>
       <button onClick={props.onRefreshMarket}>Refresh market</button>
       <button onClick={() => props.onRunScout('ATT')}>Send scout</button>
+      <button onClick={() => props.onSellPlayer(props.career!.squad[1].id)}>Sell player</button>
+      <button onClick={props.onDelete}>Delete Career</button>
     </>}
   </div>,
 }))
@@ -46,30 +53,33 @@ vi.mock('../src/screens/CareerDraft', () => ({
   </div>,
 }))
 vi.mock('../src/components/career/CareerSeasonDesk', () => ({ CareerSeasonDesk: () => null }))
-vi.mock('../src/screens/Season', async () => {
+vi.mock('../src/screens/Season', async (original) => {
+  const { Season: RealSeason } = await original<typeof import('../src/screens/Season')>()
   const { useSeasonAutosave } = await import('../src/seasonAutosave')
   const { playLeagueRound, playPlayoffLeg } = await import('../src/engine/season')
   return {
-    Season: (props: Parameters<typeof import('../src/screens/Season')['Season']>[0]) => {
-      useSeasonAutosave({
-        season: props.season, config: props.config, formationId: props.config.formationId,
-        lineup: props.initialLineup ?? [], managerRoster: props.manager?.roster, picks: [],
-        storageScope: props.storageScope, broadcasting: false,
-        isOver: ['champion', 'eliminated', 'failed'].includes(props.season.phase),
-      })
-      return <div>
-        <span>Playing {props.config.careerCompetition}</span>
-        <button onClick={() => {
-          const season = structuredClone(props.season)
-          for (let count = 0; count < 200 && !['champion', 'eliminated', 'failed'].includes(season.phase); count++) {
-            if (season.phase === 'league') playLeagueRound(season, props.rng!)
-            else playPlayoffLeg(season, props.rng!)
-          }
-          props.onChange(season)
-        }}>Finish competition</button>
-        {props.careerNextCompetition}
-      </div>
-    },
+    Season: (props: Parameters<typeof RealSeason>[0]) => flags.realSeason ? <RealSeason {...props} /> : <SimulatedSeason {...props} />,
+  }
+
+  function SimulatedSeason(props: Parameters<typeof RealSeason>[0]) {
+    useSeasonAutosave({
+      season: props.season, config: props.config, formationId: props.config.formationId,
+      lineup: props.initialLineup ?? [], managerRoster: props.manager?.roster, picks: [],
+      storageScope: props.storageScope, broadcasting: false,
+      isOver: ['champion', 'eliminated', 'failed'].includes(props.season.phase),
+    })
+    return <div>
+      <span>Playing {props.config.careerCompetition}</span>
+      <button onClick={() => {
+        const season = structuredClone(props.season)
+        for (let count = 0; count < 200 && !['champion', 'eliminated', 'failed'].includes(season.phase); count++) {
+          if (season.phase === 'league') playLeagueRound(season, props.rng!)
+          else playPlayoffLeg(season, props.rng!)
+        }
+        props.onChange(season)
+      }}>Finish competition</button>
+      {props.careerNextCompetition}
+    </div>
   }
 })
 
@@ -77,6 +87,8 @@ beforeEach(async () => {
   flags.enabled = true
   catalog.override = undefined
   flags.runtimeLoads = 0
+  flags.realSeason = false
+  createShortLink.mockClear()
   localStorage.clear()
   history.replaceState(null, '', '/')
   Object.defineProperty(window, 'scrollTo', { configurable: true, value: vi.fn() })
@@ -85,6 +97,7 @@ beforeEach(async () => {
 })
 afterEach(async () => {
   cleanup()
+  vi.restoreAllMocks()
   await vi.dynamicImportSettled()
   vi.resetModules()
 })
@@ -337,3 +350,90 @@ it('opens the saved Career on a fresh page load after the runtime becomes availa
     vi.doUnmock('../src/career/runtime')
   }
 })
+
+
+it.each([
+  ['Refresh market', 'Sell player'],
+  ['Send scout', 'Sell player'],
+  ['Refresh market', 'Delete Career'],
+  ['Send scout', 'Delete Career'],
+  ['Refresh market', null],
+  ['Send scout', null],
+])('settles %s after intervening action %s in the same account', async (action, interveningAction) => {
+  const { createCareer } = await import('../src/career/create')
+  const { loadCareer, saveCareer } = await import('../src/career/persistence')
+  const { careerLeaguePoolFor } = await import('../src/career/calendar')
+  const { careerPlayersFromRoster } = await import('../src/career/economy')
+  const { loadCatalogPool } = await import('../src/catalogPools')
+  const { ENGINE_VERSION } = await import('../src/engine/engineVersion')
+  const { LEGACY_CATALOG_REVISION } = await import('../supabase/functions/_shared/catalogRevision')
+  const accountId = 'account-a'
+  const career = createCareer({ managerName: 'Test Manager', clubName: 'Test FC', seed: 5 })
+  career.squad = careerPlayersFromRoster(career.seed, Array.from({ length: 22 }, (_, index) => ({
+    name: `Player ${index}`, pos: [index === 0 ? 'GOL' : 'MEI'], overall: 75, club: career.clubName, year: 2000,
+    squadId: 'test-fc-2000', yellowCards: 0, suspendedGames: 0, injuredGames: 0, fatigue: 0,
+  })))
+  expect(saveCareer(career, accountId)).toBe(true)
+  const pool = await loadCatalogPool(careerLeaguePoolFor(career.region), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+  const pending = Promise.withResolvers<typeof pool>()
+  catalog.override = vi.fn(() => pending.promise)
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+  await mount('/carreira', accountId)
+  fireEvent.click(await screen.findByRole('button', { name: action }))
+  await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
+  if (interveningAction) fireEvent.click(screen.getByRole('button', { name: interveningAction }))
+  const current = loadCareer(accountId)
+  if (interveningAction === 'Delete Career') {
+    expect(current).toBeNull()
+  } else if (interveningAction === 'Sell player') {
+    expect(current?.squad).toHaveLength(21)
+    expect(current?.finances.cash).toBeGreaterThan(career.finances.cash)
+  }
+
+  await act(async () => { pending.resolve(pool) })
+  const result = loadCareer(accountId)
+  if (interveningAction) expect(result).toEqual(current)
+  else if (action === 'Refresh market') expect(result?.marketOffers).toHaveLength(8)
+  else expect(result?.scouts).toHaveLength(3)
+})
+
+it('finishes the league in real Season without publishing an ordinary campaign result', async () => {
+  flags.realSeason = true
+  const { loadCareer } = await import('../src/career/persistence')
+  const { loadCareerSeason } = await import('../src/persistence')
+  const { loadRecords, loadCareer: loadCampaignStats } = await import('../src/records')
+  const initialStats = loadCampaignStats(null)
+  const campaignSlot = '{"regular-campaign":"preserve"}'
+  localStorage.setItem('38-0:save', campaignSlot)
+
+  await mount('/carreira')
+  fireEvent.click(await screen.findByRole('button', { name: 'Create Career' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Start Career' }))
+  for (let count = 0; count < 22; count++) {
+    await screen.findByText(`Picked: ${count}`)
+    fireEvent.click(await screen.findByRole('button', { name: 'Pick player' }))
+  }
+  fireEvent.click(await screen.findByRole('button', { name: 'Finish draft' }))
+  fireEvent.click(await screen.findByRole('button', { name: /Straight to the end/ }))
+  fireEvent.click(await screen.findByRole('button', { name: /Skip anyway/ }))
+  const next = await screen.findByRole('button', { name: /Next competition/ })
+  await waitFor(() => expect(next.hasAttribute('disabled')).toBe(false))
+
+  const checkpoint = loadCareerSeason(null)
+  const career = loadCareer(null)
+  expect(checkpoint?.config.careerId).toBe(career?.id)
+  expect(checkpoint?.config.careerCompetition).toBe('league')
+  expect(checkpoint?.season.history).toHaveLength(38)
+  expect(career?.matchesPlayedInSeason).toBe(38)
+  expect(localStorage.getItem('38-0:save')).toBe(campaignSlot)
+  expect.soft(loadRecords(null)).toEqual([])
+  expect.soft(loadCampaignStats(null)).toEqual(initialStats)
+  expect.soft(createShortLink).not.toHaveBeenCalled()
+
+  fireEvent.click(next)
+  await waitFor(() => expect(loadCareerSeason(null)?.config.careerCompetition).toBe('domesticCup'))
+  expect(loadCareerSeason(null)?.config.careerResults).toEqual([
+    expect.objectContaining({ competition: 'league', matches: 38 }),
+  ])
+}, 60_000)

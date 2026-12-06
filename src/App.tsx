@@ -1969,6 +1969,12 @@ export default function App() {
     }
   }
 
+  const careerCatalogActionGuard = (expected: CareerState, ownerStillCurrent: () => boolean) => {
+    // The catalog can arrive after another action has saved, or after this slot was deleted.
+    const snapshot = JSON.stringify(expected)
+    return () => ownerStillCurrent() && JSON.stringify(careerApi!.loadCareer(storageOwner)) === snapshot
+  }
+
   const handleRunScoutMission = async (sector: ScoutSector) => {
     if (!career) return
     const ownerStillCurrent = careerOwnerGuard()
@@ -1983,10 +1989,11 @@ export default function App() {
       return
     }
     if (career.status !== 'ready') return
+    const careerStillCurrent = careerCatalogActionGuard(career, ownerStillCurrent)
     try {
       const { loadCatalogPool } = await import('./catalogPools')
       const pool = await loadCatalogPool(careerApi!.careerLeaguePoolFor(career.region), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
-      if (!ownerStillCurrent()) return
+      if (!careerStillCurrent()) return
       const next = careerApi!.runCareerScoutMission(career, pool, sector)
       if (!next) {
         window.alert(L('Caixa insuficiente para enviar o olheiro.', 'Not enough cash to send a scout.', 'Caja insuficiente para enviar al ojeador.'))
@@ -1998,7 +2005,7 @@ export default function App() {
       }
       setCareer(next)
     } catch {
-      if (!ownerStillCurrent()) return
+      if (!careerStillCurrent()) return
       window.alert(L('Os olheiros não estão disponíveis agora.', 'Scouting is unavailable right now.', 'Los ojeadores no están disponibles ahora.'))
     }
   }
@@ -2029,10 +2036,11 @@ export default function App() {
     if (!career || (career.status !== 'ready' && career.status !== 'in-season') || career.squad.length < (careerApi?.MIN_CAREER_SQUAD_SIZE ?? 16)) return
     const ownerStillCurrent = careerOwnerGuard()
     if (!ownerStillCurrent()) return
+    const careerStillCurrent = careerCatalogActionGuard(career, ownerStillCurrent)
     try {
       const { loadCatalogPool } = await import('./catalogPools')
       const pool = await loadCatalogPool(careerApi!.careerLeaguePoolFor(career.region), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
-      if (!ownerStillCurrent()) return
+      if (!careerStillCurrent()) return
       const next = { ...career, marketOffers: careerApi!.generateCareerMarketOffers(career, pool) }
       if (!careerApi!.saveCareer(next, storageOwner)) {
         window.alert(L('Não foi possível salvar as ofertas do mercado.', 'Could not save the market offers.', 'No se pudieron guardar las ofertas del mercado.'))
@@ -2040,7 +2048,7 @@ export default function App() {
       }
       setCareer(next)
     } catch {
-      if (!ownerStillCurrent()) return
+      if (!careerStillCurrent()) return
       window.alert(L('O mercado não está disponível agora. Tente novamente.', 'The transfer market is unavailable right now. Try again.', 'El mercado de fichajes no está disponible ahora. Inténtalo de nuevo.'))
     }
   }

@@ -46,6 +46,7 @@ const OWNER_TAB: Record<Screen, AppTab> = {
   home: 'play',
   draft: 'play',
   season: 'play',
+  careerHub: 'play',
   challenge: 'play',
   squadBank: 'play',
   dailyArchive: 'play',

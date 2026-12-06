@@ -230,6 +230,12 @@ interface Props {
   // The first open (onboarding_v1): the result of its Daily asks for the account, with no member
   // offer, and leads to the next step of the flow.
   onboarding?: SeasonOnboarding
+  careerDesk?: ReactNode
+  careerNextCompetition?: ReactNode
+  careerCompetitionLabel?: string
+  onLineupChange?: (lineup: (number | null)[]) => void
+  onFormationChange?: (formationId: string) => void
+  externalLineupRevision?: number
 }
 
 export interface SeasonOnboarding {
@@ -394,7 +400,7 @@ function cloneSeasonForSimulation(s: SeasonState): SeasonState {
 }
 
 export function Season({
-  season, config, picks, teamName, encyclopedia, manager, initialLineup, initialWorldCupDraft, rng, dailyTrace, storageScope, onDailyTraceChange, onChange, onHome, onRematch, onDailyRematches, onUpsell, onBroadcastActiveChange, onboarding,
+  season, config, picks, teamName, encyclopedia, manager, initialLineup, initialWorldCupDraft, rng, dailyTrace, storageScope, onDailyTraceChange, onChange, onHome, onRematch, onDailyRematches, onUpsell, onBroadcastActiveChange, onboarding, careerDesk, careerNextCompetition, careerCompetitionLabel, onLineupChange, onFormationChange, externalLineupRevision,
 }: Props) {
   const auth = useAuth()
   const shell = useAppShell()
@@ -487,6 +493,20 @@ export function Season({
       ? initialLineup
       : formation.slots.map(() => null),
   )
+  const lastExtRevRef = useRef(externalLineupRevision)
+  useEffect(() => {
+    if (externalLineupRevision === undefined || externalLineupRevision === lastExtRevRef.current) return
+    lastExtRevRef.current = externalLineupRevision
+    if (initialLineup && initialLineup.length === formation.slots.length) {
+      setLineup(initialLineup)
+    }
+  }, [externalLineupRevision, initialLineup, formation.slots.length])
+  useEffect(() => {
+    onLineupChange?.(lineup)
+  }, [lineup, onLineupChange])
+  useEffect(() => {
+    onFormationChange?.(formation.id)
+  }, [formation.id, onFormationChange])
   const [midSeasonDraft, setMidSeasonDraft] = useState<MidSeasonDraftState | null>(null)
   const [midSeasonLoading, setMidSeasonLoading] = useState(false)
   const [worldCupDraft, setWorldCupDraft] = useState<DraftState | null>(() => initialWorldCupDraft ?? null)
@@ -579,7 +599,7 @@ export function Season({
       lineup.some((i) => i !== null && unavailableReason(manager.roster[i]) !== null)
     )
     : false
-  const midSeasonDue = !!manager && !isOver && !broadcasting && managerMidSeasonDraftReady(season, campaignTarget)
+  const midSeasonDue = !!manager && !config.careerId && !isOver && !broadcasting && managerMidSeasonDraftReady(season, campaignTarget)
   const midSeasonBlocking = midSeasonDue || midSeasonDraft !== null || midSeasonLoading
   const worldCupDraftDue = !midSeasonBlocking && !isOver && !broadcasting && needsWorldCupDraft(season)
   const worldCupPreviewDue = worldCupDraftDue && season.league === 'english' && !worldCupPreviewSeen
@@ -800,7 +820,7 @@ export function Season({
         playRound(simSeason, rng)
       }
       if (needsWorldCupDraft(simSeason)) break
-      if (manager && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
+      if (manager && !config.careerId && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
     }
     if (manager) setLineup(formation.slots.map(() => null))
     onChange({ ...simSeason })
@@ -832,7 +852,7 @@ export function Season({
         applyFatigue(manager.roster, l, {}, {}, rng)
       }
       if (needsWorldCupDraft(simSeason)) break
-      if (manager && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
+      if (manager && !config.careerId && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
     }
     if (manager) setLineup(formation.slots.map(() => null))
     setNagOpen(false)
@@ -1425,8 +1445,8 @@ export function Season({
   })
 
   // Name used in the "knocked out" headline — the actual knockout competition being played.
-  const koName = competitionName(season.league, season.mode === 'roundRobin' ? 'knockout2002' : season.mode)
-  const isCup = isCupMode(season.mode) && season.mode !== 'season'
+  const koName = careerCompetitionLabel ?? competitionName(season.league, season.mode === 'roundRobin' ? 'knockout2002' : season.mode)
+  const isCup = (isCupMode(season.mode) && season.mode !== 'season') || config.careerCompetition === 'domesticCup'
   // Eliminated headline names the exact stage you went out at (lost the final, semis, quarters…).
   const elimHeadline = (() => {
     const st = season.playoffs?.stage
@@ -1466,7 +1486,7 @@ export function Season({
         ? ('good' as const)
         : ('bad' as const)
 
-  const compName = competitionName(season.league, season.mode)
+  const compName = careerCompetitionLabel ?? competitionName(season.league, season.mode)
   // Shares keep the site brand stable even in shorter cup formats.
   const brandWord = '38-0'
   // A Daily Challenge run is stamped with its date everywhere it's shared.
@@ -1611,9 +1631,9 @@ export function Season({
         : outcome === 'PERFEITO'
         ? season.mode === 'worldcup' || season.mode === 'clubworldcup'
           ? L('Campeão do mundo, invicto — a campanha perfeita.', 'World champion, unbeaten — the perfect run.', 'Campeón del mundo, invicto — la campaña perfecta.')
-          : season.mode === 'copaamerica'
+          : !config.careerCompetition && season.mode === 'copaamerica'
             ? L('Campeão da Copa América, invicto — a campanha perfeita.', 'Copa América champion, unbeaten — the perfect run.', 'Campeón de la Copa América, invicto — la campaña perfecta.')
-          : season.mode === 'euro'
+          : !config.careerCompetition && season.mode === 'euro'
             ? L('Campeão da Eurocopa, invicto — a campanha perfeita.', 'European champion, unbeaten — the perfect run.', 'Campeón de la Eurocopa, invicto — la campaña perfecta.')
           : L('A campanha perfeita que nenhum clube fez.', 'The perfect campaign no club ever managed.', 'La campaña perfecta que ningún club logró.')
         : outcome === 'CAMPEÃO INVICTO'
@@ -2089,7 +2109,7 @@ export function Season({
       {s.groups && (
         <StandingsCard
           title={<>{L('Seu grupo', 'Your group', 'Tu grupo')} {String.fromCharCode(65 + s.groups.userGroup)}</>}
-          headers={standingsHeaders(season.mode === 'libertadores' || season.mode === 'sudamericana' || season.mode === 'clubworldcup' ? L('Clube', 'Club', 'Club') : L('Seleção', 'Team', 'Selección'))}
+          headers={standingsHeaders(season.mode === 'libertadores' || season.mode === 'sudamericana' || season.mode === 'clubworldcup' || config.careerCompetition ? L('Clube', 'Club', 'Club') : L('Seleção', 'Team', 'Selección'))}
           rows={seasonStandingsRows(groupStandings, (_row, index) => index < (season.mode === 'sudamericana' ? 3 : 2))}
           note={season.mode === 'sudamericana'
             ? L('O 1º de cada grupo vai às oitavas, o 2º e o 3º disputam a repescagem.', 'Each group winner reaches the round of 16, the runner-up and the third play the knockout play-off.', 'El 1º de cada grupo va a octavos, el 2º y el 3º juegan el repechaje.')
@@ -3348,6 +3368,8 @@ export function Season({
 
         {rail && !isOver && !broadcasting ? <div className="season-next">{nextFixtureCard}{playActions}</div> : nextFixtureCard}
 
+        {!isOver && !broadcasting && careerDesk}
+
         {manager && !isOver && !broadcasting && !nextIsSeasonWorldCup && (
           <LockerRoom
             roster={manager.roster}
@@ -3362,15 +3384,16 @@ export function Season({
 
         {isOver && !broadcasting && !paperOpen && (
           <div className="season-actions">
+            {careerNextCompetition}
             <button className="btn" onClick={() => setPaperOpen(true)}>
               📰 {L('Reabrir edição extra', 'Reopen the extra edition', 'Reabrir la edición extra')}
             </button>
-            {!config.daily && (
+            {!config.daily && !config.careerId && (
               <button className="btn ghost" onClick={onRematch}>
                 {L('Revanche (mesmo time)', 'Rematch (same team)', 'Revancha (mismo equipo)')}
               </button>
             )}
-            {!onboarding && (
+            {!onboarding && !config.careerId && (
               <button className="btn green" onClick={onHome}>
                 {L('Novo draft', 'New draft', 'Nuevo draft')}
               </button>
@@ -3566,8 +3589,9 @@ export function Season({
               </div>
             )}
             <div className="final-actions">
+              {careerNextCompetition}
               {/* A practice run shares nothing: no challenge link, no headline card. */}
-              {counts && <>
+              {counts && !config.careerId && <>
               {/* The primary share button leads. Both labels sit in one grid cell, so the button keeps
                   its size when "Copiado" replaces the label. aria-live reads the change aloud. */}
               <button type="button" className="btn green share-primary" onClick={() => void sharePrimary()} aria-live="polite">
@@ -3619,12 +3643,12 @@ export function Season({
               </div>
               </>}
               {/* The Daily Challenge is one shot a day per pool — no rematch with the same team. */}
-              {!config.daily && (
+              {!config.daily && !config.careerId && (
                 <button className="btn ghost" onClick={onRematch}>
                   {L('Revanche (mesmo time)', 'Rematch (same team)', 'Revancha (mismo equipo)')}
                 </button>
               )}
-              {!onboarding && (
+              {!onboarding && !config.careerId && (
                 <button className="btn ghost" onClick={() => { trackEvent('new_draft_clicked', { mode: eventMode, ...practiceFlag }); onHome() }}>
                   {L('Novo draft', 'New draft', 'Nuevo draft')}
                 </button>

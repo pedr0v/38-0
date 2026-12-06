@@ -43,7 +43,7 @@ export function useSeasonAutosave({
   useEffect(() => {
     if (!enabled) return
     if (broadcasting) return
-    if (isOver) {
+    if (isOver && !config.careerId) {
       clearSave(storageScope)
       return
     }
@@ -64,6 +64,6 @@ export function useSeasonAutosave({
       rngState: serializedRngState ?? undefined,
       savedAt: formatSaveTimestamp(),
     }, storageScope)
-    if (saved) clearDraftSnapshot(storageScope)
+    if (saved && !config.careerId) clearDraftSnapshot(storageScope)
   }, [season, config, formationId, lineup, managerRoster, picks, worldCupDraft, rng, dailyTrace, storageScope, enabled, broadcasting, isOver])
 }

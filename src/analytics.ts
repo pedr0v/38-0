@@ -32,6 +32,7 @@ export type TrackScreen =
   | 'subscription'
   | 'passport'
   | 'career_stats'
+  | 'career_mode'
   | 'daily_archive'
   | 'daily_rematch'
 

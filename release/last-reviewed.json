@@ -1,5 +1,5 @@
 {
-  "$comment": "Baseline for the native release currently approved for the stores. ota:publish refuses to ship a bundle whose billing/paywall files differ from these SHAs, because those files are plain JS travelling inside the OTA zip and a bad bundle could re-expose an external payment CTA on iOS. app:submission refuses a version/build lower than nativeRelease. Update DELIBERATELY, as part of a store submission, never to make a red gate go green. A null SHA marks a pinned file the approved binary does not have: any copy of it in a bundle is drift.",
+  "$comment": "Baseline for the native release currently approved for the stores. OTA verification reports differences from these billing/paywall SHAs, since those files can affect external payment CTAs in the app. app:submission refuses a version/build lower than nativeRelease. Update deliberately as part of a store submission. A null SHA marks a pinned file absent from the approved binary, so a copy in either OTA graph is reported as drift.",
   "nativeRelease": {
     "name": "38-0",
     "version": "1.0.2",

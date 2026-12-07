@@ -1,0 +1,98 @@
+name: QA 222 Git merge resolution
+on:
+  push:
+    branches: [qa/hosted-merge-preflight-222]
+    paths: [.github/workflows/qa-222-merge-resolution.yml]
+permissions:
+  contents: read
+jobs:
+  merge-resolution:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Resolve the pinned Git trees in a bare repository
+        shell: bash
+        run: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          : "${RUNNER_TEMP:?Required GitHub Actions runner temp directory}"
+          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+          test "${GITHUB_REPOSITORY:-}" = pedr0v/38-0
+
+          base=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+          original=b49b5b94a60202c1f4ee9c1d8813827fe809c386
+          ancestor=e066a5b8d83cf178b0323c1e7d60e2c21da8ea71
+          previous_pitch=377405a8045c3d968c097ef3763acac2ea46a6f8
+          repo=https://github.com/pedr0v/38-0.git
+          scratch=$(mktemp -d "$RUNNER_TEMP/38nil-222-resolution.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          out="$RUNNER_TEMP/38nil-222-resolution"
+          mkdir "$out"
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          export GIT_INDEX_FILE="$scratch/index"
+
+          git init --bare --quiet "$scratch/repo"
+          cd "$scratch/repo"
+          git -c credential.helper= fetch --quiet --no-tags --no-recurse-submodules "$repo" \
+            '+refs/heads/integration/career-3d:refs/heads/integration' \
+            '+refs/pull/9/head:refs/heads/original'
+          test "$(git rev-parse refs/heads/integration)" = "$base"
+          test "$(git rev-parse refs/heads/original)" = "$original"
+          test "$(git show --format=%P -s "$original")" = "$ancestor"
+          git merge-base --is-ancestor "$ancestor" "$base"
+          git merge-base --is-ancestor "$previous_pitch" "$base"
+          printf 'first_parent=%s\nsecond_parent=%s\noriginal_parent=%s\n' "$base" "$original" "$ancestor" > "$out/refs.txt"
+
+          merge_status=0
+          git merge-tree --write-tree "$base" "$original" > "$out/merge-tree.txt" || merge_status=$?
+          test "$merge_status" -eq 1
+          resolved_seed=$(sed -n '1p' "$out/merge-tree.txt")
+          test "$(git cat-file -t "$resolved_seed")" = tree
+          expected_conflicts=$(printf '%s\n' docs/adr/0002-match-3d-scope.md package-lock.json src/screens/Season.tsx)
+          actual_conflicts=$(sed -nE 's/^[0-7]{6} [0-9a-f]{40} [123][[:space:]]+//p' "$out/merge-tree.txt" | sort -u)
+          test "$actual_conflicts" = "$expected_conflicts"
+          git read-tree "$resolved_seed"
+
+          # Keep the newer dependency lock and take the ADR for the restored viewer.
+          resolve_blob() {
+            local ref=$1 path=$2
+            git update-index --cacheinfo "100644,$(git rev-parse "$ref:$path"),$path"
+          }
+          resolve_blob "$base" package-lock.json
+          resolve_blob "$original" docs/adr/0002-match-3d-scope.md
+
+          # Strip the superseded viewer from the trusted side of Season, then merge the
+          # fork blob as text into the Career-aware Season. Never execute the worktree.
+          season=src/screens/Season.tsx
+          mkdir -p "$scratch/ours/src/screens"
+          git show "$base:$season" > "$scratch/ours/$season"
+          git diff --no-ext-diff --no-textconv "$previous_pitch^" "$previous_pitch" -- "$season" |
+            (cd "$scratch/ours" && git apply --reverse)
+          git show "$ancestor:$season" > "$scratch/ancestor.tsx"
+          git show "$original:$season" > "$scratch/original.tsx"
+          if ! git merge-file -p --diff3 -L integration-without-previous-pitch -L common-ancestor -L original-articulated-viewer \
+            "$scratch/ours/$season" "$scratch/ancestor.tsx" "$scratch/original.tsx" > "$scratch/Season.tsx"; then
+            sed -n '/^<<<<<<< /,/^>>>>>>> /p' "$scratch/Season.tsx" > "$out/season-conflicts.txt"
+            exit 1
+          fi
+          season_blob=$(git hash-object -w "$scratch/Season.tsx")
+          git update-index --cacheinfo "100644,$season_blob,$season"
+          resolved_tree=$(git write-tree)
+          git diff --check "$base" "$resolved_tree"
+          git diff --no-ext-diff --no-textconv --binary "$base" "$resolved_tree" > "$out/resolved.diff"
+          git diff --stat "$base" "$resolved_tree" > "$out/stat.txt"
+          printf 'resolved_tree=%s\n' "$resolved_tree" >> "$out/refs.txt"
+      - name: Upload Git resolution evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-merge-resolution
+          path: |
+            ${{ runner.temp }}/38nil-222-resolution/refs.txt
+            ${{ runner.temp }}/38nil-222-resolution/merge-tree.txt
+            ${{ runner.temp }}/38nil-222-resolution/resolved.diff
+            ${{ runner.temp }}/38nil-222-resolution/stat.txt
+            ${{ runner.temp }}/38nil-222-resolution/season-conflicts.txt
+          if-no-files-found: error
+          retention-days: 7

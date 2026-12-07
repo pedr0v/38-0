@@ -633,6 +633,14 @@ describe('remote flags: values', () => {
     expect(app.flags.remoteFlag('onboarding_v1')).toBe(true)
   })
 
+  it.each(['ios', 'android'])('honors the match_3d QA override on %s', async (platform) => {
+    device.native = true
+    device.platform = platform
+    localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+  })
+
   it('does not change a flag under the player: the first read pins it until the next page load', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', KEY)
     cache({ mobile_web_shell: true }, Date.now() - 24 * 60 * 60_000)
@@ -1277,6 +1285,37 @@ describe('Career entry selection', () => {
     expect(flags.remoteFlag('career_mode')).toBe(true)
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(bodyOf(fetcher).distinct_id).toBe(ANON_ID)
+  })
+
+  it.each([false, true])('shares the v3 request marker with a separate Play module (v2 present: %s)', async (hasV2) => {
+    localStorage.removeItem(ID_KEY)
+    if (hasV2) {
+      const now = Date.now()
+      localStorage.setItem('38-0:flags:v2', JSON.stringify({
+        v: 1, at: now, asked: now, flags: { career_mode: true, match_3d: false },
+      }))
+    }
+    const response = Promise.withResolvers<Response>()
+    const fetcher = stubFetch(() => response.promise)
+    const boot = await modules()
+    const selection = boot.flags.selectCareerAtBoot()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('38-0:flags:v2')).toBeNull()
+    expect(kept().asked).toBeGreaterThan(0)
+
+    vi.resetModules()
+    vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
+    const play = await modules()
+    play.flags.installRemoteFlags()
+    await play.flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+
+    response.resolve(answerWith({ career_mode: { enabled: false }, match_3d: { enabled: true } }))
+    expect(await selection).toBe(false)
+    await play.flags.refreshRemoteFlags()
+    expect(play.flags.remoteFlag('career_mode')).toBe(false)
+    expect(play.flags.remoteFlag('match_3d')).toBe(true)
+    expect(fetcher).toHaveBeenCalledTimes(1)
   })
 
   it('leaves the existing client’s opted-out cache and id cleared without requesting flags', async () => {

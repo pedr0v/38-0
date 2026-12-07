@@ -1,0 +1,130 @@
+name: QA 222 Git incorporation evidence
+on:
+  push:
+    branches: [qa/hosted-merge-preflight-222]
+    paths: [.github/workflows/qa-222-git-incorporation.yml]
+permissions:
+  contents: read
+jobs:
+  git-incorporation:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Reproduce the reviewed tree and verify an unreferenced merge commit
+        shell: bash
+        run: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          : "${RUNNER_TEMP:?Required GitHub Actions runner temp directory}"
+          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+          test "${GITHUB_REPOSITORY:-}" = pedr0v/38-0
+
+          base=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+          original=b49b5b94a60202c1f4ee9c1d8813827fe809c386
+          ancestor=e066a5b8d83cf178b0323c1e7d60e2c21da8ea71
+          previous_pitch=377405a8045c3d968c097ef3763acac2ea46a6f8
+          repo=https://github.com/pedr0v/38-0.git
+          scratch=$(mktemp -d "$RUNNER_TEMP/38nil-222-resolution.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          out="$RUNNER_TEMP/38nil-222-resolution"
+          mkdir "$out"
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          export GIT_INDEX_FILE="$scratch/index"
+
+          git init --bare --quiet "$scratch/repo"
+          cd "$scratch/repo"
+          git -c credential.helper= fetch --quiet --no-tags --no-recurse-submodules "$repo" \
+            '+refs/heads/integration/career-3d:refs/heads/integration' \
+            '+refs/pull/9/head:refs/heads/original'
+          test "$(git rev-parse refs/heads/integration)" = "$base"
+          test "$(git rev-parse refs/heads/original)" = "$original"
+          test "$(git show --format=%P -s "$original")" = "$ancestor"
+          git merge-base --is-ancestor "$ancestor" "$base"
+          git merge-base --is-ancestor "$previous_pitch" "$base"
+          printf 'first_parent=%s\nsecond_parent=%s\noriginal_parent=%s\n' "$base" "$original" "$ancestor" > "$out/refs.txt"
+
+          merge_status=0
+          git merge-tree --write-tree "$base" "$original" > "$out/merge-tree.txt" || merge_status=$?
+          test "$merge_status" -eq 1
+          resolved_seed=$(sed -n '1p' "$out/merge-tree.txt")
+          test "$(git cat-file -t "$resolved_seed")" = tree
+          expected_conflicts=$(printf '%s\n' docs/adr/0002-match-3d-scope.md package-lock.json src/screens/Season.tsx)
+          actual_conflicts=$(sed -nE 's/^[0-7]{6} [0-9a-f]{40} [123][[:space:]]+//p' "$out/merge-tree.txt" | sort -u)
+          test "$actual_conflicts" = "$expected_conflicts"
+          git read-tree "$resolved_seed"
+
+          # Keep the newer dependency lock and take the ADR for the restored viewer.
+          resolve_blob() {
+            local ref=$1 path=$2
+            git update-index --cacheinfo "100644,$(git rev-parse "$ref:$path"),$path"
+          }
+          resolve_blob "$base" package-lock.json
+          resolve_blob "$original" docs/adr/0002-match-3d-scope.md
+
+          # Strip the superseded viewer from the trusted side of Season, then merge the
+          # fork blob as text into the Career-aware Season. Never execute the worktree.
+          season=src/screens/Season.tsx
+          mkdir -p "$scratch/ours/src/screens"
+          git show "$base:$season" > "$scratch/ours/$season"
+          git diff --no-ext-diff --no-textconv "$previous_pitch^" "$previous_pitch" -- "$season" |
+            (cd "$scratch/ours" && git apply --reverse)
+          git show "$ancestor:$season" > "$scratch/ancestor.tsx"
+          git show "$original:$season" > "$scratch/original.tsx"
+          if ! git merge-file -p --diff3 -L integration-without-previous-pitch -L common-ancestor -L original-articulated-viewer \
+            "$scratch/ours/$season" "$scratch/ancestor.tsx" "$scratch/original.tsx" > "$scratch/Season.tsx"; then
+            sed -n '/^<<<<<<< /,/^>>>>>>> /p' "$scratch/Season.tsx" > "$out/season-conflicts.txt"
+            exit 1
+          fi
+          season_blob=$(git hash-object -w "$scratch/Season.tsx")
+          git update-index --cacheinfo "100644,$season_blob,$season"
+          resolved_tree=$(git write-tree)
+          git diff --check "$base" "$resolved_tree"
+          git diff --no-ext-diff --no-textconv --binary "$base" "$resolved_tree" > "$out/resolved.diff"
+          git diff --stat "$base" "$resolved_tree" > "$out/stat.txt"
+          printf 'resolved_tree=%s\n' "$resolved_tree" >> "$out/refs.txt"
+
+          # Create an unreferenced object for review in this runner's bare database.
+          expected_tree=73dfa28bbe687c8b4f4e9630646ae7a53f5911da
+          expected_diff=1f5d6e9d9180673db96d57241e55acf2ede4d551a4a333c77599e1d6bbfbc105
+          test "$resolved_tree" = "$expected_tree"
+          original_oid=$(git cat-file commit "$original" | git hash-object -t commit --stdin)
+          test "$original_oid" = "$original"
+          export GIT_AUTHOR_NAME=$(git show -s --format=%an "$base")
+          export GIT_AUTHOR_EMAIL=$(git show -s --format=%ae "$base")
+          test "$GIT_AUTHOR_NAME" = pedr0v
+          [[ $GIT_AUTHOR_EMAIL =~ ^([0-9]+\+)?pedr0v@users\.noreply\.github\.com$ ]]
+          export GIT_COMMITTER_NAME=$GIT_AUTHOR_NAME GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
+          export GIT_AUTHOR_DATE=2026-12-07T00:45:59Z GIT_COMMITTER_DATE=2026-12-07T00:45:59Z
+          message='Incorporate the original articulated 3D match viewer'
+          commit=$(git -c commit.gpgsign=false commit-tree "$resolved_tree" -p "$base" -p "$original" -m "$message")
+          test "$(git show -s --format=%T "$commit")" = "$expected_tree"
+          test "$(git show -s --format=%P "$commit")" = "$base $original"
+          test "$(git show -s --format=%B "$commit")" = "$message"
+          git merge-base --is-ancestor "$original" "$commit"
+          test -z "$(git for-each-ref --contains "$commit")"
+          git diff --no-ext-diff --no-textconv --binary "$base" "$commit" > "$scratch/commit.diff"
+          cmp "$out/resolved.diff" "$scratch/commit.diff"
+          actual_diff=$(sha256sum "$scratch/commit.diff" | cut -d ' ' -f 1)
+          test "$actual_diff" = "$expected_diff"
+          printf '$ git diff --check %s %s\n' "$base" "$commit" > "$out/diff-check.txt"
+          diff_status=0
+          git diff --no-ext-diff --no-textconv --check "$base" "$commit" >> "$out/diff-check.txt" 2>&1 || diff_status=$?
+          printf 'exit_code=%s\n' "$diff_status" >> "$out/diff-check.txt"
+          test "$diff_status" -eq 0
+          printf 'incorporation_commit=%s\noriginal_object_verified=%s\ndiff_sha256=%s\n' "$commit" "$original_oid" "$actual_diff" >> "$out/refs.txt"
+          cat "$out/refs.txt" "$out/diff-check.txt"
+      - name: Upload Git resolution evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-git-incorporation
+          path: |
+            ${{ runner.temp }}/38nil-222-resolution/refs.txt
+            ${{ runner.temp }}/38nil-222-resolution/merge-tree.txt
+            ${{ runner.temp }}/38nil-222-resolution/resolved.diff
+            ${{ runner.temp }}/38nil-222-resolution/stat.txt
+            ${{ runner.temp }}/38nil-222-resolution/diff-check.txt
+            ${{ runner.temp }}/38nil-222-resolution/season-conflicts.txt
+          if-no-files-found: error
+          retention-days: 7

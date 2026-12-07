@@ -1,0 +1,30 @@
+name: Verify integrated Career release selection
+
+on:
+  push:
+    branches: [agentes/dev-38nil/qa/pr15-integrated-visual]
+    paths: [.github/workflows/qa-career-integrated-release.yml, scripts/qa-career-release/**]
+
+permissions: {}
+
+jobs:
+  web-release:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_CONFIG_NOSYSTEM: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_NO_REPLACE_OBJECTS: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Build both public graphs and verify synthetic remote flags
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          curl -fsS --retry 2 "https://raw.githubusercontent.com/pedr0v/38-0/$GITHUB_SHA/scripts/qa-career-release/run.sh" -o run.sh
+          bash run.sh

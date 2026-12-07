@@ -70,7 +70,9 @@ const FLAG_DEFAULT_ON: ReadonlySet<RemoteFlagKey> = new Set(['app_shell', 'mobil
 
 // v2 (24/11): a new key makes every device ask once now, so a flag turned on in PostHog reaches
 // the players who asked less than REMOTE_FLAGS_REFRESH_AFTER_MS ago (the shells on the site).
-export const REMOTE_FLAGS_CACHE_KEY = '38-0:flags:v2'
+// v3 (07/12): the same, for career_mode and match_3d. The v2 answer left behind is removed.
+const STALE_CACHE_KEYS = ['38-0:flags:v2'] as const
+export const REMOTE_FLAGS_CACHE_KEY = '38-0:flags:v3'
 // The PostHog id of this device, copied here when the SDK is ready so the next boot can ask for
 // its flags before the SDK loads. Removed when the visitor opts out of usage statistics.
 export const REMOTE_FLAGS_ID_KEY = '38-0:flags:id:v1'
@@ -226,6 +228,7 @@ function resendOwedExposures(): void {
 function load(beforeEntry = false): void {
   if (!loaded) {
     loaded = true
+    for (const key of STALE_CACHE_KEYS) storageSet(key, null)
     if (analyticsOptedOut()) forget()
     else readCache()
     overrides = cleanSnapshot(parseJson(storageGet(REMOTE_FLAGS_OVERRIDE_KEY)))

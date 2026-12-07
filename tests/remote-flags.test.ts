@@ -10,7 +10,7 @@ import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
 
 const KEY = 'phc_testKey1234567890'
 const ANON_ID = '0190b7a2-aaaa-7bbb-8ccc-0123456789ab'
-const CACHE_KEY = '38-0:flags:v2'
+const CACHE_KEY = '38-0:flags:v3'
 const ID_KEY = '38-0:flags:id:v1'
 const OVERRIDE_KEY = '38-0:flags:override:v1'
 const EXPOSURE_KEY = '38-0:flags:exposure:v1'
@@ -445,6 +445,20 @@ describe('remote flags: the request', () => {
 
 // PostHog bills each request to /flags: a device asks at most once in 12 hours.
 describe('remote flags: one request per device in 12 hours', () => {
+  it('a device that kept a v2 answer asks again at once and drops the v2 answer (career_mode on)', async () => {
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    knownDevice()
+    const now = Date.now()
+    localStorage.setItem('38-0:flags:v2', JSON.stringify({ v: 1, at: now - 60_000, asked: now - 60_000, flags: { career_mode: false } }))
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    const { flags } = await modules()
+    flags.installRemoteFlags()
+    await settle()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('38-0:flags:v2')).toBeNull()
+    expect(kept().flags.career_mode).toBe(true)
+  })
+
   it('keeps the answer for 12 hours: no request at boot or when the page comes back before that', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', KEY)
     knownDevice()

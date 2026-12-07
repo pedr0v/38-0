@@ -1346,7 +1346,7 @@ export function MatchPitch3D({
       <div className="match-pitch-3d-bar">
         <span className="match-pitch-3d-badge is-3d">3D</span>
         <span className="match-pitch-3d-score">
-          <strong>{leftName}</strong> {leftGoals} – {rightGoals} <strong>{rightName}</strong>
+          <strong>{leftName}</strong>{' '}<span>{leftGoals} – {rightGoals}</span>{' '}<strong>{rightName}</strong>
         </span>
         <div className="match-pitch-3d-bar-right">
           <button

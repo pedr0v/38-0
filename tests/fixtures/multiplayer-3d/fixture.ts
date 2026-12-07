@@ -2,7 +2,8 @@ import { DEFAULT_CLUB_IDENTITY } from '../../../src/clubIdentity'
 import type { MultiplayerLiveFixture } from '../../../src/multiplayer'
 
 export const fixture: MultiplayerLiveFixture = {
-  id: 'fixture-final', homePlayerId: 'home', awayPlayerId: 'away', homeName: 'Home FC', awayName: 'Away FC',
+  id: 'fixture-final', homePlayerId: 'home', awayPlayerId: 'away',
+  homeName: 'Northbank Athletic Club', awayName: 'Southridge Wanderers FC',
   homeGoals: 1, awayGoals: 1, duration: 120, winnerPlayerId: 'home',
   penaltyHomeGoals: 1, penaltyAwayGoals: 0,
   events: [{ minute: 42, team: 'home', scorer: 'Alex' }, { minute: 101, team: 'away', scorer: 'Sam' }],

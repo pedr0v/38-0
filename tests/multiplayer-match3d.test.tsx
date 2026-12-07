@@ -50,6 +50,7 @@ it('renders the extra-time score and shootout clock from the radio fixture', asy
   expect(screen.getByText('PENALTIES')).toBeTruthy()
   expect(renderer.props).toHaveBeenLastCalledWith(expect.objectContaining({
     clock: 120, clockLabel: 'PENALTIES', leftGoals: 1, rightGoals: 1, matchEnd: 120,
+    leftName: fixture.homeName, rightName: fixture.awayName,
   }))
 })
 

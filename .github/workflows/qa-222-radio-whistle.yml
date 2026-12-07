@@ -1,0 +1,195 @@
+name: Verify the radio fallback and final whistle
+
+on:
+  push:
+    branches: [agentes/dev-38nil/qa/verify-radio-whistle]
+    paths:
+      - .github/workflows/qa-222-radio-whistle.yml
+      - scripts/qa-222/04-radio-whistle.patch
+
+permissions: {}
+
+env:
+  SOURCE: b420d81b7a191d613b68a209ff9d697750f51c06
+  TRUSTED_LOCK: 0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+  ORIGINAL: b49b5b94a60202c1f4ee9c1d8813827fe809c386
+  QA_CONTROL: ae492cefacab422f120c6d314ba25285c9fddaf1
+  PATCH_SHA256: d1772f37114e0919545fecbcf8a5ed7c5f0f6b4133f069b7f540e0b9719265ae
+  SOURCE_REPO: https://github.com/pedr0v/38-0.git
+  RAW_REPO: https://raw.githubusercontent.com/pedr0v/38-0
+  IMAGE: mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9
+  GIT_CONFIG_NOSYSTEM: '1'
+  GIT_CONFIG_GLOBAL: /dev/null
+  GIT_NO_REPLACE_OBJECTS: '1'
+  GIT_TERMINAL_PROMPT: '0'
+
+jobs:
+  check:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Run the checks in an offline container
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          patch="$work/04-radio-whistle.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/04-radio-whistle.patch" -o "$patch"
+          printf '%s  %s\n' "$PATCH_SHA256" "$patch" | sha256sum --strict -c -
+          git init --bare --template= -q "$work/repo"
+          git -C "$work/repo" fetch -q --depth=1 --no-tags --no-recurse-submodules "$SOURCE_REPO" \
+            "$SOURCE:refs/heads/source" "$TRUSTED_LOCK:refs/heads/trusted"
+          test "$(git -C "$work/repo" rev-parse refs/heads/source)" = "$SOURCE"
+          git -C "$work/repo" ls-tree -r "$SOURCE" | awk '$1 == "120000" || $1 == "160000" { invalid=1 } END { exit invalid }'
+          for file in package.json package-lock.json; do
+            test "$(git -C "$work/repo" rev-parse "$SOURCE:$file")" = "$(git -C "$work/repo" rev-parse "$TRUSTED_LOCK:$file")"
+          done
+          mkdir -p "$work/app/source" "$work/deps"
+          git -C "$work/repo" archive "$SOURCE" | tar -xf - -C "$work/app/source"
+          (cd "$work/app/source" && git apply --check "$patch" && git apply "$patch")
+          cp "$work/app/source/"{package.json,package-lock.json} "$work/deps/"
+          cp -L "$(command -v node)" "$work/deps/qa-node"
+          cat > "$work/deps/Dockerfile" <<DOCKER
+          FROM $IMAGE
+          COPY qa-node /usr/local/bin/node
+          WORKDIR /app
+          COPY package*.json ./
+          RUN npm ci --ignore-scripts --no-audit --no-fund
+          DOCKER
+          docker build -q -t qa-222-radio-deps "$work/deps"
+          cat > "$work/app/Dockerfile" <<'DOCKER'
+          FROM qa-222-radio-deps
+          COPY --chown=10001:10001 source/ /app/
+          RUN chown 10001:10001 /app /app/node_modules
+          DOCKER
+          docker build -q --network none --pull=false -t qa-222-radio-candidate "$work/app"
+          result=0
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user 10001:10001 --pids-limit 512 --entrypoint /usr/bin/env qa-222-radio-candidate \
+            -i HOME=/tmp PATH=/usr/local/bin:/usr/bin:/bin VITEST_MAX_WORKERS=2 bash -euc '
+            node -e "require(\"node:assert/strict\").deepEqual(Object.keys(require(\"node:os\").networkInterfaces()), [\"lo\"])"
+            ./node_modules/.bin/vitest run tests/manager-match-pitch.test.tsx
+            npm run lint
+            mkdir -p dist
+            printf "<!doctype html><title>ci</title>\n" > dist/index.html
+            ./node_modules/.bin/cap sync android
+            rm -rf dist
+            test -f android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml
+            npm run check
+          ' > "$work/check.log" 2>&1 || result=$?
+          # Treat captured process output as text, including workflow commands.
+          marker=$(cat /proc/sys/kernel/random/uuid)
+          printf '::stop-commands::%s\n' "$marker"
+          cat "$work/check.log"
+          printf '\n::%s::\n' "$marker"
+          exit "$result"
+
+  web:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        surface: [desktop, iphone-web]
+    steps:
+      - name: Retest desktop Chromium and mobile WebKit offline
+        shell: bash
+        env:
+          QA_SURFACE: ${{ matrix.surface }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          export QA_222_PATCH="$work/04-radio-whistle.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/04-radio-whistle.patch" -o "$QA_222_PATCH"
+          printf '%s  %s\n' "$PATCH_SHA256" "$QA_222_PATCH" | sha256sum --strict -c -
+          qa=scripts/qa-career-integration
+          mkdir -p "$qa"
+          for file in run.sh capture.mjs fixture.json; do
+            curl -fsS --retry 2 "$RAW_REPO/$QA_CONTROL/$qa/$file" -o "$qa/$file"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("scripts/qa-career-integration/run.sh")
+          contents = path.read_text()
+          anchor = 'git -C "$work/source" archive "$source_sha" | tar -xf - -C "$work/app/source"'
+          apply_patch = '(cd "$work/app/source" && git apply --check "$QA_222_PATCH" && git apply "$QA_222_PATCH")'
+          assert contents.count(anchor) == 1
+          path.write_text(contents.replace(anchor, anchor + "\n" + apply_patch))
+          PY
+          result=0
+          bash "$qa/run.sh" > "$work/web.log" 2>&1 || result=$?
+          # The harness can print browser errors and recorder output.
+          marker=$(cat /proc/sys/kernel/random/uuid)
+          printf '::stop-commands::%s\n' "$marker"
+          cat "$work/web.log"
+          printf '\n::%s::\n' "$marker"
+          evidence="$RUNNER_TEMP/qa-career-evidence"
+          mkdir -p "$evidence"
+          jq -n --arg patch "$PATCH_SHA256" --arg base "$SOURCE" --arg control "$QA_CONTROL" \
+            '{base:$base,patchSha256:$patch,browserHarness:$control}' > "$evidence/patch-under-test.json"
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qa-222-radio-${{ matrix.surface }}
+          path: ${{ runner.temp }}/qa-career-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  handoff:
+    needs: [check, web]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Export a verified child of the integrated base
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          patch="$RUNNER_TEMP/04-radio-whistle.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/04-radio-whistle.patch" -o "$patch"
+          printf '%s  %s\n' "$PATCH_SHA256" "$patch" | sha256sum --strict -c -
+          out="$RUNNER_TEMP/qa-222-radio-handoff"
+          mkdir -p "$out"
+          git init --bare --template= -q "$RUNNER_TEMP/candidate.git"
+          cd "$RUNNER_TEMP/candidate.git"
+          git fetch -q --no-tags --no-recurse-submodules "$SOURCE_REPO" "$SOURCE:refs/heads/source"
+          git merge-base --is-ancestor "$ORIGINAL" "$SOURCE"
+          git read-tree "$SOURCE"
+          git apply --cached --check "$patch"
+          git apply --cached "$patch"
+          git diff --cached --check "$SOURCE"
+          expected=$(printf '%s\n' src/components/MatchPitchViewer.tsx src/screens/Season.tsx tests/manager-match-pitch.test.tsx)
+          test "$(git diff --cached --name-only "$SOURCE")" = "$expected"
+          tree=$(git write-tree)
+          GIT_AUTHOR_NAME=pedr0v GIT_AUTHOR_EMAIL=34296734+pedr0v@users.noreply.github.com \
+            GIT_COMMITTER_NAME=pedr0v GIT_COMMITTER_EMAIL=34296734+pedr0v@users.noreply.github.com \
+            git commit-tree "$tree" -p "$SOURCE" -m 'Restore radio fallback and final whistle priority' > "$out/target"
+          target=$(cat "$out/target")
+          test "$(git show -s --format=%P "$target")" = "$SOURCE"
+          git merge-base --is-ancestor "$ORIGINAL" "$target"
+          git update-ref refs/heads/qa-222-radio-candidate "$target"
+          git bundle create "$out/radio-whistle.bundle" refs/heads/qa-222-radio-candidate "^$SOURCE"
+          digest=$(sha256sum "$out/radio-whistle.bundle" | cut -d ' ' -f 1)
+          jq -n --arg source "$SOURCE" --arg target "$target" --arg tree "$tree" --arg original "$ORIGINAL" \
+            --arg patch "$PATCH_SHA256" --arg bundle "$digest" --arg run "$GITHUB_RUN_ID" \
+            '{source:$source,target:$target,tree:$tree,original:$original,patchSha256:$patch,bundleSha256:$bundle,verifiedRun:$run}' \
+            > "$out/manifest.json"
+          cat "$out/manifest.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-radio-handoff
+          path: ${{ runner.temp }}/qa-222-radio-handoff/
+          if-no-files-found: error
+          retention-days: 7

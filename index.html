@@ -102,33 +102,42 @@
 	        var authBoot = storedAuth || /^\/admin\/members\/?$/.test(location.pathname) || params.has('paid') || params.has('account') || params.has('discord') || params.has('code')
 	        document.documentElement.dataset.theme = theme
 	        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang
+	        var root = document.documentElement
+	        var readJson = function (key) {
+	          try { return JSON.parse(localStorage.getItem(key) || 'null') } catch (e) { return null }
+	        }
+	        var flagOf = function (raw, name) {
+	          var value = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw[name] : undefined
+	          return typeof value === 'boolean' || (typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value)) ? value : undefined
+	        }
+	        var flagOn = function (value) { return value === true || (typeof value === 'string' && value !== 'control') }
+	        var overrides = readJson('38-0:flags:override:v1')
+	        // A storage failure leaves Career off and the web shell on its default.
+	        var optedOut = true
+	        try { optedOut = localStorage.getItem('38-0:analytics:opt-out:v1') === '1' } catch (e) {}
+	        var answer = optedOut ? null : readJson('38-0:flags:v2')
+	        var cached = answer && answer.v === 1 ? answer.flags : null
+	        // Pin before the first paint. The graph picker and the mounted app read the same raw
+	        // value. Like remoteFlags.ts, keep a positive cached answer for at most 12 hours.
+	        var careerFlag
+	        if (!optedOut && !root.hasAttribute('data-career-play-reference')) {
+	          careerFlag = flagOf(overrides, 'career_mode')
+	          var careerAt = answer && (answer.careerAt === undefined ? answer.at : answer.careerAt)
+	          var age = typeof careerAt === 'number' && careerAt > 0 ? Date.now() - careerAt : Infinity
+	          if (careerFlag === undefined && age >= 0 && age < 12 * 60 * 60 * 1000) careerFlag = flagOf(cached, 'career_mode')
+	        }
+	        root.setAttribute('data-career-boot-flag', JSON.stringify(careerFlag === undefined ? null : careerFlag))
+	        if (flagOn(careerFlag)) root.classList.add('career-first-paint')
 	        // The app shell of the site (src/appShell.ts): up to 640px with the `mobile_web_shell` flag
 	        // on, the app header and the tab bar in place of the site header; from 1024px with the
-	        // `desktop_shell` flag on, a side rail. The app reads each flag from the same keys
-	        // (src/remoteFlags.ts: the QA override, then the last answer of PostHog, which a visitor
-	        // who opted out of usage statistics does not keep) and with the same default: on while
-	        // there is no answer (a new device, an opted-out visitor), off for `false` or `control`.
-	        // So the first paint already has the layout the app will draw. The store apps decide
-	        // theirs under their boot loader (`app_shell`), never here.
+	        // `desktop_shell` flag on, a side rail. The store apps decide under their boot loader.
 	        try {
-	          var root = document.documentElement
 	          if (!root.classList.contains('native-shell')) {
-	            var readJson = function (key) {
-	              try { return JSON.parse(localStorage.getItem(key) || 'null') } catch (e) { return null }
-	            }
 	            var shellFlagOn = function (name) {
-	              var flagOf = function (raw) {
-	                var value = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw[name] : undefined
-	                return typeof value === 'boolean' || (typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value)) ? value : undefined
-	              }
-	              var flag = flagOf(readJson('38-0:flags:override:v1'))
-	              if (flag === undefined && localStorage.getItem('38-0:analytics:opt-out:v1') !== '1') {
-	                var answer = readJson('38-0:flags:v2')
-	                if (answer && typeof answer === 'object' && answer.v === 1) flag = flagOf(answer.flags)
-	              }
-	              return flag === undefined || flag === true || (typeof flag === 'string' && flag !== 'control')
+	              var flag = flagOf(overrides, name)
+	              if (flag === undefined) flag = flagOf(cached, name)
+	              return flag === undefined || flagOn(flag)
 	            }
-	            // One width has one shell: a phone never reads the flag of the rail, nor a desktop the phone's.
 	            if (matchMedia('(max-width: 640px)').matches) {
 	              if (shellFlagOn('mobile_web_shell')) root.classList.add('app-shell')
 	            } else if (matchMedia('(min-width: 1024px)').matches && shellFlagOn('desktop_shell')) root.classList.add('app-shell-rail')
@@ -859,6 +868,15 @@
           padding-left: max(var(--app-page-pad), var(--safe-left));
         }
       }
+      html:not(.career-first-paint) #root > [data-shell-rail] [data-tab="career"],
+      html:not(.career-first-paint) #root > [data-shell-phone] [data-tab="career"] { display: none; }
+      html.app-shell.career-first-paint #root > .app-tabbar[data-shell-phone] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      @media (max-width: 360px) {
+        html.app-shell.career-first-paint #root > .app-tabbar[data-shell-phone] .app-tab-label {
+          font-size: 10px;
+          letter-spacing: 0.02em;
+        }
+      }
       /* The rules between the two marks repeat declarations of those two files, value for value
          (tests/mobile-shell-first-paint.test.tsx): the static boxes have the measures of the real ones. */
       /* phone-first-paint:start */
@@ -1055,6 +1073,7 @@
 	        <span class="app-rail-logo"><span class="site-logo-38">38</span><span>–</span><span class="site-logo-0">0</span></span>
 	        <div class="app-rail-nav">
 	          <span class="app-rail-item" data-tab="play" data-shell-rail-home><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="13" cy="13" r="10" /><path d="m13 8.2 4.4 3.2-1.7 5.1h-5.4l-1.7-5.1z" /><path d="M13 3v5.2M22.4 10.2l-5 1.2M18.8 21l-3.1-4.5M7.2 21l3.1-4.5M3.6 10.2l5 1.2" /></svg><span class="app-rail-label" data-shell-text="railPlay">Jogar</span></span>
+	          <span class="app-rail-item" data-tab="career"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M3 8h20v14H3z" /><path d="M9 8V4h8v4M3 14h20m-12 0v3h4v-3" /></svg><span class="app-rail-label" data-shell-text="railCareer">Carreira</span></span>
 	          <span class="app-rail-item" data-tab="multi"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="9.5" cy="9" r="3.6" /><path class="app-tab-fill" d="M2.5 21c.6-4 3.3-6.2 7-6.2s6.4 2.2 7 6.2z" /><circle cx="17.8" cy="8.2" r="3" /><path d="M18.5 13.6c3 .3 4.6 2.4 5 5.4h-4.6" /></svg><span class="app-rail-label" data-shell-text="railMulti">Multi</span></span>
 	          <span class="app-rail-item" data-tab="passport"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M5 3h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5z" /><circle cx="13" cy="11" r="4" /><path d="M9 18.5h8M8 3v20" /></svg><span class="app-rail-label" data-shell-text="railPassport">Passaporte</span></span>
 	          <span class="app-rail-item" data-tab="profile"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M13 2.8 21.5 6v6.6c0 5.2-3.6 8.9-8.5 10.6-4.9-1.7-8.5-5.4-8.5-10.6V6z" /><circle cx="13" cy="10.5" r="2.8" /><path d="M8.6 17.6c.8-2.3 2.4-3.4 4.4-3.4s3.6 1.1 4.4 3.4" /></svg><span class="app-rail-label" data-shell-text="railProfile">Perfil</span></span>
@@ -1078,6 +1097,7 @@
 	           connection delivers already has it. -->
 	      <div class="app-tabbar" data-shell-phone aria-hidden="true" inert>
 	        <span class="app-tab" data-tab="play" data-shell-tab-home><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="13" cy="13" r="10" /><path d="m13 8.2 4.4 3.2-1.7 5.1h-5.4l-1.7-5.1z" /><path d="M13 3v5.2M22.4 10.2l-5 1.2M18.8 21l-3.1-4.5M7.2 21l3.1-4.5M3.6 10.2l5 1.2" /></svg></span><span class="app-tab-label" data-shell-text="railPlay">Jogar</span></span>
+	        <span class="app-tab" data-tab="career"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M3 8h20v14H3z" /><path d="M9 8V4h8v4M3 14h20m-12 0v3h4v-3" /></svg></span><span class="app-tab-label" data-shell-text="railCareer">Carreira</span></span>
 	        <span class="app-tab" data-tab="multi"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle class="app-tab-fill" cx="9.5" cy="9" r="3.6" /><path class="app-tab-fill" d="M2.5 21c.6-4 3.3-6.2 7-6.2s6.4 2.2 7 6.2z" /><circle cx="17.8" cy="8.2" r="3" /><path d="M18.5 13.6c3 .3 4.6 2.4 5 5.4h-4.6" /></svg></span><span class="app-tab-label" data-shell-text="railMulti">Multi</span></span>
 	        <span class="app-tab" data-tab="passport"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M5 3h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5z" /><circle cx="13" cy="11" r="4" /><path d="M9 18.5h8M8 3v20" /></svg></span><span class="app-tab-label" data-shell-text="railPassport">Passaporte</span></span>
 	        <span class="app-tab" data-tab="profile"><span class="app-tab-icon"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path class="app-tab-fill" d="M13 2.8 21.5 6v6.6c0 5.2-3.6 8.9-8.5 10.6-4.9-1.7-8.5-5.4-8.5-10.6V6z" /><circle cx="13" cy="10.5" r="2.8" /><path d="M8.6 17.6c.8-2.3 2.4-3.4 4.4-3.4s3.6 1.1 4.4 3.4" /></svg></span><span class="app-tab-label" data-shell-text="railProfile">Perfil</span></span>
@@ -1179,6 +1199,7 @@
 	            signIn: 'Entrar',
 	            menuLabel: 'Abrir menu',
 	            railPlay: 'Jogar',
+	            railCareer: 'Carreira',
 	            railMulti: 'Multi',
 	            railPassport: 'Passaporte',
 	            railProfile: 'Perfil',
@@ -1219,6 +1240,7 @@
 	            signIn: 'Sign in',
 	            menuLabel: 'Open menu',
 	            railPlay: 'Play',
+	            railCareer: 'Career',
 	            railMulti: 'Multi',
 	            railPassport: 'Passport',
 	            railProfile: 'Profile',
@@ -1259,6 +1281,7 @@
 	            signIn: 'Entrar',
 	            menuLabel: 'Abrir menú',
 	            railPlay: 'Jugar',
+	            railCareer: 'Carrera',
 	            railMulti: 'Multi',
 	            railPassport: 'Pasaporte',
 	            railProfile: 'Perfil',
@@ -1324,7 +1347,14 @@
 	        // The static rail and the static tab bar mark Jogar on the Home, the one address whose tab
 	        // is known here. What the phone shell draws on the Home only (the masthead of the Jogar
 	        // tab, the bell) leaves at any other address: the app draws that screen with its own head.
-	        var onHome = location.pathname === '/'
+	        var careerPath = /^\/carreira(?:\/jogo)?\/*$/.test(location.pathname)
+	        var careerOn = document.documentElement.classList.contains('career-first-paint')
+	        var onHome = location.pathname === '/' || (careerPath && !careerOn)
+	        if (careerPath && careerOn) {
+	          document.querySelectorAll('#root > [data-shell-rail] [data-tab="career"], #root > [data-shell-phone] [data-tab="career"]').forEach(function (node) {
+	            node.setAttribute('aria-current', 'page')
+	          })
+	        }
 	        document.querySelectorAll('[data-shell-rail-home], [data-shell-tab-home]').forEach(function (node) {
 	          if (onHome) node.setAttribute('aria-current', 'page')
 	        })

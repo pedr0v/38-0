@@ -99,6 +99,8 @@ let current: Snapshot = {}
 let overrides: Snapshot = {}
 // When PostHog last answered, and when this device last asked (both kept in the cache).
 let cachedAt = 0
+// An incomplete answer for other flags must not extend a cached Career decision.
+let careerAt = 0
 let askedAt = 0
 // This page load sent the request of `askedAt`.
 let askedHere = false
@@ -129,10 +131,13 @@ function cleanSnapshot(raw: unknown): Snapshot {
   if (!isRecord(raw)) return clean
   for (const key of REMOTE_FLAG_KEYS) {
     const value = raw[key]
-    const valid = typeof value === 'boolean' || (typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value))
-    if (valid && surfaceAllows(key)) clean[key] = value
+    if (validFlagValue(value) && surfaceAllows(key)) clean[key] = value
   }
   return clean
+}
+
+function validFlagValue(value: unknown): value is RemoteFlagValue {
+  return typeof value === 'boolean' || (typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value))
 }
 
 function parseJson(raw: string | null): unknown {
@@ -159,17 +164,19 @@ function readCache(): void {
   if (asked > askedAt) askedHere = false
   current = cleanSnapshot(cache.flags)
   cachedAt = at
+  careerAt = cache.careerAt === undefined ? at : timeOf(cache.careerAt)
   askedAt = asked
 }
 
 function writeCache(): void {
-  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, asked: askedAt, flags: current }))
+  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current }))
 }
 
 // Every flag back to off, and nothing kept: the visitor opted out of usage statistics.
 function forget(): void {
   current = {}
   cachedAt = 0
+  careerAt = 0
   askedAt = 0
   askedHere = false
   storageSet(REMOTE_FLAGS_CACHE_KEY, null)
@@ -241,6 +248,20 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
   }
   load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
+  if (key === 'career_mode') {
+    if (analyticsOptedOut()) return undefined
+    // The inline shell captured this before the first paint. Use the same value after the
+    // entry loads, even if another tab or a refresh has since updated localStorage.
+    const bootValue = typeof document === 'undefined' ? null : document.documentElement.getAttribute('data-career-boot-flag')
+    if (bootValue !== null) {
+      const value = parseJson(bootValue)
+      return validFlagValue(value) ? value : undefined
+    }
+    if (key in overrides) return overrides[key]
+    // Fallback for callers without index.html. An expired positive must not survive offline.
+    const age = Date.now() - careerAt
+    return careerAt > 0 && age >= 0 && age < REMOTE_FLAGS_REFRESH_AFTER_MS ? current[key] : undefined
+  }
   return key in overrides ? overrides[key] : current[key]
 }
 
@@ -424,6 +445,7 @@ function applyAnswer(payload: unknown, now: number): boolean {
   if (!partial) for (const key of absent) if (FLAG_DEFAULT_ON.has(key)) values[key] = false
   const answered = cleanSnapshot(values)
   current = partial ? { ...current, ...answered } : answered
+  if (!partial || answered.career_mode !== undefined) careerAt = now
   cachedAt = now
   writeCache()
   return true
@@ -471,12 +493,8 @@ function due(now: number): boolean {
  * throws; the answer is for the next page load, or for a flag nobody read yet in this one.
  */
 export function refreshRemoteFlags(): Promise<void> {
-  return refreshFlags(false)
-}
-
-function refreshFlags(beforeEntry: boolean): Promise<void> {
   try {
-    load(beforeEntry)
+    load()
     if (inFlight) return inFlight
     readCache()
     const now = Date.now()
@@ -488,14 +506,6 @@ function refreshFlags(beforeEntry: boolean): Promise<void> {
     askedAt = now
     askedHere = true
     writeCache()
-    // The baseline entry has its own copy of this module. If it cannot see the request
-    // timestamp, leave the request to that entry so both copies cannot ask on this boot.
-    const persisted = beforeEntry ? parseJson(storageGet(REMOTE_FLAGS_CACHE_KEY)) : null
-    if (beforeEntry && (!isRecord(persisted) || persisted.asked !== now)) {
-      askedHere = false
-      settle()
-      return Promise.resolve()
-    }
     inFlight = request(body).finally(() => {
       inFlight = null
       settle()
@@ -550,15 +560,13 @@ function onDistinctId(id: string | null): void {
   }
 }
 
-/** Choose the graph once, before either app entry can run. The winning app starts analytics. */
-export async function selectCareerAtBoot(): Promise<boolean> {
-  if (analyticsOptedOut()) {
-    forget()
+/** Pin the first-paint decision before selecting a graph or mounting the app. */
+export function selectCareerAtBoot(): boolean {
+  try {
+    return isOn('career_mode', read('career_mode', false, true))
+  } catch {
     return false
   }
-  void refreshFlags(true)
-  await remoteFlagsReady()
-  return !analyticsOptedOut() && isOn('career_mode', read('career_mode', false, true))
 }
 
 export function installRemoteFlags(): void {
@@ -592,6 +600,7 @@ export function resetRemoteFlagsForTests(): void {
   current = {}
   overrides = {}
   cachedAt = 0
+  careerAt = 0
   askedAt = 0
   askedHere = false
   inFlight = null

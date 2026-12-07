@@ -75,6 +75,10 @@ export default defineConfig(({ command, mode }) => {
     },
     plugins: [
       react(),
+      playReference && {
+        name: 'career-play-reference',
+        transformIndexHtml: html => html.replace(/<html\b/, '<html data-career-play-reference'),
+      },
       nativeCompetitionBranding(nativeBuild),
       siteContentPages(!nativeBuild),
       unsubscribePage(!nativeBuild, env.VITE_SUPABASE_URL),

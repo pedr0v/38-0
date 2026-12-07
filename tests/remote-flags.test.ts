@@ -7,6 +7,7 @@
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
+import { bootShell } from './shell-boot'
 
 const KEY = 'phc_testKey1234567890'
 const ANON_ID = '0190b7a2-aaaa-7bbb-8ccc-0123456789ab'
@@ -1254,15 +1255,92 @@ describe('Career entry selection', () => {
     knownDevice()
   })
 
-  it('shares the selected flag and the request with the Career entry', async () => {
-    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+  it.each([false, true])('pins the cold graph before a slow answer, native=%s', async (native) => {
+    device.native = native
+    if (native) device.platform = 'ios'
+    localStorage.removeItem(ID_KEY)
+    let finish!: (response: Response) => void
+    const fetcher = stubFetch(() => new Promise(resolve => { finish = resolve }))
     const { flags } = await modules()
-    expect(await flags.selectCareerAtBoot()).toBe(true)
-    flags.installRemoteFlags()
-    await flags.refreshRemoteFlags()
+    expect(flags.selectCareerAtBoot()).toBe(false)
+    expect(fetcher).not.toHaveBeenCalled()
+    const pending = flags.refreshRemoteFlags()
+    finish(answerWith({ career_mode: { enabled: true } }))
+    await pending
+    expect(flags.remoteFlag('career_mode')).toBe(false)
+    expect(kept().flags.career_mode).toBe(true)
+    const next = await nextPageLoad()
+    expect(next.flags.selectCareerAtBoot()).toBe(true)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([false, true])('uses the inline decision even if the answer changes before mount, enabled=%s', async enabled => {
+    cache({ career_mode: enabled })
+    const root = bootShell()
+    const attribute = 'data-career-boot-flag'
+    expect(root.classList.contains('career-first-paint')).toBe(enabled)
+    document.documentElement.setAttribute(attribute, root.getAttribute(attribute)!)
+    try {
+      cache({ career_mode: !enabled })
+      const { flags } = await modules()
+      expect(flags.selectCareerAtBoot()).toBe(enabled)
+      expect(flags.remoteFlag('career_mode')).toBe(enabled)
+    } finally {
+      document.documentElement.removeAttribute(attribute)
+    }
+  })
+
+  it('expires a cached positive on a new page even if the refresh fails', async () => {
+    const { flags } = await modules()
+    const expires = flags.REMOTE_FLAGS_REFRESH_AFTER_MS
+    const now = Date.now()
+    vi.spyOn(Date, 'now').mockReturnValue(now)
+    cache({ career_mode: true }, now - expires + 1)
+    expect(bootShell().classList.contains('career-first-paint')).toBe(true)
+    expect(flags.selectCareerAtBoot()).toBe(true)
+    vi.mocked(Date.now).mockReturnValue(now + 1)
+    const fetcher = stubFetch(() => new Response(null, { status: 503 }))
+    expect(bootShell().classList.contains('career-first-paint')).toBe(false)
+    const next = await nextPageLoad()
+    await next.flags.refreshRemoteFlags()
+    expect(next.flags.selectCareerAtBoot()).toBe(false)
     expect(flags.remoteFlag('career_mode')).toBe(true)
     expect(fetcher).toHaveBeenCalledTimes(1)
-    expect(bodyOf(fetcher).distinct_id).toBe(ANON_ID)
+  })
+
+  it.each([
+    ['a partial answer', { errorsWhileComputingFlags: true }],
+    ['a quota limit', { quotaLimited: ['feature_flags'] }],
+  ])('does not extend the Career cache after %s', async (_name, extra) => {
+    const { flags } = await modules()
+    const now = Date.now()
+    cache({ career_mode: true }, now - flags.REMOTE_FLAGS_REFRESH_AFTER_MS)
+    stubFetch(() => answerWith({}, extra))
+    await flags.refreshRemoteFlags()
+    expect(kept().at).toBeGreaterThanOrEqual(now)
+    expect(kept().flags.career_mode).toBe(true)
+    expect(bootShell().classList.contains('career-first-paint')).toBe(false)
+    expect(flags.selectCareerAtBoot()).toBe(false)
+  })
+
+  it('keeps a cold page on Play after the flag request times out', async () => {
+    const { flags } = await modules()
+    vi.useFakeTimers()
+    const fetcher = vi.fn((_url: string, init: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init.signal?.addEventListener('abort', () => reject(init.signal?.reason), { once: true })
+    }))
+    vi.stubGlobal('fetch', fetcher)
+    try {
+      expect(flags.selectCareerAtBoot()).toBe(false)
+      const request = flags.refreshRemoteFlags()
+      await vi.advanceTimersByTimeAsync(5_000)
+      await request
+      expect(fetcher.mock.calls[0][1].signal?.aborted).toBe(true)
+      expect(flags.remoteFlag('career_mode')).toBe(false)
+      expect(kept().flags.career_mode).toBeUndefined()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('leaves the existing client’s opted-out cache and id cleared without requesting flags', async () => {
@@ -1271,29 +1349,10 @@ describe('Career entry selection', () => {
     localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
     localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ career_mode: true }))
     const { flags } = await modules()
-    expect(await flags.selectCareerAtBoot()).toBe(false)
+    expect(bootShell().classList.contains('career-first-paint')).toBe(false)
+    expect(flags.selectCareerAtBoot()).toBe(false)
     expect(fetcher).not.toHaveBeenCalled()
     expect(localStorage.getItem(CACHE_KEY)).toBeNull()
     expect(localStorage.getItem(ID_KEY)).toBeNull()
-  })
-
-  it('defers the POST to Play when the request time cannot be persisted', async () => {
-    const fetcher = stubFetch()
-    const storage = localStorage
-    vi.stubGlobal('localStorage', {
-      getItem: storage.getItem.bind(storage),
-      removeItem: storage.removeItem.bind(storage),
-      setItem(key: string, value: string) {
-        if (key === CACHE_KEY) throw new Error('storage unavailable')
-        storage.setItem(key, value)
-      },
-    })
-    try {
-      const { flags } = await modules()
-      expect(await flags.selectCareerAtBoot()).toBe(false)
-      expect(fetcher).not.toHaveBeenCalled()
-    } finally {
-      vi.unstubAllGlobals()
-    }
   })
 })

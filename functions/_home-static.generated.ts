@@ -10,6 +10,7 @@ export const EN_SHELL_COPY: Record<string, string> = {
   "signIn": "Sign in",
   "menuLabel": "Open menu",
   "railPlay": "Play",
+  "railCareer": "Career",
   "railMulti": "Multi",
   "railPassport": "Passport",
   "railProfile": "Profile",

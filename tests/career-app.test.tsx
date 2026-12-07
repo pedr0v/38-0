@@ -581,19 +581,74 @@ it('finishes the league in real Season without publishing an ordinary campaign r
 }, 60_000)
 
 
-async function startCareerGame(stage: 'draft' | 'season') {
+async function pickCareerDraftPlayers(picks: number) {
   fireEvent.click(await screen.findByRole('button', { name: 'Create Career' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Start Career' }))
-  const picks = stage === 'draft' ? 1 : 22
   for (let count = 0; count < picks; count++) {
     await screen.findByText(`Picked: ${count}`)
     fireEvent.click(await screen.findByRole('button', { name: 'Pick player' }))
   }
+}
+
+async function startCareerGame(stage: 'draft' | 'season') {
+  await pickCareerDraftPlayers(stage === 'draft' ? 1 : 22)
   if (stage === 'season') fireEvent.click(await screen.findByRole('button', { name: 'Finish draft' }))
   const marker = stage === 'draft' ? 'Picked: 1' : 'Playing league'
   await screen.findByText(marker)
   return marker
 }
+
+it.each(['finish draft', 'advance competition'] as const)(
+  'keeps the Play draft active when the Career build resolves after %s and a tab switch',
+  async (action) => {
+    const { loadDraftSnapshot } = await import('../src/persistence')
+    const { loadCareer, loadCareerDraft, loadCareerSeason } = await import('../src/career/persistence')
+    await mount('/', null, 'rail')
+    fireEvent.click(await screen.findByRole('button', { name: 'Start ordinary draft' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Pick ordinary player' }))
+    await screen.findByText('Play picks: 1')
+    const playPicks = loadDraftSnapshot(null)?.draft?.picks
+    expect(playPicks?.filter(Boolean)).toHaveLength(1)
+    fireEvent.click(screen.getByRole('link', { name: 'Career' }))
+
+    let transition: HTMLElement
+    if (action === 'finish draft') {
+      await pickCareerDraftPlayers(22)
+      transition = await screen.findByRole('button', { name: 'Finish draft' })
+    } else {
+      await startCareerGame('season')
+      fireEvent.click(screen.getByRole('button', { name: 'Finish competition' }))
+      transition = await screen.findByRole('button', { name: /Next competition/ })
+      await waitFor(() => expect(transition.hasAttribute('disabled')).toBe(false))
+    }
+    const gameFlow = await import('../src/gameFlow')
+    const buildSeason = gameFlow.buildSeasonFlow
+    const pending = Promise.withResolvers<Awaited<ReturnType<typeof buildSeason>>>()
+    const build = vi.spyOn(gameFlow, 'buildSeasonFlow').mockReturnValueOnce(pending.promise)
+    fireEvent.click(transition)
+    await waitFor(() => expect(build).toHaveBeenCalledOnce())
+
+    fireEvent.click(screen.getByRole('link', { name: 'Play' }))
+    await screen.findByText('Play picks: 1')
+    expect(location.pathname).toBe('/play')
+    const playHistory = history.state
+    const built = await buildSeason(...build.mock.calls[0])
+    await act(async () => { pending.resolve(built) })
+
+    expect(location.pathname).toBe('/play')
+    expect(history.state).toEqual(playHistory)
+    expect(screen.getByText('Play picks: 1')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Play' }).getAttribute('aria-current')).toBe('page')
+    expect(loadDraftSnapshot(null)?.draft?.picks).toEqual(playPicks)
+    if (action === 'finish draft') {
+      expect(loadCareer(null)?.status).toBe('drafting')
+      expect(loadCareerDraft(null)?.picked).toHaveLength(22)
+    } else {
+      expect(loadCareerSeason(null)?.config.careerCompetition).toBe('league')
+    }
+  },
+  60_000,
+)
 
 it.each(['draft', 'season'] as const)('cancels manual Career %s resume after switching to Play', async (stage) => {
   const first = await mount('/carreira', null, 'rail')

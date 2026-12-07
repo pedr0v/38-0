@@ -228,8 +228,8 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
 
   const handleFinishCareerDraft = async () => {
     if (!career || !careerDraft || !careerApi.isCareerDraftDone(careerDraft)) return
-    const ownerStillCurrent = careerOwnerGuard()
-    if (!ownerStillCurrent()) return
+    const stillCurrent = careerNavigationGuard()
+    if (!stillCurrent()) return
     const release = acquireStart()
     if (!release) return
     const owner = auth.userId
@@ -242,7 +242,7 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
         import('../engine/formations'),
         ensureCareerDraftPool(),
       ])
-      if (!ownerStillCurrent()) return
+      if (!stillCurrent()) return
       const request = careerApi.careerGameConfig(career, seed)
       const engineVersion = engineVersionForNewGame(request)
       const gameCfg: GameConfig = {
@@ -274,7 +274,7 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
       const xi = lineupToXI(matchRoster, lineup, formation)
       const team = buildUserTeam(gameCfg, xi)
       const built = await buildSeasonFlow(gameCfg, team, xi, null, null)
-      if (!ownerStillCurrent()) return
+      if (!stillCurrent()) return
 
       const liveRng = built.liveRng ?? newMatchRng()
       if (!saveGame({
@@ -600,8 +600,8 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
         career.activeSeed !== config.seed || career.matchesPlayedInSeason < careerMatchOffset + season.history.length) return
     const result = careerApi.careerCompetitionResult(activeCareerCompetition, season)
     if (!result) return
-    const ownerStillCurrent = careerOwnerGuard()
-    if (!ownerStillCurrent()) return
+    const stillCurrent = careerNavigationGuard()
+    if (!stillCurrent()) return
     const release = acquireStart()
     if (!release) return
     const owner = auth.userId
@@ -609,7 +609,7 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
     try {
       const [{ buildSeasonFlow, buildUserTeam, engineVersionForNewGame, newMatchRng }, { FORMATIONS }, { autoPickLineup, lineupToXI }] =
         await Promise.all([import('../gameFlow'), import('../engine/formations'), import('../engine/roster')])
-      if (!ownerStillCurrent()) return
+      if (!stillCurrent()) return
       const request = careerApi.careerGameConfig(career, config.seed, nextCareerCompetition, [...(config.careerResults ?? []), result])
       const engineVersion = engineVersionForNewGame(request)
       const gameCfg: GameConfig = {
@@ -628,7 +628,7 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
       const xi = lineupToXI(roster, lineup, formation)
       const team = buildUserTeam(gameCfg, xi)
       const built = await buildSeasonFlow(gameCfg, team, xi)
-      if (!ownerStillCurrent()) return
+      if (!stillCurrent()) return
       const nextSave: SaveData = {
         config: gameCfg,
         season: built.season,
@@ -641,9 +641,9 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
         savedAt: formatSaveTimestamp(),
       }
       if (!saveGame(nextSave, owner)) throw new Error('career-competition-save-failed')
-      await restoreSavedGame(nextSave, owner, ownerStillCurrent)
+      await restoreSavedGame(nextSave, owner, stillCurrent)
     } catch {
-      if (ownerStillCurrent()) {
+      if (stillCurrent()) {
         setCareerError(L('Não foi possível abrir a próxima competição. Tente novamente.', 'Could not open the next competition. Try again.', 'No se pudo abrir la próxima competición. Inténtalo de nuevo.'))
       }
     } finally {

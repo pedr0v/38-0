@@ -1,11 +1,13 @@
 # ADR 0002: Experimental 3D Manager broadcast
 
-The experimental pitch follows the radio clock and the match engine's published
-play events. It reads the active formation and lineup for solo Manager matches.
-It supports goal replay while the radio continues running. An unavailable
-module or WebGL context leaves the radio broadcast visible and in control.
+The 3D broadcast is independent of Career. It is off by default and requires
+`VITE_MATCH_3D=1` in local development. Production remains on the existing
+radio presentation. The opt-in viewer is limited to solo Manager matches,
+excluding Daily and practice runs.
 
-Enable the pitch in local development with `VITE_MATCH_3D=1 npm run dev`.
-Production bundles, Daily, and practice use the radio presentation.
+The viewer and Three.js are imported only where the enabled viewer renders.
+The deterministic engine supplies the match result; the renderer presents it.
+Renderer failure or a missing callback must return the match to its radio
+clock within a bounded wait. Cleanup must release the WebGL context.
 
-The 3D Manager broadcast originated in Vitor's prototype ([PR #9](https://github.com/pedr0v/38-0/pull/9)).
+Career persistence and management are reviewed and tested in their own PR.

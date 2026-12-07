@@ -1,0 +1,87 @@
+name: Billing store review rehearsal
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/billing-store-review.yml
+      - tests/billing-store-review.test.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  billing:
+    name: Billing (${{ matrix.graph }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - graph: integrated
+            ref: dcbea63933add1e1bdb236b898002294030ec674
+            tree: dac9ae15a108acd1c502a881d9f3ea5f298e8f33
+          - graph: play-reference
+            ref: d920cbeb799347c9801596e6e9d83a77c0153107
+            tree: 13b74f2e031ac5987cb1826e7d4ff293c34ae95f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: rehearsal
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: source/.nvmrc
+          package-manager-cache: false
+      - name: Verify the checked-out graph and its billing blobs
+        working-directory: source
+        env:
+          EXPECTED_REF: ${{ matrix.ref }}
+          EXPECTED_TREE: ${{ matrix.tree }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_REF"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          mkdir -p ../evidence
+          printf 'commit\t%s\ntree\t%s\n' "$EXPECTED_REF" "$EXPECTED_TREE" > ../evidence/graph.tsv
+          node --input-type=module <<'NODE' > ../evidence/billing-files.tsv
+          import { execFileSync } from 'node:child_process'
+          import { readFileSync } from 'node:fs'
+
+          const pin = JSON.parse(readFileSync('release/last-reviewed.json', 'utf8'))
+          for (const path of Object.keys(pin.billingFiles).sort()) {
+            const entry = execFileSync('git', ['ls-tree', 'HEAD', '--', path], { encoding: 'utf8' }).trim()
+            const [mode, , blob] = entry.split(/\s+/)
+            console.log(entry ? `${path}\t${mode}\t${blob}` : `${path}\tmissing`)
+          }
+          NODE
+          printf '%s\n' '8e3ef2a165454bb06c59284e33c74c6f8af55e997d70c9981ca161e0748ca983  ../evidence/billing-files.tsv' | sha256sum --check
+      - name: Install locked dependencies
+        working-directory: source
+        run: npm ci --no-audit --no-fund
+      - name: Run the synthetic checkout, restore, portal and trial cases
+        working-directory: source
+        run: |
+          test ! -e tests/billing-store-review.test.ts
+          cp ../rehearsal/tests/billing-store-review.test.ts tests/
+          sha256sum tests/billing-store-review.test.ts >> ../evidence/graph.tsv
+          npx --no-install vitest run --maxWorkers=2 \
+            --reporter=default --reporter=json --outputFile.json=../evidence/vitest.json \
+            tests/billing-store-review.test.ts \
+            tests/native-paywall.test.tsx tests/native-storeless-member-calls.test.tsx \
+            tests/native-member-price-fallback.test.tsx tests/subscription-screen.test.tsx \
+            tests/billing-region-client.test.ts tests/store-subscription-checkout.test.ts \
+            tests/member-trial-offer.test.tsx tests/member-trial-card.test.ts \
+            tests/member-trial-status.test.tsx tests/ota-billing-pin.test.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: billing-review-${{ matrix.graph }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,371 @@
+diff --git a/scripts/qa-career-integration/capture.mjs b/scripts/qa-career-integration/capture.mjs
+--- a/scripts/qa-career-integration/capture.mjs
++++ b/scripts/qa-career-integration/capture.mjs
+@@ -12,8 +12,6 @@
+ const save = JSON.parse(fixture)
+ const fixtureSha256 = createHash('sha256').update(fixture).digest('hex')
+ const scenarioResults = []
+-const localeLabels = { pt: 'Carreira', en: 'Career', es: 'Carrera' }
+-const navSelector = mobile ? '.app-tabbar' : '.app-rail-nav'
+ const field = '.match-pitch-3d-canvas canvas'
+ 
+ for (let attempt = 0; ; attempt += 1) {
+@@ -93,127 +91,178 @@
+   return widths
+ }
+ 
+-for (const [language, label] of Object.entries(localeLabels)) {
+-  for (const width of (mobile ? [360, 390] : [1440])) {
+-    await scenario(`menu-${language}-${width}`, { language, width }, async (page, _requests, openPage) => {
+-      await page.goto(origin + '/', { waitUntil: 'domcontentloaded' })
+-      const nav = page.locator(navSelector)
+-      const item = tab => nav.locator(`[data-tab="${tab}"]`)
+-      await item('career').waitFor()
+-      assert.deepEqual(await nav.locator('[data-tab]').evaluateAll(elements => elements.map(element => element.dataset.tab)),
+-        ['play', 'career', 'multi', 'passport', 'profile'])
+-      assert.equal(await item('career').getAttribute('aria-label'), label)
+-      const menuWidths = await noOverflow(page)
+-      if (language === 'pt' && width !== 360) await screenshot(page, 'menu-carreira')
+-      await item('career').click()
+-      await pathIs(page, '/carreira')
+-      await page.locator('.career-hub h1').waitFor()
+-      assert.equal(await page.locator('.career-hub h1').textContent(), label)
+-      assert.equal(await item('career').getAttribute('aria-current'), 'page')
+-      const hubWidths = await noOverflow(page)
+-      if (language === 'pt' && width !== 360) await screenshot(page, 'hub-carreira')
+-      await item('multi').click()
+-      await pathIs(page, '/multi')
+-      await page.goBack({ waitUntil: 'domcontentloaded' })
+-      await pathIs(page, '/carreira')
+-      await page.locator('.career-hub h1').waitFor()
+-      await page.goForward({ waitUntil: 'domcontentloaded' })
+-      await pathIs(page, '/multi')
+-      const directPage = await openPage()
+-      await directPage.goto(origin + '/carreira', { waitUntil: 'commit' })
+-      await directPage.locator('.career-hub h1').waitFor()
+-      assert.equal(await directPage.locator(`${navSelector} [data-tab="career"]`).getAttribute('aria-current'), 'page')
+-      return { menuWidths, hubWidths, label }
++function assertSeed21({ score, match, scoreChanges, clockPairs }) {
++  assert.equal(fixtureSha256, '729a128c5e02d1e34cfeefd78310d6028d1ca21da375c8370a7e780839f9f7d9')
++  assert.equal(score, '0 × 5')
++  assert.deepEqual(match.score, { homeGoals: 0, awayGoals: 5 })
++  assert.deepEqual(match.events, [
++    { minute: 16, team: 'opp', scorer: 'Club 19 Player 11', assist: 'Club 19 Player 7' },
++    { minute: 18, team: 'opp', scorer: 'Club 19 Player 10' },
++    { minute: 25, team: 'opp', scorer: 'Club 19 Player 11' },
++    { minute: 28, team: 'opp', scorer: 'Club 19 Player 11', assist: 'Club 19 Player 8' },
++    { minute: 48, team: 'opp', scorer: 'Club 19 Player 9' },
++  ])
++  assert.deepEqual(match.incidents, [{ minute: 85, icon: '🟨', text: 'Player 2 booked (1/3)' }])
++  assert.deepEqual(scoreChanges, [0, 16, 18, 25, 28, 48].map((minute, index) => ({ score: `0 × ${index}`, clock: `${minute}′` })))
++
++  const halftime = clockPairs.findIndex(frame => frame.clock === 'HALF-TIME')
++  assert.ok(halftime > 0, 'Missing half-time transition')
++  assert.ok(clockPairs.slice(0, halftime).some(frame => frame.whistle === 'Half-time whistle' &&
++    frame.clock === '45+5′' && frame.hud === frame.clock), 'Missing 3D half-time whistle at 45+5′')
++  const secondHalf = clockPairs.slice(halftime + 1)
++  const finalAddedTime = secondHalf.findIndex(frame => frame.clock === '90+3′' && frame.hud === frame.clock)
++  assert.ok(finalAddedTime >= 0, 'Missing 3D added time at 90+3′')
++  const finalFrames = secondHalf.slice(finalAddedTime)
++  const sceneExit = finalFrames.findIndex(frame => !frame.hud)
++  const finalWhistle = finalFrames.findIndex(frame => frame.whistle === 'Full-time' &&
++    frame.clock === '90+3′' && frame.hud === frame.clock)
++  assert.ok(finalWhistle >= 0 && sceneExit > finalWhistle, 'Missing 3D final whistle at 90+3′ before scene exit')
++
++  let previousMinute = 0
++  const addedTime = { 45: new Set(), 90: new Set() }
++  for (const { clock, hud } of clockPairs) {
++    if (clock === 'HALF-TIME') {
++      previousMinute = 45
++      continue
++    }
++    if (!clock || !hud) continue
++    assert.equal(clock, hud, `Scoreboard and pitch clock disagree: ${clock} / ${hud}`)
++    const parts = /^(\d+)(?:\+(\d+))?′$/u.exec(clock)
++    assert.ok(parts, `Unknown clock label: ${clock}`)
++    const minute = Number(parts[1])
++    const extra = Number(parts[2] ?? 0)
++    if (extra) {
++      assert.ok(addedTime[minute], `Unexpected added-time period: ${clock}`)
++      addedTime[minute].add(extra)
++    }
++    assert.ok(minute + extra >= previousMinute, `Clock went backward to ${clock} after ${previousMinute}`)
++    previousMinute = minute + extra
++  }
++  assert.deepEqual([...addedTime[45]], [1, 2, 3, 4, 5])
++  assert.deepEqual([...addedTime[90]], [1, 2, 3])
++}
++
++async function observeKits(page, patron) {
++  if (patron) {
++    // Override only the viewer's auth input and the club profile's DB client.
++    // The app's session, offline save, RPC mapping, and kit resolution remain real.
++    await page.route(/\/src\/components\/MatchPitchViewer\.tsx(?:\?|$)/, async route => {
++      const response = await route.fetch()
++      const body = await response.text()
++      const auth = '"/src/authContext.ts"'
++      assert.ok(body.includes(auth))
++      await route.fulfill({ response, body: body.replace(auth, '"/src/authContext.ts?qa-patron"') })
+     })
+-  }
+-}
+-
+-await scenario('career-disabled', { enabled: false }, async (page, requests, openPage) => {
+-  await page.goto(origin + '/', { waitUntil: 'domcontentloaded' })
+-  await page.locator(`${navSelector} [data-tab="play"]`).waitFor()
+-  assert.equal(await page.locator(`${navSelector} [data-tab="career"]`).count(), 0)
+-  for (const direct of ['/carreira', '/carreira/jogo']) {
+-    const redirect = await openPage()
+-    await redirect.goto(origin + direct, { waitUntil: 'commit' }).catch(error => {
+-      if (!String(error.message).includes('interrupted by another navigation')) throw error
++    await page.route(/\/src\/authContext\.ts\?qa-patron$/, route => route.fulfill({
++      contentType: 'text/javascript', body: `export function useAuth() { return { patron: true, userId: 'qa-player' } }`,
++    }))
++    await page.route(/\/src\/clubProfile\.ts(?:\?|$)/, async route => {
++      const response = await route.fetch()
++      const body = await response.text()
++      const db = '"/src/lib/supabase.ts"'
++      assert.ok(body.includes(db))
++      await route.fulfill({ response, body: body.replace(db, '"/src/lib/supabase.ts?qa-club-profile"') })
+     })
+-    await redirect.waitForURL(origin + '/', { waitUntil: 'domcontentloaded' })
+-    await redirect.locator(`${navSelector} [data-tab="play"][aria-current="page"]`).waitFor()
+-    assert.equal(await redirect.locator('.career-hub').count(), 0)
+-  }
+-  const featureRequests = requests.filter(path => path.startsWith('/src/career/') || path.includes('CareerHub'))
+-  assert.deepEqual(featureRequests, [])
+-  await screenshot(page, 'carreira-desligada')
+-  return { featureRequests, widths: await noOverflow(page) }
+-})
+-
+-await scenario('create-and-resume', {}, async page => {
+-  await page.goto(origin + '/carreira', { waitUntil: 'domcontentloaded' })
+-  await page.getByLabel('Manager name').fill('QA Manager')
+-  await page.getByLabel('Club name').fill('QA Fixture FC')
+-  await page.getByRole('button', { name: /Sign contract & create club/ }).click()
+-  const club = page.getByRole('heading', { name: 'QA Fixture FC', exact: true })
+-  await club.waitFor()
+-  const checkpoint = async () => page.evaluate(() => localStorage.getItem('38-0:career'))
+-  assert.ok((await checkpoint())?.includes('QA Fixture FC'))
+-  await page.reload({ waitUntil: 'domcontentloaded' })
+-  await club.waitFor()
+-  await screenshot(page, 'clube-retomado')
+-  return { club: await club.textContent(), widths: await noOverflow(page) }
+-})
+-
+-await scenario('career-draft-and-match', {}, async page => {
+-  await page.goto(origin + '/carreira', { waitUntil: 'domcontentloaded' })
+-  await page.getByLabel('Manager name').fill('QA Manager')
+-  await page.getByLabel('Club name').fill('QA Fixture FC')
+-  await page.getByRole('button', { name: /Sign contract & create club/ }).click()
+-  await page.getByRole('button', { name: /Draft Squad/ }).click()
+-  await pathIs(page, '/carreira/jogo')
+-  for (let pick = 1; pick <= 22; pick += 1) {
+-    const heading = page.getByRole('heading', { name: `Pick ${pick} of 22`, exact: true })
+-    await heading.waitFor()
+-    if (pick === 2) {
+-      await screenshot(page, 'carreira-draft')
+-      await page.reload({ waitUntil: 'domcontentloaded' })
+-      const resume = page.getByRole('button', { name: /Continue Squad Draft/ })
+-      await Promise.race([heading.waitFor(), resume.waitFor()])
+-      if (await resume.isVisible()) await resume.click()
+-      await heading.waitFor()
+-      await pathIs(page, '/carreira/jogo')
++    await page.route(/\/src\/lib\/supabase\.ts\?qa-club-profile$/, route => route.fulfill({
++      contentType: 'text/javascript', body: `export async function getSupabase() {
++        return { async rpc(name, args) {
++          if (name !== 'club_profile' || args.p_slug !== null || args.p_user_key !== null) throw new Error('Unexpected club RPC')
++          window.qaClubProfileCalls = (window.qaClubProfileCalls || 0) + 1
++          return { data: { display_name: 'QA Player', is_owner: true, is_member: true,
++            is_patron: ${patron === 'active'}, club_identity: { kit: 'sleeves', kitPrimary: '#ca0020', kitSecondary: '#f2a941' } }, error: null }
++        } }
++      }`,
++    }))
++  }
++  await page.route(/\/src\/components\/MatchPitch3D\.tsx(?:\?|$)/, async route => {
++    const response = await route.fetch()
++    const body = await response.text()
++    const paint = 'renderer.render(scene, camera);'
++    assert.ok(body.includes(paint))
++    const probe = `if (window.qaKitMaterials !== appliedKits) {
++      window.qaKitMaterials = appliedKits;
++      const observed = {};
++      scene.traverse(object => {
++        const material = object.material;
++        if (!material?.name || !material.color) return;
++        const map = material.map;
++        const colors = new Set();
++        if (map?.image?.data) {
++          const bytes = map.image.data;
++          for (let i = 0; i < bytes.length; i += 4) {
++            colors.add(((bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2]).toString(16).padStart(6, '0'));
++          }
++        }
++        observed[material.name] = { color: material.color.getHexString(), pattern: [...colors].sort() };
++      });
++      window.qaKits = observed;
++    }`
++    await route.fulfill({ response, body: body.replace(paint, `${paint}\n${probe}`) })
++  })
++}
++
++async function verifyKits(page, patron) {
++  const primary = patron === 'active' ? 'ca0020' : '000000'
++  if (patron) await page.waitForFunction(() => window.qaClubProfileCalls > 0)
++  await page.waitForFunction(color => window.qaKits?.['left-shirt']?.color === color, primary)
++  const kits = await page.evaluate(() => window.qaKits)
++  assert.deepEqual(kits['left-shirt'], { color: primary, pattern: [] })
++  assert.deepEqual(kits['left-sleeves'], { color: patron === 'active' ? 'f2a941' : primary, pattern: [] })
++  assert.equal(kits['left-shorts'].color, primary)
++  assert.equal(kits['left-socks'].color, primary)
++  const visitingStrip = patron === 'active'
++    ? { shirt: { color: '171717', pattern: [] }, shorts: '171717', socks: '171717' }
++    : { shirt: { color: 'ffffff', pattern: ['6cabdd', 'ffffff'] }, shorts: 'ffffff', socks: '6cabdd' }
++  assert.deepEqual(kits['right-shirt'], visitingStrip.shirt)
++  assert.equal(kits['right-shorts'].color, visitingStrip.shorts)
++  assert.equal(kits['right-socks'].color, visitingStrip.socks)
++  const colors = [primary, ...(visitingStrip.shirt.pattern.length ? visitingStrip.shirt.pattern : [visitingStrip.shirt.color]),
++    ...(patron === 'active' ? ['f2a941'] : [])]
++  const channels = color => [0, 2, 4].map(i => parseInt(color.slice(i, i + 2), 16))
++  for (const side of ['left', 'right']) {
++    const shirt = kits[`${side}-keeper-shirt`]
++    assert.deepEqual(shirt.pattern, [])
++    for (const part of ['sleeves', 'shorts', 'socks']) assert.equal(kits[`${side}-keeper-${part}`].color, shirt.color)
++    for (const other of colors) {
++      const rgb = channels(other)
++      assert.ok(Math.hypot(...channels(shirt.color).map((channel, i) => channel - rgb[i])) >= 125)
+     }
+-    await page.getByRole('button', { name: /Draft to squad/ }).first().click()
+-  }
+-  await page.getByRole('button', { name: /Enter Locker Room & Start Season/ }).click()
+-  await pathIs(page, '/carreira/jogo')
+-  await page.getByRole('button', { name: /^Play round 1/i }).click()
+-  const pitch = page.locator(field).first()
+-  await pitch.waitFor({ timeout: 30000 })
+-  await pitch.scrollIntoViewIfNeeded()
+-  await page.waitForTimeout(1600)
+-  await screenshot(page, 'carreira-partida-3d')
+-  const campaignUntouched = await page.evaluate(() => localStorage.getItem('38-0:save') === null)
+-  assert.ok(campaignUntouched, 'Career play wrote a regular campaign save')
+-  return { picks: 22, campaignUntouched, widths: await noOverflow(page) }
+-})
++    colors.push(shirt.color)
++  }
++  const label = patron ? `patron-${patron}` : 'stock'
++  await screenshot(page, `kits-${label}`)
++  await saveJson(`kits-${label}.json`, kits)
++  return kits
++}
+ 
+ async function manager(page, requests, options) {
++  if (!options.abortScene && !options.loseContext && !options.loseBeforeWhistle) await observeKits(page, options.patron)
+   await page.goto(origin + '/play', { waitUntil: 'domcontentloaded' })
+   const speed = (await page.locator('.speed-row .chip.active').first().innerText()).trim()
+   assert.match(speed, /normal/i)
+   if (options.abortScene) await page.route('**/src/components/MatchPitch3D.tsx*', route => route.abort())
+-  await page.evaluate(() => {
++  await page.evaluate(loseBeforeWhistle => {
+     window.qaScoreChanges = []
+     window.qaClockPairs = []
+     new MutationObserver(() => {
+       const live = document.querySelector('.broadcast-pitch:has(.live-dot)')
+       const score = live?.querySelector('.score')?.textContent?.trim()
+-      const clock = live?.querySelector('.round-label .mono')?.textContent?.trim()
+-      const hud = document.querySelector('.match-pitch-3d-clock')?.textContent?.trim()
++      const clock = live?.querySelector('.round-label .mono')?.textContent?.trim() ?? null
++      const frame = live?.closest('.match-card.live, .match-shell')
++      const canvas = frame?.querySelector('.match-pitch-3d-canvas canvas')
++      const hud = canvas ? frame.querySelector('.match-pitch-3d-clock')?.textContent?.trim() ?? null : null
++      const whistle = canvas ? frame.querySelector('.match-pitch-3d-replay-badge[role="status"]')?.textContent?.trim() ?? null : null
+       if (score && window.qaScoreChanges.at(-1)?.score !== score) window.qaScoreChanges.push({ score, clock })
+       const previous = window.qaClockPairs.at(-1)
+-      if (clock && hud && (previous?.clock !== clock || previous?.hud !== hud)) window.qaClockPairs.push({ clock, hud })
++      if ((clock || hud || previous) && (previous?.clock !== clock || previous?.hud !== hud || previous?.whistle !== whistle)) {
++        window.qaClockPairs.push({ clock, hud, whistle })
++      }
++      if (loseBeforeWhistle && clock === '90+3′' && hud === clock && !whistle && !window.qaLostBeforeWhistle) {
++        window.qaLostBeforeWhistle = { clock, hud, whistle }
++        canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))
++      }
+     }).observe(document.body, { subtree: true, childList: true, characterData: true })
+-  })
++  }, Boolean(options.loseBeforeWhistle))
+   await page.getByRole('button', { name: /^Play round 1/i }).click()
+   const live = page.locator('.broadcast-pitch:has(.live-dot)')
+   if (options.abortScene) {
+@@ -239,13 +288,17 @@
+     return { injected, radioReachedHalftime: true }
+   }
+   await page.waitForTimeout(1600)
+-  await screenshot(page, 'bonequinhos-campo')
++  if (!options.loseBeforeWhistle) {
++    const kits = await verifyKits(page, options.patron)
++    if (options.patron) return { kits }
++    await screenshot(page, 'bonequinhos-campo')
++  }
+   const frameSize = await pitch.evaluate(canvas => ({ width: canvas.width, height: canvas.height }))
+   assert.ok(frameSize.width > 0 && frameSize.height > 0)
+   const resume = page.getByRole('button', { name: /Play on/i })
+   await resume.waitFor({ timeout: 90000 })
+   assert.match(await page.locator('body').innerText(), /HALF-TIME/i)
+-  await screenshot(page, 'intervalo')
++  if (!options.loseBeforeWhistle) await screenshot(page, 'intervalo')
+   await resume.click()
+   await live.evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }))
+   await page.waitForFunction(() => JSON.parse(localStorage.getItem('38-0:save'))?.season.history.length === 1, null, { timeout: 90000 })
+@@ -253,16 +306,28 @@
+     match: JSON.parse(localStorage.getItem('38-0:save')).season.history[0],
+     scoreChanges: window.qaScoreChanges,
+     clockPairs: window.qaClockPairs,
++    loss: window.qaLostBeforeWhistle ?? null,
+   }))
+   const score = (await page.locator('.broadcast-pitch .score, .match-card .score').first().innerText().catch(() => '')).trim()
+   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
++  if (options.loseBeforeWhistle) {
++    assert.deepEqual(finish.loss, { clock: '90+3′', hud: '90+3′', whistle: null })
++    assert.equal(await pitch.count(), 0)
++    assert.throws(() => assertSeed21({ score, ...finish }), /Missing 3D final whistle at 90\+3′ before scene exit/u)
++    await saveJson('final-whistle-negative.json', { score, ...finish })
++    return { score, rejectedAfterContextLoss: true }
++  }
+   await screenshot(page, 'placar-final')
+   await saveJson('manager-solo.json', { score, speed, frameSize, fixtureSha256, ...finish })
+-  assert.equal(score, `${finish.match.score.homeGoals} × ${finish.match.score.awayGoals}`)
++  assertSeed21({ score, ...finish })
+   return { score, frameSize, goalMinutes: finish.match.events.map(event => event.minute), clockSamples: finish.clockPairs.length }
+ }
+ 
+ await scenario('manager-seed-21', { campaign: save, legacyShell: true, video: !mobile }, (page, requests) => manager(page, requests, { abortScene: false }))
++for (const patron of ['active', 'expired']) {
++  await scenario(`manager-patron-${patron}`, { campaign: save, legacyShell: true }, (page, requests) => manager(page, requests, { patron }))
++}
++await scenario('manager-final-whistle-negative', { campaign: save, legacyShell: true }, (page, requests) => manager(page, requests, { loseBeforeWhistle: true }))
+ await scenario('manager-radio-fallback', { campaign: save, legacyShell: true }, (page, requests) => manager(page, requests, { abortScene: true }))
+ await scenario('manager-webgl-context-loss', { campaign: save, legacyShell: true }, (page, requests) => manager(page, requests, { loseContext: true }))
+ await browser.close()
+diff --git a/scripts/qa-career-integration/run.sh b/scripts/qa-career-integration/run.sh
+--- a/scripts/qa-career-integration/run.sh
++++ b/scripts/qa-career-integration/run.sh
+@@ -87,7 +87,7 @@
+ for file in results.json manager-solo.json manager-solo-restored.webm menu-carreira.png hub-carreira.png carreira-desligada.png clube-retomado.png carreira-draft.png carreira-partida-3d.png bonequinhos-campo.png intervalo.png placar-final.png fallback-radio.png; do
+   docker cp "$recorder:/output/$file" "$evidence/$file" 2>/dev/null || true
+ done
+-for scenario in create-and-resume career-draft-and-match manager-seed-21 manager-radio-fallback career-disabled; do
++for scenario in manager-seed-21 manager-patron-active manager-patron-expired manager-radio-fallback manager-webgl-context-loss manager-final-whistle-negative; do
+   file="failure-$scenario.png"
+   docker cp "$recorder:/output/$file" "$evidence/$file" 2>/dev/null || true
+ done
+@@ -98,3 +98,13 @@
+   exit 1
+ fi
+ test "$record_status" -eq 0
++for file in kits-{stock,patron-active,patron-expired}.{png,json} final-whistle-negative.json; do
++  rm -f -- "$evidence/$file"
++  if ! docker cp "$recorder:/output/$file" "$evidence/$file" || [[ ! -s "$evidence/$file" ]]; then
++    echo "Required evidence missing or empty on $QA_SURFACE: $file" >&2
++    exit 1
++  fi
++  if [[ "$file" == *.json ]]; then
++    jq -e 'type == "object"' "$evidence/$file" >/dev/null
++  fi
++done

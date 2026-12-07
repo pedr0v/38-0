@@ -1,0 +1,701 @@
+diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
+--- a/src/screens/Season.tsx
++++ b/src/screens/Season.tsx
+@@ -527,6 +527,7 @@
+   const matchKey = live ? `fan:${season.id}:${season.history.length}` : liveMatch ? `manager:${season.id}:${season.history.length}` : null
+   const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
+   const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
++  const [pitchClock, setPitchClock] = useState<{ matchKey: string; minute: number; label: string } | null>(null)
+   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
+   const matchSegment: MatchSegment = matchKey !== null && segmentPick?.match === matchKey ? segmentPick.key : 'plays'
+   const pitchOnScreen = !shell || rail || matchSegment === 'plays'
+@@ -2471,6 +2472,8 @@
+       go,
+       neutralVenue,
+     )
++    const sceneHome = home || neutralVenue
++    const [sceneLeft, sceneRight] = sceneHome === home ? [leftSide, rightSide] : [rightSide, leftSide]
+     const city = cityByLabel(label, opponent)
+     const shootoutPresentation = shootout && clock >= matchEnd && (() => {
+           const shown = shootout.slice(0, kicksShown)
+@@ -2499,12 +2502,16 @@
+     // In the app shell the two notes after the clock sit on the dark band of the scoreboard: they
+     // take a colour that reads on it (SeasonShell.css) in place of the red of the site.
+     const clockNote = shell ? { className: 'mono match-board-alert' } : { className: 'mono', style: { color: 'var(--red)' } }
++    const addedTimeLabel = pitchClock && pitchClock.matchKey === matchKey &&
++      (pitchClock.minute !== 45 || !liveMatch?.halftimeDone) &&
++      displayClock >= pitchClock.minute - 1 && displayClock <= pitchClock.minute ? pitchClock.label : null
++    const sceneClockLabel = addedTimeLabel ?? `${Math.min(matchEnd, displayClock)}′`
+     const board = {
+       label: displayFixtureLabel(label),
+       progress: displayClock / matchEnd,
+       labelSuffix: city ? <> · 📍 {city}</> : null,
+       clock: options.halftime ? L('INTERVALO', 'HALF-TIME', 'MEDIO TIEMPO')
+-        : periodEnd ? `${periodEnd.minute}′ +${periodEnd.addedMinutes}` : `${Math.min(matchEnd, displayClock)}′`,
++        : periodEnd && pitchStatus?.matchKey !== matchKey && !addedTimeLabel ? `${periodEnd.minute}′ +${periodEnd.addedMinutes}` : sceneClockLabel,
+       afterClock: <>
+         {displayClock > 90 && <span {...clockNote}> · {L('PRORROGAÇÃO', 'EXTRA TIME', 'PRÓRROGA')}</span>}
+         {!!options.sentOff && (
+@@ -2587,22 +2594,27 @@
+         nextPenalty={nextPenalty}
+         periodEnd={periodEnd}
+         onPeriodEnd={(period) => { if (presentation) presentation.showNext(period.index) }}
++        onAddedTimeChange={(minute, label) => setPitchClock({ matchKey, minute, label })}
+         onGoal={(goal) => { if (presentation && goal.event === upcomingGoal) presentation.showNext(goal.index) }}
+         onFoul={(foul) => { if (presentation && foul.incident === upcomingFoul) presentation.showNext(foul.index) }}
+         onPenalty={(penalty) => { if (presentation && penalty.incident === upcomingPenalty) presentation.showNext(penalty.index) }}
+         canReplay={!halftimeKickoffPending && !liveMatch?.secondHalfKickoffPending && presentation === null && !shootoutPresentation}
+         clock={displayClock}
++        clockLabel={sceneClockLabel}
+         matchEnd={matchEnd}
+         halftime={halftimeKickoffPending}
+         secondHalf={liveMatch?.halftimeDone}
+         onSecondHalfKickoff={() => setLiveMatch((match) => match?.secondHalfKickoffPending
+           ? { ...match, secondHalfKickoffPending: false }
+           : match)}
+-        home={home || neutralVenue}
+-        leftName={leftSide.name}
+-        rightName={rightSide.name}
+-        leftGoals={leftSide.goals}
+-        rightGoals={rightSide.goals}
++        home={sceneHome}
++        userIsHome={home}
++        userTeam={seasonWorldCupMatch && season.worldCupTeam ? season.worldCupTeam : season.teams[season.userIndex]}
++        opponentTeam={season.teams[opponent]}
++        leftName={sceneLeft.name}
++        rightName={sceneRight.name}
++        leftGoals={sceneLeft.goals}
++        rightGoals={sceneRight.goals}
+         onScreen={pitchOnScreen}
+         paused={Boolean(live?.paused || liveMatch?.paused || options.halftime)}
+         speed={speed === 'normal' ? 'normal' : 'fast'}
+diff --git a/src/components/MatchPitchViewer.tsx b/src/components/MatchPitchViewer.tsx
+--- a/src/components/MatchPitchViewer.tsx
++++ b/src/components/MatchPitchViewer.tsx
+@@ -1,4 +1,9 @@
+-import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
++import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react'
++import { useAuth } from '../authContext'
++import type { ClubIdentity } from '../clubIdentity'
++import { fetchClubProfile } from '../clubProfile'
++import type { TeamInfo } from '../engine/team'
++import { soloMatchKits } from '../match3d/kits'
+ import { L } from '../i18n'
+ import { isWebGLAvailable } from '../match3d/support'
+ import './MatchPitch3D.css'
+@@ -23,13 +28,16 @@
+   replaying: boolean
+ }
+ 
+-interface Props extends Omit<ComponentProps<typeof LazyMatchPitch3D>, 'onReady' | 'onUnavailable' | 'onReplayAvailable' | 'onReplayEnd' | 'isReplay'> {
++interface Props extends Omit<ComponentProps<typeof LazyMatchPitch3D>, 'onReady' | 'onUnavailable' | 'onReplayAvailable' | 'onReplayEnd' | 'isReplay' | 'kits'> {
++  userTeam: Pick<TeamInfo, 'id' | 'colors'>
++  opponentTeam: Pick<TeamInfo, 'id' | 'colors'>
++  userIsHome: boolean
+   matchKey: string
+   canReplay: boolean
+   onStatusChange: (status: MatchPitchStatus | null) => void
+ }
+ 
+-export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props }: Props) {
++export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, userTeam, opponentTeam, userIsHome, ...props }: Props) {
+   const [webglOk, setWebglOk] = useState(() => isWebGLAvailable())
+   const [visible, setVisible] = useState(true)
+   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
+@@ -37,6 +45,33 @@
+   const [replayMinute, setReplayMinute] = useState<number | null>(null)
+   const [replaying, setReplaying] = useState(false)
+   const active = webglOk && visible && pageVisible
++  const auth = useAuth()
++  const patronId = auth.patron ? auth.userId : null
++  const [club, setClub] = useState<{ userId: string; identity: ClubIdentity } | null>(null)
++  const [previousPatronId, setPreviousPatronId] = useState(patronId)
++  if (previousPatronId !== patronId) {
++    setPreviousPatronId(patronId)
++    setClub(null)
++  }
++  const identity = club?.userId === patronId ? club.identity : null
++  const home = props.home
++  const kits = useMemo(() => {
++    const [user, opponent] = soloMatchKits(
++      userTeam.colors, opponentTeam.colors, userIsHome, { identity, patron: Boolean(patronId) },
++      { user: userTeam.id, opponent: opponentTeam.id },
++    )
++    return home ? [user, opponent] as const : [opponent, user] as const
++  }, [userTeam, opponentTeam, userIsHome, home, identity, patronId])
++
++  useEffect(() => {
++    if (!webglOk || !patronId) return
++    let current = true
++    void fetchClubProfile(null).then((profile) => {
++      if (!current) return
++      setClub(profile?.isOwner && profile.isPatron ? { userId: patronId, identity: profile.identity } : null)
++    }).catch(() => { if (current) setClub(null) })
++    return () => { current = false }
++  }, [webglOk, patronId])
+ 
+   useEffect(() => {
+     const updateVisibility = () => {
+@@ -96,6 +131,7 @@
+         <Suspense fallback={null}>
+           <LazyMatchPitch3D
+             {...props}
++            kits={kits}
+             isReplay={replaying}
+             onReady={handleReady}
+             onUnavailable={handleUnavailable}
+diff --git a/src/components/MatchPitch3D.tsx b/src/components/MatchPitch3D.tsx
+--- a/src/components/MatchPitch3D.tsx
++++ b/src/components/MatchPitch3D.tsx
+@@ -2,6 +2,7 @@
+ import * as THREE from 'three'
+ import type { PlayStyle } from '../engine/sim'
+ import { L } from '../i18n'
++import { goalkeeperMatchKits, multiplayerMatchKits, type MatchKit } from '../match3d/kits'
+ import { BALL_RADIUS, FIXED_DT } from '../match3d/physics'
+ import {
+   createSim3DState,
+@@ -36,6 +37,9 @@
+   rightName: string
+   leftGoals: number
+   rightGoals: number
++  kits?: readonly [MatchKit, MatchKit]
++  clockLabel?: string
++  onAddedTimeChange?: (minute: number, label: string) => void
+   onScreen?: boolean
+   paused?: boolean
+   speed?: 'normal' | 'fast'
+@@ -94,12 +98,56 @@
+   prevZ: number
+ }
+ 
+-interface KitColors {
+-  shirt: number
+-  shorts: number
+-  socks: number
+-  skin: number
+-  hair: number
++type KitMaterials = ReturnType<typeof createKitMaterials>
++const defaultKits = multiplayerMatchKits()
++
++function createKitMaterials(prefix: string) {
++  return {
++    shirt: new THREE.MeshStandardMaterial({ name: prefix + '-shirt', roughness: 0.68 }),
++    sleeves: new THREE.MeshStandardMaterial({ name: prefix + '-sleeves', roughness: 0.68 }),
++    shorts: new THREE.MeshStandardMaterial({ name: prefix + '-shorts', roughness: 0.75 }),
++    socks: new THREE.MeshStandardMaterial({ name: prefix + '-socks', roughness: 0.78 }),
++  }
++}
++
++function shirtPatternTexture(kit: MatchKit): THREE.DataTexture | null {
++  if (kit.kit === 'plain' || kit.kit === 'sleeves') return null
++  const width = 64
++  const height = 32
++  const data = new Uint8Array(width * height * 4)
++  const primary = new THREE.Color(kit.kitPrimary).getHex()
++  const secondary = new THREE.Color(kit.kitSecondary).getHex()
++  for (let y = 0; y < height; y += 1) {
++    const v = (y + 0.5) / height
++    for (let x = 0; x < width; x += 1) {
++      const u = (x + 0.5) / width
++      const across = Math.cos(u * Math.PI * 2)
++      const alternate = kit.kit === 'stripes' ? Math.floor(u * 12) % 2 === 0
++        : kit.kit === 'hoops' ? Math.floor(v * 7) % 2 === 1
++        : kit.kit === 'halves' ? across > 0
++        : Math.abs(v - 0.5 - across * 0.35) < 0.12
++      const color = alternate ? secondary : primary
++      data.set([color >> 16, (color >> 8) & 255, color & 255, 255], (y * width + x) * 4)
++    }
++  }
++  const texture = new THREE.DataTexture(data, width, height)
++  texture.colorSpace = THREE.SRGBColorSpace
++  texture.wrapS = THREE.RepeatWrapping
++  texture.magFilter = THREE.LinearFilter
++  texture.minFilter = THREE.LinearMipmapLinearFilter
++  texture.generateMipmaps = true
++  texture.needsUpdate = true
++  return texture
++}
++
++function updateKitMaterials(materials: KitMaterials, kit: MatchKit) {
++  materials.shirt.map?.dispose()
++  materials.shirt.map = shirtPatternTexture(kit)
++  materials.shirt.color.set(materials.shirt.map ? '#ffffff' : kit.kitPrimary)
++  materials.shirt.needsUpdate = true
++  materials.sleeves.color.set(kit.kit === 'sleeves' ? kit.kitSecondary : kit.kitPrimary)
++  materials.shorts.color.set(kit.shorts)
++  materials.socks.color.set(kit.socks)
+ }
+ 
+ const SKIN_TONES = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac]
+@@ -245,14 +293,12 @@
+   return tex
+ }
+ 
+-function buildPlayerRig(kit: KitColors, index: number): PlayerRig {
++function buildPlayerRig(kit: KitMaterials, skin: number, hairColor: number, index: number): PlayerRig {
+   const root = new THREE.Group()
+ 
+-  const shirtMat = new THREE.MeshStandardMaterial({ color: kit.shirt, roughness: 0.68 })
+-  const shortsMat = new THREE.MeshStandardMaterial({ color: kit.shorts, roughness: 0.75 })
+-  const socksMat = new THREE.MeshStandardMaterial({ color: kit.socks, roughness: 0.78 })
+-  const skinMat = new THREE.MeshStandardMaterial({ color: kit.skin, roughness: 0.62 })
+-  const hairMat = new THREE.MeshStandardMaterial({ color: kit.hair, roughness: 0.85 })
++  const { shirt: shirtMat, shorts: shortsMat, socks: socksMat } = kit
++  const skinMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.62 })
++  const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.85 })
+   const bootMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.45 })
+ 
+   // Ground contact shadow
+@@ -337,7 +383,7 @@
+     const shoulder = new THREE.Group()
+     shoulder.position.set(offsetX, 0.58, 0)
+ 
+-    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.14, 4, 8), shirtMat)
++    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.14, 4, 8), kit.sleeves)
+     sleeve.position.y = -0.1
+     sleeve.castShadow = true
+     shoulder.add(sleeve)
+@@ -590,9 +636,9 @@
+ }
+ 
+ export function MatchPitch3D({
+-  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, matchEnd, home, leftName, rightName, leftGoals, rightGoals,
++  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, matchEnd, home, leftName, rightName, leftGoals, rightGoals, kits = defaultKits, clockLabel,
+   halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false,
+-  onReady, onUnavailable, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
++  onReady, onUnavailable, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
+ }: Props) {
+   const mountRef = useRef<HTMLDivElement | null>(null)
+   const [cameraMode, setCameraMode] = useState<CameraMode>('tv')
+@@ -609,12 +655,12 @@
+ 
+   const cameraModeRef = useRef<CameraMode>(cameraMode)
+   const hudOpenRef = useRef<boolean>(hudOpen)
+-  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style })
++  const liveRef = useRef({ kits, onAddedTimeChange, clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style })
+   useEffect(() => { cameraModeRef.current = cameraMode }, [cameraMode])
+   useEffect(() => { hudOpenRef.current = hudOpen }, [hudOpen])
+   useLayoutEffect(() => {
+-    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style }
+-  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style])
++    liveRef.current = { kits, onAddedTimeChange, clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style }
++  }, [kits, onAddedTimeChange, clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style])
+ 
+   const userSide = home ? 'left' : 'right'
+   const teamPlayerLabel = (side: 'left' | 'right', slotIndex: number) =>
+@@ -722,19 +768,33 @@
+     let lastOffsideShown: Sim3DState['activeOffside'] = null
+     let lastFoulCardShown = false
+     let lastWhistleShown = false
++    let lastAddedTime: string | null = null
+     onReplayAvailable(null)
+ 
+-    // Build 22 articulated players with proper kits & proportions
++    // Each side shares one set of materials. A late profile response recolors
++    // them on the next frame without recreating the renderer, rigs or replay.
++    const leftKit = createKitMaterials('left')
++    const rightKit = createKitMaterials('right')
++    const leftKeeper = createKitMaterials('left-keeper')
++    const rightKeeper = createKitMaterials('right-keeper')
++    const applyKits = (kits: readonly [MatchKit, MatchKit]) => {
++      const [left, right] = kits
++      const [keeperLeft, keeperRight] = goalkeeperMatchKits(left, right)
++      updateKitMaterials(leftKit, left)
++      updateKitMaterials(rightKit, right)
++      updateKitMaterials(leftKeeper, keeperLeft)
++      updateKitMaterials(rightKeeper, keeperRight)
++    }
++    let appliedKits = initial.kits
++    applyKits(appliedKits)
+     const rigs: PlayerRig[] = liveSim.players.map((p, idx) => {
+-      const isLeft = p.side === 'left'
+-      const isGk = p.role === 'gk'
+-      const rig = buildPlayerRig({
+-        shirt: isLeft ? (isGk ? 0x10b981 : 0xfacc15) : (isGk ? 0xf97316 : 0x2563eb),
+-        shorts: isLeft ? (isGk ? 0x064e3b : 0x111827) : (isGk ? 0x1e293b : 0xf8fafc),
+-        socks: isLeft ? 0xf8fafc : 0x1d4ed8,
+-        skin: SKIN_TONES[(idx * 3 + (isLeft ? 0 : 1)) % SKIN_TONES.length],
+-        hair: HAIR_COLORS[(idx * 2 + (isLeft ? 0 : 1)) % HAIR_COLORS.length],
+-      }, idx)
++      const offset = p.side === 'left' ? 0 : 1
++      const rig = buildPlayerRig(
++        p.role === 'gk' ? (offset === 0 ? leftKeeper : rightKeeper) : (offset === 0 ? leftKit : rightKit),
++        SKIN_TONES[(idx * 3 + offset) % SKIN_TONES.length],
++        HAIR_COLORS[(idx * 2 + offset) % HAIR_COLORS.length],
++        idx,
++      )
+       rig.root.position.set(p.x, 0, p.z)
+       rig.prevX = p.x
+       rig.prevZ = p.z
+@@ -742,7 +802,9 @@
+       scene.add(rig.root)
+       return rig
+     })
+-    const referee = buildPlayerRig({ shirt: 0xef4444, shorts: 0x111827, socks: 0x111827, skin: SKIN_TONES[2], hair: HAIR_COLORS[0] }, 22)
++    const refereeKit = createKitMaterials('referee')
++    updateKitMaterials(refereeKit, { kit: 'plain', kitPrimary: '#ef4444', kitSecondary: '#ef4444', shorts: '#111827', socks: '#111827' })
++    const referee = buildPlayerRig(refereeKit, SKIN_TONES[2], HAIR_COLORS[0], 22)
+     referee.prevX = -9
+     referee.prevZ = 8
+     referee.root.position.set(-9, 0, 8)
+@@ -959,6 +1021,10 @@
+       lastNow = now
+ 
+       const live = liveRef.current
++      if (live.kits !== appliedKits) {
++        appliedKits = live.kits
++        applyKits(appliedKits)
++      }
+       if (!live.onScreen) {
+         physicsAccum = 0
+         if (live.isReplay) onReplayEnd()
+@@ -1186,6 +1252,11 @@
+         lastFoulCardShown = shownFoulCard
+         lastWhistleShown = shownWhistle
+         lastHudSync = now
++        const addedTime = periodEnding && !live.isReplay ? periodClock(periodEnding, periodEnding.elapsed) : null
++        if (addedTime !== lastAddedTime) {
++          lastAddedTime = addedTime
++          if (periodEnding && addedTime) live.onAddedTimeChange?.(periodEnding.minute, addedTime)
++        }
+         setHud({
+           action: sim.action,
+           possession: sim.possession,
+@@ -1208,7 +1279,7 @@
+             side: shownOffside.side,
+             slotIndex: shownOffside.slotIndex,
+           },
+-          addedTime: periodEnding && !live.isReplay ? periodClock(periodEnding, periodEnding.elapsed) : null,
++          addedTime,
+         })
+       }
+ 
+@@ -1244,13 +1315,18 @@
+       crowdTex.dispose()
+       trailGeo.dispose()
+       trailMat.dispose()
++      leftKit.shirt.map?.dispose()
++      rightKit.shirt.map?.dispose()
++      const materials = new Set<THREE.Material>()
+       scene.traverse((obj) => {
+         if (obj instanceof THREE.Mesh) {
+           obj.geometry.dispose()
+-          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose())
+-          else obj.material.dispose()
++          for (const material of Array.isArray(obj.material) ? obj.material : [obj.material]) {
++            materials.add(material)
++          }
+         }
+       })
++      materials.forEach((material) => material.dispose())
+       renderer.dispose()
+       renderer.forceContextLoss()
+       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement)
+@@ -1283,7 +1359,7 @@
+           >
+             {hudOpen ? 'HUD ✓' : 'HUD'}
+           </button>
+-          <span className="match-pitch-3d-clock">{hud.addedTime ?? `${Math.min(matchEnd, Math.max(0, clock))}′`}</span>
++          <span className="match-pitch-3d-clock">{clockLabel ?? hud.addedTime ?? `${Math.min(matchEnd, Math.max(0, clock))}′`}</span>
+         </div>
+       </div>
+       <div className="match-pitch-3d-stage match-pitch-3d-stage">
+diff --git a/src/match3d/kits.ts b/src/match3d/kits.ts
+--- a/src/match3d/kits.ts
++++ b/src/match3d/kits.ts
+@@ -80,6 +80,18 @@
+   return [against(theirs.home, ours.away ?? ours.home, ours.home), theirs.home] as const
+ }
+ 
++const keeperStrips = ['#10b981', '#f97316', '#fff200', '#9127fc', '#00def0', '#e5285c', '#192131', '#ffffff', '#0000a0'].map(color => plain(color))
++
++export function goalkeeperMatchKits(left: MatchKit, right: MatchKit) {
++  const select = (cannotClash: MatchKit[]) => {
++    const contrast = (kit: MatchKit) => Math.min(...cannotClash.map(other => distance(kit, other)))
++    return keeperStrips.find(kit => contrast(kit) >= 125)
++      ?? keeperStrips.reduce((best, kit) => contrast(kit) > contrast(best) ? kit : best)
++  }
++  const first = select([left, right])
++  return [first, select([left, right, first])] as const
++}
++
+ // #42 can use these full strips independently of any renderer.
+ export function multiplayerMatchKits(first?: KitProfile | null, second?: KitProfile | null) {
+   const customLeft = personalKit(first)
+diff --git a/tests/match3d-season.test.tsx b/tests/match3d-season.test.tsx
+--- a/tests/match3d-season.test.tsx
++++ b/tests/match3d-season.test.tsx
+@@ -12,23 +12,32 @@
+ import type { GameConfig } from '../src/screens/Home'
+ import { POOLS } from './harness'
+ 
+-const flags = vi.hoisted(() => ({ enabled: true }))
++const flags = vi.hoisted(() => ({ enabled: true, neutral: false }))
+ vi.mock('../src/match3d/flag', () => ({ get MATCH_3D_ENABLED() { return flags.enabled } }))
+-beforeEach(() => { flags.enabled = true })
++vi.mock('../src/engine/season', async (original) => {
++  const season = await original<typeof import('../src/engine/season')>()
++  return { ...season, neutralVenueForMatchLabel: (...args: Parameters<typeof season.neutralVenueForMatchLabel>) =>
++    flags.neutral || season.neutralVenueForMatchLabel(...args) }
++})
++beforeEach(() => {
++  flags.enabled = true
++  flags.neutral = false
++})
+ vi.mock('../src/components/MatchPitchViewer', () => ({
+   MatchPitchViewer: (props: Parameters<typeof import('../src/components/MatchPitchViewer')['MatchPitchViewer']>[0]) => {
+-    const { matchKey, onStatusChange } = props
++    const { matchKey, onStatusChange, opponentTeam, userTeam, home, userIsHome, leftName, rightName } = props
+     useEffect(() => {
+       onStatusChange({ matchKey, replaying: false })
+       return () => onStatusChange(null)
+     }, [matchKey, onStatusChange])
+-    return <div data-testid="viewer">Viewer mounted</div>
++    return <div data-testid="viewer" data-user-team={userTeam?.id} data-opponent-team={opponentTeam?.id}
++      data-scene-home={home} data-fixture-home={userIsHome} data-left-name={leftName} data-right-name={rightName}>Viewer mounted</div>
+   },
+ }))
+ 
+ afterEach(async () => { await vi.dynamicImportSettled() })
+ 
+-function start(practice = false) {
++function start(practice = false, neutralAway = false) {
+   setLang('en')
+   localStorage.clear()
+   const pool = POOLS.english()
+@@ -43,15 +52,34 @@
+   const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: true, stars: false, seed: 77, ...(practice ? { practice: true } : {}) }
+   const rng = mulberry32(77)
+   const { season } = buildSeasonFromConfig(config, buildUserTeam(config, xi), xi, rng, null, { pool: () => pool })
++  const fixture = season.fixtures[0].find((match) => match.home === season.userIndex || match.away === season.userIndex)!
++  if (neutralAway && fixture.home === season.userIndex) {
++    const originalHome = fixture.home
++    fixture.home = fixture.away
++    fixture.away = originalHome
++  }
+   render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
+     manager={{ roster, style: 'balanced', initialFormationId: formation.id }} initialLineup={lineup}
+     rng={rng} onChange={() => {}} onHome={() => {}} onRematch={() => {}} />)
+   fireEvent.click(screen.getByRole('button', { name: 'Play round 1' }))
++  const opponent = fixture.home === season.userIndex ? fixture.away : fixture.home
++  return { season, opponent: season.teams[opponent] }
+ }
+ 
+ it('mounts the opted-in viewer during a real Manager Season broadcast', async () => {
+-  start()
+-  expect(await screen.findByTestId('viewer')).toBeTruthy()
++  const { season, opponent } = start()
++  const viewer = await screen.findByTestId('viewer')
++  expect(viewer.dataset.userTeam).toBe(season.teams[season.userIndex].id)
++  expect(viewer.dataset.opponentTeam).toBe(opponent.id)
++})
++
++it('keeps kits and labels on the same side for an away fixture at a neutral venue', async () => {
++  flags.neutral = true
++  const { opponent } = start(false, true)
++  const viewer = await screen.findByTestId('viewer')
++  expect(viewer.dataset).toMatchObject({
++    sceneHome: 'true', fixtureHome: 'false', leftName: 'Test FC', rightName: opponent.name,
++  })
+ })
+ 
+ it('keeps practice matches on radio even with the 3D flag enabled', async () => {
+diff --git a/tests/match3d-lifecycle.test.tsx b/tests/match3d-lifecycle.test.tsx
+--- a/tests/match3d-lifecycle.test.tsx
++++ b/tests/match3d-lifecycle.test.tsx
+@@ -1,9 +1,9 @@
+ // @vitest-environment jsdom
+ import './dom-setup'
+-import { cleanup, render } from '@testing-library/react'
++import { act, cleanup, render } from '@testing-library/react'
+ import { afterEach, expect, it, vi } from 'vitest'
+ 
+-const renderers = vi.hoisted(() => [] as { dispose: ReturnType<typeof vi.fn>; forceContextLoss: ReturnType<typeof vi.fn> }[])
++const renderers = vi.hoisted(() => [] as { dispose: ReturnType<typeof vi.fn>; forceContextLoss: ReturnType<typeof vi.fn>; render: ReturnType<typeof vi.fn<(scene: import('three').Scene) => void>> }[])
+ vi.mock('three', async (original) => {
+   const three = await original<typeof import('three')>()
+   return { ...three, WebGLRenderer: class {
+@@ -14,10 +14,12 @@
+     setPixelRatio() {}
+     setSize() {}
+     setClearColor() {}
+-    render() {}
++    render = vi.fn<(scene: import('three').Scene) => void>()
+     constructor() { renderers.push(this) }
+   } }
+ })
++import { Mesh, MeshStandardMaterial, Scene } from 'three'
++import { multiplayerMatchKits } from '../src/match3d/kits'
+ import { MatchPitch3D } from '../src/components/MatchPitch3D'
+ 
+ afterEach(() => { cleanup(); vi.restoreAllMocks(); renderers.length = 0 })
+@@ -27,7 +29,7 @@
+   const gradient = { addColorStop: noop }
+   const context = new Proxy({}, { get: (_target, key) => key === 'measureText' ? () => ({ width: 100 }) : String(key).includes('Gradient') ? () => gradient : noop })
+   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((() => context) as never)
+-  vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
++  const frames = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
+   vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(noop)
+   const props = {
+     nextGoal: null, clock: 0, matchEnd: 90, home: true,
+@@ -39,6 +41,65 @@
+   expect(renderers).toHaveLength(1)
+   expect(renderers[0].dispose).not.toHaveBeenCalled()
+   const renderer = renderers[0]
++  const paint = () => {
++    act(() => frames.mock.lastCall![0](performance.now()))
++    const scene = renderer.render.mock.lastCall![0]
++    expect(scene).toBeInstanceOf(Scene)
++    const materials = new Map<string, MeshStandardMaterial>()
++    scene.traverse((object) => {
++      if (object instanceof Mesh && object.material instanceof MeshStandardMaterial) {
++        materials.set(object.material.name, object.material)
++      }
++    })
++    return materials
++  }
++  const initial = paint()
++  for (const part of ['shirt', 'sleeves', 'shorts', 'socks']) {
++    expect(initial.get('left-' + part)?.color.getHexString()).toBe('00ff00')
++    expect(initial.get('right-' + part)?.color.getHexString()).toBe('ffffff')
++  }
++  function expectKeeperContrast(materials: Map<string, MeshStandardMaterial>, colors: string[]) {
++    const rgb = (hex: string) => [0, 2, 4].map(offset => parseInt(hex.slice(offset, offset + 2), 16))
++    const keepers = ['left-keeper', 'right-keeper'].map(side => {
++      const shirt = materials.get(side + '-shirt')!
++      expect(shirt.map).toBeNull()
++      for (const part of ['sleeves', 'shorts', 'socks']) {
++        expect(materials.get(side + '-' + part)?.color.getHexString()).toBe(shirt.color.getHexString())
++      }
++      return shirt.color.getHexString()
++    })
++    for (const [index, keeper] of keepers.entries()) {
++      for (const against of [...colors, keepers[1 - index]]) {
++        expect(Math.hypot(...rgb(keeper).map((value, channel) => value - rgb(against)[channel]))).toBeGreaterThanOrEqual(125)
++      }
++    }
++  }
++  expectKeeperContrast(initial, ['00ff00', 'ffffff'])
++  expect(initial.get('left-shirt')?.map).toBeNull()
++  expect(initial.get('right-shirt')?.map).toBeNull()
++
++  const [left, right] = multiplayerMatchKits()
++  const sash = { ...right, kit: 'sash', kitPrimary: '#6cabdd', socks: '#6cabdd' } as const
++  view.rerender(<MatchPitch3D {...props} kits={[left, sash]} formationId="4-4-2" style="offensive" />)
++  const updated = paint()
++  expectKeeperContrast(updated, ['00ff00', 'ffffff', '6cabdd'])
++  expect(updated.get('right-shirt')).toBe(initial.get('right-shirt'))
++  expect(updated.get('right-shirt')?.map).toBeTruthy()
++  expect(updated.get('right-shorts')?.color.getHexString()).toBe('ffffff')
++  expect(updated.get('right-socks')?.color.getHexString()).toBe('6cabdd')
++  const disposeTexture = vi.spyOn(updated.get('right-shirt')!.map!, 'dispose')
++  view.rerender(<MatchPitch3D {...props} kits={[left, right]} formationId="4-4-2" style="offensive" />)
++  expect(paint().get('right-shirt')?.map).toBeNull()
++  expect(disposeTexture).toHaveBeenCalledOnce()
++
++  const twoTonePatron = { ...left, kit: 'sleeves', kitPrimary: '#4080e0', kitSecondary: '#e08020',
++    shorts: '#4080e0', socks: '#4080e0' } as const
++  const cityAway = { ...right, kitPrimary: '#171717', kitSecondary: '#171717',
++    shorts: '#171717', socks: '#171717' }
++  view.rerender(<MatchPitch3D {...props} kits={[twoTonePatron, cityAway]} formationId="4-4-2" style="offensive" />)
++  expectKeeperContrast(paint(), ['4080e0', 'e08020', '171717'])
++  expect(renderers).toHaveLength(1)
++
+   view.unmount()
+   expect(renderer.dispose).toHaveBeenCalledOnce()
+   expect(renderer.forceContextLoss).toHaveBeenCalledOnce()
+diff --git a/tests/match3d-viewer-kits.test.tsx b/tests/match3d-viewer-kits.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/tests/match3d-viewer-kits.test.tsx
+@@ -0,0 +1,89 @@
++// @vitest-environment jsdom
++import './dom-setup'
++import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
++import { afterEach, expect, it, vi } from 'vitest'
++import { MatchPitchViewer } from '../src/components/MatchPitchViewer'
++
++const profile = vi.hoisted(() => ({
++  auth: { userId: 'synthetic-player', patron: true },
++  fetch: vi.fn(),
++}))
++vi.mock('../src/authContext', () => ({ useAuth: () => profile.auth }))
++vi.mock('../src/clubProfile', () => ({ fetchClubProfile: profile.fetch }))
++vi.mock('../src/match3d/support', () => ({ isWebGLAvailable: () => true }))
++vi.mock('../src/components/MatchPitch3D', () => ({
++  MatchPitch3D: ({ kits }: Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]) =>
++    <output data-testid="kits">{JSON.stringify(kits)}</output>,
++}))
++
++afterEach(() => {
++  cleanup()
++  profile.auth.patron = true
++  profile.fetch.mockReset()
++})
++
++const props = {
++  matchKey: 'seed-21', canReplay: true, nextGoal: null, clock: 0, matchEnd: 90,
++  leftName: 'TEST XI', rightName: 'Manchester City', leftGoals: 0, rightGoals: 0, userIsHome: true,
++  userTeam: { id: 'user', colors: { primary: '#000', secondary: '#fff' } },
++  opponentTeam: { id: '2026-man-city', colors: { primary: '#6cabdd', secondary: '#1c2c5b' } },
++  onGoal: () => {}, onStatusChange: () => {},
++}
++
++async function renderedKits() {
++  const output = await screen.findByTestId('kits')
++  return JSON.parse(output.textContent ?? 'null')
++}
++
++it('passes the seed 21 home and alternate strips to the renderer', async () => {
++  profile.auth.patron = false
++  render(<MatchPitchViewer {...props} home />)
++  expect(await renderedKits()).toMatchObject([
++    { kit: 'plain', kitPrimary: '#000', shorts: '#000', socks: '#000' },
++    { kit: 'sash', kitPrimary: '#6cabdd', kitSecondary: '#ffffff', shorts: '#ffffff', socks: '#6cabdd' },
++  ])
++  expect(profile.fetch).not.toHaveBeenCalled()
++})
++
++it('keeps the away Patron kit on the right and drops it when entitlement expires', async () => {
++  profile.fetch.mockResolvedValue({
++    isOwner: true, isPatron: true,
++    identity: { kit: 'sleeves', kitPrimary: '#ca0020', kitSecondary: '#4a0015' },
++  })
++  const view = render(<MatchPitchViewer {...props} home={false} userIsHome={false} leftName="Manchester City" rightName="TEST XI" />)
++  await waitFor(async () => expect(await renderedKits()).toMatchObject([
++    { kit: 'sash', kitPrimary: '#6cabdd' },
++    { kit: 'sleeves', kitPrimary: '#ca0020', shorts: '#ca0020', socks: '#ca0020' },
++  ]))
++  expect(profile.fetch).toHaveBeenCalledWith(null)
++
++  profile.auth.patron = false
++  view.rerender(<MatchPitchViewer {...props} home={false} userIsHome={false} leftName="Manchester City" rightName="TEST XI" />)
++  expect(await renderedKits()).toMatchObject([
++    { kit: 'sash', kitPrimary: '#6cabdd' },
++    { kit: 'plain', kitPrimary: '#000' },
++  ])
++})
++
++it.each([{ isOwner: true, isPatron: false }, { isOwner: false, isPatron: true }])(
++  'does not apply a kit when the RPC returns %o', async (eligibility) => {
++    const rpc = Promise.resolve({
++      ...eligibility,
++      identity: { kit: 'sleeves', kitPrimary: '#ca0020', kitSecondary: '#4a0015' },
++    })
++    profile.fetch.mockReturnValue(rpc)
++    render(<MatchPitchViewer {...props} home />)
++    await waitFor(() => expect(profile.fetch).toHaveBeenCalledWith(null))
++    await act(async () => { await rpc })
++    expect(await renderedKits()).toMatchObject([{ kit: 'plain', kitPrimary: '#000' }])
++  },
++)
++
++it('keeps an away strip on the left when the neutral scene puts the user there', async () => {
++  profile.auth.patron = false
++  render(<MatchPitchViewer {...props} home userIsHome={false} />)
++  expect(await renderedKits()).toMatchObject([
++    { kit: 'plain', kitPrimary: '#000' },
++    { kit: 'sash', kitPrimary: '#6cabdd' },
++  ])
++})

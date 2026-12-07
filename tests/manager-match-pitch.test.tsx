@@ -15,7 +15,7 @@ const calls = vi.hoisted(() => ({
 }))
 
 vi.mock('../src/match3d/flag', () => ({
-  get MATCH_3D_ENABLED() { return import.meta.env.VITE_MATCH_3D === '1' },
+  match3dEnabled: () => import.meta.env.VITE_MATCH_3D === '1',
 }))
 
 vi.mock('../src/match3d/support', async (importOriginal) => ({

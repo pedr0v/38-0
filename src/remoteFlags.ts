@@ -41,7 +41,7 @@ import { isNativeExperience } from './native'
 import { storageGet, storageSet } from './posthogCommon'
 import type { PosthogProperties } from './posthogEvents'
 
-export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do', 'career_mode'] as const
+export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do', 'career_mode', 'match_3d'] as const
 export type RemoteFlagKey = (typeof REMOTE_FLAG_KEYS)[number]
 // true / false, or the variant key of a multivariate flag (an A/B test).
 export type RemoteFlagValue = boolean | string
@@ -59,6 +59,8 @@ const FLAG_SURFACE: Record<RemoteFlagKey, 'app' | 'web' | 'any'> = {
   // mp-api decides who gets one (MP_ROOM_RUNTIME); off, every new room is a legacy room.
   mp_room_do: 'any',
   career_mode: 'any',
+  // The 3D Manager broadcast (src/match3d/flag.ts). Off, the radio is the only broadcast.
+  match_3d: 'any',
 }
 
 // The current layouts: a device with no answer uses its own surface's shell. An explicit `false`
@@ -68,7 +70,9 @@ const FLAG_DEFAULT_ON: ReadonlySet<RemoteFlagKey> = new Set(['app_shell', 'mobil
 
 // v2 (24/11): a new key makes every device ask once now, so a flag turned on in PostHog reaches
 // the players who asked less than REMOTE_FLAGS_REFRESH_AFTER_MS ago (the shells on the site).
-export const REMOTE_FLAGS_CACHE_KEY = '38-0:flags:v2'
+// v3 (07/12): the same, for career_mode and match_3d. The v2 answer left behind is removed.
+const STALE_CACHE_KEYS = ['38-0:flags:v2'] as const
+export const REMOTE_FLAGS_CACHE_KEY = '38-0:flags:v3'
 // The PostHog id of this device, copied here when the SDK is ready so the next boot can ask for
 // its flags before the SDK loads. Removed when the visitor opts out of usage statistics.
 export const REMOTE_FLAGS_ID_KEY = '38-0:flags:id:v1'
@@ -99,6 +103,8 @@ let current: Snapshot = {}
 let overrides: Snapshot = {}
 // When PostHog last answered, and when this device last asked (both kept in the cache).
 let cachedAt = 0
+// Only a fresh Career decision can start its cache lifetime.
+let careerAt = 0
 let askedAt = 0
 // This page load sent the request of `askedAt`.
 let askedHere = false
@@ -159,17 +165,19 @@ function readCache(): void {
   if (asked > askedAt) askedHere = false
   current = cleanSnapshot(cache.flags)
   cachedAt = at
+  careerAt = timeOf(cache.careerAt)
   askedAt = asked
 }
 
 function writeCache(): void {
-  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, asked: askedAt, flags: current }))
+  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current }))
 }
 
 // Every flag back to off, and nothing kept: the visitor opted out of usage statistics.
 function forget(): void {
   current = {}
   cachedAt = 0
+  careerAt = 0
   askedAt = 0
   askedHere = false
   storageSet(REMOTE_FLAGS_CACHE_KEY, null)
@@ -224,6 +232,7 @@ function resendOwedExposures(): void {
 function load(beforeEntry = false): void {
   if (!loaded) {
     loaded = true
+    for (const key of STALE_CACHE_KEYS) storageSet(key, null)
     if (analyticsOptedOut()) forget()
     else readCache()
     overrides = cleanSnapshot(parseJson(storageGet(REMOTE_FLAGS_OVERRIDE_KEY)))
@@ -424,6 +433,7 @@ function applyAnswer(payload: unknown, now: number): boolean {
   if (!partial) for (const key of absent) if (FLAG_DEFAULT_ON.has(key)) values[key] = false
   const answered = cleanSnapshot(values)
   current = partial ? { ...current, ...answered } : answered
+  if (!partial || answered.career_mode !== undefined) careerAt = now
   cachedAt = now
   writeCache()
   return true
@@ -592,6 +602,7 @@ export function resetRemoteFlagsForTests(): void {
   current = {}
   overrides = {}
   cachedAt = 0
+  careerAt = 0
   askedAt = 0
   askedHere = false
   inFlight = null

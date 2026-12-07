@@ -10,7 +10,7 @@ import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
 
 const KEY = 'phc_testKey1234567890'
 const ANON_ID = '0190b7a2-aaaa-7bbb-8ccc-0123456789ab'
-const CACHE_KEY = '38-0:flags:v2'
+const CACHE_KEY = '38-0:flags:v3'
 const ID_KEY = '38-0:flags:id:v1'
 const OVERRIDE_KEY = '38-0:flags:override:v1'
 const EXPOSURE_KEY = '38-0:flags:exposure:v1'
@@ -445,6 +445,20 @@ describe('remote flags: the request', () => {
 
 // PostHog bills each request to /flags: a device asks at most once in 12 hours.
 describe('remote flags: one request per device in 12 hours', () => {
+  it('a device that kept a v2 answer asks again at once and drops the v2 answer (career_mode on)', async () => {
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    knownDevice()
+    const now = Date.now()
+    localStorage.setItem('38-0:flags:v2', JSON.stringify({ v: 1, at: now - 60_000, asked: now - 60_000, flags: { career_mode: false } }))
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    const { flags } = await modules()
+    flags.installRemoteFlags()
+    await settle()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('38-0:flags:v2')).toBeNull()
+    expect(kept().flags.career_mode).toBe(true)
+  })
+
   it('keeps the answer for 12 hours: no request at boot or when the page comes back before that', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', KEY)
     knownDevice()
@@ -617,6 +631,14 @@ describe('remote flags: values', () => {
     expect(app.flags.remoteFlag('mobile_web_shell')).toBe(false)
     expect(app.flags.remoteFlag('desktop_shell')).toBe(false)
     expect(app.flags.remoteFlag('onboarding_v1')).toBe(true)
+  })
+
+  it.each(['ios', 'android'])('honors the match_3d QA override on %s', async (platform) => {
+    device.native = true
+    device.platform = platform
+    localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
   })
 
   it('does not change a flag under the player: the first read pins it until the next page load', async () => {
@@ -1254,6 +1276,37 @@ describe('Career entry selection', () => {
     knownDevice()
   })
 
+  it.each([
+    ['a partial answer', { errorsWhileComputingFlags: true }],
+    ['a quota limit', { quotaLimited: ['feature_flags'] }],
+  ])('keeps the Career decision timestamp after %s', async (_name, extra) => {
+    const { flags } = await modules()
+    const now = Date.now()
+    const oldDecision = now - flags.REMOTE_FLAGS_REFRESH_AFTER_MS
+    vi.spyOn(Date, 'now').mockReturnValue(now)
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      v: 1, at: oldDecision, asked: oldDecision, careerAt: oldDecision, flags: { career_mode: true },
+    }))
+    stubFetch(() => answerWith({}, extra))
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ at: now, careerAt: oldDecision, flags: { career_mode: true } })
+  })
+
+  it('starts a Career decision timestamp only after a fresh answer', async () => {
+    const { flags } = await modules()
+    const now = Date.now()
+    const interval = flags.REMOTE_FLAGS_REFRESH_AFTER_MS
+    vi.spyOn(Date, 'now').mockReturnValue(now)
+    cache({ career_mode: true }, now - interval)
+    stubFetch(() => answerWith({}, { errorsWhileComputingFlags: true }))
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ at: now, careerAt: 0 })
+    vi.mocked(Date.now).mockReturnValue(now + interval)
+    stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ at: now + interval, careerAt: now + interval })
+  })
+
   it('shares the selected flag and the request with the Career entry', async () => {
     const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
     const { flags } = await modules()
@@ -1263,6 +1316,39 @@ describe('Career entry selection', () => {
     expect(flags.remoteFlag('career_mode')).toBe(true)
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(bodyOf(fetcher).distinct_id).toBe(ANON_ID)
+  })
+
+  it.each([false, true])('shares the v3 request marker with a separate Play module (v2 present: %s)', async (hasV2) => {
+    localStorage.removeItem(ID_KEY)
+    if (hasV2) {
+      const now = Date.now()
+      localStorage.setItem('38-0:flags:v2', JSON.stringify({
+        v: 1, at: now, asked: now, flags: { career_mode: true, match_3d: false },
+      }))
+    }
+    const response = Promise.withResolvers<Response>()
+    const fetcher = stubFetch(() => response.promise)
+    const boot = await modules()
+    expect(boot.flags.REMOTE_FLAGS_CACHE_KEY).toBe(CACHE_KEY)
+    const selection = boot.flags.selectCareerAtBoot()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('38-0:flags:v2')).toBeNull()
+    expect(kept().asked).toBeGreaterThan(0)
+
+    vi.resetModules()
+    vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
+    const play = await modules()
+    play.flags.installRemoteFlags()
+    await play.flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+
+    response.resolve(answerWith({ career_mode: { enabled: false }, match_3d: { enabled: true } }))
+    expect(await selection).toBe(false)
+    await play.flags.refreshRemoteFlags()
+    expect(play.flags.remoteFlag('career_mode')).toBe(false)
+    expect(play.flags.remoteFlag('match_3d')).toBe(true)
+    expect(kept().careerAt).toBeGreaterThan(0)
+    expect(fetcher).toHaveBeenCalledTimes(1)
   })
 
   it('leaves the existing client’s opted-out cache and id cleared without requesting flags', async () => {

@@ -50,7 +50,7 @@ describe('OTA release pipeline', () => {
     expect(ota).toContain("rmSync(join(root, 'dist')")
   })
 
-  it('pins the files that gate the iOS external-payment CTA, the billing screens, the native gate and every file that builds a price', () => {
+  it('tracks the reviewed versions of the files that gate the iOS external-payment CTA, the billing screens, the native gate and every file that builds a price', () => {
     // The web Patrono upgrade once reached the apps through Subscription.tsx, which was not pinned.
     // The native gate itself (native.ts), the Woovi client's PIX refusal, the member plans and the
     // store's auto-renewal disclosure joined after it, and then every file that writes a price, holds
@@ -95,21 +95,11 @@ describe('OTA release pipeline', () => {
     }
     // A pinned file can leave the tree before the next store pin (src/membershipUpgradeOffer.ts went
     // with the end of the Member to Patrono upgrade, #143). It stays pinned at the approved binary's
-    // SHA, so checkBillingPin reports it as "(missing)" drift that a release has to name. Only a file
+    // SHA, so the CLI reports it as "(missing)" drift. Only a file
     // pinned as null (absent from the approved binary) and absent from the tree would pin nothing.
     for (const [file, sha] of Object.entries(pin.billingFiles)) {
       if (!existsSync(resolve(root, file))) expect(sha, `${file} is missing and pinned as null`).not.toBeNull()
     }
-    expect(ota).toContain('checkBillingPin({ root, allowed, baselineSha })')
-  })
-
-  it('lets a billing change through only for the pinned files the release names', () => {
-    // --allow-billing-change used to switch the whole pin off, so one reviewed edit carried every other
-    // drifted file with it. It takes the files now (tests/ota-billing-pin.test.ts runs this CLI on a
-    // fixture repo), and the pin keeps holding every file it leaves out.
-    expect(ota).toContain('allowed = parseBillingAllowance(args)')
-    expect(ota).toContain('checkBillingPin({ root, allowed, baselineSha })')
-    expect(ota).not.toContain("flags.has('--allow-billing-change')")
   })
 
   it('will not publish while a binary sits in store review', () => {

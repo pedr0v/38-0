@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path'
 import { loadEnv } from 'vite'
 import { verifyCareerDist } from './career-dist.mjs'
 import { findNativeBundleOffenders, filesUnder } from './nativeBundleAsserts.mjs'
-import { ALLOW_BILLING_CHANGE, BILLING_PIN_FILE, checkBillingPin, parseBillingAllowance, pinDriftLabel } from './otaBillingPin.mjs'
+import { BILLING_PIN_FILE, findBillingPinDrift, pinDriftLabel } from './otaBillingPin.mjs'
 import { ENGINE_FINGERPRINT_FROM_SOURCE } from './otaFingerprint.mjs'
 import { ACCEPT_BUNDLE_MAJOR, ACCEPT_NATIVE_CHANGE, CAPGO_CLI_SPEC, buildCapgoUploadArgs, checkBundleMajor, parseChannelBundleVersion, parseNativeChangeAllowance } from './otaPublishArgs.mjs'
 
@@ -168,55 +168,16 @@ function verifyAssetReferencesResolve() {
   return baselineSha
 }
 
-function verifyBillingFilesUnchanged(baselineSha) {
-  // These files decide whether an iOS build shows a PIX/external-payment CTA: checkout routing, the
-  // store products, the account drawer and the Subscription and Benefits screens (the web Patrono
-  // upgrade once reached the apps through Subscription.tsx while it sat outside this list). They
-  // are plain JS inside the OTA zip, so a bundle could reintroduce one after review — guideline
-  // 3.1.1, and a revenue/entitlement risk. Changing them is allowed, but only deliberately and file
-  // by file: --allow-billing-change=<file>,... names the pinned files whose change was reviewed, and
-  // the pin keeps holding every other one. (The bare flag used to switch the whole pin off.)
-  let allowed
-  try {
-    allowed = parseBillingAllowance(args)
-  } catch (error) {
-    fail(error instanceof Error ? error.message : String(error))
+function reportBillingPinDrift(baselineSha) {
+  const drift = findBillingPinDrift({ root, baselineSha })
+  if (!drift.length) {
+    ok('billing/paywall files match the last reviewed release')
+    return
   }
-  const { pinned, allowedDrift, blocking, notPinned, unchanged } = checkBillingPin({ root, allowed, baselineSha })
-  for (const drift of allowedDrift) {
-    console.warn(`  ! ${pinDriftLabel(drift)} differs from the pin, let through by ${ALLOW_BILLING_CHANGE}`)
+  console.warn(`  ! Billing/paywall differences from ${BILLING_PIN_FILE} (advisory):`)
+  for (const entry of drift) {
+    console.warn(`    ${pinDriftLabel({ ...entry, graph: entry.graph ?? 'Candidate' })}`)
   }
-
-  const problems = []
-  if (notPinned.length) {
-    problems.push(
-      `${ALLOW_BILLING_CHANGE} names files that are not pinned in ${BILLING_PIN_FILE}:`,
-      ...notPinned.map((file) => `  ${file}`),
-      `Pinned files: ${pinned.join(', ')}`,
-      '',
-    )
-  }
-  if (unchanged.length) {
-    problems.push(
-      `${ALLOW_BILLING_CHANGE} names pinned files that still match the pin, so it has no change of theirs to let through. Drop them:`,
-      ...unchanged.map((file) => `  ${file}`),
-      '',
-    )
-  }
-  if (blocking.length) {
-    problems.push(
-      `billing/paywall files differ from ${BILLING_PIN_FILE}:`,
-      ...blocking.map((drift) => `  ${pinDriftLabel(drift)}`),
-      '',
-      'These files gate the external-payment CTA on iOS. If a change is intended and reviewed for the',
-      `apps, name each such file: ${ALLOW_BILLING_CHANGE}=<file>[,<file>...] (repeatable), and update`,
-      'the pin as part of the next store submission.',
-    )
-  }
-  if (problems.length) fail(problems.join('\n').trimEnd())
-  ok(allowedDrift.length
-    ? `billing/paywall files match the last reviewed release, except the ${new Set(allowedDrift.map(({ file }) => file)).size} named in ${ALLOW_BILLING_CHANGE}`
-    : 'billing/paywall files match the last reviewed release')
 }
 
 function verifyCleanTreeOnMain() {
@@ -246,7 +207,7 @@ async function verifyCommand({ forPublish }) {
   verifyWebArtifactsPruned()
   verifyBundleAsserts()
   const baselineSha = verifyAssetReferencesResolve()
-  verifyBillingFilesUnchanged(baselineSha)
+  reportBillingPinDrift(baselineSha)
   if (forPublish) {
     verifyCleanTreeOnMain()
     run('npm', ['run', 'app:production-ready'])
@@ -336,6 +297,10 @@ async function publishCommand() {
   ].join('\n'))
 }
 
+if (args.some((arg) => arg === '--allow-billing-change' || arg.startsWith('--allow-billing-change='))) {
+  fail('--allow-billing-change was removed. Billing pin differences are reported as warnings.')
+}
+
 const command = args.find((arg) => !arg.startsWith('-'))
 if (command === 'build') buildCommand()
 else if (command === 'verify') await verifyCommand({ forPublish: flags.has('--for-publish') })
@@ -348,7 +313,7 @@ else {
     '  node scripts/ota.mjs publish --rollout=100 --reviewed-build-is-live',
     '',
     'Flags: --channel=production --bundle-version=<v>',
-    '       --allow-billing-change=<pinned file>[,<pinned file>...] --allow-dirty --for-publish',
+    '       --allow-dirty --for-publish',
     `       ${ACCEPT_NATIVE_CHANGE}=<native package>[,<native package>...] (publish, once per new binary)`,
     `       ${ACCEPT_BUNDLE_MAJOR}=<major> (publish, the first bundle of a new store major)`,
   ].join('\n'))

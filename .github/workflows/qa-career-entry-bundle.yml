@@ -1,0 +1,74 @@
+name: Compare the flag-off web entry against main
+
+on:
+  push:
+    branches: [qa/career-integration-control]
+    paths: [.github/workflows/qa-career-entry-bundle.yml]
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: main
+            source: d920cbeb799347c9801596e6e9d83a77c0153107
+          - label: career-qa
+            source: b420d81b7a191d613b68a209ff9d697750f51c06
+    env:
+      SOURCE: ${{ matrix.source }}
+      LABEL: ${{ matrix.label }}
+      IMAGE: mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9
+    steps:
+      - name: Assemble locked dependencies before running the build offline
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          mkdir -p "$work/deps" "$work/app/source" "$RUNNER_TEMP/entry-evidence"
+          git init --template= --quiet "$work/repo"
+          git -C "$work/repo" -c credential.helper= fetch --quiet --no-tags --depth=1 \
+            https://github.com/pedr0v/38-0.git "$SOURCE"
+          test "$(git -C "$work/repo" rev-parse FETCH_HEAD)" = "$SOURCE"
+          git -C "$work/repo" archive "$SOURCE" | tar -xf - -C "$work/app/source"
+          cp "$work/app/source/"{package.json,package-lock.json} "$work/deps/"
+          cat > "$work/deps/Dockerfile" <<DOCKER
+          FROM $IMAGE
+          RUN install -d -o 10001 -g 10001 /app
+          WORKDIR /app
+          COPY package*.json ./
+          RUN npm ci --ignore-scripts --no-audit --no-fund
+          DOCKER
+          cat > "$work/app/Dockerfile" <<'DOCKER'
+          FROM career-entry-deps
+          COPY --chown=10001:10001 source/ /app/
+          DOCKER
+          docker build -q -t career-entry-deps "$work/deps"
+          docker build -q --network none --pull=false -t career-entry-app "$work/app"
+          docker create --name career-entry-build --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user 10001:10001 --entrypoint /usr/bin/env career-entry-app \
+            -i HOME=/tmp PATH=/usr/local/bin:/usr/bin:/bin VITE_MATCH_3D=0 \
+            VITE_SUPABASE_URL=https://public-ci.invalid VITE_SUPABASE_ANON_KEY=public-ci-fixture-not-a-credential \
+            npm run build >/dev/null
+          docker start -a career-entry-build > "$work/build.log" 2>&1 || { tail -30 "$work/build.log"; exit 1; }
+          test "$(docker inspect --format '{{.State.ExitCode}}' career-entry-build)" = 0
+          docker cp career-entry-build:/app/dist/index.html "$work/index.html"
+          entry=$(node -e 'const fs=require("node:fs");const m=fs.readFileSync(process.argv[1],"utf8").match(/<script\s+[^>]*type="module"[^>]*src="\/(assets\/[a-zA-Z0-9_.-]+\.js)"/);if(!m)process.exit(1);console.log(m[1]);' "$work/index.html")
+          docker cp "career-entry-build:/app/dist/$entry" "$work/index.js"
+          digest=$(sha256sum "$work/index.js" | cut -d ' ' -f 1)
+          bytes=$(wc -c < "$work/index.js")
+          gzip_bytes=$(gzip -n -c "$work/index.js" | wc -c)
+          jq -n --arg branch "$LABEL" --arg sha "$SOURCE" --arg asset "$entry" --arg sha256 "$digest" \
+            --argjson bytes "$bytes" --argjson gzipBytes "$gzip_bytes" \
+            '{branch:$branch,sha:$sha,asset:$asset,sha256:$sha256,bytes:$bytes,gzipBytes:$gzipBytes}' | tee "$RUNNER_TEMP/entry-evidence/entry.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: career-entry-${{ matrix.label }}
+          path: ${{ runner.temp }}/entry-evidence/entry.json
+          if-no-files-found: error
+          retention-days: 7

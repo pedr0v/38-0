@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
 import { setLang } from '../src/i18n'
@@ -51,6 +51,52 @@ it('renders the extra-time score and shootout clock from the radio fixture', asy
   expect(renderer.props).toHaveBeenLastCalledWith(expect.objectContaining({
     clock: 120, clockLabel: 'PENALTIES', leftGoals: 1, rightGoals: 1, matchEnd: 120,
   }))
+})
+
+it.each([
+  { scenario: 'two goals in the same minute', secondMinute: 42 },
+  { scenario: 'one clock jump across multiple goals', secondMinute: 50 },
+])('queues $scenario in fixture order until each is acknowledged', async ({ secondMinute }) => {
+  renderer.enabled = true
+  const match = {
+    ...fixture,
+    homeGoals: 3,
+    events: [
+      { minute: 10, team: 'home' as const, scorer: 'Before entry' },
+      fixture.events[0],
+      { ...fixture.events[1], minute: secondMinute },
+      { minute: 74, team: 'home' as const, scorer: 'Later' },
+    ],
+  }
+  const original = structuredClone(match)
+  const props = { ...base, fixture: match, clock: 20, clockLabel: '20′', score: { home: 1, away: 0 } }
+  const view = render(<MultiplayerBroadcast {...props} />)
+  await screen.findByLabelText('Fixture pitch')
+  const scene = () => renderer.props.mock.lastCall?.[0] as
+    Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]
+  expect(scene().nextGoal).toBeNull()
+
+  view.rerender(<MultiplayerBroadcast {...props} clock={60} score={{ home: 2, away: 1 }} />)
+  const first = scene().nextGoal!
+  expect(first).toMatchObject({ index: 1, ready: true, event: { scorer: 'Alex' } })
+  expect(screen.getByText('2 × 1')).toBeTruthy()
+
+  // The room can be refreshed, and another goal can be revealed while the first is animating.
+  view.rerender(<MultiplayerBroadcast {...props} fixture={structuredClone(match)} clock={75} score={{ home: 3, away: 1 }} />)
+  expect(scene().nextGoal).toBe(first)
+  expect(screen.getByText('3 × 1')).toBeTruthy()
+  act(() => scene().onGoal?.({ ...first }))
+  const second = scene().nextGoal!
+  expect(second).toMatchObject({ index: 2, ready: true, event: { scorer: 'Sam' } })
+  act(() => scene().onGoal?.({ ...first }))
+  expect(scene().nextGoal).toBe(second)
+  act(() => scene().onGoal?.(second))
+  const third = scene().nextGoal!
+  expect(third).toMatchObject({ index: 3, ready: true, event: { scorer: 'Later' } })
+  act(() => scene().onGoal?.(third))
+  expect(scene().nextGoal).toBeNull()
+  expect(screen.getByText('3 × 1')).toBeTruthy()
+  expect(match).toEqual(original)
 })
 
 it.each([

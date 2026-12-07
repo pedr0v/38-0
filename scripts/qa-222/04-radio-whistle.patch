@@ -1,7 +1,10 @@
 diff --git a/src/components/MatchPitchViewer.tsx b/src/components/MatchPitchViewer.tsx
 --- a/src/components/MatchPitchViewer.tsx
 +++ b/src/components/MatchPitchViewer.tsx
-@@ -3,7 +3,18 @@
+@@ -1,9 +1,22 @@
+-import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps } from 'react'
++import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+ import { L } from '../i18n'
  import { isWebGLAvailable } from '../match3d/support'
  import './MatchPitch3D.css'
  
@@ -11,7 +14,9 @@ diff --git a/src/components/MatchPitchViewer.tsx b/src/components/MatchPitchView
 +  return null
 +}
 +
-+const LazyMatchPitch3D = lazy(() => import('./MatchPitch3D').then(
++type PitchSceneProps = ComponentProps<typeof import('./MatchPitch3D').MatchPitch3D>
++
++const LazyMatchPitch3D = lazy<(props: PitchSceneProps) => ReactNode>(() => import('./MatchPitch3D').then(
 +  ({ MatchPitch3D }) => ({ default: MatchPitch3D }),
 +  (error: unknown) => {
 +    console.warn('[match-3d] Could not load the pitch scene. Continuing on radio.', error)
@@ -24,12 +29,22 @@ diff --git a/src/components/MatchPitchViewer.tsx b/src/components/MatchPitchView
 diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
 --- a/src/screens/Season.tsx
 +++ b/src/screens/Season.tsx
-@@ -181,7 +181,13 @@
+@@ -1,6 +1,6 @@
+ import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
+ import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
+-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
++import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+ import { App as CapacitorApp } from '@capacitor/app'
+ import { HdCardPerk } from '../components/HdCardPerk'
+ import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
+@@ -181,7 +181,15 @@
    initialFormationId: string
  }
  
 -const MatchPitchViewer = import.meta.env.DEV && MATCH_3D_ENABLED ? lazy(() => import('../components/MatchPitchViewer').then(({ MatchPitchViewer }) => ({ default: MatchPitchViewer }))) : null
-+const MatchPitchViewer = import.meta.env.DEV ? lazy(() => import('../components/MatchPitchViewer').then(
++type PitchViewerProps = ComponentProps<typeof import('../components/MatchPitchViewer').MatchPitchViewer>
++
++const MatchPitchViewer = import.meta.env.DEV ? lazy<(props: PitchViewerProps) => ReactNode>(() => import('../components/MatchPitchViewer').then(
 +  ({ MatchPitchViewer }) => ({ default: MatchPitchViewer }),
 +  (error: unknown) => {
 +    console.warn('[match-3d] Could not load the pitch viewer. Continuing on radio.', error)
@@ -39,7 +54,7 @@ diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
  
  interface LiveMatchState {
    pending: PendingUserFixture
-@@ -1037,6 +1043,7 @@
+@@ -1037,6 +1045,7 @@
      if (clock >= 90) {
        playFullTimeWhistle()
        finishManagerMatch(match)
@@ -47,7 +62,7 @@ diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
      }
    }
  
-@@ -1224,7 +1231,9 @@
+@@ -1224,7 +1233,9 @@
      if (foul) playCardWhistle()
      else if (liveMatch && minute === 45) playFullTimeWhistle()
    }
@@ -58,7 +73,7 @@ diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
      const callsAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyCallIncident(n))
      const goalsAtMinute = events.filter((event) => event.minute === minute)
      const missedAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyMissIncident(n))
-@@ -1244,7 +1253,7 @@
+@@ -1244,7 +1255,7 @@
        if (isCardFoulIncident(n)) return cardFouls.indexOf(n) >= presentedCards
        return true
      })
@@ -67,7 +82,7 @@ diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
        incidentAtMinute(remaining, unpresentedIncidents, minute)?.sound()
      }
      remaining.forEach(goalHaptic)
-@@ -2789,8 +2798,9 @@
+@@ -2789,8 +2800,9 @@
        onPresentation={announcePresentedGoal}
        onMinute={(minute, presented) => {
          const matchEnd = live.match.et ? 120 : 90
@@ -79,7 +94,7 @@ diff --git a/src/screens/Season.tsx b/src/screens/Season.tsx
        }}
        onShootoutKick={(kick) => (kick.scored ? playGoalRoar : playConcededGroan)()}
        onFinish={() => setLive(null)}
-@@ -2951,8 +2961,8 @@
+@@ -2951,8 +2963,8 @@
        presentationCountAtMinute={presentationCountAtMinute}
        onPresentation={announcePresentedGoal}
        onMinute={(minute, presented) => {

@@ -14,7 +14,7 @@ env:
   TRUSTED_LOCK: 0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
   ORIGINAL: b49b5b94a60202c1f4ee9c1d8813827fe809c386
   QA_CONTROL: ae492cefacab422f120c6d314ba25285c9fddaf1
-  PATCH_SHA256: d1772f37114e0919545fecbcf8a5ed7c5f0f6b4133f069b7f540e0b9719265ae
+  PATCH_SHA256: d80f4da0288ced573c26ae5e8abba06ea2466568ff2eb72846bfaf0eb9c4b8df
   SOURCE_REPO: https://github.com/pedr0v/38-0.git
   RAW_REPO: https://raw.githubusercontent.com/pedr0v/38-0
   IMAGE: mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9

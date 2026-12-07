@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/assert-production-env.mjs --allow-unconfigured && tsc -b && vite build && node scripts/static-posthog.mjs build && node scripts/assert-production-env.mjs --dist --allow-unconfigured",
+    "build": "node scripts/build-career-dist.mjs",
+    "build:graph": "node scripts/assert-production-env.mjs --allow-unconfigured && tsc -b && vite build && node scripts/static-posthog.mjs build && node scripts/assert-production-env.mjs --dist --allow-unconfigured",
     "static-posthog:sync": "node scripts/static-posthog.mjs sync",
     "site-content:sync": "node scripts/site-content.mjs sync",
     "lint": "eslint .",

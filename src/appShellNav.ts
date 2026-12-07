@@ -11,7 +11,10 @@
 //   browser restore the tab and the stacks they left.
 
 import type { Screen } from './App'
+import { isCareerPath } from './careerRoute'
 import { appTabs, type AppTab } from './shellEvents'
+
+export { isCareerPath } from './careerRoute'
 
 export interface ShellEntry {
   /** Stable while the entry is in a stack: the key of its saved scroll position. */
@@ -78,10 +81,6 @@ function newEntry(screen: Screen, url: string): ShellEntry {
 function pathOf(url: string): string {
   const path = url.split(/[?#]/, 1)[0] ?? '/'
   return path.replace(/\/+$/, '') || '/'
-}
-
-export function isCareerPath(path: string): boolean {
-  return path === '/carreira' || path === '/carreira/jogo'
 }
 
 export function shellOwnerTab(screen: Screen, url = ''): AppTab {

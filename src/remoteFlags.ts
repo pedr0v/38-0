@@ -94,6 +94,7 @@ const PHONE_QUERY = '(max-width: 640px)'
 type Snapshot = Partial<Record<RemoteFlagKey, RemoteFlagValue>>
 
 let loaded = false
+let exposuresResent = false
 let current: Snapshot = {}
 let overrides: Snapshot = {}
 // When PostHog last answered, and when this device last asked (both kept in the cache).
@@ -220,17 +221,21 @@ function resendOwedExposures(): void {
   }
 }
 
-function load(): void {
-  if (loaded) return
-  loaded = true
-  if (analyticsOptedOut()) forget()
-  else readCache()
-  overrides = cleanSnapshot(parseJson(storageGet(REMOTE_FLAGS_OVERRIDE_KEY)))
-  resendOwedExposures()
+function load(beforeEntry = false): void {
+  if (!loaded) {
+    loaded = true
+    if (analyticsOptedOut()) forget()
+    else readCache()
+    overrides = cleanSnapshot(parseJson(storageGet(REMOTE_FLAGS_OVERRIDE_KEY)))
+  }
+  if (!beforeEntry && !exposuresResent) {
+    exposuresResent = true
+    resendOwedExposures()
+  }
 }
 
-function valueOf(key: RemoteFlagKey): RemoteFlagValue | undefined {
-  load()
+function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | undefined {
+  load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
   return key in overrides ? overrides[key] : current[key]
 }
@@ -241,8 +246,8 @@ function valueOf(key: RemoteFlagKey): RemoteFlagValue | undefined {
 // sends nothing. A read with `expose` off pins the value the same way and tells PostHog nothing.
 // A page load that sent again what an earlier one owed (resendOwedExposures) already told PostHog
 // this value: its own read adds no second event.
-function read(key: RemoteFlagKey, expose = true): RemoteFlagValue | undefined {
-  const value = valueOf(key)
+function read(key: RemoteFlagKey, expose = true, beforeEntry = false): RemoteFlagValue | undefined {
+  const value = valueOf(key, beforeEntry)
   pinned.set(key, value)
   if (expose && !exposed.has(key)) {
     exposed.add(key)
@@ -462,8 +467,12 @@ function due(now: number): boolean {
  * throws; the answer is for the next page load, or for a flag nobody read yet in this one.
  */
 export function refreshRemoteFlags(): Promise<void> {
+  return refreshFlags(false)
+}
+
+function refreshFlags(beforeEntry: boolean): Promise<void> {
   try {
-    load()
+    load(beforeEntry)
     if (inFlight) return inFlight
     readCache()
     const now = Date.now()
@@ -475,6 +484,14 @@ export function refreshRemoteFlags(): Promise<void> {
     askedAt = now
     askedHere = true
     writeCache()
+    // The baseline entry has its own copy of this module. If it cannot see the request
+    // timestamp, leave the request to that entry so both copies cannot ask on this boot.
+    const persisted = beforeEntry ? parseJson(storageGet(REMOTE_FLAGS_CACHE_KEY)) : null
+    if (beforeEntry && (!isRecord(persisted) || persisted.asked !== now)) {
+      askedHere = false
+      settle()
+      return Promise.resolve()
+    }
     inFlight = request(body).finally(() => {
       inFlight = null
       settle()
@@ -529,6 +546,17 @@ function onDistinctId(id: string | null): void {
   }
 }
 
+/** Choose the graph once, before either app entry can run. The winning app starts analytics. */
+export async function selectCareerAtBoot(): Promise<boolean> {
+  if (analyticsOptedOut()) {
+    forget()
+    return false
+  }
+  void refreshFlags(true)
+  await remoteFlagsReady()
+  return !analyticsOptedOut() && isOn('career_mode', read('career_mode', false, true))
+}
+
 export function installRemoteFlags(): void {
   try {
     if (installed || typeof window === 'undefined') return
@@ -556,6 +584,7 @@ export function installRemoteFlags(): void {
 // Test helper.
 export function resetRemoteFlagsForTests(): void {
   loaded = false
+  exposuresResent = false
   current = {}
   overrides = {}
   cachedAt = 0

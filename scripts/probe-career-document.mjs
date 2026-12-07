@@ -1,150 +1,171 @@
-// Loopback-only proof of document selection with two equivalent web builds.
-// Usage: node scripts/probe-career-document.mjs <main/dist> <candidate/dist>
+// Serve the composed release as-is. Only the existing flags request is stubbed.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFile, readdir } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { chromium } from 'playwright'
+import { chromium, devices, webkit } from 'playwright'
+import { verifyCareerDist } from './career-dist.mjs'
 
-const [baselineDir, candidateDir] = process.argv.slice(2)
-assert(baselineDir && candidateDir, 'Pass the main and candidate dist directories')
-const loopback = '127.0.0.1'
+const [dist = 'dist', surface = 'web'] = process.argv.slice(2)
+assert(['web', 'native'].includes(surface))
+const native = surface === 'native'
+const root = resolve(dist)
+const graphs = verifyCareerDist(root)
+assert(graphs, 'Pass the composed Career dist')
+const html = await readFile(resolve(root, 'index.html'), 'utf8')
+const headers = native ? '' : await readFile(resolve(root, '_headers'), 'utf8')
+const csp = headers.match(/^  Content-Security-Policy: (.+)$/m)?.[1]
+assert(native || csp, 'The web fixture must exercise the packaged CSP')
+
 const mime = {
-  '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.png': 'image/png', '.woff2': 'font/woff2',
 }
-const entryStats = body => ({
-  rawBytes: body.length,
-  gzipBytes: gzipSync(body).length,
-  sha256: createHash('sha256').update(body).digest('hex'),
+
+const server = createServer(async (request, response) => {
+  try {
+    const { pathname } = new URL(request.url, 'http://127.0.0.1')
+    if (request.method !== 'GET') return response.writeHead(405).end()
+    if (pathname === '/' || /^\/carreira(?:\/jogo)?$/.test(pathname)) {
+      return response.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        ...(csp ? { 'Content-Security-Policy': csp } : {}),
+      }).end(html)
+    }
+    const file = resolve(root, '.' + pathname)
+    const body = file.startsWith(root + sep) ? await readFile(file).catch(() => null) : null
+    if (!body) return response.writeHead(404).end()
+    response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream' }).end(body)
+  } catch (error) {
+    response.destroy(error)
+  }
 })
 
-async function readBuild(dir) {
-  const root = resolve(dir)
-  const html = await readFile(resolve(root, 'index.html'), 'utf8')
-  const entry = html.match(/<script type="module"[^>]* src="(\/assets\/[^"]+)"/)?.[1]
-  assert(entry, 'Expected a built module entry in index.html')
-  const preloads = [...html.matchAll(/<link rel="modulepreload"[^>]* href="([^"]+)"/g)].map(match => match[1])
-  assert(preloads.length, 'Expected module preloads in index.html')
-  const assets = await readdir(resolve(root, 'assets'))
-  const stats = entryStats(await readFile(resolve(root, '.' + entry)))
-  return { root, html, entry, preloads, assets, stats }
+function entryStats(body) {
+  return {
+    sha256: createHash('sha256').update(body).digest('hex'),
+    rawBytes: body.length,
+    gzipBytes: gzipSync(body).length,
+  }
 }
 
-const [baseline, candidate] = await Promise.all([readBuild(baselineDir), readBuild(candidateDir)])
-const baselineAssets = new Set(baseline.assets)
-const candidateOnlyAssets = new Set(candidate.assets
-  .filter(name => /\.(?:js|css)$/.test(name) && !baselineAssets.has(name))
-  .map(name => '/assets/' + name))
-const careerAssets = new Set([...candidateOnlyAssets]
-  .filter(path => /\/assets\/(?:career|runtime-)/i.test(path)))
-
-async function serve(request, response) {
-  const { pathname } = new URL(request.url, 'http://' + loopback)
-  // The browser test supplies the same fixture value to the document selector
-  // and the intercepted flag endpoint.
-  const flag = request.headers['x-fixture-career']
-  const enabled = flag === 'on'
-  const build = enabled ? candidate : baseline
-  const isCareerPath = pathname === '/carreira' || pathname === '/carreira/jogo'
-  if (isCareerPath && !enabled) {
-    response.writeHead(302, { Location: '/', 'Cache-Control': 'no-store' }).end()
-    return
-  }
-  if (pathname === '/' || isCareerPath) {
-    response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }).end(build.html)
-    return
-  }
-  const file = resolve(build.root, '.' + pathname)
-  if (request.method === 'GET' && file.startsWith(build.root + sep)) {
-    const body = await readFile(file).catch(() => null)
-    if (body) {
-      response.writeHead(200, { 'Content-Type': mime[extname(pathname)] ?? 'application/octet-stream' }).end(body)
-      return
-    }
-  }
-  response.writeHead(404).end()
-}
-
-async function verify(browser, origin, flag, path) {
-  const enabled = flag === 'on'
-  const build = enabled ? candidate : baseline
-  const page = await browser.newPage({
-    viewport: { width: 390, height: 900 },
+async function verify(browser, origin, { name, mode, path, selected, prefill, flagsRequests = 1 }) {
+  const context = await browser.newContext({
+    ...(native ? devices['iPhone 13'] : { viewport: { width: 390, height: 900 } }),
     serviceWorkers: 'block',
-    extraHTTPHeaders: { 'x-fixture-career': flag },
   })
   try {
+    if (prefill) await context.addInitScript(prefill)
+    const page = await context.newPage()
     const requested = new Set()
     const documents = []
+    const posts = []
+    let flagStatus = null
+    const unexpected = []
+    page.on('pageerror', error => unexpected.push(error.message))
     page.on('request', request => {
       const url = new URL(request.url())
       if (url.origin !== origin) return
       requested.add(url.pathname)
       if (request.isNavigationRequest()) documents.push(url.pathname)
     })
-    let flagsRequests = 0
-    await page.route('**/*', route => {
+    await page.route('**/*', async route => {
       const request = route.request()
       const url = new URL(request.url())
       if (request.method() === 'POST' && url.pathname.endsWith('/flags/')) {
-        flagsRequests += 1
-        return route.fulfill(flag === 'unknown' ? { status: 503 } : { json: {
-          flags: { career_mode: { enabled }, mobile_web_shell: { enabled: true } },
+        posts.push(request.postDataJSON())
+        if (mode === 'offline') return route.abort()
+        if (mode === 'timeout') await new Promise(done => setTimeout(done, 2000))
+        flagStatus = mode === 'error' ? 503 : 200
+        return route.fulfill({ status: flagStatus, json: {
+          flags: {
+            career_mode: { enabled: mode === 'on' || mode === 'timeout' },
+            app_shell: { enabled: true },
+            mobile_web_shell: { enabled: true },
+          },
           errorsWhileComputingFlags: false,
-        } })
+        } }).catch(error => { if (mode !== 'timeout') throw error })
       }
-      return url.origin === origin ? route.continue() : route.abort()
+      return url.origin === origin && request.method() === 'GET' ? route.continue() : route.abort()
     })
-    const entryResponse = page.waitForResponse(response => response.url() === origin + build.entry)
+    const graph = graphs[selected]
+    const other = graphs[selected === 'baseline' ? 'career' : 'baseline']
+    const entryResponse = page.waitForResponse(response => response.url() === origin + graph.entry)
+    const start = performance.now()
     const document = await page.goto(origin + path)
-    await page.locator(enabled ? '.career-hub' : '.jogar-page').waitFor({ timeout: 10_000 })
-    assert.equal(await document.text(), build.html, 'The selected document must be the original build HTML')
-
+    assert.equal(await document.text(), html)
+    const screen = selected === 'career' ? '.career-hub' : '.jogar-page'
+    await page.locator(screen).waitFor({ timeout: 12_000 })
+    const mountMs = Math.round(performance.now() - start)
     const entry = await entryResponse
-    assert(entry.ok(), 'The selected entry must load successfully')
+    assert(entry.ok())
     const stats = entryStats(await entry.body())
-    assert.deepEqual(stats, build.stats)
-    assert(build.preloads.every(asset => requested.has(asset)), 'Expected every selected module preload')
-    const fetchedCareer = [...requested].filter(asset => careerAssets.has(asset))
-    const tab = page.locator('.app-tabbar [data-tab="career"]')
-    if (enabled) {
-      assert.equal(flagsRequests, 1, 'Expected the simulated flag answer')
-      assert.equal(await tab.getAttribute('aria-current'), 'page')
-      assert(fetchedCareer.some(asset => /\/CareerHub-[^/]+\.js$/.test(asset)))
-      assert.equal(new URL(page.url()).pathname, path)
-      assert.deepEqual(documents, [path])
-    } else {
-      assert.equal(await tab.count(), 0)
-      assert.deepEqual(fetchedCareer, [])
-      assert([...candidateOnlyAssets].every(asset => !requested.has(asset)), 'Baseline made a candidate-only request')
-      assert.equal(new URL(page.url()).pathname, '/')
-      assert.deepEqual(documents, path === '/' ? ['/'] : [path, '/'])
+    const source = entryStats(await readFile(resolve(root, '.' + graph.entry)))
+    assert.deepEqual(stats, source)
+    assert.equal(stats.sha256, graph.assets[graph.entry])
+    assert(graph.preloads.every(path => requested.has(path)), 'Missing a selected module preload')
+    assert(graph.styles.every(path => requested.has(path)), 'Missing a selected stylesheet')
+    if (mode === 'timeout') {
+      await page.waitForFunction(() => JSON.parse(localStorage.getItem('38-0:flags:v2') ?? '{}').flags?.career_mode === true)
     }
-    console.log(JSON.stringify({
-      flag, request: path, documents, entry: build.entry, ...stats,
-      preloads: build.preloads.length, flagsRequests, careerTabActive: enabled, careerAssets: fetchedCareer,
-    }))
+    const otherOnly = Object.keys(other.assets).filter(path => !(path in graph.assets || path in graphs.bootstrap.assets))
+    assert.deepEqual(otherOnly.filter(path => requested.has(path)), [], 'Requested unselected assets')
+    assert(!requested.has(other.entry), 'Requested unselected entry')
+    assert.equal(posts.length, flagsRequests)
+    if (flagsRequests && !native) assert.match(posts[0].distinct_id, /^[0-9a-f-]{36}$/)
+    if (flagsRequests && native) assert.equal(posts[0].distinct_id, 'no-id')
+    if (mode === 'error') assert.equal(flagStatus, 503)
+    const tab = page.locator('.app-tabbar [data-tab="career"]')
+    if (selected === 'career') {
+      assert.equal(await tab.getAttribute('aria-current'), 'page')
+      assert([...requested].some(path => /\/CareerHub-[^/]+\.js$/.test(path)))
+    } else assert.equal(await tab.count(), 0)
+    assert.equal(new URL(page.url()).pathname, selected === 'career' ? '/carreira' : '/')
+    assert.deepEqual(documents, [new URL(path, origin).pathname])
+    assert.deepEqual(unexpected, [])
+    console.log(JSON.stringify({ surface, name, selected, mountMs, flagsRequests, entry: graph.entry, ...stats }))
+  } catch (error) {
+    throw new Error(`${surface}/${name} failed`, { cause: error })
   } finally {
-    await page.close()
+    await context.close()
   }
 }
 
-const server = createServer((request, response) => {
-  void serve(request, response).catch(error => response.destroy(error))
-})
-await new Promise((accept, reject) => server.once('error', reject).listen(0, loopback, accept))
+await new Promise((accept, reject) => server.once('error', reject).listen(0, '127.0.0.1', accept))
 try {
-  const origin = 'http://' + loopback + ':' + server.address().port
-  const browser = await chromium.launch({ channel: 'chrome' })
+  const origin = 'http://127.0.0.1:' + server.address().port
+  const browser = native
+    ? await webkit.launch({ executablePath: process.env.CAREER_WEBKIT_BIN })
+    : await chromium.launch({ channel: 'chrome' })
   try {
-    await verify(browser, origin, 'off', '/')
-    await verify(browser, origin, 'off', '/carreira')
-    await verify(browser, origin, 'off', '/carreira/jogo')
-    await verify(browser, origin, 'unknown', '/carreira')
-    await verify(browser, origin, 'on', '/carreira')
+    for (const fixture of [
+      { name: 'cold off', mode: 'off', path: '/', selected: 'baseline' },
+      { name: 'off deep link', mode: 'off', path: '/carreira/jogo?sample=1#link', selected: 'baseline' },
+      { name: 'cold on', mode: 'on', path: '/carreira', selected: 'career' },
+      { name: 'on deep link without checkpoint', mode: 'on', path: '/carreira/jogo', selected: 'career' },
+      { name: 'HTTP 503', mode: 'error', path: '/carreira', selected: 'baseline' },
+      { name: 'offline flags', mode: 'offline', path: '/carreira', selected: 'baseline' },
+      { name: 'late positive answer', mode: 'timeout', path: '/carreira', selected: 'baseline' },
+      {
+        name: 'warm on', path: '/carreira', selected: 'career', flagsRequests: 0,
+        prefill: () => localStorage.setItem('38-0:flags:v2', JSON.stringify({
+          v: 1, at: Date.now(), asked: Date.now(),
+          flags: { career_mode: true, app_shell: true, mobile_web_shell: true },
+        })),
+      },
+      {
+        name: 'opt-out with cached positive', path: '/carreira', selected: 'baseline', flagsRequests: 0,
+        prefill: () => {
+          localStorage.setItem('38-0:analytics:opt-out:v1', '1')
+          localStorage.setItem('38-0:flags:v2', JSON.stringify({
+            v: 1, at: Date.now(), asked: Date.now(), flags: { career_mode: true },
+          }))
+        },
+      },
+    ]) await verify(browser, origin, fixture)
   } finally {
     await browser.close()
   }

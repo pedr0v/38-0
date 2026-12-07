@@ -62,6 +62,15 @@ export default defineConfig(({ mode }) => {
     define: {
       __BUILD_SHA__: JSON.stringify(buildSha(env)),
     },
+    build: {
+      manifest: true,
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, 'index.html'),
+          'career-bootstrap': resolve(__dirname, 'src/careerBootstrap.ts'),
+        },
+      },
+    },
     plugins: [
       react(),
       nativeCompetitionBranding(nativeBuild),

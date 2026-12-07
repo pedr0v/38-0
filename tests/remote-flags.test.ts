@@ -1247,3 +1247,53 @@ describe('remote flags: an exposure outlives a page that goes away before the SD
     }
   })
 })
+
+describe('Career entry selection', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    knownDevice()
+  })
+
+  it('shares the selected flag and the request with the Career entry', async () => {
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    const { flags } = await modules()
+    expect(await flags.selectCareerAtBoot()).toBe(true)
+    flags.installRemoteFlags()
+    await flags.refreshRemoteFlags()
+    expect(flags.remoteFlag('career_mode')).toBe(true)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(bodyOf(fetcher).distinct_id).toBe(ANON_ID)
+  })
+
+  it('leaves the existing client’s opted-out cache and id cleared without requesting flags', async () => {
+    const fetcher = stubFetch()
+    cache({ career_mode: true })
+    localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+    localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ career_mode: true }))
+    const { flags } = await modules()
+    expect(await flags.selectCareerAtBoot()).toBe(false)
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(localStorage.getItem(CACHE_KEY)).toBeNull()
+    expect(localStorage.getItem(ID_KEY)).toBeNull()
+  })
+
+  it('defers the POST to Play when the request time cannot be persisted', async () => {
+    const fetcher = stubFetch()
+    const storage = localStorage
+    vi.stubGlobal('localStorage', {
+      getItem: storage.getItem.bind(storage),
+      removeItem: storage.removeItem.bind(storage),
+      setItem(key: string, value: string) {
+        if (key === CACHE_KEY) throw new Error('storage unavailable')
+        storage.setItem(key, value)
+      },
+    })
+    try {
+      const { flags } = await modules()
+      expect(await flags.selectCareerAtBoot()).toBe(false)
+      expect(fetcher).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})

@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { loadEnv } from 'vite'
+import { verifyCareerDist } from './career-dist.mjs'
 import { findNativeBundleOffenders, filesUnder } from './nativeBundleAsserts.mjs'
 import { ALLOW_BILLING_CHANGE, BILLING_PIN_FILE, checkBillingPin, parseBillingAllowance, pinDriftLabel } from './otaBillingPin.mjs'
 import { ENGINE_FINGERPRINT_FROM_SOURCE } from './otaFingerprint.mjs'
@@ -143,6 +144,9 @@ function verifyAssetReferencesResolve() {
   const missing = referenced.filter((ref) => !existsSync(join(root, 'dist', ref)))
   if (missing.length) fail(`dist/index.html references files that are not in the bundle:\n${missing.join('\n')}`)
   ok(`${referenced.length} entry reference(s) resolve inside the bundle`)
+
+  verifyCareerDist(join(root, 'dist'))
+  ok('both Career graphs match the packaged assets')
 
   // Static imports between chunks: a bundle whose entry loads fine but whose lazy chunk is missing
   // boots, satisfies notifyAppReady, closes the revert window, and dies later on navigation.

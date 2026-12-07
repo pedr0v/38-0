@@ -1,8 +1,5 @@
 {
   "src/App.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    },
     "react-refresh/only-export-components": {
       "count": 4
     }

@@ -1,0 +1,560 @@
+name: QA 222 verified stack transport
+on:
+  push:
+    branches: [qa/hosted-merge-preflight-222]
+    paths: [.github/workflows/qa-222-verified-stack-transport.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-stack:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      bundle_sha256: ${{ steps.assemble.outputs.bundle_sha256 }}
+    steps:
+      - name: Retrieve the bundle from the verified transport run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/38nil-222-bundle-evidence"
+          gh run download 47725836455 --repo pedr0v/38-0 \
+            --name qa-222-incorporation-bundle --dir "$RUNNER_TEMP/38nil-222-transport"
+      - name: Verify the imported merge and the three adaptation commits
+        id: assemble
+        shell: bash
+        run: |
+          EXPECTED_BUNDLE_SHA256=d00f68e3226b51f9dac70773648727d7308843c3c8ebbd3e8e15769393788de4
+          #!/usr/bin/env bash
+          set -euo pipefail
+          : "${RUNNER_TEMP:?}"
+          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+          test "${GITHUB_REPOSITORY:-}" = pedr0v/38-0
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          base=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+          original=b49b5b94a60202c1f4ee9c1d8813827fe809c386
+          ancestor=e066a5b8d83cf178b0323c1e7d60e2c21da8ea71
+          expected_commit=eb1bd0265d27f58506603cdf3d4fbae3309ca381
+          expected_tree=73dfa28bbe687c8b4f4e9630646ae7a53f5911da
+          expected_diff=1f5d6e9d9180673db96d57241e55acf2ede4d551a4a333c77599e1d6bbfbc105
+          bundle_ref=refs/heads/qa-222-incorporation
+          transport="$RUNNER_TEMP/38nil-222-transport"
+          bundle="$transport/incorporation.bundle"
+          out="$RUNNER_TEMP/38nil-222-bundle-evidence"
+          mkdir -p "$out"
+          scratch=$(mktemp -d "$RUNNER_TEMP/38nil-222-verify.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          exec > >(tee "$out/verification.txt") 2>&1
+
+          (cd "$transport" && sha256sum --strict -c incorporation.bundle.sha256)
+          digest=$(sha256sum "$bundle" | cut -d ' ' -f 1)
+          test "$digest" = "$EXPECTED_BUNDLE_SHA256"
+          test "$(cat "$transport/incorporation.bundle.sha256")" = "$digest  incorporation.bundle"
+          printf 'bundle_sha256=%s\nbundle_bytes=%s\n' "$digest" "$(stat -c %s "$bundle")"
+          python3 - "$bundle" "$base" "$ancestor" "$expected_commit" "$bundle_ref" <<'PY'
+          import sys
+
+          bundle, base, ancestor, commit, ref = sys.argv[1:]
+          with open(bundle, 'rb') as source:
+              signature, first_boundary, second_boundary, head, separator = [source.readline(4096) for _ in range(5)]
+          assert signature == b'# v2 git bundle\n'
+          # Git records the common ancestor as another boundary. Fetching base supplies it.
+          boundaries = [line.split(b' ', 1)[0] for line in (first_boundary, second_boundary)]
+          assert set(boundaries) == {f'-{base}'.encode(), f'-{ancestor}'.encode()}
+          assert head == f'{commit} {ref}\n'.encode()
+          assert separator == b'\n'
+          print(f'bundle_prerequisite={base}\nshared_boundary={ancestor}\nbundle_ref={ref}')
+          PY
+
+          git init --bare --quiet "$scratch/repo"
+          cd "$scratch/repo"
+          git -c credential.helper= fetch --quiet --no-tags --no-recurse-submodules \
+            https://github.com/pedr0v/38-0.git "$base:refs/heads/base"
+          test "$(git rev-parse refs/heads/base)" = "$base"
+          for absent in "$expected_commit" "$original"; do
+            if git cat-file -e "$absent^{commit}" 2>/dev/null; then
+              printf 'Unexpected object before import: %s\n' "$absent" >&2
+              exit 1
+            fi
+          done
+          printf '%s\n' 'The receiver started with only the base history.'
+          git bundle verify "$bundle"
+          git fetch --quiet --no-tags --no-recurse-submodules "$bundle" "$bundle_ref:refs/heads/received"
+          git fsck --strict
+          printf 'fsck_exit=0\n'
+          commit=$(git rev-parse refs/heads/received)
+          test "$commit" = "$expected_commit"
+          test "$(git cat-file commit "$commit" | git hash-object -t commit --stdin)" = "$commit"
+          tree=$(git show -s --format=%T "$commit")
+          test "$tree" = "$expected_tree"
+          test "$(git show -s --format=%P "$commit")" = "$base $original"
+          original_oid=$(git cat-file commit "$original" | git hash-object -t commit --stdin)
+          test "$original_oid" = "$original"
+          test "$(git show -s --format=%P "$original")" = "$ancestor"
+          git merge-base --is-ancestor "$original" "$commit"
+          git diff --no-ext-diff --no-textconv --binary "$base" "$commit" > "$out/resolved.diff"
+          actual_diff=$(sha256sum "$out/resolved.diff" | cut -d ' ' -f 1)
+          test "$actual_diff" = "$expected_diff"
+          git diff --no-ext-diff --no-textconv --check "$base" "$commit"
+          printf 'commit=%s\ntree=%s\nfirst_parent=%s\nsecond_parent=%s\noriginal_object_verified=%s\ndiff_sha256=%s\ndiff_check_exit=0\n' \
+            "$commit" "$tree" "$base" "$original" "$original_oid" "$actual_diff"
+
+          mkdir "$scratch/patches"
+          base64 -d > "$scratch/patches/01-preserve-patron-kits.patch" <<'REVIEWED_PATCH_01'
+          RnJvbSA3MjNjMDVlMTI5YzhjNTNiYTU2ODc0ZTE1ZDBjYmJmMjgwOWM0Yzk5IE1vbiBTZXAgMTcg
+          MDA6MDA6MDAgMjAwMQpGcm9tOiBwZWRyMHYgPDM0Mjk2NzM0K3BlZHIwdkB1c2Vycy5ub3JlcGx5
+          LmdpdGh1Yi5jb20+CkRhdGU6IFN1biwgNiBEZWMgMjAyNiAyMTowODowNyAtMDMwMApTdWJqZWN0
+          OiBbUEFUQ0hdIFByZXNlcnZlIFBhdHJvbiBraXRzIHdoZW4gbWF0Y2ggY29sb3JzIGNsYXNoCgot
+          LS0KIHNyYy9tYXRjaDNkL2tpdHMudHMgICAgICAgICB8IDcxICsrKysrKysrKysrKysrKysrKysr
+          KysrKysrKysrKysrKysrKysKIHRlc3RzL21hdGNoLTNkLWtpdHMudGVzdC50cyB8IDQyICsrKysr
+          KysrKysrKysrKysrKysrKysKIDIgZmlsZXMgY2hhbmdlZCwgMTEzIGluc2VydGlvbnMoKykKIGNy
+          ZWF0ZSBtb2RlIDEwMDY0NCBzcmMvbWF0Y2gzZC9raXRzLnRzCiBjcmVhdGUgbW9kZSAxMDA2NDQg
+          dGVzdHMvbWF0Y2gtM2Qta2l0cy50ZXN0LnRzCgpkaWZmIC0tZ2l0IGEvc3JjL21hdGNoM2Qva2l0
+          cy50cyBiL3NyYy9tYXRjaDNkL2tpdHMudHMKbmV3IGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggMDAw
+          MDAwMC4uNmQwM2EzNQotLS0gL2Rldi9udWxsCisrKyBiL3NyYy9tYXRjaDNkL2tpdHMudHMKQEAg
+          LTAsMCArMSw3MSBAQAoraW1wb3J0IHsgdmlzaWJsZUNsdWJLaXQsIHR5cGUgQ2x1YktpdExvb2sg
+          fSBmcm9tICcuLi9jbHViS2l0JworaW1wb3J0IHR5cGUgeyBUZWFtSW5mbyB9IGZyb20gJy4uL2Vu
+          Z2luZS90ZWFtJworCitleHBvcnQgaW50ZXJmYWNlIE1hdGNoS2l0IGV4dGVuZHMgQ2x1YktpdExv
+          b2sgeworICBzaG9ydHM6IHN0cmluZworICBzb2Nrczogc3RyaW5nCit9CisKK2V4cG9ydCBpbnRl
+          cmZhY2UgS2l0UHJvZmlsZSB7IGlkZW50aXR5OiB1bmtub3duOyBwYXRyb246IGJvb2xlYW4gfQor
+          dHlwZSBDb2xvcnMgPSBUZWFtSW5mb1snY29sb3JzJ10KKworY29uc3Qgd2hpdGUgPSAnI2ZmZmZm
+          ZicKK2NvbnN0IGRhcmsgPSAnIzE4MjEzMScKK2NvbnN0IGdyZWVuID0gJyMwMGZmMDAnCisKK2Z1
+          bmN0aW9uIGZ1bGxLaXQobG9vazogQ2x1YktpdExvb2spOiBNYXRjaEtpdCB7CisgIHJldHVybiB7
+          IC4uLmxvb2ssIHNob3J0czogbG9vay5raXRQcmltYXJ5LCBzb2NrczogbG9vay5raXRQcmltYXJ5
+          IH0KK30KKworZnVuY3Rpb24gcGxhaW4ocHJpbWFyeTogc3RyaW5nLCBzZWNvbmRhcnkgPSBwcmlt
+          YXJ5KTogTWF0Y2hLaXQgeworICByZXR1cm4gZnVsbEtpdCh7IGtpdDogJ3BsYWluJywga2l0UHJp
+          bWFyeTogcHJpbWFyeSwga2l0U2Vjb25kYXJ5OiBzZWNvbmRhcnkgfSkKK30KKworZnVuY3Rpb24g
+          cGVyc29uYWxLaXQocHJvZmlsZT86IEtpdFByb2ZpbGUgfCBudWxsKTogTWF0Y2hLaXQgfCBudWxs
+          IHsKKyAgY29uc3QgbG9vayA9IHZpc2libGVDbHViS2l0KHByb2ZpbGU/LmlkZW50aXR5LCBwcm9m
+          aWxlPy5wYXRyb24gPz8gZmFsc2UpCisgIHJldHVybiBsb29rID8gZnVsbEtpdChsb29rKSA6IG51
+          bGwKK30KKworZnVuY3Rpb24gcmdiKGNvbG9yOiBzdHJpbmcpIHsKKyAgY29uc3QgaGV4ID0gY29s
+          b3Iuc2xpY2UoMSkKKyAgY29uc3QgZGlnaXRzID0gaGV4Lmxlbmd0aCA9PT0gMyA/IFsuLi5oZXhd
+          Lm1hcChjID0+IGMgKyBjKS5qb2luKCcnKSA6IGhleAorICByZXR1cm4gWzAsIDIsIDRdLm1hcChp
+          ID0+IHBhcnNlSW50KGRpZ2l0cy5zbGljZShpLCBpICsgMiksIDE2KSkKK30KKworZnVuY3Rpb24g
+          c2hpcnRDb2xvcnMoa2l0OiBNYXRjaEtpdCkgeworICByZXR1cm4ga2l0LmtpdCA9PT0gJ3BsYWlu
+          JyA/IFtraXQua2l0UHJpbWFyeV0gOiBba2l0LmtpdFByaW1hcnksIGtpdC5raXRTZWNvbmRhcnld
+          Cit9CisKK2Z1bmN0aW9uIGRpc3RhbmNlKGE6IE1hdGNoS2l0LCBiOiBNYXRjaEtpdCkgeworICBy
+          ZXR1cm4gTWF0aC5taW4oLi4uc2hpcnRDb2xvcnMoYSkuZmxhdE1hcCh4ID0+IHNoaXJ0Q29sb3Jz
+          KGIpLm1hcCh5ID0+IHsKKyAgICBjb25zdCBvdGhlciA9IHJnYih5KQorICAgIHJldHVybiBNYXRo
+          Lmh5cG90KC4uLnJnYih4KS5tYXAoKGNoYW5uZWwsIGkpID0+IGNoYW5uZWwgLSBvdGhlcltpXSkp
+          CisgIH0pKSkKK30KKworZnVuY3Rpb24gYWdhaW5zdChmaXJzdDogTWF0Y2hLaXQsIHNlY29uZDog
+          TWF0Y2hLaXQpOiBNYXRjaEtpdCB7CisgIGlmIChkaXN0YW5jZShmaXJzdCwgc2Vjb25kKSA+PSAx
+          MjUpIHJldHVybiBzZWNvbmQKKyAgLy8gQ2F0YWxvZ3MgcHJvdmlkZSBhIHBhbGV0dGUsIHNvIHVz
+          ZSB0aGUgc2Vjb25kYXJ5IGNvbG9yIGZvciB0aGUgY2hhbmdlIHN0cmlwIHdoZW4gaXQgcmVhZHMu
+          CisgIGNvbnN0IGNoYW5nZXMgPSBbcGxhaW4oc2Vjb25kLmtpdFNlY29uZGFyeSwgc2Vjb25kLmtp
+          dFByaW1hcnkpLCBwbGFpbih3aGl0ZSksIHBsYWluKGRhcmspLAorICAgIHBsYWluKCcjZmZiZjI0
+          JyksIHBsYWluKCcjZGEyNzczJyksIHBsYWluKCcjMjE2N2RmJyldCisgIHJldHVybiBjaGFuZ2Vz
+          LmZpbmQoa2l0ID0+IGRpc3RhbmNlKGZpcnN0LCBraXQpID49IDEyNSkKKyAgICA/PyBjaGFuZ2Vz
+          LnJlZHVjZSgoYmVzdCwga2l0KSA9PiBkaXN0YW5jZShmaXJzdCwga2l0KSA+IGRpc3RhbmNlKGZp
+          cnN0LCBiZXN0KSA/IGtpdCA6IGJlc3QpCit9CisKK2V4cG9ydCBmdW5jdGlvbiBzb2xvTWF0Y2hL
+          aXRzKHVzZXI6IENvbG9ycywgb3Bwb25lbnQ6IENvbG9ycywgaG9tZTogYm9vbGVhbiwgcHJvZmls
+          ZT86IEtpdFByb2ZpbGUgfCBudWxsKSB7CisgIGNvbnN0IGN1c3RvbSA9IHBlcnNvbmFsS2l0KHBy
+          b2ZpbGUpCisgIGNvbnN0IG91cnMgPSBjdXN0b20gPz8gcGxhaW4odXNlci5wcmltYXJ5LCB1c2Vy
+          LnNlY29uZGFyeSkKKyAgY29uc3QgdGhlaXJzID0gcGxhaW4ob3Bwb25lbnQucHJpbWFyeSwgb3Bw
+          b25lbnQuc2Vjb25kYXJ5KQorICByZXR1cm4gaG9tZSB8fCBjdXN0b20gPyBbb3VycywgYWdhaW5z
+          dChvdXJzLCB0aGVpcnMpXSBhcyBjb25zdCA6IFthZ2FpbnN0KHRoZWlycywgb3VycyksIHRoZWly
+          c10gYXMgY29uc3QKK30KKworLy8gIzQyIGNhbiB1c2UgdGhlc2UgZnVsbCBzdHJpcHMgaW5kZXBl
+          bmRlbnRseSBvZiBhbnkgcmVuZGVyZXIuCitleHBvcnQgZnVuY3Rpb24gbXVsdGlwbGF5ZXJNYXRj
+          aEtpdHMoZmlyc3Q/OiBLaXRQcm9maWxlIHwgbnVsbCwgc2Vjb25kPzogS2l0UHJvZmlsZSB8IG51
+          bGwpIHsKKyAgY29uc3QgY3VzdG9tTGVmdCA9IHBlcnNvbmFsS2l0KGZpcnN0KQorICBjb25zdCBj
+          dXN0b21SaWdodCA9IHBlcnNvbmFsS2l0KHNlY29uZCkKKyAgY29uc3QgbGVmdCA9IGN1c3RvbUxl
+          ZnQgPz8gcGxhaW4oZ3JlZW4pCisgIGNvbnN0IHJpZ2h0ID0gY3VzdG9tUmlnaHQgPz8gcGxhaW4o
+          d2hpdGUpCisgIC8vIEFuIGF1dG9tYXRpYyBjaGFuZ2Ugc3RyaXAgbWF5IHJlc29sdmUgYSBjbGFz
+          aCBmb3IgYSBzdG9jayBraXQgb25seS4KKyAgaWYgKGN1c3RvbVJpZ2h0KSByZXR1cm4gW2N1c3Rv
+          bUxlZnQgPyBsZWZ0IDogYWdhaW5zdChyaWdodCwgbGVmdCksIHJpZ2h0XSBhcyBjb25zdAorICBy
+          ZXR1cm4gW2xlZnQsIGFnYWluc3QobGVmdCwgcmlnaHQpXSBhcyBjb25zdAorfQpkaWZmIC0tZ2l0
+          IGEvdGVzdHMvbWF0Y2gtM2Qta2l0cy50ZXN0LnRzIGIvdGVzdHMvbWF0Y2gtM2Qta2l0cy50ZXN0
+          LnRzCm5ldyBmaWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAuLjhlNWM3ZjAKLS0tIC9kZXYv
+          bnVsbAorKysgYi90ZXN0cy9tYXRjaC0zZC1raXRzLnRlc3QudHMKQEAgLTAsMCArMSw0MiBAQAor
+          aW1wb3J0IHsgZGVzY3JpYmUsIGV4cGVjdCwgaXQgfSBmcm9tICd2aXRlc3QnCitpbXBvcnQgeyBt
+          dWx0aXBsYXllck1hdGNoS2l0cywgc29sb01hdGNoS2l0cyB9IGZyb20gJy4uL3NyYy9tYXRjaDNk
+          L2tpdHMnCisKK2NvbnN0IHJlZCA9IHsgcHJpbWFyeTogJyNkMTAwMTgnLCBzZWNvbmRhcnk6ICcj
+          ZjdlZGNjJyB9Citjb25zdCB3aGl0ZVBhdHJvbiA9IHsgcGF0cm9uOiB0cnVlLCBpZGVudGl0eTog
+          eyBraXQ6ICdzdHJpcGVzJywga2l0UHJpbWFyeTogJyNmZmZmZmYnLCBraXRTZWNvbmRhcnk6ICcj
+          ZGRkZGRkJyB9IH0KK2NvbnN0IGdyZWVuUGF0cm9uID0geyBwYXRyb246IHRydWUsIGlkZW50aXR5
+          OiB7IGtpdDogJ3Nhc2gnLCBraXRQcmltYXJ5OiAnIzAwZmYwMCcsIGtpdFNlY29uZGFyeTogJyMw
+          MDY2MDAnIH0gfQorY29uc3QgcmVkUGF0cm9uID0geyBwYXRyb246IHRydWUsIGlkZW50aXR5OiB7
+          IGtpdDogJ3Nhc2gnLCBraXRQcmltYXJ5OiAnI2QxMDAxOCcsIGtpdFNlY29uZGFyeTogJyMyNjAw
+          MDAnIH0gfQorCitkZXNjcmliZSgnM0QgbWF0Y2gga2l0cycsICgpID0+IHsKKyAgaXQoJ3VzZXMg
+          Y29tcGxldGUgcGxhaW4gZ3JlZW4gYW5kIHdoaXRlIG11bHRpcGxheWVyIGRlZmF1bHRzJywgKCkg
+          PT4geworICAgIGV4cGVjdChtdWx0aXBsYXllck1hdGNoS2l0cygpKS50b0VxdWFsKFsnIzAwZmYw
+          MCcsICcjZmZmZmZmJ10ubWFwKGNvbG9yID0+ICh7CisgICAgICBraXQ6ICdwbGFpbicsIGtpdFBy
+          aW1hcnk6IGNvbG9yLCBraXRTZWNvbmRhcnk6IGNvbG9yLCBzaG9ydHM6IGNvbG9yLCBzb2Nrczog
+          Y29sb3IsCisgICAgfSkpKQorICB9KQorCisgIGl0KCdrZWVwcyB0aGUgcmlnaHQtc2lkZSBQYXRy
+          b24ga2l0IHdoZW4gaXQgY2xhc2hlcyBhbmQgY2hhbmdlcyB0aGUgZGVmYXVsdCBvcHBvbmVudCBr
+          aXQnLCAoKSA9PiB7CisgICAgY29uc3QgW2xlZnQsIHJpZ2h0XSA9IG11bHRpcGxheWVyTWF0Y2hL
+          aXRzKG51bGwsIGdyZWVuUGF0cm9uKQorICAgIGV4cGVjdChyaWdodCkudG9NYXRjaE9iamVjdChn
+          cmVlblBhdHJvbi5pZGVudGl0eSkKKyAgICBleHBlY3QobGVmdC5raXRQcmltYXJ5KS5ub3QudG9C
+          ZShncmVlblBhdHJvbi5pZGVudGl0eS5raXRQcmltYXJ5KQorICB9KQorCisgIGl0KCdrZWVwcyBi
+          b3RoIGFjdGl2ZSBQYXRyb24gY3VzdG9taXphdGlvbnMgd2hlbiB0aGVpciBjb2xvcnMgY2xhc2gn
+          LCAoKSA9PiB7CisgICAgY29uc3QgW2xlZnQsIHJpZ2h0XSA9IG11bHRpcGxheWVyTWF0Y2hLaXRz
+          KHdoaXRlUGF0cm9uLCB3aGl0ZVBhdHJvbikKKyAgICBleHBlY3QobGVmdCkudG9NYXRjaE9iamVj
+          dCh3aGl0ZVBhdHJvbi5pZGVudGl0eSkKKyAgICBleHBlY3QocmlnaHQpLnRvTWF0Y2hPYmplY3Qo
+          d2hpdGVQYXRyb24uaWRlbnRpdHkpCisgIH0pCisKKyAgaXQoJ2RvZXMgbm90IHVzZSBzdGFsZSBQ
+          YXRyb24gY3VzdG9taXphdGlvbiBhZnRlciBlbnRpdGxlbWVudCBlbmRzJywgKCkgPT4geworICAg
+          IGV4cGVjdChtdWx0aXBsYXllck1hdGNoS2l0cyh7IC4uLndoaXRlUGF0cm9uLCBwYXRyb246IGZh
+          bHNlIH0pKS50b0VxdWFsKG11bHRpcGxheWVyTWF0Y2hLaXRzKCkpCisgIH0pCisKKyAgaXQoJ2tl
+          ZXBzIHRoZSBzb2xvIFBhdHJvbiBraXQgZm9yIHRoZSBhd2F5IHBsYXllciB3aGVuIHRlYW0gY29s
+          b3JzIGNsYXNoJywgKCkgPT4geworICAgIGNvbnN0IFt1c2VyLCBvcHBvbmVudF0gPSBzb2xvTWF0
+          Y2hLaXRzKHJlZCwgcmVkLCBmYWxzZSwgcmVkUGF0cm9uKQorICAgIGV4cGVjdCh1c2VyKS50b01h
+          dGNoT2JqZWN0KHJlZFBhdHJvbi5pZGVudGl0eSkKKyAgICBleHBlY3Qob3Bwb25lbnQua2l0UHJp
+          bWFyeSkubm90LnRvQmUocmVkUGF0cm9uLmlkZW50aXR5LmtpdFByaW1hcnkpCisgIH0pCisKKyAg
+          aXQoJ3VzZXMgdGhlIGNsdWIgcGFsZXR0ZSBmb3Igbm9uLWN1c3RvbWl6ZWQgc29sbyB0ZWFtcycs
+          ICgpID0+IHsKKyAgICBleHBlY3Qoc29sb01hdGNoS2l0cyhyZWQsIHJlZCwgdHJ1ZSkubWFwKGtp
+          dCA9PiBraXQua2l0UHJpbWFyeSkpLnRvRXF1YWwoW3JlZC5wcmltYXJ5LCByZWQuc2Vjb25kYXJ5
+          XSkKKyAgICBleHBlY3Qoc29sb01hdGNoS2l0cyhyZWQsIHJlZCwgZmFsc2UpLm1hcChraXQgPT4g
+          a2l0LmtpdFByaW1hcnkpKS50b0VxdWFsKFtyZWQuc2Vjb25kYXJ5LCByZWQucHJpbWFyeV0pCisg
+          IH0pCit9KQotLSAKMi41Ni4wCgo=
+          REVIEWED_PATCH_01
+          printf '%s  %s\n' 6cdaa317715202acb09486e3fafe49f9427b5191dd5d4e9be140dad269ac8917 "$scratch/patches/01-preserve-patron-kits.patch" | sha256sum --strict -c -
+          base64 -d > "$scratch/patches/02-historical-kits.patch" <<'REVIEWED_PATCH_02'
+          ZGlmZiAtLWdpdCBhL3NyYy9tYXRjaDNkL2tpdHMudHMgYi9zcmMvbWF0Y2gzZC9raXRzLnRzCmlu
+          ZGV4IDZkMDNhMzUuLjIxY2E0NzMgMTAwNjQ0Ci0tLSBhL3NyYy9tYXRjaDNkL2tpdHMudHMKKysr
+          IGIvc3JjL21hdGNoM2Qva2l0cy50cwpAQCAtMSw1ICsxLDYgQEAKIGltcG9ydCB7IHZpc2libGVD
+          bHViS2l0LCB0eXBlIENsdWJLaXRMb29rIH0gZnJvbSAnLi4vY2x1YktpdCcKIGltcG9ydCB0eXBl
+          IHsgVGVhbUluZm8gfSBmcm9tICcuLi9lbmdpbmUvdGVhbScKK2ltcG9ydCB7IGhpc3RvcmljYWxL
+          aXRzIH0gZnJvbSAnLi9oaXN0b3JpY2FsS2l0cycKIAogZXhwb3J0IGludGVyZmFjZSBNYXRjaEtp
+          dCBleHRlbmRzIENsdWJLaXRMb29rIHsKICAgc2hvcnRzOiBzdHJpbmcKQEAgLTQzLDggKzQ0LDkg
+          QEAgZnVuY3Rpb24gZGlzdGFuY2UoYTogTWF0Y2hLaXQsIGI6IE1hdGNoS2l0KSB7CiAgIH0pKSkK
+          IH0KIAotZnVuY3Rpb24gYWdhaW5zdChmaXJzdDogTWF0Y2hLaXQsIHNlY29uZDogTWF0Y2hLaXQp
+          OiBNYXRjaEtpdCB7CitmdW5jdGlvbiBhZ2FpbnN0KGZpcnN0OiBNYXRjaEtpdCwgc2Vjb25kOiBN
+          YXRjaEtpdCwgYWx0ZXJuYXRlPzogTWF0Y2hLaXQpOiBNYXRjaEtpdCB7CiAgIGlmIChkaXN0YW5j
+          ZShmaXJzdCwgc2Vjb25kKSA+PSAxMjUpIHJldHVybiBzZWNvbmQKKyAgaWYgKGFsdGVybmF0ZSAm
+          JiBkaXN0YW5jZShmaXJzdCwgYWx0ZXJuYXRlKSA+PSAxMjUpIHJldHVybiBhbHRlcm5hdGUKICAg
+          Ly8gQ2F0YWxvZ3MgcHJvdmlkZSBhIHBhbGV0dGUsIHNvIHVzZSB0aGUgc2Vjb25kYXJ5IGNvbG9y
+          IGZvciB0aGUgY2hhbmdlIHN0cmlwIHdoZW4gaXQgcmVhZHMuCiAgIGNvbnN0IGNoYW5nZXMgPSBb
+          cGxhaW4oc2Vjb25kLmtpdFNlY29uZGFyeSwgc2Vjb25kLmtpdFByaW1hcnkpLCBwbGFpbih3aGl0
+          ZSksIHBsYWluKGRhcmspLAogICAgIHBsYWluKCcjZmZiZjI0JyksIHBsYWluKCcjZGEyNzczJyks
+          IHBsYWluKCcjMjE2N2RmJyldCkBAIC01MiwxMSArNTQsMzAgQEAgZnVuY3Rpb24gYWdhaW5zdChm
+          aXJzdDogTWF0Y2hLaXQsIHNlY29uZDogTWF0Y2hLaXQpOiBNYXRjaEtpdCB7CiAgICAgPz8gY2hh
+          bmdlcy5yZWR1Y2UoKGJlc3QsIGtpdCkgPT4gZGlzdGFuY2UoZmlyc3QsIGtpdCkgPiBkaXN0YW5j
+          ZShmaXJzdCwgYmVzdCkgPyBraXQgOiBiZXN0KQogfQogCi1leHBvcnQgZnVuY3Rpb24gc29sb01h
+          dGNoS2l0cyh1c2VyOiBDb2xvcnMsIG9wcG9uZW50OiBDb2xvcnMsIGhvbWU6IGJvb2xlYW4sIHBy
+          b2ZpbGU/OiBLaXRQcm9maWxlIHwgbnVsbCkgeworZnVuY3Rpb24gc29sb1N0cmlwcyhjb2xvcnM6
+          IENvbG9ycywgc3F1YWRJZD86IHN0cmluZyk6IHsgaG9tZTogTWF0Y2hLaXQ7IGF3YXk/OiBNYXRj
+          aEtpdCB9IHsKKyAgcmV0dXJuIChzcXVhZElkID8gaGlzdG9yaWNhbEtpdHMuZ2V0KHNxdWFkSWQp
+          IDogdW5kZWZpbmVkKSA/PyB7CisgICAgaG9tZTogcGxhaW4oY29sb3JzLnByaW1hcnksIGNvbG9y
+          cy5zZWNvbmRhcnkpLAorICB9Cit9CisKK2V4cG9ydCBmdW5jdGlvbiBzb2xvTWF0Y2hLaXRzKAor
+          ICB1c2VyOiBDb2xvcnMsCisgIG9wcG9uZW50OiBDb2xvcnMsCisgIGhvbWU6IGJvb2xlYW4sCisg
+          IHByb2ZpbGU/OiBLaXRQcm9maWxlIHwgbnVsbCwKKyAgc3F1YWRJZHM/OiB7IHVzZXI/OiBzdHJp
+          bmc7IG9wcG9uZW50Pzogc3RyaW5nIH0sCispIHsKICAgY29uc3QgY3VzdG9tID0gcGVyc29uYWxL
+          aXQocHJvZmlsZSkKLSAgY29uc3Qgb3VycyA9IGN1c3RvbSA/PyBwbGFpbih1c2VyLnByaW1hcnks
+          IHVzZXIuc2Vjb25kYXJ5KQotICBjb25zdCB0aGVpcnMgPSBwbGFpbihvcHBvbmVudC5wcmltYXJ5
+          LCBvcHBvbmVudC5zZWNvbmRhcnkpCi0gIHJldHVybiBob21lIHx8IGN1c3RvbSA/IFtvdXJzLCBh
+          Z2FpbnN0KG91cnMsIHRoZWlycyldIGFzIGNvbnN0IDogW2FnYWluc3QodGhlaXJzLCBvdXJzKSwg
+          dGhlaXJzXSBhcyBjb25zdAorICBjb25zdCBvdXJzID0gc29sb1N0cmlwcyh1c2VyLCBzcXVhZElk
+          cz8udXNlcikKKyAgY29uc3QgdGhlaXJzID0gc29sb1N0cmlwcyhvcHBvbmVudCwgc3F1YWRJZHM/
+          Lm9wcG9uZW50KQorICBpZiAoaG9tZSkgeworICAgIGNvbnN0IGhvbWVLaXQgPSBjdXN0b20gPz8g
+          b3Vycy5ob21lCisgICAgcmV0dXJuIFtob21lS2l0LCBhZ2FpbnN0KGhvbWVLaXQsIHRoZWlycy5h
+          d2F5ID8/IHRoZWlycy5ob21lLCB0aGVpcnMuaG9tZSldIGFzIGNvbnN0CisgIH0KKyAgaWYgKGN1
+          c3RvbSkgeworICAgIHJldHVybiBbY3VzdG9tLCBhZ2FpbnN0KGN1c3RvbSwgdGhlaXJzLmhvbWUs
+          IHRoZWlycy5hd2F5KV0gYXMgY29uc3QKKyAgfQorICByZXR1cm4gW2FnYWluc3QodGhlaXJzLmhv
+          bWUsIG91cnMuYXdheSA/PyBvdXJzLmhvbWUsIG91cnMuaG9tZSksIHRoZWlycy5ob21lXSBhcyBj
+          b25zdAogfQogCiAvLyAjNDIgY2FuIHVzZSB0aGVzZSBmdWxsIHN0cmlwcyBpbmRlcGVuZGVudGx5
+          IG9mIGFueSByZW5kZXJlci4KZGlmZiAtLWdpdCBhL3Rlc3RzL21hdGNoLTNkLWtpdHMudGVzdC50
+          cyBiL3Rlc3RzL21hdGNoLTNkLWtpdHMudGVzdC50cwppbmRleCA4ZTVjN2YwLi5jMWZkYzI3IDEw
+          MDY0NAotLS0gYS90ZXN0cy9tYXRjaC0zZC1raXRzLnRlc3QudHMKKysrIGIvdGVzdHMvbWF0Y2gt
+          M2Qta2l0cy50ZXN0LnRzCkBAIC0zOSw0ICszOSw1NCBAQCBkZXNjcmliZSgnM0QgbWF0Y2gga2l0
+          cycsICgpID0+IHsKICAgICBleHBlY3Qoc29sb01hdGNoS2l0cyhyZWQsIHJlZCwgdHJ1ZSkubWFw
+          KGtpdCA9PiBraXQua2l0UHJpbWFyeSkpLnRvRXF1YWwoW3JlZC5wcmltYXJ5LCByZWQuc2Vjb25k
+          YXJ5XSkKICAgICBleHBlY3Qoc29sb01hdGNoS2l0cyhyZWQsIHJlZCwgZmFsc2UpLm1hcChraXQg
+          PT4ga2l0LmtpdFByaW1hcnkpKS50b0VxdWFsKFtyZWQuc2Vjb25kYXJ5LCByZWQucHJpbWFyeV0p
+          CiAgIH0pCisKKyAgaXQoJ3VzZXMgaGlzdG9yaWNhbCBBcnNlbmFsIGFuZCBMaXZlcnBvb2wgaG9t
+          ZSBhbmQgYXdheSBzdHJpcHMgYnkgY2F0YWxvZyBzcXVhZCBJRCcsICgpID0+IHsKKyAgICBjb25z
+          dCBpZHMgPSB7IHVzZXI6ICcyMDA0LWFyc2VuYWwnLCBvcHBvbmVudDogJzIwMjAtbGl2ZXJwb29s
+          JyB9CisgICAgY29uc3QgW2Fyc2VuYWwsIGxpdmVycG9vbEF3YXldID0gc29sb01hdGNoS2l0cyhy
+          ZWQsIHJlZCwgdHJ1ZSwgbnVsbCwgaWRzKQorICAgIGV4cGVjdChhcnNlbmFsKS50b01hdGNoT2Jq
+          ZWN0KHsga2l0UHJpbWFyeTogJyNlZjAxMDcnLCBzaG9ydHM6ICcjZmZmZmZmJywgc29ja3M6ICcj
+          ZmZmZmZmJyB9KQorICAgIGV4cGVjdChsaXZlcnBvb2xBd2F5KS50b01hdGNoT2JqZWN0KHsga2l0
+          UHJpbWFyeTogJyNmZmZmZmYnLCBzaG9ydHM6ICcjMTgyNjQyJywgc29ja3M6ICcjZmZmZmZmJyB9
+          KQorICAgIGNvbnN0IFthcnNlbmFsQXdheSwgbGl2ZXJwb29sXSA9IHNvbG9NYXRjaEtpdHMocmVk
+          LCByZWQsIGZhbHNlLCBudWxsLCBpZHMpCisgICAgZXhwZWN0KGFyc2VuYWxBd2F5KS50b01hdGNo
+          T2JqZWN0KHsga2l0UHJpbWFyeTogJyNmZmQ1MmUnLCBzaG9ydHM6ICcjMTgzNDZjJywgc29ja3M6
+          ICcjZmZkNTJlJyB9KQorICAgIGV4cGVjdChsaXZlcnBvb2wpLnRvTWF0Y2hPYmplY3QoeyBraXRQ
+          cmltYXJ5OiAnI2M4MTAyZScsIHNob3J0czogJyNjODEwMmUnLCBzb2NrczogJyNjODEwMmUnIH0p
+          CisgIH0pCisKKyAgaXQoJ3VzZXMgdGhlIE1hbmNoZXN0ZXIgQ2l0eSBzdHJpcHMgZm9yIHRoZSBz
+          ZWVkIDIxIG9wcG9uZW50IGNhdGFsb2cgSUQnLCAoKSA9PiB7CisgICAgY29uc3QgY2l0eSA9IHsg
+          cHJpbWFyeTogJyM2Y2FiZGQnLCBzZWNvbmRhcnk6ICcjMWMyYzViJyB9CisgICAgY29uc3QgaWRz
+          ID0geyB1c2VyOiAndXNlcicsIG9wcG9uZW50OiAnMjAyNi1tYW4tY2l0eScgfQorICAgIGV4cGVj
+          dChzb2xvTWF0Y2hLaXRzKHJlZCwgY2l0eSwgdHJ1ZSwgbnVsbCwgaWRzKVsxXSkudG9NYXRjaE9i
+          amVjdCh7CisgICAgICBraXQ6ICdwbGFpbicsIGtpdFByaW1hcnk6ICcjMTcxNzE3Jywgc2hvcnRz
+          OiAnIzE3MTcxNycsIHNvY2tzOiAnIzE3MTcxNycsCisgICAgfSkKKyAgICBleHBlY3Qoc29sb01h
+          dGNoS2l0cyhyZWQsIGNpdHksIGZhbHNlLCBudWxsLCBpZHMpWzFdKS50b01hdGNoT2JqZWN0KHsK
+          KyAgICAgIGtpdDogJ3Nhc2gnLCBraXRQcmltYXJ5OiAnIzZjYWJkZCcsIGtpdFNlY29uZGFyeTog
+          JyNmZmZmZmYnLCBzaG9ydHM6ICcjZmZmZmZmJywgc29ja3M6ICcjNmNhYmRkJywKKyAgICB9KQor
+          ICB9KQorCisgIGl0KCd1c2VzIGEgY29udHJhc3RpbmcgaGlzdG9yaWNhbCBzdHJpcCBhZ2FpbnN0
+          IHRoZSBhY3R1YWwgYmxhY2sgc2VlZCAyMSBob21lIGtpdCcsICgpID0+IHsKKyAgICBjb25zdCB0
+          ZXN0WEkgPSB7IHByaW1hcnk6ICcjMDAwJywgc2Vjb25kYXJ5OiAnI2ZmZicgfQorICAgIGNvbnN0
+          IGNpdHkgPSB7IHByaW1hcnk6ICcjNkNBQkREJywgc2Vjb25kYXJ5OiAnIzFDMkM1QicgfQorICAg
+          IGNvbnN0IFtob21lLCBhd2F5XSA9IHNvbG9NYXRjaEtpdHModGVzdFhJLCBjaXR5LCB0cnVlLCBu
+          dWxsLCB7IHVzZXI6ICd1c2VyJywgb3Bwb25lbnQ6ICcyMDI2LW1hbi1jaXR5JyB9KQorICAgIGV4
+          cGVjdChob21lKS50b01hdGNoT2JqZWN0KHsga2l0OiAncGxhaW4nLCBraXRQcmltYXJ5OiAnIzAw
+          MCcgfSkKKyAgICBleHBlY3QoYXdheSkudG9NYXRjaE9iamVjdCh7IGtpdDogJ3Nhc2gnLCBraXRQ
+          cmltYXJ5OiAnIzZjYWJkZCcsIHNob3J0czogJyNmZmZmZmYnLCBzb2NrczogJyM2Y2FiZGQnIH0p
+          CisgIH0pCisKKyAgaXQoJ2tlZXBzIGEgY29udHJhc3RpbmcgaGlzdG9yaWNhbCBob21lIGtpdCBh
+          Z2FpbnN0IGEgdmlzaXRpbmcgUGF0cm9uJywgKCkgPT4geworICAgIGNvbnN0IGNpdHkgPSB7IHBy
+          aW1hcnk6ICcjNkNBQkREJywgc2Vjb25kYXJ5OiAnIzFDMkM1QicgfQorICAgIGNvbnN0IGlkcyA9
+          IHsgb3Bwb25lbnQ6ICcyMDI2LW1hbi1jaXR5JyB9CisgICAgY29uc3QgW3Zpc2l0b3IsIGhvbWVd
+          ID0gc29sb01hdGNoS2l0cyhyZWQsIGNpdHksIGZhbHNlLCByZWRQYXRyb24sIGlkcykKKyAgICBl
+          eHBlY3QodmlzaXRvcikudG9NYXRjaE9iamVjdChyZWRQYXRyb24uaWRlbnRpdHkpCisgICAgZXhw
+          ZWN0KGhvbWUpLnRvTWF0Y2hPYmplY3QoeyBraXQ6ICdzYXNoJywga2l0UHJpbWFyeTogJyM2Y2Fi
+          ZGQnLCBzaG9ydHM6ICcjZmZmZmZmJywgc29ja3M6ICcjNmNhYmRkJyB9KQorICAgIGNvbnN0IFt3
+          aGl0ZVZpc2l0b3IsIGNoYW5nZWRIb21lXSA9IHNvbG9NYXRjaEtpdHMocmVkLCBjaXR5LCBmYWxz
+          ZSwgd2hpdGVQYXRyb24sIGlkcykKKyAgICBleHBlY3Qod2hpdGVWaXNpdG9yKS50b01hdGNoT2Jq
+          ZWN0KHdoaXRlUGF0cm9uLmlkZW50aXR5KQorICAgIGV4cGVjdChjaGFuZ2VkSG9tZSkudG9NYXRj
+          aE9iamVjdCh7IGtpdDogJ3BsYWluJywga2l0UHJpbWFyeTogJyMxNzE3MTcnLCBzaG9ydHM6ICcj
+          MTcxNzE3Jywgc29ja3M6ICcjMTcxNzE3JyB9KQorICB9KQorCisgIGl0KCd1c2VzIHRoZSBkb2N1
+          bWVudGVkIHNlcGFyYXRlIEJyYXppbCBzaG9ydHMgYW5kIHNvY2tzIGZvciBib3RoIHN0cmlwcycs
+          ICgpID0+IHsKKyAgICBjb25zdCBpZHMgPSB7IHVzZXI6ICcyMDI2LWJyYXppbCcgfQorICAgIGV4
+          cGVjdChzb2xvTWF0Y2hLaXRzKHJlZCwgcmVkLCB0cnVlLCBudWxsLCBpZHMpWzBdKS50b01hdGNo
+          T2JqZWN0KHsKKyAgICAgIGtpdFByaW1hcnk6ICcjZmZkYTI0Jywgc2hvcnRzOiAnIzE2M2M5MScs
+          IHNvY2tzOiAnI2ZmZmZmZicsCisgICAgfSkKKyAgICBleHBlY3Qoc29sb01hdGNoS2l0cyhyZWQs
+          IHJlZCwgZmFsc2UsIG51bGwsIGlkcylbMF0pLnRvTWF0Y2hPYmplY3QoeworICAgICAga2l0UHJp
+          bWFyeTogJyMxODM2NmMnLCBzaG9ydHM6ICcjMTgzNjZjJywgc29ja3M6ICcjMGMwZTE0JywKKyAg
+          ICB9KQorICB9KQogfSkKZGlmZiAtLWdpdCBhL3NyYy9tYXRjaDNkL2hpc3RvcmljYWxLaXRzLnRz
+          IGIvc3JjL21hdGNoM2QvaGlzdG9yaWNhbEtpdHMudHMKbmV3IGZpbGUgbW9kZSAxMDA2NDQKaW5k
+          ZXggMDAwMDAwMC4uYjg0YmRhYwotLS0gL2Rldi9udWxsCisrKyBiL3NyYy9tYXRjaDNkL2hpc3Rv
+          cmljYWxLaXRzLnRzCkBAIC0wLDAgKzEsMzMgQEAKK2ltcG9ydCB0eXBlIHsgTWF0Y2hLaXQgfSBm
+          cm9tICcuL2tpdHMnCisKK3R5cGUgU3RyaXBzID0geyBob21lOiBNYXRjaEtpdDsgYXdheTogTWF0
+          Y2hLaXQgfQorCisvLyBUaGUgaGV4IHZhbHVlcyBhcHByb3hpbWF0ZSB0aGUgZG9jdW1lbnRlZCBj
+          b2xvcnMgZm9yIHJlbmRlcmluZyB3aXRob3V0IG1hcmtzIG9yIHRleHR1cmVzLgorZXhwb3J0IGNv
+          bnN0IGhpc3RvcmljYWxLaXRzOiBSZWFkb25seU1hcDxzdHJpbmcsIFN0cmlwcz4gPSBuZXcgTWFw
+          KFsKKyAgLy8gMjAwM+KAkzA0IGtpdCBjb2xvcnM6IGh0dHBzOi8vcGFubmF2aWEuY29tL2VuL2tp
+          dHMvYXJzZW5hbC8yMDAzLTA0LworICAvLyBTaGlydCBkZXRhaWxzOiBodHRwczovL3d3dy5mb290
+          YmFsbGtpdGFyY2hpdmUuY29tL2Fyc2VuYWwtZmMtMjAwMy0wNC1ob21lLWtpdC8KKyAgWycyMDA0
+          LWFyc2VuYWwnLCB7CisgICAgaG9tZTogeyBraXQ6ICdwbGFpbicsIGtpdFByaW1hcnk6ICcjZWYw
+          MTA3Jywga2l0U2Vjb25kYXJ5OiAnI2ZmZmZmZicsIHNob3J0czogJyNmZmZmZmYnLCBzb2Nrczog
+          JyNmZmZmZmYnIH0sCisgICAgYXdheTogeyBraXQ6ICdwbGFpbicsIGtpdFByaW1hcnk6ICcjZmZk
+          NTJlJywga2l0U2Vjb25kYXJ5OiAnIzE4MzQ2YycsIHNob3J0czogJyMxODM0NmMnLCBzb2Nrczog
+          JyNmZmQ1MmUnIH0sCisgIH1dLAorICAvLyBodHRwczovL3d3dy5saXZlcnBvb2xmYy5jb20vbmV3
+          cy9hbm5vdW5jZW1lbnRzLzM0NjIwNy1waWN0dXJlcy1waG90b3MtbGl2ZXJwb29sLWhvbWUta2l0
+          LTIwMTktMjAKKyAgLy8gaHR0cHM6Ly93d3cubGl2ZXJwb29sZmMuY29tL25ld3MvYW5ub3VuY2Vt
+          ZW50cy8zNTMyMTUtbGl2ZXJwb29sLWF3YXkta2l0LTIwMTktMjAtcmV2ZWFsZWQtbGF1bmNoZWQt
+          b24tc2FsZQorICBbJzIwMjAtbGl2ZXJwb29sJywgeworICAgIGhvbWU6IHsga2l0OiAncGxhaW4n
+          LCBraXRQcmltYXJ5OiAnI2M4MTAyZScsIGtpdFNlY29uZGFyeTogJyNmZmZmZmYnLCBzaG9ydHM6
+          ICcjYzgxMDJlJywgc29ja3M6ICcjYzgxMDJlJyB9LAorICAgIGF3YXk6IHsga2l0OiAncGxhaW4n
+          LCBraXRQcmltYXJ5OiAnI2ZmZmZmZicsIGtpdFNlY29uZGFyeTogJyMxODI2NDInLCBzaG9ydHM6
+          ICcjMTgyNjQyJywgc29ja3M6ICcjZmZmZmZmJyB9LAorICB9XSwKKyAgLy8gUHJlbWllciBMZWFn
+          dWUgMjAyNS8yNiBoYW5kYm9vaywgTWFuY2hlc3RlciBDaXR5IGNsdWIgZGlyZWN0b3J5LgorICAv
+          LyBodHRwczovL3Jlc291cmNlcy5wcmVtaWVybGVhZ3VlLnB1bHNlbGl2ZS5jb20vcHJlbWllcmxl
+          YWd1ZS9kb2N1bWVudC8yMDI1LzEwLzIyL2MwM2ViZGU4LThiNTktNDgyMi05ZjNiLWJkNDJlZDU4
+          N2Y5Mi9QTF9IYW5kYm9va18yNS0yNl8wNy4xMC5wZGYjcGFnZT0xNworICAvLyBodHRwczovL2Fi
+          b3V0LnB1bWEuY29tL2VuL25ld3Nyb29tL3Byb2R1Y3QtYW5kLWJyYW5kLW5ld3MvMjAyNS8xMy0w
+          NS0yMDI1LXB1bWEtbWFuY2hlc3Rlci1jaXR5LWJyaW5nLXNhc2gtaG9tZS0yNTI2LWhvbWUta2l0
+          CisgIFsnMjAyNi1tYW4tY2l0eScsIHsKKyAgICBob21lOiB7IGtpdDogJ3Nhc2gnLCBraXRQcmlt
+          YXJ5OiAnIzZjYWJkZCcsIGtpdFNlY29uZGFyeTogJyNmZmZmZmYnLCBzaG9ydHM6ICcjZmZmZmZm
+          Jywgc29ja3M6ICcjNmNhYmRkJyB9LAorICAgIGF3YXk6IHsga2l0OiAncGxhaW4nLCBraXRQcmlt
+          YXJ5OiAnIzE3MTcxNycsIGtpdFNlY29uZGFyeTogJyNmZmZmZmYnLCBzaG9ydHM6ICcjMTcxNzE3
+          Jywgc29ja3M6ICcjMTcxNzE3JyB9LAorICB9XSwKKyAgLy8gRklGQSByZXBvcnRzLCBCcmF6aWwg
+          di4gTW9yb2NjbyAoIzcpIGFuZCBCcmF6aWwgdi4gSGFpdGkgKCMyOSkuCisgIC8vIGh0dHBzOi8v
+          ZmRwLmZpZmEub3JnL2Fzc2V0c3B1YmxpYy9jZTI4MS9yMTI0NjUvcGRmL0Z1bGxUaW1lTWF0Y2hS
+          ZXBvcnQtRW5nbGlzaC5wZGYKKyAgLy8gaHR0cHM6Ly9mZHAuZmlmYS5vcmcvYXNzZXRzcHVibGlj
+          L2NlMjgxL3IxMjQ2Ni9wZGYvVGFjdGljYWxMaW5ldXAtRW5nbGlzaC5wZGYKKyAgWycyMDI2LWJy
+          YXppbCcsIHsKKyAgICBob21lOiB7IGtpdDogJ3BsYWluJywga2l0UHJpbWFyeTogJyNmZmRhMjQn
+          LCBraXRTZWNvbmRhcnk6ICcjMTU5NjQ3Jywgc2hvcnRzOiAnIzE2M2M5MScsIHNvY2tzOiAnI2Zm
+          ZmZmZicgfSwKKyAgICBhd2F5OiB7IGtpdDogJ3BsYWluJywga2l0UHJpbWFyeTogJyMxODM2NmMn
+          LCBraXRTZWNvbmRhcnk6ICcjMGMwZTE0Jywgc2hvcnRzOiAnIzE4MzY2YycsIHNvY2tzOiAnIzBj
+          MGUxNCcgfSwKKyAgfV0sCitdKQo=
+          REVIEWED_PATCH_02
+          printf '%s  %s\n' ba200576b8aac1e3c671cb4ca5b8c9d02a76242379e668201a319f0b8e176248 "$scratch/patches/02-historical-kits.patch" | sha256sum --strict -c -
+          base64 -d > "$scratch/patches/03-deduplicate-three-types.patch" <<'REVIEWED_PATCH_03'
+          ZGlmZiAtLWdpdCBhL3BhY2thZ2UuanNvbiBiL3BhY2thZ2UuanNvbgotLS0gYS9wYWNrYWdlLmpz
+          b24KKysrIGIvcGFja2FnZS5qc29uCkBAIC0xMDEsNyArMTAxLDYgQEAKICAgICAidHlwZXNjcmlw
+          dC1lc2xpbnQiOiAiXjguNTkuMiIsCiAgICAgInZpdGUiOiAiXjguMC4xMiIsCiAgICAgInZpdGVz
+          dCI6ICJeNC4xLjkiLAotICAgICJ3cmFuZ2xlciI6ICJeNC4xMTAuMCIsCi0gICAgIkB0eXBlcy90
+          aHJlZSI6ICJeMC4xODcuMCIKKyAgICAid3JhbmdsZXIiOiAiXjQuMTEwLjAiCiAgIH0KIH0K
+          REVIEWED_PATCH_03
+          printf '%s  %s\n' a486f4d88aa54adc71f4bfd6f0d6b87c2eacba24a4192800951f9005ab5a431c "$scratch/patches/03-deduplicate-three-types.patch" | sha256sum --strict -c -
+
+          export GIT_INDEX_FILE="$scratch/stack.index"
+          export GIT_AUTHOR_NAME=pedr0v GIT_COMMITTER_NAME=pedr0v
+          export GIT_AUTHOR_EMAIL=34296734+pedr0v@users.noreply.github.com
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          # Keep the first patch's original date and fix metadata for deterministic QA objects.
+          export GIT_AUTHOR_DATE='2026-12-06T21:08:07-03:00'
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+
+          git read-tree "$commit"
+          merge="$commit"
+          previous="$merge"
+          : > "$out/stack.txt"
+
+          for patch in "$scratch/patches/"*.patch; do
+            name=${patch##*/}
+            case "$name" in
+              01-*) subject='Preserve Patron kits when match colors clash' ;;
+              02-*) subject='Add historical home and away kits'; export GIT_AUTHOR_DATE='2026-12-06T22:07:00-03:00' ;;
+              03-*) subject='Deduplicate Three.js type dependency' ;;
+              *) exit 1 ;;
+            esac
+            printf 'Applying %s to %s\n' "$name" "$previous" | tee -a "$out/stack.txt"
+            if ! git apply --cached --check --whitespace=error "$patch" 2>"$scratch/apply-error"; then
+              sed "s|$scratch/patches/||g" "$scratch/apply-error" | tee -a "$out/stack.txt" >&2
+              exit 1
+            fi
+            git apply --cached --whitespace=error "$patch"
+            git diff --cached --no-ext-diff --no-textconv --check "$previous"
+            next_tree=$(git write-tree)
+            test "$next_tree" != "$(git rev-parse "$previous^{tree}")"
+            export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+            next=$(printf '%s\n' "$subject" | git commit-tree "$next_tree" -p "$previous")
+            test "$(git show -s --format=%P "$next")" = "$previous"
+            git diff --no-ext-diff --no-textconv --exit-code "$base" "$next" -- \
+              ':(glob)**/package-lock.json' ':(glob)**/deno.lock'
+            printf 'commit=%s parent=%s tree=%s\n' "$next" "$previous" "$next_tree" | tee -a "$out/stack.txt"
+            git diff --no-ext-diff --no-textconv --name-status "$previous" "$next" | tee -a "$out/stack.txt"
+            previous="$next"
+          done
+
+          test "$(git rev-list --count "$merge..$previous")" = 3
+          test "$(git rev-parse "$previous~3")" = "$merge"
+          git merge-base --is-ancestor "$original" "$previous"
+          git diff --no-ext-diff --no-textconv --check "$merge" "$previous"
+          git diff --no-ext-diff --no-textconv --check "$base" "$previous"
+          git ls-tree -r --name-only "$base" | awk '/(^|\/)(package-lock\.json|deno\.lock)$/' > "$scratch/locks"
+          test -s "$scratch/locks"
+          while IFS= read -r lock; do
+            blob=$(git rev-parse "$base:$lock")
+            test "$(git rev-parse "$previous:$lock")" = "$blob"
+            printf 'lockfile=%s blob=%s\n' "$lock" "$blob" | tee -a "$out/stack.txt"
+          done < "$scratch/locks"
+          git fsck --strict --no-dangling "$previous"
+          printf 'stack_head=%s\ncommit_count=3\ndiff_check_exit=0\nfsck_exit=0\n' "$previous" | tee -a "$out/stack.txt"
+
+          expected_head=ab7add84c13df921285e41256424ff7eb8d8b85b
+          test "$previous" = "$expected_head"
+          test "$(git rev-parse "$previous~1")" = 53270a42b4ac834b1c5b2bf8dedf75e2156c3053
+          test "$(git rev-parse "$previous~2")" = 00e22883ecdd45773cca03a82f38ecf770cea2cf
+          test "$(git rev-parse "$previous~3")" = eb1bd0265d27f58506603cdf3d4fbae3309ca381
+          test "$(git rev-parse "$previous~4")" = "$base"
+          bundle_out="$RUNNER_TEMP/38nil-222-stack-transport"
+          mkdir "$bundle_out"
+          stack_ref=refs/heads/qa-222-verified-stack
+          git update-ref "$stack_ref" "$expected_head"
+          git bundle create --version=2 "$bundle_out/verified-stack.bundle" "$stack_ref" "^$base"
+          test "$(git bundle list-heads "$bundle_out/verified-stack.bundle")" = "$expected_head $stack_ref"
+          (
+            cd "$bundle_out"
+            sha256sum verified-stack.bundle > verified-stack.bundle.sha256
+          )
+          read -r stack_digest _ < "$bundle_out/verified-stack.bundle.sha256"
+          printf 'bundle_sha256=%s\n' "$stack_digest" | tee -a "$GITHUB_OUTPUT" "$out/stack.txt"
+      - name: Upload the static verification report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-static-adaptation-evidence
+          path: |
+            ${{ runner.temp }}/38nil-222-bundle-evidence/verification.txt
+            ${{ runner.temp }}/38nil-222-bundle-evidence/stack.txt
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload the bundle and its SHA-256 manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-verified-stack-bundle
+          path: |
+            ${{ runner.temp }}/38nil-222-stack-transport/verified-stack.bundle
+            ${{ runner.temp }}/38nil-222-stack-transport/verified-stack.bundle.sha256
+          if-no-files-found: error
+          retention-days: 7
+  verify-transport:
+    needs: verify-stack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download the bundle produced by the first VM
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qa-222-verified-stack-bundle
+          path: ${{ runner.temp }}/38nil-222-stack-transport
+      - name: Verify the full stack in a clean bare repository
+        env:
+          EXPECTED_BUNDLE_SHA256: ${{ needs.verify-stack.outputs.bundle_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = pedr0v/38-0
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+
+          base=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+          ancestor=e066a5b8d83cf178b0323c1e7d60e2c21da8ea71
+          original=b49b5b94a60202c1f4ee9c1d8813827fe809c386
+          merge=eb1bd0265d27f58506603cdf3d4fbae3309ca381
+          patch01=00e22883ecdd45773cca03a82f38ecf770cea2cf
+          patch02=53270a42b4ac834b1c5b2bf8dedf75e2156c3053
+          head=ab7add84c13df921285e41256424ff7eb8d8b85b
+          bundle_ref=refs/heads/qa-222-verified-stack
+          transport="$RUNNER_TEMP/38nil-222-stack-transport"
+          bundle="$transport/verified-stack.bundle"
+          scratch=$(mktemp -d "$RUNNER_TEMP/38nil-222-stack-receiver.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          exec > >(tee "$RUNNER_TEMP/stack-transport-verification.txt") 2>&1
+
+          (cd "$transport" && sha256sum --strict -c verified-stack.bundle.sha256)
+          read -r digest _ < "$transport/verified-stack.bundle.sha256"
+          test "$digest" = "$EXPECTED_BUNDLE_SHA256"
+          test "$(cat "$transport/verified-stack.bundle.sha256")" = "$digest  verified-stack.bundle"
+          printf 'bundle_sha256=%s\nbundle_bytes=%s\n' "$digest" "$(stat -c %s "$bundle")"
+
+          python3 - "$bundle" "$base" "$ancestor" "$head" "$bundle_ref" <<'PY'
+          import sys
+
+          path, base, ancestor, head, ref = sys.argv[1:]
+          with open(path, 'rb') as bundle:
+              signature, first, second, advertised, separator = [bundle.readline(4096) for _ in range(5)]
+          assert signature == b'# v2 git bundle\n'
+          assert {line.split(b' ', 1)[0] for line in (first, second)} == {
+              f'-{base}'.encode(), f'-{ancestor}'.encode(),
+          }
+          assert advertised == f'{head} {ref}\n'.encode()
+          assert separator == b'\n'
+          print(f'bundle_base={base}\nshared_boundary={ancestor}\nbundle_ref={ref}')
+          PY
+
+          git init --bare --quiet "$scratch/repo"
+          cd "$scratch/repo"
+          git -c credential.helper= fetch --quiet --no-tags --no-recurse-submodules \
+            https://github.com/pedr0v/38-0.git "$base:refs/heads/base"
+          test "$(git rev-parse refs/heads/base)" = "$base"
+          for commit in "$original" "$merge" "$patch01" "$patch02" "$head"; do
+            if git cat-file -e "$commit^{commit}" 2>/dev/null; then
+              printf 'Unexpected object before import: %s\n' "$commit" >&2
+              exit 1
+            fi
+          done
+
+          git bundle verify "$bundle"
+          git fetch --quiet --no-tags --no-recurse-submodules "$bundle" "$bundle_ref:refs/heads/received"
+          git fsck --strict
+          test "$(git rev-parse refs/heads/received)" = "$head"
+          for commit in "$original" "$merge" "$patch01" "$patch02" "$head"; do
+            test "$(git cat-file commit "$commit" | git hash-object -t commit --stdin)" = "$commit"
+            printf 'commit=%s parents=%s tree=%s\n' "$commit" \
+              "$(git show -s --format=%P "$commit")" "$(git rev-parse "$commit^{tree}")"
+          done
+          test "$(git show -s --format=%P "$original")" = "$ancestor"
+          test "$(git show -s --format=%P "$merge")" = "$base $original"
+          test "$(git rev-parse "$merge^{tree}")" = 73dfa28bbe687c8b4f4e9630646ae7a53f5911da
+          test "$(git show -s --format=%P "$patch01")" = "$merge"
+          test "$(git show -s --format=%P "$patch02")" = "$patch01"
+          test "$(git show -s --format=%P "$head")" = "$patch02"
+          git merge-base --is-ancestor "$base" "$head"
+          git merge-base --is-ancestor "$original" "$head"
+          test "$(git rev-list --count "$base..$head")" = 5
+          git diff --no-ext-diff --no-textconv --check "$base" "$head"
+          git diff --no-ext-diff --no-textconv --exit-code "$base" "$head" -- \
+            ':(glob)**/package-lock.json' ':(glob)**/deno.lock'
+          printf 'verified_head=%s\nbundle_verify_exit=0\nfsck_exit=0\ndiff_check_exit=0\n' "$head"
+      - name: Upload verification evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-stack-transport-verification
+          path: ${{ runner.temp }}/stack-transport-verification.txt
+          if-no-files-found: warn
+          retention-days: 7

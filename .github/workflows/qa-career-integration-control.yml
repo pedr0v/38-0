@@ -1,0 +1,150 @@
+name: Assemble the Career QA branch
+
+on:
+  push:
+    branches: [qa/career-integration-control]
+    paths: [.github/workflows/qa-career-integration-control.yml]
+
+permissions: {}
+
+concurrency:
+  group: career-integration-qa
+  cancel-in-progress: false
+
+env:
+  GIT_CONFIG_NOSYSTEM: '1'
+  GIT_CONFIG_GLOBAL: /dev/null
+  GIT_TERMINAL_PROMPT: '0'
+  GIT_NO_REPLACE_OBJECTS: '1'
+  REPOSITORY: https://github.com/pedr0v/38-0.git
+  DESTINATION: refs/heads/integration/career-qa
+  BASE: 0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+  MAIN: d920cbeb799347c9801596e6e9d83a77c0153107
+  NAVIGATION: 43a812ff57854c2f4c469f194dcfbfeffa18b770
+  ORIGINAL: b49b5b94a60202c1f4ee9c1d8813827fe809c386
+  RESTORATION: ab7add84c13df921285e41256424ff7eb8d8b85b
+  RESTORATION_MERGE: eb1bd0265d27f58506603cdf3d4fbae3309ca381
+  RESTORATION_BUNDLE_SHA256: 57cb647f264a8bee8d00356a061b759ba64761fb676aaf97fb492d50d4cd91c4
+
+jobs:
+  assemble:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    outputs:
+      target: ${{ steps.assemble.outputs.target }}
+      digest: ${{ steps.assemble.outputs.digest }}
+      bundle: ${{ steps.assemble.outputs.bundle }}
+    steps:
+      - name: Download the fixed, verified restoration bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          gh run download 47730083788 --repo pedr0v/38-0 \
+            --name qa-222-verified-publication-handoff --dir "$RUNNER_TEMP/source"
+      - name: Merge in a bare repository and verify the result
+        id: assemble
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/source/verified-stack.bundle"
+          test -f "$bundle" && test ! -L "$bundle"
+          printf '%s  %s\n' "$RESTORATION_BUNDLE_SHA256" "$bundle" | sha256sum --strict -c -
+          test "$(git bundle list-heads "$bundle")" = "$RESTORATION refs/heads/qa-222-verified-stack"
+          git init --bare --template= --quiet "$RUNNER_TEMP/assemble.git"
+          cd "$RUNNER_TEMP/assemble.git"
+          git fetch --no-tags --no-recurse-submodules --quiet "$REPOSITORY" \
+            "$BASE:refs/heads/base" "$NAVIGATION:refs/heads/navigation" "$MAIN:refs/heads/main"
+          git bundle verify "$bundle"
+          git fetch --no-tags --no-recurse-submodules --quiet "$bundle" \
+            refs/heads/qa-222-verified-stack:refs/heads/restoration
+          test "$(git rev-parse "$RESTORATION~3")" = "$RESTORATION_MERGE"
+          test "$(git show -s --format=%P "$RESTORATION_MERGE")" = "$BASE $ORIGINAL"
+          git merge-base --is-ancestor "$MAIN" "$BASE"
+          git merge-base --is-ancestor "$BASE" "$RESTORATION"
+          git merge-base --is-ancestor "$BASE" "$NAVIGATION"
+          git merge-base --is-ancestor "$ORIGINAL" "$RESTORATION"
+          git fsck --strict --no-dangling
+
+          if ! git -c core.hooksPath=/dev/null merge-tree --write-tree "$RESTORATION" "$NAVIGATION" > "$RUNNER_TEMP/merge.txt"; then
+            cat "$RUNNER_TEMP/merge.txt"
+            exit 1
+          fi
+          tree=$(head -n 1 "$RUNNER_TEMP/merge.txt")
+          test "$(git cat-file -t "$tree")" = tree
+          git diff --no-ext-diff --no-textconv --check "$BASE" "$tree"
+          git diff --no-ext-diff --no-textconv --exit-code "$BASE" "$tree" -- .github/workflows
+          identity=$(curl --silent --show-error --fail --retry 2 "https://api.github.com/repos/pedr0v/38-0/commits/$MAIN")
+          name=$(jq -er 'select(.author.login == "pedr0v") | .commit.author.name' <<< "$identity")
+          email=$(jq -er 'select(.author.login == "pedr0v") | .commit.author.email | select(endswith("@users.noreply.github.com"))' <<< "$identity")
+          target=$(GIT_AUTHOR_NAME="$name" GIT_AUTHOR_EMAIL="$email" \
+            GIT_COMMITTER_NAME="$name" GIT_COMMITTER_EMAIL="$email" \
+            git commit-tree "$tree" -p "$RESTORATION" -p "$NAVIGATION" \
+            -m 'Integrate Career navigation and the restored 3D broadcast for QA')
+          test "$(git show -s --format=%P "$target")" = "$RESTORATION $NAVIGATION"
+          git merge-base --is-ancestor "$MAIN" "$target"
+          git merge-base --is-ancestor "$ORIGINAL" "$target"
+          git update-ref refs/heads/verified-result "$target"
+          result="$RUNNER_TEMP/integration.bundle"
+          git bundle create "$result" refs/heads/verified-result "^$BASE" "^$NAVIGATION"
+          test "$(wc -c < "$result")" -le 90000
+          {
+            printf 'target=%s\n' "$target"
+            printf 'digest=%s\n' "$(sha256sum "$result" | cut -d ' ' -f 1)"
+            printf 'bundle=%s\n' "$(base64 -w 0 "$result")"
+          } >> "$GITHUB_OUTPUT"
+          printf 'Integrated commit %s with parents %s %s\n' "$target" "$RESTORATION" "$NAVIGATION"
+          git diff --stat "$BASE" "$target"
+
+  publish:
+    needs: assemble
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Verify the handoff without exposing write authentication
+        env:
+          TARGET: ${{ needs.assemble.outputs.target }}
+          DIGEST: ${{ needs.assemble.outputs.digest }}
+          BUNDLE: ${{ needs.assemble.outputs.bundle }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          [[ "$TARGET" =~ ^[0-9a-f]{40}$ && "$DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          bundle="$RUNNER_TEMP/integration.bundle"
+          printf '%s' "$BUNDLE" | base64 -d > "$bundle"
+          printf '%s  %s\n' "$DIGEST" "$bundle" | sha256sum --strict -c -
+          test "$(git bundle list-heads "$bundle")" = "$TARGET refs/heads/verified-result"
+          git init --bare --template= --quiet "$RUNNER_TEMP/publish.git"
+          cd "$RUNNER_TEMP/publish.git"
+          git fetch --no-tags --no-recurse-submodules --quiet "$REPOSITORY" \
+            "$BASE:refs/heads/base" "$NAVIGATION:refs/heads/navigation"
+          git bundle verify "$bundle"
+          git fetch --no-tags --no-recurse-submodules --quiet "$bundle" \
+            refs/heads/verified-result:refs/heads/verified-result
+          test "$(git rev-parse refs/heads/verified-result)" = "$TARGET"
+          test "$(git show -s --format=%P "$TARGET")" = "$RESTORATION $NAVIGATION"
+          git merge-base --is-ancestor "$ORIGINAL" "$TARGET"
+          git diff --no-ext-diff --no-textconv --exit-code "$BASE" "$TARGET" -- .github/workflows
+          test -z "$(git ls-remote --refs "$REPOSITORY" "$DESTINATION")"
+      - name: Publish only the new QA ref
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/publish.git"
+          authorization=$(printf 'x-access-token:%s' "$PUBLISH_TOKEN" | base64 -w 0)
+          unset PUBLISH_TOKEN
+          GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+            GIT_CONFIG_VALUE_0="Authorization: Basic $authorization" \
+            GIT_CONFIG_KEY_1=core.hooksPath GIT_CONFIG_VALUE_1=/dev/null \
+            git push --force-with-lease="$DESTINATION:" "$REPOSITORY" \
+              "refs/heads/verified-result:$DESTINATION"
+          unset authorization
+          published=$(git ls-remote --exit-code --refs "$REPOSITORY" "$DESTINATION" | cut -f 1)
+          test "$published" = "$(git rev-parse refs/heads/verified-result)"
+          printf 'Published %s at %s\n' "$DESTINATION" "$published"

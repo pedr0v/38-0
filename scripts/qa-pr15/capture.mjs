@@ -146,6 +146,8 @@ async function careerState(page) {
       savedScore: history?.[0]?.score ?? null,
       campaignSaved: localStorage.getItem('38-0:save') !== null,
       canvas: canvas ? { width: canvas.width, height: canvas.height } : null,
+      pitchWhistle: text('.match-pitch-3d-replay-badge[role="status"]'),
+      frames: window.qaCareerFrames ?? null,
     }
   }, { careerSave, liveScoreboard, liveClock, careerFinal, field, pressChoice })
 }
@@ -157,22 +159,27 @@ async function completeCareerMatch(page, language, snap, diagnostics) {
   const press = page.locator(pressChoice).first()
   const started = Date.now()
   let lastChange = started
+  let lastSample = started
   let previous
   let halftimeObserved = false
 
-  while (Date.now() - started < 220000) {
+  while (Date.now() - started < 300000) {
+    const { frames, ...snapshot } = await careerState(page)
     const state = {
-      ...await careerState(page),
+      ...snapshot,
       running: await running.isVisible(),
       paused: await playOn.isVisible(),
       injury: await shortHanded.isVisible(),
     }
     const sample = JSON.stringify(state)
-    if (sample !== previous) {
-      lastChange = Date.now()
-      previous = sample
-      diagnostics.timeline.push({ elapsedMs: lastChange - started, ...state })
+    const sampledAt = Date.now()
+    const changed = sample !== previous
+    if (changed) lastChange = sampledAt
+    if (changed || sampledAt - lastSample >= 10000) {
+      lastSample = sampledAt
+      diagnostics.timeline.push({ elapsedMs: sampledAt - started, ...state, frames })
     }
+    previous = sample
 
     // A post-match press choice can appear before the completed round is persisted.
     if (state.press) {
@@ -199,10 +206,10 @@ async function completeCareerMatch(page, language, snap, diagnostics) {
       continue
     }
     diagnostics.step = state.running ? 'wait for live match to finish' : 'wait for final score and save'
-    if (Date.now() - lastChange >= 55000) throw new Error(`No progress for 55 seconds: ${JSON.stringify(state)}`)
+    if (Date.now() - lastChange >= 140000) throw new Error(`No progress for 140 seconds: ${JSON.stringify(state)}`)
     await new Promise(resolve => setTimeout(resolve, 700))
   }
-  throw new Error('Career match did not complete within 220 seconds')
+  throw new Error('Career match did not complete within 300 seconds')
 }
 
 async function assertLocale(page, language) {
@@ -219,7 +226,7 @@ async function advanceInRadio(page) {
 async function career(page, requests, language, diagnostics) {
   const snap = name => screenshot(page, `${language}-${name}`)
   await page.clock.setFixedTime(new Date('2026-12-07T15:00:00Z'))
-  await page.addInitScript(() => {
+  await page.addInitScript(trackFrames => {
     const fillRandom = crypto.getRandomValues.bind(crypto)
     crypto.getRandomValues = array => {
       if (array instanceof Uint32Array && array.length === 1) {
@@ -228,7 +235,24 @@ async function career(page, requests, language, diagnostics) {
       }
       return fillRandom(array)
     }
-  })
+    if (trackFrames) {
+      // The 3D scene advances physics by at most 100 ms per animation frame.
+      const frames = { count: 0, wallMs: 0, cappedMs: 0 }
+      window.qaCareerFrames = frames
+      let previousFrame
+      function frame(now) {
+        if (previousFrame !== undefined) {
+          const delta = now - previousFrame
+          frames.count += 1
+          frames.wallMs += delta
+          frames.cappedMs += Math.min(100, delta)
+        }
+        previousFrame = now
+        requestAnimationFrame(frame)
+      }
+      requestAnimationFrame(frame)
+    }
+  }, match3d)
   diagnostics.step = 'open Career hub'
   if (width !== 768) {
     await page.goto(origin, { waitUntil: 'domcontentloaded' })

@@ -41,7 +41,7 @@ import { isNativeExperience } from './native'
 import { storageGet, storageSet } from './posthogCommon'
 import type { PosthogProperties } from './posthogEvents'
 
-export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do', 'career_mode'] as const
+export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do', 'career_mode', 'match_3d'] as const
 export type RemoteFlagKey = (typeof REMOTE_FLAG_KEYS)[number]
 // true / false, or the variant key of a multivariate flag (an A/B test).
 export type RemoteFlagValue = boolean | string
@@ -59,6 +59,8 @@ const FLAG_SURFACE: Record<RemoteFlagKey, 'app' | 'web' | 'any'> = {
   // mp-api decides who gets one (MP_ROOM_RUNTIME); off, every new room is a legacy room.
   mp_room_do: 'any',
   career_mode: 'any',
+  // The 3D Manager broadcast (src/match3d/flag.ts). Off, the radio is the only broadcast.
+  match_3d: 'any',
 }
 
 // The current layouts: a device with no answer uses its own surface's shell. An explicit `false`

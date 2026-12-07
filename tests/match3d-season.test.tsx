@@ -29,7 +29,7 @@ vi.mock('../src/engine/season', async (original) => {
   return { ...season, neutralVenueForMatchLabel: (...args: Parameters<typeof season.neutralVenueForMatchLabel>) => flags.neutral || season.neutralVenueForMatchLabel(...args) }
 })
 vi.mock('../src/clubProfile', () => ({ fetchClubProfile: club.fetchProfile }))
-vi.mock('../src/match3d/flag', () => ({ get MATCH_3D_ENABLED() { return flags.enabled } }))
+vi.mock('../src/match3d/flag', () => ({ match3dEnabled: () => flags.enabled }))
 beforeEach(() => {
   flags.enabled = true
   flags.neutral = false

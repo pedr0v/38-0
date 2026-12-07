@@ -41,6 +41,13 @@ async function screenshot(page, name) {
   await page.screenshot({ path: resolve(output, `${name}.png`) })
 }
 
+function errorDetails(error) {
+  return {
+    message: String(error?.message ?? error),
+    causes: error instanceof AggregateError ? error.errors.map(errorDetails) : [],
+  }
+}
+
 async function scenario(name, options, exercise) {
   const browserErrors = []
   const consoleErrors = []
@@ -81,13 +88,15 @@ async function scenario(name, options, exercise) {
     return page
   }
   const page = await openPage()
+  const diagnostics = { step: 'open', timeline: [] }
   try {
-    const data = await exercise(page, requests, openPage)
+    const data = await exercise(page, requests, openPage, diagnostics)
     assert.deepEqual(browserErrors, [], 'Uncaught browser errors')
-    scenarioResults.push({ name, language: options.language, status: 'pass', data, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
+    scenarioResults.push({ name, language: options.language, status: 'pass', data, diagnostics, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
   } catch (error) {
+    if (name === 'career') diagnostics.failure = await careerState(page).catch(errorDetails)
     await screenshot(page, `${options.language}-failure-${name}`).catch(() => {})
-    scenarioResults.push({ name, language: options.language, status: 'fail', error: String(error.stack ?? error), causes: error instanceof AggregateError ? error.errors.map(String) : [], browserErrors, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
+    scenarioResults.push({ name, language: options.language, status: 'fail', error: String(error.stack ?? error), causes: errorDetails(error).causes, diagnostics, browserErrors, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
   } finally {
     await context.close()
     await saveJson('results.json', { surface, width, match3d, iPhoneProfile, browser: browser.version(), fixtureSha256, scenarios: scenarioResults })
@@ -109,6 +118,92 @@ const playRound = /^(Jogar rodada 1|Play round 1|Jugar jornada 1)\b/iu
 const liveScoreboard = '.broadcast-pitch:has(.live-dot)'
 const liveClock = `${liveScoreboard} .round-label .mono`
 const careerSave = '38-0:career-season:v1'
+const careerFinal = '.match-card:not(.live):has(.result-word) .score'
+const pressChoice = '.career-press-choice'
+const interval = { pt: 'INTERVALO', en: 'HALF-TIME', es: 'MEDIO TIEMPO' }
+const pauseButton = /Intervalo técnico|Take a break|Pausa táctica/iu
+const resumeButton = /Bola rolando|Play on|Que ruede el balón/iu
+const shortHandedButton = /Tocar com um a menos|Play a man down|Jugar con uno menos/iu
+
+async function careerState(page) {
+  return page.evaluate(({ careerSave, liveScoreboard, liveClock, careerFinal, field, pressChoice }) => {
+    const text = selector => document.querySelector(selector)?.textContent?.trim() ?? null
+    const press = document.querySelector('.career-press-modal')
+    const canvas = document.querySelector(field)
+    const raw = localStorage.getItem(careerSave)
+    let saved
+    try { saved = JSON.parse(raw) } catch { saved = null }
+    const history = saved?.season?.history
+    return {
+      path: location.pathname,
+      clock: text(liveClock),
+      liveScore: text(`${liveScoreboard} .score`),
+      finalScore: text(careerFinal),
+      press: Boolean(press?.getClientRects().length),
+      pressChoices: press?.querySelectorAll(pressChoice).length ?? 0,
+      saved: raw === null ? 'missing' : saved ? 'present' : 'invalid',
+      savedMatches: history?.length ?? null,
+      savedScore: history?.[0]?.score ?? null,
+      campaignSaved: localStorage.getItem('38-0:save') !== null,
+      canvas: canvas ? { width: canvas.width, height: canvas.height } : null,
+    }
+  }, { careerSave, liveScoreboard, liveClock, careerFinal, field, pressChoice })
+}
+
+async function completeCareerMatch(page, language, snap, diagnostics) {
+  const playOn = page.getByRole('button', { name: resumeButton })
+  const shortHanded = page.getByRole('button', { name: shortHandedButton })
+  const running = page.getByRole('button', { name: pauseButton })
+  const press = page.locator(pressChoice).first()
+  const started = Date.now()
+  let lastChange = started
+  let previous
+  let halftimeObserved = false
+
+  while (Date.now() - started < 220000) {
+    const state = {
+      ...await careerState(page),
+      running: await running.isVisible(),
+      paused: await playOn.isVisible(),
+      injury: await shortHanded.isVisible(),
+    }
+    const sample = JSON.stringify(state)
+    if (sample !== previous) {
+      lastChange = Date.now()
+      previous = sample
+      diagnostics.timeline.push({ elapsedMs: lastChange - started, ...state })
+    }
+
+    // A post-match press choice can appear before the completed round is persisted.
+    if (state.press) {
+      diagnostics.step = 'resolve press conference'
+      await press.click({ timeout: 10000 })
+      await press.waitFor({ state: 'hidden', timeout: 10000 })
+      continue
+    }
+    if (state.finalScore && state.savedMatches === 1 && state.savedScore) {
+      return { state, halftimeObserved }
+    }
+    if (state.paused) {
+      if (!halftimeObserved && state.clock === interval[language]) {
+        diagnostics.step = 'capture halftime'
+        await snap('halftime')
+        halftimeObserved = true
+      }
+      if (state.injury) {
+        diagnostics.step = 'resolve forced substitution'
+        await shortHanded.click()
+      }
+      diagnostics.step = 'resume match'
+      await playOn.click()
+      continue
+    }
+    diagnostics.step = state.running ? 'wait for live match to finish' : 'wait for final score and save'
+    if (Date.now() - lastChange >= 55000) throw new Error(`No progress for 55 seconds: ${JSON.stringify(state)}`)
+    await new Promise(resolve => setTimeout(resolve, 700))
+  }
+  throw new Error('Career match did not complete within 220 seconds')
+}
 
 async function assertLocale(page, language) {
   await page.waitForFunction(expected => document.documentElement.lang === expected, langAttribute[language])
@@ -121,7 +216,7 @@ async function advanceInRadio(page) {
   }, liveClock, { timeout: 60000 }).then(value => value.jsonValue())
 }
 
-async function career(page, requests, language) {
+async function career(page, requests, language, diagnostics) {
   const snap = name => screenshot(page, `${language}-${name}`)
   await page.clock.setFixedTime(new Date('2026-12-07T15:00:00Z'))
   await page.addInitScript(() => {
@@ -134,6 +229,7 @@ async function career(page, requests, language) {
       return fillRandom(array)
     }
   })
+  diagnostics.step = 'open Career hub'
   if (width !== 768) {
     await page.goto(origin, { waitUntil: 'domcontentloaded' })
     await page.locator(navSelector).click()
@@ -149,17 +245,21 @@ async function career(page, requests, language) {
   await hub.getByRole('heading', { name: 'QA Fixture FC', exact: true }).waitFor()
   if (width !== 768) assert.equal(await page.locator(navSelector).getAttribute('aria-current'), 'page')
   await snap('hub')
+  diagnostics.step = 'open Career draft'
   await hub.getByRole('button', { name: /Montar Elenco|Draft Squad|Armar Plantilla/u }).click()
   await pathIs(page, '/carreira/jogo')
   for (let pick = 1; pick <= 22; pick += 1) {
+    diagnostics.step = `draft pick ${pick}`
     const heading = { pt: `Escolha ${pick} de 22`, en: `Pick ${pick} of 22`, es: `Elección ${pick} de 22` }
     await page.getByRole('heading', { name: heading[language], exact: true }).waitFor()
     if (pick === 2) await snap('draft')
     await page.getByRole('button', { name: /Convocar para o elenco|Draft to squad|Sumar a la plantilla/u }).first().click()
   }
+  diagnostics.step = 'start Career season'
   await page.getByRole('button', { name: /Ir para o Vestiário e Iniciar Temporada|Enter Locker Room & Start Season|Ir al Vestuario e Iniciar Temporada/u }).click()
   await pathIs(page, '/carreira/jogo')
   await page.getByRole('button', { name: playRound }).click()
+  diagnostics.step = 'wait for kickoff'
   if (!match3d) {
     const clock = await advanceInRadio(page)
     await page.locator(`${liveScoreboard} .score`).waitFor()
@@ -176,61 +276,13 @@ async function career(page, requests, language) {
   await snap('kickoff')
   const frame = await pitch.evaluate(canvas => ({ width: canvas.width, height: canvas.height }))
   assert.ok(frame.width > 0 && frame.height > 0, 'Empty canvas dimensions')
-  const playOn = page.getByRole('button', { name: /Bola rolando|Play on|Que ruede el balón/iu })
-  const interval = { pt: 'INTERVALO', en: 'HALF-TIME', es: 'MEDIO TIEMPO' }
-  const shortHanded = page.getByRole('button', { name: /Tocar com um a menos|Play a man down|Jugar con uno menos/iu })
-  const halftime = page.locator(liveClock).filter({ hasText: new RegExp(`^${interval[language]}$`, 'u') })
-  const canResume = page.locator('button:enabled').and(playOn)
-  const final = page.locator('.match-card:not(.live):has(.result-word) .score')
-  const savedResult = () => page.waitForFunction(key => JSON.parse(localStorage.getItem(key))?.season.history.length === 1,
-    careerSave, { timeout: 90000 })
-  const firstBreak = await Promise.any([
-    halftime.waitFor({ timeout: 90000 }).then(() => 'halftime'),
-    shortHanded.waitFor({ timeout: 90000 }).then(() => 'injury'),
-    savedResult().then(() => 'finished'),
-  ])
-  if (firstBreak === 'injury') {
-    await shortHanded.click()
-    await canResume.click()
-  }
-  const halftimeObserved = firstBreak === 'halftime' || (firstBreak === 'injury' && await Promise.any([
-    halftime.waitFor({ timeout: 90000 }).then(() => true),
-    savedResult().then(() => false),
-  ]))
-  if (halftimeObserved) {
-    await snap('halftime')
-    if (await shortHanded.isVisible()) await shortHanded.click()
-    await canResume.click()
-  }
-  if (firstBreak !== 'finished') {
-    const end = await Promise.any([
-      savedResult().then(() => 'finished'),
-      shortHanded.waitFor({ timeout: 90000 }).then(() => 'injury'),
-    ])
-    if (end === 'injury') {
-      await shortHanded.click()
-      await canResume.click()
-      await savedResult()
-    }
-  }
-  const press = page.locator('.career-press-choice').first()
-  const completion = await Promise.any([
-    press.waitFor().then(() => 'press'),
-    final.waitFor().then(() => 'score'),
-  ])
-  if (completion === 'press' || await press.isVisible()) {
-    await press.click()
-    await press.waitFor({ state: 'hidden' })
-  }
-  await final.waitFor()
-  const { score, campaign } = await page.evaluate(key => ({
-    score: JSON.parse(localStorage.getItem(key)).season.history[0].score,
-    campaign: localStorage.getItem('38-0:save'),
-  }), careerSave)
-  assert.equal(campaign, null, 'Career wrote to the ordinary campaign slot')
-  const displayed = (await final.innerText()).trim()
+  diagnostics.step = 'follow live match'
+  const { state, halftimeObserved } = await completeCareerMatch(page, language, snap, diagnostics)
+  diagnostics.step = 'verify final score and save'
+  const { savedScore: score, finalScore: displayed } = state
+  assert.equal(state.campaignSaved, false, 'Career wrote to the ordinary campaign slot')
   assert.equal(displayed, `${score.homeGoals} × ${score.awayGoals}`)
-  await final.scrollIntoViewIfNeeded()
+  await page.locator(careerFinal).scrollIntoViewIfNeeded()
   await snap('final')
   const sceneRequests = [...new Set(requests.filter(path => sceneModules.test(path)))].sort()
   assert.ok(sceneRequests.some(path => path.includes('MatchPitch3D')), 'Missing 3D scene request')
@@ -253,9 +305,6 @@ async function careerOff(page, requests, openPage, language) {
   await screenshot(page, `${language}-career-off`)
   return { redirects: ['/', '/'], featureRequests, widths: await noOverflow(page) }
 }
-
-const pauseButton = /Intervalo técnico|Take a break|Pausa táctica/iu
-const resumeButton = /Bola rolando|Play on|Que ruede el balón/iu
 
 async function managerGeometry(page, control, withScene) {
   const card = page.locator('.match-card.live.broadcast-edition')
@@ -328,7 +377,7 @@ async function manager(page, requests, language) {
 }
 
 for (const language of Object.keys(localeLabels)) {
-  await scenario('career', { language }, (page, requests) => career(page, requests, language))
+  await scenario('career', { language }, (page, requests, _openPage, diagnostics) => career(page, requests, language, diagnostics))
   if (match3d) {
     await scenario('career-off', { language, enabled: false },
       (page, requests, openPage) => careerOff(page, requests, openPage, language))

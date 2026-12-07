@@ -3,7 +3,7 @@ set -euo pipefail
 
 baseline=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
 reference=b49b5b94a60202c1f4ee9c1d8813827fe809c386
-image=mcr.microsoft.com/playwright@sha256:83242667eae970dbda3ef16f5dbb6256dfbc1b4fbec90c5133a224a246a62f88
+image=mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9
 case "${1:-}" in
   qa/validate-3d-capture) source_sha=$baseline; source_repo=pedr0v/38-0; is_reference=0 ;;
   qa/record-original-3d) source_sha=$reference; source_repo=vitorluizpaz/38-0; is_reference=1 ;;
@@ -69,10 +69,10 @@ docker create --name "$app" "${limits[@]}" --network none --read-only \
 docker inspect "$app" | jq -e '.[0] | (.HostConfig.NetworkMode == "none" and .HostConfig.ReadonlyRootfs and (.HostConfig.Privileged | not) and (.HostConfig.CapDrop == ["ALL"]) and ([.Mounts[] | select(.Type == "bind")] | length == 0))' >/dev/null
 docker start "$app" >/dev/null
 for _ in {1..40}; do
-  if [[ "$(docker logs "$app" 2>/dev/null | head -n1)" == isolation-probe-passed ]]; then break; fi
+  if [[ "$(docker logs "$app" 2>/dev/null | sed -n '1p')" == isolation-probe-passed ]]; then break; fi
   sleep 1
 done
-test "$(docker logs "$app" 2>/dev/null | head -n1)" = isolation-probe-passed
+test "$(docker logs "$app" 2>/dev/null | sed -n '1p')" = isolation-probe-passed
 jq -n --arg source "$source_sha" --arg repo "$source_repo" --arg runner "$RUNNER_ENVIRONMENT" \
   --arg trusted_lock "$baseline" --arg workflow "$GITHUB_SHA" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
   --arg image "$image" '{source:$source, source_repo:$repo, workflow_sha:$workflow, dependency_lock_sha:$trusted_lock, image:$image, runner:$runner, run:$run, app_network:"none", interfaces:["lo"], environment_at_probe:["HOME","PATH"], app_capabilities:"dropped", app_rootfs:"read-only", host_bind_mounts:0}' > "$evidence/isolation.json"
@@ -82,8 +82,10 @@ docker create --name "$recorder" "${limits[@]}" --network "container:$app" --shm
   PLAYWRIGHT_BROWSERS_PATH=/ms-playwright QA_REFERENCE="$is_reference" node capture.mjs >/dev/null
 if ! docker start -a "$recorder" > "$work/capture.log" 2>&1; then
   echo 'Capture failed before artifact publication.'
+  if [[ "$is_reference" == 0 ]]; then cat "$work/capture.log"; fi
   exit 1
 fi
+test "$(docker inspect --format '{{.State.ExitCode}}' "$recorder")" = 0
 for file in manager-solo.webm evidence.json kickoff.png halftime.png fulltime.png; do
   docker cp "$recorder:/output/$file" "$evidence/$file"
   test -s "$evidence/$file"

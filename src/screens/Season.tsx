@@ -1,6 +1,6 @@
 import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
@@ -9,7 +9,10 @@ import { unavailableReason } from '../components/lockerRoomRules'
 import { StickerCard } from '../components/StickerCard'
 import { DialogOverlay } from '../components/DialogOverlay'
 import { MatchResultMark } from '../components/MatchResultMark'
-import { ManagerMatchPitch } from '../components/ManagerMatchPitch'
+import type { MatchPitchStatus } from '../components/MatchPitchViewer'
+import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
+import type { PeriodEndRequest } from '../match3d/period'
+import { MATCH_3D_ENABLED } from '../match3d/flag'
 import { PitchMap, type PitchMapSlot } from '../components/PitchMap'
 import { AppBottomBar } from '../components/appShell/AppBottomBar'
 import { AppSection } from '../components/appShell/AppKit'
@@ -23,6 +26,7 @@ import {
   MatchBroadcastTicker,
   broadcastGoalText,
   type MatchBroadcastProgress,
+  type MatchMinutePresentation,
 } from '../components/Broadcast'
 import { StandingsCard, StandingsTable, type StandingsTableCell, type StandingsTableRow } from '../components/StandingsTable'
 import { Bracket, BracketRound, BracketTie } from '../components/Bracket'
@@ -177,6 +181,8 @@ export interface ManagerConfig {
   initialFormationId: string
 }
 
+const MatchPitchViewer = import.meta.env.DEV && MATCH_3D_ENABLED ? lazy(() => import('../components/MatchPitchViewer').then(({ MatchPitchViewer }) => ({ default: MatchPitchViewer }))) : null
+
 interface LiveMatchState {
   pending: PendingUserFixture
   kind: 'league' | 'playoff'
@@ -188,6 +194,7 @@ interface LiveMatchState {
   hold: number
   paused: boolean
   halftimeDone: boolean
+  secondHalfKickoffPending?: boolean
   subsLeft: number
   subbedOut: number[]
   entryMinutes: Record<number, number>
@@ -310,6 +317,55 @@ function incidentAtMinute(
   if (incident.icon === '🚑') return { holdMs: 1000, sound: playInjuryMurmur }
   if (incident.icon === '🟨') return { holdMs: 600, sound: playCardWhistle }
   return null
+}
+
+function isCardFoulIncident(incident: MatchIncident): boolean {
+  return incident.icon === '🟨' || incident.icon === '🟥'
+}
+
+function isPenaltyCallIncident(incident: MatchIncident): boolean {
+  return incident.penalty === 'call'
+}
+
+function isPenaltyMissIncident(incident: MatchIncident): boolean {
+  return incident.penalty === 'missed'
+}
+
+function toSim3DPenalty(incident: MatchIncident, index: number, ready: boolean): Sim3DPenalty {
+  return {
+    incident,
+    index,
+    kind: incident.penalty === 'missed' ? 'missed' : 'call',
+    team: incident.team ?? 'user',
+    takerName: incident.taker ?? '',
+    ready,
+  }
+}
+
+function toSim3DFoul(
+  incident: MatchIncident,
+  index: number,
+  ready: boolean,
+  lineup: (number | null)[],
+  roster: RosterPlayer[] | undefined,
+  xi: readonly XIEntry[],
+): Sim3DFoul {
+  const rosterIdx = incident.sentOffIdx
+  const rosterPlayer = rosterIdx !== undefined ? roster?.[rosterIdx] : undefined
+  const parsedName = incident.text.split(/\s+(?:amarelado|booked|amonestado|expulso|sent off|expulsado)\b/i)[0]?.trim()
+  const playerName = rosterPlayer?.name ?? (parsedName || L('Jogador', 'Player', 'Jugador'))
+  const slot = roster
+    ? lineup.findIndex((idx) => idx !== null && (rosterIdx === undefined ? roster[idx]?.name === playerName : idx === rosterIdx))
+    : xi.findIndex((entry) => entry.name === playerName)
+  return {
+    incident,
+    index,
+    team: incident.team ?? 'user',
+    playerName,
+    slotIndex: slot >= 0 ? slot : null,
+    card: incident.icon === '🟥' ? 'red' : 'yellow',
+    ready,
+  }
 }
 
 function cloneUserMatch(m: UserMatch): UserMatch {
@@ -461,8 +517,20 @@ export function Season({
   }, [shell, broadcastActive])
   // The segment on view in the app shell, kept per match: every match opens on Lances.
   const matchKey = live ? `fan:${season.id}:${season.history.length}` : liveMatch ? `manager:${season.id}:${season.history.length}` : null
+  const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
+  const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
   const matchSegment: MatchSegment = matchKey !== null && segmentPick?.match === matchKey ? segmentPick.key : 'plays'
+  const pitchOnScreen = !shell || rail || matchSegment === 'plays'
+  const pitchReplaying = pitchOnScreen && pitchStatus !== null && pitchStatus.matchKey === matchKey && pitchStatus.replaying
+  useEffect(() => {
+    if (!liveMatch?.secondHalfKickoffPending || !pitchOnScreen || pitchStatus?.matchKey !== matchKey) return
+    const timer = window.setTimeout(() => {
+      setPitchTimedOut(matchKey)
+      setLiveMatch((match) => match ? { ...match, secondHalfKickoffPending: false } : match)
+    }, 10_000)
+    return () => window.clearTimeout(timer)
+  }, [liveMatch?.secondHalfKickoffPending, pitchOnScreen, pitchStatus?.matchKey, matchKey])
   const showMatchSegment = (key: MatchSegment) => {
     if (matchKey !== null) setSegmentPick({ match: matchKey, key })
   }
@@ -986,7 +1054,10 @@ export function Season({
       // Halftime: simulates the 2nd half with the team as it stands (tiredness included).
       const segment = simulateMatchSegment(liveMatch, lineup, 45, 90)
       const re = mergeResimulation(liveMatch.events, liveMatch.incidents, 45, segment)
-      setLiveMatch({ ...liveMatch, ...re, paused: false, halftimeDone: true, dirty: false })
+      setLiveMatch({
+        ...liveMatch, ...re, paused: false, halftimeDone: true, dirty: false,
+        secondHalfKickoffPending: pitchStatus !== null && pitchStatus.matchKey === matchKey,
+      })
     } else if (liveMatch.dirty) {
       const limit = liveMatch.halftimeDone ? 90 : 45
       const segment = simulateMatchSegment(liveMatch, lineup, liveMatch.clock, limit)
@@ -1112,16 +1183,71 @@ export function Season({
     enabled: managerPaused,
   })
 
-  // The app shell: a goal is felt as well as heard, at the minute the broadcast shows it. A strong
-  // tap for ours (the goal of the haptic map), a medium one for theirs. A skipped match shows no
-  // minute, so it taps nothing.
-  const goalHaptics = (events: readonly GoalEvent[], minute: number) => {
+  const broadcastEvents = live?.match.events ?? liveMatch?.events
+  const broadcastIncidents = live?.match.incidents ?? liveMatch?.incidents
+  const presentationCountAtMinute = (minute: number) => {
+    if (!pitchOnScreen || pitchStatus?.matchKey !== matchKey) return 0
+    const callsCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyCallIncident(incident)).length ?? 0
+    const goalsCount = broadcastEvents?.filter((event) => event.minute === minute).length ?? 0
+    const missedCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyMissIncident(incident)).length ?? 0
+    const foulsCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isCardFoulIncident(incident)).length ?? 0
+    return callsCount + goalsCount + missedCount + foulsCount + (liveMatch && (minute === 45 || minute === 90) ? 1 : 0)
+  }
+  const goalHaptic = (goal: GoalEvent) => {
     if (!shell) return
-    for (const event of events) {
-      if (event.minute !== minute) continue
-      if (event.team === 'user') haptic('goal')
-      else void nativeImpact(ImpactStyle.Medium)
+    if (goal.team === 'user') haptic('goal')
+    else void nativeImpact(ImpactStyle.Medium)
+  }
+  const announcePresentedGoal = (minute: number, index: number) => {
+    const callsAtMinute = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyCallIncident(incident)) ?? []
+    if (index < callsAtMinute.length) {
+      playPenaltyWhistle()
+      return
     }
+    const goalsAtMinute = broadcastEvents?.filter((event) => event.minute === minute) ?? []
+    const goalIdx = index - callsAtMinute.length
+    if (goalIdx < goalsAtMinute.length) {
+      const goal = goalsAtMinute[goalIdx]
+      if (!goal) return
+      if (goal.team === 'user') playGoalRoar()
+      else playConcededGroan()
+      goalHaptic(goal)
+      return
+    }
+    const missedAtMinute = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyMissIncident(incident)) ?? []
+    const missedIdx = goalIdx - goalsAtMinute.length
+    if (missedIdx < missedAtMinute.length) {
+      playPenaltyWhistle()
+      return
+    }
+    const foul = broadcastIncidents?.filter((incident) => incident.minute === minute && isCardFoulIncident(incident))[missedIdx - missedAtMinute.length]
+    if (foul) playCardWhistle()
+    else if (liveMatch && minute === 45) playFullTimeWhistle()
+  }
+  const announceMinute = (events: GoalEvent[], incidents: MatchIncident[] | undefined, minute: number, presented: number) => {
+    const callsAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyCallIncident(n))
+    const goalsAtMinute = events.filter((event) => event.minute === minute)
+    const missedAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyMissIncident(n))
+    const cardFouls = (incidents ?? []).filter((n) => n.minute === minute && isCardFoulIncident(n))
+
+    const presentedCalls = Math.min(callsAtMinute.length, presented)
+    const afterCalls = Math.max(0, presented - callsAtMinute.length)
+    const remaining = goalsAtMinute.slice(afterCalls)
+    const afterGoals = Math.max(0, afterCalls - goalsAtMinute.length)
+    const presentedMissed = Math.min(missedAtMinute.length, afterGoals)
+    const presentedCards = Math.max(0, afterGoals - missedAtMinute.length)
+
+    const unpresentedIncidents = (incidents ?? []).filter((n) => {
+      if (n.minute !== minute) return false
+      if (isPenaltyCallIncident(n)) return callsAtMinute.indexOf(n) >= presentedCalls
+      if (isPenaltyMissIncident(n)) return missedAtMinute.indexOf(n) >= presentedMissed
+      if (isCardFoulIncident(n)) return cardFouls.indexOf(n) >= presentedCards
+      return true
+    })
+    if (presented === 0 || remaining.length > 0 || unpresentedIncidents.length > 0) {
+      incidentAtMinute(remaining, unpresentedIncidents, minute)?.sound()
+    }
+    remaining.forEach(goalHaptic)
   }
 
   // ───────── upcoming fixtures and odds ─────────
@@ -2249,6 +2375,7 @@ export function Season({
     et?: { us: number; them: number },
     shootout?: { side: 'us' | 'them'; taker: string; scored: boolean }[],
     kicksShown = 0,
+    presentation: MatchMinutePresentation | null = null,
     options: {
       halftime?: boolean
       sentOff?: number
@@ -2268,9 +2395,38 @@ export function Season({
       tableUnderPlays?: boolean
     } = {},
   ) => {
-    const visibleGoals = events.filter((e) => e.minute <= clock)
+    const pendingCalls = presentation ? (incidents ?? []).filter((n) => n.minute === presentation.minute && isPenaltyCallIncident(n)) : []
+    const presentedCalls = pendingCalls.slice(0, Math.min(pendingCalls.length, presentation?.shown ?? 0))
+    const afterCalls = Math.max(0, (presentation?.shown ?? 0) - pendingCalls.length)
+    const pendingGoals = presentation ? events.filter((event) => event.minute === presentation.minute) : []
+    const presentedGoals = pendingGoals.slice(0, Math.min(pendingGoals.length, afterCalls))
+    const afterGoals = Math.max(0, afterCalls - pendingGoals.length)
+    const pendingMissed = presentation ? (incidents ?? []).filter((n) => n.minute === presentation.minute && isPenaltyMissIncident(n)) : []
+    const presentedMissed = pendingMissed.slice(0, Math.min(pendingMissed.length, afterGoals))
+    const afterMissed = Math.max(0, afterGoals - pendingMissed.length)
+    const pendingFouls = presentation ? (incidents ?? []).filter((n) => n.minute === presentation.minute && isCardFoulIncident(n)) : []
+    const presentedFouls = pendingFouls.slice(0, afterMissed)
+    const boundaryMinute = presentation?.minute
+    const periodEnd: PeriodEndRequest | null = liveMatch && presentation && (boundaryMinute === 45 || boundaryMinute === 90) &&
+      presentation.shown === pendingCalls.length + pendingGoals.length + pendingMissed.length + pendingFouls.length
+      ? {
+          minute: boundaryMinute,
+          index: presentation.shown,
+          addedMinutes: Math.min(5, (boundaryMinute === 45 ? 1 : 2) +
+            events.filter((event) => event.minute > boundaryMinute - 45 && event.minute <= boundaryMinute).length +
+            Math.floor((incidents ?? []).filter((incident) => incident.minute > boundaryMinute - 45 && incident.minute <= boundaryMinute).length / 2)),
+        }
+      : null
+    const visibleGoals = [...events.filter((event) => event.minute <= clock), ...presentedGoals]
+    const displayClock = (periodEnd || presentedCalls.length > 0 || presentedGoals.length > 0 || presentedMissed.length > 0 || presentedFouls.length > 0) && presentation
+      ? presentation.minute
+      : clock
     const feedGoals = visibleGoals.filter((e) => !e.penalty)
-    const visibleIncidents = (incidents ?? []).filter((n) => n.minute > 0 && n.minute <= clock)
+    const visibleIncidents = (incidents ?? []).filter((n) => n.minute > 0 && (n.minute <= clock ||
+      presentedCalls.includes(n) ||
+      presentedMissed.includes(n) ||
+      presentedFouls.includes(n) ||
+      (n.icon === '⚽' && presentedGoals.some((goal) => goal.penalty && goal.minute === n.minute && goal.team === n.team))))
     const seasonWorldCupMatch = season.mode === 'season' && seasonFixtureCompetition(label, season.league) === 'worldCup'
     const userDisplayName = seasonWorldCupMatch ? (season.worldCupTeam?.name ?? teamName) : teamName
     const neutralVenue = neutralByLabel(label)
@@ -2305,22 +2461,6 @@ export function Season({
       neutralVenue,
     )
     const city = cityByLabel(label, opponent)
-    const pitch = import.meta.env.DEV && import.meta.env.VITE_MATCH_3D === '1' &&
-      manager && !config.daily && !config.practice && (rail || !shell || matchSegment === 'plays') ? (
-        <ManagerMatchPitch
-          key={`${season.id}-${season.history.length}-${label}`}
-          clock={clock}
-          paused={Boolean(liveMatch?.paused || live?.paused || options.halftime)}
-          home={home || neutralVenue}
-          formation={formation}
-          style={manager.style}
-          lineup={lineup}
-          events={events}
-          incidents={incidents}
-          userName={userDisplayName}
-          opponentName={season.teams[opponent].name}
-        />
-      ) : null
     const shootoutPresentation = shootout && clock >= matchEnd && (() => {
           const shown = shootout.slice(0, kicksShown)
           const usK = shown.filter((k) => k.side === 'us')
@@ -2350,11 +2490,12 @@ export function Season({
     const clockNote = shell ? { className: 'mono match-board-alert' } : { className: 'mono', style: { color: 'var(--red)' } }
     const board = {
       label: displayFixtureLabel(label),
-      progress: clock / matchEnd,
+      progress: displayClock / matchEnd,
       labelSuffix: city ? <> · 📍 {city}</> : null,
-      clock: options.halftime ? L('INTERVALO', 'HALF-TIME', 'MEDIO TIEMPO') : `${Math.min(matchEnd, clock)}′`,
+      clock: options.halftime ? L('INTERVALO', 'HALF-TIME', 'MEDIO TIEMPO')
+        : periodEnd ? `${periodEnd.minute}′ +${periodEnd.addedMinutes}` : `${Math.min(matchEnd, displayClock)}′`,
       afterClock: <>
-        {clock > 90 && <span {...clockNote}> · {L('PRORROGAÇÃO', 'EXTRA TIME', 'PRÓRROGA')}</span>}
+        {displayClock > 90 && <span {...clockNote}> · {L('PRORROGAÇÃO', 'EXTRA TIME', 'PRÓRROGA')}</span>}
         {!!options.sentOff && (
           <span {...clockNote}>
             {' '}· {L(`jogando com ${11 - options.sentOff}`, `playing with ${11 - options.sentOff}`, `jugando con ${11 - options.sentOff}`)}
@@ -2364,6 +2505,102 @@ export function Season({
       left: leftSide,
       right: rightSide,
     }
+    const presCall = presentation ? pendingCalls[presentation.shown] : undefined
+    const presGoal = presentation && !presCall ? pendingGoals[presentation.shown - pendingCalls.length] : undefined
+    const presMissed = presentation && !presCall && !presGoal
+      ? pendingMissed[presentation.shown - pendingCalls.length - pendingGoals.length]
+      : undefined
+    const presFoul = presentation && !presCall && !presGoal && !presMissed
+      ? pendingFouls[presentation.shown - pendingCalls.length - pendingGoals.length - pendingMissed.length]
+      : undefined
+
+    const lookaheadCall = !presentation
+      ? (incidents ?? []).find((n) => n.minute > clock && n.minute <= clock + 3 && isPenaltyCallIncident(n))
+      : undefined
+    const lookaheadGoal = !presentation
+      ? events.find((event) => event.minute > clock && event.minute <= clock + 4)
+      : undefined
+    const lookaheadMissed = !presentation && !lookaheadGoal
+      ? (incidents ?? []).find((n) => n.minute > clock && n.minute <= clock + 3 && isPenaltyMissIncident(n))
+      : undefined
+    const lookaheadFoul = !presentation && !lookaheadGoal && !lookaheadMissed && !lookaheadCall
+      ? (incidents ?? []).find((n) => n.minute > clock && n.minute <= clock + 3 && isCardFoulIncident(n))
+      : undefined
+
+    const upcomingGoal = presentation ? presGoal : lookaheadGoal
+    const upcomingGoalIndex = upcomingGoal
+      ? presentation
+        ? presentation.shown
+        : (incidents ?? []).filter((n) => n.minute === upcomingGoal.minute && isPenaltyCallIncident(n)).length +
+          events.filter((event) => event.minute === upcomingGoal.minute).indexOf(upcomingGoal)
+      : 0
+    const upcomingPenalty = presentation ? (presCall ?? presMissed) : (lookaheadCall ?? lookaheadMissed)
+    const upcomingPenaltyIndex = upcomingPenalty
+      ? presentation
+        ? presentation.shown
+        : isPenaltyCallIncident(upcomingPenalty)
+          ? (incidents ?? []).filter((n) => n.minute === upcomingPenalty.minute && isPenaltyCallIncident(n)).indexOf(upcomingPenalty)
+          : (incidents ?? []).filter((n) => n.minute === upcomingPenalty.minute && isPenaltyCallIncident(n)).length +
+            events.filter((event) => event.minute === upcomingPenalty.minute).length +
+            (incidents ?? []).filter((n) => n.minute === upcomingPenalty.minute && isPenaltyMissIncident(n)).indexOf(upcomingPenalty)
+      : 0
+    const upcomingFoul = presentation ? presFoul : lookaheadFoul
+    const upcomingFoulIndex = upcomingFoul
+      ? presentation
+        ? presentation.shown
+        : (incidents ?? []).filter((n) => n.minute === upcomingFoul.minute && (isPenaltyCallIncident(n) || isPenaltyMissIncident(n))).length +
+          events.filter((event) => event.minute === upcomingFoul.minute).length +
+          (incidents ?? []).filter((n) => n.minute === upcomingFoul.minute && isCardFoulIncident(n)).indexOf(upcomingFoul)
+      : 0
+    const nextPenalty = upcomingPenalty
+      ? toSim3DPenalty(upcomingPenalty, upcomingPenaltyIndex, presentation !== null)
+      : null
+    const nextFoul = upcomingFoul
+      ? toSim3DFoul(
+          upcomingFoul,
+          upcomingFoulIndex,
+          presentation !== null,
+          lineup,
+          manager?.roster,
+          season.xiByTeam[season.userIndex] ?? [],
+        )
+      : null
+    const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
+    const pitchViewer = MATCH_3D_ENABLED && MatchPitchViewer && manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey ? (
+      <Suspense fallback={null}><MatchPitchViewer
+        key={matchKey}
+        matchKey={matchKey}
+        onStatusChange={setPitchStatus}
+        nextGoal={upcomingGoal ? { event: upcomingGoal, index: upcomingGoalIndex, ready: presentation !== null } : null}
+        nextFoul={nextFoul}
+        nextPenalty={nextPenalty}
+        periodEnd={periodEnd}
+        onPeriodEnd={(period) => { if (presentation) presentation.showNext(period.index) }}
+        onGoal={(goal) => { if (presentation && goal.event === upcomingGoal) presentation.showNext(goal.index) }}
+        onFoul={(foul) => { if (presentation && foul.incident === upcomingFoul) presentation.showNext(foul.index) }}
+        onPenalty={(penalty) => { if (presentation && penalty.incident === upcomingPenalty) presentation.showNext(penalty.index) }}
+        canReplay={!halftimeKickoffPending && !liveMatch?.secondHalfKickoffPending && presentation === null && !shootoutPresentation}
+        clock={displayClock}
+        matchEnd={matchEnd}
+        halftime={halftimeKickoffPending}
+        secondHalf={liveMatch?.halftimeDone}
+        onSecondHalfKickoff={() => setLiveMatch((match) => match?.secondHalfKickoffPending
+          ? { ...match, secondHalfKickoffPending: false }
+          : match)}
+        home={home || neutralVenue}
+        leftName={leftSide.name}
+        rightName={rightSide.name}
+        leftGoals={leftSide.goals}
+        rightGoals={rightSide.goals}
+        onScreen={pitchOnScreen}
+        paused={Boolean(live?.paused || liveMatch?.paused || options.halftime)}
+        speed={speed === 'normal' ? 'normal' : 'fast'}
+        seed={(config.seed ?? 1) + season.history.length * 31 + opponent}
+        formationId={formation.id}
+        style={manager?.style ?? config.style}
+        userPlayerNames={(season.xiByTeam[season.userIndex] ?? []).map((entry) => entry.name)}
+      /></Suspense>
+    ) : null
     const commentary = (
       <BroadcastCommentary
         // Beside the side rail the plays grow with the page, the latest one on top.
@@ -2407,7 +2644,7 @@ export function Season({
                 <span>{L('mais recente em cima', 'latest on top', 'lo más reciente arriba')}</span>
               </div>
               <div className="broadcast-edition match-feed">
-                {pitch}
+                {pitchViewer}
                 {shootoutPresentation}
                 {commentary}
               </div>
@@ -2443,7 +2680,7 @@ export function Season({
             />
           </div>
           <div className="match-seg-panel broadcast-edition match-feed" {...appSegmentPanel('match', 'plays')} hidden={matchSegment !== 'plays'}>
-            {pitch}
+            {pitchViewer}
             {shootoutPresentation}
             {commentary}
           </div>
@@ -2468,7 +2705,7 @@ export function Season({
     }
     return (
       <BroadcastFrame {...board}>
-        {pitch}
+        {pitchViewer}
         {shootoutPresentation}
         {commentary}
         {options.footer}
@@ -2537,7 +2774,7 @@ export function Season({
       resetKey={`fan-${season.id}-${season.history.length}-${live.match.label}`}
       initialClock={live.clock}
       initialKicksShown={live.kicksShown}
-      paused={live.paused}
+      paused={live.paused || pitchReplaying}
       speed={speed}
       matchEnd={live.match.et ? 120 : 90}
       shootout={live.match.shootout}
@@ -2547,17 +2784,19 @@ export function Season({
         if (minute === 90 || minute === matchEnd) return 900
         return incidentAtMinute(live.match.events, live.match.incidents, minute)?.holdMs ?? 0
       }}
-      onMinute={(minute) => {
+      onPresentationTimeout={() => setPitchTimedOut(matchKey)}
+      presentationCountAtMinute={presentationCountAtMinute}
+      onPresentation={announcePresentedGoal}
+      onMinute={(minute, presented) => {
         const matchEnd = live.match.et ? 120 : 90
         if (minute === 90 || minute === matchEnd) playFullTimeWhistle()
-        else incidentAtMinute(live.match.events, live.match.incidents, minute)?.sound()
-        goalHaptics(live.match.events, minute)
+        announceMinute(live.match.events, live.match.incidents, minute, presented)
       }}
       onShootoutKick={(kick) => (kick.scored ? playGoalRoar : playConcededGroan)()}
       onFinish={() => setLive(null)}
       onProgress={(progress) => { fanBroadcastProgressRef.current = progress }}
     >
-      {(progress) => {
+      {(progress, presentation) => {
         // The controls of the broadcast: under the commentary on the site, in the bottom bar in the
         // app shell. Beside the side rail the bar is a row under the scoreboard: the actions first,
         // then the speed and the sound, at its right end.
@@ -2574,7 +2813,7 @@ export function Season({
           </button>
         ) : (
           <>
-            <button className="btn mini" onClick={() => pauseFanBroadcast(progress)}>
+            <button className="btn mini" onClick={() => pauseFanBroadcast(progress)} disabled={!!presentation?.shown}>
               ⏸ {L('Pausar', 'Pause', 'Pausar')}
             </button>
             {!rail && speedChips}
@@ -2596,6 +2835,7 @@ export function Season({
           live.match.et,
           live.match.shootout,
           progress.kicksShown,
+          presentation,
           shell
             ? {
                 bar: controls,
@@ -2702,22 +2942,25 @@ export function Season({
     <MatchBroadcastTicker
       resetKey={`manager-${season.id}-${season.history.length}-${liveMatch.pending.label}`}
       initialClock={liveMatch.clock}
-      paused={liveMatch.paused}
+      paused={liveMatch.paused || pitchReplaying || (Boolean(liveMatch.secondHalfKickoffPending) &&
+        pitchOnScreen && pitchStatus !== null && pitchStatus.matchKey === matchKey)}
       speed={speed}
       matchEnd={90}
       holdMsAtMinute={(minute) => incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.holdMs ?? 0}
-      onMinute={(minute) => {
-        if (minute < 90) incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.sound()
-        goalHaptics(liveMatch.events, minute)
+      onPresentationTimeout={() => setPitchTimedOut(matchKey)}
+      presentationCountAtMinute={presentationCountAtMinute}
+      onPresentation={announcePresentedGoal}
+      onMinute={(minute, presented) => {
+        announceMinute(liveMatch.events, liveMatch.incidents, minute, presented)
         handleManagerMinute(minute)
       }}
       onProgress={(progress) => { managerBroadcastProgressRef.current = progress }}
     >
-      {(progress) => {
+      {(progress, presentation) => {
         // The controls: under the commentary on the site, in the bottom bar in the app shell.
         const runningControls = (
           <>
-            <button className="btn mini" onClick={() => pause(progress.clock)}>
+            <button className="btn mini" onClick={() => pause(progress.clock)} disabled={!!presentation?.shown}>
               ⏸ {L('Intervalo técnico', 'Take a break', 'Pausa táctica')}
             </button>
             {!rail && speedChips}
@@ -2881,6 +3124,7 @@ export function Season({
           undefined,
           undefined,
           0,
+          presentation,
           shell
             ? {
                 halftime: atHalftime,

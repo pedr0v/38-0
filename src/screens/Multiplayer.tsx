@@ -1246,7 +1246,7 @@ function renderBroadcastFixture(
   meId: string | undefined,
   clock: number,
   label: string,
-  options: { spectator?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition } = {},
+  options: { room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition },
 ) {
   const hasMe = !!meId && (fixture.homePlayerId === meId || fixture.awayPlayerId === meId)
   const perspectiveHome = hasMe ? fixture.homePlayerId === meId : true
@@ -1262,14 +1262,22 @@ function renderBroadcastFixture(
   const awayAdmin = options.adminIds?.has(fixture.awayPlayerId)
   const homePatron = options.patronIds?.has(fixture.homePlayerId)
   const awayPatron = options.patronIds?.has(fixture.awayPlayerId)
+  const homePlayer = options.players?.find(player => player.id === fixture.homePlayerId)
+  const awayPlayer = options.players?.find(player => player.id === fixture.awayPlayerId)
   const showViewerTag = hasMe && !options.spectator
   const localizedRoundLabel = localizedMultiplayerRoundLabel(label, options.competition)
   const localizedExitLabel = localizedEliminationLabel(label, options.competition)
   return (
     <MultiplayerBroadcast
+      key={`${options.room.id}:${fixture.id}`}
       fixture={fixture}
-      homeIdentity={effectiveClubIdentity(options.players?.find(p => p.id === fixture.homePlayerId)?.club_identity, !!homeMember, !!homePatron)}
-      awayIdentity={effectiveClubIdentity(options.players?.find(p => p.id === fixture.awayPlayerId)?.club_identity, !!awayMember, !!awayPatron)}
+      homePatron={homePatron}
+      awayPatron={awayPatron}
+      seed={options.room.seed}
+      formationId={multiplayerPlayerFormationId(homePlayer, options.room)}
+      speed={options.speed}
+      homeIdentity={effectiveClubIdentity(homePlayer?.club_identity, !!homeMember, !!homePatron)}
+      awayIdentity={effectiveClubIdentity(awayPlayer?.club_identity, !!awayMember, !!awayPatron)}
       meId={meId}
       clock={clock}
       clockLabel={broadcastClockLabel(fixture, clock)}
@@ -8385,6 +8393,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                     <>
                       <div className="room-broadcast-grid">
                       {displayFixture ? renderBroadcastFixture(displayFixture, me?.id, displayClock, revealedLiveState.label, {
+                        room,
+                        speed: liveStateSpeed,
                         spectator: displayFixture.id !== mine?.id,
                         memberIds: memberPlayerIds,
                         adminIds: adminPlayerIds,

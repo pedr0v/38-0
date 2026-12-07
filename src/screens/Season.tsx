@@ -1,6 +1,6 @@
 import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
@@ -9,6 +9,7 @@ import { unavailableReason } from '../components/lockerRoomRules'
 import { StickerCard } from '../components/StickerCard'
 import { DialogOverlay } from '../components/DialogOverlay'
 import { MatchResultMark } from '../components/MatchResultMark'
+import { LazyMatchPitchViewer } from '../components/LazyMatchPitchViewer'
 import type { MatchPitchStatus } from '../components/MatchPitchViewer'
 import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
 import type { PeriodEndRequest } from '../match3d/period'
@@ -182,16 +183,6 @@ export interface ManagerConfig {
   style: PlayStyle
   initialFormationId: string
 }
-
-type PitchViewerProps = ComponentProps<typeof import('../components/MatchPitchViewer').MatchPitchViewer>
-
-const MatchPitchViewer = import.meta.env.DEV ? lazy<(props: PitchViewerProps) => ReactNode>(() => import('../components/MatchPitchViewer').then(
-  ({ MatchPitchViewer }) => ({ default: MatchPitchViewer }),
-  (error: unknown) => {
-    console.warn('[match-3d] Could not load the pitch viewer. Continuing on radio.', error)
-    return { default: () => null }
-  },
-)) : null
 
 interface LiveMatchState {
   pending: PendingUserFixture
@@ -2603,8 +2594,8 @@ export function Season({
     const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
     const userKitTeam = (seasonWorldCupMatch ? season.worldCupTeam : null) ?? season.teams[season.userIndex]
     const opponentKitTeam = season.teams[opponent]
-    const pitchViewer = MATCH_3D_ENABLED && MatchPitchViewer && manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey ? (
-      <Suspense fallback={null}><MatchPitchViewer
+    const pitchViewer = MATCH_3D_ENABLED && manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey ? (
+      <LazyMatchPitchViewer
         key={matchKey}
         matchKey={matchKey}
         onStatusChange={setPitchStatus}
@@ -2645,7 +2636,7 @@ export function Season({
         formationId={formation.id}
         style={manager?.style ?? config.style}
         userPlayerNames={(season.xiByTeam[season.userIndex] ?? []).map((entry) => entry.name)}
-      /></Suspense>
+      />
     ) : null
     const commentary = (
       <BroadcastCommentary

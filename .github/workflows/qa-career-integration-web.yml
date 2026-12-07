@@ -1,0 +1,39 @@
+name: Career integration web QA
+
+on:
+  push:
+    branches: [qa/career-integration-control]
+    paths:
+      - .github/workflows/qa-career-integration-web.yml
+      - scripts/qa-career-integration/**
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        surface: [desktop, iphone-web]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/qa-career-integration
+          sparse-checkout-cone-mode: false
+      - name: Test the integrated branch with synthetic data and no network access
+        env:
+          QA_SURFACE: ${{ matrix.surface }}
+        run: bash scripts/qa-career-integration/run.sh
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: career-integration-${{ matrix.surface }}
+          path: ${{ runner.temp }}/qa-career-evidence/
+          if-no-files-found: ignore
+          retention-days: 7

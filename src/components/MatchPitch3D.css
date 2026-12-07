@@ -7,9 +7,10 @@
 }
 
 .match-pitch-3d-bar {
-  display: flex;
+  display: grid;
+  /* Long team names must not set the minimum width of the broadcast card. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
   border-bottom: 1px solid rgba(var(--ink-rgb), 0.2);
@@ -26,10 +27,17 @@
 }
 
 .match-pitch-3d-score {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
   text-align: center;
+  white-space: nowrap;
+}
+
+.match-pitch-3d-score > strong {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .match-pitch-3d-clock {

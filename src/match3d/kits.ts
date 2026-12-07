@@ -80,6 +80,18 @@ export function soloMatchKits(
   return [against(theirs.home, ours.away ?? ours.home, ours.home), theirs.home] as const
 }
 
+const keeperStrips = ['#10b981', '#f97316', '#fff200', '#9127fc', '#00def0', '#e5285c', '#192131', '#ffffff', '#0000a0'].map(color => plain(color))
+
+export function goalkeeperMatchKits(left: MatchKit, right: MatchKit) {
+  const select = (cannotClash: MatchKit[]) => {
+    const contrast = (kit: MatchKit) => Math.min(...cannotClash.map(other => distance(kit, other)))
+    return keeperStrips.find(kit => contrast(kit) >= 125)
+      ?? keeperStrips.reduce((best, kit) => contrast(kit) > contrast(best) ? kit : best)
+  }
+  const first = select([left, right])
+  return [first, select([left, right, first])] as const
+}
+
 // #42 can use these full strips independently of any renderer.
 export function multiplayerMatchKits(first?: KitProfile | null, second?: KitProfile | null) {
   const customLeft = personalKit(first)

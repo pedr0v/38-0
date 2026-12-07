@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { CLUB_KIT_PATTERNS } from '../clubKit'
-import type { MatchKit } from '../match3d/kits'
+import { goalkeeperMatchKits, type MatchKit } from '../match3d/kits'
 import type { PlayStyle } from '../engine/sim'
 import { L } from '../i18n'
 import { BALL_RADIUS, FIXED_DT } from '../match3d/physics'
@@ -30,6 +30,8 @@ interface Props {
   nextPenalty?: Sim3DPenalty | null
   periodEnd?: PeriodEndRequest | null
   clock: number
+  clockLabel?: string
+  onAddedTimeChange?: (minute: number, label: string) => void
   matchEnd: number
   halftime?: boolean
   secondHalf?: boolean
@@ -637,9 +639,9 @@ function recordReplayFrame(sim: Sim3DState, time: number) {
 }
 
 export function MatchPitch3D({
-  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
+  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
   halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false,
-  onReady, onUnavailable, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
+  onReady, onUnavailable, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
 }: Props) {
   const mountRef = useRef<HTMLDivElement | null>(null)
   const [cameraMode, setCameraMode] = useState<CameraMode>('tv')
@@ -656,12 +658,12 @@ export function MatchPitch3D({
 
   const cameraModeRef = useRef<CameraMode>(cameraMode)
   const hudOpenRef = useRef<boolean>(hudOpen)
-  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style })
+  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style })
   useEffect(() => { cameraModeRef.current = cameraMode }, [cameraMode])
   useEffect(() => { hudOpenRef.current = hudOpen }, [hudOpen])
   useLayoutEffect(() => {
-    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style }
-  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style])
+    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style }
+  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style])
 
   const kitState = JSON.stringify(kits ?? null)
   const kitsRef = useRef({ kits, key: kitState })
@@ -773,9 +775,11 @@ export function MatchPitch3D({
     let lastOffsideShown: Sim3DState['activeOffside'] = null
     let lastFoulCardShown = false
     let lastWhistleShown = false
+    let lastAddedTime: string | null = null
     onReplayAvailable(null)
 
-    const uniforms = [createUniform(), createUniform()]
+    const uniforms = [createUniform(), createUniform()] as const
+    const keeperUniforms = [createUniform(), createUniform()] as const
     const defaults: [MatchKit, MatchKit] = [
       { kit: 'plain', kitPrimary: '#facc15', kitSecondary: '#facc15', shorts: '#111827', socks: '#f8fafc' },
       { kit: 'plain', kitPrimary: '#2563eb', kitSecondary: '#2563eb', shorts: '#f8fafc', socks: '#1d4ed8' },
@@ -786,8 +790,12 @@ export function MatchPitch3D({
       if (key === drawnKits) return
       drawnKits = key
       const [user, opponent] = selected ?? (home ? defaults : [defaults[1], defaults[0]])
-      uniforms[0].update(home ? user : opponent)
-      uniforms[1].update(home ? opponent : user)
+      const [left, right] = home ? [user, opponent] : [opponent, user]
+      uniforms[0].update(left)
+      uniforms[1].update(right)
+      const [leftKeeper, rightKeeper] = goalkeeperMatchKits(left, right)
+      keeperUniforms[0].update(leftKeeper)
+      keeperUniforms[1].update(rightKeeper)
     }
     updateUniforms()
 
@@ -801,7 +809,7 @@ export function MatchPitch3D({
         socks: isLeft ? 0xf8fafc : 0x1d4ed8,
         skin: SKIN_TONES[(idx * 3 + (isLeft ? 0 : 1)) % SKIN_TONES.length],
         hair: HAIR_COLORS[(idx * 2 + (isLeft ? 0 : 1)) % HAIR_COLORS.length],
-      }, idx, isGk ? undefined : uniforms[isLeft ? 0 : 1])
+      }, idx, (isGk ? keeperUniforms : uniforms)[isLeft ? 0 : 1])
       rig.root.position.set(p.x, 0, p.z)
       rig.prevX = p.x
       rig.prevZ = p.z
@@ -1254,6 +1262,11 @@ export function MatchPitch3D({
         lastFoulCardShown = shownFoulCard
         lastWhistleShown = shownWhistle
         lastHudSync = now
+        const addedTime = periodEnding && !live.isReplay ? periodClock(periodEnding, periodEnding.elapsed) : null
+        if (addedTime !== lastAddedTime) {
+          lastAddedTime = addedTime
+          if (periodEnding && addedTime) live.onAddedTimeChange?.(periodEnding.minute, addedTime)
+        }
         setHud({
           action: sim.action,
           possession: sim.possession,
@@ -1276,7 +1289,7 @@ export function MatchPitch3D({
             side: shownOffside.side,
             slotIndex: shownOffside.slotIndex,
           },
-          addedTime: periodEnding && !live.isReplay ? periodClock(periodEnding, periodEnding.elapsed) : null,
+          addedTime,
         })
       }
 
@@ -1312,7 +1325,7 @@ export function MatchPitch3D({
       crowdTex.dispose()
       trailGeo.dispose()
       trailMat.dispose()
-      uniforms.forEach(({ texture }) => texture.dispose())
+      for (const { texture } of [...uniforms, ...keeperUniforms]) texture.dispose()
       const materials = new Set<THREE.Material>()
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {
@@ -1354,7 +1367,7 @@ export function MatchPitch3D({
           >
             {hudOpen ? 'HUD ✓' : 'HUD'}
           </button>
-          <span className="match-pitch-3d-clock">{hud.addedTime ?? `${Math.min(matchEnd, Math.max(0, clock))}′`}</span>
+          <span className="match-pitch-3d-clock">{clockLabel ?? hud.addedTime ?? `${Math.min(matchEnd, Math.max(0, clock))}′`}</span>
         </div>
       </div>
       <div className="match-pitch-3d-stage match-pitch-3d-stage">

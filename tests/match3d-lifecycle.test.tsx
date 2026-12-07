@@ -39,7 +39,7 @@ it('updates the articulated kits and tactics on one renderer and releases its co
     onReady: noop, onUnavailable: noop, onGoal: noop, onReplayAvailable: noop, onReplayEnd: noop,
   }
   const visitor: MatchKit = { kit: 'sleeves', kitPrimary: '#a82d19', kitSecondary: '#bdaf6a', shorts: '#20b59a', socks: '#42816b' }
-  const host: MatchKit = { kit: 'plain', kitPrimary: '#4085c0', kitSecondary: '#4085c0', shorts: '#111111', socks: '#321a4f' }
+  const host: MatchKit = { kit: 'plain', kitPrimary: '#10b981', kitSecondary: '#10b981', shorts: '#111111', socks: '#321a4f' }
   const view = render(<MatchPitch3D {...props} kits={[visitor, host]} formationId="4-3-3" style="balanced" />)
   act(() => nextFrame(100))
   const scene = renderers[0].render.mock.calls.at(-1)![0]
@@ -53,6 +53,7 @@ it('updates the articulated kits and tactics on one renderer and releases its co
     })
     return colors
   }
+  expect(paints(0).has(host.kitPrimary)).toBe(false)
   for (const color of [host.kitPrimary, host.shorts, host.socks]) expect(paints(1).has(color)).toBe(true)
   for (const color of [visitor.kitPrimary, visitor.kitSecondary, visitor.shorts, visitor.socks]) {
     expect(paints(12).has(color)).toBe(true)

@@ -530,16 +530,20 @@ export function Season({
   const kitAccount = MATCH_3D_ENABLED && manager && !config.daily && !config.practice &&
     matchKey && auth.isRegistered && auth.patron ? auth.userId : null
   const [clubKitProfile, setClubKitProfile] = useState<{ account: string; matchKey: string; identity: ClubIdentity } | null>(null)
+  if (clubKitProfile && (clubKitProfile.account !== kitAccount || clubKitProfile.matchKey !== matchKey)) {
+    setClubKitProfile(null)
+  }
   useEffect(() => {
     if (!kitAccount || !matchKey) return
     let active = true
     void import('../clubProfile').then(({ fetchClubProfile }) => fetchClubProfile(null)).then((profile) => {
-      if (active && profile?.isOwner) setClubKitProfile({ account: kitAccount, matchKey, identity: profile.identity })
+      if (active) setClubKitProfile(profile?.isOwner && profile.isPatron ? { account: kitAccount, matchKey, identity: profile.identity } : null)
     }).catch(() => {})
     return () => { active = false }
   }, [kitAccount, matchKey])
   const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
   const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
+  const [pitchClock, setPitchClock] = useState<{ matchKey: string; minute: number; label: string } | null>(null)
   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
   const matchSegment: MatchSegment = matchKey !== null && segmentPick?.match === matchKey ? segmentPick.key : 'plays'
   const pitchOnScreen = !shell || rail || matchSegment === 'plays'
@@ -2484,6 +2488,8 @@ export function Season({
       go,
       neutralVenue,
     )
+    const sceneHome = home || neutralVenue
+    const [sceneLeft, sceneRight] = sceneHome === home ? [leftSide, rightSide] : [rightSide, leftSide]
     const city = cityByLabel(label, opponent)
     const shootoutPresentation = shootout && clock >= matchEnd && (() => {
           const shown = shootout.slice(0, kicksShown)
@@ -2512,12 +2518,17 @@ export function Season({
     // In the app shell the two notes after the clock sit on the dark band of the scoreboard: they
     // take a colour that reads on it (SeasonShell.css) in place of the red of the site.
     const clockNote = shell ? { className: 'mono match-board-alert' } : { className: 'mono', style: { color: 'var(--red)' } }
+    const addedTimeLabel = pitchClock && pitchClock.matchKey === matchKey &&
+      (pitchClock.minute !== 45 || !liveMatch?.halftimeDone) &&
+      displayClock >= pitchClock.minute - 1 && displayClock <= pitchClock.minute ? pitchClock.label : null
+    const sceneClockLabel = addedTimeLabel ?? `${Math.min(matchEnd, displayClock)}′`
+    const pitchReady = pitchStatus !== null && pitchStatus.matchKey === matchKey
     const board = {
       label: displayFixtureLabel(label),
       progress: displayClock / matchEnd,
       labelSuffix: city ? <> · 📍 {city}</> : null,
       clock: options.halftime ? L('INTERVALO', 'HALF-TIME', 'MEDIO TIEMPO')
-        : periodEnd ? `${periodEnd.minute}′ +${periodEnd.addedMinutes}` : `${Math.min(matchEnd, displayClock)}′`,
+        : periodEnd && !pitchReady && !addedTimeLabel ? `${periodEnd.minute}′ +${periodEnd.addedMinutes}` : sceneClockLabel,
       afterClock: <>
         {displayClock > 90 && <span {...clockNote}> · {L('PRORROGAÇÃO', 'EXTRA TIME', 'PRÓRROGA')}</span>}
         {!!options.sentOff && (
@@ -2526,8 +2537,8 @@ export function Season({
           </span>
         )}
       </>,
-      left: leftSide,
-      right: rightSide,
+      left: pitchReady ? sceneLeft : leftSide,
+      right: pitchReady ? sceneRight : rightSide,
     }
     const presCall = presentation ? pendingCalls[presentation.shown] : undefined
     const presGoal = presentation && !presCall ? pendingGoals[presentation.shown - pendingCalls.length] : undefined
@@ -2602,29 +2613,31 @@ export function Season({
         nextPenalty={nextPenalty}
         periodEnd={periodEnd}
         onPeriodEnd={(period) => { if (presentation) presentation.showNext(period.index) }}
+        onAddedTimeChange={(minute, label) => setPitchClock({ matchKey, minute, label })}
         onGoal={(goal) => { if (presentation && goal.event === upcomingGoal) presentation.showNext(goal.index) }}
         onFoul={(foul) => { if (presentation && foul.incident === upcomingFoul) presentation.showNext(foul.index) }}
         onPenalty={(penalty) => { if (presentation && penalty.incident === upcomingPenalty) presentation.showNext(penalty.index) }}
         canReplay={!halftimeKickoffPending && !liveMatch?.secondHalfKickoffPending && presentation === null && !shootoutPresentation}
         clock={displayClock}
+        clockLabel={sceneClockLabel}
         matchEnd={matchEnd}
         halftime={halftimeKickoffPending}
         secondHalf={liveMatch?.halftimeDone}
         onSecondHalfKickoff={() => setLiveMatch((match) => match?.secondHalfKickoffPending
           ? { ...match, secondHalfKickoffPending: false }
           : match)}
-        home={home || neutralVenue}
+        home={sceneHome}
         kits={soloMatchKits(
           userKitTeam.colors,
           opponentKitTeam.colors,
-          home || neutralVenue,
+          home,
           kitAccount && clubKitProfile?.account === kitAccount && clubKitProfile.matchKey === matchKey ? { patron: true, identity: clubKitProfile.identity } : null,
           { user: userKitTeam.id, opponent: opponentKitTeam.id },
         )}
-        leftName={leftSide.name}
-        rightName={rightSide.name}
-        leftGoals={leftSide.goals}
-        rightGoals={rightSide.goals}
+        leftName={sceneLeft.name}
+        rightName={sceneRight.name}
+        leftGoals={sceneLeft.goals}
+        rightGoals={sceneRight.goals}
         onScreen={pitchOnScreen}
         paused={Boolean(live?.paused || liveMatch?.paused || options.halftime)}
         speed={speed === 'normal' ? 'normal' : 'fast'}

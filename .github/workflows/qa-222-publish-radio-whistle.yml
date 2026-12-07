@@ -1,0 +1,155 @@
+name: Publish the verified radio and whistle fix to Career QA
+
+on:
+  push:
+    branches: [agentes/dev-38nil/chore/publish-radio-whistle-qa]
+    paths: [.github/workflows/qa-222-publish-radio-whistle.yml]
+
+permissions: {}
+
+concurrency:
+  group: qa-222-publish-radio-whistle
+  cancel-in-progress: false
+
+env:
+  GIT_CONFIG_NOSYSTEM: '1'
+  GIT_CONFIG_GLOBAL: /dev/null
+  GIT_TERMINAL_PROMPT: '0'
+  GIT_NO_REPLACE_OBJECTS: '1'
+  REPOSITORY_URL: https://github.com/pedr0v/38-0.git
+  DESTINATION: refs/heads/integration/career-qa
+  BASE_COMMIT: b420d81b7a191d613b68a209ff9d697750f51c06
+  ORIGINAL_COMMIT: b49b5b94a60202c1f4ee9c1d8813827fe809c386
+  TARGET_TREE: e6f5e32f80441fb5d67904c64e2ce10ab3674ee1
+  TARGET_COMMIT: f5f4486d74decf8afd290048289a53eaf9f9a8ce
+  BUNDLE_REF: refs/heads/qa-222-radio-candidate
+  BUNDLE_SHA256: 68873ff63f6bb2e46ecbf2c9b9e821b15eea20440bbeff1ce29cb6913e45b3b5
+
+  ARCHIVE_SHA256: 4f4ba4cce6f1106b252c19c055e113cac8514d1d7479d23eb7577e92ff9afdec
+  PATCH_SHA256: d80f4da0288ced573c26ae5e8abba06ea2466568ff2eb72846bfaf0eb9c4b8df
+
+jobs:
+  prepare:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v' && github.ref == 'refs/heads/agentes/dev-38nil/chore/publish-radio-whistle-qa'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    steps:
+      - name: Retrieve the approved bundle with read access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          archive="$RUNNER_TEMP/radio-handoff.zip"
+          mkdir -p "$RUNNER_TEMP/pinned-bundle"
+          gh api --method GET repos/pedr0v/38-0/actions/artifacts/16061106023/zip > "$archive"
+          printf '%s  %s\n' "$ARCHIVE_SHA256" "$archive" | sha256sum --strict -c -
+          test "$(unzip -Z -1 "$archive" | sort)" = "$(printf '%s\n' manifest.json radio-whistle.bundle target)"
+          unzip -p "$archive" manifest.json | jq -e --arg source "$BASE_COMMIT" \
+            --arg target "$TARGET_COMMIT" --arg tree "$TARGET_TREE" --arg original "$ORIGINAL_COMMIT" \
+            --arg patch "$PATCH_SHA256" --arg digest "$BUNDLE_SHA256" \
+            '. == {source:$source,target:$target,tree:$tree,original:$original,patchSha256:$patch,bundleSha256:$digest,verifiedRun:"47817796345"}'
+          test "$(unzip -p "$archive" target)" = "$TARGET_COMMIT"
+          unzip -p "$archive" radio-whistle.bundle > "$RUNNER_TEMP/pinned-bundle/radio-whistle.bundle"
+      - name: Check the bundle checksum and sole advertised ref
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pinned-bundle"
+          test -f radio-whistle.bundle && test ! -L radio-whistle.bundle
+          printf '%s  radio-whistle.bundle\n' "$BUNDLE_SHA256" | sha256sum --strict -c -
+          test "$(git bundle list-heads radio-whistle.bundle)" = "$TARGET_COMMIT $BUNDLE_REF"
+      - name: Hand the verified bundle to the publication job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-radio-pin-for-publication
+          path: ${{ runner.temp }}/pinned-bundle/radio-whistle.bundle
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v' && github.ref == 'refs/heads/agentes/dev-38nil/chore/publish-radio-whistle-qa'
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download the pinned bundle from this run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qa-222-radio-pin-for-publication
+          path: ${{ runner.temp }}/pinned-bundle
+      - name: Verify the candidate in a bare repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          bundle="$RUNNER_TEMP/pinned-bundle/radio-whistle.bundle"
+          printf '%s  %s\n' "$BUNDLE_SHA256" "$bundle" | sha256sum --strict -c -
+          test "$(git bundle list-heads "$bundle")" = "$TARGET_COMMIT $BUNDLE_REF"
+
+          git init --bare --template= --quiet "$RUNNER_TEMP/qa-222.git"
+          cd "$RUNNER_TEMP/qa-222.git"
+          git fetch --quiet --no-tags --no-recurse-submodules \
+            "$REPOSITORY_URL" "$BASE_COMMIT:refs/heads/base"
+          git bundle verify "$bundle"
+          git fetch --quiet --no-tags --no-recurse-submodules \
+            "$bundle" "$BUNDLE_REF:refs/heads/verified"
+          test "$(git rev-parse refs/heads/base)" = "$BASE_COMMIT"
+          test "$(git rev-parse refs/heads/verified)" = "$TARGET_COMMIT"
+          test "$(git show -s --format=%P "$TARGET_COMMIT")" = "$BASE_COMMIT"
+          test "$(git rev-parse "$TARGET_COMMIT^{tree}")" = "$TARGET_TREE"
+          git merge-base --is-ancestor "$ORIGINAL_COMMIT" "$TARGET_COMMIT"
+          git diff --no-ext-diff --no-textconv --check "$BASE_COMMIT" "$TARGET_COMMIT"
+          paths=$(printf '%s\n' src/components/MatchPitchViewer.tsx src/screens/Season.tsx tests/manager-match-pitch.test.tsx)
+          test "$(git diff --no-ext-diff --no-textconv --name-only "$BASE_COMMIT" "$TARGET_COMMIT")" = "$paths"
+          git fsck --strict --no-dangling
+
+          # The normal push must negotiate the same existing ref that we verified.
+          mkdir hooks
+          cat > hooks/pre-push <<'HOOK'
+          #!/bin/bash
+          set -euo pipefail
+          seen=0
+          while read -r local_ref local_oid remote_ref remote_oid; do
+            test "$seen" = 0
+            test -n "$local_ref"
+            test "$local_oid" = "$TARGET_COMMIT"
+            test "$remote_ref" = "$DESTINATION"
+            test "$remote_oid" = "$BASE_COMMIT"
+            seen=1
+          done
+          test "$seen" = 1
+          HOOK
+          chmod 700 hooks/pre-push
+          git config core.hooksPath "$PWD/hooks"
+      - name: Fast-forward the existing development branch
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/qa-222.git"
+
+          before=$(git ls-remote --exit-code --refs "$REPOSITORY_URL" "$DESTINATION" | cut -f1)
+          if [ "$before" = "$TARGET_COMMIT" ]; then
+            printf 'Already published %s at %s\n' "$DESTINATION" "$before"
+            exit 0
+          fi
+          test "$before" = "$BASE_COMMIT"
+
+          encoded=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
+          unset PUSH_TOKEN
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.$REPOSITORY_URL.extraHeader" \
+            GIT_CONFIG_VALUE_0="Authorization: Basic $encoded" \
+            git push --porcelain --no-follow-tags "$REPOSITORY_URL" "$TARGET_COMMIT:$DESTINATION"
+          unset encoded
+
+          after=$(git ls-remote --exit-code --refs "$REPOSITORY_URL" "$DESTINATION" | cut -f1)
+          test "$after" = "$TARGET_COMMIT"
+          printf 'Published %s from %s to %s\n' "$DESTINATION" "$before" "$after"

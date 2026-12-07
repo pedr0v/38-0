@@ -1,17 +1,17 @@
-// The navigation model of the app shell (mobile rework, phase 1): four tabs, one stack per tab.
+// The navigation model of the app shell (mobile rework, phase 1): one stack per tab.
 //
 // - The model is pure: it only says which entry is on top after a move. src/App.tsx applies it to
 //   the screen state, to the browser history and to the page scroll.
 // - An entry is a screen plus the URL that shows it. Everything a screen needs comes from its URL
 //   (the room code, the profile, the league), so an entry can be shown again from that alone.
 // - A push stays in the tab on view, whatever screen it opens. Opening the root of a tab (the Home,
-//   the lobby, the passport, the profile hub) is a tab switch: it never piles a second root.
+//   Career, the lobby, the passport, the profile hub) is a tab switch: it never piles a second root.
 // - A cold URL lands in the tab that owns its screen, above the root of that tab.
 // - Every history entry carries the whole model (`shellHistoryState`), so Back and Forward of the
 //   browser restore the tab and the stacks they left.
 
 import type { Screen } from './App'
-import { APP_TABS, type AppTab } from './shellEvents'
+import { appTabs, type AppTab } from './shellEvents'
 
 export interface ShellEntry {
   /** Stable while the entry is in a stack: the key of its saved scroll position. */
@@ -36,6 +36,7 @@ export interface ShellStep {
 
 const TAB_ROOT: Record<AppTab, { screen: Screen; url: string }> = {
   play: { screen: 'home', url: '/' },
+  career: { screen: 'careerHub', url: '/carreira' },
   multi: { screen: 'multiplayer', url: '/multi' },
   passport: { screen: 'passport', url: '/passaporte' },
   profile: { screen: 'playerProfile', url: '/multi/profile' },
@@ -46,7 +47,7 @@ const OWNER_TAB: Record<Screen, AppTab> = {
   home: 'play',
   draft: 'play',
   season: 'play',
-  careerHub: 'play',
+  careerHub: 'career',
   challenge: 'play',
   squadBank: 'play',
   dailyArchive: 'play',
@@ -79,8 +80,12 @@ function pathOf(url: string): string {
   return path.replace(/\/+$/, '') || '/'
 }
 
-export function shellOwnerTab(screen: Screen): AppTab {
-  return OWNER_TAB[screen] ?? 'play'
+export function isCareerPath(path: string): boolean {
+  return path === '/carreira' || path === '/carreira/jogo'
+}
+
+export function shellOwnerTab(screen: Screen, url = ''): AppTab {
+  return isCareerPath(pathOf(url)) ? 'career' : OWNER_TAB[screen] ?? 'play'
 }
 
 export function shellTabRootScreen(tab: AppTab): Screen {
@@ -122,6 +127,7 @@ export function shellDepth(nav: ShellNav): number {
 function emptyStacks(): Record<AppTab, ShellEntry[]> {
   return {
     play: [newEntry(TAB_ROOT.play.screen, TAB_ROOT.play.url)],
+    career: [newEntry(TAB_ROOT.career.screen, TAB_ROOT.career.url)],
     multi: [newEntry(TAB_ROOT.multi.screen, TAB_ROOT.multi.url)],
     passport: [newEntry(TAB_ROOT.passport.screen, TAB_ROOT.passport.url)],
     profile: [newEntry(TAB_ROOT.profile.screen, TAB_ROOT.profile.url)],
@@ -132,7 +138,7 @@ function withStack(nav: ShellNav, tab: AppTab, stack: ShellEntry[]): ShellNav {
   return { tab, stacks: { ...nav.stacks, [tab]: stack } }
 }
 
-/** The model of an app that opens on `screen` at `url`: the roots of the four tabs, plus that screen. */
+/** The model of an app that opens on `screen` at `url`: the tab roots, plus that screen. */
 export function shellColdNav(screen: Screen, url: string): ShellNav {
   return shellPlace({ tab: 'play', stacks: emptyStacks() }, screen, url).nav
 }
@@ -149,7 +155,7 @@ export function shellPlace(nav: ShellNav, screen: Screen, url: string): ShellSte
     const next = withStack(nav, rootTab, [{ ...root, screen, url }])
     return { nav: next, move: rootTab === nav.tab ? 'none' : 'tab' }
   }
-  const tab = shellOwnerTab(screen)
+  const tab = shellOwnerTab(screen, url)
   const stack = nav.stacks[tab]
   const at = stack.findIndex((entry) => entry.screen === screen && entry.url === url)
   const nextStack = at >= 0 ? stack.slice(0, at + 1) : [stack[0], newEntry(screen, url)]
@@ -210,7 +216,7 @@ export function shellTopAt(nav: ShellNav, url: string): ShellNav {
 
 /** One line per model: two history entries with the same signature show the same thing. */
 export function shellSignature(nav: ShellNav): string {
-  return `${nav.tab}|${APP_TABS.map((tab) => nav.stacks[tab].map((entry) => `${entry.id}:${entry.screen}:${entry.url}`).join(',')).join('|')}`
+  return `${nav.tab}|${appTabs(true).map((tab) => nav.stacks[tab].map((entry) => `${entry.id}:${entry.screen}:${entry.url}`).join(',')).join('|')}`
 }
 
 export const SHELL_HISTORY_STATE = '__38zeroShell'
@@ -226,15 +232,17 @@ const MAX_STACK = 40
  * The model a history entry carries, or null (an entry written before the shell, by another
  * screen, or by something that is not this app). `isScreen` says which screens this build knows.
  */
-export function shellNavFromHistoryState(state: unknown, isScreen: (value: unknown) => value is Screen): ShellNav | null {
+export function shellNavFromHistoryState(state: unknown, isScreen: (value: unknown) => value is Screen, careerEnabled = false): ShellNav | null {
   if (!state || typeof state !== 'object') return null
   const raw = (state as Record<string, unknown>)[SHELL_HISTORY_STATE]
   if (!raw || typeof raw !== 'object') return null
   const { v, tab, stacks } = raw as { v?: unknown; tab?: unknown; stacks?: unknown }
-  if (v !== 1 || !APP_TABS.includes(tab as AppTab) || !stacks || typeof stacks !== 'object') return null
+  if (v !== 1 || !appTabs(careerEnabled).includes(tab as AppTab) || !stacks || typeof stacks !== 'object') return null
   const clean = {} as Record<AppTab, ShellEntry[]>
-  for (const name of APP_TABS) {
+  for (const name of appTabs(true)) {
     const list = (stacks as Record<string, unknown>)[name]
+    // Entries from before the Career tab was added have no corresponding stack.
+    if (name === 'career' && list === undefined) continue
     if (!Array.isArray(list) || list.length === 0 || list.length > MAX_STACK) return null
     const entries: ShellEntry[] = []
     for (const item of list) {
@@ -242,13 +250,15 @@ export function shellNavFromHistoryState(state: unknown, isScreen: (value: unkno
       const { id, screen, url } = item as { id?: unknown; screen?: unknown; url?: unknown }
       if (typeof id !== 'number' || !Number.isInteger(id) || id <= 0) return null
       if (!isScreen(screen) || typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//')) return null
+      if (name !== 'career' && !careerEnabled && isCareerPath(pathOf(url))) return null
       entries.push({ id, screen, url })
       // A model restored after a reload keeps its ids: new entries must not reuse them.
       if (id > lastId) lastId = id
     }
     if (entries[0].screen !== TAB_ROOT[name].screen) return null
-    clean[name] = entries
+    clean[name] = name === 'career' && !careerEnabled ? entries.slice(0, 1) : entries
   }
+  clean.career ??= [newEntry(TAB_ROOT.career.screen, TAB_ROOT.career.url)]
   return { tab: tab as AppTab, stacks: clean }
 }
 

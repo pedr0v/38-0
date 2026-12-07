@@ -9,7 +9,8 @@ import { advanceCareerMatchday, isCareerTransferWindowOpen, isEmergencyFreeAgent
 import { applyCareerMatchPrep, initialCareerTactics, tacticalCohesionDelta, updateCareerTactics } from '../src/career/tactics'
 import { applyCareerTraining, MAX_TRAINING_WEEKS_PER_SEASON, runCareerTrainingWeek } from '../src/career/training'
 import { clearCareerDraft, deleteCareer, isCareerState, loadCareer, loadCareerDraft, saveCareer, saveCareerDraft } from '../src/career/persistence'
-import { loadCareerSeason, saveGame } from '../src/persistence'
+import { saveGame } from '../src/persistence'
+import { loadCareerSeason } from '../src/career/persistence'
 import {
   CAREER_REGIONS,
   careerCalendar,

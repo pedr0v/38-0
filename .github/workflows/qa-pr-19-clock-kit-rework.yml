@@ -1,0 +1,220 @@
+name: Verify the PR 19 clock and kit rework
+
+on:
+  push:
+    branches: [agentes/dev-38nil/qa/pr-19-clock-kit-rework]
+    paths:
+      - .github/workflows/qa-pr-19-clock-kit-rework.yml
+      - scripts/qa-222/pr-19-clock-kit-rework.patch
+      - scripts/qa-222/verify-pr-19-rework-web.patch
+
+permissions: {}
+
+env:
+  SOURCE: 905b804edb6c6d7775abdf7ad40f81db4dcbc02f
+  KITS_PATCH_SHA256: bad1d55393d0e0a1413571365ce91d2b9e2ed53a78b4ab5493722bddfe4ff4d6
+  WEB_PATCH_SHA256: 985bd414ad06d137197fceec2065e7da2a9f8b505c3ad9ecddb53ac476288c6e
+  TRUSTED_LOCK: 0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+  ORIGINAL: b49b5b94a60202c1f4ee9c1d8813827fe809c386
+  QA_CONTROL: ae492cefacab422f120c6d314ba25285c9fddaf1
+  SOURCE_REPO: https://github.com/pedr0v/38-0.git
+  RAW_REPO: https://raw.githubusercontent.com/pedr0v/38-0
+  IMAGE: mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9
+  GIT_CONFIG_NOSYSTEM: '1'
+  GIT_CONFIG_GLOBAL: /dev/null
+  GIT_NO_REPLACE_OBJECTS: '1'
+  GIT_TERMINAL_PROMPT: '0'
+
+jobs:
+  check:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Run the checks in an offline container
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          kits_patch="${work:-$RUNNER_TEMP}/pr-19-clock-kit-rework.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/pr-19-clock-kit-rework.patch" -o "$kits_patch"
+          printf '%s  %s\n' "$KITS_PATCH_SHA256" "$kits_patch" | sha256sum --strict -c -
+          git init --bare --template= -q "$work/repo"
+          git -C "$work/repo" fetch -q --depth=1 --no-tags --no-recurse-submodules "$SOURCE_REPO" \
+            "$SOURCE:refs/heads/source" "$TRUSTED_LOCK:refs/heads/trusted"
+          test "$(git -C "$work/repo" rev-parse refs/heads/source)" = "$SOURCE"
+          git -C "$work/repo" ls-tree -r "$SOURCE" | awk '$1 == "120000" || $1 == "160000" { invalid=1 } END { exit invalid }'
+          for file in package.json package-lock.json deno.lock; do
+            test "$(git -C "$work/repo" rev-parse "$SOURCE:$file")" = "$(git -C "$work/repo" rev-parse "$TRUSTED_LOCK:$file")"
+          done
+          mkdir -p "$work/app/source" "$work/deps"
+          git -C "$work/repo" archive "$SOURCE" | tar -xf - -C "$work/app/source"
+          (cd "$work/app/source" && git apply --check "$kits_patch" && git apply "$kits_patch")
+          # The CI routing tests inspect the tracked paths of the app tree.
+          test ! -e "$work/app/source/.git"
+          git init -q --template= "$work/app/source"
+          GIT_INDEX_FILE="$work/app/source/.git/index" git -C "$work/repo" read-tree "$SOURCE"
+          git -C "$work/repo" ls-tree -r --name-only -z "$SOURCE" > "$work/source-paths"
+          git -C "$work/app/source" ls-files -z > "$work/index-paths"
+          cmp "$work/source-paths" "$work/index-paths"
+          cp "$work/app/source/"{package.json,package-lock.json} "$work/deps/"
+          cp -L "$(command -v node)" "$work/deps/qa-node"
+          cat > "$work/deps/Dockerfile" <<DOCKER
+          FROM $IMAGE
+          COPY qa-node /usr/local/bin/node
+          WORKDIR /app
+          COPY package*.json ./
+          RUN npm ci --ignore-scripts --no-audit --no-fund
+          DOCKER
+          docker build -q -t qa-222-kits-deps "$work/deps"
+          cat > "$work/app/Dockerfile" <<'DOCKER'
+          FROM qa-222-kits-deps
+          RUN groupadd --gid 10001 qa && \
+              useradd --uid 10001 --gid 10001 --home-dir /tmp --shell /bin/bash --no-create-home --no-log-init qa
+          COPY --chown=10001:10001 source/ /app/
+          RUN chown 10001:10001 /app /app/node_modules
+          DOCKER
+          docker build -q --network none --pull=false -t qa-222-kits-candidate "$work/app"
+          result=0
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user 10001:10001 --pids-limit 512 --entrypoint /usr/bin/env qa-222-kits-candidate \
+            -i HOME=/tmp PATH=/usr/local/bin:/usr/bin:/bin VITEST_MAX_WORKERS=2 bash -euc '
+            node -e "const assert = require(\"node:assert/strict\"); const os = require(\"node:os\"); assert.deepEqual(Object.keys(os.networkInterfaces()), [\"lo\"]); const { uid, gid } = os.userInfo(); assert.deepEqual([uid, gid], [10001, 10001])"
+            ./node_modules/.bin/vitest run tests/manager-match-pitch.test.tsx tests/match-3d-kits.test.ts tests/match3d-{season,lifecycle}.test.tsx
+            npm run lint
+            mkdir -p dist
+            printf "<!doctype html><title>ci</title>\n" > dist/index.html
+            ./node_modules/.bin/cap sync android
+            rm -rf dist
+            test -f android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml
+            npm run check
+          ' > "$work/check.log" 2>&1 || result=$?
+          # Treat captured process output as text, including workflow commands.
+          marker=$(cat /proc/sys/kernel/random/uuid)
+          printf '::stop-commands::%s\n' "$marker"
+          cat "$work/check.log"
+          printf '\n::%s::\n' "$marker"
+          exit "$result"
+
+  web:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        surface: [desktop, iphone-web]
+    steps:
+      - name: Retest desktop Chromium and mobile WebKit offline
+        shell: bash
+        env:
+          QA_SURFACE: ${{ matrix.surface }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          export QA_222_KITS_PATCH="$work/pr-19-clock-kit-rework.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/pr-19-clock-kit-rework.patch" -o "$QA_222_KITS_PATCH"
+          printf '%s  %s\n' "$KITS_PATCH_SHA256" "$QA_222_KITS_PATCH" | sha256sum --strict -c -
+          qa=scripts/qa-career-integration
+          mkdir -p "$qa"
+          for file in run.sh capture.mjs fixture.json; do
+            curl -fsS --retry 2 "$RAW_REPO/$QA_CONTROL/$qa/$file" -o "$qa/$file"
+          done
+          web_patch="$work/verify-pr-19-rework-web.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/verify-pr-19-rework-web.patch" -o "$web_patch"
+          printf '%s  %s\n' "$WEB_PATCH_SHA256" "$web_patch" | sha256sum --strict -c -
+          printf '%s  %s\n' 729a128c5e02d1e34cfeefd78310d6028d1ca21da375c8370a7e780839f9f7d9 "$qa/fixture.json" | sha256sum --strict -c -
+          git apply --check "$web_patch"
+          git apply "$web_patch"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path("scripts/qa-career-integration/run.sh")
+          contents = path.read_text()
+          anchor = 'git -C "$work/source" archive "$source_sha" | tar -xf - -C "$work/app/source"'
+          original = "source_sha=b420d81b7a191d613b68a209ff9d697750f51c06"
+          assert contents.count(original) == 1
+          contents = contents.replace(original, "source_sha=" + os.environ["SOURCE"])
+          patches = '(cd "$work/app/source" && git apply "$QA_222_KITS_PATCH")'
+          assert contents.count(anchor) == 1
+          path.write_text(contents.replace(anchor, anchor + "\n" + patches))
+          PY
+          result=0
+          bash "$qa/run.sh" > "$work/web.log" 2>&1 || result=$?
+          # The harness can print browser errors and recorder output.
+          marker=$(cat /proc/sys/kernel/random/uuid)
+          printf '::stop-commands::%s\n' "$marker"
+          cat "$work/web.log"
+          printf '\n::%s::\n' "$marker"
+          evidence="$RUNNER_TEMP/qa-career-evidence"
+          mkdir -p "$evidence"
+          jq -n --arg patch "$KITS_PATCH_SHA256" --arg base "$SOURCE" --arg control "$QA_CONTROL" \
+            '{base:$base,patchSha256:$patch,browserHarness:$control}' > "$evidence/patch-under-test.json"
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qa-222-kits-${{ matrix.surface }}
+          path: ${{ runner.temp }}/qa-career-evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+  handoff:
+    needs: [check, web]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Export a verified child of the integrated base
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          kits_patch="${work:-$RUNNER_TEMP}/pr-19-clock-kit-rework.patch"
+          curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/scripts/qa-222/pr-19-clock-kit-rework.patch" -o "$kits_patch"
+          printf '%s  %s\n' "$KITS_PATCH_SHA256" "$kits_patch" | sha256sum --strict -c -
+          out="$RUNNER_TEMP/qa-222-kits-handoff"
+          mkdir -p "$out"
+          git init --bare --template= -q "$RUNNER_TEMP/candidate.git"
+          cd "$RUNNER_TEMP/candidate.git"
+          git fetch -q --no-tags --no-recurse-submodules "$SOURCE_REPO" "$SOURCE:refs/heads/source"
+          git merge-base --is-ancestor "$ORIGINAL" "$SOURCE"
+          git merge-base --is-ancestor "$TRUSTED_LOCK" "$SOURCE"
+          git read-tree "$SOURCE"
+          git apply --cached --check "$kits_patch"
+          git apply --cached "$kits_patch"
+          git diff --cached --check "$SOURCE"
+          expected=$(printf '%s\n' src/components/MatchPitch3D.tsx src/match3d/kits.ts src/screens/Season.tsx tests/match3d-lifecycle.test.tsx tests/match3d-season.test.tsx)
+          test "$(git diff --cached --name-only "$SOURCE")" = "$expected"
+          for lock in package-lock.json deno.lock; do
+            test "$(git rev-parse "$TRUSTED_LOCK:$lock")" = "$(git rev-parse ":$lock")"
+          done
+          tree=$(git write-tree)
+          target=$(GIT_AUTHOR_NAME=pedr0v GIT_AUTHOR_EMAIL=34296734+pedr0v@users.noreply.github.com \
+            GIT_COMMITTER_NAME=pedr0v GIT_COMMITTER_EMAIL=34296734+pedr0v@users.noreply.github.com \
+            git commit-tree "$tree" -p "$SOURCE" -m 'Render match kits and synchronize added-time clocks')
+          printf '%s\n' "$target" > "$out/target"
+          test "$(git show -s --format=%P "$target")" = "$SOURCE"
+          git merge-base --is-ancestor "$ORIGINAL" "$target"
+          git update-ref refs/heads/qa-222-kits-candidate "$target"
+          git bundle create "$out/verified-kits.bundle" refs/heads/qa-222-kits-candidate "^$SOURCE"
+          digest=$(sha256sum "$out/verified-kits.bundle" | cut -d ' ' -f 1)
+          jq -n --arg source "$SOURCE" --arg target "$target" --arg tree "$tree" --arg original "$ORIGINAL" \
+            --arg patch "$KITS_PATCH_SHA256" --arg base "$TRUSTED_LOCK" --arg bundle "$digest" --arg run "$GITHUB_RUN_ID" \
+            '{base:$base,source:$source,target:$target,tree:$tree,original:$original,patchSha256:$patch,bundleSha256:$bundle,verifiedRun:$run}' \
+            > "$out/manifest.json"
+          cat "$out/manifest.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-kits-handoff
+          path: ${{ runner.temp }}/qa-222-kits-handoff/
+          if-no-files-found: error
+          retention-days: 7

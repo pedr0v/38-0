@@ -84,7 +84,11 @@ docker create --name "$recorder" "${limits[@]}" --network "container:$app" --shm
   PLAYWRIGHT_BROWSERS_PATH=/ms-playwright QA_SURFACE="$QA_SURFACE" node capture.mjs >/dev/null
 record_status=0
 docker start -a "$recorder" > "$work/capture.log" 2>&1 || record_status=$?
-for file in results.json manager-solo.json manager-solo-restored.webm menu-carreira.png hub-carreira.png carreira-desligada.png clube-retomado.png bonequinhos-campo.png intervalo.png placar-final.png fallback-radio.png; do
+for file in results.json manager-solo.json manager-solo-restored.webm menu-carreira.png hub-carreira.png carreira-desligada.png clube-retomado.png carreira-draft.png carreira-partida-3d.png bonequinhos-campo.png intervalo.png placar-final.png fallback-radio.png; do
+  docker cp "$recorder:/output/$file" "$evidence/$file" 2>/dev/null || true
+done
+for scenario in create-and-resume career-draft-and-match manager-seed-21 manager-radio-fallback career-disabled; do
+  file="failure-$scenario.png"
   docker cp "$recorder:/output/$file" "$evidence/$file" 2>/dev/null || true
 done
 if [[ -f "$evidence/results.json" ]]; then

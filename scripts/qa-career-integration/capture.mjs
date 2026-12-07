@@ -90,8 +90,7 @@ async function noOverflow(page) {
 }
 
 for (const [language, label] of Object.entries(localeLabels)) {
-  for (const width of (mobile ? [360, 390] : [768, 1440])) {
-    if (!mobile && width === 768) continue
+  for (const width of (mobile ? [360, 390] : [1440])) {
     await scenario(`menu-${language}-${width}`, { language, width }, async page => {
       await page.goto(origin + '/', { waitUntil: 'domcontentloaded' })
       const nav = page.locator(navSelector)
@@ -153,6 +152,40 @@ await scenario('create-and-resume', {}, async page => {
   await club.waitFor()
   await screenshot(page, 'clube-retomado')
   return { club: await club.textContent(), widths: await noOverflow(page) }
+})
+
+await scenario('career-draft-and-match', {}, async page => {
+  await page.goto(origin + '/carreira', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel('Manager name').fill('QA Manager')
+  await page.getByLabel('Club name').fill('QA Fixture FC')
+  await page.getByRole('button', { name: /Sign contract & create club/ }).click()
+  await page.getByRole('button', { name: /Draft Squad/ }).click()
+  await pathIs(page, '/carreira/jogo')
+  for (let pick = 1; pick <= 22; pick += 1) {
+    const heading = page.getByRole('heading', { name: `Pick ${pick} of 22`, exact: true })
+    await heading.waitFor()
+    if (pick === 2) {
+      await screenshot(page, 'carreira-draft')
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      const resume = page.getByRole('button', { name: /Continue Squad Draft/ })
+      await Promise.race([heading.waitFor(), resume.waitFor()])
+      if (await resume.isVisible()) await resume.click()
+      await heading.waitFor()
+      await pathIs(page, '/carreira/jogo')
+    }
+    await page.getByRole('button', { name: /Draft to squad/ }).first().click()
+  }
+  await page.getByRole('button', { name: /Enter Locker Room & Start Season/ }).click()
+  await pathIs(page, '/carreira/jogo')
+  await page.getByRole('button', { name: /^Play round 1/i }).click()
+  const pitch = page.locator(field).first()
+  await pitch.waitFor({ timeout: 30000 })
+  await pitch.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(1600)
+  await screenshot(page, 'carreira-partida-3d')
+  const campaignUntouched = await page.evaluate(() => localStorage.getItem('38-0:save') === null)
+  assert.ok(campaignUntouched, 'Career play wrote a regular campaign save')
+  return { picks: 22, campaignUntouched, widths: await noOverflow(page) }
 })
 
 async function manager(page, requests, options) {

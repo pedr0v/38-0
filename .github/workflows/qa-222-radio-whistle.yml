@@ -54,6 +54,13 @@ jobs:
           mkdir -p "$work/app/source" "$work/deps"
           git -C "$work/repo" archive "$SOURCE" | tar -xf - -C "$work/app/source"
           (cd "$work/app/source" && git apply --check "$patch" && git apply "$patch")
+          # The CI routing tests inspect the tracked paths of the app tree.
+          test ! -e "$work/app/source/.git"
+          git init -q --template= "$work/app/source"
+          GIT_INDEX_FILE="$work/app/source/.git/index" git -C "$work/repo" read-tree "$SOURCE"
+          git -C "$work/repo" ls-tree -r --name-only -z "$SOURCE" > "$work/source-paths"
+          git -C "$work/app/source" ls-files -z > "$work/index-paths"
+          cmp "$work/source-paths" "$work/index-paths"
           cp "$work/app/source/"{package.json,package-lock.json} "$work/deps/"
           cp -L "$(command -v node)" "$work/deps/qa-node"
           cat > "$work/deps/Dockerfile" <<DOCKER

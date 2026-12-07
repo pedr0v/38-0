@@ -192,6 +192,8 @@ html.app-shell {
   view-transition-name: app-shell-tabbar;
 }
 
+html.app-shell .app-tabbar.has-career-tab { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
 .app-tab {
   appearance: none;
   display: flex;
@@ -237,6 +239,13 @@ html.app-shell {
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  html.app-shell .app-tabbar.has-career-tab .app-tab-label {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
 }
 
 /* ───────────── the page under the shell ───────────── */

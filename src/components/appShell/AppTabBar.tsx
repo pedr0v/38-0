@@ -1,25 +1,26 @@
 import { appTabLabel } from '../../appShell'
 import { haptic } from '../../haptics'
 import { fmtNum, L } from '../../i18n'
-import { APP_TABS, type AppTab } from '../../shellEvents'
+import { appTabs, type AppTab } from '../../shellEvents'
 import { AppTabIcon } from './AppNavIcon'
 import './AppShell.css'
 
 export interface AppTabBarProps {
   tab: AppTab
+  careerEnabled?: boolean
   onSelect: (tab: AppTab) => void
   /** What waits for the player in a tab (friend requests, unread messages). */
   badges?: Partial<Record<AppTab, number>>
 }
 
 /**
- * The tab bar of the app shell: Jogar, Multi, Passaporte, Perfil. A tap on the tab on view goes
+ * The tab bar of the app shell: Jogar, Carreira (when enabled), Multi, Passaporte, Perfil. A tap on the tab on view goes
  * back to its first screen, and from there to the top of the page (the caller decides).
  */
-export function AppTabBar({ tab, onSelect, badges = {} }: AppTabBarProps) {
+export function AppTabBar({ tab, careerEnabled = false, onSelect, badges = {} }: AppTabBarProps) {
   return (
-    <nav className="app-tabbar" aria-label={L('Navegação principal', 'Main navigation', 'Navegación principal')}>
-      {APP_TABS.map((id) => {
+    <nav className={`app-tabbar${careerEnabled ? ' has-career-tab' : ''}`} aria-label={L('Navegação principal', 'Main navigation', 'Navegación principal')}>
+      {appTabs(careerEnabled).map((id) => {
         const label = appTabLabel(id)
         const badge = badges[id] ?? 0
         const selected = id === tab

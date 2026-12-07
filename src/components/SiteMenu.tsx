@@ -22,10 +22,11 @@ export interface SiteMenuActions {
   friends: () => void
   notifications?: () => void
   /** Present only while the Squad Bank is launched. */
+  career?: () => void
   squadBank?: () => void
 }
 
-export type SiteMenuItemId = 'home' | 'daily' | 'multiplayer' | 'solo' | 'ranking' | 'trophies' | 'friends' | 'squads' | 'notifications'
+export type SiteMenuItemId = 'home' | 'daily' | 'career' | 'multiplayer' | 'solo' | 'ranking' | 'trophies' | 'friends' | 'squads' | 'notifications'
 
 export interface SiteMenuProps {
   open: boolean
@@ -97,6 +98,7 @@ function SiteMenuSheet({
     ...(actions.notifications ? [{ id: 'notifications' as const, label: L('Notificações', 'Notifications', 'Notificaciones'), badge: notificationsUnread, action: actions.notifications }] : []),
     { id: 'home', label: L('Início', 'Home', 'Inicio'), action: actions.home },
     { id: 'daily', label: L('Desafio do Dia', 'Daily Challenge', 'Desafío del Día'), sub: dailyLine, action: actions.daily },
+    ...(actions.career ? [{ id: 'career' as const, label: L('Carreira', 'Career', 'Carrera'), action: actions.career }] : []),
     { id: 'multiplayer', label: L('Multiplayer', 'Multiplayer', 'Multijugador'), action: actions.multiplayer },
     {
       id: 'solo',

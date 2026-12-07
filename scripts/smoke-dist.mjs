@@ -17,6 +17,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { extname, join, resolve, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 
+import { verifyCareerDist } from './career-dist.mjs'
 import { runBrowserSmoke } from './smoke-dist-browser.mjs'
 import { formatCounts, formatFinding } from './smoke-dist-network.mjs'
 
@@ -200,7 +201,10 @@ async function smoke() {
   const expectedHtml = await expectedReleaseHtml()
   const expectedBackend = await builtBackendUrl()
   const headers = externalUrl ? null : await configuredHeaders()
-  if (!externalUrl) await checkSitemapPages()
+  if (!externalUrl) {
+    verifyCareerDist(root)
+    await checkSitemapPages()
+  }
   const server = externalUrl ? null : await serveDist(headers)
   const address = server?.address()
   const appPort = typeof address === 'object' && address ? address.port : 0

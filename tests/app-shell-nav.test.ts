@@ -1,4 +1,4 @@
-// The navigation model of the app shell (src/appShellNav.ts): four tabs, one stack per tab.
+// The navigation model of the app shell (src/appShellNav.ts): one stack per tab.
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { Screen } from '../src/App'
 import {
@@ -21,7 +21,7 @@ import {
 } from '../src/appShellNav'
 
 const SCREENS: Screen[] = [
-  'home', 'draft', 'season', 'trophies', 'challenge', 'benefits', 'admin', 'multiplayer', 'playerProfile', 'ranking',
+  'home', 'draft', 'season', 'careerHub', 'trophies', 'challenge', 'benefits', 'admin', 'multiplayer', 'playerProfile', 'ranking',
   'medals', 'friends', 'profile', 'squadBank', 'leagues', 'league', 'subscription', 'passport', 'careerStats', 'dailyArchive', 'dailyRematch',
 ]
 const isScreen = (value: unknown): value is Screen => SCREENS.includes(value as Screen)
@@ -33,6 +33,8 @@ describe('where a screen lands when its URL opens the app', () => {
   // The table of the rework plan: the tab of each route, and the first screen under it.
   it.each([
     ['home', '/', 'play', ['home']],
+    ['careerHub', '/carreira', 'career', ['careerHub']],
+    ['draft', '/carreira/jogo', 'career', ['careerHub', 'draft']],
     ['draft', '/play', 'play', ['home', 'draft']],
     ['season', '/play', 'play', ['home', 'season']],
     ['challenge', '/challenge', 'play', ['home', 'challenge']],
@@ -59,11 +61,11 @@ describe('where a screen lands when its URL opens the app', () => {
     expect(nav.tab).toBe(tab)
     expect(screens(nav)).toEqual(stack)
     expect(shellTop(nav).url).toBe(url)
-    expect(shellOwnerTab(screen)).toBe(tab)
+    expect(shellOwnerTab(screen, url)).toBe(tab)
   })
 
   it('knows every screen of the app', () => {
-    for (const screen of SCREENS) expect(['play', 'multi', 'passport', 'profile']).toContain(shellOwnerTab(screen))
+    for (const screen of SCREENS) expect(['play', 'career', 'multi', 'passport', 'profile']).toContain(shellOwnerTab(screen))
   })
 
   it('takes a room for the first screen of Multi, and a player page for a screen above the profile hub', () => {
@@ -205,6 +207,24 @@ describe('the model a history entry carries', () => {
     const used = new Set(Object.values(restored.stacks).flat().map((entry) => entry.id))
     const next = shellOpen(restored, 'trophies', '/trophies').nav
     expect(used.has(shellTop(next).id)).toBe(false)
+  })
+
+  it('restores a pre-Career model with a fresh Career root and fresh id', () => {
+    const nav = shellColdNav('multiplayer', '/multi')
+    const state = JSON.parse(JSON.stringify(shellHistoryState({}, nav)))
+    delete state.__38zeroShell.stacks.career
+    resetShellNavForTests()
+    const restored = shellNavFromHistoryState(state, isScreen, true)!
+    expect(shellTop(restored)).toEqual(shellTop(nav))
+    expect(shellTop(shellSelectTab(restored, 'career').nav)).toMatchObject({ screen: 'careerHub', url: '/carreira' })
+    const ids = Object.values(restored.stacks).flat().map((entry) => entry.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('does not restore an active Career history entry with the flag off', () => {
+    const state = shellHistoryState({}, shellColdNav('careerHub', '/carreira'))
+    expect(shellNavFromHistoryState(state, isScreen)).toBeNull()
+    expect(shellNavFromHistoryState(state, isScreen, true)?.tab).toBe('career')
   })
 
   it('tells two models apart by their signature', () => {

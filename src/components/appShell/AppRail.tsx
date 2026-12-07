@@ -4,7 +4,7 @@ import { appTabLabel } from '../../appShell'
 import { shellTabRootUrl } from '../../appShellNav'
 import { useAuth } from '../../authContext'
 import { fmtNum, L } from '../../i18n'
-import { APP_TABS, type AppTab } from '../../shellEvents'
+import { appTabs, type AppTab } from '../../shellEvents'
 import { MembershipBadge } from '../MembershipBadge'
 import { AppBellIcon, AppTabIcon } from './AppNavIcon'
 import type { AppHeaderBack } from './AppHeader'
@@ -12,6 +12,7 @@ import './AppShell.css'
 
 export interface AppRailProps {
   tab: AppTab
+  careerEnabled?: boolean
   onSelect: (tab: AppTab) => void
   /** What waits for the player in a tab (friend requests, unread messages). */
   badges?: Partial<Record<AppTab, number>>
@@ -44,7 +45,7 @@ function Badge({ count }: { count: number }) {
  * (`html.app-shell-rail-compact`), it shows the icons with a small label (AppShell.css). It never
  * leaves: on a desktop a way out is expected.
  */
-export function AppRail({ tab, onSelect, badges = {}, onHome, notifications, noticesRef, onAccount, anchorZone = false }: AppRailProps) {
+export function AppRail({ tab, careerEnabled = false, onSelect, badges = {}, onHome, notifications, noticesRef, onAccount, anchorZone = false }: AppRailProps) {
   const auth = useAuth()
   const name = accountName(auth.displayName, auth.email)
   const initial = (name.charAt(0) || '?').toUpperCase()
@@ -76,7 +77,7 @@ export function AppRail({ tab, onSelect, badges = {}, onHome, notifications, not
         <span className="site-logo-0" aria-hidden="true">0</span>
       </a>
       <div className="app-rail-nav">
-        {APP_TABS.map((id) => {
+        {appTabs(careerEnabled).map((id) => {
           const label = appTabLabel(id)
           const badge = badges[id] ?? 0
           return (

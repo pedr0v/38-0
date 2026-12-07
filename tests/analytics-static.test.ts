@@ -221,7 +221,10 @@ describe('static pages PostHog snippet', () => {
     }
     // dist is checked too: scripts/assert-production-env.mjs --dist rejects any phc_ key in dist
     // other than the configured VITE_POSTHOG_KEY (tests/productionEnvPreflight.test.ts).
-    expect(read('package.json')).toMatch(/"build": "[^"]*vite build && node scripts\/static-posthog\.mjs build && node scripts\/assert-production-env\.mjs --dist --allow-unconfigured"/)
+    const { scripts } = JSON.parse(read('package.json'))
+    expect(scripts.build).toBe('node scripts/build-career-dist.mjs')
+    expect(read('scripts/build-career-dist.mjs')).toContain("run('npm', ['run', 'build:graph'], root)")
+    expect(scripts['build:graph']).toMatch(/vite build && node scripts\/static-posthog\.mjs build && node scripts\/assert-production-env\.mjs --dist --allow-unconfigured$/)
   })
 })
 

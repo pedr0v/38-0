@@ -94,7 +94,7 @@ import { SQUAD_COLLECTION } from '../data/poolStats'
 import { soloCompetitions, type SoloCompetition } from '../soloCompetitions'
 import type { WeekendPoolKind } from '../weekendRotation'
 import { freeDraftName } from '../practiceRun'
-import { HomeCareerEntry, HomeJogar } from './HomeJogar'
+import { HomeJogar } from './HomeJogar'
 import type { CareerCompetition, CareerCompetitionResult } from '../career/types'
 import { jogarStreak } from './jogarData'
 import type { DailyRematchRun, DailyReplayKind } from '../dailyReplayRun'
@@ -153,6 +153,7 @@ export type HomeSection = 'daily' | 'solo'
 interface Props {
   onStart: (config: GameConfig) => void
   onContinue: () => void
+  resumeDraft?: Pick<GameConfig, 'league' | 'mode' | 'teamName'> | null
   onTrophies: () => void
   onMultiplayer?: (code?: string) => void // open the lobby; a room code joins that room
   onQuickPlay?: () => void // "Jogar agora": the lobby enters the single queue
@@ -171,7 +172,6 @@ interface Props {
   // whether it started (false: the Daily of today cannot be played now).
   dailyRequest?: number | null
   onDailyRequestHandled?: (started: boolean) => void
-  onCareer?: () => void
 }
 
 type LeaderboardState = {
@@ -491,6 +491,7 @@ const SEASON_DEFAULTS = {
 export function Home({
   onStart,
   onContinue,
+  resumeDraft,
   onTrophies,
   onMultiplayer,
   onQuickPlay,
@@ -505,7 +506,6 @@ export function Home({
   onFocusSectionHandled,
   dailyRequest = null,
   onDailyRequestHandled,
-  onCareer,
 }: Props) {
   const nativeExperience = isNativeExperience()
   // A native bundle without a store sells nothing: the Home makes no member call there (the member
@@ -576,7 +576,10 @@ export function Home({
   const [wcVariant, setWcVariant] = useState<League>(BR2026_READY && initialLeague === 'wc2026' ? 'wc2026' : 'selecoes')
   const [brVariant, setBrVariant] = useState<BrazilEraLeague>(BR2026_READY && initialLeague === 'brasileirao2026' ? 'brasileirao2026' : 'brasileirao')
   const [localProgress, setLocalProgress] = useState(() => ({ records: loadRecords(auth.userId), save: saveSummary(auth.userId) }))
-  const { records, save } = localProgress
+  const { records } = localProgress
+  const save = resumeDraft
+    ? { ...resumeDraft, detail: L('Draft salvo', 'Saved draft', 'Draft guardado') }
+    : localProgress.save
   useEffect(() => {
     const refresh = () => setLocalProgress({ records: loadRecords(auth.userId), save: saveSummary(auth.userId) })
     refresh()
@@ -1609,7 +1612,6 @@ export function Home({
           onCampaignOptions={() => openConfigAt('format', true)}
           onCampaignPreload={preloadSelectedPool}
           onCampaignStart={startCurrentGame}
-          onCareer={onCareer}
           onFreeDraft={() => setFreeDraftOpen(true)}
           edition={shellRail ? (
             <>
@@ -1930,7 +1932,6 @@ export function Home({
                 <span className="h1a-free-draft-desc">{L('monte qualquer time, sem sorteio', 'build any team, no draw', 'arma cualquier equipo, sin sorteo')}</span>
                 <span className="h1a-free-draft-go" aria-hidden="true">→</span>
               </button>
-              {onCareer && <HomeCareerEntry onClick={onCareer} />}
             </section>
 
             {showAds && adPlacements.lead && <HomeAd placement={adPlacements.lead} onRemoveAds={openRemoveAds} />}

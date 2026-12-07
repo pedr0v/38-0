@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { beginCareerSeasonDraft, createCareer, startCareerSeason } from '../src/career/create'
 import { careerGameConfig } from '../src/career/calendar'
 import { startCareerPlayerDraft } from '../src/career/careerDraft'
-import { adoptAnonymousCareer, loadCareer, loadCareerDraft, resumableCareerSeason, saveCareer, saveCareerDraft } from '../src/career/persistence'
-import { clearCareerSeason, clearSave, loadCareerSeason, loadGame, saveGame, type SaveData } from '../src/persistence'
+import { adoptAnonymousCareer, loadCareer, loadCareerDraft, loadCareerSeason, resumableCareerSeason, saveCareer, saveCareerDraft } from '../src/career/persistence'
+import { clearCareerSeason, clearSave, loadGame, saveGame, type SaveData } from '../src/persistence'
 import { buildSeasonFromConfig, buildUserTeam, drawRngForConfig } from '../src/engine/dailyReplay'
 import { xiEntries } from '../src/engine/team'
 import { setActiveStorageUser } from '../src/storageScope'
@@ -44,6 +44,20 @@ describe('independent Career checkpoints', () => {
     expect(loadCareerSeason(null)?.config.teamName).toBe('Career after advancement')
     clearCareerSeason(null)
     expect(loadGame(null)?.config.teamName).toBe('Regular FC')
+  })
+
+  it('validates competition results only in the Career checkpoint reader', () => {
+    const { save } = fixture()
+    saveGame(save, null)
+    const key = '38-0:career-season:v1'
+    const valid = stored.get(key)!
+    stored.set('38-0:save', valid)
+    expect(loadGame(null)).toBeNull()
+    expect(loadCareerSeason(null)?.config).toMatchObject({ careerCompetition: 'league', careerResults: [] })
+
+    const invalid = { ...save, config: { ...save.config, careerCompetition: 'domesticCup' } }
+    stored.set(key, JSON.stringify(invalid))
+    expect(loadCareerSeason(null)).toBeNull()
   })
 
   it('starts a regular campaign without replacing Career progress or allowing a reward replay', () => {

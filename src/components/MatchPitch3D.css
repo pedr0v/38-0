@@ -21,7 +21,7 @@
   border: 1px solid var(--ink);
   border-radius: 4px;
   background: var(--yellow);
-  color: var(--ink);
+  color: #221c13;
   font: 800 0.7rem/1.3 var(--font-mono, monospace);
 }
 
@@ -54,7 +54,7 @@
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--yellow);
-  color: var(--ink);
+  color: #221c13;
   font-weight: 900;
   font-size: 0.82rem;
   white-space: nowrap;
@@ -62,18 +62,18 @@
 }
 
 .match-pitch-3d-card.is-red {
-  background: #ef4444;
+  background: #b91c1c;
   color: #ffffff;
 }
 
 .match-pitch-3d-card.is-offside {
-  background: #0ea5e9;
+  background: #0369a1;
   color: #ffffff;
 }
 
 .match-pitch-3d-card.is-penalty {
   background: #f8fafc;
-  color: var(--ink);
+  color: #0f172a;
 }
 
 .match-pitch-3d-toggle {
@@ -85,13 +85,24 @@
   margin-bottom: 8px;
 }
 
+.match-pitch-viewer .match-pitch-3d-toggle .btn {
+  color: var(--ink);
+  background: var(--paper-card);
+}
+
+.match-pitch-3d-toggle .btn:focus-visible,
+.match-pitch-cam-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .match-pitch-mode-group {
   display: inline-flex;
   gap: 6px;
 }
 
 .match-pitch-3d-badge.is-3d {
-  background: var(--green);
+  background: #14532d;
   color: #ffffff;
 }
 
@@ -162,7 +173,7 @@
   top: 10px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: #ef4444;
+  background: #b91c1c;
   color: #ffffff;
   font: 800 0.7rem/1.2 var(--font-mono, monospace);
   letter-spacing: 0.08em;

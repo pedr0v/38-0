@@ -1,0 +1,85 @@
+name: Verify the 3D incorporation bundle for handoff
+
+on:
+  push:
+    branches: [agentes/dev-38nil/chore/verify-3d-stack-handoff]
+    paths: [.github/workflows/qa-222-verify-3d-stack-handoff.yml]
+
+permissions: {}
+
+concurrency:
+  group: qa-222-verify-3d-stack-handoff
+  cancel-in-progress: false
+
+env:
+  GIT_CONFIG_NOSYSTEM: '1'
+  GIT_CONFIG_GLOBAL: /dev/null
+  GIT_TERMINAL_PROMPT: '0'
+  GIT_NO_REPLACE_OBJECTS: '1'
+  REPOSITORY_URL: https://github.com/pedr0v/38-0.git
+  DESTINATION: refs/heads/agentes/dev-38nil/fix/restore-articulated-match-3d
+  BASE_COMMIT: 0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+  ORIGINAL_COMMIT: b49b5b94a60202c1f4ee9c1d8813827fe809c386
+  MERGE_COMMIT: eb1bd0265d27f58506603cdf3d4fbae3309ca381
+  TARGET_COMMIT: ab7add84c13df921285e41256424ff7eb8d8b85b
+  BUNDLE_REF: refs/heads/qa-222-verified-stack
+  BUNDLE_SHA256: 57cb647f264a8bee8d00356a061b759ba64761fb676aaf97fb492d50d4cd91c4
+
+jobs:
+  prepare:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v' && github.ref == 'refs/heads/agentes/dev-38nil/chore/verify-3d-stack-handoff'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    steps:
+      - name: Retrieve the approved bundle with read access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          gh run download 47728226149 --repo pedr0v/38-0 \
+            --name qa-222-verified-stack-bundle --dir "$RUNNER_TEMP/pinned-bundle"
+      - name: Verify the stack in a bare repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          bundle="$RUNNER_TEMP/pinned-bundle/verified-stack.bundle"
+          printf '%s  %s\n' "$BUNDLE_SHA256" "$bundle" | sha256sum --strict -c -
+          test "$(git bundle list-heads "$bundle")" = "$TARGET_COMMIT $BUNDLE_REF"
+
+          git init --bare --template= --quiet "$RUNNER_TEMP/qa-222.git"
+          cd "$RUNNER_TEMP/qa-222.git"
+          git fetch --quiet --no-tags --no-recurse-submodules \
+            "$REPOSITORY_URL" "$BASE_COMMIT:refs/heads/base"
+          git bundle verify "$bundle"
+          git fetch --quiet --no-tags --no-recurse-submodules \
+            "$bundle" "$BUNDLE_REF:refs/heads/verified"
+          test "$(git rev-parse refs/heads/base)" = "$BASE_COMMIT"
+          test "$(git rev-parse refs/heads/verified)" = "$TARGET_COMMIT"
+          test "$(git rev-parse "$TARGET_COMMIT~3")" = "$MERGE_COMMIT"
+          test "$(git show -s --format=%P "$MERGE_COMMIT")" = "$BASE_COMMIT $ORIGINAL_COMMIT"
+          git merge-base --is-ancestor "$ORIGINAL_COMMIT" "$TARGET_COMMIT"
+          git diff --no-ext-diff --no-textconv --check "$BASE_COMMIT" "$TARGET_COMMIT"
+          git fsck --strict --no-dangling
+          before=$(git ls-remote --exit-code --refs "$REPOSITORY_URL" "$DESTINATION" | cut -f1)
+          test "$before" = "$BASE_COMMIT"
+          git merge-base --is-ancestor "$before" "$TARGET_COMMIT"
+          jq -n --arg run "$GITHUB_RUN_ID" --arg sourceRun 47728226149 \
+            --arg bundleSha256 "$BUNDLE_SHA256" --arg bundleRef "$BUNDLE_REF" \
+            --arg destination "$DESTINATION" --arg before "$before" --arg after "$TARGET_COMMIT" \
+            --arg merge "$MERGE_COMMIT" --arg original "$ORIGINAL_COMMIT" \
+            '{run:$run, sourceRun:$sourceRun, bundleSha256:$bundleSha256, bundleRef:$bundleRef, destination:$destination, expectedHead:$before, target:$after, merge:$merge, mergeParents:[$before,$original]}' \
+            > "$RUNNER_TEMP/pinned-bundle/publication-manifest.json"
+      - name: Export the bundle and verified push manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-verified-publication-handoff
+          path: |
+            ${{ runner.temp }}/pinned-bundle/verified-stack.bundle
+            ${{ runner.temp }}/pinned-bundle/publication-manifest.json
+          if-no-files-found: error
+          retention-days: 7

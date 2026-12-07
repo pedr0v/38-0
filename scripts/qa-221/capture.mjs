@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
+import { publicEvidence, scoreChanges } from './validate-evidence.mjs'
 
 const output = resolve('/output')
 const origin = 'http://127.0.0.1:55421'
 const fixture = await readFile('/capture/fixture.json', 'utf8')
 const save = JSON.parse(fixture)
-const fixtureDigest = createHash('sha256').update(fixture).digest('hex')
+const evidence = publicEvidence(fixture)
 for (let attempt = 0; ; attempt++) {
   const ready = await fetch(origin, { signal: AbortSignal.timeout(1500) }).then(r => r.ok).catch(() => false)
   if (ready) break
@@ -17,7 +17,7 @@ for (let attempt = 0; ; attempt++) {
 }
 let browser
 try {
-  const browserErrors = []
+  let browserErrorCount = 0
   browser = await chromium.launch({
     args: ['--disable-background-networking', '--proxy-server=http://127.0.0.1:9',
       '--enable-webgl', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
@@ -38,8 +38,8 @@ try {
     localStorage.setItem('38-0:save', JSON.stringify(save))
   }, save)
   const page = await context.newPage()
-  page.on('pageerror', error => browserErrors.push(error.message))
-  page.on('console', message => { if (message.type() === 'error') browserErrors.push(message.text()) })
+  page.on('pageerror', () => { browserErrorCount++ })
+  page.on('console', message => { if (message.type() === 'error') browserErrorCount++ })
   const video = page.video()
   try {
     await page.goto(origin + '/play', { waitUntil: 'domcontentloaded' })
@@ -60,37 +60,33 @@ try {
       ? '.match-pitch-3d-canvas canvas' : '.manager-match-pitch canvas').first()
     await pitch.waitFor()
     await pitch.scrollIntoViewIfNeeded()
-    await page.screenshot({ path: resolve(output, 'kickoff.png') })
     const resume = page.getByRole('button', { name: /Play on/i })
     await resume.waitFor({ timeout: 90000 })
     assert.match(await page.locator('body').innerText(), /HALF-TIME/i)
-    await page.screenshot({ path: resolve(output, 'halftime.png') })
     await resume.click()
     await page.locator('.broadcast-pitch:has(.live-dot)').evaluate(element => {
       element.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('38-0:save'))?.season.history.length === 1, null, { timeout: 90000 })
-    const finish = await page.evaluate(() => ({
-      match: JSON.parse(localStorage.getItem('38-0:save')).season.history[0],
-      scoreChanges: window.qaScoreChanges,
-    }))
+    // The app controls its browser state. Compare only the required fields with
+    // the pinned fixture expectations, then write fresh metadata from constants.
+    const finish = await page.evaluate(() => {
+      const match = JSON.parse(localStorage.getItem('38-0:save')).season.history[0]
+      return {
+        score: [match.score.homeGoals, match.score.awayGoals],
+        goals: match.events.map(goal => [goal.team, goal.minute]),
+        changes: window.qaScoreChanges.map(({ score, clock }) => ({ score, clock })),
+      }
+    })
     const scoreOnScreen = (await page.locator('.broadcast-pitch .score, .match-card .score').first().innerText().catch(() => '')).trim()
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-    await page.screenshot({ path: resolve(output, 'fulltime.png') })
     if (video) await new Promise(resolve => setTimeout(resolve, 1600))
-    const evidence = { browser: browser.version(), speed, fixtureDigest, config: save.config,
-      scoreOnScreen, ...finish, browserErrorCount: browserErrors.length }
+    assert.deepEqual(finish.score, evidence.finalScore)
+    assert.deepEqual(finish.goals, evidence.goalMinutes.map(minute => ['opp', minute]))
+    assert.deepEqual(finish.changes, scoreChanges)
+    assert.equal(scoreOnScreen, '0 × 5')
+    assert.equal(browserErrorCount, 0, 'Browser logged errors')
     await writeFile(resolve(output, 'evidence.json'), JSON.stringify(evidence, null, 2) + '\n')
-    const expectedTimeline = finish.match.events.map(({ minute }, index) => {
-      const goals = finish.match.events.slice(0, index + 1)
-      const ours = goals.filter(goal => goal.team === 'user').length
-      const theirs = goals.length - ours
-      return { clock: `${minute}′`, score: `${ours} × ${theirs}` }
-    })
-    assert.deepEqual(finish.scoreChanges.filter(change => change.score !== '0 × 0'), expectedTimeline)
-    const { homeGoals, awayGoals } = finish.match.score
-    assert.equal(scoreOnScreen, `${homeGoals} × ${awayGoals}`)
-    assert.equal(browserErrors.length, 0, 'Browser logged errors')
   } finally {
     await context.close()
     if (video) await video.saveAs(resolve(output, 'manager-solo.webm'))

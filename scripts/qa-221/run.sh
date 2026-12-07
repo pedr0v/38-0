@@ -5,8 +5,8 @@ baseline=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
 reference=b49b5b94a60202c1f4ee9c1d8813827fe809c386
 image=mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9
 case "${1:-}" in
-  qa/validate-3d-capture) source_sha=$baseline; source_repo=pedr0v/38-0; is_reference=0 ;;
-  qa/record-original-3d) source_sha=$reference; source_repo=vitorluizpaz/38-0; is_reference=1 ;;
+  fix/validate-3d-capture-output) source_sha=$baseline; source_repo=pedr0v/38-0; is_reference=0 ;;
+  qa/record-validated-original-3d) source_sha=$reference; source_repo=vitorluizpaz/38-0; is_reference=1 ;;
   *) exit 2 ;;
 esac
 
@@ -15,8 +15,9 @@ evidence="$RUNNER_TEMP/qa-221-evidence"
 app="qa221-app-$GITHUB_RUN_ID"
 recorder="qa221-recorder-$GITHUB_RUN_ID"
 trap 'docker rm -f "$recorder" "$app" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
-mkdir -p "$work"/{deps,app/source,capture} "$evidence"
-cp scripts/qa-221/{capture.mjs,fixture.json} "$work/capture/"
+mkdir -p "$work"/{deps,app/source,capture,staged}
+mkdir "$evidence"
+cp scripts/qa-221/{capture.mjs,fixture.json,validate-evidence.mjs} "$work/capture/"
 
 # Networked staging handles public Git objects as data. It runs no fork scripts.
 git init --quiet "$work/source"
@@ -49,7 +50,7 @@ cat > "$work/capture/Dockerfile" <<DOCKER
 FROM $image
 WORKDIR /capture
 RUN npm install --save-exact --ignore-scripts --no-audit --no-fund playwright@1.60.0
-COPY capture.mjs fixture.json ./
+COPY capture.mjs fixture.json validate-evidence.mjs ./
 RUN mkdir /output && chown 10001:10001 /output
 DOCKER
 docker build -q -t qa221-deps "$work/deps"
@@ -81,7 +82,7 @@ fi
 echo "Isolation verified before Vite: loopback only, clean environment, read-only root and no host binds."
 jq -n --arg source "$source_sha" --arg repo "$source_repo" --arg runner "$RUNNER_ENVIRONMENT" \
   --arg trusted_lock "$baseline" --arg workflow "$GITHUB_SHA" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-  --arg image "$image" '{source:$source, source_repo:$repo, workflow_sha:$workflow, dependency_lock_sha:$trusted_lock, image:$image, runner:$runner, run:$run, app_network:"none", interfaces:["lo"], environment_at_probe:["HOME","PATH"], app_capabilities:"dropped", app_rootfs:"read-only", host_bind_mounts:0}' > "$evidence/isolation.json"
+  --arg image "$image" '{source:$source, source_repo:$repo, workflow_sha:$workflow, dependency_lock_sha:$trusted_lock, image:$image, runner:$runner, run:$run, app_network:"none", interfaces:["lo"], environment_at_probe:["HOME","PATH"], app_capabilities:"dropped", app_rootfs:"read-only", host_bind_mounts:0}' > "$work/staged/isolation.json"
 
 docker create --name "$recorder" "${limits[@]}" --network "container:$app" --shm-size 512m \
   --entrypoint /usr/bin/env qa221-capture -i HOME=/tmp PATH=/usr/bin:/usr/local/bin:/bin \
@@ -92,8 +93,8 @@ if ! docker start -a "$recorder" > "$work/capture.log" 2>&1; then
   exit 1
 fi
 test "$(docker inspect --format '{{.State.ExitCode}}' "$recorder")" = 0
-for file in manager-solo.webm evidence.json kickoff.png halftime.png fulltime.png; do
-  docker cp "$recorder:/output/$file" "$evidence/$file"
-  test -s "$evidence/$file"
+for file in manager-solo.webm evidence.json; do
+  docker cp "$recorder:/output/$file" "$work/staged/$file"
 done
-sha256sum "$work/capture/fixture.json" | awk '{print $1}' > "$evidence/fixture.sha256"
+node scripts/qa-221/validate-evidence.mjs "$work/staged" "$work/capture/fixture.json"
+mv "$work/staged/"{manager-solo.webm,evidence.json,isolation.json} "$evidence/"

@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { CLUB_KIT_PATTERNS } from '../clubKit'
+import type { MatchKit } from '../match3d/kits'
 import type { PlayStyle } from '../engine/sim'
 import { L } from '../i18n'
 import { BALL_RADIUS, FIXED_DT } from '../match3d/physics'
@@ -32,6 +34,7 @@ interface Props {
   halftime?: boolean
   secondHalf?: boolean
   home: boolean
+  kits?: readonly [MatchKit, MatchKit]
   leftName: string
   rightName: string
   leftGoals: number
@@ -245,12 +248,53 @@ function createCrowdTexture(): THREE.CanvasTexture {
   return tex
 }
 
-function buildPlayerRig(kit: KitColors, index: number): PlayerRig {
+function createUniform() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 128
+  canvas.height = 64
+  const ctx = canvas.getContext('2d')
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  const shirt = new THREE.MeshStandardMaterial({ roughness: 0.68 })
+  const sleeves = new THREE.MeshStandardMaterial({ roughness: 0.68 })
+  const shorts = new THREE.MeshStandardMaterial({ roughness: 0.75 })
+  const socks = new THREE.MeshStandardMaterial({ roughness: 0.78 })
+  return {
+    shirt, sleeves, shorts, socks, texture,
+    update(kit: MatchKit) {
+      const pattern = kit.kit !== 'sleeves' && CLUB_KIT_PATTERNS[kit.kit]
+      const map = pattern && ctx ? texture : null
+      if (map && ctx && pattern) {
+        ctx.fillStyle = kit.kitPrimary
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.fillStyle = kit.kitSecondary
+        const panel = new Path2D(pattern)
+        ctx.fill(panel)
+        ctx.save()
+        ctx.translate(64, 0)
+        ctx.fill(panel)
+        ctx.restore()
+        texture.needsUpdate = true
+      }
+      if (shirt.map !== map) {
+        shirt.map = map
+        shirt.needsUpdate = true
+      }
+      shirt.color.set(map ? '#ffffff' : kit.kitPrimary)
+      sleeves.color.set(kit.kit === 'sleeves' ? kit.kitSecondary : kit.kitPrimary)
+      shorts.color.set(kit.shorts)
+      socks.color.set(kit.socks)
+    },
+  }
+}
+
+function buildPlayerRig(kit: KitColors, index: number, uniform?: ReturnType<typeof createUniform>): PlayerRig {
   const root = new THREE.Group()
 
-  const shirtMat = new THREE.MeshStandardMaterial({ color: kit.shirt, roughness: 0.68 })
-  const shortsMat = new THREE.MeshStandardMaterial({ color: kit.shorts, roughness: 0.75 })
-  const socksMat = new THREE.MeshStandardMaterial({ color: kit.socks, roughness: 0.78 })
+  const shirtMat = uniform?.shirt ?? new THREE.MeshStandardMaterial({ color: kit.shirt, roughness: 0.68 })
+  const sleeveMat = uniform?.sleeves ?? shirtMat
+  const shortsMat = uniform?.shorts ?? new THREE.MeshStandardMaterial({ color: kit.shorts, roughness: 0.75 })
+  const socksMat = uniform?.socks ?? new THREE.MeshStandardMaterial({ color: kit.socks, roughness: 0.78 })
   const skinMat = new THREE.MeshStandardMaterial({ color: kit.skin, roughness: 0.62 })
   const hairMat = new THREE.MeshStandardMaterial({ color: kit.hair, roughness: 0.85 })
   const bootMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.45 })
@@ -337,7 +381,7 @@ function buildPlayerRig(kit: KitColors, index: number): PlayerRig {
     const shoulder = new THREE.Group()
     shoulder.position.set(offsetX, 0.58, 0)
 
-    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.14, 4, 8), shirtMat)
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.14, 4, 8), sleeveMat)
     sleeve.position.y = -0.1
     sleeve.castShadow = true
     shoulder.add(sleeve)
@@ -590,7 +634,7 @@ function recordReplayFrame(sim: Sim3DState, time: number) {
 }
 
 export function MatchPitch3D({
-  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, matchEnd, home, leftName, rightName, leftGoals, rightGoals,
+  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
   halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false,
   onReady, onUnavailable, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
 }: Props) {
@@ -615,6 +659,10 @@ export function MatchPitch3D({
   useLayoutEffect(() => {
     liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style }
   }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onSecondHalfKickoff, onPeriodEnd, onGoal, onFoul, onPenalty, formationId, style])
+
+  const kitState = JSON.stringify(kits ?? null)
+  const kitsRef = useRef({ kits, key: kitState })
+  useLayoutEffect(() => { kitsRef.current = { kits, key: kitState } }, [kits, kitState])
 
   const userSide = home ? 'left' : 'right'
   const teamPlayerLabel = (side: 'left' | 'right', slotIndex: number) =>
@@ -724,6 +772,22 @@ export function MatchPitch3D({
     let lastWhistleShown = false
     onReplayAvailable(null)
 
+    const uniforms = [createUniform(), createUniform()]
+    const defaults: [MatchKit, MatchKit] = [
+      { kit: 'plain', kitPrimary: '#facc15', kitSecondary: '#facc15', shorts: '#111827', socks: '#f8fafc' },
+      { kit: 'plain', kitPrimary: '#2563eb', kitSecondary: '#2563eb', shorts: '#f8fafc', socks: '#1d4ed8' },
+    ]
+    let drawnKits: string | null = null
+    function updateUniforms() {
+      const { kits: selected, key } = kitsRef.current
+      if (key === drawnKits) return
+      drawnKits = key
+      const [user, opponent] = selected ?? (home ? defaults : [defaults[1], defaults[0]])
+      uniforms[0].update(home ? user : opponent)
+      uniforms[1].update(home ? opponent : user)
+    }
+    updateUniforms()
+
     // Build 22 articulated players with proper kits & proportions
     const rigs: PlayerRig[] = liveSim.players.map((p, idx) => {
       const isLeft = p.side === 'left'
@@ -734,7 +798,7 @@ export function MatchPitch3D({
         socks: isLeft ? 0xf8fafc : 0x1d4ed8,
         skin: SKIN_TONES[(idx * 3 + (isLeft ? 0 : 1)) % SKIN_TONES.length],
         hair: HAIR_COLORS[(idx * 2 + (isLeft ? 0 : 1)) % HAIR_COLORS.length],
-      }, idx)
+      }, idx, isGk ? undefined : uniforms[isLeft ? 0 : 1])
       rig.root.position.set(p.x, 0, p.z)
       rig.prevX = p.x
       rig.prevZ = p.z
@@ -955,6 +1019,7 @@ export function MatchPitch3D({
     }
 
     const animate = (now: number) => {
+      updateUniforms()
       const rawDt = Math.min(0.1, Math.max(0, (now - lastNow) / 1000))
       lastNow = now
 
@@ -1244,13 +1309,16 @@ export function MatchPitch3D({
       crowdTex.dispose()
       trailGeo.dispose()
       trailMat.dispose()
+      uniforms.forEach(({ texture }) => texture.dispose())
+      const materials = new Set<THREE.Material>()
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {
           obj.geometry.dispose()
-          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose())
-          else obj.material.dispose()
+          if (Array.isArray(obj.material)) obj.material.forEach(material => materials.add(material))
+          else materials.add(obj.material)
         }
       })
+      materials.forEach(material => material.dispose())
       renderer.dispose()
       renderer.forceContextLoss()
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement)

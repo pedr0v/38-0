@@ -13,6 +13,8 @@ import type { MatchPitchStatus } from '../components/MatchPitchViewer'
 import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
 import type { PeriodEndRequest } from '../match3d/period'
 import { MATCH_3D_ENABLED } from '../match3d/flag'
+import { soloMatchKits } from '../match3d/kits'
+import type { ClubIdentity } from '../clubIdentity'
 import { PitchMap, type PitchMapSlot } from '../components/PitchMap'
 import { AppBottomBar } from '../components/appShell/AppBottomBar'
 import { AppSection } from '../components/appShell/AppKit'
@@ -525,6 +527,17 @@ export function Season({
   }, [shell, broadcastActive])
   // The segment on view in the app shell, kept per match: every match opens on Lances.
   const matchKey = live ? `fan:${season.id}:${season.history.length}` : liveMatch ? `manager:${season.id}:${season.history.length}` : null
+  const kitAccount = MATCH_3D_ENABLED && manager && !config.daily && !config.practice &&
+    matchKey && auth.isRegistered && auth.patron ? auth.userId : null
+  const [clubKitProfile, setClubKitProfile] = useState<{ account: string; matchKey: string; identity: ClubIdentity } | null>(null)
+  useEffect(() => {
+    if (!kitAccount || !matchKey) return
+    let active = true
+    void import('../clubProfile').then(({ fetchClubProfile }) => fetchClubProfile(null)).then((profile) => {
+      if (active && profile?.isOwner) setClubKitProfile({ account: kitAccount, matchKey, identity: profile.identity })
+    }).catch(() => {})
+    return () => { active = false }
+  }, [kitAccount, matchKey])
   const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
   const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
@@ -2577,6 +2590,8 @@ export function Season({
         )
       : null
     const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
+    const userKitTeam = (seasonWorldCupMatch ? season.worldCupTeam : null) ?? season.teams[season.userIndex]
+    const opponentKitTeam = season.teams[opponent]
     const pitchViewer = MATCH_3D_ENABLED && MatchPitchViewer && manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey ? (
       <Suspense fallback={null}><MatchPitchViewer
         key={matchKey}
@@ -2599,6 +2614,13 @@ export function Season({
           ? { ...match, secondHalfKickoffPending: false }
           : match)}
         home={home || neutralVenue}
+        kits={soloMatchKits(
+          userKitTeam.colors,
+          opponentKitTeam.colors,
+          home || neutralVenue,
+          kitAccount && clubKitProfile?.account === kitAccount && clubKitProfile.matchKey === matchKey ? { patron: true, identity: clubKitProfile.identity } : null,
+          { user: userKitTeam.id, opponent: opponentKitTeam.id },
+        )}
         leftName={leftSide.name}
         rightName={rightSide.name}
         leftGoals={leftSide.goals}

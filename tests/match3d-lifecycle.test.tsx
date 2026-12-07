@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { cleanup, render } from '@testing-library/react'
+import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { Mesh, MeshStandardMaterial, type Scene } from 'three'
+import type { MatchKit } from '../src/match3d/kits'
 
-const renderers = vi.hoisted(() => [] as { dispose: ReturnType<typeof vi.fn>; forceContextLoss: ReturnType<typeof vi.fn> }[])
+const renderers = vi.hoisted(() => [] as { dispose: ReturnType<typeof vi.fn>; forceContextLoss: ReturnType<typeof vi.fn>; render: ReturnType<typeof vi.fn<(scene: Scene) => void>> }[])
 vi.mock('three', async (original) => {
   const three = await original<typeof import('three')>()
   return { ...three, WebGLRenderer: class {
@@ -14,7 +16,7 @@ vi.mock('three', async (original) => {
     setPixelRatio() {}
     setSize() {}
     setClearColor() {}
-    render() {}
+    render = vi.fn<(scene: Scene) => void>()
     constructor() { renderers.push(this) }
   } }
 })
@@ -22,20 +24,43 @@ import { MatchPitch3D } from '../src/components/MatchPitch3D'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); renderers.length = 0 })
 
-it('keeps one renderer through tactical changes and releases its context on unmount', () => {
+it('updates the articulated kits and tactics on one renderer and releases its context on unmount', () => {
   const noop = () => {}
   const gradient = { addColorStop: noop }
   const context = new Proxy({}, { get: (_target, key) => key === 'measureText' ? () => ({ width: 100 }) : String(key).includes('Gradient') ? () => gradient : noop })
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((() => context) as never)
-  vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
+  let nextFrame: FrameRequestCallback = noop
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => { nextFrame = callback; return 1 })
   vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(noop)
   const props = {
-    nextGoal: null, clock: 0, matchEnd: 90, home: true,
+    nextGoal: null, clock: 0, matchEnd: 90, home: false, paused: true,
     leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
     onReady: noop, onUnavailable: noop, onGoal: noop, onReplayAvailable: noop, onReplayEnd: noop,
   }
-  const view = render(<MatchPitch3D {...props} formationId="4-3-3" style="balanced" />)
-  view.rerender(<MatchPitch3D {...props} formationId="4-4-2" style="offensive" />)
+  const visitor: MatchKit = { kit: 'sleeves', kitPrimary: '#a82d19', kitSecondary: '#bdaf6a', shorts: '#20b59a', socks: '#42816b' }
+  const host: MatchKit = { kit: 'plain', kitPrimary: '#4085c0', kitSecondary: '#4085c0', shorts: '#111111', socks: '#321a4f' }
+  const view = render(<MatchPitch3D {...props} kits={[visitor, host]} formationId="4-3-3" style="balanced" />)
+  act(() => nextFrame(100))
+  const scene = renderers[0].render.mock.calls.at(-1)![0]
+  const players = scene.children.filter(object => object.type === 'Group' && object.children.length === 4)
+  const paints = (playerIndex: number) => {
+    const colors = new Set<string>()
+    players[playerIndex].traverse(object => {
+      if (object instanceof Mesh && object.material instanceof MeshStandardMaterial) {
+        colors.add(`#${object.material.color.getHexString()}`)
+      }
+    })
+    return colors
+  }
+  for (const color of [host.kitPrimary, host.shorts, host.socks]) expect(paints(1).has(color)).toBe(true)
+  for (const color of [visitor.kitPrimary, visitor.kitSecondary, visitor.shorts, visitor.socks]) {
+    expect(paints(12).has(color)).toBe(true)
+  }
+  const changedVisitor = { ...visitor, kitPrimary: '#ff8ac2' }
+  view.rerender(<MatchPitch3D {...props} kits={[changedVisitor, host]} formationId="4-4-2" style="offensive" />)
+  act(() => nextFrame(116))
+  expect(paints(12).has(changedVisitor.kitPrimary)).toBe(true)
+  expect(paints(12).has(visitor.kitPrimary)).toBe(false)
   expect(renderers).toHaveLength(1)
   expect(renderers[0].dispose).not.toHaveBeenCalled()
   const renderer = renderers[0]

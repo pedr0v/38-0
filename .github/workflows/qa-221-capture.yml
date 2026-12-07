@@ -1,7 +1,7 @@
-name: QA 221 3D capture
+name: QA 221 3D capture control
 on:
   push:
-    branches: [fix/validate-3d-capture-output, qa/record-validated-original-3d]
+    branches: [agentes/dev-38nil/fix/validate-3d-capture-output]
     paths:
       - .github/workflows/qa-221-capture.yml
       - scripts/qa-221/**
@@ -31,11 +31,11 @@ jobs:
             echo "$bin" >> "$GITHUB_PATH"
           fi
       - name: Verify isolation and capture the pinned match
-        run: bash scripts/qa-221/run.sh "$GITHUB_REF_NAME"
+        run: bash scripts/qa-221/run.sh fix/validate-3d-capture-output
       - name: Upload captured evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qa-221-${{ github.ref_name == 'qa/record-validated-original-3d' && 'original' || 'control' }}
+          name: qa-221-control
           path: |
             ${{ runner.temp }}/qa-221-evidence/manager-solo.webm
             ${{ runner.temp }}/qa-221-evidence/evidence.json

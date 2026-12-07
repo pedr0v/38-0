@@ -8,6 +8,16 @@ import { L } from './i18n'
 export type ClubKitPattern = ClubIdentity['kit']
 export interface ClubKitLook { kit: ClubKitPattern; kitPrimary: string; kitSecondary: string }
 
+const SLEEVES = 'M12 8 L2 20 L10 29 L15 25 L16 12 Z M52 8 L62 20 L54 29 L49 25 L48 12 Z'
+export const CLUB_KIT_PATTERNS: Record<ClubKitPattern, string> = {
+  plain: '',
+  stripes: 'M5 0 H11 V64 H5 Z M17 0 H23 V64 H17 Z M29 0 H35 V64 H29 Z M41 0 H47 V64 H41 Z M53 0 H59 V64 H53 Z',
+  hoops: 'M0 16 H64 V22 H0 Z M0 28 H64 V34 H0 Z M0 40 H64 V46 H0 Z M0 52 H64 V58 H0 Z',
+  sash: 'M44 4 L56 4 L18 64 L6 64 Z',
+  halves: 'M32 0 H64 V64 H32 Z',
+  sleeves: SLEEVES,
+}
+
 function names(): Record<ClubKitPattern, { button: string; shirt: string }> {
   // Written in the order of CLUB_KITS; tests/club-kit.test.tsx keeps the two in step. The shirt
   // name says the pattern only: no colour names.

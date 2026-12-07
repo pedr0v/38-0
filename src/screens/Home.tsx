@@ -95,6 +95,7 @@ import { soloCompetitions, type SoloCompetition } from '../soloCompetitions'
 import type { WeekendPoolKind } from '../weekendRotation'
 import { freeDraftName } from '../practiceRun'
 import { HomeJogar } from './HomeJogar'
+import type { CareerCompetition, CareerCompetitionResult } from '../career/types'
 import { jogarStreak } from './jogarData'
 import type { DailyRematchRun, DailyReplayKind } from '../dailyReplayRun'
 import './Home.css'
@@ -137,6 +138,10 @@ export interface GameConfig {
   engineVersion?: number
   // Immutable v8 catalog for future pool reads. Historic v8 saves without a pin use v8-legacy.
   catalogRevision?: string
+  /** Prototype career id; only present on a solo Manager Mode season. */
+  careerId?: string
+  careerCompetition?: CareerCompetition
+  careerResults?: CareerCompetitionResult[]
   // A practice run of the Patrono (src/practiceRun.ts): the XI is hand-picked (no draw) and the
   // campaign counts for nothing. Its saves keep the flag, so a resumed run is still a practice run.
   practice?: true
@@ -148,6 +153,7 @@ export type HomeSection = 'daily' | 'solo'
 interface Props {
   onStart: (config: GameConfig) => void
   onContinue: () => void
+  resumeDraft?: Pick<GameConfig, 'league' | 'mode' | 'teamName'> | null
   onTrophies: () => void
   onMultiplayer?: (code?: string) => void // open the lobby; a room code joins that room
   onQuickPlay?: () => void // "Jogar agora": the lobby enters the single queue
@@ -485,6 +491,7 @@ const SEASON_DEFAULTS = {
 export function Home({
   onStart,
   onContinue,
+  resumeDraft,
   onTrophies,
   onMultiplayer,
   onQuickPlay,
@@ -569,7 +576,10 @@ export function Home({
   const [wcVariant, setWcVariant] = useState<League>(BR2026_READY && initialLeague === 'wc2026' ? 'wc2026' : 'selecoes')
   const [brVariant, setBrVariant] = useState<BrazilEraLeague>(BR2026_READY && initialLeague === 'brasileirao2026' ? 'brasileirao2026' : 'brasileirao')
   const [localProgress, setLocalProgress] = useState(() => ({ records: loadRecords(auth.userId), save: saveSummary(auth.userId) }))
-  const { records, save } = localProgress
+  const { records } = localProgress
+  const save = resumeDraft
+    ? { ...resumeDraft, detail: L('Draft salvo', 'Saved draft', 'Draft guardado') }
+    : localProgress.save
   useEffect(() => {
     const refresh = () => setLocalProgress({ records: loadRecords(auth.userId), save: saveSummary(auth.userId) })
     refresh()

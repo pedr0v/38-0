@@ -72,6 +72,27 @@ import { DAILY_DUEL_POOLS, DAILY_DUEL_POOLS_V2, DAILY_DUEL_RIVALRIES, DAILY_DUEL
 import { DAILY_DUEL_CALENDAR } from '../src/data/dailyDuelCalendar'
 import type { Player, Pos, Squad } from '../src/data/types'
 
+import { CAREER_REGIONS, careerLeaguePoolFor } from '../src/career/calendar'
+import { isCareerDraftDone, pickCareerDraftPlayer, startCareerPlayerDraft } from '../src/career/careerDraft'
+
+describe('Career draft invariants', () => {
+  it.each(CAREER_REGIONS)('offers a complete unique 22-player draft in %s', (region) => {
+    const pool = POOLS[careerLeaguePoolFor(region)]()
+    let draft = startCareerPlayerDraft(pool, 321)
+    for (let round = 0; round < 22; round++) {
+      expect(draft.round).toBe(round)
+      expect(draft.options.length).toBeGreaterThan(0)
+      const candidate = draft.options[0]
+      expect(draft.picked.some((player) => player.id === candidate.id || player.name === candidate.name)).toBe(false)
+      draft = pickCareerDraftPlayer(draft, pool, candidate.id)
+    }
+    expect(isCareerDraftDone(draft)).toBe(true)
+    expect(draft.picked).toHaveLength(22)
+    expect(new Set(draft.picked.map((player) => player.id)).size).toBe(22)
+    expect(draft.options).toEqual([])
+  })
+})
+
 const POSITIONS_REVISION = 'v8-league-positions'
 const LEGACY_REVISION = 'v8-legacy'
 const calibrationDrafts = [LEGACY_REVISION, POSITIONS_REVISION].flatMap((catalogRevision) => [

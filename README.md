@@ -23,7 +23,13 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. Neither command needs a credential.
+`CAREER_BASELINE_SHA=<full-main-sha> npm run build` writes the site to `dist/`.
+Use the current main commit for each candidate. The build reads that commit from
+Git and builds both graphs with the same platform configuration. Once main has the
+split build, the reference uses its standalone Play graph build with Career disabled.
+Use the same input for native builds and OTA verification builds. CI resolves the
+current main commit for each run.
+Neither command needs a credential.
 Without a backend the build is local only. Accounts, billing, multiplayer and
 the Daily ranking need a Supabase project of your own: set `VITE_SUPABASE_URL`
 and `VITE_SUPABASE_ANON_KEY` to it. Do not point a local build at the official

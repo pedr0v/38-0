@@ -155,6 +155,7 @@ export function webAppShell(phone: boolean, desktop: boolean): AppShellVariant |
 export function appTabLabel(tab: AppTab): string {
   switch (tab) {
     case 'play': return L('Jogar', 'Play', 'Jugar')
+    case 'career': return L('Carreira', 'Career', 'Carrera')
     case 'multi': return L('Multi', 'Multi', 'Multi')
     case 'passport': return L('Passaporte', 'Passport', 'Pasaporte')
     case 'profile': return L('Perfil', 'Profile', 'Perfil')

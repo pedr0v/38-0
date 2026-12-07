@@ -44,6 +44,13 @@ export interface SaveData {
 }
 
 const SAVE_KEY = '38-0:save'
+export const CAREER_KEY = '38-0:career'
+const CAREER_SEASON_KEY = '38-0:career-season:v1'
+
+// App can decide whether to wait for Career adoption without loading the runtime.
+export function hasAnonymousCareerSave(): boolean {
+  try { return localStorage.getItem(CAREER_KEY) !== null } catch { return false }
+}
 
 // A game saved before engine v8 carries no engine version: it is a v7 game (storedEngineVersion),
 // and so are its draft states. Stamping on load keeps the rest of the app on one rule: every config
@@ -480,7 +487,7 @@ export function saveGame(data: SaveData, scope?: StorageScope): boolean {
   try {
     // Stamp a machine-comparable write time so an anonymous/account conflict can be settled by
     // recency (savedAt is a display string). An explicit stamp from the caller is kept as-is.
-    localStorage.setItem(scopedStorageKey(SAVE_KEY, scope), JSON.stringify({ ...data, savedAtMs: data.savedAtMs ?? Date.now() }))
+    localStorage.setItem(scopedStorageKey(data.config.careerId ? CAREER_SEASON_KEY : SAVE_KEY, scope), JSON.stringify({ ...data, savedAtMs: data.savedAtMs ?? Date.now() }))
     return true
   } catch {
     return false
@@ -488,17 +495,33 @@ export function saveGame(data: SaveData, scope?: StorageScope): boolean {
 }
 
 export function loadGame(scope?: StorageScope): SaveData | null {
+  promoteOrphanedProgress(scope)
+  return loadSeasonSlot(SAVE_KEY, scope)
+}
+
+type ValidateCareerCompetition = (config: Record<string, unknown>) => boolean
+
+/** The lazy Career reader provides its competition rules for the separate save slot. */
+export function loadCareerSeasonCheckpoint(scope: StorageScope | undefined, validateCareerCompetition: ValidateCareerCompetition): SaveData | null {
+  return loadSeasonSlot(CAREER_SEASON_KEY, scope, validateCareerCompetition)
+}
+
+export function clearCareerSeason(scope?: StorageScope): void {
+  try { localStorage.removeItem(scopedStorageKey(CAREER_SEASON_KEY, scope)) } catch { /* ignore */ }
+}
+
+function loadSeasonSlot(key: string, scope?: StorageScope, validateCareerCompetition?: ValidateCareerCompetition): SaveData | null {
   try {
-    promoteOrphanedProgress(scope)
-    const raw = localStorage.getItem(scopedStorageKey(SAVE_KEY, scope))
+    const raw = localStorage.getItem(scopedStorageKey(key, scope))
     if (!raw) return null
     const parsed = withDraftedFormation(JSON.parse(raw))
-    let data = isSaveData(parsed) ? parsed : null
+    let data = isSaveData(parsed, validateCareerCompetition) ? parsed : null
     if (!data) {
       data = demotedLegacyDailySave(parsed)
       if (!data) return null
       console.warn('[38-0] Daily save predates the engine continuity checkpoints — resuming as a casual run (no ranking submission)')
     }
+    if (Boolean(data.config.careerId) !== (key === CAREER_SEASON_KEY)) return null
     // sentinel id: ensures a post-restore rematch counts as a new season
     data.season.id = -1
     data.season.playerForm ??= {} // saves created before the form feature
@@ -947,10 +970,11 @@ function isDailyChallengeTrace(value: unknown, formationId: string): value is Da
     (Array.isArray(value.w) && value.w.length <= 80 && value.w.every((op) => isDailyTraceOp(op, slotCount)))
 }
 
-function isSaveData(value: unknown): value is SaveData {
-  if (!isObject(value) || !isGameConfig(value.config) || !isObject(value.season) || !isObject(value.userTeam)) return false
+function isSaveData(value: unknown, validateCareerCompetition?: ValidateCareerCompetition): value is SaveData {
+  if (!isObject(value) || !isGameConfig(value.config, validateCareerCompetition) || !isObject(value.season) || !isObject(value.userTeam)) return false
   const season = value.season
-  if (!validLeagueMode(season.league, season.mode) || season.league !== value.config.league || season.mode !== value.config.mode) return false
+  // The validated config supplies the legal league and mode for this checkpoint.
+  if (season.league !== value.config.league || season.mode !== value.config.mode) return false
   if (!Number.isFinite(season.id) || !Number.isInteger(season.userIndex) || !Array.isArray(season.teams) || season.teams.length === 0) return false
   const teamCount = season.teams.length
   if ((season.userIndex as number) < 0 || (season.userIndex as number) >= teamCount || !season.teams.every(isTeamInfo)) return false
@@ -1317,9 +1341,12 @@ function isDailyRematchRun(value: unknown): boolean {
     typeof value.rivalName === 'string' && value.rivalName.length <= 64
 }
 
-function isGameConfig(value: unknown): value is GameConfig {
+function isGameConfig(value: unknown, validateCareerCompetition?: ValidateCareerCompetition): value is GameConfig {
   if (!isObject(value)) return false
-  return validLeagueMode(value.league, value.mode) &&
+  const leagueModeOk = value.careerCompetition === undefined
+    ? validLeagueMode(value.league, value.mode)
+    : isKnownLeague(value.league) && validateCareerCompetition?.(value) === true
+  return leagueModeOk &&
     typeof value.formationId === 'string' && VALID_FORMATION_IDS.has(value.formationId) &&
     (value.style === 'defensive' || value.style === 'balanced' || value.style === 'offensive') &&
     typeof value.teamName === 'string' && typeof value.encyclopedia === 'boolean' &&
@@ -1335,6 +1362,13 @@ function isGameConfig(value: unknown): value is GameConfig {
       ((value.dailyReplay === 'archive' || value.dailyReplay === 'rematch') && value.daily !== undefined)) &&
     (value.dailyReplay === 'rematch' ? isDailyRematchRun(value.dailyRematch) : value.dailyRematch === undefined) &&
     (value.challenge === undefined || typeof value.challenge === 'boolean') &&
+    (value.careerId === undefined
+      ? value.careerCompetition === undefined && value.careerResults === undefined
+      : typeof value.careerId === 'string' && value.careerId.length > 0 && value.careerId.length <= 100 &&
+        value.daily === undefined && value.challenge !== true && value.practice !== true &&
+        (value.careerCompetition === undefined
+          ? value.league === 'brasileirao' && value.mode === 'season' && value.careerResults === undefined
+          : value.manager === true)) &&
     // A practice run is never a Daily: the two marks together are no config of the game.
     (value.practice === undefined || (value.practice === true && value.daily === undefined)) &&
     (value.engineVersion === undefined || (Number.isInteger(value.engineVersion) && (value.engineVersion as number) > 0))

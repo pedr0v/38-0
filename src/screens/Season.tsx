@@ -1,6 +1,6 @@
 import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
@@ -9,6 +9,12 @@ import { unavailableReason } from '../components/lockerRoomRules'
 import { StickerCard } from '../components/StickerCard'
 import { DialogOverlay } from '../components/DialogOverlay'
 import { MatchResultMark } from '../components/MatchResultMark'
+import type { MatchPitchStatus } from '../components/MatchPitchViewer'
+import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
+import type { PeriodEndRequest } from '../match3d/period'
+import { MATCH_3D_ENABLED } from '../match3d/flag'
+import { soloMatchKits } from '../match3d/kits'
+import type { ClubIdentity } from '../clubIdentity'
 import { PitchMap, type PitchMapSlot } from '../components/PitchMap'
 import { AppBottomBar } from '../components/appShell/AppBottomBar'
 import { AppSection } from '../components/appShell/AppKit'
@@ -22,6 +28,7 @@ import {
   MatchBroadcastTicker,
   broadcastGoalText,
   type MatchBroadcastProgress,
+  type MatchMinutePresentation,
 } from '../components/Broadcast'
 import { StandingsCard, StandingsTable, type StandingsTableCell, type StandingsTableRow } from '../components/StandingsTable'
 import { Bracket, BracketRound, BracketTie } from '../components/Bracket'
@@ -176,6 +183,16 @@ export interface ManagerConfig {
   initialFormationId: string
 }
 
+type PitchViewerProps = ComponentProps<typeof import('../components/MatchPitchViewer').MatchPitchViewer>
+
+const MatchPitchViewer = import.meta.env.DEV ? lazy<(props: PitchViewerProps) => ReactNode>(() => import('../components/MatchPitchViewer').then(
+  ({ MatchPitchViewer }) => ({ default: MatchPitchViewer }),
+  (error: unknown) => {
+    console.warn('[match-3d] Could not load the pitch viewer. Continuing on radio.', error)
+    return { default: () => null }
+  },
+)) : null
+
 interface LiveMatchState {
   pending: PendingUserFixture
   kind: 'league' | 'playoff'
@@ -187,6 +204,7 @@ interface LiveMatchState {
   hold: number
   paused: boolean
   halftimeDone: boolean
+  secondHalfKickoffPending?: boolean
   subsLeft: number
   subbedOut: number[]
   entryMinutes: Record<number, number>
@@ -230,6 +248,12 @@ interface Props {
   // The first open (onboarding_v1): the result of its Daily asks for the account, with no member
   // offer, and leads to the next step of the flow.
   onboarding?: SeasonOnboarding
+  careerDesk?: ReactNode
+  careerNextCompetition?: ReactNode
+  careerCompetitionLabel?: string
+  onLineupChange?: (lineup: (number | null)[]) => void
+  onFormationChange?: (formationId: string) => void
+  externalLineupRevision?: number
 }
 
 export interface SeasonOnboarding {
@@ -303,6 +327,55 @@ function incidentAtMinute(
   if (incident.icon === '🚑') return { holdMs: 1000, sound: playInjuryMurmur }
   if (incident.icon === '🟨') return { holdMs: 600, sound: playCardWhistle }
   return null
+}
+
+function isCardFoulIncident(incident: MatchIncident): boolean {
+  return incident.icon === '🟨' || incident.icon === '🟥'
+}
+
+function isPenaltyCallIncident(incident: MatchIncident): boolean {
+  return incident.penalty === 'call'
+}
+
+function isPenaltyMissIncident(incident: MatchIncident): boolean {
+  return incident.penalty === 'missed'
+}
+
+function toSim3DPenalty(incident: MatchIncident, index: number, ready: boolean): Sim3DPenalty {
+  return {
+    incident,
+    index,
+    kind: incident.penalty === 'missed' ? 'missed' : 'call',
+    team: incident.team ?? 'user',
+    takerName: incident.taker ?? '',
+    ready,
+  }
+}
+
+function toSim3DFoul(
+  incident: MatchIncident,
+  index: number,
+  ready: boolean,
+  lineup: (number | null)[],
+  roster: RosterPlayer[] | undefined,
+  xi: readonly XIEntry[],
+): Sim3DFoul {
+  const rosterIdx = incident.sentOffIdx
+  const rosterPlayer = rosterIdx !== undefined ? roster?.[rosterIdx] : undefined
+  const parsedName = incident.text.split(/\s+(?:amarelado|booked|amonestado|expulso|sent off|expulsado)\b/i)[0]?.trim()
+  const playerName = rosterPlayer?.name ?? (parsedName || L('Jogador', 'Player', 'Jugador'))
+  const slot = roster
+    ? lineup.findIndex((idx) => idx !== null && (rosterIdx === undefined ? roster[idx]?.name === playerName : idx === rosterIdx))
+    : xi.findIndex((entry) => entry.name === playerName)
+  return {
+    incident,
+    index,
+    team: incident.team ?? 'user',
+    playerName,
+    slotIndex: slot >= 0 ? slot : null,
+    card: incident.icon === '🟥' ? 'red' : 'yellow',
+    ready,
+  }
 }
 
 function cloneUserMatch(m: UserMatch): UserMatch {
@@ -394,7 +467,7 @@ function cloneSeasonForSimulation(s: SeasonState): SeasonState {
 }
 
 export function Season({
-  season, config, picks, teamName, encyclopedia, manager, initialLineup, initialWorldCupDraft, rng, dailyTrace, storageScope, onDailyTraceChange, onChange, onHome, onRematch, onDailyRematches, onUpsell, onBroadcastActiveChange, onboarding,
+  season, config, picks, teamName, encyclopedia, manager, initialLineup, initialWorldCupDraft, rng, dailyTrace, storageScope, onDailyTraceChange, onChange, onHome, onRematch, onDailyRematches, onUpsell, onBroadcastActiveChange, onboarding, careerDesk, careerNextCompetition, careerCompetitionLabel, onLineupChange, onFormationChange, externalLineupRevision,
 }: Props) {
   const auth = useAuth()
   const shell = useAppShell()
@@ -454,8 +527,35 @@ export function Season({
   }, [shell, broadcastActive])
   // The segment on view in the app shell, kept per match: every match opens on Lances.
   const matchKey = live ? `fan:${season.id}:${season.history.length}` : liveMatch ? `manager:${season.id}:${season.history.length}` : null
+  const kitAccount = MATCH_3D_ENABLED && manager && !config.daily && !config.practice &&
+    matchKey && auth.isRegistered && auth.patron ? auth.userId : null
+  const [clubKitProfile, setClubKitProfile] = useState<{ account: string; matchKey: string; identity: ClubIdentity } | null>(null)
+  if (clubKitProfile && (clubKitProfile.account !== kitAccount || clubKitProfile.matchKey !== matchKey)) {
+    setClubKitProfile(null)
+  }
+  useEffect(() => {
+    if (!kitAccount || !matchKey) return
+    let active = true
+    void import('../clubProfile').then(({ fetchClubProfile }) => fetchClubProfile(null)).then((profile) => {
+      if (active) setClubKitProfile(profile?.isOwner && profile.isPatron ? { account: kitAccount, matchKey, identity: profile.identity } : null)
+    }).catch(() => {})
+    return () => { active = false }
+  }, [kitAccount, matchKey])
+  const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
+  const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
+  const [pitchClock, setPitchClock] = useState<{ matchKey: string; minute: number; label: string } | null>(null)
   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
   const matchSegment: MatchSegment = matchKey !== null && segmentPick?.match === matchKey ? segmentPick.key : 'plays'
+  const pitchOnScreen = !shell || rail || matchSegment === 'plays'
+  const pitchReplaying = pitchOnScreen && pitchStatus !== null && pitchStatus.matchKey === matchKey && pitchStatus.replaying
+  useEffect(() => {
+    if (!liveMatch?.secondHalfKickoffPending || !pitchOnScreen || pitchStatus?.matchKey !== matchKey) return
+    const timer = window.setTimeout(() => {
+      setPitchTimedOut(matchKey)
+      setLiveMatch((match) => match ? { ...match, secondHalfKickoffPending: false } : match)
+    }, 10_000)
+    return () => window.clearTimeout(timer)
+  }, [liveMatch?.secondHalfKickoffPending, pitchOnScreen, pitchStatus?.matchKey, matchKey])
   const showMatchSegment = (key: MatchSegment) => {
     if (matchKey !== null) setSegmentPick({ match: matchKey, key })
   }
@@ -487,6 +587,20 @@ export function Season({
       ? initialLineup
       : formation.slots.map(() => null),
   )
+  const lastExtRevRef = useRef(externalLineupRevision)
+  useEffect(() => {
+    if (externalLineupRevision === undefined || externalLineupRevision === lastExtRevRef.current) return
+    lastExtRevRef.current = externalLineupRevision
+    if (initialLineup && initialLineup.length === formation.slots.length) {
+      setLineup(initialLineup)
+    }
+  }, [externalLineupRevision, initialLineup, formation.slots.length])
+  useEffect(() => {
+    onLineupChange?.(lineup)
+  }, [lineup, onLineupChange])
+  useEffect(() => {
+    onFormationChange?.(formation.id)
+  }, [formation.id, onFormationChange])
   const [midSeasonDraft, setMidSeasonDraft] = useState<MidSeasonDraftState | null>(null)
   const [midSeasonLoading, setMidSeasonLoading] = useState(false)
   const [worldCupDraft, setWorldCupDraft] = useState<DraftState | null>(() => initialWorldCupDraft ?? null)
@@ -561,7 +675,7 @@ export function Season({
   /** The Daily number the events of a ranked run carry; a replay sends none. */
   const rankedDailyId = rankedDaily ? config.daily : undefined
   // A practice run (src/practiceRun.ts) leaves no record, link or offer behind, and its events say so.
-  const counts = countsForRecords(config)
+  const counts = !config.careerId && countsForRecords(config)
   const practiceFlag = practiceEventFlag(config)
   const nextSeasonFixture = seasonMode(season) && season.phase === 'league' ? season.seasonSchedule?.[season.round] : undefined
   const nextSeasonCompetition = nextSeasonFixture ? seasonFixtureCompetition(nextSeasonFixture.label, season.league) : null
@@ -579,7 +693,7 @@ export function Season({
       lineup.some((i) => i !== null && unavailableReason(manager.roster[i]) !== null)
     )
     : false
-  const midSeasonDue = !!manager && !isOver && !broadcasting && managerMidSeasonDraftReady(season, campaignTarget)
+  const midSeasonDue = !!manager && !config.careerId && !isOver && !broadcasting && managerMidSeasonDraftReady(season, campaignTarget)
   const midSeasonBlocking = midSeasonDue || midSeasonDraft !== null || midSeasonLoading
   const worldCupDraftDue = !midSeasonBlocking && !isOver && !broadcasting && needsWorldCupDraft(season)
   const worldCupPreviewDue = worldCupDraftDue && season.league === 'english' && !worldCupPreviewSeen
@@ -800,7 +914,7 @@ export function Season({
         playRound(simSeason, rng)
       }
       if (needsWorldCupDraft(simSeason)) break
-      if (manager && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
+      if (manager && !config.careerId && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
     }
     if (manager) setLineup(formation.slots.map(() => null))
     onChange({ ...simSeason })
@@ -832,7 +946,7 @@ export function Season({
         applyFatigue(manager.roster, l, {}, {}, rng)
       }
       if (needsWorldCupDraft(simSeason)) break
-      if (manager && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
+      if (manager && !config.careerId && managerMidSeasonDraftReady(simSeason, campaignTarget)) break
     }
     if (manager) setLineup(formation.slots.map(() => null))
     setNagOpen(false)
@@ -948,6 +1062,7 @@ export function Season({
     if (clock >= 90) {
       playFullTimeWhistle()
       finishManagerMatch(match)
+      return true
     }
   }
 
@@ -965,7 +1080,10 @@ export function Season({
       // Halftime: simulates the 2nd half with the team as it stands (tiredness included).
       const segment = simulateMatchSegment(liveMatch, lineup, 45, 90)
       const re = mergeResimulation(liveMatch.events, liveMatch.incidents, 45, segment)
-      setLiveMatch({ ...liveMatch, ...re, paused: false, halftimeDone: true, dirty: false })
+      setLiveMatch({
+        ...liveMatch, ...re, paused: false, halftimeDone: true, dirty: false,
+        secondHalfKickoffPending: pitchStatus !== null && pitchStatus.matchKey === matchKey,
+      })
     } else if (liveMatch.dirty) {
       const limit = liveMatch.halftimeDone ? 90 : 45
       const segment = simulateMatchSegment(liveMatch, lineup, liveMatch.clock, limit)
@@ -1091,16 +1209,73 @@ export function Season({
     enabled: managerPaused,
   })
 
-  // The app shell: a goal is felt as well as heard, at the minute the broadcast shows it. A strong
-  // tap for ours (the goal of the haptic map), a medium one for theirs. A skipped match shows no
-  // minute, so it taps nothing.
-  const goalHaptics = (events: readonly GoalEvent[], minute: number) => {
+  const broadcastEvents = live?.match.events ?? liveMatch?.events
+  const broadcastIncidents = live?.match.incidents ?? liveMatch?.incidents
+  const presentationCountAtMinute = (minute: number) => {
+    if (!pitchOnScreen || pitchStatus?.matchKey !== matchKey) return 0
+    const callsCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyCallIncident(incident)).length ?? 0
+    const goalsCount = broadcastEvents?.filter((event) => event.minute === minute).length ?? 0
+    const missedCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyMissIncident(incident)).length ?? 0
+    const foulsCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isCardFoulIncident(incident)).length ?? 0
+    return callsCount + goalsCount + missedCount + foulsCount + (liveMatch && (minute === 45 || minute === 90) ? 1 : 0)
+  }
+  const goalHaptic = (goal: GoalEvent) => {
     if (!shell) return
-    for (const event of events) {
-      if (event.minute !== minute) continue
-      if (event.team === 'user') haptic('goal')
-      else void nativeImpact(ImpactStyle.Medium)
+    if (goal.team === 'user') haptic('goal')
+    else void nativeImpact(ImpactStyle.Medium)
+  }
+  const announcePresentedGoal = (minute: number, index: number) => {
+    const callsAtMinute = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyCallIncident(incident)) ?? []
+    if (index < callsAtMinute.length) {
+      playPenaltyWhistle()
+      return
     }
+    const goalsAtMinute = broadcastEvents?.filter((event) => event.minute === minute) ?? []
+    const goalIdx = index - callsAtMinute.length
+    if (goalIdx < goalsAtMinute.length) {
+      const goal = goalsAtMinute[goalIdx]
+      if (!goal) return
+      if (goal.team === 'user') playGoalRoar()
+      else playConcededGroan()
+      goalHaptic(goal)
+      return
+    }
+    const missedAtMinute = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyMissIncident(incident)) ?? []
+    const missedIdx = goalIdx - goalsAtMinute.length
+    if (missedIdx < missedAtMinute.length) {
+      playPenaltyWhistle()
+      return
+    }
+    const foul = broadcastIncidents?.filter((incident) => incident.minute === minute && isCardFoulIncident(incident))[missedIdx - missedAtMinute.length]
+    if (foul) playCardWhistle()
+    else if (liveMatch && minute === 45) playFullTimeWhistle()
+  }
+  const announceMinute = (
+    events: GoalEvent[], incidents: MatchIncident[] | undefined, minute: number, presented: number, whistleTakesPriority: boolean,
+  ) => {
+    const callsAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyCallIncident(n))
+    const goalsAtMinute = events.filter((event) => event.minute === minute)
+    const missedAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyMissIncident(n))
+    const cardFouls = (incidents ?? []).filter((n) => n.minute === minute && isCardFoulIncident(n))
+
+    const presentedCalls = Math.min(callsAtMinute.length, presented)
+    const afterCalls = Math.max(0, presented - callsAtMinute.length)
+    const remaining = goalsAtMinute.slice(afterCalls)
+    const afterGoals = Math.max(0, afterCalls - goalsAtMinute.length)
+    const presentedMissed = Math.min(missedAtMinute.length, afterGoals)
+    const presentedCards = Math.max(0, afterGoals - missedAtMinute.length)
+
+    const unpresentedIncidents = (incidents ?? []).filter((n) => {
+      if (n.minute !== minute) return false
+      if (isPenaltyCallIncident(n)) return callsAtMinute.indexOf(n) >= presentedCalls
+      if (isPenaltyMissIncident(n)) return missedAtMinute.indexOf(n) >= presentedMissed
+      if (isCardFoulIncident(n)) return cardFouls.indexOf(n) >= presentedCards
+      return true
+    })
+    if (!whistleTakesPriority && (presented === 0 || remaining.length > 0 || unpresentedIncidents.length > 0)) {
+      incidentAtMinute(remaining, unpresentedIncidents, minute)?.sound()
+    }
+    remaining.forEach(goalHaptic)
   }
 
   // ───────── upcoming fixtures and odds ─────────
@@ -1287,6 +1462,8 @@ export function Season({
   useEffect(() => {
     if (persistenceReady && isOver && !savedRef.current && !broadcasting) {
       savedRef.current = true
+      // Career progress is handled by App and the dedicated autosave slot.
+      if (config.careerId) return
       // Funnel: the campaign is over. One event with the headline result; daily / deep-link runs also
       // close out their own funnels. No player names — just the scoreline.
       const result = {
@@ -1425,8 +1602,8 @@ export function Season({
   })
 
   // Name used in the "knocked out" headline — the actual knockout competition being played.
-  const koName = competitionName(season.league, season.mode === 'roundRobin' ? 'knockout2002' : season.mode)
-  const isCup = isCupMode(season.mode) && season.mode !== 'season'
+  const koName = careerCompetitionLabel ?? competitionName(season.league, season.mode === 'roundRobin' ? 'knockout2002' : season.mode)
+  const isCup = (isCupMode(season.mode) && season.mode !== 'season') || config.careerCompetition === 'domesticCup'
   // Eliminated headline names the exact stage you went out at (lost the final, semis, quarters…).
   const elimHeadline = (() => {
     const st = season.playoffs?.stage
@@ -1466,7 +1643,7 @@ export function Season({
         ? ('good' as const)
         : ('bad' as const)
 
-  const compName = competitionName(season.league, season.mode)
+  const compName = careerCompetitionLabel ?? competitionName(season.league, season.mode)
   // Shares keep the site brand stable even in shorter cup formats.
   const brandWord = '38-0'
   // A Daily Challenge run is stamped with its date everywhere it's shared.
@@ -1537,7 +1714,7 @@ export function Season({
   // link — the share just brags the score and points friends to today's daily. A NORMAL campaign gets
   // a personal "beat this" link: a self-contained payload that replays the same draft deal + draw.
   // The short link /d/<id> carries the same token once createShortLink() made it (effect below).
-  // A practice run makes no link: its hand-picked XI is no challenge to replay.
+  // Practice and Career do not produce campaign challenge links.
   // A seed link replays on A (gameFlow, catalogRevisionForConfig): a campaign of any other catalog
   // revision (B, C, D) makes none, or the friend would play another pool under the same seed.
   const canShareSeed = config.catalogRevision === undefined || config.catalogRevision === LEGACY_CATALOG_REVISION
@@ -1611,9 +1788,9 @@ export function Season({
         : outcome === 'PERFEITO'
         ? season.mode === 'worldcup' || season.mode === 'clubworldcup'
           ? L('Campeão do mundo, invicto — a campanha perfeita.', 'World champion, unbeaten — the perfect run.', 'Campeón del mundo, invicto — la campaña perfecta.')
-          : season.mode === 'copaamerica'
+          : !config.careerCompetition && season.mode === 'copaamerica'
             ? L('Campeão da Copa América, invicto — a campanha perfeita.', 'Copa América champion, unbeaten — the perfect run.', 'Campeón de la Copa América, invicto — la campaña perfecta.')
-          : season.mode === 'euro'
+          : !config.careerCompetition && season.mode === 'euro'
             ? L('Campeão da Eurocopa, invicto — a campanha perfeita.', 'European champion, unbeaten — the perfect run.', 'Campeón de la Eurocopa, invicto — la campaña perfecta.')
           : L('A campanha perfeita que nenhum clube fez.', 'The perfect campaign no club ever managed.', 'La campaña perfecta que ningún club logró.')
         : outcome === 'CAMPEÃO INVICTO'
@@ -1694,7 +1871,7 @@ export function Season({
   // when the account turns out to be a Patrono, or stops being one.
   const terminal = season.phase === 'champion' || season.phase === 'eliminated' || season.phase === 'failed'
   useEffect(() => {
-    // The final paper of a practice run has no share button, so it needs no card.
+    // The final papers for practice and Career have no share button.
     if (!terminal || !counts) return
     let alive = true
     const patron = auth.patron
@@ -2089,7 +2266,7 @@ export function Season({
       {s.groups && (
         <StandingsCard
           title={<>{L('Seu grupo', 'Your group', 'Tu grupo')} {String.fromCharCode(65 + s.groups.userGroup)}</>}
-          headers={standingsHeaders(season.mode === 'libertadores' || season.mode === 'sudamericana' || season.mode === 'clubworldcup' ? L('Clube', 'Club', 'Club') : L('Seleção', 'Team', 'Selección'))}
+          headers={standingsHeaders(season.mode === 'libertadores' || season.mode === 'sudamericana' || season.mode === 'clubworldcup' || config.careerCompetition ? L('Clube', 'Club', 'Club') : L('Seleção', 'Team', 'Selección'))}
           rows={seasonStandingsRows(groupStandings, (_row, index) => index < (season.mode === 'sudamericana' ? 3 : 2))}
           note={season.mode === 'sudamericana'
             ? L('O 1º de cada grupo vai às oitavas, o 2º e o 3º disputam a repescagem.', 'Each group winner reaches the round of 16, the runner-up and the third play the knockout play-off.', 'El 1º de cada grupo va a octavos, el 2º y el 3º juegan el repechaje.')
@@ -2226,6 +2403,7 @@ export function Season({
     et?: { us: number; them: number },
     shootout?: { side: 'us' | 'them'; taker: string; scored: boolean }[],
     kicksShown = 0,
+    presentation: MatchMinutePresentation | null = null,
     options: {
       halftime?: boolean
       sentOff?: number
@@ -2245,9 +2423,38 @@ export function Season({
       tableUnderPlays?: boolean
     } = {},
   ) => {
-    const visibleGoals = events.filter((e) => e.minute <= clock)
+    const pendingCalls = presentation ? (incidents ?? []).filter((n) => n.minute === presentation.minute && isPenaltyCallIncident(n)) : []
+    const presentedCalls = pendingCalls.slice(0, Math.min(pendingCalls.length, presentation?.shown ?? 0))
+    const afterCalls = Math.max(0, (presentation?.shown ?? 0) - pendingCalls.length)
+    const pendingGoals = presentation ? events.filter((event) => event.minute === presentation.minute) : []
+    const presentedGoals = pendingGoals.slice(0, Math.min(pendingGoals.length, afterCalls))
+    const afterGoals = Math.max(0, afterCalls - pendingGoals.length)
+    const pendingMissed = presentation ? (incidents ?? []).filter((n) => n.minute === presentation.minute && isPenaltyMissIncident(n)) : []
+    const presentedMissed = pendingMissed.slice(0, Math.min(pendingMissed.length, afterGoals))
+    const afterMissed = Math.max(0, afterGoals - pendingMissed.length)
+    const pendingFouls = presentation ? (incidents ?? []).filter((n) => n.minute === presentation.minute && isCardFoulIncident(n)) : []
+    const presentedFouls = pendingFouls.slice(0, afterMissed)
+    const boundaryMinute = presentation?.minute
+    const periodEnd: PeriodEndRequest | null = liveMatch && presentation && (boundaryMinute === 45 || boundaryMinute === 90) &&
+      presentation.shown === pendingCalls.length + pendingGoals.length + pendingMissed.length + pendingFouls.length
+      ? {
+          minute: boundaryMinute,
+          index: presentation.shown,
+          addedMinutes: Math.min(5, (boundaryMinute === 45 ? 1 : 2) +
+            events.filter((event) => event.minute > boundaryMinute - 45 && event.minute <= boundaryMinute).length +
+            Math.floor((incidents ?? []).filter((incident) => incident.minute > boundaryMinute - 45 && incident.minute <= boundaryMinute).length / 2)),
+        }
+      : null
+    const visibleGoals = [...events.filter((event) => event.minute <= clock), ...presentedGoals]
+    const displayClock = (periodEnd || presentedCalls.length > 0 || presentedGoals.length > 0 || presentedMissed.length > 0 || presentedFouls.length > 0) && presentation
+      ? presentation.minute
+      : clock
     const feedGoals = visibleGoals.filter((e) => !e.penalty)
-    const visibleIncidents = (incidents ?? []).filter((n) => n.minute > 0 && n.minute <= clock)
+    const visibleIncidents = (incidents ?? []).filter((n) => n.minute > 0 && (n.minute <= clock ||
+      presentedCalls.includes(n) ||
+      presentedMissed.includes(n) ||
+      presentedFouls.includes(n) ||
+      (n.icon === '⚽' && presentedGoals.some((goal) => goal.penalty && goal.minute === n.minute && goal.team === n.team))))
     const seasonWorldCupMatch = season.mode === 'season' && seasonFixtureCompetition(label, season.league) === 'worldCup'
     const userDisplayName = seasonWorldCupMatch ? (season.worldCupTeam?.name ?? teamName) : teamName
     const neutralVenue = neutralByLabel(label)
@@ -2281,6 +2488,8 @@ export function Season({
       go,
       neutralVenue,
     )
+    const sceneHome = home || neutralVenue
+    const [sceneLeft, sceneRight] = sceneHome === home ? [leftSide, rightSide] : [rightSide, leftSide]
     const city = cityByLabel(label, opponent)
     const shootoutPresentation = shootout && clock >= matchEnd && (() => {
           const shown = shootout.slice(0, kicksShown)
@@ -2309,22 +2518,135 @@ export function Season({
     // In the app shell the two notes after the clock sit on the dark band of the scoreboard: they
     // take a colour that reads on it (SeasonShell.css) in place of the red of the site.
     const clockNote = shell ? { className: 'mono match-board-alert' } : { className: 'mono', style: { color: 'var(--red)' } }
+    const addedTimeLabel = pitchClock && pitchClock.matchKey === matchKey &&
+      (pitchClock.minute !== 45 || !liveMatch?.halftimeDone) &&
+      displayClock >= pitchClock.minute - 1 && displayClock <= pitchClock.minute ? pitchClock.label : null
+    const sceneClockLabel = addedTimeLabel ?? `${Math.min(matchEnd, displayClock)}′`
+    const pitchReady = pitchStatus !== null && pitchStatus.matchKey === matchKey
     const board = {
       label: displayFixtureLabel(label),
-      progress: clock / matchEnd,
+      progress: displayClock / matchEnd,
       labelSuffix: city ? <> · 📍 {city}</> : null,
-      clock: options.halftime ? L('INTERVALO', 'HALF-TIME', 'MEDIO TIEMPO') : `${Math.min(matchEnd, clock)}′`,
+      clock: options.halftime ? L('INTERVALO', 'HALF-TIME', 'MEDIO TIEMPO')
+        : periodEnd && !pitchReady && !addedTimeLabel ? `${periodEnd.minute}′ +${periodEnd.addedMinutes}` : sceneClockLabel,
       afterClock: <>
-        {clock > 90 && <span {...clockNote}> · {L('PRORROGAÇÃO', 'EXTRA TIME', 'PRÓRROGA')}</span>}
+        {displayClock > 90 && <span {...clockNote}> · {L('PRORROGAÇÃO', 'EXTRA TIME', 'PRÓRROGA')}</span>}
         {!!options.sentOff && (
           <span {...clockNote}>
             {' '}· {L(`jogando com ${11 - options.sentOff}`, `playing with ${11 - options.sentOff}`, `jugando con ${11 - options.sentOff}`)}
           </span>
         )}
       </>,
-      left: leftSide,
-      right: rightSide,
+      left: pitchReady ? sceneLeft : leftSide,
+      right: pitchReady ? sceneRight : rightSide,
     }
+    const presCall = presentation ? pendingCalls[presentation.shown] : undefined
+    const presGoal = presentation && !presCall ? pendingGoals[presentation.shown - pendingCalls.length] : undefined
+    const presMissed = presentation && !presCall && !presGoal
+      ? pendingMissed[presentation.shown - pendingCalls.length - pendingGoals.length]
+      : undefined
+    const presFoul = presentation && !presCall && !presGoal && !presMissed
+      ? pendingFouls[presentation.shown - pendingCalls.length - pendingGoals.length - pendingMissed.length]
+      : undefined
+
+    const lookaheadCall = !presentation
+      ? (incidents ?? []).find((n) => n.minute > clock && n.minute <= clock + 3 && isPenaltyCallIncident(n))
+      : undefined
+    const lookaheadGoal = !presentation
+      ? events.find((event) => event.minute > clock && event.minute <= clock + 4)
+      : undefined
+    const lookaheadMissed = !presentation && !lookaheadGoal
+      ? (incidents ?? []).find((n) => n.minute > clock && n.minute <= clock + 3 && isPenaltyMissIncident(n))
+      : undefined
+    const lookaheadFoul = !presentation && !lookaheadGoal && !lookaheadMissed && !lookaheadCall
+      ? (incidents ?? []).find((n) => n.minute > clock && n.minute <= clock + 3 && isCardFoulIncident(n))
+      : undefined
+
+    const upcomingGoal = presentation ? presGoal : lookaheadGoal
+    const upcomingGoalIndex = upcomingGoal
+      ? presentation
+        ? presentation.shown
+        : (incidents ?? []).filter((n) => n.minute === upcomingGoal.minute && isPenaltyCallIncident(n)).length +
+          events.filter((event) => event.minute === upcomingGoal.minute).indexOf(upcomingGoal)
+      : 0
+    const upcomingPenalty = presentation ? (presCall ?? presMissed) : (lookaheadCall ?? lookaheadMissed)
+    const upcomingPenaltyIndex = upcomingPenalty
+      ? presentation
+        ? presentation.shown
+        : isPenaltyCallIncident(upcomingPenalty)
+          ? (incidents ?? []).filter((n) => n.minute === upcomingPenalty.minute && isPenaltyCallIncident(n)).indexOf(upcomingPenalty)
+          : (incidents ?? []).filter((n) => n.minute === upcomingPenalty.minute && isPenaltyCallIncident(n)).length +
+            events.filter((event) => event.minute === upcomingPenalty.minute).length +
+            (incidents ?? []).filter((n) => n.minute === upcomingPenalty.minute && isPenaltyMissIncident(n)).indexOf(upcomingPenalty)
+      : 0
+    const upcomingFoul = presentation ? presFoul : lookaheadFoul
+    const upcomingFoulIndex = upcomingFoul
+      ? presentation
+        ? presentation.shown
+        : (incidents ?? []).filter((n) => n.minute === upcomingFoul.minute && (isPenaltyCallIncident(n) || isPenaltyMissIncident(n))).length +
+          events.filter((event) => event.minute === upcomingFoul.minute).length +
+          (incidents ?? []).filter((n) => n.minute === upcomingFoul.minute && isCardFoulIncident(n)).indexOf(upcomingFoul)
+      : 0
+    const nextPenalty = upcomingPenalty
+      ? toSim3DPenalty(upcomingPenalty, upcomingPenaltyIndex, presentation !== null)
+      : null
+    const nextFoul = upcomingFoul
+      ? toSim3DFoul(
+          upcomingFoul,
+          upcomingFoulIndex,
+          presentation !== null,
+          lineup,
+          manager?.roster,
+          season.xiByTeam[season.userIndex] ?? [],
+        )
+      : null
+    const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
+    const userKitTeam = (seasonWorldCupMatch ? season.worldCupTeam : null) ?? season.teams[season.userIndex]
+    const opponentKitTeam = season.teams[opponent]
+    const pitchViewer = MATCH_3D_ENABLED && MatchPitchViewer && manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey ? (
+      <Suspense fallback={null}><MatchPitchViewer
+        key={matchKey}
+        matchKey={matchKey}
+        onStatusChange={setPitchStatus}
+        nextGoal={upcomingGoal ? { event: upcomingGoal, index: upcomingGoalIndex, ready: presentation !== null } : null}
+        nextFoul={nextFoul}
+        nextPenalty={nextPenalty}
+        periodEnd={periodEnd}
+        onPeriodEnd={(period) => { if (presentation) presentation.showNext(period.index) }}
+        onAddedTimeChange={(minute, label) => setPitchClock({ matchKey, minute, label })}
+        onGoal={(goal) => { if (presentation && goal.event === upcomingGoal) presentation.showNext(goal.index) }}
+        onFoul={(foul) => { if (presentation && foul.incident === upcomingFoul) presentation.showNext(foul.index) }}
+        onPenalty={(penalty) => { if (presentation && penalty.incident === upcomingPenalty) presentation.showNext(penalty.index) }}
+        canReplay={!halftimeKickoffPending && !liveMatch?.secondHalfKickoffPending && presentation === null && !shootoutPresentation}
+        clock={displayClock}
+        clockLabel={sceneClockLabel}
+        matchEnd={matchEnd}
+        halftime={halftimeKickoffPending}
+        secondHalf={liveMatch?.halftimeDone}
+        onSecondHalfKickoff={() => setLiveMatch((match) => match?.secondHalfKickoffPending
+          ? { ...match, secondHalfKickoffPending: false }
+          : match)}
+        home={sceneHome}
+        kits={soloMatchKits(
+          userKitTeam.colors,
+          opponentKitTeam.colors,
+          home,
+          kitAccount && clubKitProfile?.account === kitAccount && clubKitProfile.matchKey === matchKey ? { patron: true, identity: clubKitProfile.identity } : null,
+          { user: userKitTeam.id, opponent: opponentKitTeam.id },
+        )}
+        leftName={sceneLeft.name}
+        rightName={sceneRight.name}
+        leftGoals={sceneLeft.goals}
+        rightGoals={sceneRight.goals}
+        onScreen={pitchOnScreen}
+        paused={Boolean(live?.paused || liveMatch?.paused || options.halftime)}
+        speed={speed === 'normal' ? 'normal' : 'fast'}
+        seed={(config.seed ?? 1) + season.history.length * 31 + opponent}
+        formationId={formation.id}
+        style={manager?.style ?? config.style}
+        userPlayerNames={(season.xiByTeam[season.userIndex] ?? []).map((entry) => entry.name)}
+      /></Suspense>
+    ) : null
     const commentary = (
       <BroadcastCommentary
         // Beside the side rail the plays grow with the page, the latest one on top.
@@ -2368,6 +2690,7 @@ export function Season({
                 <span>{L('mais recente em cima', 'latest on top', 'lo más reciente arriba')}</span>
               </div>
               <div className="broadcast-edition match-feed">
+                {pitchViewer}
                 {shootoutPresentation}
                 {commentary}
               </div>
@@ -2403,6 +2726,7 @@ export function Season({
             />
           </div>
           <div className="match-seg-panel broadcast-edition match-feed" {...appSegmentPanel('match', 'plays')} hidden={matchSegment !== 'plays'}>
+            {pitchViewer}
             {shootoutPresentation}
             {commentary}
           </div>
@@ -2427,6 +2751,7 @@ export function Season({
     }
     return (
       <BroadcastFrame {...board}>
+        {pitchViewer}
         {shootoutPresentation}
         {commentary}
         {options.footer}
@@ -2495,7 +2820,7 @@ export function Season({
       resetKey={`fan-${season.id}-${season.history.length}-${live.match.label}`}
       initialClock={live.clock}
       initialKicksShown={live.kicksShown}
-      paused={live.paused}
+      paused={live.paused || pitchReplaying}
       speed={speed}
       matchEnd={live.match.et ? 120 : 90}
       shootout={live.match.shootout}
@@ -2505,17 +2830,20 @@ export function Season({
         if (minute === 90 || minute === matchEnd) return 900
         return incidentAtMinute(live.match.events, live.match.incidents, minute)?.holdMs ?? 0
       }}
-      onMinute={(minute) => {
+      onPresentationTimeout={() => setPitchTimedOut(matchKey)}
+      presentationCountAtMinute={presentationCountAtMinute}
+      onPresentation={announcePresentedGoal}
+      onMinute={(minute, presented) => {
         const matchEnd = live.match.et ? 120 : 90
-        if (minute === 90 || minute === matchEnd) playFullTimeWhistle()
-        else incidentAtMinute(live.match.events, live.match.incidents, minute)?.sound()
-        goalHaptics(live.match.events, minute)
+        const whistleTakesPriority = minute === 90 || minute === matchEnd
+        if (whistleTakesPriority) playFullTimeWhistle()
+        announceMinute(live.match.events, live.match.incidents, minute, presented, whistleTakesPriority)
       }}
       onShootoutKick={(kick) => (kick.scored ? playGoalRoar : playConcededGroan)()}
       onFinish={() => setLive(null)}
       onProgress={(progress) => { fanBroadcastProgressRef.current = progress }}
     >
-      {(progress) => {
+      {(progress, presentation) => {
         // The controls of the broadcast: under the commentary on the site, in the bottom bar in the
         // app shell. Beside the side rail the bar is a row under the scoreboard: the actions first,
         // then the speed and the sound, at its right end.
@@ -2532,7 +2860,7 @@ export function Season({
           </button>
         ) : (
           <>
-            <button className="btn mini" onClick={() => pauseFanBroadcast(progress)}>
+            <button className="btn mini" onClick={() => pauseFanBroadcast(progress)} disabled={!!presentation?.shown}>
               ⏸ {L('Pausar', 'Pause', 'Pausar')}
             </button>
             {!rail && speedChips}
@@ -2554,6 +2882,7 @@ export function Season({
           live.match.et,
           live.match.shootout,
           progress.kicksShown,
+          presentation,
           shell
             ? {
                 bar: controls,
@@ -2660,22 +2989,25 @@ export function Season({
     <MatchBroadcastTicker
       resetKey={`manager-${season.id}-${season.history.length}-${liveMatch.pending.label}`}
       initialClock={liveMatch.clock}
-      paused={liveMatch.paused}
+      paused={liveMatch.paused || pitchReplaying || (Boolean(liveMatch.secondHalfKickoffPending) &&
+        pitchOnScreen && pitchStatus !== null && pitchStatus.matchKey === matchKey)}
       speed={speed}
       matchEnd={90}
       holdMsAtMinute={(minute) => incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.holdMs ?? 0}
-      onMinute={(minute) => {
-        incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.sound()
-        goalHaptics(liveMatch.events, minute)
-        handleManagerMinute(minute)
+      onPresentationTimeout={() => setPitchTimedOut(matchKey)}
+      presentationCountAtMinute={presentationCountAtMinute}
+      onPresentation={announcePresentedGoal}
+      onMinute={(minute, presented) => {
+        const whistleTakesPriority = handleManagerMinute(minute) === true
+        announceMinute(liveMatch.events, liveMatch.incidents, minute, presented, whistleTakesPriority)
       }}
       onProgress={(progress) => { managerBroadcastProgressRef.current = progress }}
     >
-      {(progress) => {
+      {(progress, presentation) => {
         // The controls: under the commentary on the site, in the bottom bar in the app shell.
         const runningControls = (
           <>
-            <button className="btn mini" onClick={() => pause(progress.clock)}>
+            <button className="btn mini" onClick={() => pause(progress.clock)} disabled={!!presentation?.shown}>
               ⏸ {L('Intervalo técnico', 'Take a break', 'Pausa táctica')}
             </button>
             {!rail && speedChips}
@@ -2839,6 +3171,7 @@ export function Season({
           undefined,
           undefined,
           0,
+          presentation,
           shell
             ? {
                 halftime: atHalftime,
@@ -3348,6 +3681,8 @@ export function Season({
 
         {rail && !isOver && !broadcasting ? <div className="season-next">{nextFixtureCard}{playActions}</div> : nextFixtureCard}
 
+        {!isOver && !broadcasting && careerDesk}
+
         {manager && !isOver && !broadcasting && !nextIsSeasonWorldCup && (
           <LockerRoom
             roster={manager.roster}
@@ -3362,15 +3697,16 @@ export function Season({
 
         {isOver && !broadcasting && !paperOpen && (
           <div className="season-actions">
+            {careerNextCompetition}
             <button className="btn" onClick={() => setPaperOpen(true)}>
               📰 {L('Reabrir edição extra', 'Reopen the extra edition', 'Reabrir la edición extra')}
             </button>
-            {!config.daily && (
+            {!config.daily && !config.careerId && (
               <button className="btn ghost" onClick={onRematch}>
                 {L('Revanche (mesmo time)', 'Rematch (same team)', 'Revancha (mismo equipo)')}
               </button>
             )}
-            {!onboarding && (
+            {!onboarding && !config.careerId && (
               <button className="btn green" onClick={onHome}>
                 {L('Novo draft', 'New draft', 'Nuevo draft')}
               </button>
@@ -3441,7 +3777,7 @@ export function Season({
               </button>
             </div>
             {dailyTag && <div className="daily-final-stamp">⚡ {dailyTag}</div>}
-            {!counts && <div className="daily-final-stamp practice-final-stamp" role="note">{practiceRunNotice()}</div>}
+            {config.practice && <div className="daily-final-stamp practice-final-stamp" role="note">{practiceRunNotice()}</div>}
             {outcome === 'PERFEITO' && <div style={{ marginTop: 16 }} className="perfect-stamp">★ {rec.w}-0 ★</div>}
             <p className="campaign-team">{teamName}</p>
             <h1 className={`final-headline ${headlineTone}`} id={shell ? 'season-paper-title' : undefined}>{finalHeadline}</h1>
@@ -3566,6 +3902,7 @@ export function Season({
               </div>
             )}
             <div className="final-actions">
+              {careerNextCompetition}
               {/* A practice run shares nothing: no challenge link, no headline card. */}
               {counts && <>
               {/* The primary share button leads. Both labels sit in one grid cell, so the button keeps
@@ -3619,12 +3956,12 @@ export function Season({
               </div>
               </>}
               {/* The Daily Challenge is one shot a day per pool — no rematch with the same team. */}
-              {!config.daily && (
+              {!config.daily && !config.careerId && (
                 <button className="btn ghost" onClick={onRematch}>
                   {L('Revanche (mesmo time)', 'Rematch (same team)', 'Revancha (mismo equipo)')}
                 </button>
               )}
-              {!onboarding && (
+              {!onboarding && !config.careerId && (
                 <button className="btn ghost" onClick={() => { trackEvent('new_draft_clicked', { mode: eventMode, ...practiceFlag }); onHome() }}>
                   {L('Novo draft', 'New draft', 'Nuevo draft')}
                 </button>

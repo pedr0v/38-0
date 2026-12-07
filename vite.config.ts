@@ -55,12 +55,23 @@ function buildSha(env: Record<string, string>): string {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const nativeBuild = env.VITE_NATIVE_APP === '1'
+  const playReference = command === 'build' && process.env.CAREER_PLAY_REFERENCE === '1'
   return {
     define: {
       __BUILD_SHA__: JSON.stringify(buildSha(env)),
+      __CAREER_PLAY_REFERENCE__: JSON.stringify(playReference),
+    },
+    build: {
+      manifest: !playReference,
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, 'index.html'),
+          ...(!playReference && { 'career-bootstrap': resolve(__dirname, 'src/careerBootstrap.ts') }),
+        },
+      },
     },
     plugins: [
       react(),

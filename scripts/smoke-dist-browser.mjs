@@ -2,6 +2,7 @@
 // profile, records every request (scripts/smoke-dist-network.mjs) and returns the verdict with its
 // report. It never exits the process: scripts/smoke-dist.mjs and scripts/smoke-dist-fixtures.mjs
 // decide what a verdict means.
+import { readCareerGraphs } from './career-dist.mjs'
 import { existsSync, rmSync } from 'node:fs'
 import { createServer as createNetServer } from 'node:net'
 import { join } from 'node:path'
@@ -183,16 +184,22 @@ export async function runBrowserSmoke({ targetUrl, expectedHtml = null, chromeAr
     let page = null
     for (let i = 0; i < MOUNT_POLLS; i++) {
       const result = await send('Runtime.evaluate', {
-        expression: `({rootLen: document.querySelector('#root')?.innerHTML.length || 0, text: document.body?.innerText.slice(0, 500) || ''})`,
+        expression: `({
+          entryLoaded: !document.getElementById('career-entry-graphs') || 'careerEntryLoaded' in document.documentElement.dataset,
+          rootLen: document.querySelector('#root')?.innerHTML.length || 0,
+          text: document.body?.innerText.slice(0, 500) || ''
+        })`,
         returnByValue: true,
       })
       page = result.result?.result?.value
-      if (page?.rootLen > 0 && MOUNT_TEXT.test(page.text)) break
+      if (page?.entryLoaded && page.rootLen > 0 && MOUNT_TEXT.test(page.text)) break
       await sleep(MOUNT_POLL_MS)
     }
     const mounted = !page?.rootLen
       ? { ok: false, reason: '#root stayed empty' }
-      : !MOUNT_TEXT.test(page.text)
+      : !page.entryLoaded
+        ? { ok: false, reason: 'the chosen app entry did not load' }
+        : !MOUNT_TEXT.test(page.text)
         ? { ok: false, reason: `unexpected page text: ${sanitizeText(page.text) || '<empty>'}` }
         : { ok: true, text: page.text }
 
@@ -203,14 +210,41 @@ export async function runBrowserSmoke({ targetUrl, expectedHtml = null, chromeAr
     // second request that another edge node or another deployment could answer.
     const main = ledger.records().findLast((record) => record.mainDocument)
     let served = null
+    let documentHtml = null
     if (main) {
       const body = await send('Network.getResponseBody', { requestId: main.requestId })
       const text = body.result?.base64Encoded ? Buffer.from(body.result.body, 'base64').toString('utf8') : body.result?.body
-      if (typeof text === 'string') served = releaseGraphFromHtml(text, main.url ?? targetUrl)
+      if (typeof text === 'string') documentHtml = text
     }
-    const expected = expectedHtml === null ? null : releaseGraphFromHtml(expectedHtml)
-
     const records = ledger.records()
+    const graphChoice = html => html === null ? null : readCareerGraphs(html)
+    const actualGraphs = graphChoice(documentHtml)
+    const seen = new Set(records.map(record => new URL(record.url, targetUrl))
+      .filter(url => url.origin === new URL(targetUrl).origin)
+      .map(url => url.pathname))
+    const choices = actualGraphs ? ['baseline', 'career'].filter(name => seen.has(actualGraphs[name].entry)) : []
+    if (actualGraphs && choices.length !== 1) {
+      mounted.ok = false
+      mounted.reason = 'Expected one selected Career or Play entry'
+    }
+    const selected = choices[0]
+    const release = (html, url) => {
+      const graphs = graphChoice(html)
+      if (!graphs) return releaseGraphFromHtml(html, url)
+      const graph = graphs[selected ?? 'baseline']
+      const tags = [
+        `<script type="module" src="${graph.entry}"></script>`,
+        ...graph.preloads.map(path => `<link rel="modulepreload" href="${path}">`),
+        ...graph.styles.map(path => `<link rel="stylesheet" href="${path}">`),
+      ]
+      return { ...releaseGraphFromHtml(html + tags.join(''), url), careerGraphs: JSON.stringify(graphs) }
+    }
+    if (documentHtml !== null) served = release(documentHtml, main.url ?? targetUrl)
+    const expected = expectedHtml === null ? null : release(expectedHtml)
+    if (expected && served?.careerGraphs !== expected.careerGraphs) {
+      mounted.ok = false
+      mounted.reason = 'The document carries different Career asset manifests from the expected release'
+    }
     const toVerify = criticalAssetsToVerify({ records, graph: served, targetUrl, optionalHosts })
     const direct = await Promise.all(toVerify.map((asset) => directCheck(asset.url, directFetch)))
     const directChecks = direct.map((check) => check.record)

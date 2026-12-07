@@ -111,6 +111,7 @@ interface HomeJogarProps extends JogarDailyHandlers {
   onCampaignStart: () => void
   /** Opens the practice run of the Patrono ("Draft livre (treino)"). Without it the row stays out. */
   onFreeDraft?: () => void
+  /** Opens the first local prototype of Manager Career. */
   /** What closes the tab: the guides of the site, the notice of a member, the ad. */
   children?: ReactNode
   /** Beside the side rail of a desktop: the edition line under the head of the page. */

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/assert-production-env.mjs --allow-unconfigured && tsc -b && vite build && node scripts/static-posthog.mjs build && node scripts/assert-production-env.mjs --dist --allow-unconfigured",
+    "build": "node scripts/build-career-dist.mjs",
+    "build:graph": "node scripts/assert-production-env.mjs --allow-unconfigured && tsc -b && vite build && node scripts/static-posthog.mjs build && node scripts/assert-production-env.mjs --dist --allow-unconfigured",
     "static-posthog:sync": "node scripts/static-posthog.mjs sync",
     "site-content:sync": "node scripts/site-content.mjs sync",
     "lint": "eslint .",
@@ -71,7 +72,8 @@
     "posthog-js": "^1.438.16",
     "qrcode": "^1.5.4",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@capacitor/android": "^8.4.1",
@@ -85,6 +87,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",

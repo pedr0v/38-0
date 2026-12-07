@@ -255,6 +255,9 @@ function createUniform() {
   const ctx = canvas.getContext('2d')
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
+  // Keep the joins between the front and back panels at the sides.
+  texture.wrapS = THREE.RepeatWrapping
+  texture.offset.x = 0.25
   const shirt = new THREE.MeshStandardMaterial({ roughness: 0.68 })
   const sleeves = new THREE.MeshStandardMaterial({ roughness: 0.68 })
   const shorts = new THREE.MeshStandardMaterial({ roughness: 0.75 })

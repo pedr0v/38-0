@@ -2,7 +2,7 @@
 import './dom-setup'
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Mesh, MeshStandardMaterial, type Scene } from 'three'
+import { Mesh, MeshStandardMaterial, type Scene, type Texture } from 'three'
 import type { MatchKit } from '../src/match3d/kits'
 
 const renderers = vi.hoisted(() => [] as { dispose: ReturnType<typeof vi.fn>; forceContextLoss: ReturnType<typeof vi.fn>; render: ReturnType<typeof vi.fn<(scene: Scene) => void>> }[])
@@ -22,9 +22,10 @@ vi.mock('three', async (original) => {
 })
 import { MatchPitch3D } from '../src/components/MatchPitch3D'
 
-afterEach(() => { cleanup(); vi.restoreAllMocks(); renderers.length = 0 })
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); renderers.length = 0 })
 
 it('updates the articulated kits and tactics on one renderer and releases its context on unmount', () => {
+  vi.stubGlobal('Path2D', class {})
   const noop = () => {}
   const gradient = { addColorStop: noop }
   const context = new Proxy({}, { get: (_target, key) => key === 'measureText' ? () => ({ width: 100 }) : String(key).includes('Gradient') ? () => gradient : noop })
@@ -56,15 +57,24 @@ it('updates the articulated kits and tactics on one renderer and releases its co
   for (const color of [visitor.kitPrimary, visitor.kitSecondary, visitor.shorts, visitor.socks]) {
     expect(paints(12).has(color)).toBe(true)
   }
-  const changedVisitor = { ...visitor, kitPrimary: '#ff8ac2' }
+  const changedVisitor: MatchKit = { ...visitor, kit: 'halves', kitPrimary: '#ff8ac2' }
   view.rerender(<MatchPitch3D {...props} kits={[changedVisitor, host]} formationId="4-4-2" style="offensive" />)
   act(() => nextFrame(116))
   expect(paints(12).has(changedVisitor.kitPrimary)).toBe(true)
   expect(paints(12).has(visitor.kitPrimary)).toBe(false)
+  const shirtMaps: Texture[] = []
+  players[12].traverse(object => {
+    if (object instanceof Mesh && object.material instanceof MeshStandardMaterial && object.material.map) {
+      shirtMaps.push(object.material.map)
+    }
+  })
+  expect(shirtMaps).toHaveLength(1)
+  const disposeShirtPattern = vi.spyOn(shirtMaps[0], 'dispose')
   expect(renderers).toHaveLength(1)
   expect(renderers[0].dispose).not.toHaveBeenCalled()
   const renderer = renderers[0]
   view.unmount()
+  expect(disposeShirtPattern).toHaveBeenCalledOnce()
   expect(renderer.dispose).toHaveBeenCalledOnce()
   expect(renderer.forceContextLoss).toHaveBeenCalledOnce()
 })

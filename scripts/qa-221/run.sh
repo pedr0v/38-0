@@ -64,7 +64,7 @@ docker create --name "$app" "${limits[@]}" --network none --read-only \
   --tmpfs /tmp:rw,exec,nosuid,nodev,mode=1777,size=512m \
   --tmpfs /app/node_modules/.vite:rw,nosuid,nodev,mode=1777,size=512m \
   --entrypoint /usr/bin/env qa221-app -i HOME=/tmp PATH=/usr/bin:/usr/local/bin:/bin \
-  /bin/sh -ec 'node -e "$1"; echo isolation-probe-passed; export VITE_MATCH_3D=1; exec node node_modules/vite/bin/vite.js --configLoader runner --host 127.0.0.1 --port 55421 --strictPort' sh "$probe" >/dev/null
+  /bin/sh -ec 'env -i HOME=/tmp PATH="$PATH" node -e "$1"; echo isolation-probe-passed; exec env -i HOME=/tmp PATH="$PATH" VITE_MATCH_3D=1 node node_modules/vite/bin/vite.js --configLoader runner --host 127.0.0.1 --port 55421 --strictPort' sh "$probe" >/dev/null
 
 docker inspect "$app" | jq -e '.[0] | (.HostConfig.NetworkMode == "none" and .HostConfig.ReadonlyRootfs and (.HostConfig.Privileged | not) and (.HostConfig.CapDrop == ["ALL"]) and ([.Mounts[] | select(.Type == "bind")] | length == 0))' >/dev/null
 docker start "$app" >/dev/null
@@ -72,7 +72,11 @@ for _ in {1..40}; do
   if [[ "$(docker logs "$app" 2>/dev/null | sed -n '1p')" == isolation-probe-passed ]]; then break; fi
   sleep 1
 done
-test "$(docker logs "$app" 2>/dev/null | sed -n '1p')" = isolation-probe-passed
+if [[ "$(docker logs "$app" 2>/dev/null | sed -n '1p')" != isolation-probe-passed ]]; then
+  echo 'Container failed its isolation probe.'
+  if [[ "$is_reference" == 0 ]]; then docker logs "$app"; fi
+  exit 1
+fi
 jq -n --arg source "$source_sha" --arg repo "$source_repo" --arg runner "$RUNNER_ENVIRONMENT" \
   --arg trusted_lock "$baseline" --arg workflow "$GITHUB_SHA" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
   --arg image "$image" '{source:$source, source_repo:$repo, workflow_sha:$workflow, dependency_lock_sha:$trusted_lock, image:$image, runner:$runner, run:$run, app_network:"none", interfaces:["lo"], environment_at_probe:["HOME","PATH"], app_capabilities:"dropped", app_rootfs:"read-only", host_bind_mounts:0}' > "$evidence/isolation.json"
@@ -82,7 +86,7 @@ docker create --name "$recorder" "${limits[@]}" --network "container:$app" --shm
   PLAYWRIGHT_BROWSERS_PATH=/ms-playwright QA_REFERENCE="$is_reference" node capture.mjs >/dev/null
 if ! docker start -a "$recorder" > "$work/capture.log" 2>&1; then
   echo 'Capture failed before artifact publication.'
-  if [[ "$is_reference" == 0 ]]; then cat "$work/capture.log"; fi
+  if [[ "$is_reference" == 0 ]]; then docker logs "$app"; cat "$work/capture.log"; fi
   exit 1
 fi
 test "$(docker inspect --format '{{.State.ExitCode}}' "$recorder")" = 0

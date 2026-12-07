@@ -250,7 +250,13 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
   }
   load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
-  return key in overrides ? overrides[key] : current[key]
+  if (key in overrides) return overrides[key]
+  if (key === 'career_mode') {
+    // Partial and quota-limited answers can advance the shared cache without deciding Career.
+    const age = Date.now() - careerAt
+    if (careerAt <= 0 || age < 0 || age >= REMOTE_FLAGS_REFRESH_AFTER_MS) return undefined
+  }
+  return current[key]
 }
 
 // The first read of a flag in a page load: the value stays until the next page load, and PostHog

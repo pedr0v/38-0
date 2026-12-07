@@ -59,14 +59,18 @@ async function scenario(name, options, exercise) {
     }))
     if (campaign && !localStorage.getItem('38-0:save')) localStorage.setItem('38-0:save', JSON.stringify(campaign))
   }, { language: options.language ?? 'en', enabled: options.enabled ?? true, campaign: options.campaign, legacyShell: Boolean(options.legacyShell) })
-  const page = await context.newPage()
-  page.setDefaultTimeout(17000)
-  page.on('request', request => requests.push(new URL(request.url()).pathname))
-  page.on('pageerror', error => browserErrors.push(error.message))
-  page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })
+  async function openPage() {
+    const page = await context.newPage()
+    page.setDefaultTimeout(17000)
+    page.on('request', request => requests.push(new URL(request.url()).pathname))
+    page.on('pageerror', error => browserErrors.push(error.message))
+    page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()) })
+    return page
+  }
+  const page = await openPage()
   const video = page.video()
   try {
-    const data = await exercise(page, requests)
+    const data = await exercise(page, requests, openPage)
     assert.deepEqual(browserErrors, [], 'Uncaught browser errors')
     scenarioResults.push({ name, status: 'pass', data, consoleErrors })
   } catch (error) {
@@ -91,7 +95,7 @@ async function noOverflow(page) {
 
 for (const [language, label] of Object.entries(localeLabels)) {
   for (const width of (mobile ? [360, 390] : [1440])) {
-    await scenario(`menu-${language}-${width}`, { language, width }, async page => {
+    await scenario(`menu-${language}-${width}`, { language, width }, async (page, _requests, openPage) => {
       await page.goto(origin + '/', { waitUntil: 'domcontentloaded' })
       const nav = page.locator(navSelector)
       const item = tab => nav.locator(`[data-tab="${tab}"]`)
@@ -115,23 +119,27 @@ for (const [language, label] of Object.entries(localeLabels)) {
       await page.locator('.career-hub h1').waitFor()
       await page.goForward({ waitUntil: 'domcontentloaded' })
       await pathIs(page, '/multi')
-      await page.goto(origin + '/carreira', { waitUntil: 'domcontentloaded' })
-      await page.locator('.career-hub h1').waitFor()
-      assert.equal(await item('career').getAttribute('aria-current'), 'page')
+      const directPage = await openPage()
+      await directPage.goto(origin + '/carreira', { waitUntil: 'commit' })
+      await directPage.locator('.career-hub h1').waitFor()
+      assert.equal(await directPage.locator(`${navSelector} [data-tab="career"]`).getAttribute('aria-current'), 'page')
       return { menuWidths, hubWidths, label }
     })
   }
 }
 
-await scenario('career-disabled', { enabled: false }, async (page, requests) => {
+await scenario('career-disabled', { enabled: false }, async (page, requests, openPage) => {
   await page.goto(origin + '/', { waitUntil: 'domcontentloaded' })
   await page.locator(`${navSelector} [data-tab="play"]`).waitFor()
   assert.equal(await page.locator(`${navSelector} [data-tab="career"]`).count(), 0)
   for (const direct of ['/carreira', '/carreira/jogo']) {
-    await page.goto(origin + direct, { waitUntil: 'domcontentloaded' })
-    await pathIs(page, '/')
-    await page.locator(`${navSelector} [data-tab="play"][aria-current="page"]`).waitFor()
-    assert.equal(await page.locator('.career-hub').count(), 0)
+    const redirect = await openPage()
+    await redirect.goto(origin + direct, { waitUntil: 'commit' }).catch(error => {
+      if (!String(error.message).includes('interrupted by another navigation')) throw error
+    })
+    await redirect.waitForURL(origin + '/', { waitUntil: 'domcontentloaded' })
+    await redirect.locator(`${navSelector} [data-tab="play"][aria-current="page"]`).waitFor()
+    assert.equal(await redirect.locator('.career-hub').count(), 0)
   }
   const featureRequests = requests.filter(path => path.startsWith('/src/career/') || path.includes('CareerHub'))
   assert.deepEqual(featureRequests, [])
@@ -218,6 +226,18 @@ async function manager(page, requests, options) {
   const pitch = page.locator(field).first()
   await pitch.waitFor({ timeout: 25000 })
   await pitch.scrollIntoViewIfNeeded()
+  if (options.loseContext) {
+    const injected = await pitch.evaluate(canvas => {
+      const extension = canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')
+      if (extension) extension.loseContext()
+      else canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))
+      return extension ? 'WEBGL_lose_context' : 'webglcontextlost event'
+    })
+    await pitch.waitFor({ state: 'detached' })
+    await page.getByRole('button', { name: /Play on/i }).waitFor({ timeout: 90000 })
+    assert.match(await page.locator('body').innerText(), /HALF-TIME/i)
+    return { injected, radioReachedHalftime: true }
+  }
   await page.waitForTimeout(1600)
   await screenshot(page, 'bonequinhos-campo')
   const frameSize = await pitch.evaluate(canvas => ({ width: canvas.width, height: canvas.height }))
@@ -244,5 +264,6 @@ async function manager(page, requests, options) {
 
 await scenario('manager-seed-21', { campaign: save, legacyShell: true, video: !mobile }, (page, requests) => manager(page, requests, { abortScene: false }))
 await scenario('manager-radio-fallback', { campaign: save, legacyShell: true }, (page, requests) => manager(page, requests, { abortScene: true }))
+await scenario('manager-webgl-context-loss', { campaign: save, legacyShell: true }, (page, requests) => manager(page, requests, { loseContext: true }))
 await browser.close()
 if (scenarioResults.some(result => result.status === 'fail')) process.exitCode = 1

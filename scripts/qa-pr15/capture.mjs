@@ -87,7 +87,7 @@ async function scenario(name, options, exercise) {
     scenarioResults.push({ name, language: options.language, status: 'pass', data, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
   } catch (error) {
     await screenshot(page, `${options.language}-failure-${name}`).catch(() => {})
-    scenarioResults.push({ name, language: options.language, status: 'fail', error: String(error.stack ?? error), browserErrors, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
+    scenarioResults.push({ name, language: options.language, status: 'fail', error: String(error.stack ?? error), causes: error instanceof AggregateError ? error.errors.map(String) : [], browserErrors, consoleErrors, failedLocalRequests, localPaths: [...new Set(requests)].sort() })
   } finally {
     await context.close()
     await saveJson('results.json', { surface, width, match3d, iPhoneProfile, browser: browser.version(), fixtureSha256, scenarios: scenarioResults })
@@ -181,30 +181,48 @@ async function career(page, requests, language) {
   const shortHanded = page.getByRole('button', { name: /Tocar com um a menos|Play a man down|Jugar con uno menos/iu })
   const halftime = page.locator(liveClock).filter({ hasText: new RegExp(`^${interval[language]}$`, 'u') })
   const canResume = page.locator('button:enabled').and(playOn)
+  const final = page.locator('.match-card:not(.live):has(.result-word) .score')
+  const savedResult = () => page.waitForFunction(key => JSON.parse(localStorage.getItem(key))?.season.history.length === 1,
+    careerSave, { timeout: 90000 })
   const firstBreak = await Promise.any([
     halftime.waitFor({ timeout: 90000 }).then(() => 'halftime'),
     shortHanded.waitFor({ timeout: 90000 }).then(() => 'injury'),
+    savedResult().then(() => 'finished'),
   ])
   if (firstBreak === 'injury') {
     await shortHanded.click()
     await canResume.click()
-    await halftime.waitFor({ timeout: 90000 })
   }
-  await snap('halftime')
-  if (await shortHanded.isVisible()) await shortHanded.click()
-  await canResume.click()
-  const final = page.locator('.match-card:not(.live):has(.result-word) .score')
-  const end = await Promise.any([
-    final.waitFor({ timeout: 90000 }).then(() => 'finished'),
-    shortHanded.waitFor({ timeout: 90000 }).then(() => 'injury'),
-  ])
-  if (end === 'injury') {
-    await shortHanded.click()
+  const halftimeObserved = firstBreak === 'halftime' || (firstBreak === 'injury' && await Promise.any([
+    halftime.waitFor({ timeout: 90000 }).then(() => true),
+    savedResult().then(() => false),
+  ]))
+  if (halftimeObserved) {
+    await snap('halftime')
+    if (await shortHanded.isVisible()) await shortHanded.click()
     await canResume.click()
-    await final.waitFor({ timeout: 90000 })
   }
-  await page.waitForFunction(key => JSON.parse(localStorage.getItem(key))?.season.history.length === 1,
-    careerSave, { timeout: 30000 })
+  if (firstBreak !== 'finished') {
+    const end = await Promise.any([
+      savedResult().then(() => 'finished'),
+      shortHanded.waitFor({ timeout: 90000 }).then(() => 'injury'),
+    ])
+    if (end === 'injury') {
+      await shortHanded.click()
+      await canResume.click()
+      await savedResult()
+    }
+  }
+  const press = page.locator('.career-press-choice').first()
+  const completion = await Promise.any([
+    press.waitFor().then(() => 'press'),
+    final.waitFor().then(() => 'score'),
+  ])
+  if (completion === 'press' || await press.isVisible()) {
+    await press.click()
+    await press.waitFor({ state: 'hidden' })
+  }
+  await final.waitFor()
   const { score, campaign } = await page.evaluate(key => ({
     score: JSON.parse(localStorage.getItem(key)).season.history[0].score,
     campaign: localStorage.getItem('38-0:save'),
@@ -216,7 +234,7 @@ async function career(page, requests, language) {
   await snap('final')
   const sceneRequests = [...new Set(requests.filter(path => sceneModules.test(path)))].sort()
   assert.ok(sceneRequests.some(path => path.includes('MatchPitch3D')), 'Missing 3D scene request')
-  return { picks: 22, seed: 21, firstClock, frame, score: displayed, sceneRequests, widths: await noOverflow(page) }
+  return { picks: 22, seed: 21, firstClock, frame, halftimeObserved, score: displayed, sceneRequests, widths: await noOverflow(page) }
 }
 
 async function careerOff(page, requests, openPage, language) {

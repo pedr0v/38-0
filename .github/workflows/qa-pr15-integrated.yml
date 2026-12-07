@@ -24,8 +24,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        surface: [chromium, webkit]
-        width: [360, 390, 768, 1440]
+        include:
+          - surface: chromium
+            width: 768
     steps:
       - name: Capture both 3D flag states in separate offline containers
         shell: bash

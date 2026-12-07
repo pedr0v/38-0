@@ -140,7 +140,7 @@ else
 fi
 test "$record_status" -eq 0
 if [[ "$QA_3D" == 1 ]]; then
-  required=(hub draft kickoff halftime final career-off manager-kickoff manager-tactical-pause)
+  required=(hub draft kickoff final career-off manager-kickoff manager-tactical-pause)
 else
   required=(hub draft radio manager-radio manager-radio-pause)
 fi

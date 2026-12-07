@@ -1,5 +1,6 @@
 import { visibleClubKit, type ClubKitLook } from '../clubKit'
 import type { TeamInfo } from '../engine/team'
+import { historicalKits } from './historicalKits'
 
 export interface MatchKit extends ClubKitLook {
   shorts: string
@@ -43,8 +44,9 @@ function distance(a: MatchKit, b: MatchKit) {
   })))
 }
 
-function against(first: MatchKit, second: MatchKit): MatchKit {
+function against(first: MatchKit, second: MatchKit, alternate?: MatchKit): MatchKit {
   if (distance(first, second) >= 125) return second
+  if (alternate && distance(first, alternate) >= 125) return alternate
   // Catalogs provide a palette, so use the secondary color for the change strip when it reads.
   const changes = [plain(second.kitSecondary, second.kitPrimary), plain(white), plain(dark),
     plain('#ffbf24'), plain('#da2773'), plain('#2167df')]
@@ -52,11 +54,30 @@ function against(first: MatchKit, second: MatchKit): MatchKit {
     ?? changes.reduce((best, kit) => distance(first, kit) > distance(first, best) ? kit : best)
 }
 
-export function soloMatchKits(user: Colors, opponent: Colors, home: boolean, profile?: KitProfile | null) {
+function soloStrips(colors: Colors, squadId?: string): { home: MatchKit; away?: MatchKit } {
+  return (squadId ? historicalKits.get(squadId) : undefined) ?? {
+    home: plain(colors.primary, colors.secondary),
+  }
+}
+
+export function soloMatchKits(
+  user: Colors,
+  opponent: Colors,
+  home: boolean,
+  profile?: KitProfile | null,
+  squadIds?: { user?: string; opponent?: string },
+) {
   const custom = personalKit(profile)
-  const ours = custom ?? plain(user.primary, user.secondary)
-  const theirs = plain(opponent.primary, opponent.secondary)
-  return home || custom ? [ours, against(ours, theirs)] as const : [against(theirs, ours), theirs] as const
+  const ours = soloStrips(user, squadIds?.user)
+  const theirs = soloStrips(opponent, squadIds?.opponent)
+  if (home) {
+    const homeKit = custom ?? ours.home
+    return [homeKit, against(homeKit, theirs.away ?? theirs.home, theirs.home)] as const
+  }
+  if (custom) {
+    return [custom, against(custom, theirs.home, theirs.away)] as const
+  }
+  return [against(theirs.home, ours.away ?? ours.home, ours.home), theirs.home] as const
 }
 
 // #42 can use these full strips independently of any renderer.

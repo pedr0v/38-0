@@ -1,6 +1,6 @@
 import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
@@ -181,7 +181,15 @@ export interface ManagerConfig {
   initialFormationId: string
 }
 
-const MatchPitchViewer = import.meta.env.DEV && MATCH_3D_ENABLED ? lazy(() => import('../components/MatchPitchViewer').then(({ MatchPitchViewer }) => ({ default: MatchPitchViewer }))) : null
+type PitchViewerProps = ComponentProps<typeof import('../components/MatchPitchViewer').MatchPitchViewer>
+
+const MatchPitchViewer = import.meta.env.DEV ? lazy<(props: PitchViewerProps) => ReactNode>(() => import('../components/MatchPitchViewer').then(
+  ({ MatchPitchViewer }) => ({ default: MatchPitchViewer }),
+  (error: unknown) => {
+    console.warn('[match-3d] Could not load the pitch viewer. Continuing on radio.', error)
+    return { default: () => null }
+  },
+)) : null
 
 interface LiveMatchState {
   pending: PendingUserFixture
@@ -1037,6 +1045,7 @@ export function Season({
     if (clock >= 90) {
       playFullTimeWhistle()
       finishManagerMatch(match)
+      return true
     }
   }
 
@@ -1224,7 +1233,9 @@ export function Season({
     if (foul) playCardWhistle()
     else if (liveMatch && minute === 45) playFullTimeWhistle()
   }
-  const announceMinute = (events: GoalEvent[], incidents: MatchIncident[] | undefined, minute: number, presented: number) => {
+  const announceMinute = (
+    events: GoalEvent[], incidents: MatchIncident[] | undefined, minute: number, presented: number, whistleTakesPriority: boolean,
+  ) => {
     const callsAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyCallIncident(n))
     const goalsAtMinute = events.filter((event) => event.minute === minute)
     const missedAtMinute = (incidents ?? []).filter((n) => n.minute === minute && isPenaltyMissIncident(n))
@@ -1244,7 +1255,7 @@ export function Season({
       if (isCardFoulIncident(n)) return cardFouls.indexOf(n) >= presentedCards
       return true
     })
-    if (presented === 0 || remaining.length > 0 || unpresentedIncidents.length > 0) {
+    if (!whistleTakesPriority && (presented === 0 || remaining.length > 0 || unpresentedIncidents.length > 0)) {
       incidentAtMinute(remaining, unpresentedIncidents, minute)?.sound()
     }
     remaining.forEach(goalHaptic)
@@ -2789,8 +2800,9 @@ export function Season({
       onPresentation={announcePresentedGoal}
       onMinute={(minute, presented) => {
         const matchEnd = live.match.et ? 120 : 90
-        if (minute === 90 || minute === matchEnd) playFullTimeWhistle()
-        announceMinute(live.match.events, live.match.incidents, minute, presented)
+        const whistleTakesPriority = minute === 90 || minute === matchEnd
+        if (whistleTakesPriority) playFullTimeWhistle()
+        announceMinute(live.match.events, live.match.incidents, minute, presented, whistleTakesPriority)
       }}
       onShootoutKick={(kick) => (kick.scored ? playGoalRoar : playConcededGroan)()}
       onFinish={() => setLive(null)}
@@ -2951,8 +2963,8 @@ export function Season({
       presentationCountAtMinute={presentationCountAtMinute}
       onPresentation={announcePresentedGoal}
       onMinute={(minute, presented) => {
-        announceMinute(liveMatch.events, liveMatch.incidents, minute, presented)
-        handleManagerMinute(minute)
+        const whistleTakesPriority = handleManagerMinute(minute) === true
+        announceMinute(liveMatch.events, liveMatch.incidents, minute, presented, whistleTakesPriority)
       }}
       onProgress={(progress) => { managerBroadcastProgressRef.current = progress }}
     >

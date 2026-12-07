@@ -14,7 +14,16 @@ const calls = vi.hoisted(() => ({
   finalMinute: 90, lateManagerGoal: false,
 }))
 
-vi.mock('../src/components/ManagerMatchPitchScene', async () => {
+vi.mock('../src/match3d/flag', () => ({
+  get MATCH_3D_ENABLED() { return import.meta.env.VITE_MATCH_3D === '1' },
+}))
+
+vi.mock('../src/match3d/support', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/match3d/support')>()),
+  isWebGLAvailable: () => true,
+}))
+
+vi.mock('../src/components/MatchPitch3D', async () => {
   calls.loadPitch()
   throw new Error('3D chunk unavailable')
 })
@@ -147,12 +156,18 @@ it('gives the Manager ticker final whistle priority over a 90th-minute goal soun
 
 it('keeps the Manager scoreboard, commentary and clock after the 3D import rejects', async () => {
   vi.stubEnv('VITE_MATCH_3D', '1')
-  const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+  const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const { container } = kickOff({ withManager: true })
 
-  await waitFor(() => expect(consoleError).toHaveBeenCalled())
+  await waitFor(() => expect(consoleWarn).toHaveBeenCalledWith(
+    '[match-3d] Could not load the pitch scene. Continuing on radio.', expect.any(Error),
+  ))
+  await waitFor(() => expect(screen.queryByRole('group', { name: '3D broadcast' })).toBeNull())
   expect(calls.loadPitch).toHaveBeenCalledOnce()
   await waitFor(() => expect(screen.getByText(/Opening Goal/)).toBeTruthy())
   expect(container.querySelector('.score')?.textContent).toMatch(/^(1 × 0|0 × 1)$/)
-  await waitFor(() => expect(container.querySelector('.round-label .mono')?.textContent).toMatch(/^[2-9]′/), { timeout: 4000 })
+  await waitFor(() => {
+    const clock = container.querySelector('.round-label .mono')?.textContent ?? ''
+    expect(Number.parseInt(clock, 10)).toBeGreaterThanOrEqual(2)
+  }, { timeout: 4000 })
 })

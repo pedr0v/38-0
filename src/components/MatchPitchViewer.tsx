@@ -1,9 +1,22 @@
-import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { L } from '../i18n'
 import { isWebGLAvailable } from '../match3d/support'
 import './MatchPitch3D.css'
 
-const LazyMatchPitch3D = lazy(() => import('./MatchPitch3D').then(({ MatchPitch3D }) => ({ default: MatchPitch3D })))
+function UnavailablePitch({ onUnavailable }: { onUnavailable: () => void }) {
+  useEffect(() => onUnavailable(), [onUnavailable])
+  return null
+}
+
+type PitchSceneProps = ComponentProps<typeof import('./MatchPitch3D').MatchPitch3D>
+
+const LazyMatchPitch3D = lazy<(props: PitchSceneProps) => ReactNode>(() => import('./MatchPitch3D').then(
+  ({ MatchPitch3D }) => ({ default: MatchPitch3D }),
+  (error: unknown) => {
+    console.warn('[match-3d] Could not load the pitch scene. Continuing on radio.', error)
+    return { default: UnavailablePitch }
+  },
+))
 
 export interface MatchPitchStatus {
   matchKey: string

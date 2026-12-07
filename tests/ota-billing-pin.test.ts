@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+import { composeCareerDist } from '../scripts/career-dist.mjs'
 import { REQUIRED_LEGAL_PAGES } from '../scripts/nativeBundleAsserts.mjs'
 import {
   ALLOW_BILLING_CHANGE,
@@ -202,8 +203,16 @@ describe('ota:verify with --allow-billing-change (real scripts/ota.mjs on a fixt
     copyScript(tree.root, 'ota.mjs')
     // For `vite` (loadEnv). rmSync in afterEach removes the link, never the linked folder.
     symlinkSync(join(repoRoot, 'node_modules'), join(tree.root, 'node_modules'), 'dir')
-    writeFile(tree.root, 'dist/index.html', '<!doctype html><script type="module" src="/assets/app.js"></script>\n')
-    writeFile(tree.root, 'dist/assets/app.js', 'console.log("fixture")\n')
+    const document = (entry: string) => `<!doctype html><body><script type="module" src="/assets/${entry}"></script></body>\n`
+    writeFile(tree.root, 'baseline/index.html', document('play.js'))
+    writeFile(tree.root, 'baseline/assets/play.js', 'console.log("play")\n')
+    writeFile(tree.root, 'dist/index.html', document('career.js'))
+    writeFile(tree.root, 'dist/assets/career.js', 'console.log("career")\n')
+    writeFile(tree.root, 'dist/assets/bootstrap.js', 'export {}\n')
+    writeFile(tree.root, 'dist/.vite/manifest.json', JSON.stringify({
+      'src/careerBootstrap.ts': { file: 'assets/bootstrap.js' },
+    }))
+    composeCareerDist(join(tree.root, 'dist'), join(tree.root, 'baseline'), 'a'.repeat(40))
     for (const [page, needles] of Object.entries(REQUIRED_LEGAL_PAGES)) {
       writeFile(tree.root, `dist/${page}`, `<p>${needles.join(' · ')}</p>\n`)
     }

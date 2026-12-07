@@ -2,8 +2,9 @@
 set -euo pipefail
 
 baseline=724a2dadf07248e6cab34411b94b0626851a74b0
-expected_tree=a3e9bda9a12092c38f598f7a928d04c04a2338f6
-source_sha=89f813a02dcdd25f7b2fff4fb32a8b97c4129743
+verified_tree=a3e9bda9a12092c38f598f7a928d04c04a2338f6
+expected_tree=72b606bd10f1c32366ccbefe76bf70fb42b45ce2
+source_sha=a4593e53fdb9e673c98dafba38b2e66278a64fe1
 source_repo=pedr0v/38-0
 image=mcr.microsoft.com/playwright@sha256:83192064c7510f7ee73dd63dc5f22a5e01a92c81a2e6a9c715d9e3fe55471fd9
 test "$RUNNER_ENVIRONMENT" = github-hosted
@@ -26,18 +27,19 @@ git -C "$work/source" -c credential.helper= fetch --quiet --no-tags --no-recurse
   "https://github.com/$source_repo.git" "$source_sha:refs/heads/candidate" "$baseline:refs/heads/verified"
 test "$(git -C "$work/source" rev-parse refs/heads/candidate)" = "$source_sha"
 test "$(git -C "$work/source" rev-parse refs/heads/verified)" = "$baseline"
-for ref in "$source_sha" "$baseline"; do
-  test "$(git -C "$work/source" rev-parse "$ref^{tree}")" = "$expected_tree"
-done
+test "$(git -C "$work/source" rev-parse "$source_sha^{tree}")" = "$expected_tree"
+test "$(git -C "$work/source" rev-parse "$baseline^{tree}")" = "$verified_tree"
 git -C "$work/source" ls-tree -r "$source_sha" | awk '$1 == "120000" || $1 == "160000" { invalid=1 } END { exit invalid }'
 locks=$(jq -n '{}')
 for file in package.json package-lock.json deno.lock; do
   blob=$(git -C "$work/source" rev-parse "$source_sha:$file")
   case "$file:$blob" in
-    package.json:e8bb95339105eb8dde1b4bd947c4ff93eacfdad6|package-lock.json:0e3ef618ca7bc92442da805e5ed9d59bf9bff41e|deno.lock:6ab85486ce47e2189e52df0429bda3b1f4d4edc7) ;;
+    package.json:560fe522f6881d4f379b1663e0bdab57380baeb6|package-lock.json:0e3ef618ca7bc92442da805e5ed9d59bf9bff41e|deno.lock:6ab85486ce47e2189e52df0429bda3b1f4d4edc7) ;;
     *) echo "Dependency input changed: $file"; exit 1 ;;
   esac
-  test "$blob" = "$(git -C "$work/source" rev-parse "$baseline:$file")"
+  if [[ "$file" != package.json ]]; then
+    test "$blob" = "$(git -C "$work/source" rev-parse "$baseline:$file")"
+  fi
   locks=$(jq --arg file "$file" --arg blob "$blob" '. + {($file): $blob}' <<< "$locks")
 done
 patch=scripts/qa-pr15/manager-width.patch
@@ -52,20 +54,22 @@ test "$(git -C "$work/source" diff --cached --name-only "$source_sha")" = src/in
 tree=$(git -C "$work/source" write-tree)
 candidate=$(GIT_AUTHOR_NAME=pedr0v GIT_AUTHOR_EMAIL=34296734+pedr0v@users.noreply.github.com \
   GIT_COMMITTER_NAME=pedr0v GIT_COMMITTER_EMAIL=34296734+pedr0v@users.noreply.github.com \
-  GIT_AUTHOR_DATE='2026-12-07T15:36:00Z' GIT_COMMITTER_DATE='2026-12-07T15:36:00Z' \
+  GIT_AUTHOR_DATE='2026-12-07T15:49:00Z' GIT_COMMITTER_DATE='2026-12-07T15:49:00Z' \
   git -C "$work/source" -c commit.gpgSign=false commit-tree "$tree" -p "$source_sha" -m 'Keep the mobile Manager broadcast within the viewport')
-test "$candidate" = f50180317b0c4ebf282ad906d08d13a119e8e962
-test "$tree" = 47ea124aadd03e8f787dddabb32cdebff0cdcb13
+test "$candidate" = e6374914406331539bf4ff23f39e4e6a0de599dd
+test "$tree" = dac9ae15a108acd1c502a881d9f3ea5f298e8f33
 test "$(git -C "$work/source" show -s --format=%P "$candidate")" = "$source_sha"
 test "$(git -C "$work/source" rev-parse "$candidate:src/index.css")" = 1d80bb68dedf77296a4d2ec6379d718d29ffcc94
 for file in package.json package-lock.json deno.lock; do
-  test "$(git -C "$work/source" rev-parse "$candidate:$file")" = "$(git -C "$work/source" rev-parse "$baseline:$file")"
+  test "$(git -C "$work/source" rev-parse "$candidate:$file")" = "$(git -C "$work/source" rev-parse "$source_sha:$file")"
 done
 echo "Candidate $candidate (tree $tree); parent $source_sha."
 git -C "$work/source" archive "$candidate" | tar -xf - -C "$work/app/source"
 for file in package.json package-lock.json; do
   git -C "$work/source" show "$baseline:$file" > "$work/deps/$file"
-  cmp "$work/deps/$file" "$work/app/source/$file"
+  if [[ "$file" == package-lock.json ]]; then
+    cmp "$work/deps/$file" "$work/app/source/$file"
+  fi
 done
 
 cat > "$work/deps/Dockerfile" <<DOCKER

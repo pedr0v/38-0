@@ -134,6 +134,11 @@ async function career(page, requests, language) {
       return fillRandom(array)
     }
   })
+  if (width !== 768) {
+    await page.goto(origin, { waitUntil: 'domcontentloaded' })
+    await page.locator(navSelector).click()
+    await pathIs(page, '/carreira')
+  }
   await page.goto(`${origin}/carreira`, { waitUntil: 'domcontentloaded' })
   await assertLocale(page, language)
   const hub = page.locator('.career-hub')

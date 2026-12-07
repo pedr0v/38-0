@@ -1,0 +1,29 @@
+name: QA 221 3D capture
+on:
+  push:
+    branches: [qa/validate-3d-capture, qa/record-original-3d]
+    paths:
+      - .github/workflows/qa-221-capture.yml
+      - scripts/qa-221/**
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/qa-221
+          sparse-checkout-cone-mode: false
+      - name: Verify isolation and capture the pinned match
+        run: bash scripts/qa-221/run.sh "$GITHUB_REF_NAME"
+      - name: Upload captured evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-221-${{ github.ref_name == 'qa/record-original-3d' && 'original' || 'control' }}
+          path: ${{ runner.temp }}/qa-221-evidence/
+          if-no-files-found: error
+          retention-days: 7

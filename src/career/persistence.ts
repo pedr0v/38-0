@@ -1,8 +1,8 @@
 import { CLUBS } from '../data/clubs'
-import { CAREER_KEY, clearCareerSeason, loadCareerSeason, type SaveData } from '../persistence'
+import { CAREER_KEY, clearCareerSeason, loadCareerSeasonCheckpoint, type SaveData } from '../persistence'
 import { scopedStorageKey, type StorageScope } from '../storageScope'
 import type { CareerDraftState } from './careerDraft'
-import { isCareerCompetitionResults, isCareerRegion } from './calendar'
+import { isCareerCompetition, isCareerCompetitionResults, isCareerRegion, matchesCareerCompetition } from './fixtures'
 import type {
   CareerBoardState, CareerFinances, CareerMarketOffer, CareerNewsItem, CareerPlayer,
   CareerPressEvent, CareerScoutMission, CareerScoutReport, CareerSeasonSummary, CareerState, CareerTactics,
@@ -267,6 +267,14 @@ export function deleteCareer(scope?: StorageScope): void {
   try { localStorage.removeItem(scopedStorageKey(CAREER_KEY, scope)) } catch { /* ignore */ }
   clearCareerDraft(scope)
   clearCareerSeason(scope)
+}
+
+export function loadCareerSeason(scope?: StorageScope): SaveData | null {
+  return loadCareerSeasonCheckpoint(scope, ({ careerCompetition, careerResults, league, mode }) => (
+    isCareerCompetition(careerCompetition) && matchesCareerCompetition(careerCompetition, league, mode) &&
+    isCareerCompetitionResults(careerResults) && !careerResults.some((result) => result.competition === careerCompetition) &&
+    (careerCompetition === 'league' ? careerResults.length === 0 : careerResults.length > 0)
+  ))
 }
 
 /** Reject missing/stale checkpoints without resetting the season or preserving replayable rewards. */

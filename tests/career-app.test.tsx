@@ -539,7 +539,7 @@ it.each(['pick', 'reroll'] as const)('keeps the saved Career draft when a %s wri
 it('finishes the league in real Season without publishing an ordinary campaign result', async () => {
   flags.realSeason = true
   const { loadCareer } = await import('../src/career/persistence')
-  const { loadCareerSeason } = await import('../src/persistence')
+  const { loadCareerSeason } = await import('../src/career/persistence')
   const { loadRecords, loadCareer: loadCampaignStats } = await import('../src/records')
   const initialStats = loadCampaignStats(null)
   const campaignSlot = '{"regular-campaign":"preserve"}'

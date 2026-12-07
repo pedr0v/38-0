@@ -609,7 +609,7 @@ diff --git a/tests/match3d-viewer-kits.test.tsx b/tests/match3d-viewer-kits.test
 new file mode 100644
 --- /dev/null
 +++ b/tests/match3d-viewer-kits.test.tsx
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,92 @@
 +// @vitest-environment jsdom
 +import './dom-setup'
 +import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
@@ -687,7 +687,10 @@ new file mode 100644
 +    render(<MatchPitchViewer {...props} home />)
 +    await waitFor(() => expect(profile.fetch).toHaveBeenCalledWith(null))
 +    await act(async () => { await rpc })
-+    expect(await renderedKits()).toMatchObject([{ kit: 'plain', kitPrimary: '#000' }])
++    expect(await renderedKits()).toMatchObject([
++      { kit: 'plain', kitPrimary: '#000' },
++      { kit: 'sash', kitPrimary: '#6cabdd' },
++    ])
 +  },
 +)
 +

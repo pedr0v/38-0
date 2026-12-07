@@ -4,6 +4,8 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
 import { setLang } from '../src/i18n'
+import type { MultiplayerSnapshot } from '../src/multiplayer'
+import type { MultiplayerLiveState, MultiplayerRoom } from '../src/multiplayer'
 import { broadcastProps as base, fixture, green, white } from './fixtures/multiplayer-3d/fixture'
 
 const renderer = vi.hoisted(() => ({ enabled: false, available: true, loaded: vi.fn(), props: vi.fn() }))
@@ -68,21 +70,96 @@ it.each([
   }))
 })
 
-it('keeps the same radio and fixture state when the scene is on or WebGL is unavailable', async () => {
-  const round = { fixtures: [fixture], roundNumber: 1, status: 'live' }
-  const before = structuredClone(round)
-  const view = render(<MultiplayerBroadcast {...base} fixture={round.fixtures[0]} />)
-  const radio = () => [...view.container.querySelectorAll('.broadcast-pitch, .broadcast-progress, .commentary')].map(element => element.outerHTML)
-  const original = radio()
-  renderer.enabled = true
-  view.rerender(<MultiplayerBroadcast {...base} fixture={round.fixtures[0]} />)
-  await screen.findByLabelText('Fixture pitch')
-  expect(radio()).toEqual(original)
-  view.unmount()
+it('preserves the room snapshot and radio from kick-off to the final shootout with either renderer', async () => {
+  const createdAt = '2026-01-01T00:00:00.000Z'
+  const liveState: MultiplayerLiveState = {
+    roundNumber: 1, label: 'Final', createdAt, status: 'complete', speed: 'normal',
+    fixtures: [fixture], readyPlayerIds: [], phase: 'finished', tournamentComplete: true,
+    championPlayerId: fixture.winnerPlayerId, championName: fixture.homeName,
+  }
+  const snapshot = {
+    id: 'fixture-room', code: 'TEST01', visibility: 'private',
+    competition: 'brasileirao', league: 'brasileirao', mode: 'roundRobin',
+    capacity: 2, status: 'live', seed: 21, host_player_id: fixture.homePlayerId,
+    current_round: liveState.roundNumber, live_state: liveState,
+    created_at: createdAt, updated_at: createdAt, started_at: createdAt,
+  } satisfies MultiplayerRoom
+  const checkpoints = [
+    { clock: 0, clockLabel: '0′', score: { home: 0, away: 0 } },
+    { clock: 42, clockLabel: '42′', score: { home: 1, away: 0 } },
+    { clock: 101, clockLabel: '101′', score: { home: 1, away: 1 } },
+    { clock: 124, clockLabel: 'PENALTIES', shownKicks: 1, penaltyScore: { home: 1, away: 0 } },
+    { clock: 128, clockLabel: 'PENALTIES', shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true },
+  ]
 
-  renderer.available = false
-  render(<MultiplayerBroadcast {...base} fixture={round.fixtures[0]} />)
-  expect(screen.getByText('1 × 1')).toBeTruthy()
-  expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
-  expect(round).toEqual(before)
+  async function playBroadcast(enabled: boolean) {
+    renderer.enabled = enabled
+    const room = structuredClone(snapshot)
+    const props = { ...base, fixture: room.live_state.fixtures[0], seed: room.seed }
+    const view = render(<MultiplayerBroadcast {...props} {...checkpoints[0]} />)
+    if (enabled) await screen.findByLabelText('Fixture pitch')
+    else expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+
+    const radio = checkpoints.map(checkpoint => {
+      view.rerender(<MultiplayerBroadcast {...props} {...checkpoint} />)
+      expect(room).toEqual(snapshot)
+      return [...view.container.querySelectorAll('.broadcast-pitch, .broadcast-progress, .commentary, .shootout')]
+        .map(element => element.outerHTML)
+    })
+    expect(screen.getByText('Out on penalties.', { exact: false })).toBeTruthy()
+    view.unmount()
+    return radio
+  }
+
+  expect(await playBroadcast(true)).toEqual(await playBroadcast(false))
+})
+
+it('preserves the room snapshot and radio through extra time, penalties and the final result', async () => {
+  const now = '2026-01-01T00:00:00.000Z'
+  const snapshot = {
+    players: [],
+    room: {
+      id: 'fixture-room', code: 'ABC123', visibility: 'private', competition: 'worldcup',
+      league: 'worldcup', mode: 'worldcup', capacity: 2, status: 'live', seed: 21,
+      host_player_id: fixture.homePlayerId, current_round: 1,
+      created_at: now, updated_at: now, started_at: now,
+      live_state: {
+        fixtures: [structuredClone(fixture)], roundNumber: 1, label: 'Final',
+        createdAt: now, status: 'complete', phase: 'knockout', speed: 'normal',
+        readyPlayerIds: [], tournamentComplete: true, championPlayerId: fixture.winnerPlayerId,
+      },
+    },
+  } satisfies MultiplayerSnapshot
+  const original = structuredClone(snapshot)
+  const props = { ...base, fixture: snapshot.room.live_state.fixtures[0], seed: snapshot.room.seed }
+  const frames = [
+    props,
+    { ...props, clock: 124, clockLabel: 'PENALTIES', shownKicks: 1, penaltyScore: { home: 1, away: 0 } },
+    { ...props, clock: 125, clockLabel: 'FT', shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true },
+  ]
+
+  async function captureRadio(withScene: boolean, webGLAvailable = true) {
+    renderer.enabled = withScene
+    renderer.available = webGLAvailable
+    const view = render(<MultiplayerBroadcast {...frames[0]} />)
+    if (withScene && webGLAvailable) await screen.findByLabelText('Fixture pitch')
+    else expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+
+    const radio = frames.map(frame => {
+      view.rerender(<MultiplayerBroadcast {...frame} />)
+      const copy = view.container.cloneNode(true) as HTMLElement
+      copy.querySelector('.match-pitch-viewer')?.remove()
+      expect(snapshot).toEqual(original)
+      return copy.innerHTML
+    })
+    view.unmount()
+    return radio
+  }
+
+  const withoutScene = await captureRadio(false)
+  expect(withoutScene[0]).toContain('Sam')
+  expect(withoutScene[1]).toContain('Alex')
+  expect(withoutScene[2]).toContain('OUT ON PENALTIES.')
+  expect(await captureRadio(true)).toEqual(withoutScene)
+  expect(await captureRadio(true, false)).toEqual(withoutScene)
 })

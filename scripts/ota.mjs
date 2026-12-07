@@ -145,7 +145,7 @@ function verifyAssetReferencesResolve() {
   if (missing.length) fail(`dist/index.html references files that are not in the bundle:\n${missing.join('\n')}`)
   ok(`${referenced.length} entry reference(s) resolve inside the bundle`)
 
-  verifyCareerDist(join(root, 'dist'))
+  const { baselineSha } = verifyCareerDist(join(root, 'dist'))
   ok('both Career graphs match the packaged assets')
 
   // Static imports between chunks: a bundle whose entry loads fine but whose lazy chunk is missing
@@ -165,9 +165,10 @@ function verifyAssetReferencesResolve() {
   }
   if (brokenChunks.length) fail(`chunk references do not resolve inside the bundle:\n${brokenChunks.join('\n')}`)
   ok(`${jsFiles.length} chunk(s) cross-reference only files present in the bundle`)
+  return baselineSha
 }
 
-function verifyBillingFilesUnchanged() {
+function verifyBillingFilesUnchanged(baselineSha) {
   // These files decide whether an iOS build shows a PIX/external-payment CTA: checkout routing, the
   // store products, the account drawer and the Subscription and Benefits screens (the web Patrono
   // upgrade once reached the apps through Subscription.tsx while it sat outside this list). They
@@ -181,7 +182,7 @@ function verifyBillingFilesUnchanged() {
   } catch (error) {
     fail(error instanceof Error ? error.message : String(error))
   }
-  const { pinned, allowedDrift, blocking, notPinned, unchanged } = checkBillingPin({ root, allowed })
+  const { pinned, allowedDrift, blocking, notPinned, unchanged } = checkBillingPin({ root, allowed, baselineSha })
   for (const drift of allowedDrift) {
     console.warn(`  ! ${pinDriftLabel(drift)} differs from the pin, let through by ${ALLOW_BILLING_CHANGE}`)
   }
@@ -214,7 +215,7 @@ function verifyBillingFilesUnchanged() {
   }
   if (problems.length) fail(problems.join('\n').trimEnd())
   ok(allowedDrift.length
-    ? `billing/paywall files match the last reviewed release, except the ${allowedDrift.length} named in ${ALLOW_BILLING_CHANGE}`
+    ? `billing/paywall files match the last reviewed release, except the ${new Set(allowedDrift.map(({ file }) => file)).size} named in ${ALLOW_BILLING_CHANGE}`
     : 'billing/paywall files match the last reviewed release')
 }
 
@@ -244,8 +245,8 @@ async function verifyCommand({ forPublish }) {
   const stamp = verifyStampedNativeBuild()
   verifyWebArtifactsPruned()
   verifyBundleAsserts()
-  verifyAssetReferencesResolve()
-  verifyBillingFilesUnchanged()
+  const baselineSha = verifyAssetReferencesResolve()
+  verifyBillingFilesUnchanged(baselineSha)
   if (forPublish) {
     verifyCleanTreeOnMain()
     run('npm', ['run', 'app:production-ready'])

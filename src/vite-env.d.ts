@@ -49,6 +49,7 @@ interface ImportMetaEnv {
 
 // Short commit of the build (vite.config.ts), part of the analytics app_version. Empty when unknown.
 declare const __BUILD_SHA__: string
+declare const __CAREER_PLAY_REFERENCE__: boolean
 
 interface ImportMeta {
   readonly env: ImportMetaEnv

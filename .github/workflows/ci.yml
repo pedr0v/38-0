@@ -111,14 +111,8 @@ jobs:
       # Exercise the configured build and dist checks with a reserved hostname
       # and a dummy value. Keep this environment scoped to the build step.
       - name: Resolve the Play reference from main
-        env:
-          PUSH_BEFORE: ${{ github.event.before }}
-          REVIEWED_REFERENCE: ${{ vars.CAREER_BASELINE_SHA }}
         run: |
-          baseline=$(git rev-parse origin/main)
-          if git cat-file -e "$baseline:scripts/build-career-dist.mjs" 2>/dev/null; then
-            baseline="${REVIEWED_REFERENCE:-$PUSH_BEFORE}"
-          fi
+          baseline=$(git rev-parse refs/remotes/origin/main)
           printf 'CAREER_BASELINE_SHA=%s\n' "$baseline" >> "$GITHUB_ENV"
       - name: Build with public CI fixtures
         run: npm run build

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { gzipSync } from 'node:zlib'
 import { chromium, devices, webkit } from 'playwright'
 import { verifyCareerDist } from './career-dist.mjs'
@@ -78,7 +79,7 @@ async function verify(browser, origin, { name, mode, path, selected, prefill, fl
       if (request.method() === 'POST' && url.pathname.endsWith('/flags/')) {
         posts.push(request.postDataJSON())
         if (mode === 'offline') return route.abort()
-        if (mode === 'timeout') await new Promise(done => setTimeout(done, 2000))
+        if (mode === 'timeout') await delay(2000)
         flagStatus = mode === 'error' ? 503 : 200
         return route.fulfill({ status: flagStatus, json: {
           flags: {
@@ -109,7 +110,14 @@ async function verify(browser, origin, { name, mode, path, selected, prefill, fl
     assert(graph.preloads.every(path => requested.has(path)), 'Missing a selected module preload')
     assert(graph.styles.every(path => requested.has(path)), 'Missing a selected stylesheet')
     if (mode === 'timeout') {
-      await page.waitForFunction(() => JSON.parse(localStorage.getItem('38-0:flags:v2') ?? '{}').flags?.career_mode === true)
+      // Poll from Node so Playwright needs no string evaluation under the release CSP.
+      const deadline = performance.now() + 5000
+      for (;;) {
+        const cached = await page.evaluate(() => JSON.parse(localStorage.getItem('38-0:flags:v2') ?? '{}').flags?.career_mode === true)
+        if (cached) break
+        assert(performance.now() < deadline, 'Late positive flag was not cached')
+        await delay(50)
+      }
     }
     const otherOnly = Object.keys(other.assets).filter(path => !(path in graph.assets || path in graphs.bootstrap.assets))
     assert.deepEqual(otherOnly.filter(path => requested.has(path)), [], 'Requested unselected assets')

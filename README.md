@@ -24,12 +24,11 @@ npm run dev
 ```
 
 `CAREER_BASELINE_SHA=<full-main-sha> npm run build` writes the site to `dist/`.
-Use the current main commit with a standalone Play entry as the reference.
-The build reads the reference from Git and produces both graphs with the same
-configuration. Use the same input for native builds and OTA verification builds. CI resolves
-main when it still has a standalone Play entry. A push integrating the split
-can use its previous main SHA. When main already packages both graphs, provide
-the reviewed standalone Play reference for the candidate as `CAREER_BASELINE_SHA`.
+Use the current main commit for each candidate. The build reads that commit from
+Git and builds both graphs with the same platform configuration. Once main has the
+split build, the reference uses its standalone Play graph build with Career disabled.
+Use the same input for native builds and OTA verification builds. CI resolves the
+current main commit for each run.
 Neither command needs a credential.
 Without a backend the build is local only. Accounts, billing, multiplayer and
 the Daily ranking need a Supabase project of your own: set `VITE_SUPABASE_URL`

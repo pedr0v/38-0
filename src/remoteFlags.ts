@@ -235,6 +235,10 @@ function load(beforeEntry = false): void {
 }
 
 function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | undefined {
+  // The Play graph stays off even if the boot request writes a positive answer for the next load.
+  if (key === 'career_mode' && typeof __CAREER_PLAY_REFERENCE__ !== 'undefined' && __CAREER_PLAY_REFERENCE__) {
+    return undefined
+  }
   load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
   return key in overrides ? overrides[key] : current[key]

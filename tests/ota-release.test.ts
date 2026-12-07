@@ -100,7 +100,7 @@ describe('OTA release pipeline', () => {
     for (const [file, sha] of Object.entries(pin.billingFiles)) {
       if (!existsSync(resolve(root, file))) expect(sha, `${file} is missing and pinned as null`).not.toBeNull()
     }
-    expect(ota).toContain('checkBillingPin({ root, allowed })')
+    expect(ota).toContain('checkBillingPin({ root, allowed, baselineSha })')
   })
 
   it('lets a billing change through only for the pinned files the release names', () => {
@@ -108,7 +108,7 @@ describe('OTA release pipeline', () => {
     // drifted file with it. It takes the files now (tests/ota-billing-pin.test.ts runs this CLI on a
     // fixture repo), and the pin keeps holding every file it leaves out.
     expect(ota).toContain('allowed = parseBillingAllowance(args)')
-    expect(ota).toContain('checkBillingPin({ root, allowed })')
+    expect(ota).toContain('checkBillingPin({ root, allowed, baselineSha })')
     expect(ota).not.toContain("flags.has('--allow-billing-change')")
   })
 

@@ -1,7 +1,7 @@
 // The billing/paywall SHA pin that `ota:verify` enforces (scripts/otaBillingPin.mjs), run on a
 // fixture tree. The fixture takes the real list of pinned paths from release/last-reviewed.json and
 // pins its own copies of them, so the only drift a case sees is the edit it makes.
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -198,8 +198,16 @@ describe('ota:verify with --allow-billing-change (real scripts/ota.mjs on a fixt
     for (const [, imported] of source.matchAll(/from '\.\/([\w.-]+\.mjs)'/g)) copyScript(root, imported)
   }
 
-  function fixtureRepo() {
+  function fixtureRepo({ referenceDrift }: { referenceDrift?: string } = {}) {
     const tree = pinnedTree()
+    const git = (...args: string[]) => execFileSync('git', args, { cwd: tree.root, encoding: 'utf8' }).trim()
+    git('init', '--quiet')
+    if (referenceDrift) drift(tree.root, referenceDrift)
+    git('add', '--', 'src')
+    git('-c', 'core.hooksPath=/dev/null', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Play reference fixture')
+    const baselineSha = git('rev-parse', 'HEAD')
+    git('update-ref', 'refs/remotes/origin/main', baselineSha)
+    if (referenceDrift) writeFile(tree.root, referenceDrift, `// pinned copy of ${referenceDrift}\n`)
     copyScript(tree.root, 'ota.mjs')
     // For `vite` (loadEnv). rmSync in afterEach removes the link, never the linked folder.
     symlinkSync(join(repoRoot, 'node_modules'), join(tree.root, 'node_modules'), 'dir')
@@ -212,7 +220,7 @@ describe('ota:verify with --allow-billing-change (real scripts/ota.mjs on a fixt
     writeFile(tree.root, 'dist/.vite/manifest.json', JSON.stringify({
       'src/careerBootstrap.ts': { file: 'assets/bootstrap.js' },
     }))
-    composeCareerDist(join(tree.root, 'dist'), join(tree.root, 'baseline'), 'a'.repeat(40))
+    composeCareerDist(join(tree.root, 'dist'), join(tree.root, 'baseline'), baselineSha)
     for (const [page, needles] of Object.entries(REQUIRED_LEGAL_PAGES)) {
       writeFile(tree.root, `dist/${page}`, `<p>${needles.join(' · ')}</p>\n`)
     }
@@ -234,6 +242,19 @@ describe('ota:verify with --allow-billing-change (real scripts/ota.mjs on a fixt
     expect(out).toContain('✓ billing/paywall files match the last reviewed release\n')
     expect(out).toContain('✓ bundle verified (f1x7ure0)')
     expect(status).toBe(0)
+  })
+
+  it('blocks reference-only drift and accepts an allowance for that file', () => {
+    const { root } = fixtureRepo({ referenceDrift: named })
+    expect(checkBillingPin({ root }).blocking).toEqual([])
+
+    const blocked = verify(root)
+    expect(blocked.out).toContain(`${named} [Play reference]`)
+    expect(blocked.status).toBe(1)
+
+    const allowed = verify(root, `${ALLOW_BILLING_CHANGE}=${named}`)
+    expect(allowed.out).toContain(`! ${named} [Play reference] differs from the pin`)
+    expect(allowed.status).toBe(0)
   })
 
   it('refuses the bare flag instead of switching the pin off', () => {

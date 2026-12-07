@@ -1,0 +1,12 @@
+diff --git a/src/index.css b/src/index.css
+--- a/src/index.css
++++ b/src/index.css
+@@ -3821,7 +3821,7 @@
+ /* On phones the rankings stack ABOVE the match history. */
+ @media (max-width: 940px) {
+   .season-layout {
+-    grid-template-columns: 1fr;
++    grid-template-columns: minmax(0, 1fr);
+     grid-template-areas: "main" "side" "history";
+   }
+   .multiplayer-live-layout.has-side {

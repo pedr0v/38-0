@@ -1,0 +1,68 @@
+name: Verify integrated Career, Radio, and Manager width
+
+on:
+  push:
+    branches: [agentes/dev-38nil/qa/pr15-integrated-visual]
+    paths:
+      - .github/workflows/qa-pr15-integrated.yml
+      - scripts/qa-pr15/**
+
+permissions: {}
+
+env:
+  RAW_REPO: https://raw.githubusercontent.com/pedr0v/38-0
+  GIT_CONFIG_NOSYSTEM: '1'
+  GIT_CONFIG_GLOBAL: /dev/null
+  GIT_NO_REPLACE_OBJECTS: '1'
+  GIT_TERMINAL_PROMPT: '0'
+
+jobs:
+  capture:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        surface: [chromium, webkit]
+        width: [360, 390, 768, 1440]
+    steps:
+      - name: Capture both 3D flag states in separate offline containers
+        shell: bash
+        env:
+          QA_SURFACE: ${{ matrix.surface }}
+          QA_WIDTH: ${{ matrix.width }}
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          qa=scripts/qa-pr15
+          mkdir -p "$qa"
+          for file in run.sh capture.mjs fixture.json manager-width.patch; do
+            curl -fsS --retry 2 "$RAW_REPO/$GITHUB_SHA/$qa/$file" -o "$qa/$file"
+          done
+          result=0
+          for flag in 1 0; do
+            QA_3D="$flag" bash "$qa/run.sh" > "$work/web-$flag.log" 2>&1 || result=1
+            marker=$(cat /proc/sys/kernel/random/uuid)
+            printf '::stop-commands::%s\n' "$marker"
+            cat "$work/web-$flag.log"
+            printf '\n::%s::\n' "$marker"
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qa-pr15-${{ matrix.surface }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/qa-pr15-evidence/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success() && matrix.surface == 'chromium' && matrix.width == 360
+        with:
+          name: qa-pr15-manager-width-preview
+          path: ${{ runner.temp }}/qa-pr15-preview/
+          if-no-files-found: error
+          retention-days: 7

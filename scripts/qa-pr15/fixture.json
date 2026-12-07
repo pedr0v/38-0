@@ -1,0 +1,3640 @@
+{
+  "config": {
+    "league": "english",
+    "mode": "roundRobin",
+    "formationId": "4-3-3",
+    "style": "balanced",
+    "teamName": "TEST XI",
+    "encyclopedia": false,
+    "manager": true,
+    "stars": false,
+    "seed": 21,
+    "engineVersion": 8
+  },
+  "season": {
+    "id": 1,
+    "mode": "roundRobin",
+    "league": "english",
+    "teams": [
+      {
+        "id": "user",
+        "name": "TEST XI",
+        "shortName": "U",
+        "colors": {
+          "primary": "#000",
+          "secondary": "#fff"
+        },
+        "ratings": {
+          "def": 81.8,
+          "mid": 85.66666666666667,
+          "atk": 83.33333333333333,
+          "overall": 83.49666666666667
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": true
+      },
+      {
+        "id": "2011-man-united",
+        "sourceLeague": "english",
+        "name": "Manchester United 2011",
+        "shortName": "MUN",
+        "colors": {
+          "primary": "#DA291C",
+          "secondary": "#FFE500"
+        },
+        "ratings": {
+          "def": 82.6,
+          "mid": 81,
+          "atk": 85,
+          "overall": 82.96
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2019-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2019",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 83.8,
+          "mid": 85.5,
+          "atk": 84,
+          "overall": 84.38
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2021-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2021",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 85.2,
+          "mid": 85.75,
+          "atk": 81,
+          "overall": 83.895
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "1984-liverpool",
+        "sourceLeague": "english",
+        "name": "Liverpool 1984",
+        "shortName": "LIV",
+        "colors": {
+          "primary": "#C8102E",
+          "secondary": "#FFFFFF"
+        },
+        "ratings": {
+          "def": 81.8,
+          "mid": 85.75,
+          "atk": 83.5,
+          "overall": 83.57999999999998
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "1998-man-united",
+        "sourceLeague": "english",
+        "name": "Manchester United 1998",
+        "shortName": "MUN",
+        "colors": {
+          "primary": "#DA291C",
+          "secondary": "#FBE122"
+        },
+        "ratings": {
+          "def": 82,
+          "mid": 84,
+          "atk": 82.5,
+          "overall": 82.77499999999999
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2008-man-united",
+        "sourceLeague": "english",
+        "name": "Manchester United 2008",
+        "shortName": "MUN",
+        "colors": {
+          "primary": "#DA291C",
+          "secondary": "#FFE500"
+        },
+        "ratings": {
+          "def": 84,
+          "mid": 83.5,
+          "atk": 90,
+          "overall": 85.95
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "1994-man-united",
+        "sourceLeague": "english",
+        "name": "Manchester United 1994",
+        "shortName": "MUN",
+        "colors": {
+          "primary": "#DA291C",
+          "secondary": "#FBE122"
+        },
+        "ratings": {
+          "def": 82.4,
+          "mid": 82.75,
+          "atk": 85.5,
+          "overall": 83.59
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "1981-liverpool",
+        "sourceLeague": "english",
+        "name": "Liverpool 1981",
+        "shortName": "LIV",
+        "colors": {
+          "primary": "#C8102E",
+          "secondary": "#00B2A9"
+        },
+        "ratings": {
+          "def": 83.4,
+          "mid": 81.25,
+          "atk": 83.5,
+          "overall": 82.78999999999999
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2013-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2013",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#FFFFFF"
+        },
+        "ratings": {
+          "def": 80.6,
+          "mid": 82,
+          "atk": 85.5,
+          "overall": 82.73499999999999
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2024-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2024",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 83.2,
+          "mid": 86.75,
+          "atk": 85.5,
+          "overall": 85.07
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2020-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2020",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 83.8,
+          "mid": 85.25,
+          "atk": 84,
+          "overall": 84.305
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2022-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2022",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 85,
+          "mid": 86.25,
+          "atk": 82,
+          "overall": 84.325
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2006-chelsea",
+        "sourceLeague": "english",
+        "name": "Chelsea 2006",
+        "shortName": "CHE",
+        "colors": {
+          "primary": "#034694",
+          "secondary": "#FFFFFF"
+        },
+        "ratings": {
+          "def": 84.2,
+          "mid": 85.25,
+          "atk": 85,
+          "overall": 84.795
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "1988-liverpool",
+        "sourceLeague": "english",
+        "name": "Liverpool 1988",
+        "shortName": "LIV",
+        "colors": {
+          "primary": "#C8102E",
+          "secondary": "#FFFFFF"
+        },
+        "ratings": {
+          "def": 80.8,
+          "mid": 83,
+          "atk": 84.5,
+          "overall": 82.755
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2010-chelsea",
+        "sourceLeague": "english",
+        "name": "Chelsea 2010",
+        "shortName": "CHE",
+        "colors": {
+          "primary": "#034694",
+          "secondary": "#FFFFFF"
+        },
+        "ratings": {
+          "def": 84.2,
+          "mid": 82.75,
+          "atk": 84.5,
+          "overall": 83.87
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "1979-liverpool",
+        "sourceLeague": "english",
+        "name": "Liverpool 1979",
+        "shortName": "LIV",
+        "colors": {
+          "primary": "#C8102E",
+          "secondary": "#00B2A9"
+        },
+        "ratings": {
+          "def": 83.2,
+          "mid": 83.5,
+          "atk": 87,
+          "overall": 84.62
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2012-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2012",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 82.8,
+          "mid": 84.5,
+          "atk": 87,
+          "overall": 84.78
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2018-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City 2018",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 83.4,
+          "mid": 86.75,
+          "atk": 84,
+          "overall": 84.61500000000001
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      },
+      {
+        "id": "2026-man-city",
+        "sourceLeague": "english",
+        "name": "Manchester City",
+        "shortName": "MCI",
+        "colors": {
+          "primary": "#6CABDD",
+          "secondary": "#1C2C5B"
+        },
+        "ratings": {
+          "def": 83.2,
+          "mid": 85,
+          "atk": 85,
+          "overall": 84.36999999999999
+        },
+        "mods": {
+          "own": 1,
+          "opp": 1
+        },
+        "form": 0,
+        "isUser": false
+      }
+    ],
+    "xiByTeam": [
+      [
+        {
+          "pos": "GOL",
+          "name": "Player 0",
+          "overall": 81
+        },
+        {
+          "pos": "LD",
+          "name": "Player 1",
+          "overall": 79
+        },
+        {
+          "pos": "ZAG",
+          "name": "Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Player 3",
+          "overall": 84
+        },
+        {
+          "pos": "LE",
+          "name": "Player 4",
+          "overall": 81
+        },
+        {
+          "pos": "VOL",
+          "name": "Player 5",
+          "overall": 84
+        },
+        {
+          "pos": "MEI",
+          "name": "Player 6",
+          "overall": 90
+        },
+        {
+          "pos": "MEI",
+          "name": "Player 7",
+          "overall": 83
+        },
+        {
+          "pos": "PD",
+          "name": "Player 8",
+          "overall": 91
+        },
+        {
+          "pos": "CA",
+          "name": "Player 9",
+          "overall": 84
+        },
+        {
+          "pos": "PE",
+          "name": "Player 10",
+          "overall": 75
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 1 Player 1",
+          "overall": 82
+        },
+        {
+          "pos": "LD",
+          "name": "Club 1 Player 2",
+          "overall": 76
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 1 Player 3",
+          "overall": 87
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 1 Player 4",
+          "overall": 85
+        },
+        {
+          "pos": "LE",
+          "name": "Club 1 Player 5",
+          "overall": 83
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 1 Player 6",
+          "overall": 82
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 1 Player 7",
+          "overall": 78
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 1 Player 8",
+          "overall": 81
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 1 Player 9",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 1 Player 10",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 1 Player 11",
+          "overall": 87
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 2 Player 1",
+          "overall": 86
+        },
+        {
+          "pos": "LD",
+          "name": "Club 2 Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 2 Player 3",
+          "overall": 82
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 2 Player 4",
+          "overall": 83
+        },
+        {
+          "pos": "LE",
+          "name": "Club 2 Player 5",
+          "overall": 84
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 2 Player 6",
+          "overall": 85
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 2 Player 7",
+          "overall": 82
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 2 Player 8",
+          "overall": 88
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 2 Player 9",
+          "overall": 87
+        },
+        {
+          "pos": "CA",
+          "name": "Club 2 Player 10",
+          "overall": 88
+        },
+        {
+          "pos": "CA",
+          "name": "Club 2 Player 11",
+          "overall": 80
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 3 Player 1",
+          "overall": 88
+        },
+        {
+          "pos": "LD",
+          "name": "Club 3 Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 3 Player 3",
+          "overall": 87
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 3 Player 4",
+          "overall": 83
+        },
+        {
+          "pos": "LE",
+          "name": "Club 3 Player 5",
+          "overall": 84
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 3 Player 6",
+          "overall": 85
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 3 Player 7",
+          "overall": 84
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 3 Player 8",
+          "overall": 91
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 3 Player 9",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 3 Player 10",
+          "overall": 82
+        },
+        {
+          "pos": "CA",
+          "name": "Club 3 Player 11",
+          "overall": 80
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 4 Player 1",
+          "overall": 82
+        },
+        {
+          "pos": "LD",
+          "name": "Club 4 Player 2",
+          "overall": 82
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 4 Player 3",
+          "overall": 86
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 4 Player 4",
+          "overall": 80
+        },
+        {
+          "pos": "LE",
+          "name": "Club 4 Player 5",
+          "overall": 79
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 4 Player 6",
+          "overall": 88
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 4 Player 7",
+          "overall": 84
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 4 Player 8",
+          "overall": 90
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 4 Player 9",
+          "overall": 81
+        },
+        {
+          "pos": "CA",
+          "name": "Club 4 Player 10",
+          "overall": 88
+        },
+        {
+          "pos": "CA",
+          "name": "Club 4 Player 11",
+          "overall": 79
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 5 Player 1",
+          "overall": 87
+        },
+        {
+          "pos": "LD",
+          "name": "Club 5 Player 2",
+          "overall": 81
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 5 Player 3",
+          "overall": 82
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 5 Player 4",
+          "overall": 78
+        },
+        {
+          "pos": "LE",
+          "name": "Club 5 Player 5",
+          "overall": 82
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 5 Player 6",
+          "overall": 86
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 5 Player 7",
+          "overall": 79
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 5 Player 8",
+          "overall": 86
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 5 Player 9",
+          "overall": 85
+        },
+        {
+          "pos": "CA",
+          "name": "Club 5 Player 10",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 5 Player 11",
+          "overall": 82
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 6 Player 1",
+          "overall": 85
+        },
+        {
+          "pos": "LD",
+          "name": "Club 6 Player 2",
+          "overall": 79
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 6 Player 3",
+          "overall": 87
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 6 Player 4",
+          "overall": 86
+        },
+        {
+          "pos": "LE",
+          "name": "Club 6 Player 5",
+          "overall": 83
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 6 Player 6",
+          "overall": 82
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 6 Player 7",
+          "overall": 81
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 6 Player 8",
+          "overall": 85
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 6 Player 9",
+          "overall": 86
+        },
+        {
+          "pos": "CA",
+          "name": "Club 6 Player 10",
+          "overall": 92
+        },
+        {
+          "pos": "CA",
+          "name": "Club 6 Player 11",
+          "overall": 88
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 7 Player 1",
+          "overall": 88
+        },
+        {
+          "pos": "LD",
+          "name": "Club 7 Player 2",
+          "overall": 77
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 7 Player 3",
+          "overall": 83
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 7 Player 4",
+          "overall": 81
+        },
+        {
+          "pos": "LE",
+          "name": "Club 7 Player 5",
+          "overall": 83
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 7 Player 6",
+          "overall": 84
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 7 Player 7",
+          "overall": 84
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 7 Player 8",
+          "overall": 79
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 7 Player 9",
+          "overall": 84
+        },
+        {
+          "pos": "CA",
+          "name": "Club 7 Player 10",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 7 Player 11",
+          "overall": 88
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 8 Player 1",
+          "overall": 85
+        },
+        {
+          "pos": "LD",
+          "name": "Club 8 Player 2",
+          "overall": 83
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 8 Player 3",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 8 Player 4",
+          "overall": 82
+        },
+        {
+          "pos": "LE",
+          "name": "Club 8 Player 5",
+          "overall": 83
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 8 Player 6",
+          "overall": 87
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 8 Player 7",
+          "overall": 75
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 8 Player 8",
+          "overall": 80
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 8 Player 9",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 8 Player 10",
+          "overall": 89
+        },
+        {
+          "pos": "CA",
+          "name": "Club 8 Player 11",
+          "overall": 78
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 9 Player 1",
+          "overall": 82
+        },
+        {
+          "pos": "LD",
+          "name": "Club 9 Player 2",
+          "overall": 81
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 9 Player 3",
+          "overall": 85
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 9 Player 4",
+          "overall": 77
+        },
+        {
+          "pos": "LE",
+          "name": "Club 9 Player 5",
+          "overall": 78
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 9 Player 6",
+          "overall": 86
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 9 Player 7",
+          "overall": 77
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 9 Player 8",
+          "overall": 85
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 9 Player 9",
+          "overall": 80
+        },
+        {
+          "pos": "CA",
+          "name": "Club 9 Player 10",
+          "overall": 87
+        },
+        {
+          "pos": "CA",
+          "name": "Club 9 Player 11",
+          "overall": 84
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 10 Player 1",
+          "overall": 87
+        },
+        {
+          "pos": "LD",
+          "name": "Club 10 Player 2",
+          "overall": 82
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 10 Player 3",
+          "overall": 85
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 10 Player 4",
+          "overall": 81
+        },
+        {
+          "pos": "LE",
+          "name": "Club 10 Player 5",
+          "overall": 81
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 10 Player 6",
+          "overall": 89
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 10 Player 7",
+          "overall": 82
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 10 Player 8",
+          "overall": 89
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 10 Player 9",
+          "overall": 87
+        },
+        {
+          "pos": "CA",
+          "name": "Club 10 Player 10",
+          "overall": 90
+        },
+        {
+          "pos": "CA",
+          "name": "Club 10 Player 11",
+          "overall": 81
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 11 Player 1",
+          "overall": 88
+        },
+        {
+          "pos": "LD",
+          "name": "Club 11 Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 11 Player 3",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 11 Player 4",
+          "overall": 83
+        },
+        {
+          "pos": "LE",
+          "name": "Club 11 Player 5",
+          "overall": 80
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 11 Player 6",
+          "overall": 83
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 11 Player 7",
+          "overall": 82
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 11 Player 8",
+          "overall": 91
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 11 Player 9",
+          "overall": 85
+        },
+        {
+          "pos": "CA",
+          "name": "Club 11 Player 10",
+          "overall": 88
+        },
+        {
+          "pos": "CA",
+          "name": "Club 11 Player 11",
+          "overall": 80
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 12 Player 1",
+          "overall": 88
+        },
+        {
+          "pos": "LD",
+          "name": "Club 12 Player 2",
+          "overall": 83
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 12 Player 3",
+          "overall": 86
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 12 Player 4",
+          "overall": 83
+        },
+        {
+          "pos": "LE",
+          "name": "Club 12 Player 5",
+          "overall": 85
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 12 Player 6",
+          "overall": 86
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 12 Player 7",
+          "overall": 83
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 12 Player 8",
+          "overall": 91
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 12 Player 9",
+          "overall": 85
+        },
+        {
+          "pos": "CA",
+          "name": "Club 12 Player 10",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 12 Player 11",
+          "overall": 81
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 13 Player 1",
+          "overall": 87
+        },
+        {
+          "pos": "LD",
+          "name": "Club 13 Player 2",
+          "overall": 79
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 13 Player 3",
+          "overall": 88
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 13 Player 4",
+          "overall": 85
+        },
+        {
+          "pos": "LE",
+          "name": "Club 13 Player 5",
+          "overall": 82
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 13 Player 6",
+          "overall": 85
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 13 Player 7",
+          "overall": 84
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 13 Player 8",
+          "overall": 89
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 13 Player 9",
+          "overall": 83
+        },
+        {
+          "pos": "CA",
+          "name": "Club 13 Player 10",
+          "overall": 87
+        },
+        {
+          "pos": "CA",
+          "name": "Club 13 Player 11",
+          "overall": 83
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 14 Player 1",
+          "overall": 82
+        },
+        {
+          "pos": "LD",
+          "name": "Club 14 Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 14 Player 3",
+          "overall": 86
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 14 Player 4",
+          "overall": 78
+        },
+        {
+          "pos": "LE",
+          "name": "Club 14 Player 5",
+          "overall": 74
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 14 Player 6",
+          "overall": 82
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 14 Player 7",
+          "overall": 80
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 14 Player 8",
+          "overall": 88
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 14 Player 9",
+          "overall": 82
+        },
+        {
+          "pos": "CA",
+          "name": "Club 14 Player 10",
+          "overall": 84
+        },
+        {
+          "pos": "CA",
+          "name": "Club 14 Player 11",
+          "overall": 85
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 15 Player 1",
+          "overall": 86
+        },
+        {
+          "pos": "LD",
+          "name": "Club 15 Player 2",
+          "overall": 81
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 15 Player 3",
+          "overall": 86
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 15 Player 4",
+          "overall": 83
+        },
+        {
+          "pos": "LE",
+          "name": "Club 15 Player 5",
+          "overall": 85
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 15 Player 6",
+          "overall": 84
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 15 Player 7",
+          "overall": 81
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 15 Player 8",
+          "overall": 88
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 15 Player 9",
+          "overall": 78
+        },
+        {
+          "pos": "CA",
+          "name": "Club 15 Player 10",
+          "overall": 88
+        },
+        {
+          "pos": "CA",
+          "name": "Club 15 Player 11",
+          "overall": 81
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 16 Player 1",
+          "overall": 86
+        },
+        {
+          "pos": "LD",
+          "name": "Club 16 Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 16 Player 3",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 16 Player 4",
+          "overall": 83
+        },
+        {
+          "pos": "LE",
+          "name": "Club 16 Player 5",
+          "overall": 79
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 16 Player 6",
+          "overall": 88
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 16 Player 7",
+          "overall": 82
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 16 Player 8",
+          "overall": 80
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 16 Player 9",
+          "overall": 84
+        },
+        {
+          "pos": "CA",
+          "name": "Club 16 Player 10",
+          "overall": 84
+        },
+        {
+          "pos": "CA",
+          "name": "Club 16 Player 11",
+          "overall": 90
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 17 Player 1",
+          "overall": 84
+        },
+        {
+          "pos": "LD",
+          "name": "Club 17 Player 2",
+          "overall": 83
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 17 Player 3",
+          "overall": 87
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 17 Player 4",
+          "overall": 80
+        },
+        {
+          "pos": "LE",
+          "name": "Club 17 Player 5",
+          "overall": 80
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 17 Player 6",
+          "overall": 87
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 17 Player 7",
+          "overall": 80
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 17 Player 8",
+          "overall": 89
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 17 Player 9",
+          "overall": 82
+        },
+        {
+          "pos": "CA",
+          "name": "Club 17 Player 10",
+          "overall": 89
+        },
+        {
+          "pos": "CA",
+          "name": "Club 17 Player 11",
+          "overall": 85
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 18 Player 1",
+          "overall": 86
+        },
+        {
+          "pos": "LD",
+          "name": "Club 18 Player 2",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 18 Player 3",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 18 Player 4",
+          "overall": 82
+        },
+        {
+          "pos": "LE",
+          "name": "Club 18 Player 5",
+          "overall": 81
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 18 Player 6",
+          "overall": 85
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 18 Player 7",
+          "overall": 82
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 18 Player 8",
+          "overall": 92
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 18 Player 9",
+          "overall": 88
+        },
+        {
+          "pos": "CA",
+          "name": "Club 18 Player 10",
+          "overall": 88
+        },
+        {
+          "pos": "CA",
+          "name": "Club 18 Player 11",
+          "overall": 80
+        }
+      ],
+      [
+        {
+          "pos": "GOL",
+          "name": "Club 19 Player 1",
+          "overall": 86
+        },
+        {
+          "pos": "LD",
+          "name": "Club 19 Player 2",
+          "overall": 80
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 19 Player 3",
+          "overall": 84
+        },
+        {
+          "pos": "ZAG",
+          "name": "Club 19 Player 4",
+          "overall": 82
+        },
+        {
+          "pos": "LE",
+          "name": "Club 19 Player 5",
+          "overall": 84
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 19 Player 6",
+          "overall": 86
+        },
+        {
+          "pos": "VOL",
+          "name": "Club 19 Player 7",
+          "overall": 84
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 19 Player 8",
+          "overall": 85
+        },
+        {
+          "pos": "MEI",
+          "name": "Club 19 Player 9",
+          "overall": 85
+        },
+        {
+          "pos": "CA",
+          "name": "Club 19 Player 10",
+          "overall": 91
+        },
+        {
+          "pos": "CA",
+          "name": "Club 19 Player 11",
+          "overall": 79
+        }
+      ]
+    ],
+    "playerForm": {},
+    "userIndex": 0,
+    "fixtures": [
+      [
+        {
+          "home": 0,
+          "away": 19
+        },
+        {
+          "home": 1,
+          "away": 18
+        },
+        {
+          "home": 2,
+          "away": 17
+        },
+        {
+          "home": 3,
+          "away": 16
+        },
+        {
+          "home": 4,
+          "away": 15
+        },
+        {
+          "home": 5,
+          "away": 14
+        },
+        {
+          "home": 6,
+          "away": 13
+        },
+        {
+          "home": 7,
+          "away": 12
+        },
+        {
+          "home": 8,
+          "away": 11
+        },
+        {
+          "home": 9,
+          "away": 10
+        }
+      ],
+      [
+        {
+          "home": 18,
+          "away": 0
+        },
+        {
+          "home": 17,
+          "away": 19
+        },
+        {
+          "home": 16,
+          "away": 1
+        },
+        {
+          "home": 15,
+          "away": 2
+        },
+        {
+          "home": 14,
+          "away": 3
+        },
+        {
+          "home": 13,
+          "away": 4
+        },
+        {
+          "home": 12,
+          "away": 5
+        },
+        {
+          "home": 11,
+          "away": 6
+        },
+        {
+          "home": 10,
+          "away": 7
+        },
+        {
+          "home": 9,
+          "away": 8
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 17
+        },
+        {
+          "home": 18,
+          "away": 16
+        },
+        {
+          "home": 19,
+          "away": 15
+        },
+        {
+          "home": 1,
+          "away": 14
+        },
+        {
+          "home": 2,
+          "away": 13
+        },
+        {
+          "home": 3,
+          "away": 12
+        },
+        {
+          "home": 4,
+          "away": 11
+        },
+        {
+          "home": 5,
+          "away": 10
+        },
+        {
+          "home": 6,
+          "away": 9
+        },
+        {
+          "home": 7,
+          "away": 8
+        }
+      ],
+      [
+        {
+          "home": 16,
+          "away": 0
+        },
+        {
+          "home": 15,
+          "away": 17
+        },
+        {
+          "home": 14,
+          "away": 18
+        },
+        {
+          "home": 13,
+          "away": 19
+        },
+        {
+          "home": 12,
+          "away": 1
+        },
+        {
+          "home": 11,
+          "away": 2
+        },
+        {
+          "home": 10,
+          "away": 3
+        },
+        {
+          "home": 9,
+          "away": 4
+        },
+        {
+          "home": 8,
+          "away": 5
+        },
+        {
+          "home": 7,
+          "away": 6
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 15
+        },
+        {
+          "home": 16,
+          "away": 14
+        },
+        {
+          "home": 17,
+          "away": 13
+        },
+        {
+          "home": 18,
+          "away": 12
+        },
+        {
+          "home": 19,
+          "away": 11
+        },
+        {
+          "home": 1,
+          "away": 10
+        },
+        {
+          "home": 2,
+          "away": 9
+        },
+        {
+          "home": 3,
+          "away": 8
+        },
+        {
+          "home": 4,
+          "away": 7
+        },
+        {
+          "home": 5,
+          "away": 6
+        }
+      ],
+      [
+        {
+          "home": 14,
+          "away": 0
+        },
+        {
+          "home": 13,
+          "away": 15
+        },
+        {
+          "home": 12,
+          "away": 16
+        },
+        {
+          "home": 11,
+          "away": 17
+        },
+        {
+          "home": 10,
+          "away": 18
+        },
+        {
+          "home": 9,
+          "away": 19
+        },
+        {
+          "home": 8,
+          "away": 1
+        },
+        {
+          "home": 7,
+          "away": 2
+        },
+        {
+          "home": 6,
+          "away": 3
+        },
+        {
+          "home": 5,
+          "away": 4
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 13
+        },
+        {
+          "home": 14,
+          "away": 12
+        },
+        {
+          "home": 15,
+          "away": 11
+        },
+        {
+          "home": 16,
+          "away": 10
+        },
+        {
+          "home": 17,
+          "away": 9
+        },
+        {
+          "home": 18,
+          "away": 8
+        },
+        {
+          "home": 19,
+          "away": 7
+        },
+        {
+          "home": 1,
+          "away": 6
+        },
+        {
+          "home": 2,
+          "away": 5
+        },
+        {
+          "home": 3,
+          "away": 4
+        }
+      ],
+      [
+        {
+          "home": 12,
+          "away": 0
+        },
+        {
+          "home": 11,
+          "away": 13
+        },
+        {
+          "home": 10,
+          "away": 14
+        },
+        {
+          "home": 9,
+          "away": 15
+        },
+        {
+          "home": 8,
+          "away": 16
+        },
+        {
+          "home": 7,
+          "away": 17
+        },
+        {
+          "home": 6,
+          "away": 18
+        },
+        {
+          "home": 5,
+          "away": 19
+        },
+        {
+          "home": 4,
+          "away": 1
+        },
+        {
+          "home": 3,
+          "away": 2
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 11
+        },
+        {
+          "home": 12,
+          "away": 10
+        },
+        {
+          "home": 13,
+          "away": 9
+        },
+        {
+          "home": 14,
+          "away": 8
+        },
+        {
+          "home": 15,
+          "away": 7
+        },
+        {
+          "home": 16,
+          "away": 6
+        },
+        {
+          "home": 17,
+          "away": 5
+        },
+        {
+          "home": 18,
+          "away": 4
+        },
+        {
+          "home": 19,
+          "away": 3
+        },
+        {
+          "home": 1,
+          "away": 2
+        }
+      ],
+      [
+        {
+          "home": 10,
+          "away": 0
+        },
+        {
+          "home": 9,
+          "away": 11
+        },
+        {
+          "home": 8,
+          "away": 12
+        },
+        {
+          "home": 7,
+          "away": 13
+        },
+        {
+          "home": 6,
+          "away": 14
+        },
+        {
+          "home": 5,
+          "away": 15
+        },
+        {
+          "home": 4,
+          "away": 16
+        },
+        {
+          "home": 3,
+          "away": 17
+        },
+        {
+          "home": 2,
+          "away": 18
+        },
+        {
+          "home": 1,
+          "away": 19
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 9
+        },
+        {
+          "home": 10,
+          "away": 8
+        },
+        {
+          "home": 11,
+          "away": 7
+        },
+        {
+          "home": 12,
+          "away": 6
+        },
+        {
+          "home": 13,
+          "away": 5
+        },
+        {
+          "home": 14,
+          "away": 4
+        },
+        {
+          "home": 15,
+          "away": 3
+        },
+        {
+          "home": 16,
+          "away": 2
+        },
+        {
+          "home": 17,
+          "away": 1
+        },
+        {
+          "home": 18,
+          "away": 19
+        }
+      ],
+      [
+        {
+          "home": 8,
+          "away": 0
+        },
+        {
+          "home": 7,
+          "away": 9
+        },
+        {
+          "home": 6,
+          "away": 10
+        },
+        {
+          "home": 5,
+          "away": 11
+        },
+        {
+          "home": 4,
+          "away": 12
+        },
+        {
+          "home": 3,
+          "away": 13
+        },
+        {
+          "home": 2,
+          "away": 14
+        },
+        {
+          "home": 1,
+          "away": 15
+        },
+        {
+          "home": 19,
+          "away": 16
+        },
+        {
+          "home": 18,
+          "away": 17
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 7
+        },
+        {
+          "home": 8,
+          "away": 6
+        },
+        {
+          "home": 9,
+          "away": 5
+        },
+        {
+          "home": 10,
+          "away": 4
+        },
+        {
+          "home": 11,
+          "away": 3
+        },
+        {
+          "home": 12,
+          "away": 2
+        },
+        {
+          "home": 13,
+          "away": 1
+        },
+        {
+          "home": 14,
+          "away": 19
+        },
+        {
+          "home": 15,
+          "away": 18
+        },
+        {
+          "home": 16,
+          "away": 17
+        }
+      ],
+      [
+        {
+          "home": 6,
+          "away": 0
+        },
+        {
+          "home": 5,
+          "away": 7
+        },
+        {
+          "home": 4,
+          "away": 8
+        },
+        {
+          "home": 3,
+          "away": 9
+        },
+        {
+          "home": 2,
+          "away": 10
+        },
+        {
+          "home": 1,
+          "away": 11
+        },
+        {
+          "home": 19,
+          "away": 12
+        },
+        {
+          "home": 18,
+          "away": 13
+        },
+        {
+          "home": 17,
+          "away": 14
+        },
+        {
+          "home": 16,
+          "away": 15
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 5
+        },
+        {
+          "home": 6,
+          "away": 4
+        },
+        {
+          "home": 7,
+          "away": 3
+        },
+        {
+          "home": 8,
+          "away": 2
+        },
+        {
+          "home": 9,
+          "away": 1
+        },
+        {
+          "home": 10,
+          "away": 19
+        },
+        {
+          "home": 11,
+          "away": 18
+        },
+        {
+          "home": 12,
+          "away": 17
+        },
+        {
+          "home": 13,
+          "away": 16
+        },
+        {
+          "home": 14,
+          "away": 15
+        }
+      ],
+      [
+        {
+          "home": 4,
+          "away": 0
+        },
+        {
+          "home": 3,
+          "away": 5
+        },
+        {
+          "home": 2,
+          "away": 6
+        },
+        {
+          "home": 1,
+          "away": 7
+        },
+        {
+          "home": 19,
+          "away": 8
+        },
+        {
+          "home": 18,
+          "away": 9
+        },
+        {
+          "home": 17,
+          "away": 10
+        },
+        {
+          "home": 16,
+          "away": 11
+        },
+        {
+          "home": 15,
+          "away": 12
+        },
+        {
+          "home": 14,
+          "away": 13
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 3
+        },
+        {
+          "home": 4,
+          "away": 2
+        },
+        {
+          "home": 5,
+          "away": 1
+        },
+        {
+          "home": 6,
+          "away": 19
+        },
+        {
+          "home": 7,
+          "away": 18
+        },
+        {
+          "home": 8,
+          "away": 17
+        },
+        {
+          "home": 9,
+          "away": 16
+        },
+        {
+          "home": 10,
+          "away": 15
+        },
+        {
+          "home": 11,
+          "away": 14
+        },
+        {
+          "home": 12,
+          "away": 13
+        }
+      ],
+      [
+        {
+          "home": 2,
+          "away": 0
+        },
+        {
+          "home": 1,
+          "away": 3
+        },
+        {
+          "home": 19,
+          "away": 4
+        },
+        {
+          "home": 18,
+          "away": 5
+        },
+        {
+          "home": 17,
+          "away": 6
+        },
+        {
+          "home": 16,
+          "away": 7
+        },
+        {
+          "home": 15,
+          "away": 8
+        },
+        {
+          "home": 14,
+          "away": 9
+        },
+        {
+          "home": 13,
+          "away": 10
+        },
+        {
+          "home": 12,
+          "away": 11
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 1
+        },
+        {
+          "home": 2,
+          "away": 19
+        },
+        {
+          "home": 3,
+          "away": 18
+        },
+        {
+          "home": 4,
+          "away": 17
+        },
+        {
+          "home": 5,
+          "away": 16
+        },
+        {
+          "home": 6,
+          "away": 15
+        },
+        {
+          "home": 7,
+          "away": 14
+        },
+        {
+          "home": 8,
+          "away": 13
+        },
+        {
+          "home": 9,
+          "away": 12
+        },
+        {
+          "home": 10,
+          "away": 11
+        }
+      ],
+      [
+        {
+          "home": 19,
+          "away": 0
+        },
+        {
+          "home": 18,
+          "away": 1
+        },
+        {
+          "home": 17,
+          "away": 2
+        },
+        {
+          "home": 16,
+          "away": 3
+        },
+        {
+          "home": 15,
+          "away": 4
+        },
+        {
+          "home": 14,
+          "away": 5
+        },
+        {
+          "home": 13,
+          "away": 6
+        },
+        {
+          "home": 12,
+          "away": 7
+        },
+        {
+          "home": 11,
+          "away": 8
+        },
+        {
+          "home": 10,
+          "away": 9
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 18
+        },
+        {
+          "home": 19,
+          "away": 17
+        },
+        {
+          "home": 1,
+          "away": 16
+        },
+        {
+          "home": 2,
+          "away": 15
+        },
+        {
+          "home": 3,
+          "away": 14
+        },
+        {
+          "home": 4,
+          "away": 13
+        },
+        {
+          "home": 5,
+          "away": 12
+        },
+        {
+          "home": 6,
+          "away": 11
+        },
+        {
+          "home": 7,
+          "away": 10
+        },
+        {
+          "home": 8,
+          "away": 9
+        }
+      ],
+      [
+        {
+          "home": 17,
+          "away": 0
+        },
+        {
+          "home": 16,
+          "away": 18
+        },
+        {
+          "home": 15,
+          "away": 19
+        },
+        {
+          "home": 14,
+          "away": 1
+        },
+        {
+          "home": 13,
+          "away": 2
+        },
+        {
+          "home": 12,
+          "away": 3
+        },
+        {
+          "home": 11,
+          "away": 4
+        },
+        {
+          "home": 10,
+          "away": 5
+        },
+        {
+          "home": 9,
+          "away": 6
+        },
+        {
+          "home": 8,
+          "away": 7
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 16
+        },
+        {
+          "home": 17,
+          "away": 15
+        },
+        {
+          "home": 18,
+          "away": 14
+        },
+        {
+          "home": 19,
+          "away": 13
+        },
+        {
+          "home": 1,
+          "away": 12
+        },
+        {
+          "home": 2,
+          "away": 11
+        },
+        {
+          "home": 3,
+          "away": 10
+        },
+        {
+          "home": 4,
+          "away": 9
+        },
+        {
+          "home": 5,
+          "away": 8
+        },
+        {
+          "home": 6,
+          "away": 7
+        }
+      ],
+      [
+        {
+          "home": 15,
+          "away": 0
+        },
+        {
+          "home": 14,
+          "away": 16
+        },
+        {
+          "home": 13,
+          "away": 17
+        },
+        {
+          "home": 12,
+          "away": 18
+        },
+        {
+          "home": 11,
+          "away": 19
+        },
+        {
+          "home": 10,
+          "away": 1
+        },
+        {
+          "home": 9,
+          "away": 2
+        },
+        {
+          "home": 8,
+          "away": 3
+        },
+        {
+          "home": 7,
+          "away": 4
+        },
+        {
+          "home": 6,
+          "away": 5
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 14
+        },
+        {
+          "home": 15,
+          "away": 13
+        },
+        {
+          "home": 16,
+          "away": 12
+        },
+        {
+          "home": 17,
+          "away": 11
+        },
+        {
+          "home": 18,
+          "away": 10
+        },
+        {
+          "home": 19,
+          "away": 9
+        },
+        {
+          "home": 1,
+          "away": 8
+        },
+        {
+          "home": 2,
+          "away": 7
+        },
+        {
+          "home": 3,
+          "away": 6
+        },
+        {
+          "home": 4,
+          "away": 5
+        }
+      ],
+      [
+        {
+          "home": 13,
+          "away": 0
+        },
+        {
+          "home": 12,
+          "away": 14
+        },
+        {
+          "home": 11,
+          "away": 15
+        },
+        {
+          "home": 10,
+          "away": 16
+        },
+        {
+          "home": 9,
+          "away": 17
+        },
+        {
+          "home": 8,
+          "away": 18
+        },
+        {
+          "home": 7,
+          "away": 19
+        },
+        {
+          "home": 6,
+          "away": 1
+        },
+        {
+          "home": 5,
+          "away": 2
+        },
+        {
+          "home": 4,
+          "away": 3
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 12
+        },
+        {
+          "home": 13,
+          "away": 11
+        },
+        {
+          "home": 14,
+          "away": 10
+        },
+        {
+          "home": 15,
+          "away": 9
+        },
+        {
+          "home": 16,
+          "away": 8
+        },
+        {
+          "home": 17,
+          "away": 7
+        },
+        {
+          "home": 18,
+          "away": 6
+        },
+        {
+          "home": 19,
+          "away": 5
+        },
+        {
+          "home": 1,
+          "away": 4
+        },
+        {
+          "home": 2,
+          "away": 3
+        }
+      ],
+      [
+        {
+          "home": 11,
+          "away": 0
+        },
+        {
+          "home": 10,
+          "away": 12
+        },
+        {
+          "home": 9,
+          "away": 13
+        },
+        {
+          "home": 8,
+          "away": 14
+        },
+        {
+          "home": 7,
+          "away": 15
+        },
+        {
+          "home": 6,
+          "away": 16
+        },
+        {
+          "home": 5,
+          "away": 17
+        },
+        {
+          "home": 4,
+          "away": 18
+        },
+        {
+          "home": 3,
+          "away": 19
+        },
+        {
+          "home": 2,
+          "away": 1
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 10
+        },
+        {
+          "home": 11,
+          "away": 9
+        },
+        {
+          "home": 12,
+          "away": 8
+        },
+        {
+          "home": 13,
+          "away": 7
+        },
+        {
+          "home": 14,
+          "away": 6
+        },
+        {
+          "home": 15,
+          "away": 5
+        },
+        {
+          "home": 16,
+          "away": 4
+        },
+        {
+          "home": 17,
+          "away": 3
+        },
+        {
+          "home": 18,
+          "away": 2
+        },
+        {
+          "home": 19,
+          "away": 1
+        }
+      ],
+      [
+        {
+          "home": 9,
+          "away": 0
+        },
+        {
+          "home": 8,
+          "away": 10
+        },
+        {
+          "home": 7,
+          "away": 11
+        },
+        {
+          "home": 6,
+          "away": 12
+        },
+        {
+          "home": 5,
+          "away": 13
+        },
+        {
+          "home": 4,
+          "away": 14
+        },
+        {
+          "home": 3,
+          "away": 15
+        },
+        {
+          "home": 2,
+          "away": 16
+        },
+        {
+          "home": 1,
+          "away": 17
+        },
+        {
+          "home": 19,
+          "away": 18
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 8
+        },
+        {
+          "home": 9,
+          "away": 7
+        },
+        {
+          "home": 10,
+          "away": 6
+        },
+        {
+          "home": 11,
+          "away": 5
+        },
+        {
+          "home": 12,
+          "away": 4
+        },
+        {
+          "home": 13,
+          "away": 3
+        },
+        {
+          "home": 14,
+          "away": 2
+        },
+        {
+          "home": 15,
+          "away": 1
+        },
+        {
+          "home": 16,
+          "away": 19
+        },
+        {
+          "home": 17,
+          "away": 18
+        }
+      ],
+      [
+        {
+          "home": 7,
+          "away": 0
+        },
+        {
+          "home": 6,
+          "away": 8
+        },
+        {
+          "home": 5,
+          "away": 9
+        },
+        {
+          "home": 4,
+          "away": 10
+        },
+        {
+          "home": 3,
+          "away": 11
+        },
+        {
+          "home": 2,
+          "away": 12
+        },
+        {
+          "home": 1,
+          "away": 13
+        },
+        {
+          "home": 19,
+          "away": 14
+        },
+        {
+          "home": 18,
+          "away": 15
+        },
+        {
+          "home": 17,
+          "away": 16
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 6
+        },
+        {
+          "home": 7,
+          "away": 5
+        },
+        {
+          "home": 8,
+          "away": 4
+        },
+        {
+          "home": 9,
+          "away": 3
+        },
+        {
+          "home": 10,
+          "away": 2
+        },
+        {
+          "home": 11,
+          "away": 1
+        },
+        {
+          "home": 12,
+          "away": 19
+        },
+        {
+          "home": 13,
+          "away": 18
+        },
+        {
+          "home": 14,
+          "away": 17
+        },
+        {
+          "home": 15,
+          "away": 16
+        }
+      ],
+      [
+        {
+          "home": 5,
+          "away": 0
+        },
+        {
+          "home": 4,
+          "away": 6
+        },
+        {
+          "home": 3,
+          "away": 7
+        },
+        {
+          "home": 2,
+          "away": 8
+        },
+        {
+          "home": 1,
+          "away": 9
+        },
+        {
+          "home": 19,
+          "away": 10
+        },
+        {
+          "home": 18,
+          "away": 11
+        },
+        {
+          "home": 17,
+          "away": 12
+        },
+        {
+          "home": 16,
+          "away": 13
+        },
+        {
+          "home": 15,
+          "away": 14
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 4
+        },
+        {
+          "home": 5,
+          "away": 3
+        },
+        {
+          "home": 6,
+          "away": 2
+        },
+        {
+          "home": 7,
+          "away": 1
+        },
+        {
+          "home": 8,
+          "away": 19
+        },
+        {
+          "home": 9,
+          "away": 18
+        },
+        {
+          "home": 10,
+          "away": 17
+        },
+        {
+          "home": 11,
+          "away": 16
+        },
+        {
+          "home": 12,
+          "away": 15
+        },
+        {
+          "home": 13,
+          "away": 14
+        }
+      ],
+      [
+        {
+          "home": 3,
+          "away": 0
+        },
+        {
+          "home": 2,
+          "away": 4
+        },
+        {
+          "home": 1,
+          "away": 5
+        },
+        {
+          "home": 19,
+          "away": 6
+        },
+        {
+          "home": 18,
+          "away": 7
+        },
+        {
+          "home": 17,
+          "away": 8
+        },
+        {
+          "home": 16,
+          "away": 9
+        },
+        {
+          "home": 15,
+          "away": 10
+        },
+        {
+          "home": 14,
+          "away": 11
+        },
+        {
+          "home": 13,
+          "away": 12
+        }
+      ],
+      [
+        {
+          "home": 0,
+          "away": 2
+        },
+        {
+          "home": 3,
+          "away": 1
+        },
+        {
+          "home": 4,
+          "away": 19
+        },
+        {
+          "home": 5,
+          "away": 18
+        },
+        {
+          "home": 6,
+          "away": 17
+        },
+        {
+          "home": 7,
+          "away": 16
+        },
+        {
+          "home": 8,
+          "away": 15
+        },
+        {
+          "home": 9,
+          "away": 14
+        },
+        {
+          "home": 10,
+          "away": 13
+        },
+        {
+          "home": 11,
+          "away": 12
+        }
+      ],
+      [
+        {
+          "home": 1,
+          "away": 0
+        },
+        {
+          "home": 19,
+          "away": 2
+        },
+        {
+          "home": 18,
+          "away": 3
+        },
+        {
+          "home": 17,
+          "away": 4
+        },
+        {
+          "home": 16,
+          "away": 5
+        },
+        {
+          "home": 15,
+          "away": 6
+        },
+        {
+          "home": 14,
+          "away": 7
+        },
+        {
+          "home": 13,
+          "away": 8
+        },
+        {
+          "home": 12,
+          "away": 9
+        },
+        {
+          "home": 11,
+          "away": 10
+        }
+      ]
+    ],
+    "round": 0,
+    "table": [
+      {
+        "team": 0,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 1,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 2,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 3,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 4,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 5,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 6,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 7,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 8,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 9,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 10,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 11,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 12,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 13,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 14,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 15,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 16,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 17,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 18,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      },
+      {
+        "team": 19,
+        "pts": 0,
+        "w": 0,
+        "d": 0,
+        "l": 0,
+        "gf": 0,
+        "ga": 0
+      }
+    ],
+    "history": [],
+    "phase": "league",
+    "goals": {},
+    "assists": {}
+  },
+  "roster": [
+    {
+      "name": "Player 0",
+      "pos": [
+        "GOL"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 1",
+      "pos": [
+        "LD"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 2",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 3",
+      "pos": [
+        "ZAG"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 4",
+      "pos": [
+        "LE"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 5",
+      "pos": [
+        "VOL"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 6",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 7",
+      "pos": [
+        "MEI"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 8",
+      "pos": [
+        "PD"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 9",
+      "pos": [
+        "CA"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    },
+    {
+      "name": "Player 10",
+      "pos": [
+        "PE"
+      ],
+      "overall": 82,
+      "club": "Fixture",
+      "year": 2000,
+      "squadId": "fixture",
+      "yellowCards": 0,
+      "suspendedGames": 0,
+      "injuredGames": 0,
+      "fatigue": 0
+    }
+  ],
+  "lineup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "picks": [],
+  "userXI": [
+    {
+      "pos": "GOL",
+      "name": "Player 0",
+      "overall": 81
+    },
+    {
+      "pos": "LD",
+      "name": "Player 1",
+      "overall": 79
+    },
+    {
+      "pos": "ZAG",
+      "name": "Player 2",
+      "overall": 84
+    },
+    {
+      "pos": "ZAG",
+      "name": "Player 3",
+      "overall": 84
+    },
+    {
+      "pos": "LE",
+      "name": "Player 4",
+      "overall": 81
+    },
+    {
+      "pos": "VOL",
+      "name": "Player 5",
+      "overall": 84
+    },
+    {
+      "pos": "MEI",
+      "name": "Player 6",
+      "overall": 90
+    },
+    {
+      "pos": "MEI",
+      "name": "Player 7",
+      "overall": 83
+    },
+    {
+      "pos": "PD",
+      "name": "Player 8",
+      "overall": 91
+    },
+    {
+      "pos": "CA",
+      "name": "Player 9",
+      "overall": 84
+    },
+    {
+      "pos": "PE",
+      "name": "Player 10",
+      "overall": 75
+    }
+  ],
+  "userTeam": {
+    "id": "user",
+    "name": "TEST XI",
+    "shortName": "U",
+    "colors": {
+      "primary": "#000",
+      "secondary": "#fff"
+    },
+    "ratings": {
+      "def": 81.8,
+      "mid": 85.66666666666667,
+      "atk": 83.33333333333333,
+      "overall": 83.49666666666667
+    },
+    "mods": {
+      "own": 1,
+      "opp": 1
+    },
+    "form": 0,
+    "isUser": true
+  },
+  "rngState": 3737980112,
+  "savedAt": "2026-12-06T23:44:25.807Z",
+  "savedAtMs": 1796600665807
+}

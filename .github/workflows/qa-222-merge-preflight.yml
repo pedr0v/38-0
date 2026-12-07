@@ -1,0 +1,62 @@
+name: QA 222 Git merge preflight
+on:
+  push:
+    branches: [qa/hosted-merge-preflight-222]
+    paths: [.github/workflows/qa-222-merge-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  merge-preflight:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify the pinned revisions and inspect merge conflicts
+        shell: bash
+        run: |
+          #!/usr/bin/env bash
+          # Run from a trusted workflow on a fresh, read-only GitHub-hosted runner.
+          set -euo pipefail
+          : "${RUNNER_TEMP:?Required GitHub Actions runner temp directory}"
+          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+          test "${GITHUB_REPOSITORY:-}" = pedr0v/38-0
+          
+          base=0749285aa546f0f1ffdb60b3c7078b3559ff4d4d
+          original=b49b5b94a60202c1f4ee9c1d8813827fe809c386
+          original_parent=e066a5b8d83cf178b0323c1e7d60e2c21da8ea71
+          repo=https://github.com/pedr0v/38-0.git
+          scratch=$(mktemp -d "$RUNNER_TEMP/38nil-222.XXXXXX")
+          trap 'rm -rf "$scratch"' EXIT
+          out="$RUNNER_TEMP/38nil-222-preflight"
+          mkdir "$out"
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          
+          git init --bare --quiet "$scratch/repo"
+          cd "$scratch/repo"
+          git -c credential.helper= fetch --quiet --no-tags --no-recurse-submodules "$repo" \
+            '+refs/heads/integration/career-3d:refs/heads/integration' \
+            '+refs/pull/9/head:refs/heads/original'
+          test "$(git rev-parse refs/heads/integration)" = "$base"
+          test "$(git rev-parse refs/heads/original)" = "$original"
+          test "$(git show --format=%P -s "$original")" = "$original_parent"
+          git merge-base --is-ancestor "$original_parent" "$base"
+          
+          printf 'base=%s\noriginal=%s\noriginal_parent=%s\n' "$base" "$original" "$original_parent" > "$out/refs.txt"
+          git ls-tree -rz "$original" > "$out/original-tree.z"
+          git diff --no-ext-diff --no-textconv --binary "$original_parent" "$original" > "$out/original.diff"
+          merge_status=0
+          git merge-tree --write-tree "$base" "$original" > "$out/merge-tree.txt" || merge_status=$?
+          test "$merge_status" -le 1
+          printf 'merge_tree_exit=%s\n' "$merge_status" >> "$out/refs.txt"
+          # Upload the files as evidence. Do not interpret or execute their contents.
+      - name: Upload Git evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-222-merge-preflight
+          path: |
+            ${{ runner.temp }}/38nil-222-preflight/refs.txt
+            ${{ runner.temp }}/38nil-222-preflight/original-tree.z
+            ${{ runner.temp }}/38nil-222-preflight/original.diff
+            ${{ runner.temp }}/38nil-222-preflight/merge-tree.txt
+          if-no-files-found: error
+          retention-days: 7

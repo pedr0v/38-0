@@ -1,0 +1,100 @@
+name: Verify the existing 3D reference copy
+
+on:
+  push:
+    branches: [agentes/dev-38nil/qa/verify-clean-3d-reference]
+    paths: [.github/workflows/qa-221-clean-copy-control.yml]
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.repository == 'pedr0v/38-0' && github.actor == 'pedr0v'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    env:
+      SOURCE_RUN: '47721850076'
+      SOURCE_ARTIFACT: '16017338215'
+      SOURCE_ARTIFACT_DIGEST: sha256:f0cb57cd8eb7fceae8220a2d03e304663d0f92f7bbddecd3901426b71be811e1
+      SOURCE_WORKFLOW: 84a81988dff130042c04030e43b907258b6220df
+      SOURCE_COMMIT: b49b5b94a60202c1f4ee9c1d8813827fe809c386
+      SOURCE_VIDEO_DIGEST: 9721c895edf5ec752eddfbb64005b267e4f636ca26bfbc21ab26dfe85178806b
+      EXPORTER_COMMIT: 8c65851770be6229fa29ded0ee1aa0d9d9f4137c
+      EXPORTER_DIGEST: b24407b271c331adba7da941f9b754940277eab50a8f7f79e421ed743169ffb9
+      FIXTURE_DIGEST: 729a128c5e02d1e34cfeefd78310d6028d1ca21da375c8370a7e780839f9f7d9
+      METADATA_DIGEST: 1f1bfdb15cc6ee3734dd140ef2d5b34c4e79d96991c8b45b5df7533d938c667e
+      REVIEW_COPY_DIGEST: 3a63a2a4929232a8737378f5d16322d0ff584198b0e917ae6c386bce552eb3b4
+      FRAME_DIGEST: 960375bc9e0a1ee35b9f030abf5c31bfdaec3c47429c17d07ae31a8709637efb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/qa-221
+          sparse-checkout-cone-mode: false
+      - name: Retrieve the pinned recording with read access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(gh run view "$SOURCE_RUN" --repo pedr0v/38-0 --json headSha --jq .headSha)" = "$SOURCE_WORKFLOW"
+          gh api "repos/pedr0v/38-0/actions/artifacts/$SOURCE_ARTIFACT" |
+            jq -e --arg run "$SOURCE_RUN" --arg digest "$SOURCE_ARTIFACT_DIGEST" \
+              '.workflow_run.id == ($run | tonumber) and .digest == $digest and .name == "qa-221-original" and (.expired | not)' >/dev/null
+          gh run download "$SOURCE_RUN" --repo pedr0v/38-0 --name qa-221-original --dir "$RUNNER_TEMP/qa-221-input"
+      - name: Verify fixture, remux and compare decoded frame hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          incoming="$RUNNER_TEMP/qa-221-input/manager-solo.webm"
+          staged="$RUNNER_TEMP/qa-221-verified-copy"
+          proof="$RUNNER_TEMP/qa-221-proof"
+          exporter=scripts/qa-221/validate-evidence.mjs
+          fixture=scripts/qa-221/fixture.json
+          mkdir "$staged" "$proof"
+          test -f "$incoming" && test ! -L "$incoming"
+          printf '%s  %s\n' "$SOURCE_VIDEO_DIGEST" "$incoming" "$EXPORTER_DIGEST" "$exporter" "$FIXTURE_DIGEST" "$fixture" | sha256sum --strict -c -
+          encoder=$(ffprobe -v error -protocol_whitelist file -f matroska -select_streams v:0 -show_entries stream_tags=ENCODER -of default=nw=1:nk=1 "$incoming")
+          [[ "$encoder" =~ ^Lavc[0-9.]+\ libvpx$ ]]
+          ffmpeg -nostdin -v error -protocol_whitelist file -f matroska -i "$incoming" \
+            -map 0:v:0 -map_metadata -1 -map_chapters -1 -c:v copy \
+            -metadata:s:v:0 "encoder=$encoder" "$staged/manager-solo.webm"
+          node --input-type=module - "$staged" "$fixture" <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import { publicEvidence } from './scripts/qa-221/validate-evidence.mjs'
+          const [output, fixture] = process.argv.slice(2)
+          writeFileSync(`${output}/evidence.json`, JSON.stringify(publicEvidence(readFileSync(fixture)), null, 2) + '\n', { flag: 'wx' })
+          NODE
+          node "$exporter" "$staged" "$fixture"
+          printf '%s  %s\n' "$METADATA_DIGEST" "$staged/evidence.json" | sha256sum --strict -c -
+          frame_hashes() {
+            ffmpeg -nostdin -v error -protocol_whitelist file -f matroska -i "$1" \
+              -map 0:v:0 -threads 1 -f framehash -hash sha256 - | sed '/^#software:/d'
+          }
+          frame_hashes "$incoming" > "$staged/source.frames.sha256"
+          frame_hashes "$staged/manager-solo.webm" > "$staged/copy.frames.sha256"
+          cmp "$staged/source.frames.sha256" "$staged/copy.frames.sha256"
+          printf '%s  %s\n' "$FRAME_DIGEST" "$staged/copy.frames.sha256" | sha256sum --strict -c -
+          frames=$(awk '!/^#/ { n++ } END { print n }' "$staged/copy.frames.sha256")
+          test "$frames" = 2440
+          copy_digest=$(sha256sum "$staged/manager-solo.webm" | cut -d ' ' -f 1)
+          jq -n --arg sourceRun "$SOURCE_RUN" --arg sourceArtifact "$SOURCE_ARTIFACT" \
+            --arg sourceCommit "$SOURCE_COMMIT" --arg sourceVideoDigest "$SOURCE_VIDEO_DIGEST" \
+            --arg exporterCommit "$EXPORTER_COMMIT" --arg exporterDigest "$EXPORTER_DIGEST" \
+            --arg fixtureDigest "$FIXTURE_DIGEST" --arg metadataDigest "$METADATA_DIGEST" \
+            --arg reviewCopyDigest "$REVIEW_COPY_DIGEST" --arg runnerCopyDigest "$copy_digest" \
+            --arg frameDigest "$FRAME_DIGEST" --argjson frames "$frames" \
+            '{sourceRun:$sourceRun, sourceArtifact:$sourceArtifact, sourceCommit:$sourceCommit, sourceVideoDigest:$sourceVideoDigest, exporterCommit:$exporterCommit, exporterDigest:$exporterDigest, fixtureDigest:$fixtureDigest, metadataDigest:$metadataDigest, reviewCopyDigest:$reviewCopyDigest, runnerCopyDigest:$runnerCopyDigest, frameDigest:$frameDigest, frames:$frames}' \
+            > "$proof/control.json"
+          cat "$proof/control.json"
+      - name: Upload the control report for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-221-clean-copy-control-report
+          path: ${{ runner.temp }}/qa-221-proof/control.json
+          if-no-files-found: error
+          retention-days: 7

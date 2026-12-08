@@ -591,11 +591,12 @@ export async function resolvePendingCareerBoot() {
   void refreshFlags(true)
   await remoteFlagsReady(CAREER_BOOT_WAIT_MS)
   const career = analyticsOptedOut() ? undefined : overrides.career_mode ?? cachedCareerValue()
-  // If the wait expired, the entry may see a newer shell answer by the time it mounts.
-  // Leave the static shell hidden; the entry can still mount as soon as its graph loads.
-  const phoneShell = !inFlight && matchesLayout(PHONE_QUERY) && isOn('mobile_web_shell', valueOf('mobile_web_shell', true))
-  const desktopShell = !inFlight && matchesLayout(DESKTOP_QUERY) && isOn('desktop_shell', valueOf('desktop_shell', true))
-  return { career, phoneShell, desktopShell }
+  // After a timeout, the mounted entry owns the first visible navigation.
+  const shell = inFlight ? null : {
+    phone: matchesLayout(PHONE_QUERY) && isOn('mobile_web_shell', valueOf('mobile_web_shell', true)),
+    desktop: matchesLayout(DESKTOP_QUERY) && isOn('desktop_shell', valueOf('desktop_shell', true)),
+  }
+  return { career, shell }
 }
 
 /** Pin the first-paint decision before selecting a graph or mounting the app. */

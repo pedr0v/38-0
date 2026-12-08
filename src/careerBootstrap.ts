@@ -23,8 +23,12 @@ async function boot() {
   const pending = root.getAttribute('data-career-boot-flag') === 'pending'
   if (pending) {
     const decision = await resolvePendingCareerBoot()
-    root.classList.toggle('app-shell', decision.phoneShell)
-    root.classList.toggle('app-shell-rail', decision.desktopShell)
+    // If the request is still pending, keep all static navigation hidden until React replaces it.
+    if (decision.shell) {
+      root.classList.toggle('app-shell', decision.shell.phone)
+      root.classList.toggle('app-shell-rail', decision.shell.desktop)
+      root.removeAttribute('data-career-shell-pending')
+    }
     root.setAttribute('data-career-boot-flag', JSON.stringify(decision.career ?? null))
     root.removeAttribute('data-career-deep-link')
   }

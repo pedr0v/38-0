@@ -132,6 +132,7 @@
 	          }
 	        }
 	        root.setAttribute('data-career-boot-flag', careerPending ? 'pending' : JSON.stringify(careerFlag === undefined ? null : careerFlag))
+	        if (careerPending) root.setAttribute('data-career-shell-pending', '')
 	        if (flagOn(careerFlag)) root.classList.add('career-first-paint')
 	        // The app shell of the site (src/appShell.ts): up to 640px with the `mobile_web_shell` flag
 	        // on, the app header and the tab bar in place of the site header; from 1024px with the
@@ -873,8 +874,11 @@
           padding-left: max(var(--app-page-pad), var(--safe-left));
         }
       }
-      html[data-career-boot-flag="pending"] #root > [data-shell-rail] .app-rail-nav,
-      html[data-career-boot-flag="pending"] #root > .app-tabbar[data-shell-phone],
+      /* While the shell is undecided, only the mounted app may show navigation. */
+      html[data-career-shell-pending] #root > [data-shell-rail],
+      html[data-career-shell-pending] #root > .app-header[data-shell-phone],
+      html[data-career-shell-pending] #root > .app-tabbar[data-shell-phone],
+      html[data-career-shell-pending] #root > [data-shell-page] > .site-header,
       html[data-career-boot-flag="pending"][data-career-deep-link] #root [data-shell-phone-home] { visibility: hidden; }
       html:not(.career-first-paint) #root > [data-shell-rail] [data-tab="career"],
       html:not(.career-first-paint) #root > [data-shell-phone] [data-tab="career"] { display: none; }

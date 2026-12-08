@@ -47,7 +47,7 @@ async function appSaysRail(): Promise<boolean> {
   return desktopAppShellOn(window.matchMedia(DESKTOP_QUERY).matches)
 }
 
-const CACHE = '38-0:flags:v2'
+const CACHE = '38-0:flags:v3'
 const OVERRIDE = '38-0:flags:override:v1'
 const OPT_OUT = '38-0:analytics:opt-out:v1'
 const cache = (flags: unknown, extra: Record<string, unknown> = {}) => JSON.stringify({ v: 1, at: Date.now(), flags, ...extra })

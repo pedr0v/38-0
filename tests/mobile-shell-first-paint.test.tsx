@@ -415,7 +415,8 @@ describe('the static header, masthead and tab bar of index.html', () => {
 
   it.each([390, 1440])('draws the saved Career tab from first paint at %dpx', async (at) => {
     const { CACHE } = await flagKeys()
-    const storage = { [CACHE]: JSON.stringify({ v: 1, at: Date.now(), flags: { career_mode: true } }) }
+    const now = Date.now()
+    const storage = { [CACHE]: JSON.stringify({ v: 1, at: now, careerAt: now, flags: { career_mode: true } }) }
     const on = staticPage({ at, path: '/carreira', storage })
     const off = staticPage({ at, path: '/carreira' })
     try {

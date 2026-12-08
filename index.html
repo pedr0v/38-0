@@ -115,14 +115,14 @@
 	        // A storage failure leaves Career off and the web shell on its default.
 	        var optedOut = true
 	        try { optedOut = localStorage.getItem('38-0:analytics:opt-out:v1') === '1' } catch (e) {}
-	        var answer = optedOut ? null : readJson('38-0:flags:v2')
+	        var answer = optedOut ? null : readJson('38-0:flags:v3')
 	        var cached = answer && answer.v === 1 ? answer.flags : null
 	        // Pin before the first paint. The graph picker and the mounted app read the same raw
 	        // value. Like remoteFlags.ts, keep a positive cached answer for at most 12 hours.
 	        var careerFlag
 	        if (!optedOut && !root.hasAttribute('data-career-play-reference')) {
 	          careerFlag = flagOf(overrides, 'career_mode')
-	          var careerAt = answer && (answer.careerAt === undefined ? answer.at : answer.careerAt)
+	          var careerAt = answer && answer.careerAt
 	          var age = typeof careerAt === 'number' && careerAt > 0 ? Date.now() - careerAt : Infinity
 	          if (careerFlag === undefined && age >= 0 && age < 12 * 60 * 60 * 1000) careerFlag = flagOf(cached, 'career_mode')
 	        }

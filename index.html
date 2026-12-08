@@ -123,7 +123,7 @@
 	              }
 	              var flag = flagOf(readJson('38-0:flags:override:v1'))
 	              if (flag === undefined && localStorage.getItem('38-0:analytics:opt-out:v1') !== '1') {
-	                var answer = readJson('38-0:flags:v2')
+	                var answer = readJson('38-0:flags:v3')
 	                if (answer && typeof answer === 'object' && answer.v === 1) flag = flagOf(answer.flags)
 	              }
 	              return flag === undefined || flag === true || (typeof flag === 'string' && flag !== 'control')

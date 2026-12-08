@@ -13,7 +13,7 @@ import { LazyMatchPitchViewer } from '../components/LazyMatchPitchViewer'
 import type { MatchPitchStatus } from '../components/MatchPitchViewer'
 import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
 import type { PeriodEndRequest } from '../match3d/period'
-import { MATCH_3D_ENABLED } from '../match3d/flag'
+import { match3dEnabled } from '../match3d/flag'
 import { soloMatchKits } from '../match3d/kits'
 import type { ClubIdentity } from '../clubIdentity'
 import { PitchMap, type PitchMapSlot } from '../components/PitchMap'
@@ -518,8 +518,8 @@ export function Season({
   }, [shell, broadcastActive])
   // The segment on view in the app shell, kept per match: every match opens on Lances.
   const matchKey = live ? `fan:${season.id}:${season.history.length}` : liveMatch ? `manager:${season.id}:${season.history.length}` : null
-  const kitAccount = MATCH_3D_ENABLED && manager && !config.daily && !config.practice &&
-    matchKey && auth.isRegistered && auth.patron ? auth.userId : null
+  const kitAccount = manager && !config.daily && !config.practice && matchKey && match3dEnabled() &&
+    auth.isRegistered && auth.patron ? auth.userId : null
   const [clubKitProfile, setClubKitProfile] = useState<{ account: string; matchKey: string; identity: ClubIdentity } | null>(null)
   if (clubKitProfile && (clubKitProfile.account !== kitAccount || clubKitProfile.matchKey !== matchKey)) {
     setClubKitProfile(null)
@@ -2594,7 +2594,7 @@ export function Season({
     const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
     const userKitTeam = (seasonWorldCupMatch ? season.worldCupTeam : null) ?? season.teams[season.userIndex]
     const opponentKitTeam = season.teams[opponent]
-    const pitchViewer = MATCH_3D_ENABLED && manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey ? (
+    const pitchViewer = manager && !config.daily && !config.practice && matchKey !== null && pitchTimedOut !== matchKey && match3dEnabled() ? (
       <LazyMatchPitchViewer
         key={matchKey}
         matchKey={matchKey}

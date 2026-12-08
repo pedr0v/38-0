@@ -14,7 +14,7 @@ import { EN_SHELL_COPY } from '../functions/_home-static.generated'
 import { AppBellIcon, AppTabIcon } from '../src/components/appShell/AppNavIcon'
 import type { Lang } from '../src/i18n'
 import { appTabs } from '../src/shellEvents'
-import { bootShellClasses, indexHtml, widthMedia } from './shell-boot'
+import { bootShell, bootShellClasses, indexHtml, widthMedia } from './shell-boot'
 
 const shellCss = readFileSync(resolve(__dirname, '..', 'src/components/appShell/AppShell.css'), 'utf8')
 
@@ -87,6 +87,28 @@ describe('the boot script of index.html', () => {
     if (caseWidth) width = caseWidth
     expect(bootSaysRail()).toBe(rail)
     expect(await appSaysRail()).toBe(rail)
+  })
+
+  it.each([
+    ['/play', '38-0:save', false, false, true],
+    ['/play/', '38-0:draft-progress', false, false, true],
+    ['/play', '38-0:save:user:fixture:orphan', true, false, true],
+    ['/play', '38-0:save:user:fixture', false, false, false],
+    ['/play', '38-0:career-season:v1', false, false, false],
+    ['/play', null, false, false, false],
+    ['/', '38-0:save', false, false, false],
+    ['/play?challenge=fixture', '38-0:save', false, false, false],
+    ['/play', '38-0:save', false, true, false],
+  ] as const)('only defers navigation for a web campaign resume (%s, %s, %s, %s)', (path, slot, storedAuth, native, defer) => {
+    const previous = window.location.href
+    window.history.replaceState(null, '', path)
+    try {
+      if (slot) localStorage.setItem(slot, '{}')
+      const boot = bootShell({ composed: true, storedAuth, native })
+      expect(boot.hasAttribute('data-play-resume')).toBe(defer)
+    } finally {
+      window.history.replaceState(null, '', previous)
+    }
   })
 
   it('never draws the rail in the store apps', () => {

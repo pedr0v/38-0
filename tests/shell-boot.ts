@@ -10,12 +10,14 @@ export const indexHtml = readFileSync(resolve(__dirname, '..', 'index.html'), 'u
 const bootDecision = /(var root = document\.documentElement[\s\S]*?)window\.__38ZERO_BOOT/.exec(indexHtml)?.[1]
 
 /** The classes and Career decision the boot script leaves on <html>. */
-export function bootShell({ native = false, composed = false }: { native?: boolean; composed?: boolean } = {}) {
+export function bootShell({ native = false, composed = false, storedAuth = false }: { native?: boolean; composed?: boolean; storedAuth?: boolean } = {}) {
   if (!bootDecision) throw new Error('index.html: the app shell block of the boot script was not found')
   const root = document.createElement('html')
   if (native) root.classList.add('native-shell')
   if (composed) root.setAttribute('data-career-composed', '')
-  new Function('document', 'localStorage', 'matchMedia', bootDecision)({ documentElement: root }, window.localStorage, window.matchMedia)
+  new Function('document', 'localStorage', 'matchMedia', 'location', 'params', 'storedAuth', bootDecision)(
+    { documentElement: root }, window.localStorage, window.matchMedia, window.location, new URLSearchParams(window.location.search), storedAuth,
+  )
   root.classList.remove('native-shell')
   return root
 }

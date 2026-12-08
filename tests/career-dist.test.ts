@@ -50,6 +50,7 @@ describe('composed Career dist', () => {
     expect(readFileSync(join(candidate, 'assets', 'play.js'))).toEqual(readFileSync(join(baseline, 'assets', 'play.js')))
     const html = readFileSync(join(candidate, 'index.html'), 'utf8')
     expect([...html.matchAll(/<script type="module"[^>]+src="([^"]+)"/g)].map(match => match[1])).toEqual(['/assets/bootstrap.js'])
+    expect(html).toMatch(/<html data-career-composed\b/)
     expect(html).not.toMatch(/<link[^>]+\/assets\//)
     expect(verifyCareerDist(candidate)?.baseline.entry).toBe('/assets/play.js')
     rmSync(join(candidate, 'assets', 'lazy.js'))

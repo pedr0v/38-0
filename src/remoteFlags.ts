@@ -93,6 +93,7 @@ export const REMOTE_FLAGS_REFRESH_AFTER_MS = 12 * 60 * 60_000
 // load that sent it does not try again.
 export const REMOTE_FLAGS_RETRY_AFTER_MS = 60 * 60_000
 const REQUEST_TIMEOUT_MS = 5000
+const CAREER_BOOT_WAIT_MS = 3000
 const PHONE_QUERY = '(max-width: 640px)'
 
 type Snapshot = Partial<Record<RemoteFlagKey, RemoteFlagValue>>
@@ -246,6 +247,11 @@ function load(beforeEntry = false): void {
   }
 }
 
+function cachedCareerValue(): RemoteFlagValue | undefined {
+  const age = Date.now() - careerAt
+  return careerAt > 0 && age >= 0 && age < REMOTE_FLAGS_REFRESH_AFTER_MS ? current.career_mode : undefined
+}
+
 function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | undefined {
   // The Play graph stays off even if the boot request writes a positive answer for the next load.
   if (key === 'career_mode' && typeof __CAREER_PLAY_REFERENCE__ !== 'undefined' && __CAREER_PLAY_REFERENCE__) {
@@ -264,8 +270,7 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
     }
     if (key in overrides) return overrides[key]
     // Fallback for callers without index.html. An expired positive must not survive offline.
-    const age = Date.now() - careerAt
-    return careerAt > 0 && age >= 0 && age < REMOTE_FLAGS_REFRESH_AFTER_MS ? current[key] : undefined
+    return cachedCareerValue()
   }
   return key in overrides ? overrides[key] : current[key]
 }
@@ -498,8 +503,12 @@ function due(now: number): boolean {
  * throws; the answer is for the next page load, or for a flag nobody read yet in this one.
  */
 export function refreshRemoteFlags(): Promise<void> {
+  return refreshFlags(false)
+}
+
+function refreshFlags(beforeEntry: boolean): Promise<void> {
   try {
-    load()
+    load(beforeEntry)
     if (inFlight) return inFlight
     readCache()
     const now = Date.now()
@@ -511,6 +520,17 @@ export function refreshRemoteFlags(): Promise<void> {
     askedAt = now
     askedHere = true
     writeCache()
+    // The separate Play graph can only see an early request through the stored timestamp.
+    // If storage refuses it, let the app entry own the request so the two graphs cannot both ask.
+    if (beforeEntry) {
+      const persisted = parseJson(storageGet(REMOTE_FLAGS_CACHE_KEY))
+      if (!isRecord(persisted) || persisted.asked !== now) {
+        askedAt = timeOf(isRecord(persisted) ? persisted.asked : null)
+        askedHere = false
+        settle()
+        return Promise.resolve()
+      }
+    }
     inFlight = request(body).finally(() => {
       inFlight = null
       settle()
@@ -563,6 +583,13 @@ function onDistinctId(id: string | null): void {
   } catch {
     // Fail-open.
   }
+}
+
+/** A composed web shell with no viable decision gives its first answer a bounded head start. */
+export async function pendingCareerBootValue(): Promise<RemoteFlagValue | undefined> {
+  void refreshFlags(true)
+  await remoteFlagsReady(CAREER_BOOT_WAIT_MS)
+  return analyticsOptedOut() ? undefined : overrides.career_mode ?? cachedCareerValue()
 }
 
 /** Pin the first-paint decision before selecting a graph or mounting the app. */

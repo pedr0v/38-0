@@ -1277,6 +1277,101 @@ describe('Career entry selection', () => {
     knownDevice()
   })
 
+  it('selects the Career graph on the first cold web visit when its answer arrives during boot', async () => {
+    localStorage.removeItem(ID_KEY)
+    let finish!: (response: Response) => void
+    const fetcher = stubFetch(() => new Promise(resolve => { finish = resolve }))
+    const root = document.documentElement
+    const manifest = document.createElement('script')
+    manifest.id = 'career-entry-graphs'
+    manifest.type = 'application/json'
+    manifest.textContent = JSON.stringify({
+      baseline: { entry: '/assets/play-test.js', preloads: [], styles: [] },
+      career: { entry: '/assets/career-test.js', preloads: [], styles: [] },
+    })
+    document.body.append(manifest)
+    const boot = bootShell({ composed: true })
+    root.setAttribute('data-career-boot-flag', boot.getAttribute('data-career-boot-flag')!)
+    const oldPath = window.location.pathname
+    history.replaceState(null, '', '/carreira')
+    const chosen = () => document.querySelector<HTMLScriptElement>('script[src$="-test.js"]')?.getAttribute('src')
+    try {
+      await import('../src/careerBootstrap')
+      expect(fetcher).toHaveBeenCalledTimes(1)
+      expect(chosen()).toBeUndefined()
+      finish(answerWith({ career_mode: { enabled: true } }))
+      await vi.waitFor(() => expect(chosen()).toBe('/assets/career-test.js'))
+      expect(window.location.pathname).toBe('/carreira')
+      expect(root.classList.contains('career-first-paint')).toBe(true)
+      const { flags } = await modules()
+      expect(flags.selectCareerAtBoot()).toBe(true)
+      await flags.refreshRemoteFlags()
+      expect(fetcher).toHaveBeenCalledTimes(1)
+    } finally {
+      document.querySelector('script[src$="-test.js"]')?.remove()
+      manifest.remove()
+      root.classList.remove('career-first-paint')
+      root.removeAttribute('data-career-boot-flag')
+      history.replaceState(null, '', oldPath)
+    }
+  })
+
+  it('lets a late answer reach the next navigation without a second request from Play', async () => {
+    const { flags } = await modules()
+    const answer = Promise.withResolvers<Response>()
+    const fetcher = stubFetch(() => answer.promise)
+    vi.useFakeTimers()
+    const decision = flags.pendingCareerBootValue()
+    await vi.advanceTimersByTimeAsync(3000)
+    await expect(decision).resolves.toBeUndefined()
+
+    vi.resetModules()
+    vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
+    const play = await modules()
+    await play.flags.refreshRemoteFlags()
+    answer.resolve(answerWith({ career_mode: { enabled: true } }))
+    await flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(play.flags.selectCareerAtBoot()).toBe(false)
+    expect(bootShell({ composed: true }).getAttribute('data-career-boot-flag')).toBe('true')
+  })
+
+  it('leaves the request to Play when the bootstrap cannot store its timestamp', async () => {
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    const { flags } = await modules()
+    const store = localStorage
+    vi.stubGlobal('localStorage', {
+      getItem: store.getItem.bind(store),
+      removeItem: store.removeItem.bind(store),
+      setItem(key: string, value: string) {
+        if (key === CACHE_KEY) throw new Error('quota')
+        store.setItem(key, value)
+      },
+    })
+    await expect(flags.pendingCareerBootValue()).resolves.toBeUndefined()
+    expect(fetcher).not.toHaveBeenCalled()
+
+    vi.resetModules()
+    vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
+    const play = await modules()
+    await play.flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('only holds the composed web shell while a decision is missing', () => {
+    const attribute = 'data-career-boot-flag'
+    expect(bootShell().getAttribute(attribute)).toBe('null')
+    expect(bootShell({ composed: true, native: true }).getAttribute(attribute)).toBe('null')
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('pending')
+    cache({})
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('null')
+    localStorage.removeItem(CACHE_KEY)
+    localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ career_mode: 'control' }))
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('"control"')
+    localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('null')
+  })
+
   it.each([false, true])('pins the cold graph before a slow answer, native=%s', async (native) => {
     device.native = native
     if (native) device.platform = 'ios'

@@ -19,6 +19,7 @@ import type {
   ScoutSector, TacticalPressing, TacticalTempo, TrainingFocus, TrainingIntensity, TrainingPlan,
 } from '../career/types'
 import type { PlayStyle } from '../engine/sim'
+import { CareerTableScroll } from '../components/career/CareerTableScroll'
 import './CareerHub.css'
 
 const clubMark = (name: string): string => {
@@ -641,14 +642,14 @@ export function CareerHub({
                                   {L('Salário/mês', 'Wage/month', 'Salario/mes')}
                                   <input type="number" min={1000} step={1000} value={bidWage} onChange={(event) => setBidWage(event.target.value)} />
                                 </label>
-                                <div className="career-bid-actions">
+                                <div className="career-action-group career-bid-actions">
                                   <button type="submit" className="btn green mini">{L('Enviar proposta', 'Submit bid', 'Enviar oferta')}</button>
                                   <button type="button" className="btn ghost mini" onClick={() => setBiddingOfferId(null)}>{L('Cancelar', 'Cancel', 'Cancelar')}</button>
                                 </div>
                               </form>
                             )}
                           </div>
-                          <div className="career-market-actions">
+                          <div className="career-action-group">
                             {canNegotiate && biddingOfferId !== offer.id && (
                               <button type="button" className="btn ghost mini" onClick={() => openBidForm(offer)}>
                                 {negStatus === 'countered'
@@ -681,7 +682,7 @@ export function CareerHub({
               {career.squad.length > 0 && (
                 <section className="career-squad" aria-label={L('Elenco', 'Squad', 'Plantilla')}>
                   <h3>{L(`Elenco (${career.squad.length})`, `Squad (${career.squad.length})`, `Plantilla (${career.squad.length})`)}</h3>
-                  <div className="career-squad-scroll">
+                  <CareerTableScroll label={L('Elenco', 'Squad', 'Plantilla')}>
                     <table>
                       <thead><tr>
                         <th>{L('Jogador', 'Player', 'Jugador')}</th>
@@ -704,33 +705,35 @@ export function CareerHub({
                             <td>{money(player.marketValue)}</td>
                             <td>{money(player.monthlyWage)}</td>
                             <td>
-                              <span className={player.contractYears <= 1 ? 'career-contract-expiring' : undefined}>
-                                {player.contractYears} {player.contractYears === 1 ? L('ano', 'year', 'año') : L('anos', 'years', 'años')}
-                              </span>
-                              <button
-                                type="button"
-                                className="btn ghost mini"
-                                disabled={player.contractYears >= 5 || career.status !== 'ready'}
-                                onClick={() => onRenewPlayer(player.id)}
-                              >
-                                {player.contractYears >= 5
-                                  ? L('Máximo', 'Maxed', 'Máximo')
-                                  : L('Renovar +2', 'Renew +2', 'Renovar +2')}
-                              </button>
-                              <button
-                                type="button"
-                                className="btn ghost mini"
-                                disabled={!canSellCareerPlayer(career, player.id)}
-                                onClick={() => onSellPlayer(player.id)}
-                              >
-                                {L('Vender', 'Sell', 'Vender')}
-                              </button>
+                              <div className="career-squad-row-actions">
+                                <span className={player.contractYears <= 1 ? 'career-contract-expiring' : undefined}>
+                                  {player.contractYears} {player.contractYears === 1 ? L('ano', 'year', 'año') : L('anos', 'years', 'años')}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="btn ghost mini"
+                                  disabled={player.contractYears >= 5 || career.status !== 'ready'}
+                                  onClick={() => onRenewPlayer(player.id)}
+                                >
+                                  {player.contractYears >= 5
+                                    ? L('Máximo', 'Maxed', 'Máximo')
+                                    : L('Renovar +2', 'Renew +2', 'Renovar +2')}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn ghost mini"
+                                  disabled={!canSellCareerPlayer(career, player.id)}
+                                  onClick={() => onSellPlayer(player.id)}
+                                >
+                                  {L('Vender', 'Sell', 'Vender')}
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
-                  </div>
+                  </CareerTableScroll>
                 </section>
               )}
 

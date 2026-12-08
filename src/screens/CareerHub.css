@@ -270,27 +270,9 @@
   background: var(--paper);
 }
 
-.career-market-card > div {
-  display: grid;
-  gap: 4px;
-}
-
 .career-market-card span,
 .career-market-card small {
   color: rgba(var(--ink-rgb), 0.72);
-}
-
-.career-market-card .btn.mini {
-  min-height: 32px;
-  padding: 5px 8px;
-  font-size: 0.75rem;
-}
-
-.career-squad-scroll {
-  max-width: 100%;
-  overflow-x: auto;
-  border: 1px solid rgba(var(--ink-rgb), 0.3);
-  border-radius: 8px;
 }
 
 .career-squad table {
@@ -326,7 +308,7 @@
   border-bottom: 0;
 }
 
-.career-squad td:last-child {
+.career-squad-row-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -352,16 +334,10 @@
 }
 
 .career-market-info {
+  min-width: 0;
   display: grid;
   gap: 4px;
   flex: 1 1 auto;
-}
-
-.career-market-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
 }
 
 .career-neg-status {
@@ -379,7 +355,7 @@
 
 .career-bid-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 8px;
   margin-top: 8px;
   padding-top: 8px;
@@ -406,9 +382,6 @@
 
 .career-bid-actions {
   grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 .career-board,
@@ -505,7 +478,15 @@
   margin-top: 18px;
 }
 
+.app.has-app-tabbar .career-hub :is(.btn, input, .career-table-scroll) {
+  scroll-margin-bottom: calc(var(--shell-bottom) + 8px);
+}
+
 @media (max-width: 480px) {
+  .career-market-info {
+    width: 100%;
+  }
+
   .career-finance-grid {
     grid-template-columns: 1fr;
   }

@@ -86,6 +86,8 @@
 }
 
 .match-pitch-viewer .match-pitch-3d-toggle .btn {
+  border-radius: 8px;
+  min-height: 44px;
   color: var(--ink);
   background: var(--paper-card);
 }

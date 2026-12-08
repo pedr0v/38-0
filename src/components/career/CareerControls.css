@@ -1,0 +1,43 @@
+.career-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(var(--ink-rgb), 0.28);
+  border-radius: 8px;
+}
+
+.career-table-scroll:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.career-table-scroll button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  /* Leave room for the outline and subpixel scroll rounding. */
+  scroll-margin-block: 5px;
+}
+
+.career-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.career-action-group > .btn.mini {
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+  .career-action-group {
+    width: 100%;
+  }
+
+  .career-action-group > .btn.mini {
+    flex: 1 1 130px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

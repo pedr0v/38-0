@@ -48,6 +48,7 @@
 
 .app.app-shell-on .match-board {
   border: 2px solid var(--ink);
+  border-radius: 8px;
   background: #204b2d;
   overflow: hidden;
 }
@@ -96,6 +97,7 @@
   flex-direction: column;
   min-height: 220px;
   border: 2px solid var(--ink);
+  border-radius: 8px;
   background: var(--paper-card);
   overflow: hidden;
 }
@@ -196,12 +198,9 @@
   margin: 0;
 }
 
-/* The formations in one row that scrolls sideways: the pitch stays on the first screen. */
+/* Keep every formation visible on narrow screens. */
 .app.app-shell-on .match-pause-panel > .speed-row {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
+  flex-wrap: wrap;
 }
 
 .app.app-shell-on .match-pause-panel > .speed-row .chip {
@@ -410,13 +409,6 @@ html.app-shell .season-sheet-final-paper { --overlay-sheet-width: 940px; }
 
 .app.app-shell-rail .match-table,
 .app.app-shell-rail .match-lineup { padding-bottom: 0; }
-
-/* The formations of the pause panel take a second row instead of scrolling sideways. */
-.app.app-shell-rail .match-pause-panel > .speed-row {
-  flex-wrap: wrap;
-  overflow-x: visible;
-  padding-bottom: 0;
-}
 
 /* ───────────── the season between rounds, beside the side rail ───────────── */
 

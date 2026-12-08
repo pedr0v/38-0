@@ -1,5 +1,5 @@
 import { isCareerPath } from './careerRoute'
-import { pendingCareerBootValue, selectCareerAtBoot } from './remoteFlags'
+import { resolvePendingCareerBoot, selectCareerAtBoot } from './remoteFlags'
 
 interface EntryGraph {
   entry: string
@@ -22,8 +22,10 @@ async function boot() {
   const root = document.documentElement
   const pending = root.getAttribute('data-career-boot-flag') === 'pending'
   if (pending) {
-    const value = await pendingCareerBootValue()
-    root.setAttribute('data-career-boot-flag', JSON.stringify(value ?? null))
+    const decision = await resolvePendingCareerBoot()
+    root.classList.toggle('app-shell', decision.phoneShell)
+    root.classList.toggle('app-shell-rail', decision.desktopShell)
+    root.setAttribute('data-career-boot-flag', JSON.stringify(decision.career ?? null))
     root.removeAttribute('data-career-deep-link')
   }
   const career = selectCareerAtBoot()

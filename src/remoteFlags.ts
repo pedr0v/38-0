@@ -95,6 +95,7 @@ export const REMOTE_FLAGS_RETRY_AFTER_MS = 60 * 60_000
 const REQUEST_TIMEOUT_MS = 5000
 const CAREER_BOOT_WAIT_MS = 3000
 const PHONE_QUERY = '(max-width: 640px)'
+const DESKTOP_QUERY = '(min-width: 1024px)'
 
 type Snapshot = Partial<Record<RemoteFlagKey, RemoteFlagValue>>
 
@@ -350,9 +351,9 @@ function flagEventProperties(): PosthogProperties {
   return properties
 }
 
-function phoneLayout(): boolean {
+function matchesLayout(query: string): boolean {
   try {
-    return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(PHONE_QUERY).matches
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches
   } catch {
     return false
   }
@@ -416,7 +417,7 @@ export function remoteFlagsRequest(): FlagsRequest | null {
     distinct_id: id || NO_ID_DISTINCT_ID,
     person_properties: {
       ...(id ? { platform } : { platform_no_id: platform }),
-      layout: phoneLayout() ? 'phone' : 'desktop',
+      layout: matchesLayout(PHONE_QUERY) ? 'phone' : 'desktop',
       locale: String(base.locale),
       env: String(base.env),
       site_host: String(base.site_host),
@@ -585,11 +586,16 @@ function onDistinctId(id: string | null): void {
   }
 }
 
-/** A composed web shell with no viable decision gives its first answer a bounded head start. */
-export async function pendingCareerBootValue(): Promise<RemoteFlagValue | undefined> {
+/** Resolve the static web shell and Career graph after the same bounded wait. */
+export async function resolvePendingCareerBoot() {
   void refreshFlags(true)
   await remoteFlagsReady(CAREER_BOOT_WAIT_MS)
-  return analyticsOptedOut() ? undefined : overrides.career_mode ?? cachedCareerValue()
+  const career = analyticsOptedOut() ? undefined : overrides.career_mode ?? cachedCareerValue()
+  // If the wait expired, the entry may see a newer shell answer by the time it mounts.
+  // Leave the static shell hidden; the entry can still mount as soon as its graph loads.
+  const phoneShell = !inFlight && matchesLayout(PHONE_QUERY) && isOn('mobile_web_shell', valueOf('mobile_web_shell', true))
+  const desktopShell = !inFlight && matchesLayout(DESKTOP_QUERY) && isOn('desktop_shell', valueOf('desktop_shell', true))
+  return { career, phoneShell, desktopShell }
 }
 
 /** Pin the first-paint decision before selecting a graph or mounting the app. */

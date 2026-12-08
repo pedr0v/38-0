@@ -7,7 +7,7 @@
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
-import { bootShell } from './shell-boot'
+import { bootShell, widthMedia } from './shell-boot'
 
 const KEY = 'phc_testKey1234567890'
 const ANON_ID = '0190b7a2-aaaa-7bbb-8ccc-0123456789ab'
@@ -1277,7 +1277,14 @@ describe('Career entry selection', () => {
     knownDevice()
   })
 
-  it('selects the Career graph on the first cold web visit when its answer arrives during boot', async () => {
+  it.each([
+    [390, 'mobile_web_shell', 'app-shell', false],
+    [390, 'mobile_web_shell', 'app-shell', undefined],
+    [390, 'mobile_web_shell', 'app-shell', true],
+    [1440, 'desktop_shell', 'app-shell-rail', false],
+    [1440, 'desktop_shell', 'app-shell-rail', undefined],
+    [1440, 'desktop_shell', 'app-shell-rail', true],
+  ] as const)('selects Career and agrees on the shell at %ipx (%s, %s, %s)', async (width, flag, shellClass, enabled) => {
     localStorage.removeItem(ID_KEY)
     let finish!: (response: Response) => void
     const fetcher = stubFetch(() => new Promise(resolve => { finish = resolve }))
@@ -1290,40 +1297,51 @@ describe('Career entry selection', () => {
       career: { entry: '/assets/career-test.js', preloads: [], styles: [] },
     })
     document.body.append(manifest)
+    vi.stubGlobal('matchMedia', widthMedia(() => width))
     const boot = bootShell({ composed: true })
+    expect(boot.classList.contains(shellClass)).toBe(true)
+    root.classList.add(...boot.classList)
     root.setAttribute('data-career-boot-flag', boot.getAttribute('data-career-boot-flag')!)
     const oldPath = window.location.pathname
     history.replaceState(null, '', '/carreira')
     const chosen = () => document.querySelector<HTMLScriptElement>('script[src$="-test.js"]')?.getAttribute('src')
+    const reveals: { shell: boolean; graphRequested: boolean }[] = []
+    document.addEventListener('career-boot-resolved', () => {
+      reveals.push({ shell: root.classList.contains(shellClass), graphRequested: chosen() !== undefined })
+    }, { once: true })
     try {
       await import('../src/careerBootstrap')
       expect(fetcher).toHaveBeenCalledTimes(1)
       expect(chosen()).toBeUndefined()
-      finish(answerWith({ career_mode: { enabled: true } }))
+      const shellAnswer: FlagAnswer = enabled === undefined ? {} : { [flag]: { enabled } }
+      finish(answerWith({ career_mode: { enabled: true }, ...shellAnswer }))
       await vi.waitFor(() => expect(chosen()).toBe('/assets/career-test.js'))
+      expect(reveals).toEqual([{ shell: enabled === true, graphRequested: false }])
       expect(window.location.pathname).toBe('/carreira')
       expect(root.classList.contains('career-first-paint')).toBe(true)
       const { flags } = await modules()
       expect(flags.selectCareerAtBoot()).toBe(true)
+      expect(flags.remoteFlag(flag)).toBe(enabled === true)
       await flags.refreshRemoteFlags()
       expect(fetcher).toHaveBeenCalledTimes(1)
     } finally {
       document.querySelector('script[src$="-test.js"]')?.remove()
       manifest.remove()
-      root.classList.remove('career-first-paint')
+      root.classList.remove('career-first-paint', ...boot.classList)
       root.removeAttribute('data-career-boot-flag')
       history.replaceState(null, '', oldPath)
     }
   })
 
   it('lets a late answer reach the next navigation without a second request from Play', async () => {
+    vi.stubGlobal('matchMedia', widthMedia(() => 390))
     const { flags } = await modules()
     const answer = Promise.withResolvers<Response>()
     const fetcher = stubFetch(() => answer.promise)
     vi.useFakeTimers()
-    const decision = flags.pendingCareerBootValue()
+    const decision = flags.resolvePendingCareerBoot()
     await vi.advanceTimersByTimeAsync(3000)
-    await expect(decision).resolves.toBeUndefined()
+    await expect(decision).resolves.toEqual({ career: undefined, phoneShell: false, desktopShell: false })
 
     vi.resetModules()
     vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
@@ -1348,7 +1366,7 @@ describe('Career entry selection', () => {
         store.setItem(key, value)
       },
     })
-    await expect(flags.pendingCareerBootValue()).resolves.toBeUndefined()
+    await expect(flags.resolvePendingCareerBoot()).resolves.toMatchObject({ career: undefined })
     expect(fetcher).not.toHaveBeenCalled()
 
     vi.resetModules()

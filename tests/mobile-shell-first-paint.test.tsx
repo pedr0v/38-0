@@ -19,7 +19,7 @@ import { jogarEditionDate } from '../src/components/home/jogarEdition'
 import { JogarMasthead } from '../src/components/home/JogarMasthead'
 import { setLang, type Lang } from '../src/i18n'
 import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
-import { APP_TABS } from '../src/shellEvents'
+import { appTabs } from '../src/shellEvents'
 import { transformNativeIndexHtml } from '../vite.native-competition-branding'
 import { createCssResolver } from './css-computed'
 import { declarations, parseRules } from './css-rules'
@@ -398,9 +398,8 @@ describe('the static header, masthead and tab bar of index.html', () => {
     // The number of the edition comes with the app; the line is uppercase in both.
     expect(edition?.toLowerCase()).toBe(realEdition?.replace(/\d+/, '—').toLowerCase())
 
-    // The tab bar: Jogar, Multi, Passaporte, Perfil, with Jogar on view.
-    const realBar = mounted(renderToStaticMarkup(<AppTabBar tab="play" onSelect={() => {}} />))
-    expect([tabBar!.className, ...classTrail(tabBar!)]).toEqual([realBar.className, ...classTrail(realBar)])
+    const realBar = mounted(renderToStaticMarkup(<AppTabBar careerEnabled tab="play" onSelect={() => {}} />))
+    expect(classTrail(tabBar!)).toEqual(classTrail(realBar))
     const tabs = (node: Element) => [...node.querySelectorAll('.app-tab')].map((tab) => ({
       tab: tab.getAttribute('data-tab'),
       current: tab.getAttribute('aria-current'),
@@ -409,9 +408,28 @@ describe('the static header, masthead and tab bar of index.html', () => {
       viewBox: tab.querySelector('svg')?.getAttribute('viewBox'),
     }))
     expect(tabs(tabBar!)).toEqual(tabs(realBar))
-    expect(tabs(tabBar!).map((tab) => tab.tab)).toEqual([...APP_TABS])
-    APP_TABS.forEach((tab, index) => expect(tabs(tabBar!)[index].icon, tab).toEqual(paths(renderToStaticMarkup(<AppTabIcon tab={tab} />))))
+    expect(tabs(tabBar!).map((tab) => tab.tab)).toEqual([...appTabs(true)])
+    appTabs(true).forEach((tab, index) => expect(tabs(tabBar!)[index].icon, tab).toEqual(paths(renderToStaticMarkup(<AppTabIcon tab={tab} />))))
     close()
+  })
+
+  it.each([390, 1440])('draws the saved Career tab from first paint at %dpx', async (at) => {
+    const { CACHE } = await flagKeys()
+    const now = Date.now()
+    const storage = { [CACHE]: JSON.stringify({ v: 1, at: now, careerAt: now, flags: { career_mode: true } }) }
+    const on = staticPage({ at, path: '/carreira', storage })
+    const off = staticPage({ at, path: '/carreira' })
+    try {
+      const selector = at === 390 ? '#root > [data-shell-phone] [data-tab="career"]' : '#root > [data-shell-rail] [data-tab="career"]'
+      const career = on.page.querySelector(selector)!
+      expect(career.getAttribute('aria-current')).toBe('page')
+      expect(on.page.defaultView!.getComputedStyle(career).display).not.toBe('none')
+      expect(off.page.defaultView!.getComputedStyle(off.page.querySelector(selector)!).display).toBe('none')
+      expect(off.tabBar?.querySelector('[aria-current="page"]')?.getAttribute('data-tab')).toBe('play')
+    } finally {
+      on.close()
+      off.close()
+    }
   })
 
   it('keep what is the Home\'s for the Home: at another address no masthead, no bell, no tab on view', () => {
@@ -420,7 +438,8 @@ describe('the static header, masthead and tab bar of index.html', () => {
       expect(masthead, path).toBeNull()
       expect(header?.querySelector('.app-header-icon'), path).toBeNull()
       expect(header?.querySelector('.app-header-row')?.children.length, path).toBe(3)
-      expect(tabBar?.querySelectorAll('.app-tab').length, path).toBe(4)
+      const visibleTabs = [...tabBar!.querySelectorAll('.app-tab')].filter(tab => page.defaultView!.getComputedStyle(tab).display !== 'none')
+      expect(visibleTabs.length, path).toBe(4)
       expect(tabBar?.querySelector('[aria-current]'), path).toBeNull()
       expect(page.querySelector('.app-rail [aria-current]'), path).toBeNull()
       close()

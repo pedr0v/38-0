@@ -17,7 +17,7 @@ vi.mock('../src/catalogPools', async (original) => {
   }
 })
 
-const flags = vi.hoisted(() => ({ enabled: true, runtimeLoads: 0, realDraft: false, realSeason: false }))
+const flags = vi.hoisted(() => ({ enabled: true as boolean | null, runtimeLoads: 0, realDraft: false, realSeason: false }))
 const createShortLink = vi.hoisted(() => vi.fn(async () => null))
 vi.mock('../src/share', async (original) => ({
   ...await original<typeof import('../src/share')>(),
@@ -152,8 +152,9 @@ async function mount(path = '/', userId: string | null = null, layout: 'phone' |
     dispatchEvent: () => false,
   }))
   const { REMOTE_FLAGS_OVERRIDE_KEY, refreshRemoteFlags } = await import('../src/remoteFlags')
-  localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ career_mode: flags.enabled }))
-  await refreshRemoteFlags()
+  if (flags.enabled !== null) localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ career_mode: flags.enabled }))
+  const request = refreshRemoteFlags()
+  if (flags.enabled !== null) await request
   history.replaceState(null, '', path)
   const [{ default: App }, { AuthCtx }, { setLang }] = await Promise.all([import('../src/App'), import('../src/authContext'), import('../src/i18n')])
   setLang(lang)
@@ -166,12 +167,41 @@ async function mount(path = '/', userId: string | null = null, layout: 'phone' |
   const view = render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
   return {
     ...view,
+    request,
     async setUser(nextUser: string | null) {
       setActiveStorageUser(nextUser)
       view.rerender(<AuthCtx.Provider value={{ ...auth, userId: nextUser }}><App /></AuthCtx.Provider>)
     },
   }
 }
+
+it.each([['rail', '/'], ['phone', '/'], ['rail', '/carreira'], ['phone', '/carreira/jogo']] as const)(
+  'keeps four %s tabs at %s while the first flags response arrives late', async (layout, path) => {
+    flags.enabled = null
+    vi.stubEnv('VITE_POSTHOG_KEY', 'phc_testCareerFirstPaint')
+    let finish!: (answer: Response) => void
+    const response = new Promise<Response>(resolve => { finish = resolve })
+    const fetcher = vi.fn(async () => response)
+    vi.stubGlobal('fetch', fetcher)
+    try {
+      const { request } = await mount(path, null, layout)
+      const tabs = () => Array.from(document.querySelectorAll('.app-rail-nav [data-tab], .app-tabbar [data-tab]'), el => el.getAttribute('data-tab'))
+      const firstPaint = tabs()
+      expect(firstPaint).toEqual(['play', 'multi', 'passport', 'profile'])
+      expect(fetcher).toHaveBeenCalledTimes(1)
+      await act(async () => {
+        finish(Response.json({ flags: { career_mode: { enabled: true } } }))
+        await request
+      })
+      expect(tabs()).toEqual(firstPaint)
+      expect(flags.runtimeLoads).toBe(0)
+      expect(location.pathname).toBe('/')
+    } finally {
+      vi.unstubAllGlobals()
+      vi.unstubAllEnvs()
+    }
+  },
+)
 
 it.each([
   ['phone', '/carreira'],

@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { EN_SHELL_COPY } from '../functions/_home-static.generated'
 import { AppBellIcon, AppTabIcon } from '../src/components/appShell/AppNavIcon'
 import type { Lang } from '../src/i18n'
-import { APP_TABS } from '../src/shellEvents'
+import { appTabs } from '../src/shellEvents'
 import { bootShellClasses, indexHtml, widthMedia } from './shell-boot'
 
 const shellCss = readFileSync(resolve(__dirname, '..', 'src/components/appShell/AppShell.css'), 'utf8')
@@ -141,21 +141,22 @@ describe('the static rail of index.html', () => {
     expect(staticRail?.querySelector('a, button')).toBeNull()
   })
 
-  it('draws the four tabs and the alerts with the icons of the real rail, in its order', () => {
+  it('draws the tabs and alerts with the icons of the real rail, in its order', () => {
+    const tabs = appTabs(true)
     const items = [...staticRail!.querySelectorAll('.app-rail-item')]
-    expect(items.map((item) => item.getAttribute('data-tab'))).toEqual([...APP_TABS, null])
-    APP_TABS.forEach((tab, index) => {
+    expect(items.map((item) => item.getAttribute('data-tab'))).toEqual([...tabs, null])
+    tabs.forEach((tab, index) => {
       expect(paths(items[index].innerHTML), tab).toEqual(paths(renderToStaticMarkup(<AppTabIcon tab={tab} />)))
       expect(items[index].querySelectorAll('.app-tab-fill').length, tab).toBe((renderToStaticMarkup(<AppTabIcon tab={tab} />).match(/app-tab-fill/g) ?? []).length)
     })
-    expect(paths(items[4].innerHTML)).toEqual(paths(renderToStaticMarkup(<AppBellIcon />)))
-    expect(items[4].classList.contains('app-rail-notices')).toBe(true)
+    expect(paths(items[tabs.length].innerHTML)).toEqual(paths(renderToStaticMarkup(<AppBellIcon />)))
+    expect(items[tabs.length].classList.contains('app-rail-notices')).toBe(true)
   })
 
   it('says the labels of the real rail in the three languages', async () => {
     // One module graph for the two: the language set here is the one the labels are read in.
     const [{ appTabLabel }, { setLang }] = await Promise.all([import('../src/appShell'), import('../src/i18n')])
-    const keys = ['railPlay', 'railMulti', 'railPassport', 'railProfile'] as const
+    const keys = ['railPlay', 'railCareer', 'railMulti', 'railPassport', 'railProfile'] as const
     const labels = [...staticRail!.querySelectorAll('.app-rail-label')]
     expect(labels.map((label) => label.getAttribute('data-shell-text'))).toEqual([...keys, 'railNotices'])
     // Each language block of the boot copy: `railPlay: 'Jogar',` ...
@@ -167,14 +168,14 @@ describe('the static rail of index.html', () => {
     const notices: Record<Lang, string> = { pt: 'Avisos', en: 'Alerts', es: 'Avisos' }
     for (const lang of ['pt', 'en', 'es'] as const) {
       setLang(lang)
-      APP_TABS.forEach((tab, index) => expect(copy(lang, keys[index]), `${lang} ${tab}`).toBe(appTabLabel(tab)))
+      appTabs(true).forEach((tab, index) => expect(copy(lang, keys[index]), `${lang} ${tab}`).toBe(appTabLabel(tab)))
       expect(copy(lang, 'railNotices')).toBe(notices[lang])
     }
     // The markup carries the Portuguese text, and the English pages of the site their own copy.
     setLang('pt')
-    APP_TABS.forEach((tab, index) => expect(labels[index].textContent).toBe(appTabLabel(tab)))
+    appTabs(true).forEach((tab, index) => expect(labels[index].textContent).toBe(appTabLabel(tab)))
     setLang('en')
-    APP_TABS.forEach((tab, index) => expect(EN_SHELL_COPY[keys[index]]).toBe(appTabLabel(tab)))
+    appTabs(true).forEach((tab, index) => expect(EN_SHELL_COPY[keys[index]]).toBe(appTabLabel(tab)))
     expect(EN_SHELL_COPY.railNotices).toBe('Alerts')
   })
 })

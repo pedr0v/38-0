@@ -7,16 +7,20 @@ import { resolve } from 'node:path'
 
 export const indexHtml = readFileSync(resolve(__dirname, '..', 'index.html'), 'utf8')
 
-const bootDecision = /\/\/ The app shell of the site \(src\/appShell\.ts\)[\s\S]*?(try \{\s*var root = document\.documentElement[\s\S]*?\} catch \(e\) \{\})\s*window\.__38ZERO_BOOT/.exec(indexHtml)?.[1]
+const bootDecision = /(var root = document\.documentElement[\s\S]*?)window\.__38ZERO_BOOT/.exec(indexHtml)?.[1]
 
-/** The classes the boot script leaves on <html>. `native`: the build of the store apps marked it. */
-export function bootShellClasses({ native = false }: { native?: boolean } = {}): string[] {
+/** The classes and Career decision the boot script leaves on <html>. */
+export function bootShell({ native = false }: { native?: boolean } = {}) {
   if (!bootDecision) throw new Error('index.html: the app shell block of the boot script was not found')
-  const classes = new Set<string>(native ? ['native-shell'] : [])
-  const fakeDocument = { documentElement: { classList: { contains: (name: string) => classes.has(name), add: (name: string) => { classes.add(name) } } } }
-  new Function('document', 'localStorage', 'matchMedia', bootDecision)(fakeDocument, window.localStorage, window.matchMedia)
-  classes.delete('native-shell')
-  return [...classes].sort()
+  const root = document.createElement('html')
+  if (native) root.classList.add('native-shell')
+  new Function('document', 'localStorage', 'matchMedia', bootDecision)({ documentElement: root }, window.localStorage, window.matchMedia)
+  root.classList.remove('native-shell')
+  return root
+}
+
+export function bootShellClasses(options?: { native?: boolean }): string[] {
+  return [...bootShell(options).classList].sort()
 }
 
 /** A `matchMedia` that answers the width queries of the app for a window `width()` px wide. */

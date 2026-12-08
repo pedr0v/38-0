@@ -161,7 +161,7 @@ import { AppTabBar } from './components/appShell/AppTabBar'
 import { ConfirmSheetHost } from './components/ConfirmSheet'
 import { askConfirm } from './confirm'
 import { fanGameNote } from './siteLinks'
-import { remoteFlag, remoteFlagsReady } from './remoteFlags'
+import { remoteFlag, remoteFlagsReady, selectCareerAtBoot } from './remoteFlags'
 import { FIRST_OPEN_FLAG_WAIT_MS, FIRST_OPEN_SPLASH_LIMIT_MS, firstOpenCandidate, nativeBootPlan } from './onboarding'
 import { lazyWithChunkRecovery, preloadLazy } from './lazyScreen'
 import { useOnboardingFlow } from './onboardingFlow'
@@ -670,27 +670,13 @@ function shellEntryTitle(entry: ShellEntry): string {
   return rootTab ? appTabLabel(rootTab) : headerCrumb(entry.screen) ?? ''
 }
 
-// The first Career URL must wait for the flag before history is seeded. Other screens
-// can render while the tab's availability is resolved.
 export default function App() {
-  const [careerUrlAtBoot] = useState(() => typeof location !== 'undefined' && isCareerPath(normalizedPath(location.pathname)))
-  const [careerMode, setCareerMode] = useState<boolean | null>(null)
-  useEffect(() => {
-    let active = true
-    void remoteFlagsReady().then(() => {
-      if (active) setCareerMode(remoteFlag('career_mode'))
-    })
-    return () => { active = false }
-  }, [])
-
-  if (careerUrlAtBoot && careerMode === null) {
-    return <div className="loading" role="status">{L('Carregando…', 'Loading…', 'Cargando…')}</div>
-  }
-  return <GameApp careerMode={careerMode} />
+  const [careerEnabled] = useState(selectCareerAtBoot)
+  useEffect(() => { remoteFlag('career_mode') }, [])
+  return <GameApp careerEnabled={careerEnabled} />
 }
 
-function GameApp({ careerMode }: { careerMode: boolean | null }) {
-  const careerEnabled = careerMode === true
+function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const auth = useAuth()
   // A Patrono's streak shield is spent as soon as the app knows the tier (src/streakShield.ts).
   useAutomaticStreakShield(auth)
@@ -1091,7 +1077,7 @@ function GameApp({ careerMode }: { careerMode: boolean | null }) {
     return () => ownerStillCurrent() && navigation === careerNavigationRef.current
   }
 
-  const adoptingAnonymousCareer = careerMode !== false && auth.ready &&
+  const adoptingAnonymousCareer = careerEnabled && auth.ready &&
     storageOwner === null && auth.userId !== null && hasAnonymousCareerSave()
   useEffect(() => {
     if (!careerEnabled || careerApi || careerRuntimeFailed) return

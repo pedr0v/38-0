@@ -7,7 +7,7 @@ import App, { reloadForStaleChunk, type ChunkReloadStorage } from './App.tsx'
 import { AuthProvider } from './auth.tsx'
 import { installGa4 } from './ga4.ts'
 import { installPosthog } from './posthog.ts'
-import { installRemoteFlags } from './remoteFlags.ts'
+import { installRemoteFlags, selectCareerAtBoot } from './remoteFlags.ts'
 import { installNativeAnalytics } from './nativeAnalytics.ts'
 import { loadNativeBinaryVersion } from './nativeBinary.ts'
 import { initializeAnalytics, reportFatalAnalyticsError } from './analytics.ts'
@@ -22,7 +22,8 @@ captureEmailAttribution()
 captureReferralLink()
 installGa4()
 installPosthog()
-// Off by default: asks PostHog for the flags of the mobile rework (src/remoteFlags.ts).
+// Pin Career before starting a request, even when this entry runs without the split bootstrap.
+selectCareerAtBoot()
 installRemoteFlags()
 installNativeAnalytics()
 // The store binary decides which competitions the app offers (src/competitionLaunch.ts).

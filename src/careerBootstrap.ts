@@ -18,8 +18,8 @@ function link(rel: string, href: string) {
   document.head.append(element)
 }
 
-async function boot() {
-  const career = await selectCareerAtBoot().catch(() => false)
+function boot() {
+  const career = selectCareerAtBoot()
   const graph = career ? graphs.career : graphs.baseline
   if (!career && isCareerPath(location.pathname)) {
     const play = new URL(location.href)
@@ -37,4 +37,4 @@ async function boot() {
   document.head.append(script)
 }
 
-void boot()
+boot()

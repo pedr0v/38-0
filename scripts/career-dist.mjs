@@ -118,7 +118,7 @@ export function composeCareerDist(dist, baselineDist, baselineSha) {
     '<script type="application/json" id="career-entry-graphs">' + JSON.stringify(graphs) + '</script>',
     '<script type="module" crossorigin src="' + bootstrap.entry + '"></script>',
   ].join('\n    ')
-  writeFileSync(join(dist, 'index.html'), shell.replace('</body>', '  ' + markup + '\n  </body>'))
+  writeFileSync(join(dist, 'index.html'), shell.replace(/<html\b/, '<html data-career-composed').replace('</body>', '  ' + markup + '\n  </body>'))
   rmSync(join(dist, '.vite'), { recursive: true })
   verifyCareerDist(dist)
   const additionalBytes = Object.keys(baselineAssets).filter(path => !(path in candidateAssets))

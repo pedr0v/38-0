@@ -7,7 +7,7 @@
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
-import { bootShell } from './shell-boot'
+import { bootShell, widthMedia } from './shell-boot'
 
 const KEY = 'phc_testKey1234567890'
 const ANON_ID = '0190b7a2-aaaa-7bbb-8ccc-0123456789ab'
@@ -1275,6 +1275,153 @@ describe('Career entry selection', () => {
   beforeEach(() => {
     vi.stubEnv('VITE_POSTHOG_KEY', KEY)
     knownDevice()
+  })
+
+  it.each([
+    [390, 'mobile_web_shell', 'app-shell', false],
+    [390, 'mobile_web_shell', 'app-shell', undefined],
+    [390, 'mobile_web_shell', 'app-shell', true],
+    [1440, 'desktop_shell', 'app-shell-rail', false],
+    [1440, 'desktop_shell', 'app-shell-rail', undefined],
+    [1440, 'desktop_shell', 'app-shell-rail', true],
+  ] as const)('selects Career and agrees on the shell at %ipx (%s, %s, %s)', async (width, flag, shellClass, enabled) => {
+    localStorage.removeItem(ID_KEY)
+    let finish!: (response: Response) => void
+    const fetcher = stubFetch(() => new Promise(resolve => { finish = resolve }))
+    const root = document.documentElement
+    const manifest = document.createElement('script')
+    manifest.id = 'career-entry-graphs'
+    manifest.type = 'application/json'
+    manifest.textContent = JSON.stringify({
+      baseline: { entry: '/assets/play-test.js', preloads: [], styles: [] },
+      career: { entry: '/assets/career-test.js', preloads: [], styles: [] },
+    })
+    document.body.append(manifest)
+    vi.stubGlobal('matchMedia', widthMedia(() => width))
+    const boot = bootShell({ composed: true })
+    expect(boot.classList.contains(shellClass)).toBe(true)
+    root.classList.add(...boot.classList)
+    root.setAttribute('data-career-boot-flag', boot.getAttribute('data-career-boot-flag')!)
+    expect(boot.hasAttribute('data-career-shell-pending')).toBe(true)
+    root.setAttribute('data-career-shell-pending', '')
+    const oldPath = window.location.pathname
+    history.replaceState(null, '', '/carreira')
+    const chosen = () => document.querySelector<HTMLScriptElement>('script[src$="-test.js"]')?.getAttribute('src')
+    const reveals: { shell: boolean; graphRequested: boolean; hidden: boolean }[] = []
+    document.addEventListener('career-boot-resolved', () => {
+      reveals.push({
+        shell: root.classList.contains(shellClass),
+        graphRequested: chosen() !== undefined,
+        hidden: root.hasAttribute('data-career-shell-pending'),
+      })
+    }, { once: true })
+    try {
+      await import('../src/careerBootstrap')
+      expect(fetcher).toHaveBeenCalledTimes(1)
+      expect(chosen()).toBeUndefined()
+      const shellAnswer: FlagAnswer = enabled === undefined ? {} : { [flag]: { enabled } }
+      finish(answerWith({ career_mode: { enabled: true }, ...shellAnswer }))
+      await vi.waitFor(() => expect(chosen()).toBe('/assets/career-test.js'))
+      expect(reveals).toEqual([{ shell: enabled === true, graphRequested: false, hidden: false }])
+      expect(window.location.pathname).toBe('/carreira')
+      expect(root.classList.contains('career-first-paint')).toBe(true)
+      const { flags } = await modules()
+      expect(flags.selectCareerAtBoot()).toBe(true)
+      expect(flags.remoteFlag(flag)).toBe(enabled === true)
+      await flags.refreshRemoteFlags()
+      expect(fetcher).toHaveBeenCalledTimes(1)
+    } finally {
+      document.querySelector('script[src$="-test.js"]')?.remove()
+      manifest.remove()
+      root.classList.remove('career-first-paint', ...boot.classList)
+      root.removeAttribute('data-career-boot-flag')
+      root.removeAttribute('data-career-shell-pending')
+      history.replaceState(null, '', oldPath)
+    }
+  })
+
+  it('keeps static navigation neutral at timeout and lets a late answer reach the next navigation', async () => {
+    vi.stubGlobal('matchMedia', widthMedia(() => 390))
+    const { flags } = await modules()
+    const answer = Promise.withResolvers<Response>()
+    const fetcher = stubFetch(() => answer.promise)
+    vi.useFakeTimers()
+    const root = document.documentElement
+    const markup = document.createElement('div')
+    markup.innerHTML = `
+      <script id="career-entry-graphs" type="application/json">{
+        "baseline": {"entry":"/assets/play-test.js","preloads":[],"styles":[]},
+        "career": {"entry":"/assets/career-test.js","preloads":[],"styles":[]}
+      }</script>`
+    document.body.append(markup)
+    const oldPath = window.location.pathname
+    history.replaceState(null, '', '/carreira')
+    root.classList.add('app-shell')
+    root.setAttribute('data-career-boot-flag', 'pending')
+    root.setAttribute('data-career-shell-pending', '')
+    try {
+      await import('../src/careerBootstrap')
+      await vi.advanceTimersByTimeAsync(3000)
+      expect(root.getAttribute('data-career-boot-flag')).toBe('null')
+      expect(root.hasAttribute('data-career-shell-pending')).toBe(true)
+      expect(document.querySelector('script[src$="-test.js"]')?.getAttribute('src')).toBe('/assets/play-test.js')
+      expect(window.location.pathname).toBe('/')
+
+      vi.resetModules()
+      vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
+      const play = await modules()
+      await play.flags.refreshRemoteFlags()
+      answer.resolve(answerWith({ career_mode: { enabled: true } }))
+      await flags.refreshRemoteFlags()
+      expect(fetcher).toHaveBeenCalledTimes(1)
+      expect(play.flags.selectCareerAtBoot()).toBe(false)
+      const next = bootShell({ composed: true })
+      expect(next.getAttribute('data-career-boot-flag')).toBe('true')
+      expect(next.hasAttribute('data-career-shell-pending')).toBe(false)
+    } finally {
+      document.querySelector('script[src$="-test.js"]')?.remove()
+      markup.remove()
+      root.classList.remove('app-shell')
+      root.removeAttribute('data-career-boot-flag')
+      root.removeAttribute('data-career-shell-pending')
+      history.replaceState(null, '', oldPath)
+    }
+  })
+
+  it('leaves the request to Play when the bootstrap cannot store its timestamp', async () => {
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    const { flags } = await modules()
+    const store = localStorage
+    vi.stubGlobal('localStorage', {
+      getItem: store.getItem.bind(store),
+      removeItem: store.removeItem.bind(store),
+      setItem(key: string, value: string) {
+        if (key === CACHE_KEY) throw new Error('quota')
+        store.setItem(key, value)
+      },
+    })
+    await expect(flags.resolvePendingCareerBoot()).resolves.toMatchObject({ career: undefined })
+    expect(fetcher).not.toHaveBeenCalled()
+
+    vi.resetModules()
+    vi.stubGlobal('__CAREER_PLAY_REFERENCE__', true)
+    const play = await modules()
+    await play.flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('only holds the composed web shell while a decision is missing', () => {
+    const attribute = 'data-career-boot-flag'
+    expect(bootShell().getAttribute(attribute)).toBe('null')
+    expect(bootShell({ composed: true, native: true }).getAttribute(attribute)).toBe('null')
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('pending')
+    cache({})
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('null')
+    localStorage.removeItem(CACHE_KEY)
+    localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ career_mode: 'control' }))
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('"control"')
+    localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+    expect(bootShell({ composed: true }).getAttribute(attribute)).toBe('null')
   })
 
   it.each([false, true])('pins the cold graph before a slow answer, native=%s', async (native) => {

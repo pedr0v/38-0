@@ -103,6 +103,20 @@
 	        document.documentElement.dataset.theme = theme
 	        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang
 	        var root = document.documentElement
+	        // A saved season or draft can open /play straight into an immersive screen. Defer
+	        // static navigation while React resolves the owner and validates the resume slot.
+	        if (!root.classList.contains('native-shell') && /^\/play\/*$/.test(location.pathname) && !params.has('challenge') && !params.has('desafio')) {
+	          try {
+	            var resumeSlot = /^38-0:(?:save|draft-progress)(:user:[^:]+)?(?::orphan)?$/
+	            for (var slot = 0; slot < localStorage.length; slot++) {
+	              var savedSlot = resumeSlot.exec(localStorage.key(slot))
+	              if (savedSlot && (storedAuth || !savedSlot[1])) {
+	                root.setAttribute('data-play-resume', '')
+	                break
+	              }
+	            }
+	          } catch (e) {}
+	        }
 	        var readJson = function (key) {
 	          try { return JSON.parse(localStorage.getItem(key) || 'null') } catch (e) { return null }
 	        }
@@ -120,13 +134,19 @@
 	        // Pin before the first paint. The graph picker and the mounted app read the same raw
 	        // value. Like remoteFlags.ts, keep a positive cached answer for at most 12 hours.
 	        var careerFlag
+	        var careerPending = false
 	        if (!optedOut && !root.hasAttribute('data-career-play-reference')) {
 	          careerFlag = flagOf(overrides, 'career_mode')
-	          var careerAt = answer && answer.careerAt
+	          var careerAt = answer && answer.v === 1 && answer.careerAt
 	          var age = typeof careerAt === 'number' && careerAt > 0 ? Date.now() - careerAt : Infinity
-	          if (careerFlag === undefined && age >= 0 && age < 12 * 60 * 60 * 1000) careerFlag = flagOf(cached, 'career_mode')
+	          var fresh = age >= 0 && age < 12 * 60 * 60 * 1000
+	          if (careerFlag === undefined) {
+	            if (fresh) careerFlag = flagOf(cached, 'career_mode')
+	            else careerPending = root.hasAttribute('data-career-composed') && !root.classList.contains('native-shell')
+	          }
 	        }
-	        root.setAttribute('data-career-boot-flag', JSON.stringify(careerFlag === undefined ? null : careerFlag))
+	        root.setAttribute('data-career-boot-flag', careerPending ? 'pending' : JSON.stringify(careerFlag === undefined ? null : careerFlag))
+	        if (careerPending) root.setAttribute('data-career-shell-pending', '')
 	        if (flagOn(careerFlag)) root.classList.add('career-first-paint')
 	        // The app shell of the site (src/appShell.ts): up to 640px with the `mobile_web_shell` flag
 	        // on, the app header and the tab bar in place of the site header; from 1024px with the
@@ -868,6 +888,12 @@
           padding-left: max(var(--app-page-pad), var(--safe-left));
         }
       }
+      /* Defer navigation while the shell or the resumed campaign is undecided. */
+      html:is([data-career-shell-pending], [data-play-resume]) #root > [data-shell-rail],
+      html:is([data-career-shell-pending], [data-play-resume]) #root > .app-header[data-shell-phone],
+      html:is([data-career-shell-pending], [data-play-resume]) #root > .app-tabbar[data-shell-phone],
+      html:is([data-career-shell-pending], [data-play-resume]) #root > [data-shell-page] > .site-header,
+      html[data-career-boot-flag="pending"][data-career-deep-link] #root [data-shell-phone-home] { visibility: hidden; }
       html:not(.career-first-paint) #root > [data-shell-rail] [data-tab="career"],
       html:not(.career-first-paint) #root > [data-shell-phone] [data-tab="career"] { display: none; }
       html.app-shell.career-first-paint #root > .app-tabbar[data-shell-phone] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -1348,17 +1374,24 @@
 	        // is known here. What the phone shell draws on the Home only (the masthead of the Jogar
 	        // tab, the bell) leaves at any other address: the app draws that screen with its own head.
 	        var careerPath = /^\/carreira(?:\/jogo)?\/*$/.test(location.pathname)
-	        var careerOn = document.documentElement.classList.contains('career-first-paint')
-	        var onHome = location.pathname === '/' || (careerPath && !careerOn)
-	        if (careerPath && careerOn) {
-	          document.querySelectorAll('#root > [data-shell-rail] [data-tab="career"], #root > [data-shell-phone] [data-tab="career"]').forEach(function (node) {
-	            node.setAttribute('aria-current', 'page')
+	        function markShellRoute() {
+	          var careerOn = document.documentElement.classList.contains('career-first-paint')
+	          var onHome = location.pathname === '/' || (careerPath && !careerOn)
+	          if (careerPath && careerOn) {
+	            document.querySelectorAll('#root > [data-shell-rail] [data-tab="career"], #root > [data-shell-phone] [data-tab="career"]').forEach(function (node) {
+	              node.setAttribute('aria-current', 'page')
+	            })
+	          }
+	          document.querySelectorAll('[data-shell-rail-home], [data-shell-tab-home]').forEach(function (node) {
+	            if (onHome) node.setAttribute('aria-current', 'page')
 	          })
+	          if (!onHome) document.querySelectorAll('[data-shell-phone-home]').forEach(function (node) { node.remove() })
 	        }
-	        document.querySelectorAll('[data-shell-rail-home], [data-shell-tab-home]').forEach(function (node) {
-	          if (onHome) node.setAttribute('aria-current', 'page')
-	        })
-	        if (!onHome) document.querySelectorAll('[data-shell-phone-home]').forEach(function (node) { node.remove() })
+	        var root = document.documentElement
+	        if (root.getAttribute('data-career-boot-flag') === 'pending') {
+	          if (careerPath) root.setAttribute('data-career-deep-link', '')
+	          document.addEventListener('career-boot-resolved', markShellRoute, { once: true })
+	        } else markShellRoute()
 	        // The date line of the masthead, as src/components/home/jogarEdition.ts writes it:
 	        // "sexta · 20 nov 2026", "friday · nov 20, 2026".
 	        var mastheadDate = document.querySelector('[data-shell-masthead-date]')

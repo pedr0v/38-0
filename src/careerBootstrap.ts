@@ -1,5 +1,5 @@
 import { isCareerPath } from './careerRoute'
-import { selectCareerAtBoot } from './remoteFlags'
+import { resolvePendingCareerBoot, selectCareerAtBoot } from './remoteFlags'
 
 interface EntryGraph {
   entry: string
@@ -18,8 +18,25 @@ function link(rel: string, href: string) {
   document.head.append(element)
 }
 
-function boot() {
+async function boot() {
+  const root = document.documentElement
+  const pending = root.getAttribute('data-career-boot-flag') === 'pending'
+  if (pending) {
+    const decision = await resolvePendingCareerBoot()
+    // If the request is still pending, keep all static navigation hidden until React replaces it.
+    if (decision.shell) {
+      root.classList.toggle('app-shell', decision.shell.phone)
+      root.classList.toggle('app-shell-rail', decision.shell.desktop)
+      root.removeAttribute('data-career-shell-pending')
+    }
+    root.setAttribute('data-career-boot-flag', JSON.stringify(decision.career ?? null))
+    root.removeAttribute('data-career-deep-link')
+  }
   const career = selectCareerAtBoot()
+  if (pending) {
+    root.classList.toggle('career-first-paint', career)
+    document.dispatchEvent(new Event('career-boot-resolved'))
+  }
   const graph = career ? graphs.career : graphs.baseline
   if (!career && isCareerPath(location.pathname)) {
     const play = new URL(location.href)
@@ -37,4 +54,4 @@ function boot() {
   document.head.append(script)
 }
 
-boot()
+void boot()

@@ -3,8 +3,10 @@ import { trackPosthogEvent } from '../analytics'
 import { L } from '../i18n'
 import './MatchPitchMode.css'
 
+const VIEW_STORAGE_KEY = '38-0:match-broadcast-view'
+
 type ViewerProps = ComponentProps<typeof import('./MatchPitchViewer').MatchPitchViewer>
-type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load'
+type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load' | 'presentation-timeout'
 interface ModeProps {
   children: (onUnavailable: (reason: FallbackReason) => void) => ReactNode
   mode: 'career' | 'manager' | 'campaign' | 'practice' | 'daily' | 'multiplayer'
@@ -26,7 +28,13 @@ const Viewer = lazy<(props: Omit<ViewerProps, 'onUnavailable'> & {
 ))
 
 export function MatchPitchMode({ mode, children }: ModeProps) {
-  const [showPitch, setShowPitch] = useState(false)
+  const [showPitch, setShowPitch] = useState(() => {
+    try { return localStorage.getItem(VIEW_STORAGE_KEY) === '3d' } catch { return false }
+  })
+  function chooseView(show: boolean) {
+    setShowPitch(show)
+    try { localStorage.setItem(VIEW_STORAGE_KEY, show ? '3d' : 'radio') } catch { /* Storage is optional. */ }
+  }
   const [failure, setFailure] = useState<FallbackReason | null>(null)
   const reported = useRef(false)
   const onUnavailable = useCallback((reason: FallbackReason) => {
@@ -44,11 +52,11 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
     <div className="match-pitch-viewer">
       <div className="match-pitch-mode-group" role="group" aria-label={L('Transmissão da partida', 'Match broadcast', 'Transmisión del partido')}>
         <button type="button" className={`btn mini ${showPitch ? 'ghost' : 'green'}`}
-          aria-pressed={!showPitch} onClick={() => setShowPitch(false)}>
+          aria-pressed={!showPitch} onClick={() => chooseView(false)}>
           {L('Rádio', 'Radio', 'Radio')}
         </button>
         <button type="button" className={`btn mini ${showPitch ? 'green' : 'ghost'}`}
-          aria-pressed={showPitch} onClick={() => setShowPitch(true)}>3D</button>
+          aria-pressed={showPitch} onClick={() => chooseView(true)}>3D</button>
       </div>
       {showPitch && children(onUnavailable)}
     </div>

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { useEffect } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
@@ -16,12 +17,15 @@ vi.mock('../src/components/MatchPitch3D', () => {
   return {
     MatchPitch3D: (props: Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]) => {
       renderer.props(props)
+      const { onReady } = props
+      useEffect(() => { onReady() }, [onReady])
       return <canvas aria-label="Fixture pitch" />
     },
   }
 })
 
 beforeEach(() => {
+  localStorage.clear()
   setLang('en')
   renderer.enabled = false
   renderer.available = true
@@ -46,7 +50,7 @@ it('renders the extra-time score and shootout clock from the radio fixture', asy
   expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('101′')
   expect(renderer.props).toHaveBeenLastCalledWith(expect.objectContaining({
     clock: 101, clockLabel: '101′', leftGoals: 1, rightGoals: 1, matchEnd: 120,
-    nextGoal: expect.objectContaining({ ready: true, event: { minute: 101, team: 'opp', scorer: 'Sam' } }),
+    nextGoal: null,
   }))
   view.rerender(<MultiplayerBroadcast {...base} clock={124} clockLabel="PENALTIES" shownKicks={1} penaltyScore={{ home: 1, away: 0 }} />)
   expect(screen.getByText('PENALTIES')).toBeTruthy()
@@ -83,13 +87,18 @@ it.each([
   view.rerender(<MultiplayerBroadcast {...props} clock={60} score={{ home: 2, away: 1 }} />)
   const first = scene().nextGoal!
   expect(first).toMatchObject({ index: 1, ready: true, event: { scorer: 'Alex' } })
-  expect(screen.getByText('2 × 1')).toBeTruthy()
+  expect(screen.getByText('1 × 0')).toBeTruthy()
+  expect(screen.queryByText(/Alex/)).toBeNull()
+  expect(scene()).toMatchObject({ leftGoals: 1, rightGoals: 0 })
 
   // The room can be refreshed, and another goal can be revealed while the first is animating.
   view.rerender(<MultiplayerBroadcast {...props} fixture={structuredClone(match)} clock={75} score={{ home: 3, away: 1 }} />)
   expect(scene().nextGoal).toBe(first)
-  expect(screen.getByText('3 × 1')).toBeTruthy()
+  expect(screen.getByText('1 × 0')).toBeTruthy()
   act(() => scene().onGoal?.({ ...first }))
+  expect(screen.getByText('2 × 0')).toBeTruthy()
+  expect(screen.getByText(/Alex/)).toBeTruthy()
+  expect(screen.queryByText(/Sam/)).toBeNull()
   const second = scene().nextGoal!
   expect(second).toMatchObject({ index: 2, ready: true, event: { scorer: 'Sam' } })
   act(() => scene().onGoal?.({ ...first }))
@@ -157,6 +166,10 @@ it('preserves the room snapshot and radio from kick-off to the final shootout wi
 
     const radio = checkpoints.map(checkpoint => {
       view.rerender(<MultiplayerBroadcast {...props} {...checkpoint} />)
+      if (enabled) {
+        const scene = renderer.props.mock.lastCall?.[0]
+        if (scene?.nextGoal) act(() => scene.onGoal?.(scene.nextGoal))
+      }
       expect(room).toEqual(snapshot)
       return [...view.container.querySelectorAll('.broadcast-pitch, .broadcast-progress, .commentary, .shootout')]
         .map(element => element.outerHTML)
@@ -194,6 +207,7 @@ it('preserves the room snapshot and radio through extra time, penalties and the 
   ]
 
   async function captureRadio(withScene: boolean, webGLAvailable = true) {
+    localStorage.clear()
     renderer.enabled = withScene
     renderer.available = webGLAvailable
     const view = render(<MultiplayerBroadcast {...frames[0]} />)
@@ -221,4 +235,26 @@ it('preserves the room snapshot and radio through extra time, penalties and the 
   expect(withoutScene[2]).toContain('OUT ON PENALTIES.')
   expect(await captureRadio(true)).toEqual(withoutScene)
   expect(await captureRadio(true, false)).toEqual(withoutScene)
+})
+
+it('remembers the selected view for the next match and restores radio immediately', async () => {
+  renderer.enabled = true
+  const props = { ...base, clock: 20, score: { home: 0, away: 0 } }
+  const first = render(<MultiplayerBroadcast {...props} />)
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
+  await screen.findByLabelText('Fixture pitch')
+  first.unmount()
+
+  const second = render(<MultiplayerBroadcast {...props} fixture={{ ...fixture, id: 'next' }} />)
+  expect(screen.getByRole('button', { name: '3D', pressed: true })).toBeTruthy()
+  await screen.findByLabelText('Fixture pitch')
+  second.rerender(<MultiplayerBroadcast {...props} fixture={{ ...fixture, id: 'next' }} clock={42} score={{ home: 1, away: 0 }} />)
+  expect(screen.queryByText(/Alex/)).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
+  expect(screen.getByText(/Alex/)).toBeTruthy()
+  expect(screen.getByText('1 × 0')).toBeTruthy()
+  second.unmount()
+
+  render(<MultiplayerBroadcast {...props} />)
+  expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
 })

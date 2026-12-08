@@ -162,7 +162,8 @@ it('plays the same seeded Daily matches when finishing in 3D or staying on radio
     expect(screen.queryByTestId('viewer')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Play round 2' }))
     if (withPitch) {
-      await choosePitch()
+      expect(screen.getByRole('button', { name: '3D', pressed: true })).toBeTruthy()
+      await screen.findByTestId('viewer')
       fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
       expect(screen.queryByTestId('viewer')).toBeNull()
     }

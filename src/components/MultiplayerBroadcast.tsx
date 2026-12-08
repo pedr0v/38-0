@@ -1,6 +1,6 @@
 import type { ClubIdentity } from '../clubIdentity'
 import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { MultiplayerLiveFixture, MultiplayerLiveSpeed, MultiplayerMatchIncident } from '../multiplayer'
 import { L } from '../i18n'
 import { match3dEnabled } from '../match3d/flag'
@@ -73,12 +73,24 @@ export function MultiplayerBroadcast({
   style,
   incidentText,
 }: MultiplayerBroadcastProps) {
-  const matchDone = clock >= duration
+  const [pendingGoal, setPendingGoal] = useState<number | null>(null)
+  const hiddenGoals = pendingGoal === null ? [] : (fixture.events ?? []).slice(pendingGoal).filter(event => event.minute <= clock)
+  // The room clock stays authoritative. Only the local presentation waits for the scene.
+  const displayClock = hiddenGoals[0]?.minute ?? clock
+  const displayClockLabel = displayClock === clock ? clockLabel : `${displayClock}′`
+  const displayScore = hiddenGoals.reduce((visible, event) => {
+    visible[event.team] -= 1
+    return visible
+  }, { ...score })
+  const matchDone = clock >= duration && hiddenGoals.length === 0
+  const broadcastFinal = final && hiddenGoals.length === 0
   const feedGoals = (fixture.events ?? [])
-    .filter((event) => event.minute <= clock && !event.penalty)
     .map((event, index) => ({ kind: 'goal' as const, minute: event.minute, index, event }))
+    .filter(({ event, index }) => event.minute <= clock && !event.penalty && (pendingGoal === null || index < pendingGoal))
   const feedIncidents = (fixture.incidents ?? [])
-    .filter((incident) => incident.minute <= clock)
+    .filter((incident) => incident.minute <= displayClock && !(
+      incident.icon === '⚽' && hiddenGoals.some(goal => goal.penalty && goal.minute === incident.minute && goal.team === incident.team)
+    ))
     .map((incident, index) => ({ kind: 'incident' as const, minute: incident.minute, index, incident }))
   const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents]
     .sort((a, b) => a.minute - b.minute || (a.kind === 'incident' ? -1 : 1) || a.index - b.index)
@@ -151,11 +163,11 @@ export function MultiplayerBroadcast({
       pitchLabel={homeIdentity?.stadium ? <ClubStadium identity={homeIdentity} transparent/> : undefined}
       style={style}
       label={localizedRoundLabel}
-      ended={final}
-      clock={clockLabel}
-      progress={final ? 1 : clock / duration}
-      left={{ className: 'broadcast-team-side', goals: score.home, name: homeIdentity ? <span className="club-broadcast-side"><ClubCrest identity={homeIdentity} name={fixture.homeName}/><span>{homeIdentity.clubName ? <>{homeIdentity.clubName}<small>{homeLabel}</small></> : homeLabel}</span></span> : homeLabel }}
-      right={{ className: 'broadcast-team-side', goals: score.away, name: awayIdentity ? <span className="club-broadcast-side"><ClubCrest identity={awayIdentity} name={fixture.awayName}/><span>{awayIdentity.clubName ? <>{awayIdentity.clubName}<small>{awayLabel}</small></> : awayLabel}</span></span> : awayLabel }}
+      ended={broadcastFinal}
+      clock={displayClockLabel}
+      progress={broadcastFinal ? 1 : displayClock / duration}
+      left={{ className: 'broadcast-team-side', goals: displayScore.home, name: homeIdentity ? <span className="club-broadcast-side"><ClubCrest identity={homeIdentity} name={fixture.homeName}/><span>{homeIdentity.clubName ? <>{homeIdentity.clubName}<small>{homeLabel}</small></> : homeLabel}</span></span> : homeLabel }}
+      right={{ className: 'broadcast-team-side', goals: displayScore.away, name: awayIdentity ? <span className="club-broadcast-side"><ClubCrest identity={awayIdentity} name={fixture.awayName}/><span>{awayIdentity.clubName ? <>{awayIdentity.clubName}<small>{awayLabel}</small></> : awayLabel}</span></span> : awayLabel }}
     >
       {match3dEnabled() && (
         <MatchPitchMode key={fixture.id} mode="multiplayer">{onUnavailable => (
@@ -165,9 +177,10 @@ export function MultiplayerBroadcast({
             homeProfile={{ identity: homeIdentity, patron: homePatron }}
             awayProfile={{ identity: awayIdentity, patron: awayPatron }}
             clock={clock}
-            clockLabel={clockLabel}
+            clockLabel={displayClockLabel}
             duration={duration}
-            score={score}
+            score={displayScore}
+            onPendingGoal={setPendingGoal}
             final={final}
             speed={speed}
             seed={seed}
@@ -178,19 +191,19 @@ export function MultiplayerBroadcast({
       <BroadcastCommentary
         events={feedEvents}
         emptyText={L('bola rolando...', 'kick-off...', 'rueda el balón...')}
-        afterEmpty={clock >= 90 && duration > 90 && !matchDone ? (
+        afterEmpty={displayClock >= 90 && duration > 90 && !matchDone ? (
           <div className="event incident">⏱ {L('Prorrogação em andamento.', 'Extra time is on.', 'Prórroga en marcha.')}</div>
         ) : undefined}
         afterEvents={<>
-          {final && fixture.note === 'prorrogacao' && (
+          {broadcastFinal && fixture.note === 'prorrogacao' && (
             <div className="event incident">⏱ {L('Decidido na prorrogação.', 'Decided after extra time.', 'Decidido en la prórroga.')}</div>
           )}
-          {final && hasMe && fixture.winnerPlayerId && fixture.winnerPlayerId !== meId && (
+          {broadcastFinal && hasMe && fixture.winnerPlayerId && fixture.winnerPlayerId !== meId && (
             <div className="event theirs">✕ {isFinal
               ? L('Você perdeu a Final.', 'You lost the Final.', 'Perdiste la Final.')
               : L(`Você caiu ${localizedExitLabel}.`, `You went out ${localizedExitLabel}.`, `Caíste ${localizedExitLabel}.`)}</div>
           )}
-          {final && hasMe && fixture.winnerPlayerId && fixture.winnerPlayerId === meId && (
+          {broadcastFinal && hasMe && fixture.winnerPlayerId && fixture.winnerPlayerId === meId && (
             <div className="event ours">✓ {isFinal
               ? L('Você ganhou a Final!', 'You won the Final!', '¡Ganaste la Final!')
               : L(`Você avançou em ${localizedRoundLabel}.`, `You advanced from ${localizedRoundLabel}.`, `Avanzaste en ${localizedRoundLabel}.`)}</div>

@@ -634,12 +634,12 @@ describe('remote flags: values', () => {
     expect(app.flags.remoteFlag('onboarding_v1')).toBe(true)
   })
 
-  it.each(['ios', 'android'])('honors the match_3d QA override on %s', async (platform) => {
+  it.each(['ios', 'android'])('keeps the web-only match_3d flag off on %s even with a QA override', async (platform) => {
     device.native = true
     device.platform = platform
     localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
     const { flags } = await modules()
-    expect(flags.remoteFlag('match_3d')).toBe(true)
+    expect(flags.remoteFlag('match_3d')).toBe(false)
   })
 
   it('does not change a flag under the player: the first read pins it until the next page load', async () => {
@@ -1599,5 +1599,71 @@ describe('Career entry selection', () => {
     expect(fetcher).not.toHaveBeenCalled()
     expect(localStorage.getItem(CACHE_KEY)).toBeNull()
     expect(localStorage.getItem(ID_KEY)).toBeNull()
+  })
+})
+
+describe('web 3D rollout cache', () => {
+  const rollout = Date.UTC(2026, 11, 8, 9, 36)
+  const now = rollout + HOUR
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(now)
+    vi.stubEnv('DEV', false)
+    vi.stubGlobal('location', { hostname: '38zero.com.br' })
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    knownDevice()
+  })
+
+  it.each([{}, { match_3d: false }])('revalidates a fresh pre-rollout answer %j and preserves the campaign', async (priorFlags) => {
+    const before = rollout - 60_000
+    cache({ career_mode: true, ...priorFlags }, before)
+    localStorage.setItem('38-0:save', 'saved campaign')
+    const fetcher = stubFetch(() => answerWith({ match_3d: { enabled: true } }, { errorsWhileComputingFlags: true }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ asked: now, careerAt: before, flags: { career_mode: true, match_3d: true } })
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    const next = await nextPageLoad()
+    await next.flags.refreshRemoteFlags()
+    expect(next.flags.remoteFlag('match_3d')).toBe(true)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(localStorage.getItem('38-0:save')).toBe('saved campaign')
+  })
+
+  it.each(['recent', 'enabled', 'native', 'opt-out', 'preview'] as const)('keeps the regular budget for %s', async (scenario) => {
+    cache({ match_3d: scenario === 'enabled' }, scenario === 'recent' ? rollout : rollout - 60_000)
+    if (scenario === 'native') {
+      device.native = true
+      device.platform = 'ios'
+    }
+    if (scenario === 'preview') vi.stubGlobal('location', { hostname: 'localhost' })
+    if (scenario === 'opt-out') localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    await flags.refreshRemoteFlags()
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('shares the request timestamp across entries and tabs and keeps the normal failure retry', async () => {
+    const before = rollout - 60_000
+    cache({ match_3d: false }, before)
+    let reply!: (response: Response) => void
+    const fetcher = stubFetch(() => new Promise(resolve => { reply = resolve }))
+    const { flags } = await modules()
+    const first = flags.refreshRemoteFlags()
+    expect(kept().asked).toBe(now)
+    const second = await nextPageLoad()
+    await second.flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    reply(new Response(null, { status: 503 }))
+    await first
+    expect(kept().at).toBe(before)
+    vi.setSystemTime(now + HOUR)
+    fetcher.mockResolvedValueOnce(answerWith({ match_3d: { enabled: true } }))
+    await (await nextPageLoad()).flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(2)
+    expect(kept().flags.match_3d).toBe(true)
   })
 })

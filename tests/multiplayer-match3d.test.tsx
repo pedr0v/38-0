@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
 import { setLang } from '../src/i18n'
@@ -9,7 +9,7 @@ import type { MultiplayerLiveState, MultiplayerRoom } from '../src/multiplayer'
 import { broadcastProps as base, fixture, green, white } from './fixtures/multiplayer-3d/fixture'
 
 const renderer = vi.hoisted(() => ({ enabled: false, available: true, loaded: vi.fn(), props: vi.fn() }))
-vi.mock('../src/match3d/flag', () => ({ get MATCH_3D_ENABLED() { return renderer.enabled } }))
+vi.mock('../src/match3d/flag', () => ({ match3dEnabled: () => renderer.enabled }))
 vi.mock('../src/match3d/support', () => ({ isWebGLAvailable: () => renderer.available }))
 vi.mock('../src/components/MatchPitch3D', () => {
   renderer.loaded()
@@ -33,6 +33,7 @@ it('keeps the radio on without importing the 3D scene when the gate is off', asy
   render(<MultiplayerBroadcast {...base} />)
   await vi.dynamicImportSettled()
   expect(screen.getByText('1 × 1')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: '3D' })).toBeNull()
   expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
   expect(renderer.loaded).not.toHaveBeenCalled()
 })
@@ -40,6 +41,7 @@ it('keeps the radio on without importing the 3D scene when the gate is off', asy
 it('renders the extra-time score and shootout clock from the radio fixture', async () => {
   renderer.enabled = true
   const view = render(<MultiplayerBroadcast {...base} />)
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
   await screen.findByLabelText('Fixture pitch')
   expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('101′')
   expect(renderer.props).toHaveBeenLastCalledWith(expect.objectContaining({
@@ -72,6 +74,7 @@ it.each([
   const original = structuredClone(match)
   const props = { ...base, fixture: match, clock: 20, clockLabel: '20′', score: { home: 1, away: 0 } }
   const view = render(<MultiplayerBroadcast {...props} />)
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
   await screen.findByLabelText('Fixture pitch')
   const scene = () => renderer.props.mock.lastCall?.[0] as
     Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]
@@ -108,6 +111,7 @@ it.each([
 ])('draws the home and away strips with Patrono flags $homePatron/$awayPatron', async ({ homePatron, awayPatron, home, away, homePattern, awayPattern }) => {
   renderer.enabled = true
   render(<MultiplayerBroadcast {...base} homeIdentity={white} awayIdentity={green} homePatron={homePatron} awayPatron={awayPatron} />)
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
   await screen.findByLabelText('Fixture pitch')
   expect(renderer.props).toHaveBeenLastCalledWith(expect.objectContaining({
     kits: [
@@ -144,7 +148,11 @@ it('preserves the room snapshot and radio from kick-off to the final shootout wi
     const room = structuredClone(snapshot)
     const props = { ...base, fixture: room.live_state.fixtures[0], seed: room.seed }
     const view = render(<MultiplayerBroadcast {...props} {...checkpoints[0]} />)
-    if (enabled) await screen.findByLabelText('Fixture pitch')
+    if (enabled) {
+      expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: '3D' }))
+      await screen.findByLabelText('Fixture pitch')
+    }
     else expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
 
     const radio = checkpoints.map(checkpoint => {
@@ -189,13 +197,17 @@ it('preserves the room snapshot and radio through extra time, penalties and the 
     renderer.enabled = withScene
     renderer.available = webGLAvailable
     const view = render(<MultiplayerBroadcast {...frames[0]} />)
-    if (withScene && webGLAvailable) await screen.findByLabelText('Fixture pitch')
-    else expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+    if (withScene) {
+      fireEvent.click(screen.getByRole('button', { name: '3D' }))
+      if (webGLAvailable) await screen.findByLabelText('Fixture pitch')
+      else await screen.findByRole('status')
+    }
+    if (!withScene || !webGLAvailable) expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
 
     const radio = frames.map(frame => {
       view.rerender(<MultiplayerBroadcast {...frame} />)
       const copy = view.container.cloneNode(true) as HTMLElement
-      copy.querySelector('.match-pitch-viewer')?.remove()
+      copy.querySelector('.match-pitch-viewer, [role=status]')?.remove()
       expect(snapshot).toEqual(original)
       return copy.innerHTML
     })

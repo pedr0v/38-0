@@ -158,11 +158,15 @@ it('keeps the Manager scoreboard, commentary and clock after the 3D import rejec
   vi.stubEnv('VITE_MATCH_3D', '1')
   const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const { container } = kickOff({ withManager: true })
+  expect(screen.getByRole('button', { name: 'Radio', exact: true }).getAttribute('aria-pressed')).toBe('true')
+  expect(calls.loadPitch).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: '3D', exact: true }))
 
   await waitFor(() => expect(consoleWarn).toHaveBeenCalledWith(
     '[match-3d] Could not load the pitch scene. Continuing on radio.', expect.any(Error),
   ))
-  await waitFor(() => expect(screen.queryByRole('group', { name: '3D broadcast' })).toBeNull())
+  expect(await screen.findByText('3D unavailable. Continuing on radio.')).toBeTruthy()
+  expect(screen.queryByRole('button', { name: '3D', exact: true })).toBeNull()
   expect(calls.loadPitch).toHaveBeenCalledOnce()
   await waitFor(() => expect(screen.getByText(/Opening Goal/)).toBeTruthy())
   expect(container.querySelector('.score')?.textContent).toMatch(/^(1 × 0|0 × 1)$/)

@@ -1,10 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
-import { L } from '../i18n'
 import { isWebGLAvailable } from '../match3d/support'
 import './MatchPitch3D.css'
 
-function UnavailablePitch({ onUnavailable }: { onUnavailable: () => void }) {
-  useEffect(() => onUnavailable(), [onUnavailable])
+function UnavailablePitch({ onUnavailable }: { onUnavailable: (reason: 'scene-load') => void }) {
+  useEffect(() => onUnavailable('scene-load'), [onUnavailable])
   return null
 }
 
@@ -26,17 +25,21 @@ export interface MatchPitchStatus {
 interface Props extends Omit<ComponentProps<typeof LazyMatchPitch3D>, 'onReady' | 'onUnavailable' | 'onReplayAvailable' | 'onReplayEnd' | 'isReplay'> {
   matchKey: string
   canReplay: boolean
+  onUnavailable: (reason: 'webgl-unavailable' | 'scene-load' | 'renderer' | 'context-lost') => void
   onStatusChange?: (status: MatchPitchStatus | null) => void
 }
 
-export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props }: Props) {
-  const [webglOk, setWebglOk] = useState(() => isWebGLAvailable())
-  const [visible, setVisible] = useState(true)
+export function MatchPitchViewer({ matchKey, canReplay, onUnavailable, onStatusChange, ...props }: Props) {
+  const [webglOk] = useState(() => isWebGLAvailable())
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [ready, setReady] = useState(false)
   const [replayMinute, setReplayMinute] = useState<number | null>(null)
   const [replaying, setReplaying] = useState(false)
-  const active = webglOk && visible && pageVisible
+  const active = webglOk && pageVisible
+
+  useEffect(() => {
+    if (!webglOk) onUnavailable('webgl-unavailable')
+  }, [webglOk, onUnavailable])
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -58,29 +61,14 @@ export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props
   }, [active, ready, matchKey, replaying, onStatusChange])
 
   const handleReady = useCallback(() => setReady(true), [])
-  const handleUnavailable = useCallback(() => setWebglOk(false), [])
   const handleReplayEnd = useCallback(() => setReplaying(false), [])
 
   if (!webglOk) return null
 
   return (
-    <div className="match-pitch-viewer">
-      <div className="match-pitch-3d-toggle">
-        <div className="match-pitch-mode-group" role="group" aria-label={L('Transmissão 3D', '3D broadcast', 'Transmisión 3D')}>
-          <button
-            type="button"
-            className={`btn mini ${visible ? 'green' : 'ghost'}`}
-            onClick={() => {
-              setVisible(!visible)
-              setReady(false)
-              setReplaying(false)
-              setReplayMinute(null)
-            }}
-          >
-            {visible ? L('Ocultar 3D', 'Hide 3D', 'Ocultar 3D') : L('Mostrar 3D', 'Show 3D', 'Mostrar 3D')}
-          </button>
-        </div>
-        {active && replayMinute !== null && (
+    <>
+      {active && replayMinute !== null && (
+        <div className="match-pitch-3d-toggle">
           <button
             type="button"
             className="btn ghost mini"
@@ -89,8 +77,8 @@ export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props
           >
             {replaying ? 'Replay…' : `Replay ${replayMinute}′`}
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {active && (
         <Suspense fallback={null}>
@@ -98,12 +86,12 @@ export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props
             {...props}
             isReplay={replaying}
             onReady={handleReady}
-            onUnavailable={handleUnavailable}
+            onUnavailable={onUnavailable}
             onReplayAvailable={setReplayMinute}
             onReplayEnd={handleReplayEnd}
           />
         </Suspense>
       )}
-    </div>
+    </>
   )
 }

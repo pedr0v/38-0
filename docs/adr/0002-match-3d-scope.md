@@ -1,22 +1,29 @@
-# ADR 0002: Experimental 3D Manager broadcast
+# ADR 0002: Web match broadcast in 3D
 
-The 3D broadcast is independent of Career. It is off by default and follows
-the `match_3d` remote flag, with `VITE_MATCH_3D=1` as a local development
-shortcut. The PostHog rule controls rollout by platform and environment. The
-local QA override still works. The viewer is limited to solo Manager matches,
-excluding Daily and practice runs.
+The `match_3d` remote flag offers the same viewer in Career, solo campaigns
+(Manager and Cartola), Practice, Daily and Multiplayer on the web. The radio
+opens first in every fixture. The 3D button loads the viewer and Three.js
+on demand. `VITE_MATCH_3D=1` remains a local development shortcut. The remote
+flag is off without a positive answer and keeps its decision for the page
+load. Switching the PostHog flag off disables 3D as clients refresh their
+answers.
 
-For a composed release with this feature, use a reviewed Play reference that
-contains both the `match_3d` gate and the v3 flags cache. The startup module
-and the Play entry share the request timestamp through that cache. The
-reference for this candidate is main commit
-`bdb9a0af6af3322b0fd063f4fc3e9bda012f2363` (PR #27). Set
-`CAREER_BASELINE_SHA` to that commit when reproducing the verification. The
-composer builds the Play reference separately with Career disabled.
+Both graphs of the composed website must include the same broadcast and flag
+changes. For release, use the merged commit with this change as the reviewed
+Play reference (`CAREER_BASELINE_SHA`). The Play graph still disables Career.
 
-The viewer and Three.js are imported only where the enabled viewer renders.
-The deterministic engine supplies the match result; the renderer presents it.
-Renderer failure or a missing callback must return the match to its radio
-clock within a bounded wait. Cleanup must release the WebGL context.
+A production web cache with an off or missing 3D flag from before the
+December 8 rollout may refresh once ahead of its normal 12-hour deadline.
+This applies only to the remaining lifetime of those answers. The request
+advances the existing shared timestamp before contacting PostHog. A failed
+request follows the existing retry interval and opt-out skips the request.
+The maximum extra volume is one request per affected returning browser under
+the existing shared timestamp policy. The v3 cache, anonymous identity,
+Career decision and saved campaigns use their existing keys.
 
-Career persistence and management are reviewed and tested in their own PR.
+The solo engine owns the score, events and Daily replay. In multiplayer the
+room fixture owns the clock and events. The renderer has no authority over
+either result. The radio feed remains available while the 3D scene animates.
+WebGL failures and presentation timeouts return to radio and emit
+`match_3d_fallback` with the mode and reason. Returning to radio, leaving the
+broadcast or losing WebGL releases the renderer.

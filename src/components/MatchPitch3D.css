@@ -96,11 +96,6 @@
   outline-offset: 2px;
 }
 
-.match-pitch-mode-group {
-  display: inline-flex;
-  gap: 6px;
-}
-
 .match-pitch-3d-badge.is-3d {
   background: #14532d;
   color: #ffffff;

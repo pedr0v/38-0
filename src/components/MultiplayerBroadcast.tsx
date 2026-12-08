@@ -3,7 +3,8 @@ import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
 import type { CSSProperties, ReactNode } from 'react'
 import type { MultiplayerLiveFixture, MultiplayerLiveSpeed, MultiplayerMatchIncident } from '../multiplayer'
 import { L } from '../i18n'
-import { MATCH_3D_ENABLED } from '../match3d/flag'
+import { match3dEnabled } from '../match3d/flag'
+import { MatchPitchMode } from './LazyMatchPitchViewer'
 import { MultiplayerMatchPitch } from './MultiplayerMatchPitch'
 import {
   BroadcastCommentary,
@@ -156,21 +157,23 @@ export function MultiplayerBroadcast({
       left={{ className: 'broadcast-team-side', goals: score.home, name: homeIdentity ? <span className="club-broadcast-side"><ClubCrest identity={homeIdentity} name={fixture.homeName}/><span>{homeIdentity.clubName ? <>{homeIdentity.clubName}<small>{homeLabel}</small></> : homeLabel}</span></span> : homeLabel }}
       right={{ className: 'broadcast-team-side', goals: score.away, name: awayIdentity ? <span className="club-broadcast-side"><ClubCrest identity={awayIdentity} name={fixture.awayName}/><span>{awayIdentity.clubName ? <>{awayIdentity.clubName}<small>{awayLabel}</small></> : awayLabel}</span></span> : awayLabel }}
     >
-      {MATCH_3D_ENABLED && (
-        <MultiplayerMatchPitch
-          key={fixture.id}
-          fixture={fixture}
-          homeProfile={{ identity: homeIdentity, patron: homePatron }}
-          awayProfile={{ identity: awayIdentity, patron: awayPatron }}
-          clock={clock}
-          clockLabel={clockLabel}
-          duration={duration}
-          score={score}
-          final={final}
-          speed={speed}
-          seed={seed}
-          formationId={formationId}
-        />
+      {match3dEnabled() && (
+        <MatchPitchMode key={fixture.id} mode="multiplayer">{onUnavailable => (
+          <MultiplayerMatchPitch
+            onUnavailable={onUnavailable}
+            fixture={fixture}
+            homeProfile={{ identity: homeIdentity, patron: homePatron }}
+            awayProfile={{ identity: awayIdentity, patron: awayPatron }}
+            clock={clock}
+            clockLabel={clockLabel}
+            duration={duration}
+            score={score}
+            final={final}
+            speed={speed}
+            seed={seed}
+            formationId={formationId}
+          />
+        )}</MatchPitchMode>
       )}
       <BroadcastCommentary
         events={feedEvents}

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { afterEach, expect, it } from 'vitest'
 import { contrastRatio, createCssResolver } from './css-computed'
 
-const styles = ['../src/index.css', '../src/components/MatchPitch3D.css']
+const styles = ['../src/index.css', '../src/components/MatchPitch3D.css', '../src/components/MatchPitchMode.css']
   .map(path => readFileSync(new URL(path, import.meta.url), 'utf8'))
 
 afterEach(() => {
@@ -17,7 +17,6 @@ it.each(['light', 'dark'])('keeps 3D match controls and match notices readable i
   document.body.innerHTML = `
     <div class="match-pitch-viewer">
       <div class="match-pitch-3d-toggle">
-        <button class="btn green mini">Hide 3D</button>
         <button class="btn ghost mini">Replay</button>
       </div>
       <section class="match-pitch-3d">
@@ -43,7 +42,8 @@ it.each(['light', 'dark'])('keeps 3D match controls and match notices readable i
 })
 
 it.each([
-  ['toggle and replay', '<div class="match-pitch-3d-toggle"><button class="btn mini">Toggle or replay</button></div>'],
+  ['radio and 3D', '<div class="match-pitch-mode-group"><button class="btn mini">Radio or 3D</button></div>'],
+  ['replay', '<div class="match-pitch-3d-toggle"><button class="btn mini">Replay</button></div>'],
   ['camera and HUD', '<button class="match-pitch-cam-btn">Camera or HUD</button>'],
 ])('sets a visible keyboard outline for %s', (_, markup) => {
   document.body.innerHTML = `<div class="match-pitch-viewer">${markup}</div>`

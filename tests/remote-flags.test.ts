@@ -1276,6 +1276,57 @@ describe('Career entry selection', () => {
     knownDevice()
   })
 
+  it.each([
+    ['a partial answer', { errorsWhileComputingFlags: true }],
+    ['a quota limit', { quotaLimited: ['feature_flags'] }],
+  ])('rejects an expired Career decision on reload after %s', async (_name, extra) => {
+    const { flags } = await modules()
+    const now = Date.now()
+    const oldDecision = now - flags.REMOTE_FLAGS_REFRESH_AFTER_MS
+    vi.spyOn(Date, 'now').mockReturnValue(now)
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      v: 1, at: oldDecision, asked: oldDecision, careerAt: oldDecision, flags: { career_mode: true },
+    }))
+    const fetcher = stubFetch(() => answerWith({}, extra))
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ at: now, careerAt: oldDecision, flags: { career_mode: true } })
+
+    vi.resetModules()
+    const reload = await modules()
+    expect(await reload.flags.selectCareerAtBoot()).toBe(false)
+    expect(reload.flags.remoteFlag('career_mode')).toBe(false)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([true, false])('uses a fresh Career decision (%s) on reload', async (enabled) => {
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled } }))
+    const { flags } = await modules()
+    cache({ career_mode: true }, Date.now() - flags.REMOTE_FLAGS_REFRESH_AFTER_MS)
+    await flags.refreshRemoteFlags()
+    expect(kept().flags.career_mode).toBe(enabled)
+
+    vi.resetModules()
+    const reload = await modules()
+    expect(await reload.flags.selectCareerAtBoot()).toBe(enabled)
+    expect(reload.flags.remoteFlag('career_mode')).toBe(enabled)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('starts a Career decision timestamp only after a fresh answer', async () => {
+    const { flags } = await modules()
+    const now = Date.now()
+    const interval = flags.REMOTE_FLAGS_REFRESH_AFTER_MS
+    vi.spyOn(Date, 'now').mockReturnValue(now)
+    cache({ career_mode: true }, now - interval)
+    stubFetch(() => answerWith({}, { errorsWhileComputingFlags: true }))
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ at: now, careerAt: 0 })
+    vi.mocked(Date.now).mockReturnValue(now + interval)
+    stubFetch(() => answerWith({ career_mode: { enabled: true } }))
+    await flags.refreshRemoteFlags()
+    expect(kept()).toMatchObject({ at: now + interval, careerAt: now + interval })
+  })
+
   it('shares the selected flag and the request with the Career entry', async () => {
     const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
     const { flags } = await modules()
@@ -1298,6 +1349,7 @@ describe('Career entry selection', () => {
     const response = Promise.withResolvers<Response>()
     const fetcher = stubFetch(() => response.promise)
     const boot = await modules()
+    expect(boot.flags.REMOTE_FLAGS_CACHE_KEY).toBe(CACHE_KEY)
     const selection = boot.flags.selectCareerAtBoot()
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(localStorage.getItem('38-0:flags:v2')).toBeNull()
@@ -1315,6 +1367,7 @@ describe('Career entry selection', () => {
     await play.flags.refreshRemoteFlags()
     expect(play.flags.remoteFlag('career_mode')).toBe(false)
     expect(play.flags.remoteFlag('match_3d')).toBe(true)
+    expect(kept().careerAt).toBeGreaterThan(0)
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
 

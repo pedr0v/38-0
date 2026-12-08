@@ -26,7 +26,7 @@ export interface MatchPitchStatus {
 interface Props extends Omit<ComponentProps<typeof LazyMatchPitch3D>, 'onReady' | 'onUnavailable' | 'onReplayAvailable' | 'onReplayEnd' | 'isReplay'> {
   matchKey: string
   canReplay: boolean
-  onStatusChange: (status: MatchPitchStatus | null) => void
+  onStatusChange?: (status: MatchPitchStatus | null) => void
 }
 
 export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props }: Props) {
@@ -52,7 +52,7 @@ export function MatchPitchViewer({ matchKey, canReplay, onStatusChange, ...props
   }, [])
 
   useEffect(() => {
-    if (!active || !ready) return
+    if (!active || !ready || !onStatusChange) return
     onStatusChange({ matchKey, replaying })
     return () => onStatusChange(null)
   }, [active, ready, matchKey, replaying, onStatusChange])

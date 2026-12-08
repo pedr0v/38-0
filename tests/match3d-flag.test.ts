@@ -6,6 +6,7 @@ import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { REMOTE_FLAGS_CACHE_KEY, REMOTE_FLAGS_OVERRIDE_KEY, resetRemoteFlagsForTests } from '../src/remoteFlags'
 import { match3dEnabled } from '../src/match3d/flag'
+import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
 
 beforeEach(() => {
   vi.stubEnv('VITE_MATCH_3D', '')
@@ -37,6 +38,17 @@ it('is on with the QA override, and keeps the first value for the page load', ()
   localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
   expect(match3dEnabled()).toBe(true)
   localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ match_3d: false }))
+  expect(match3dEnabled()).toBe(true)
+})
+
+it('clears the analytics answer on opt-out and still accepts a local QA override', () => {
+  localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+  localStorage.setItem(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: Date.now(), flags: { match_3d: true } }))
+  expect(match3dEnabled()).toBe(false)
+  expect(localStorage.getItem(REMOTE_FLAGS_CACHE_KEY)).toBeNull()
+
+  resetRemoteFlagsForTests()
+  localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
   expect(match3dEnabled()).toBe(true)
 })
 

@@ -9,8 +9,10 @@ excluding Daily and practice runs.
 For a composed release with this feature, use a reviewed Play reference that
 contains both the `match_3d` gate and the v3 flags cache. The startup module
 and the Play entry share the request timestamp through that cache. The
-first reviewed main commit containing both changes can supply both builds:
-the composer builds the Play reference separately with Career disabled.
+reference for this candidate is main commit
+`bdb9a0af6af3322b0fd063f4fc3e9bda012f2363` (PR #27). Set
+`CAREER_BASELINE_SHA` to that commit when reproducing the verification. The
+composer builds the Play reference separately with Career disabled.
 
 The viewer and Three.js are imported only where the enabled viewer renders.
 The deterministic engine supplies the match result; the renderer presents it.

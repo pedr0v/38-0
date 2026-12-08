@@ -103,6 +103,8 @@ let current: Snapshot = {}
 let overrides: Snapshot = {}
 // When PostHog last answered, and when this device last asked (both kept in the cache).
 let cachedAt = 0
+// Only a fresh Career decision can start its cache lifetime.
+let careerAt = 0
 let askedAt = 0
 // This page load sent the request of `askedAt`.
 let askedHere = false
@@ -163,17 +165,19 @@ function readCache(): void {
   if (asked > askedAt) askedHere = false
   current = cleanSnapshot(cache.flags)
   cachedAt = at
+  careerAt = timeOf(cache.careerAt)
   askedAt = asked
 }
 
 function writeCache(): void {
-  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, asked: askedAt, flags: current }))
+  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current }))
 }
 
 // Every flag back to off, and nothing kept: the visitor opted out of usage statistics.
 function forget(): void {
   current = {}
   cachedAt = 0
+  careerAt = 0
   askedAt = 0
   askedHere = false
   storageSet(REMOTE_FLAGS_CACHE_KEY, null)
@@ -246,7 +250,13 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
   }
   load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
-  return key in overrides ? overrides[key] : current[key]
+  if (key in overrides) return overrides[key]
+  if (key === 'career_mode') {
+    // Partial and quota-limited answers can advance the shared cache without deciding Career.
+    const age = Date.now() - careerAt
+    if (careerAt <= 0 || age < 0 || age >= REMOTE_FLAGS_REFRESH_AFTER_MS) return undefined
+  }
+  return current[key]
 }
 
 // The first read of a flag in a page load: the value stays until the next page load, and PostHog
@@ -429,6 +439,7 @@ function applyAnswer(payload: unknown, now: number): boolean {
   if (!partial) for (const key of absent) if (FLAG_DEFAULT_ON.has(key)) values[key] = false
   const answered = cleanSnapshot(values)
   current = partial ? { ...current, ...answered } : answered
+  if (!partial || answered.career_mode !== undefined) careerAt = now
   cachedAt = now
   writeCache()
   return true
@@ -597,6 +608,7 @@ export function resetRemoteFlagsForTests(): void {
   current = {}
   overrides = {}
   cachedAt = 0
+  careerAt = 0
   askedAt = 0
   askedHere = false
   inFlight = null

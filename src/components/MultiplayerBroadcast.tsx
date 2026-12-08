@@ -1,8 +1,10 @@
 import type { ClubIdentity } from '../clubIdentity'
 import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
 import type { CSSProperties, ReactNode } from 'react'
-import type { MultiplayerLiveFixture, MultiplayerMatchIncident } from '../multiplayer'
+import type { MultiplayerLiveFixture, MultiplayerLiveSpeed, MultiplayerMatchIncident } from '../multiplayer'
 import { L } from '../i18n'
+import { MATCH_3D_ENABLED } from '../match3d/flag'
+import { MultiplayerMatchPitch } from './MultiplayerMatchPitch'
 import {
   BroadcastCommentary,
   BroadcastFrame,
@@ -16,10 +18,15 @@ type FixtureSide = 'home' | 'away'
 interface MultiplayerBroadcastProps {
   homeIdentity?: ClubIdentity
   awayIdentity?: ClubIdentity
+  homePatron?: boolean
+  awayPatron?: boolean
+  seed?: number
+  speed?: MultiplayerLiveSpeed
+  formationId?: string
   fixture: MultiplayerLiveFixture
   meId?: string
   clock: number
-  clockLabel: ReactNode
+  clockLabel: string
   duration: number
   final: boolean
   shownKicks: number
@@ -41,6 +48,11 @@ export function MultiplayerBroadcast({
   fixture,
   homeIdentity,
   awayIdentity,
+  homePatron = false,
+  awayPatron = false,
+  seed,
+  speed,
+  formationId,
   meId,
   clock,
   clockLabel,
@@ -144,6 +156,22 @@ export function MultiplayerBroadcast({
       left={{ className: 'broadcast-team-side', goals: score.home, name: homeIdentity ? <span className="club-broadcast-side"><ClubCrest identity={homeIdentity} name={fixture.homeName}/><span>{homeIdentity.clubName ? <>{homeIdentity.clubName}<small>{homeLabel}</small></> : homeLabel}</span></span> : homeLabel }}
       right={{ className: 'broadcast-team-side', goals: score.away, name: awayIdentity ? <span className="club-broadcast-side"><ClubCrest identity={awayIdentity} name={fixture.awayName}/><span>{awayIdentity.clubName ? <>{awayIdentity.clubName}<small>{awayLabel}</small></> : awayLabel}</span></span> : awayLabel }}
     >
+      {MATCH_3D_ENABLED && (
+        <MultiplayerMatchPitch
+          key={fixture.id}
+          fixture={fixture}
+          homeProfile={{ identity: homeIdentity, patron: homePatron }}
+          awayProfile={{ identity: awayIdentity, patron: awayPatron }}
+          clock={clock}
+          clockLabel={clockLabel}
+          duration={duration}
+          score={score}
+          final={final}
+          speed={speed}
+          seed={seed}
+          formationId={formationId}
+        />
+      )}
       <BroadcastCommentary
         events={feedEvents}
         emptyText={L('bola rolando...', 'kick-off...', 'rueda el balón...')}

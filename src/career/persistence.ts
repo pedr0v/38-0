@@ -3,6 +3,8 @@ import { CAREER_KEY, clearCareerSeason, loadCareerSeasonCheckpoint, type SaveDat
 import { scopedStorageKey, type StorageScope } from '../storageScope'
 import type { CareerDraftState } from './careerDraft'
 import { isCareerCompetition, isCareerCompetitionResults, isCareerRegion, matchesCareerCompetition } from './fixtures'
+import { careerRosterId, remapCareerLineup } from './seasonRoster'
+import { applyCareerMatchPrep } from './tactics'
 import type {
   CareerBoardState, CareerFinances, CareerMarketOffer, CareerNewsItem, CareerPlayer,
   CareerPressEvent, CareerScoutMission, CareerScoutReport, CareerSeasonSummary, CareerState, CareerTactics,
@@ -282,7 +284,15 @@ export function resumableCareerSeason(career: CareerState, scope?: StorageScope)
   const save = loadCareerSeason(scope)
   if (!save || career.status !== 'in-season' || save.config.careerId !== career.id || save.config.seed !== career.activeSeed) return null
   const matches = (save.config.careerResults ?? []).reduce((total, result) => total + result.matches, 0) + save.season.history.length
-  return matches >= career.matchesPlayedInSeason ? save : null
+  if (matches < career.matchesPlayedInSeason) return null
+
+  // A sale can reach the Career slot before the season autosave, including on older builds.
+  // Reconcile the checkpoint against the committed squad without replaying the transfer.
+  const roster = save.roster
+  if (!roster?.length || !roster.every((player) => careerRosterId(player) !== undefined)) return save
+  if (roster.length === career.squad.length && roster.every((player, index) => careerRosterId(player) === career.squad[index].id)) return save
+  const matchRoster = applyCareerMatchPrep(career.squad, career.tactics, career.morale)
+  return { ...save, roster: matchRoster, lineup: remapCareerLineup(save.lineup, roster, matchRoster) }
 }
 
 /** Transfer the entire anonymous Career together; never combine it with another account's Career. */

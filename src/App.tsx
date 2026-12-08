@@ -779,7 +779,6 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const [careerDraft, setCareerDraft] = useState<CareerDraftState | null>(null)
   const [careerRuntimeFailed, setCareerRuntimeFailed] = useState(false)
   const [careerDraftPool, setCareerDraftPool] = useState<readonly Squad[] | null>(null)
-  const [careerLineupRev, setCareerLineupRev] = useState(0)
   const [careerError, setCareerError] = useState<string | null>(null)
   const [playDraftOffer, setPlayDraftOffer] = useState<{ owner: string | null; config: GameConfig } | null>(null)
   const [draft, setDraft] = useState<DraftState | null>(bootDraft?.draft ?? null)
@@ -1702,7 +1701,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     careerOwnerGuard, careerNavigationGuard, restoreSavedGame,
     navigateToScreen, trackSeasonStart, translate: L, setConfig, setDraft, setRosterDraft, setSeason, setRoster,
     setPicks, setUserXI, setUserTeam, setSavedLineup, setSavedWorldCupDraft, setRng, setCareer,
-    setCareerDraft, setCareerDraftPool, setCareerError, setCareerLineupRev, setCareerAdvancePending,
+    setCareerDraft, setCareerDraftPool, setCareerError, setCareerAdvancePending,
   }) : null
   const { activeCareerCompetition, nextCareerCompetition, careerCompetitionDone, careerMatchOffset = 0, competitionLabel } = careerActions ?? {}
 
@@ -2873,7 +2872,6 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
                 : undefined
             }
             initialLineup={savedLineup}
-            externalLineupRevision={careerLineupRev}
             careerCompetitionLabel={competitionLabel}
             onLineupChange={config.careerId ? setSavedLineup : undefined}
             onFormationChange={(formationId) => {

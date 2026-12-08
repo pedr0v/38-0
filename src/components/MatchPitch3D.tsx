@@ -50,7 +50,7 @@ interface Props {
   userPlayerNames?: readonly string[]
   isReplay?: boolean
   onReady: () => void
-  onUnavailable: () => void
+  onUnavailable: (reason: 'renderer' | 'context-lost' | 'scene-load') => void
   onSecondHalfKickoff?: () => void
   onPeriodEnd?: (request: PeriodEndRequest) => void
   onGoal?: (goal: Sim3DGoal) => void
@@ -693,7 +693,7 @@ export function MatchPitch3D({
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' })
     } catch {
-      onUnavailable?.()
+      onUnavailable('renderer')
       return
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
@@ -706,7 +706,7 @@ export function MatchPitch3D({
 
     const handleContextLost = (event: Event) => {
       event.preventDefault()
-      onUnavailable?.()
+      onUnavailable('context-lost')
     }
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost, false)
 

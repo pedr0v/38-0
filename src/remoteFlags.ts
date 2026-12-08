@@ -20,7 +20,8 @@
 // - A visitor who opted out of usage statistics asks nothing and keeps no answer: every flag is
 //   off, except those of FLAG_DEFAULT_ON, which are on.
 // - PostHog bills each request: a device asks at most once in REMOTE_FLAGS_REFRESH_AFTER_MS,
-//   whatever happens in between (a reload, another tab, a sign-in).
+//   whatever happens in between (a reload, another tab, a sign-in), apart from the bounded
+//   web refresh for a negative answer that predates the 3D rollout.
 // - The exposure of a flag ($feature_flag_called) is owed until the SDK has it: a page that goes
 //   away before its SDK loaded leaves it on the device, and the next page load sends it, once.
 // - Fail-open: nothing here throws into the app.
@@ -38,7 +39,7 @@ import {
   setPosthogExtraProperties,
 } from './posthog'
 import { isNativeExperience } from './native'
-import { storageGet, storageSet } from './posthogCommon'
+import { analyticsEnv, storageGet, storageSet } from './posthogCommon'
 import type { PosthogProperties } from './posthogEvents'
 
 export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do', 'career_mode', 'match_3d'] as const
@@ -59,8 +60,8 @@ const FLAG_SURFACE: Record<RemoteFlagKey, 'app' | 'web' | 'any'> = {
   // mp-api decides who gets one (MP_ROOM_RUNTIME); off, every new room is a legacy room.
   mp_room_do: 'any',
   career_mode: 'any',
-  // The 3D Manager broadcast (src/match3d/flag.ts). Off, the radio is the only broadcast.
-  match_3d: 'any',
+  // The web 3D broadcast (src/match3d/flag.ts). Off, the radio is the only broadcast.
+  match_3d: 'web',
 }
 
 // The current layouts: a device with no answer uses its own surface's shell. An explicit `false`
@@ -92,6 +93,9 @@ export const REMOTE_FLAGS_REFRESH_AFTER_MS = 12 * 60 * 60_000
 // A request that got no answer is tried again by a later page load, after this long. The page
 // load that sent it does not try again.
 export const REMOTE_FLAGS_RETRY_AFTER_MS = 60 * 60_000
+// The first verified enabled production answer on December 8. Pre-rollout negative
+// answers can be refreshed once during their remaining normal cache lifetime.
+const MATCH_3D_ROLLOUT_AT = Date.UTC(2026, 11, 8, 9, 36)
 const REQUEST_TIMEOUT_MS = 5000
 const CAREER_BOOT_WAIT_MS = 3000
 const PHONE_QUERY = '(max-width: 640px)'
@@ -495,7 +499,10 @@ function due(now: number): boolean {
   if (askedHere) return now - askedAt >= REMOTE_FLAGS_REFRESH_AFTER_MS
   // A time in the future is a clock that was wrong when it was kept.
   if (now < askedAt) return true
-  return now - askedAt >= (cachedAt >= askedAt ? REMOTE_FLAGS_REFRESH_AFTER_MS : REMOTE_FLAGS_RETRY_AFTER_MS)
+  if (now - askedAt >= (cachedAt >= askedAt ? REMOTE_FLAGS_REFRESH_AFTER_MS : REMOTE_FLAGS_RETRY_AFTER_MS)) return true
+  return now >= MATCH_3D_ROLLOUT_AT && cachedAt > 0 && cachedAt >= askedAt &&
+    cachedAt < MATCH_3D_ROLLOUT_AT && surfaceAllows('match_3d') && analyticsEnv() === 'prod' &&
+    !isOn('match_3d', current.match_3d)
 }
 
 /**

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, type ComponentProps } from 'react'
 import type { MultiplayerLiveFixture, MultiplayerLiveSpeed } from '../multiplayer'
 import type { Sim3DGoal } from '../match3d/sim3d'
 import { multiplayerMatchKits, type KitProfile } from '../match3d/kits'
 import { LazyMatchPitchViewer } from './LazyMatchPitchViewer'
 
 interface Props {
+  onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
   fixture: MultiplayerLiveFixture
   clock: number
   clockLabel: string
@@ -19,7 +20,7 @@ interface Props {
 }
 
 export function MultiplayerMatchPitch({
-  fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId,
+  fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId, onUnavailable,
 }: Props) {
   const [entryMinute] = useState(clock)
   const [queue, setQueue] = useState<{ acknowledgedIndex: number; active: Sim3DGoal | null }>({
@@ -54,6 +55,7 @@ export function MultiplayerMatchPitch({
   return (
     <LazyMatchPitchViewer
       matchKey={fixture.id}
+      onUnavailable={onUnavailable}
       clock={matchClock}
       clockLabel={clockLabel}
       matchEnd={duration}

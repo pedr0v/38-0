@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MultiplayerBroadcast } from '../../../src/components/MultiplayerBroadcast'
 import { setLang } from '../../../src/i18n'
+import { refreshRemoteFlags } from '../../../src/remoteFlags'
 import '../../../src/index.css'
 import { broadcastProps, green, white } from './fixture'
 
@@ -36,4 +37,4 @@ export function Preview() {
 }
 
 setLang('en')
-createRoot(document.getElementById('root')!).render(<Preview />)
+void refreshRemoteFlags().then(() => createRoot(document.getElementById('root')!).render(<Preview />))

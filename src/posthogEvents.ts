@@ -38,7 +38,7 @@ export type PosthogOnlyEventName =
   // A click on a sign-in button of the account drawer: Google, Apple or "Enviar código".
   | 'auth_method_clicked'
   // Back on the site from a hosted checkout (Asaas, Stripe), with the time spent on its page.
-  | 'checkout_returned'
+  | 'checkout_returned' | 'match_3d_fallback'
   // The app shell and the first open (src/shellEvents.ts): a step of the first-open flow, a change
   // of tab, a sheet that opened, and the first room a device created within a day of its first open.
   | 'onboarding_step' | 'tab_switch' | 'sheet_open' | 'first_room_created_d0'
@@ -227,6 +227,7 @@ const RULES: Record<AdapterEventName, Rule> = {
   review_prompt_requested: same,
   auth_method_clicked: same,
   checkout_returned: same,
+  match_3d_fallback: same,
   onboarding_step: same,
   tab_switch: same,
   sheet_open: same,

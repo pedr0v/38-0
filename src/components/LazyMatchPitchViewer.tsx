@@ -1,16 +1,62 @@
-import { lazy, Suspense, type ComponentProps, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { trackPosthogEvent } from '../analytics'
+import { L } from '../i18n'
+import './MatchPitchMode.css'
 
-type Props = ComponentProps<typeof import('./MatchPitchViewer').MatchPitchViewer>
+type ViewerProps = ComponentProps<typeof import('./MatchPitchViewer').MatchPitchViewer>
+type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load'
+interface ModeProps {
+  children: (onUnavailable: (reason: FallbackReason) => void) => ReactNode
+  mode: 'career' | 'manager' | 'campaign' | 'practice' | 'daily' | 'multiplayer'
+}
 
-// The calling broadcast mounts this only when its own 3D gate is on.
-const Viewer = lazy<(props: Props) => ReactNode>(() => import('./MatchPitchViewer').then(
+function UnavailableViewer({ onUnavailable }: { onUnavailable: (reason: 'viewer-load') => void }) {
+  useEffect(() => onUnavailable('viewer-load'), [onUnavailable])
+  return null
+}
+
+const Viewer = lazy<(props: Omit<ViewerProps, 'onUnavailable'> & {
+  onUnavailable: (reason: FallbackReason) => void
+}) => ReactNode>(() => import('./MatchPitchViewer').then(
   ({ MatchPitchViewer }) => ({ default: MatchPitchViewer }),
   (error: unknown) => {
     console.warn('[match-3d] Could not load the pitch viewer. Continuing on radio.', error)
-    return { default: () => null }
+    return { default: UnavailableViewer }
   },
 ))
 
-export function LazyMatchPitchViewer(props: Props) {
+export function MatchPitchMode({ mode, children }: ModeProps) {
+  const [showPitch, setShowPitch] = useState(false)
+  const [failure, setFailure] = useState<FallbackReason | null>(null)
+  const reported = useRef(false)
+  const onUnavailable = useCallback((reason: FallbackReason) => {
+    setFailure(previous => previous ?? reason)
+  }, [])
+  useEffect(() => {
+    if (!failure || reported.current) return
+    reported.current = true
+    trackPosthogEvent('match_3d_fallback', { mode, reason: failure })
+  }, [failure, mode])
+
+  if (failure) return <p role="status">{L('3D indisponível. Transmissão em Rádio.', '3D unavailable. Continuing on radio.', '3D no disponible. Continuamos en radio.')}</p>
+
+  return (
+    <div className="match-pitch-viewer">
+      <div className="match-pitch-mode-group" role="group" aria-label={L('Transmissão da partida', 'Match broadcast', 'Transmisión del partido')}>
+        <button type="button" className={`btn mini ${showPitch ? 'ghost' : 'green'}`}
+          aria-pressed={!showPitch} onClick={() => setShowPitch(false)}>
+          {L('Rádio', 'Radio', 'Radio')}
+        </button>
+        <button type="button" className={`btn mini ${showPitch ? 'green' : 'ghost'}`}
+          aria-pressed={showPitch} onClick={() => setShowPitch(true)}>3D</button>
+      </div>
+      {showPitch && children(onUnavailable)}
+    </div>
+  )
+}
+
+export function LazyMatchPitchViewer(props: Omit<ViewerProps, 'onUnavailable'> & {
+  onUnavailable: (reason: FallbackReason) => void
+}) {
   return <Suspense fallback={null}><Viewer {...props} /></Suspense>
 }

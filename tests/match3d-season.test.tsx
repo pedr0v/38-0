@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { useEffect } from 'react'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { createDailyChallengeTrace } from '../src/dailyLeaderboard'
 import { setLang } from '../src/i18n'
 import { Season } from '../src/screens/Season'
 import { FORMATIONS } from '../src/engine/formations'
@@ -45,8 +46,8 @@ vi.mock('../src/components/MatchPitchViewer', () => ({
     club.kits(props.kits)
     club.viewer(props)
     useEffect(() => {
-      onStatusChange({ matchKey, replaying: false })
-      return () => onStatusChange(null)
+      onStatusChange?.({ matchKey, replaying: false })
+      return () => onStatusChange?.(null)
     }, [matchKey, onStatusChange])
     return <div data-testid="viewer">Viewer mounted</div>
   },
@@ -54,7 +55,7 @@ vi.mock('../src/components/MatchPitchViewer', () => ({
 
 afterEach(async () => { await vi.dynamicImportSettled() })
 
-function start(practice = false, away = false) {
+function start(options: Partial<GameConfig> = {}, away = false) {
   setLang('en')
   localStorage.clear()
   const pool = POOLS.english()
@@ -66,9 +67,11 @@ function start(practice = false, away = false) {
   const formation = FORMATIONS.find((item) => item.id === '4-3-3')!
   const lineup = autoPickLineup(roster, formation)
   const xi = lineupToXI(roster, lineup, formation)
-  const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: true, stars: false, seed: 77, ...(practice ? { practice: true } : {}) }
-  const rng = mulberry32(77)
-  const { season } = buildSeasonFromConfig(config, buildUserTeam(config, xi), xi, rng, null, { pool: () => pool })
+  const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: true, stars: false, seed: 77, ...options }
+  const dailyTrace = config.daily ? createDailyChallengeTrace({ formationId: formation.id, style: config.style }) : undefined
+  const drawRng = mulberry32(77)
+  const { season, liveRng } = buildSeasonFromConfig(config, buildUserTeam(config, xi), xi, drawRng, dailyTrace, { pool: () => pool })
+  const rng = config.daily ? liveRng! : drawRng
   season.teams[season.userIndex].colors = { primary: '#000000', secondary: '#ffffff' }
   // Keep the fixture independent of which league opponent appears in round one.
   season.teams.forEach((team, index) => { if (index !== season.userIndex) team.id = '2026-man-city' })
@@ -76,15 +79,24 @@ function start(practice = false, away = false) {
     const fixture = season.fixtures[0].find(item => item.home === season.userIndex || item.away === season.userIndex)!
     if (fixture.home === season.userIndex) [fixture.home, fixture.away] = [fixture.away, fixture.home]
   }
-  render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
-    manager={{ roster, style: 'balanced', initialFormationId: formation.id }} initialLineup={lineup}
-    rng={rng} onChange={() => {}} onHome={() => {}} onRematch={() => {}} />)
+  const onChange = vi.fn()
+  const view = render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
+    manager={config.manager ? { roster, style: 'balanced', initialFormationId: formation.id } : undefined} initialLineup={lineup}
+    dailyTrace={dailyTrace} rng={rng} onChange={onChange} onHome={() => {}} onRematch={() => {}} />)
   fireEvent.click(screen.getByRole('button', { name: 'Play round 1' }))
+  return { ...view, season, rng, onChange, dailyTrace }
+}
+
+async function choosePitch() {
+  expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
+  expect(screen.queryByTestId('viewer')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
+  return screen.findByTestId('viewer')
 }
 
 it('mounts the opted-in viewer during a real Manager Season broadcast', async () => {
   start()
-  expect(await screen.findByTestId('viewer')).toBeTruthy()
+  expect(await choosePitch()).toBeTruthy()
   expect(club.kits).toHaveBeenLastCalledWith([
     expect.objectContaining({ kitPrimary: '#000000' }),
     { kit: 'sash', kitPrimary: '#6cabdd', kitSecondary: '#ffffff', shorts: '#ffffff', socks: '#6cabdd' },
@@ -95,7 +107,7 @@ it('mounts the opted-in viewer during a real Manager Season broadcast', async ()
 it('passes a signed-in Patron’s full custom kit into the live viewer', async () => {
   club.patron = true
   start()
-  expect(await screen.findByTestId('viewer')).toBeTruthy()
+  expect(await choosePitch()).toBeTruthy()
   await waitFor(() => expect(club.kits).toHaveBeenLastCalledWith([
     { kit: 'halves', kitPrimary: '#ffab21', kitSecondary: '#432400', shorts: '#ffab21', socks: '#ffab21' },
     expect.anything(),
@@ -107,7 +119,7 @@ it('keeps the fixture kit when the RPC reports an expired Patron', async () => {
   club.patron = true
   club.rpcPatron = false
   start()
-  expect(await screen.findByTestId('viewer')).toBeTruthy()
+  expect(await choosePitch()).toBeTruthy()
   await waitFor(() => expect(club.fetchProfile).toHaveBeenCalledWith(null))
   await vi.dynamicImportSettled()
   expect(club.kits).toHaveBeenLastCalledWith([expect.objectContaining({ kitPrimary: '#000000' }), expect.anything()])
@@ -115,8 +127,8 @@ it('keeps the fixture kit when the RPC reports an expired Patron', async () => {
 
 it('keeps the real home strip on the host at a neutral venue while putting the user on the left', async () => {
   flags.neutral = true
-  start(false, true)
-  expect(await screen.findByTestId('viewer')).toBeTruthy()
+  start({}, true)
+  expect(await choosePitch()).toBeTruthy()
   expect(club.viewer).toHaveBeenLastCalledWith(expect.objectContaining({ home: true, leftName: 'Test FC' }))
   expect(club.kits).toHaveBeenLastCalledWith([
     expect.objectContaining({ kitPrimary: '#000000' }),
@@ -124,10 +136,41 @@ it('keeps the real home strip on the host at a neutral venue while putting the u
   ])
 })
 
-it('keeps practice matches on radio even with the 3D flag enabled', async () => {
-  start(true)
-  await vi.dynamicImportSettled()
-  expect(screen.queryByTestId('viewer')).toBeNull()
+it.each([{ practice: true }, { manager: false }])('offers 3D in a solo run with %j', async (config) => {
+  start(config)
+  expect(await choosePitch()).toBeTruthy()
+})
+
+it('plays the same seeded Daily matches when finishing in 3D or staying on radio', async () => {
+  async function play(withPitch: boolean) {
+    const view = start({ daily: 321, manager: false })
+    if (withPitch) {
+      await choosePitch()
+      expect(club.viewer).toHaveBeenLastCalledWith(expect.objectContaining({ matchKey: expect.stringMatching(/^fan:/) }))
+    }
+    fireEvent.click(screen.getByRole('button', { name: /skip to the end/i }))
+    expect(screen.queryByTestId('viewer')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Play round 2' }))
+    if (withPitch) {
+      await choosePitch()
+      fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
+      expect(screen.queryByTestId('viewer')).toBeNull()
+    }
+    const result = {
+      history: structuredClone(view.season.history),
+      table: structuredClone(view.season.table),
+      nextRandom: view.rng(),
+      trace: view.dailyTrace,
+    }
+    expect(result.history).toHaveLength(2)
+    expect(result.history.some(match => match.events.length > 0)).toBe(true)
+    act(() => view.unmount())
+    return result
+  }
+  flags.enabled = true
+  const withPitch = await play(true)
+  flags.enabled = false
+  expect(await play(false)).toEqual(withPitch)
 })
 
 it('keeps the viewer absent when its independent flag is off', async () => {
@@ -135,4 +178,5 @@ it('keeps the viewer absent when its independent flag is off', async () => {
   start()
   await vi.dynamicImportSettled()
   expect(screen.queryByTestId('viewer')).toBeNull()
+  expect(screen.queryByRole('button', { name: '3D' })).toBeNull()
 })

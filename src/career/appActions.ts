@@ -15,6 +15,7 @@ import { formatSaveTimestamp, saveGame, type SaveData } from '../persistence'
 import type { GameConfig } from '../screens/Home'
 import type { CareerDraftState } from './careerDraft'
 import type { CareerOfferBid } from './market'
+import { remapCareerLineup } from './seasonRoster'
 import type { CareerDivision, CareerPressChoiceId, CareerRegion, CareerState, CareerTactics, ScoutSector, TrainingPlan } from './types'
 
 type Set<T> = Dispatch<SetStateAction<T>>
@@ -55,7 +56,6 @@ interface CareerAppState {
   setCareerDraft: Set<CareerDraftState | null>
   setCareerDraftPool: Set<readonly Squad[] | null>
   setCareerError: Set<string | null>
-  setCareerLineupRev: Set<number>
   setCareerAdvancePending: Set<boolean>
 }
 
@@ -65,7 +65,7 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
     allocateSoloCatalogRevision, acquireStart, isSeasonCompleted, markSeasonCompleted, careerOwnerGuard, careerNavigationGuard, restoreSavedGame,
     navigateToScreen, trackSeasonStart, translate: L, setConfig, setDraft, setRosterDraft, setSeason, setRoster,
     setPicks, setUserXI, setUserTeam, setSavedLineup, setSavedWorldCupDraft, setRng, setCareer,
-    setCareerDraft, setCareerDraftPool, setCareerError, setCareerLineupRev, setCareerAdvancePending,
+    setCareerDraft, setCareerDraftPool, setCareerError, setCareerAdvancePending,
   } = state
 
   const handleCreateCareer = (details: { managerName: string; clubName: string; division: CareerDivision; region: CareerRegion }) => {
@@ -475,7 +475,6 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
 
   const handleSellCareerPlayer = (playerId: string) => {
     if (!career) return
-    const removedIdx = career.squad.findIndex((p) => p.id === playerId)
     const next = careerApi.sellCareerPlayer(career, playerId)
     if (!next) {
       setCareerError(L('Para vender, a janela deve estar aberta e o elenco precisa manter ao menos 11 jogadores e 1 goleiro.', 'To sell, the transfer window must be open and the squad must keep at least 11 players and 1 goalkeeper.', 'Para vender, el mercado debe estar abierto y debes mantener al menos 11 jugadores y 1 portero.'))
@@ -486,10 +485,10 @@ export function createCareerActions(careerApi: typeof import('./runtime'), state
       return
     }
     setCareer(next)
-    if (career.status === 'in-season' && config?.careerId === career.id && removedIdx >= 0) {
-      setRoster(careerApi.applyCareerMatchPrep(next.squad, next.tactics, next.morale))
-      setSavedLineup((prev) => prev?.map((v) => (v === removedIdx ? null : v !== null && v > removedIdx ? v - 1 : v)))
-      setCareerLineupRev((r) => r + 1)
+    if (next.status === 'in-season' && config?.careerId === next.id) {
+      const matchRoster = careerApi.applyCareerMatchPrep(next.squad, next.tactics, next.morale)
+      setSavedLineup((previous) => remapCareerLineup(previous, roster, matchRoster))
+      setRoster(matchRoster)
     }
   }
 

@@ -244,7 +244,6 @@ interface Props {
   careerCompetitionLabel?: string
   onLineupChange?: (lineup: (number | null)[]) => void
   onFormationChange?: (formationId: string) => void
-  externalLineupRevision?: number
 }
 
 export interface SeasonOnboarding {
@@ -458,7 +457,7 @@ function cloneSeasonForSimulation(s: SeasonState): SeasonState {
 }
 
 export function Season({
-  season, config, picks, teamName, encyclopedia, manager, initialLineup, initialWorldCupDraft, rng, dailyTrace, storageScope, onDailyTraceChange, onChange, onHome, onRematch, onDailyRematches, onUpsell, onBroadcastActiveChange, onboarding, careerDesk, careerNextCompetition, careerCompetitionLabel, onLineupChange, onFormationChange, externalLineupRevision,
+  season, config, picks, teamName, encyclopedia, manager, initialLineup, initialWorldCupDraft, rng, dailyTrace, storageScope, onDailyTraceChange, onChange, onHome, onRematch, onDailyRematches, onUpsell, onBroadcastActiveChange, onboarding, careerDesk, careerNextCompetition, careerCompetitionLabel, onLineupChange, onFormationChange,
 }: Props) {
   const auth = useAuth()
   const shell = useAppShell()
@@ -573,22 +572,17 @@ export function Season({
   const [formation, setFormation] = useState<Formation>(
     FORMATIONS.find((f) => f.id === (manager?.initialFormationId ?? config.formationId)) ?? FORMATIONS[0],
   )
-  const [lineup, setLineup] = useState<(number | null)[]>(() =>
+  const [localLineup, setLocalLineup] = useState<(number | null)[]>(() =>
     initialLineup && initialLineup.length === formation.slots.length
       ? initialLineup
       : formation.slots.map(() => null),
   )
-  const lastExtRevRef = useRef(externalLineupRevision)
-  useEffect(() => {
-    if (externalLineupRevision === undefined || externalLineupRevision === lastExtRevRef.current) return
-    lastExtRevRef.current = externalLineupRevision
-    if (initialLineup && initialLineup.length === formation.slots.length) {
-      setLineup(initialLineup)
-    }
-  }, [externalLineupRevision, initialLineup, formation.slots.length])
-  useEffect(() => {
-    onLineupChange?.(lineup)
-  }, [lineup, onLineupChange])
+  // Career changes the roster and its index-based lineup together. Read the controlled lineup
+  // in the same render so the dressing room and autosave never see a mix of the two versions.
+  const lineup = onLineupChange && initialLineup?.length === formation.slots.length
+    ? initialLineup
+    : localLineup
+  const setLineup = onLineupChange ?? setLocalLineup
   useEffect(() => {
     onFormationChange?.(formation.id)
   }, [formation.id, onFormationChange])

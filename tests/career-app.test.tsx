@@ -85,7 +85,12 @@ vi.mock('../src/screens/CareerDraft', async (original) => {
     </div>,
   }
 })
-vi.mock('../src/components/career/CareerSeasonDesk', () => ({ CareerSeasonDesk: () => null }))
+vi.mock('../src/components/career/CareerSeasonDesk', async (original) => {
+  const { CareerSeasonDesk } = await original<typeof import('../src/components/career/CareerSeasonDesk')>()
+  return {
+    CareerSeasonDesk: (props: Parameters<typeof CareerSeasonDesk>[0]) => flags.realSeason ? <CareerSeasonDesk {...props} /> : null,
+  }
+})
 vi.mock('../src/screens/Season', async (original) => {
   const { Season: RealSeason } = await original<typeof import('../src/screens/Season')>()
   const { useSeasonAutosave } = await import('../src/seasonAutosave')
@@ -565,6 +570,55 @@ it.each(['pick', 'reroll'] as const)('keeps the saved Career draft when a %s wri
   expect(alert).not.toHaveBeenCalled()
   expect(screen.queryByRole('alert')).toBeNull()
 })
+
+it('persists a starter sale with a vacant slot and preserves the rest of the lineup on resume', async () => {
+  flags.realSeason = true
+  const { loadCareer, loadCareerSeason } = await import('../src/career/persistence')
+  const view = await mount('/carreira')
+  await pickCareerDraftPlayers(22)
+  fireEvent.click(await screen.findByRole('button', { name: 'Finish draft' }))
+  fireEvent.click(await screen.findByRole('button', { name: /Squad & Contracts/ }))
+
+  const before = loadCareerSeason(null)!
+  const career = loadCareer(null)!
+  const soldIndex = Math.max(...before.lineup!.map((index) => index ?? -1))
+  const starter = before.roster![soldIndex]
+  const player = career.squad[soldIndex]
+  const starters = (save: typeof before) => save.lineup!.map((index) => index === null ? null : save.roster![index].name)
+  const expectedLineup = before.lineup!.map((index) => index === soldIndex ? null : index === null ? null : before.roster![index].name)
+  const fee = Math.round(player.marketValue * 0.65 / 10_000) * 10_000
+  const dialog = await screen.findByRole('dialog', { name: /Squad/ })
+  const row = within(dialog).getByRole('rowheader', { name: starter.name, exact: true }).closest('tr')!
+  const sell = within(row).getByRole('button', { name: 'Sell' })
+  const checkpointKey = '38-0:career-season:v1'
+  const staleCheckpoint = localStorage.getItem(checkpointKey)!
+  const store = Object.hasOwn(localStorage, 'setItem') ? localStorage : Storage.prototype
+  const writes = vi.spyOn(store, 'setItem')
+  fireEvent.click(sell)
+
+  const updated = loadCareer(null)!
+  expect(updated.squad).toHaveLength(21)
+  expect(updated.squad.some((entry) => entry.id === player.id)).toBe(false)
+  expect(updated.finances.cash).toBe(career.finances.cash + fee)
+  expect(updated.news.filter((item) => item.kind === 'transfer-out')).toHaveLength(1)
+  expect(within(dialog).queryByRole('rowheader', { name: player.name, exact: true })).toBeNull()
+  expect(screen.getByRole('heading', { name: /Dressing room/ })).toBeTruthy()
+  expect(starters(loadCareerSeason(null)!)).toEqual(expectedLineup)
+  for (const [key, value] of writes.mock.calls) {
+    if (key === checkpointKey) expect(starters(JSON.parse(value))).toEqual(expectedLineup)
+  }
+  writes.mockRestore()
+
+  view.unmount()
+  // The old release could persist the Career sale and then crash before saving the season.
+  localStorage.setItem(checkpointKey, staleCheckpoint)
+  await mount('/carreira')
+  fireEvent.click(await screen.findByRole('button', { name: 'Resume Career' }))
+  await screen.findByRole('heading', { name: /Dressing room/ })
+  expect(starters(loadCareerSeason(null)!)).toEqual(expectedLineup)
+  expect(loadCareerSeason(null)?.roster).toHaveLength(21)
+  expect(loadCareer(null)).toEqual(updated)
+}, 60_000)
 
 it('finishes the league in real Season without publishing an ordinary campaign result', async () => {
   flags.realSeason = true

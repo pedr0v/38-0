@@ -24,6 +24,7 @@ import type {
 import type { PlayStyle } from '../../engine/sim'
 import { L } from '../../i18n'
 import { EnergyBadge, SeasonDialog } from '../LockerRoom'
+import './CareerControls.css'
 import './CareerSeasonDesk.css'
 
 type DeskModal = 'squad' | 'training' | 'market' | 'youth' | 'news' | null
@@ -186,7 +187,7 @@ export function CareerSeasonDesk({
             <h3 id={shell ? 'career-squad-title' : undefined}>
               📋 {L(`Elenco Profissional (${career.squad.length}/${MAX_CAREER_SQUAD_SIZE})`, `Senior Squad (${career.squad.length}/${MAX_CAREER_SQUAD_SIZE})`, `Plantilla Profesional (${career.squad.length}/${MAX_CAREER_SQUAD_SIZE})`)}
             </h3>
-            <button type="button" className="btn ghost mini" onClick={() => setModal(null)}>✕</button>
+            <button type="button" className="btn ghost mini career-desk-close" aria-label={L('Fechar', 'Close', 'Cerrar')} onClick={() => setModal(null)}>✕</button>
           </div>
           <p className="career-desk-hint">
             {L(
@@ -195,7 +196,7 @@ export function CareerSeasonDesk({
               '¡Los jóvenes ganan XP cada jornada y suben +1 OVR al llegar a 100 XP! Las ventas se habilitan con el mercado abierto.',
             )}
           </p>
-          <div className="career-desk-table-wrap">
+          <div className="career-table-scroll" role="region" aria-label={L('Elenco Profissional', 'Senior Squad', 'Plantilla Profesional')} tabIndex={0}>
             <table className="career-desk-table">
               <thead>
                 <tr>
@@ -235,27 +236,29 @@ export function CareerSeasonDesk({
                       <td>{p.age} · {p.potential}</td>
                       <td><EnergyBadge fatigue={p.fatigue} /></td>
                       <td>{money(p.monthlyWage)}</td>
-                      <td className="career-desk-row-btns">
-                        <span className={p.contractYears <= 1 ? 'is-expiring' : undefined}>
-                          {p.contractYears}a
-                        </span>
-                        <button
-                          type="button"
-                          className="btn ghost mini"
-                          disabled={p.contractYears >= 5}
-                          onClick={() => onRenewPlayer(p.id)}
-                        >
-                          {p.contractYears >= 5 ? L('Máx', 'Max', 'Máx') : L('+2 anos', '+2 yrs', '+2 años')}
-                        </button>
-                        <button
-                          type="button"
-                          className="btn ghost mini"
-                          disabled={!canSellCareerPlayer(career, p.id)}
-                          title={!windowOpen ? L('Aguarde a janela abrir para vender', 'Wait for open transfer window to sell', 'Espera al mercado abierto para vender') : undefined}
-                          onClick={() => onSellPlayer(p.id)}
-                        >
-                          {L('Vender', 'Sell', 'Vender')}
-                        </button>
+                      <td>
+                        <div className="career-desk-row-btns">
+                          <span className={p.contractYears <= 1 ? 'is-expiring' : undefined}>
+                            {p.contractYears}a
+                          </span>
+                          <button
+                            type="button"
+                            className="btn ghost mini"
+                            disabled={p.contractYears >= 5}
+                            onClick={() => onRenewPlayer(p.id)}
+                          >
+                            {p.contractYears >= 5 ? L('Máx', 'Max', 'Máx') : L('+2 anos', '+2 yrs', '+2 años')}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn ghost mini"
+                            disabled={!canSellCareerPlayer(career, p.id)}
+                            title={!windowOpen ? L('Aguarde a janela abrir para vender', 'Wait for open transfer window to sell', 'Espera al mercado abierto para vender') : undefined}
+                            onClick={() => onSellPlayer(p.id)}
+                          >
+                            {L('Vender', 'Sell', 'Vender')}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   )
@@ -281,7 +284,7 @@ export function CareerSeasonDesk({
             <h3 id={shell ? 'career-training-title' : undefined}>
               🏋️ {L('Rotina Semanal de Treino & Tática', 'Weekly Training & Tactics', 'Rutina de Entrenamiento y Táctica')}
             </h3>
-            <button type="button" className="btn ghost mini" onClick={() => setModal(null)}>✕</button>
+            <button type="button" className="btn ghost mini career-desk-close" aria-label={L('Fechar', 'Close', 'Cerrar')} onClick={() => setModal(null)}>✕</button>
           </div>
           <p className="career-desk-hint">
             {L(
@@ -416,7 +419,7 @@ export function CareerSeasonDesk({
             <h3 id={shell ? 'career-market-title' : undefined}>
               🔭 {L('Rede de Olheiros & Janela de Transferências', 'Scouting Network & Transfer Window', 'Red de Ojeadores y Mercado')}
             </h3>
-            <button type="button" className="btn ghost mini" onClick={() => setModal(null)}>✕</button>
+            <button type="button" className="btn ghost mini career-desk-close" aria-label={L('Fechar', 'Close', 'Cerrar')} onClick={() => setModal(null)}>✕</button>
           </div>
 
           <section className="career-desk-block">
@@ -468,7 +471,7 @@ export function CareerSeasonDesk({
               <div className="career-desk-cards">
                 {career.scouts.map((report) => (
                   <article key={report.id} className="career-desk-item">
-                    <div>
+                    <div className="career-desk-item-details">
                       <strong>{report.player.name} · {L('Nota', 'Grade', 'Nota')} {report.grade}</strong>
                       <span>{report.player.pos.join('/')} · {report.player.age}a · OVR {report.player.overall} · Pot. {report.player.potential}</span>
                       <small>{L('Estimativa:', 'Est.:', 'Est.:')} {money(report.estimatedFee)} · {money(report.estimatedWage)}/{L('mês', 'mo', 'mes')}</small>
@@ -547,14 +550,14 @@ export function CareerSeasonDesk({
                               {L('Salário/mês', 'Wage/mo', 'Salario/mes')}
                               <input type="number" min={1000} step={1000} value={bidWage} onChange={(e) => setBidWage(e.target.value)} />
                             </label>
-                            <div className="career-desk-bid-btns">
+                            <div className="career-action-group career-desk-bid-btns">
                               <button type="submit" className="btn green mini">{L('Enviar', 'Send', 'Enviar')}</button>
                               <button type="button" className="btn ghost mini" onClick={() => setBiddingOfferId(null)}>{L('Cancelar', 'Cancel', 'Cancelar')}</button>
                             </div>
                           </form>
                         )}
                       </div>
-                      <div className="career-desk-item-btns">
+                      <div className="career-action-group">
                         {canNegotiate && biddingOfferId !== offer.id && (
                           <button type="button" className="btn ghost mini" onClick={() => openBidForm(offer)}>
                             {L('Negociar', 'Negotiate', 'Negociar')}
@@ -599,7 +602,7 @@ export function CareerSeasonDesk({
             <h3 id={shell ? 'career-youth-title' : undefined}>
               🌱 {L('Categorias de Base (Sub-20)', 'Youth Academy (U-20)', 'Cantera (Sub-20)')}
             </h3>
-            <button type="button" className="btn ghost mini" onClick={() => setModal(null)}>✕</button>
+            <button type="button" className="btn ghost mini career-desk-close" aria-label={L('Fechar', 'Close', 'Cerrar')} onClick={() => setModal(null)}>✕</button>
           </div>
           <p className="career-desk-hint">
             {L(
@@ -612,7 +615,7 @@ export function CareerSeasonDesk({
             <div className="career-desk-cards">
               {career.academy.map((prospect) => (
                 <article key={prospect.id} className="career-desk-item">
-                  <div>
+                  <div className="career-desk-item-details">
                     <strong>{prospect.name}</strong>
                     <span>{prospect.pos.join('/')} · {prospect.age} {L('anos', 'yrs', 'años')} · OVR {prospect.overall} · Pot. {prospect.potential} ★</span>
                     <small>{L('Salário profissional:', 'Senior wage:', 'Salario profesional:')} {money(prospect.monthlyWage)}/{L('mês', 'mo', 'mes')}</small>
@@ -651,7 +654,7 @@ export function CareerSeasonDesk({
             <h3 id={shell ? 'career-news-title' : undefined}>
               📰 {L('Bastidores & Boletim Financeiro', 'Club News & Financial Bulletin', 'Noticias y Boletín Financiero')}
             </h3>
-            <button type="button" className="btn ghost mini" onClick={() => setModal(null)}>✕</button>
+            <button type="button" className="btn ghost mini career-desk-close" aria-label={L('Fechar', 'Close', 'Cerrar')} onClick={() => setModal(null)}>✕</button>
           </div>
           {career.news.length > 0 ? (
             <ul className="career-desk-news-list">

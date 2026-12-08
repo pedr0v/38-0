@@ -60,7 +60,7 @@
   gap: 2px;
   padding: 8px 10px;
   border: 1px solid rgba(var(--ink-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--paper);
 }
 
@@ -120,7 +120,10 @@
 
 .career-desk-modal {
   width: min(820px, 100%);
+  min-width: 0;
   max-height: 86vh;
+  max-height: 86dvh;
+  grid-template-columns: minmax(0, 1fr);
   overflow-y: auto;
   padding: 20px;
   border: 2px solid var(--ink);
@@ -139,6 +142,34 @@
   gap: 12px;
 }
 
+/* OverlaySheet owns the vertical scroll and safe area in the app shell. */
+.season-sheet .career-desk-modal {
+  width: 100%;
+  max-height: none;
+  margin-inline: auto;
+  overflow: visible;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 641px) {
+  .overlay-sheet-panel.season-sheet:has(.career-desk-modal) {
+    border-radius: 12px;
+  }
+}
+
+.career-desk-actions > .btn,
+.career-desk-modal .btn.mini,
+.career-desk-close {
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.career-desk-close {
+  flex: none;
+  min-width: 44px;
+}
+
 .career-desk-modal-head h3,
 .career-desk-modal h4 {
   margin: 0;
@@ -155,13 +186,6 @@
   margin: 0;
   font-size: 0.84rem;
   color: rgba(var(--ink-rgb), 0.62);
-}
-
-.career-desk-table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-  border: 1px solid rgba(var(--ink-rgb), 0.28);
-  border-radius: 8px;
 }
 
 .career-desk-table {
@@ -219,11 +243,12 @@
 
 .career-desk-form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 10px;
 }
 
 .career-desk-form-grid label {
+  min-width: 0;
   display: grid;
   gap: 5px;
   font-size: 0.82rem;
@@ -232,7 +257,7 @@
 
 .career-desk-form-grid select,
 .career-desk-inline-controls select {
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 8px;
   border: 2px solid var(--ink);
   border-radius: 6px;
@@ -304,23 +329,18 @@
   background: var(--paper);
 }
 
-.career-desk-item > div,
-.career-desk-item-main {
+.career-desk-item-main,
+.career-desk-item > .career-desk-item-details {
   display: grid;
   gap: 3px;
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 .career-desk-item span,
 .career-desk-item small {
   font-size: 0.8rem;
   color: rgba(var(--ink-rgb), 0.74);
-}
-
-.career-desk-item-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 .career-desk-status {
@@ -334,7 +354,7 @@
 
 .career-desk-bid-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
   gap: 8px;
   margin-top: 6px;
   padding-top: 6px;
@@ -354,8 +374,6 @@
 
 .career-desk-bid-btns {
   grid-column: 1 / -1;
-  display: flex;
-  gap: 8px;
 }
 
 .career-desk-news-list {

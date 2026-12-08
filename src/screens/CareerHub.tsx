@@ -19,7 +19,7 @@ import type {
   ScoutSector, TacticalPressing, TacticalTempo, TrainingFocus, TrainingIntensity, TrainingPlan,
 } from '../career/types'
 import type { PlayStyle } from '../engine/sim'
-import '../components/career/CareerControls.css'
+import { CareerTableScroll } from '../components/career/CareerTableScroll'
 import './CareerHub.css'
 
 const clubMark = (name: string): string => {
@@ -682,7 +682,7 @@ export function CareerHub({
               {career.squad.length > 0 && (
                 <section className="career-squad" aria-label={L('Elenco', 'Squad', 'Plantilla')}>
                   <h3>{L(`Elenco (${career.squad.length})`, `Squad (${career.squad.length})`, `Plantilla (${career.squad.length})`)}</h3>
-                  <div className="career-table-scroll" role="region" aria-label={L('Elenco', 'Squad', 'Plantilla')} tabIndex={0}>
+                  <CareerTableScroll label={L('Elenco', 'Squad', 'Plantilla')}>
                     <table>
                       <thead><tr>
                         <th>{L('Jogador', 'Player', 'Jugador')}</th>
@@ -733,7 +733,7 @@ export function CareerHub({
                         ))}
                       </tbody>
                     </table>
-                  </div>
+                  </CareerTableScroll>
                 </section>
               )}
 

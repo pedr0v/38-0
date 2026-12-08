@@ -24,7 +24,7 @@ import type {
 import type { PlayStyle } from '../../engine/sim'
 import { L } from '../../i18n'
 import { EnergyBadge, SeasonDialog } from '../LockerRoom'
-import './CareerControls.css'
+import { CareerTableScroll } from './CareerTableScroll'
 import './CareerSeasonDesk.css'
 
 type DeskModal = 'squad' | 'training' | 'market' | 'youth' | 'news' | null
@@ -196,7 +196,7 @@ export function CareerSeasonDesk({
               '¡Los jóvenes ganan XP cada jornada y suben +1 OVR al llegar a 100 XP! Las ventas se habilitan con el mercado abierto.',
             )}
           </p>
-          <div className="career-table-scroll" role="region" aria-label={L('Elenco Profissional', 'Senior Squad', 'Plantilla Profesional')} tabIndex={0}>
+          <CareerTableScroll label={L('Elenco Profissional', 'Senior Squad', 'Plantilla Profesional')}>
             <table className="career-desk-table">
               <thead>
                 <tr>
@@ -265,7 +265,7 @@ export function CareerSeasonDesk({
                 })}
               </tbody>
             </table>
-          </div>
+          </CareerTableScroll>
         </SeasonDialog>
       )}
 

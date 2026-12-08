@@ -3,6 +3,7 @@ import './dom-setup'
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Mesh, MeshStandardMaterial, type Scene, type Texture } from 'three'
+import { setLang } from '../src/i18n'
 import type { MatchKit } from '../src/match3d/kits'
 
 const renderers = vi.hoisted(() => [] as { dispose: ReturnType<typeof vi.fn>; forceContextLoss: ReturnType<typeof vi.fn>; render: ReturnType<typeof vi.fn<(scene: Scene) => void>> }[])
@@ -24,7 +25,7 @@ import { MatchPitch3D } from '../src/components/MatchPitch3D'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); renderers.length = 0 })
 
-it('updates the articulated kits and tactics on one renderer and releases its context on unmount', () => {
+function mockAnimationFrames() {
   vi.stubGlobal('Path2D', class {})
   const noop = () => {}
   const gradient = { addColorStop: noop }
@@ -33,6 +34,12 @@ it('updates the articulated kits and tactics on one renderer and releases its co
   let nextFrame: FrameRequestCallback = noop
   vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => { nextFrame = callback; return 1 })
   vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(noop)
+  return (time: number) => act(() => nextFrame(time))
+}
+
+it('updates the articulated kits and tactics on one renderer and releases its context on unmount', () => {
+  const frame = mockAnimationFrames()
+  const noop = () => {}
   const props = {
     nextGoal: null, clock: 0, matchEnd: 90, home: false, paused: true,
     leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
@@ -41,7 +48,7 @@ it('updates the articulated kits and tactics on one renderer and releases its co
   const visitor: MatchKit = { kit: 'sleeves', kitPrimary: '#a82d19', kitSecondary: '#bdaf6a', shorts: '#20b59a', socks: '#42816b' }
   const host: MatchKit = { kit: 'plain', kitPrimary: '#10b981', kitSecondary: '#10b981', shorts: '#111111', socks: '#321a4f' }
   const view = render(<MatchPitch3D {...props} kits={[visitor, host]} formationId="4-3-3" style="balanced" />)
-  act(() => nextFrame(100))
+  frame(100)
   const scene = renderers[0].render.mock.calls.at(-1)![0]
   const players = scene.children.filter(object => object.type === 'Group' && object.children.length === 4)
   const paints = (playerIndex: number) => {
@@ -60,7 +67,7 @@ it('updates the articulated kits and tactics on one renderer and releases its co
   }
   const changedVisitor: MatchKit = { ...visitor, kit: 'halves', kitPrimary: '#ff8ac2' }
   view.rerender(<MatchPitch3D {...props} kits={[changedVisitor, host]} formationId="4-4-2" style="offensive" />)
-  act(() => nextFrame(116))
+  frame(116)
   expect(paints(12).has(changedVisitor.kitPrimary)).toBe(true)
   expect(paints(12).has(visitor.kitPrimary)).toBe(false)
   const shirtMaps: Texture[] = []
@@ -78,4 +85,40 @@ it('updates the articulated kits and tactics on one renderer and releases its co
   expect(disposeShirtPattern).toHaveBeenCalledOnce()
   expect(renderer.dispose).toHaveBeenCalledOnce()
   expect(renderer.forceContextLoss).toHaveBeenCalledOnce()
+})
+
+
+it('credits the event scorer in the live and replay goal HUD when the carrier is a different player', () => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onReplayAvailable = vi.fn()
+  const goal = { event: { minute: 12, team: 'user', scorer: 'Philipp Lahm' }, index: 0, ready: true } as const
+  const props = {
+    nextGoal: goal, clock: 12, matchEnd: 90, home: true, speed: 'fast' as const,
+    leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    userPlayerNames: Array.from({ length: 11 }, () => 'Serhiy Rebrov'),
+    onReady: noop, onUnavailable: noop, onGoal, onReplayAvailable, onReplayEnd: noop,
+  }
+  const view = render(<MatchPitch3D {...props} />)
+  let time = performance.now()
+  for (let i = 0; i < 200 && !onGoal.mock.calls.length; i++) frame(time += 32)
+  expect(onGoal).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ event: goal.event }))
+  expect(onReplayAvailable).toHaveBeenLastCalledWith(12)
+  const hud = () => view.container.querySelector('.match-pitch-3d-hud')
+  const banner = () => view.container.querySelector('.match-pitch-3d-goal')
+  expect(banner()?.textContent).toContain('GOAL! Philipp Lahm (12′)')
+  const liveScorer = hud()?.querySelector('strong')?.textContent
+
+  view.rerender(<MatchPitch3D {...props} nextGoal={null} leftGoals={1} isReplay />)
+  frame(time += 32)
+  expect(banner()).toBeNull()
+  for (let i = 0; i < 100 && !banner(); i++) frame(time += 32)
+  expect(banner()?.textContent).toContain('GOAL! Philipp Lahm (12′)')
+  expect(hud()?.querySelector('strong')?.textContent).toBe('Philipp Lahm')
+  expect(hud()?.textContent).toContain('GOAL!')
+  expect(hud()?.querySelector('.match-pitch-hud-dot')?.classList.contains('is-left')).toBe(true)
+  expect(liveScorer).toBe('Philipp Lahm')
+  expect(onGoal).toHaveBeenCalledTimes(1)
 })

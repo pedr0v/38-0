@@ -674,16 +674,12 @@ export function MatchPitch3D({
     side === userSide
       ? (userPlayerNames?.[slotIndex] ?? `${home ? leftName : rightName} #${slotIndex + 1}`)
       : `${side === 'left' ? leftName : rightName} #${slotIndex + 1}`
-  const hudSide = hud.activeOffside
-    ? hud.activeOffside.side
-    : hud.activeFoul?.playerName
-      ? (hud.activeFoul.isPenalty ? (hud.activeFoul.side === 'left' ? 'right' : 'left') : hud.activeFoul.side)
-      : hud.possession
-  const carrierName = hud.activeOffside
+  const hudSide = hud.activeGoal?.side ?? hud.activeOffside?.side ?? (hud.activeFoul?.playerName
+    ? (hud.activeFoul.isPenalty ? (hud.activeFoul.side === 'left' ? 'right' : 'left') : hud.activeFoul.side)
+    : hud.possession)
+  const hudPlayerName = hud.activeGoal?.scorer ?? (hud.activeOffside
     ? teamPlayerLabel(hud.activeOffside.side, hud.activeOffside.slotIndex)
-    : hud.activeFoul?.playerName
-      ? hud.activeFoul.playerName
-      : teamPlayerLabel(hud.possession, hud.carrierSlotIndex)
+    : hud.activeFoul?.playerName || teamPlayerLabel(hud.possession, hud.carrierSlotIndex))
 
   useEffect(() => {
     const container = mountRef.current
@@ -1375,7 +1371,7 @@ export function MatchPitch3D({
         {hudOpen && hud.action !== 'kickoff' && hud.action !== 'fulltime' && (
           <div className="match-pitch-3d-hud" aria-live="off">
             <span className={`match-pitch-hud-dot ${hudSide === 'left' ? 'is-left' : 'is-right'}`} />
-            <strong>{carrierName}</strong>
+            <strong>{hudPlayerName}</strong>
             <span>· {actionLabel(hud.action)}</span>
           </div>
         )}

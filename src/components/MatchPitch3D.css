@@ -112,6 +112,38 @@
   gap: 8px;
 }
 
+@media (max-width: 640px) {
+  .multiplayer-broadcast .match-pitch-3d-bar {
+    flex-wrap: wrap;
+  }
+
+  .multiplayer-broadcast .match-pitch-3d-score {
+    order: 1;
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .multiplayer-broadcast .match-pitch-3d-score strong {
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  .multiplayer-broadcast .match-pitch-3d-score strong:first-child {
+    text-align: end;
+  }
+
+  .multiplayer-broadcast .match-pitch-3d-bar-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-inline-start: auto;
+  }
+}
+
 .match-pitch-cam-btn {
   padding: 2px 7px;
   border: 1px solid rgba(var(--ink-rgb), 0.35);

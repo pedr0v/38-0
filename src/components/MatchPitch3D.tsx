@@ -53,7 +53,7 @@ interface Props {
   onUnavailable: () => void
   onSecondHalfKickoff?: () => void
   onPeriodEnd?: (request: PeriodEndRequest) => void
-  onGoal: (goal: Sim3DGoal) => void
+  onGoal?: (goal: Sim3DGoal) => void
   onFoul?: (foul: Sim3DFoul) => void
   onPenalty?: (penalty: Sim3DPenalty) => void
   onReplayAvailable: (minute: number | null) => void
@@ -1309,7 +1309,7 @@ export function MatchPitch3D({
       if (scored) {
         replay = recording
         recording = []
-        live.onGoal(scored)
+        live.onGoal?.(scored)
         onReplayAvailable(scored.event.minute)
       }
       rafId = window.requestAnimationFrame(animate)
@@ -1346,7 +1346,7 @@ export function MatchPitch3D({
       <div className="match-pitch-3d-bar">
         <span className="match-pitch-3d-badge is-3d">3D</span>
         <span className="match-pitch-3d-score">
-          <strong>{leftName}</strong> {leftGoals} – {rightGoals} <strong>{rightName}</strong>
+          <strong>{leftName}</strong>{' '}<span>{leftGoals} – {rightGoals}</span>{' '}<strong>{rightName}</strong>
         </span>
         <div className="match-pitch-3d-bar-right">
           <button

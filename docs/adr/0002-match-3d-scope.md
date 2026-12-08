@@ -5,7 +5,8 @@ The `match_3d` remote flag offers the same viewer in Career, solo campaigns
 opens first in every fixture. The 3D button loads the viewer and Three.js
 on demand. `VITE_MATCH_3D=1` remains a local development shortcut. The remote
 flag is off without a positive answer and keeps its decision for the page
-load. Switching the PostHog flag off disables 3D as clients refresh their
+load. Opt-out on the first read keeps 3D off for that load, including when
+a positive QA override is stored. Switching the PostHog flag off disables 3D as clients refresh their
 answers.
 
 Both graphs of the composed website must include the same broadcast and flag

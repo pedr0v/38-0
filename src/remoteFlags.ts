@@ -264,6 +264,7 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
   }
   load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
+  if (key === 'match_3d' && analyticsOptedOut()) return undefined
   if (key === 'career_mode') {
     if (analyticsOptedOut()) return undefined
     // The inline shell captured this before the first paint. Use the same value after the

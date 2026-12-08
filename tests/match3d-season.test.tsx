@@ -5,6 +5,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createDailyChallengeTrace } from '../src/dailyLeaderboard'
 import { setLang } from '../src/i18n'
+import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
+import { REMOTE_FLAGS_OVERRIDE_KEY, resetRemoteFlagsForTests } from '../src/remoteFlags'
 import { Season } from '../src/screens/Season'
 import { FORMATIONS } from '../src/engine/formations'
 import { mulberry32 } from '../src/engine/rng'
@@ -13,7 +15,7 @@ import { buildSeasonFromConfig, buildUserTeam } from '../src/engine/dailyReplay'
 import type { GameConfig } from '../src/screens/Home'
 import { POOLS } from './harness'
 
-const flags = vi.hoisted(() => ({ enabled: true, neutral: false }))
+const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false }))
 const club = vi.hoisted(() => ({
   patron: false,
   rpcPatron: true,
@@ -30,8 +32,12 @@ vi.mock('../src/engine/season', async (original) => {
   return { ...season, neutralVenueForMatchLabel: (...args: Parameters<typeof season.neutralVenueForMatchLabel>) => flags.neutral || season.neutralVenueForMatchLabel(...args) }
 })
 vi.mock('../src/clubProfile', () => ({ fetchClubProfile: club.fetchProfile }))
-vi.mock('../src/match3d/flag', () => ({ match3dEnabled: () => flags.enabled }))
+vi.mock('../src/match3d/flag', async (original) => {
+  const { match3dEnabled } = await original<typeof import('../src/match3d/flag')>()
+  return { match3dEnabled: () => flags.enabled ?? match3dEnabled() }
+})
 beforeEach(() => {
+  localStorage.clear()
   flags.enabled = true
   flags.neutral = false
   club.viewer.mockClear()
@@ -53,11 +59,14 @@ vi.mock('../src/components/MatchPitchViewer', () => ({
   },
 }))
 
-afterEach(async () => { await vi.dynamicImportSettled() })
+afterEach(async () => {
+  await vi.dynamicImportSettled()
+  vi.unstubAllEnvs()
+  resetRemoteFlagsForTests()
+})
 
 function start(options: Partial<GameConfig> = {}, away = false) {
   setLang('en')
-  localStorage.clear()
   const pool = POOLS.english()
   const roster: RosterPlayer[] = pool.slice(0, 2).flatMap((squad) => squad.players.slice(0, 13).map((player) => ({
     name: `${player.name} ${squad.year}`, pos: [...player.pos], overall: player.overall,
@@ -143,6 +152,7 @@ it.each([{ practice: true }, { manager: false }])('offers 3D in a solo run with 
 
 it('plays the same seeded Daily matches when finishing in 3D or staying on radio', async () => {
   async function play(withPitch: boolean) {
+    localStorage.clear()
     const view = start({ daily: 321, manager: false })
     if (withPitch) {
       await choosePitch()
@@ -179,4 +189,17 @@ it('keeps the viewer absent when its independent flag is off', async () => {
   await vi.dynamicImportSettled()
   expect(screen.queryByTestId('viewer')).toBeNull()
   expect(screen.queryByRole('button', { name: '3D' })).toBeNull()
+})
+
+it('keeps the production Manager viewer absent with opt-out and a positive QA override', async () => {
+  flags.enabled = undefined
+  vi.stubEnv('DEV', false)
+  localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+  localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
+
+  start()
+
+  await vi.dynamicImportSettled()
+  expect(screen.queryByRole('button', { name: '3D' })).toBeNull()
+  expect(club.viewer).not.toHaveBeenCalled()
 })

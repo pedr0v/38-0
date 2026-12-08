@@ -41,18 +41,25 @@ it('is on with the QA override, and keeps the first value for the page load', ()
   expect(match3dEnabled()).toBe(true)
 })
 
-it('clears the analytics answer on opt-out and still accepts a local QA override', () => {
+it('pins 3D off on the first production read with opt-out and a positive QA override', () => {
+  vi.stubEnv('DEV', false)
+  const override = JSON.stringify({ match_3d: true })
   localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
   localStorage.setItem(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: Date.now(), flags: { match_3d: true } }))
+  localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, override)
+
   expect(match3dEnabled()).toBe(false)
   expect(localStorage.getItem(REMOTE_FLAGS_CACHE_KEY)).toBeNull()
+  expect(localStorage.getItem(REMOTE_FLAGS_OVERRIDE_KEY)).toBe(override)
 
+  localStorage.removeItem(ANALYTICS_OPT_OUT_KEY)
+  expect(match3dEnabled()).toBe(false)
   resetRemoteFlagsForTests()
-  localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
   expect(match3dEnabled()).toBe(true)
 })
 
-it('keeps the development switch', () => {
+it('keeps the development switch even with analytics opted out', () => {
+  localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
   vi.stubEnv('VITE_MATCH_3D', '1')
   expect(match3dEnabled()).toBe(true)
 })

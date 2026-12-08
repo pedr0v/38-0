@@ -446,18 +446,32 @@ describe('remote flags: the request', () => {
 
 // PostHog bills each request to /flags: a device asks at most once in 12 hours.
 describe('remote flags: one request per device in 12 hours', () => {
-  it('a device that kept a v2 answer asks again at once and drops the v2 answer (career_mode on)', async () => {
+  it('replaces the v2 answer with one fresh request and preserves the QA override and owed exposure', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', KEY)
     knownDevice()
     const now = Date.now()
     localStorage.setItem('38-0:flags:v2', JSON.stringify({ v: 1, at: now - 60_000, asked: now - 60_000, flags: { career_mode: false } }))
-    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true } }))
-    const { flags } = await modules()
+    const override = JSON.stringify({ match_3d: true })
+    localStorage.setItem(OVERRIDE_KEY, override)
+    localStorage.setItem(EXPOSURE_KEY, JSON.stringify({ v: 1, flags: { onboarding_v1: 'test' } }))
+    const fetcher = stubFetch(() => answerWith({ career_mode: { enabled: true }, match_3d: { enabled: false } }))
+    const { flags, ph, load } = await modules()
     flags.installRemoteFlags()
-    await settle()
-    expect(fetcher).toHaveBeenCalledTimes(1)
+    await flags.remoteFlagsReady(5000)
     expect(localStorage.getItem('38-0:flags:v2')).toBeNull()
-    expect(kept().flags.career_mode).toBe(true)
+    expect(kept().flags).toMatchObject({ career_mode: true, match_3d: false })
+    expect(localStorage.getItem(OVERRIDE_KEY)).toBe(override)
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    await load()
+    expect(captured(ph, '$feature_flag_called')).toEqual([
+      expect.objectContaining({ $feature_flag: 'onboarding_v1', $feature_flag_response: 'test' }),
+    ])
+    expect(localStorage.getItem(EXPOSURE_KEY)).toBeNull()
+
+    const next = await nextPageLoad()
+    await next.load()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(captured(next.ph, '$feature_flag_called')).toEqual([])
   })
 
   it('keeps the answer for 12 hours: no request at boot or when the page comes back before that', async () => {
@@ -638,6 +652,26 @@ describe('remote flags: values', () => {
     device.native = true
     device.platform = platform
     localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+  })
+
+  it.each(['ios', 'android'])('rejects a positive match_3d answer on %s', async (platform) => {
+    device.native = true
+    device.platform = platform
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    const fetcher = stubFetch(() => answerWith({ match_3d: { enabled: true } }))
+    const { flags } = await modules()
+    await flags.refreshRemoteFlags()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    expect(kept().flags).not.toHaveProperty('match_3d')
+  })
+
+  it.each(['ios', 'android'])('rejects a cached match_3d value on %s', async (platform) => {
+    device.native = true
+    device.platform = platform
+    cache({ match_3d: true })
     const { flags } = await modules()
     expect(flags.remoteFlag('match_3d')).toBe(false)
   })

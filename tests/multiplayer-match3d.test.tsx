@@ -459,3 +459,24 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(sounds.heard).toEqual([])
   })
 })
+
+it('keeps radio sounds on the room clock when the player never turns 3D on', async () => {
+  renderer.enabled = true
+  const match = { ...fixture, events: [{ minute: 24, team: 'home' as const, scorer: 'Alex' }, fixture.events[1]] }
+  const at = (clock: number, score: { home: number; away: number }, extra: Partial<typeof base> = {}) => (
+    <MultiplayerBroadcast {...base} fixture={match} playSounds clock={clock} clockLabel={`${clock}′`} score={score} {...extra} />
+  )
+  const view = render(at(20, { home: 0, away: 0 }))
+  await vi.dynamicImportSettled()
+  expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
+  view.rerender(at(24, { home: 1, away: 0 }))
+  expect(sounds.heard).toEqual(['groan'])
+  // One room jump across the 90th minute and a goal: the same order as the room clock gave.
+  view.rerender(at(101, { home: 1, away: 1 }))
+  expect(sounds.heard).toEqual(['groan', 'roar', 'full time'])
+  view.rerender(at(124, { home: 1, away: 1 }, { clockLabel: 'PENALTIES', shownKicks: 1 }))
+  expect(sounds.heard).toEqual(['groan', 'roar', 'full time', 'full time', 'roar'])
+  view.rerender(at(128, { home: 1, away: 1 }, { clockLabel: 'PENALTIES', shownKicks: 2, final: true }))
+  expect(sounds.heard).toEqual(['groan', 'roar', 'full time', 'full time', 'roar', 'groan'])
+  expect(renderer.props).not.toHaveBeenCalled()
+})

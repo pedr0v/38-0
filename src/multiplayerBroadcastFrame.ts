@@ -122,3 +122,27 @@ export function multiplayerBroadcastCues(
   for (let kick = 0; kick < shownKicks; kick++) cues.push(`kick:${kick}`)
   return cues
 }
+
+export type MultiplayerCueSound = 'roar' | 'groan' | 'penalty whistle' | 'full time'
+
+// The sound of a cue for the viewer on `mySide`: their goal or scored kick is a roar, the other
+// side's a groan. Every shootout kick has its own cue, so kicks shown together each get a reaction.
+export function multiplayerCueSound(
+  fixture: Pick<MultiplayerLiveFixture, 'events' | 'shootout'>,
+  cue: string,
+  mySide: 'home' | 'away',
+): MultiplayerCueSound | null {
+  const [kind, value] = cue.split(':')
+  const index = Number(value)
+  if (kind === 'whistle') return 'penalty whistle'
+  if (kind === 'fulltime') return 'full time'
+  if (kind === 'goal') {
+    const event = fixture.events?.[index]
+    return event ? (event.team === mySide ? 'roar' : 'groan') : null
+  }
+  if (kind === 'kick') {
+    const kick = fixture.shootout?.[index]
+    return kick ? (kick.scored ? 'roar' : 'groan') : null
+  }
+  return null
+}

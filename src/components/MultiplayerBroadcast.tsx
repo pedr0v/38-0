@@ -11,11 +11,13 @@ import {
 import {
   broadcastClockLabel,
   multiplayerBroadcastCues,
+  multiplayerCueSound,
   multiplayerMoments,
   multiplayerPresentation,
   scoreAt,
   shootoutKicksShown,
   shootoutScoreAt,
+  type MultiplayerCueSound,
   type MultiplayerMoment,
 } from '../multiplayerBroadcastFrame'
 import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
@@ -107,18 +109,16 @@ function activeMoment(moment: MultiplayerMoment, position: number): ActiveMoment
   }
 }
 
+const CUE_SOUNDS: Record<MultiplayerCueSound, () => void> = {
+  roar: playGoalRoar,
+  groan: playConcededGroan,
+  'penalty whistle': playPenaltyWhistle,
+  'full time': playFullTimeWhistle,
+}
+
 function playCue(fixture: MultiplayerLiveFixture, cue: string, mySide: FixtureSide) {
-  const [kind, value] = cue.split(':')
-  const index = Number(value)
-  if (kind === 'whistle') playPenaltyWhistle()
-  else if (kind === 'fulltime') playFullTimeWhistle()
-  else if (kind === 'goal') {
-    const event = fixture.events?.[index]
-    if (event) (event.team === mySide ? playGoalRoar : playConcededGroan)()
-  } else if (kind === 'kick') {
-    const kick = fixture.shootout?.[index]
-    if (kick) (kick.scored ? playGoalRoar : playConcededGroan)()
-  }
+  const sound = multiplayerCueSound(fixture, cue, mySide)
+  if (sound) CUE_SOUNDS[sound]()
 }
 
 export function MultiplayerBroadcast({

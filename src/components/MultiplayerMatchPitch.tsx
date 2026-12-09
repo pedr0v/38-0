@@ -1,14 +1,20 @@
-import { useEffect, useLayoutEffect, useState, type ComponentProps } from 'react'
+import { useEffect, type ComponentProps } from 'react'
 import type { MultiplayerLiveFixture, MultiplayerLiveSpeed } from '../multiplayer'
-import type { Sim3DGoal } from '../match3d/sim3d'
+import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
 import { multiplayerMatchKits, type KitProfile } from '../match3d/kits'
 import type { MatchPitchStatus } from './MatchPitchViewer'
 import { LazyMatchPitchViewer } from './LazyMatchPitchViewer'
 
 interface Props {
   onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
+  onStatusChange: (status: MatchPitchStatus | null) => void
   fixture: MultiplayerLiveFixture
-  onPendingGoal: (index: number | null) => void
+  // The moment the scene acts out now. The broadcast holds it, and everything after it, until the
+  // scene reports it through onGoal or onPenalty.
+  nextGoal: Sim3DGoal | null
+  nextPenalty: Sim3DPenalty | null
+  onGoal: (goal: Sim3DGoal) => void
+  onPenalty: (penalty: Sim3DPenalty) => void
   clock: number
   clockLabel: string
   duration: number
@@ -22,60 +28,23 @@ interface Props {
 }
 
 export function MultiplayerMatchPitch({
-  fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId, onUnavailable, onPendingGoal,
+  fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId,
+  onUnavailable, onStatusChange, nextGoal, nextPenalty, onGoal, onPenalty,
 }: Props) {
-  const [status, setStatus] = useState<MatchPitchStatus | null>(null)
-  const [entryMinute, setEntryMinute] = useState(clock)
-  if (!status && entryMinute !== clock) setEntryMinute(clock)
-  const [queue, setQueue] = useState<{ acknowledgedIndex: number; active: Sim3DGoal | null }>({
-    acknowledgedIndex: -1, active: null,
-  })
-  const matchClock = Math.min(clock, duration)
-
-  // The fixture is the queue. Pin its first revealed, unacknowledged goal so a clock
-  // tick or a fresh room snapshot cannot replace the event while it animates.
-  if (!status && queue.active) {
-    setQueue({ acknowledgedIndex: queue.active.index, active: null })
-  } else if (status && !queue.active) {
-    const index = fixture.events?.findIndex((event, index) =>
-      index > queue.acknowledgedIndex && event.minute > entryMinute && event.minute <= matchClock) ?? -1
-    const event = fixture.events?.[index]
-    if (event) {
-      setQueue({
-        acknowledgedIndex: queue.acknowledgedIndex,
-        active: {
-          event: { ...event, team: event.team === 'home' ? 'user' : 'opp', assist: event.assist ?? undefined },
-          index,
-          ready: true,
-        },
-      })
-    }
-  }
-
-  const pendingGoal = status ? queue.active : null
-  const displayClock = pendingGoal?.event.minute ?? matchClock
-  useLayoutEffect(() => {
-    onPendingGoal(pendingGoal?.index ?? null)
-    return () => onPendingGoal(null)
-  }, [onPendingGoal, pendingGoal])
-
+  const displayClock = Math.min(clock, duration)
+  const presenting = nextGoal ?? nextPenalty
+  // A scene that never reaches the moment would hold the broadcast forever: drop to the radio.
   useEffect(() => {
-    if (!pendingGoal) return
+    if (!presenting) return
     const timer = window.setTimeout(() => onUnavailable('presentation-timeout'), 30_000)
     return () => window.clearTimeout(timer)
-  }, [pendingGoal, onUnavailable])
-
-  function acknowledgeGoal(goal: Sim3DGoal) {
-    setQueue(current => current.active?.event === goal.event && current.active.index === goal.index
-      ? { acknowledgedIndex: goal.index, active: null }
-      : current)
-  }
+  }, [presenting, onUnavailable])
 
   return (
     <LazyMatchPitchViewer
       matchKey={fixture.id}
       onUnavailable={onUnavailable}
-      onStatusChange={setStatus}
+      onStatusChange={onStatusChange}
       clock={displayClock}
       clockLabel={clockLabel}
       matchEnd={duration}
@@ -88,9 +57,11 @@ export function MultiplayerMatchPitch({
       rightGoals={score.away}
       speed={speed}
       seed={seed}
-      nextGoal={pendingGoal}
-      onGoal={acknowledgeGoal}
-      canReplay={final && !pendingGoal}
+      nextGoal={nextGoal}
+      nextPenalty={nextPenalty}
+      onGoal={onGoal}
+      onPenalty={onPenalty}
+      canReplay={final && !nextGoal && !nextPenalty}
       formationId={formationId}
     />
   )

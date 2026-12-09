@@ -41,6 +41,7 @@ import { MultiplayerSeriesChip, MultiplayerSeriesStatus } from '../components/Mu
 import { MULTIPLAYER_SERIES, loadOwnMultiplayerSeriesTable, multiplayerSeriesLabel, multiplayerSeriesMovementLabel, multiplayerSeriesOrdinal, multiplayerSeriesStanding, multiplayerSeriesStatusLine, multiplayerSeriesText, type MultiplayerSeriesTable } from '../multiplayerSeries'
 import { BroadcastClock } from '../components/Broadcast'
 import { MultiplayerBroadcast } from '../components/MultiplayerBroadcast'
+import { broadcastClockLabel, fixtureMatchDuration, scoreAt, shootoutKicksShown, shootoutScoreAt } from '../multiplayerBroadcastFrame'
 import { StandingsCard, type StandingsTableCell, type StandingsTableRow } from '../components/StandingsTable'
 import { Bracket, BracketRound, BracketTie } from '../components/Bracket'
 import { scopedStorageKey } from '../storageScope'
@@ -235,11 +236,8 @@ import {
 } from '../multiplayerLive'
 import {
   isSoundOn,
-  playConcededGroan,
   playFullTimeWhistle,
-  playGoalRoar,
   playKickoffWhistle,
-  playPenaltyWhistle,
   toggleSound,
 } from '../engine/sound'
 import { saveRecord } from '../records'
@@ -330,7 +328,6 @@ const MULTIPLAYER_PREFERENCES_KEY = '38-0:multiplayer-preferences'
 const DISPLAY_NAME_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000
 const PLAYER_OFFLINE_AFTER_MS = MULTIPLAYER_PRESENCE_OFFLINE_AFTER_MS
 const PLAYER_AFK_AFTER_MS = 2 * 60_000
-const PENALTY_KICK_BROADCAST_MINUTES = 4
 const CHAT_MAX_MESSAGES = 40
 const CHAT_REPORT_PREVIEW_LENGTH = 80
 const FINISHED_ROOM_AUTO_ABANDON_MS = MULTIPLAYER_TIMING.finishedAutoAbandonMs
@@ -892,45 +889,6 @@ function spectatorOfferMessage(reason: 'full' | 'started'): string {
   )
 }
 
-function scoreAt(fixture: MultiplayerLiveFixture, clock: number): { home: number; away: number } {
-  const duration = fixtureMatchDuration(fixture)
-  if (clock >= duration) return { home: fixture.homeGoals, away: fixture.awayGoals }
-  const events = fixture.events ?? []
-  return events
-    .filter((event) => event.minute <= clock)
-    .reduce((score, event) => {
-      if (event.team === 'home') score.home += 1
-      else score.away += 1
-      return score
-    }, { home: 0, away: 0 })
-}
-
-function fixtureMatchDuration(fixture: Pick<MultiplayerLiveFixture, 'duration'>): number {
-  return fixture.duration ?? 90
-}
-
-function shootoutKicksShown(fixture: Pick<MultiplayerLiveFixture, 'duration' | 'shootout'>, clock: number): number {
-  const shootout = fixture.shootout ?? []
-  const started = clock - fixtureMatchDuration(fixture)
-  if (!shootout.length || started < 0) return 0
-  return Math.min(shootout.length, Math.floor(started / PENALTY_KICK_BROADCAST_MINUTES))
-}
-
-function shootoutScoreAt(fixture: Pick<MultiplayerLiveFixture, 'shootout'>, shown: number): { home: number; away: number } {
-  return (fixture.shootout ?? []).slice(0, shown).reduce((score, kick) => {
-    if (!kick.scored) return score
-    if (kick.team === 'home') score.home += 1
-    else score.away += 1
-    return score
-  }, { home: 0, away: 0 })
-}
-
-function broadcastClockLabel(fixture: Pick<MultiplayerLiveFixture, 'duration' | 'shootout'>, clock: number): string {
-  const duration = fixtureMatchDuration(fixture)
-  if ((fixture.shootout?.length ?? 0) > 0 && clock >= duration) return L('PÊNALTIS', 'PENALTIES', 'PENALES')
-  return `${Math.min(duration, clock)}′`
-}
-
 function multiplayerPenaltyIncidentText(incident: MultiplayerMatchIncident, mySide: 'home' | 'away'): string {
   if (!incident.penalty || !incident.team || !incident.taker) return incident.text
   const ours = incident.team === mySide
@@ -1246,7 +1204,7 @@ function renderBroadcastFixture(
   meId: string | undefined,
   clock: number,
   label: string,
-  options: { room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition },
+  options: { room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; playSounds?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition },
 ) {
   const hasMe = !!meId && (fixture.homePlayerId === meId || fixture.awayPlayerId === meId)
   const perspectiveHome = hasMe ? fixture.homePlayerId === meId : true
@@ -1308,6 +1266,7 @@ function renderBroadcastFixture(
         awayPatron,
       )}
       incidentText={multiplayerPenaltyIncidentText}
+      playSounds={!!options.playSounds && hasMe && !options.spectator}
     />
   )
 }
@@ -3828,28 +3787,10 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       liveSoundClockRef.current = { key: roundKey, clock }
       return
     }
-    const mine = liveState.fixtures.find((f) => f.homePlayerId === me.id || f.awayPlayerId === me.id)
-    if (mine) {
-      const mySide = mine.homePlayerId === me.id ? 'home' : 'away'
-      ;(mine.incidents ?? []).forEach((incident) => {
-        if (incident.minute <= previous || incident.minute > clock) return
-        if (incident.icon === '⚪') playPenaltyWhistle()
-      })
-      ;(mine.events ?? []).forEach((event) => {
-        if (event.minute <= previous || event.minute > clock) return
-        ;(event.team === mySide ? playGoalRoar : playConcededGroan)()
-      })
-      const matchDuration = fixtureMatchDuration(mine)
-      if (previous < 90 && clock >= 90) playFullTimeWhistle()
-      if (matchDuration > 90 && previous < matchDuration && clock >= matchDuration) playFullTimeWhistle()
-      if ((mine.shootout?.length ?? 0) > 0) {
-        const prevShown = shootoutKicksShown(mine, previous)
-        const nowShown = shootoutKicksShown(mine, clock)
-        ;(mine.shootout ?? []).slice(prevShown, nowShown).forEach((kick) => {
-          ;(kick.scored ? playGoalRoar : playConcededGroan)()
-        })
-      }
-    } else if (previous < liveDuration && clock >= liveDuration) {
+    // The crowd and the whistles of the player's own match go off in its broadcast, with the 3D
+    // scene and the scoreboard (MultiplayerBroadcast): the room clock runs ahead of them.
+    const mine = liveState.fixtures.some((f) => f.homePlayerId === me.id || f.awayPlayerId === me.id)
+    if (!mine && previous < liveDuration && clock >= liveDuration) {
       playFullTimeWhistle()
     }
     liveSoundClockRef.current = { key: roundKey, clock }
@@ -8396,6 +8337,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                         room,
                         speed: liveStateSpeed,
                         spectator: displayFixture.id !== mine?.id,
+                        playSounds: room.status === 'live',
                         memberIds: memberPlayerIds,
                         adminIds: adminPlayerIds,
                         patronIds: patronPlayerIds,

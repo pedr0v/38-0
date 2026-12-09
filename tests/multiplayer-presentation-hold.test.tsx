@@ -243,10 +243,17 @@ describe('room actions wait for the broadcast on screen to show the last play an
     expect(recap.disabled).toBe(false)
   })
 
+  const nextRoundStarts = () => snapshot(round(6, new Date().toISOString()))
+  const roundClosesIntoReady = (held: MultiplayerLiveState) => snapshot({ ...held, readyPlayerIds: ['p1', 'p2'] }, 'ready')
   it.each([
-    { scenario: 'another client starts the next round', next: () => snapshot(round(6, new Date().toISOString())) },
-    { scenario: 'the room closes the round into ready', next: (held: MultiplayerLiveState) => snapshot({ ...held, readyPlayerIds: ['p1', 'p2'] }, 'ready') },
-  ])('keeps the held ending on screen when $scenario', async ({ next }) => {
+    { scenario: 'another client starts the next round', from: 'held' as const, next: nextRoundStarts },
+    { scenario: 'the room closes the round into ready', from: 'held' as const, next: roundClosesIntoReady },
+    // The local broadcast timer and the room snapshot tick apart: the next round can arrive before
+    // the old broadcast's own clock reaches full time, with a 3D moment still to come.
+    { scenario: 'another client starts the next round', from: 'playing' as const, next: nextRoundStarts },
+    { scenario: 'the room closes the round into ready', from: 'playing' as const, next: roundClosesIntoReady },
+  ])('keeps the unfinished ending on screen when $scenario while the broadcast is $from', async ({ from, next }) => {
+    presentation.state = from
     const held = round(5, agoIso(10_000))
     await joinRoom(snapshot(held))
     expect(screen.getByTestId('broadcast').textContent).toBe('r5-m1')
@@ -259,9 +266,17 @@ describe('room actions wait for the broadcast on screen to show the last play an
     expect(screen.queryByRole('button', { name: /Ready for next round/ })).toBeNull()
     expect(readyCalls()).toHaveLength(0)
 
+    // The old broadcast goes on to its last moments and whistle on the round it presents.
+    if (from === 'playing') {
+      setPresentation('held')
+      await settle(100)
+      expect(screen.getByTestId('broadcast').textContent).toBe('r5-m1')
+      expect(screen.getByText('Finishing this round broadcast before unlocking the room.')).toBeTruthy()
+    }
     setPresentation('ended')
     await waitFor(() => expect(screen.queryByText('Finishing this round broadcast before unlocking the room.')).toBeNull())
     expect(screen.queryByText('r5-m1')).toBeNull()
+    expect(readyCalls()).toHaveLength(0)
   })
 
   it('keeps the held ending on screen when the ready deadline moves the room on', async () => {

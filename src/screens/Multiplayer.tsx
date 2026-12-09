@@ -3069,9 +3069,14 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const roomLink = room ? room.competition === 'weekend' ? new URL('/multi', roomInviteUrl(room.code)).href : roomInviteUrl(room.code) : ''
   const roomLiveState = room?.live_state ?? null
   const heldPresentation = presentation && presentation.roomId === room?.id && presentation.state !== 'ended' ? presentation : null
-  // The room moved to another round while the broadcast still holds the end of this one: the screen
-  // stays on the held round, with its actions closed, until the broadcast shows its ending.
-  const liveHeldOver = heldPresentation?.state === 'held' && heldPresentation.key !== roomEventRoundKey(room?.id, roomLiveState)
+  // The room moved to another round while the broadcast has not shown the end of this one, whether
+  // its own clock is still short of full time ('playing': the local timer and the room snapshot tick
+  // apart) or the 3D scene still holds the last moments ('held'): the screen stays on that round,
+  // with its actions closed, until the broadcast reports 'ended'. The same round written again (a new
+  // createdAt for the same round number) is not the room moving on: the screen follows it.
+  const liveHeldOver = !!heldPresentation &&
+    heldPresentation.key !== roomEventRoundKey(room?.id, roomLiveState) &&
+    roomLiveState?.roundNumber !== heldPresentation.liveState.roundNumber
   const liveState = liveHeldOver && heldPresentation ? heldPresentation.liveState : roomLiveState
   const liveCreatedAt = liveState?.createdAt
   const liveRoundKey = roomEventRoundKey(room?.id, liveState)

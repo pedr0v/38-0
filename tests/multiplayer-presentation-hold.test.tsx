@@ -1,0 +1,276 @@
+// @vitest-environment jsdom
+import './dom-setup'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { XIEntry } from '../src/engine/sim'
+import { AuthCtx, type AuthValue } from '../src/authContext'
+import { grantChatConsent, setAutoReady } from '../src/chatModeration'
+import { setLang } from '../src/i18n'
+import type { MultiplayerLiveState, MultiplayerSession, MultiplayerSnapshot } from '../src/multiplayer'
+import type { RoomConnectionHandlers } from '../src/multiplayerClient'
+import { resetServerClock } from '../src/serverClock'
+import { resetEngineSkew } from '../src/engineSkew'
+import { Multiplayer } from '../src/screens/Multiplayer'
+import { openSeason7, SEASON_7_EVE, setCreateLockClock } from './season7'
+
+// The room screen with the broadcast replaced by a double whose presentation state the test sets:
+// 'playing', 'held' (the 3D scene still shows the last moments after the room clock) or 'ended'
+// (the last play and the whistle are on screen). tests/multiplayer-match3d.test.tsx covers how the
+// real broadcast reaches each state.
+const presentation = vi.hoisted(() => ({
+  state: 'held' as 'playing' | 'held' | 'ended',
+  listeners: new Set<() => void>(),
+}))
+vi.mock('../src/components/MultiplayerBroadcast', async () => {
+  const { useEffect, useRef, useSyncExternalStore } = await import('react')
+  const subscribe = (listener: () => void) => {
+    presentation.listeners.add(listener)
+    return () => { presentation.listeners.delete(listener) }
+  }
+  return {
+    MultiplayerBroadcast: (props: {
+      fixture: { id: string }
+      onPresentation?: (fixtureId: string, state: 'playing' | 'held' | 'ended' | null) => void
+    }) => {
+      const state = useSyncExternalStore(subscribe, () => presentation.state)
+      const { fixture, onPresentation } = props
+      useEffect(() => { onPresentation?.(fixture.id, state) }, [fixture.id, state, onPresentation])
+      const leave = useRef<() => void>(() => {})
+      useEffect(() => { leave.current = () => onPresentation?.(fixture.id, null) }, [fixture.id, onPresentation])
+      useEffect(() => () => leave.current(), [])
+      return <div data-testid="broadcast">{fixture.id}</div>
+    },
+  }
+})
+
+const multiplayerMocks = vi.hoisted(() => ({
+  request: vi.fn(),
+  sessions: new Map<string, MultiplayerSession>(),
+  onSnapshot: null as ((snapshot: MultiplayerSnapshot) => void) | null,
+}))
+vi.mock('../src/multiplayerClient', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/multiplayerClient')>()),
+  clearMultiplayerSessions: vi.fn(() => multiplayerMocks.sessions.clear()),
+  fetchMyMultiplayerRooms: vi.fn(async () => ({ ok: true, rooms: [] })),
+  loadMultiplayerSessions: vi.fn(() => Array.from(multiplayerMocks.sessions.values())),
+  loadMultiplayerSession: vi.fn((code: string) => multiplayerMocks.sessions.get(code.toUpperCase()) ?? null),
+  multiplayerRequest: multiplayerMocks.request,
+  removeMultiplayerSession: vi.fn((code: string) => multiplayerMocks.sessions.delete(code.toUpperCase())),
+  saveMultiplayerSession: vi.fn((session: MultiplayerSession) => multiplayerMocks.sessions.set(session.roomCode.toUpperCase(), session)),
+  connectMultiplayerRoom: vi.fn(async (_options: unknown, handlers: RoomConnectionHandlers) => {
+    multiplayerMocks.onSnapshot = handlers.onSnapshot
+    return { refresh: () => {}, flushChat: () => {}, recover: () => {}, dispose: () => { multiplayerMocks.onSnapshot = null } }
+  }),
+  watchMultiplayerRoom: vi.fn(async () => () => {}),
+}))
+vi.mock('../src/mpRoomTransport', () => ({ mpRoomRequest: vi.fn(), connectMpRoom: vi.fn() }))
+vi.mock('@capacitor/app', () => ({ App: { addListener: vi.fn(async () => ({ remove: async () => {} })) } }))
+vi.mock('../src/clientBuildReload', () => ({ reloadForCurrentClientBuild: vi.fn(async () => {}) }))
+vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn(async () => null) }))
+vi.mock('../src/friends', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/friends')>()),
+  fetchFriendsOverview: vi.fn(async () => ({ ok: true, me: { userKey: 'a'.repeat(64) }, friends: [], incoming: [], outgoing: [], blocked: [] })),
+  fetchPublicProfile: vi.fn(async () => ({ ok: false })),
+  sendFriendRequest: vi.fn(async () => ({ ok: true })),
+  watchDmInvalidations: vi.fn(() => () => {}),
+}))
+vi.mock('../src/engine/sound', () => ({
+  isSoundOn: () => false,
+  playConcededGroan: vi.fn(),
+  playFullTimeWhistle: vi.fn(),
+  playGoalRoar: vi.fn(),
+  playKickoffWhistle: vi.fn(),
+  playPenaltyWhistle: vi.fn(),
+  toggleSound: () => false,
+}))
+
+const xi = (): XIEntry[] => ['GOL', 'LD', 'ZAG', 'ZAG', 'LE', 'VOL', 'MEI', 'MEI', 'PD', 'CA', 'PE']
+  .map((pos, index) => ({ pos, name: `Player ${index + 1}`, overall: 82 }) as XIEntry)
+
+function authValue(): AuthValue {
+  return {
+    ready: true, session: null, userId: 'user-1', email: 'player@test.local', isRegistered: true,
+    paid: true, renewsAt: null, provider: null, subscriptionActive: false, discordId: null,
+    displayName: 'Host', displayNameChangedAt: null, cloudEnabled: true, wakeAuth: () => {},
+    signInWithEmail: async () => ({ ok: false }), verifyEmailCode: async () => ({ ok: false }),
+    signInWithGoogle: async () => ({ ok: false }), signInWithApple: async () => ({ ok: false }),
+    signOut: async () => {}, deleteAccount: async () => ({ ok: false }), refreshProfile: async () => false,
+    updateDisplayName: async () => ({ ok: false }),
+  }
+}
+
+// A short fast round whose room clock is already over: without the broadcast, its actions are open.
+function round(roundNumber: number, createdAt: string, extra: Partial<MultiplayerLiveState> = {}): MultiplayerLiveState {
+  return {
+    roundNumber, label: `Round ${roundNumber}`, createdAt, status: 'complete', phase: 'knockout',
+    speed: 'fast', duration: 5,
+    fixtures: [{
+      id: `r${roundNumber}-m1`, homePlayerId: 'p1', awayPlayerId: 'p2', homeName: 'Host', awayName: 'Rival',
+      homeGoals: 1, awayGoals: 0, duration: 5, broadcastDuration: 5, winnerPlayerId: 'p1', note: null,
+      events: [{ minute: 1, team: 'home', scorer: 'Host' }],
+    }],
+    readyPlayerIds: [], eliminatedPlayerIds: [],
+    ...extra,
+  }
+}
+
+function snapshot(liveState: MultiplayerLiveState, status: MultiplayerSnapshot['room']['status'] = 'live'): MultiplayerSnapshot {
+  const player = (id: string, slot: number, name: string) => ({
+    id, room_id: 'room-1', user_key: null, slot_number: slot, display_name: name, draft_status: 'confirmed' as const,
+    picks_count: 11, average: 82, xi: xi(), confirmed_at: '2026-07-02T09:55:00.000Z',
+    joined_at: '2026-07-02T09:50:00.000Z', last_seen_at: new Date().toISOString(),
+  })
+  return {
+    room: {
+      id: 'room-1', code: 'ABC123', visibility: 'private', competition: 'worldcup', league: 'selecoes',
+      mode: 'worldcup', capacity: 2, status, seed: 123, host_player_id: 'p1',
+      current_round: liveState.roundNumber, live_state: liveState, settings: null,
+      created_at: '2026-07-02T09:50:00.000Z', updated_at: new Date().toISOString(), started_at: '2026-07-02T09:55:00.000Z',
+    },
+    players: [player('p1', 1, 'Host'), player('p2', 2, 'Rival')],
+  }
+}
+
+const session = { roomCode: 'ABC123', playerId: 'p1', playerToken: 'seat-1' }
+const agoIso = (ms: number) => new Date(Date.now() - ms).toISOString()
+const readyCalls = () => multiplayerMocks.request.mock.calls.filter(([action]) => action === 'mark_live_ready')
+
+function setPresentation(state: typeof presentation.state) {
+  act(() => {
+    presentation.state = state
+    for (const listener of presentation.listeners) listener()
+  })
+}
+
+async function joinRoom(first: MultiplayerSnapshot, answers: Record<string, () => unknown> = {}) {
+  multiplayerMocks.sessions.set(session.roomCode, session)
+  multiplayerMocks.request.mockImplementation(async (action: string) => {
+    if (answers[action]) return answers[action]()
+    if (action === 'join_room') return { ok: true, snapshot: first, session }
+    if (action === 'list_chat') return { ok: true, messages: [] }
+    if (action === 'heartbeat') return { ok: true }
+    return { ok: true, rooms: [], activeRooms: [] }
+  })
+  render(
+    <AuthCtx.Provider value={authValue()}>
+      <Multiplayer initialCode="ABC123" onBack={() => {}} onSignIn={() => {}} />
+    </AuthCtx.Provider>,
+  )
+  return screen.findByTestId('broadcast')
+}
+
+const settle = (ms = 300) => act(() => new Promise((resolve) => setTimeout(resolve, ms)))
+
+beforeEach(() => {
+  resetServerClock()
+  resetEngineSkew()
+  setLang('en')
+  localStorage.clear()
+  sessionStorage.clear()
+  grantChatConsent('user-1')
+  history.replaceState(null, '', '/')
+  Object.defineProperty(window.HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: vi.fn() })
+  multiplayerMocks.sessions.clear()
+  multiplayerMocks.request.mockReset()
+  multiplayerMocks.onSnapshot = null
+  presentation.state = 'held'
+  presentation.listeners.clear()
+})
+beforeEach(openSeason7)
+beforeEach(() => setCreateLockClock(SEASON_7_EVE))
+afterEach(cleanup)
+
+describe('room actions wait for the broadcast on screen to show the last play and the whistle', () => {
+  it('keeps the manual Ready closed while the ending is held', async () => {
+    const live = round(5, agoIso(10_000))
+    const ready = snapshot({ ...live, readyPlayerIds: ['p1'] })
+    await joinRoom(snapshot(live), { mark_live_ready: () => ({ ok: true, snapshot: ready }) })
+    const wait = await screen.findByRole('button', { name: /Wait for all players/ }) as HTMLButtonElement
+    expect(wait.disabled).toBe(true)
+    await settle()
+    expect(screen.queryByRole('button', { name: /Ready for next round/ })).toBeNull()
+
+    setPresentation('ended')
+    const button = await screen.findByRole('button', { name: /Ready for next round/ }) as HTMLButtonElement
+    expect(button.disabled).toBe(false)
+    fireEvent.click(button)
+    await waitFor(() => expect(readyCalls()).toHaveLength(1))
+    expect(readyCalls()[0][1]).toMatchObject({ code: 'ABC123', playerId: 'p1' })
+  })
+
+  it('holds the auto-ready until the ending is shown, then confirms once', async () => {
+    const live = round(5, agoIso(10_000))
+    const ready = snapshot({ ...live, readyPlayerIds: ['p1'] })
+    await joinRoom(snapshot(live), { mark_live_ready: () => ({ ok: true, snapshot: ready }) })
+    fireEvent.click(await screen.findByRole('button', { name: 'Auto-ready: off' }))
+    expect(await screen.findByRole('button', { name: 'Auto-ready: on' })).toBeTruthy()
+    await settle()
+    expect(readyCalls()).toHaveLength(0)
+
+    setPresentation('ended')
+    await waitFor(() => expect(readyCalls()).toHaveLength(1))
+    await settle()
+    expect(readyCalls()).toHaveLength(1)
+  })
+
+  it('keeps the auto-ready of a fresh broadcast from firing in the commit before its first report', async () => {
+    const live = round(5, agoIso(10_000))
+    setAutoReady('user-1', true)
+    await joinRoom(snapshot(live), { mark_live_ready: () => ({ ok: true, snapshot: snapshot({ ...live, readyPlayerIds: ['p1'] }) }) })
+    await settle()
+    expect(readyCalls()).toHaveLength(0)
+    setPresentation('ended')
+    await waitFor(() => expect(readyCalls().length).toBeGreaterThan(0))
+  })
+
+  it('keeps the final recap closed while the ending of the final is held', async () => {
+    const final = round(5, agoIso(10_000), { tournamentComplete: true, phase: 'finished', championPlayerId: 'p1', championName: 'Host' })
+    await joinRoom(snapshot(final))
+    const wait = await screen.findByRole('button', { name: /Wait for full time/ }) as HTMLButtonElement
+    expect(wait.disabled).toBe(true)
+    await settle()
+    expect(readyCalls()).toHaveLength(0)
+
+    setPresentation('ended')
+    const recap = await screen.findByRole('button', { name: /See final recap/ }) as HTMLButtonElement
+    expect(recap.disabled).toBe(false)
+  })
+
+  it.each([
+    { scenario: 'another client starts the next round', next: () => snapshot(round(6, new Date().toISOString())) },
+    { scenario: 'the room closes the round into ready', next: (held: MultiplayerLiveState) => snapshot({ ...held, readyPlayerIds: ['p1', 'p2'] }, 'ready') },
+  ])('keeps the held ending on screen when $scenario', async ({ next }) => {
+    const held = round(5, agoIso(10_000))
+    await joinRoom(snapshot(held))
+    expect(screen.getByTestId('broadcast').textContent).toBe('r5-m1')
+    await waitFor(() => expect(multiplayerMocks.onSnapshot).not.toBeNull())
+
+    act(() => multiplayerMocks.onSnapshot?.(next(held)))
+    await settle()
+    expect(screen.getByTestId('broadcast').textContent).toBe('r5-m1')
+    expect(screen.getByText('Finishing this round broadcast before unlocking the room.')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Ready for next round/ })).toBeNull()
+    expect(readyCalls()).toHaveLength(0)
+
+    setPresentation('ended')
+    await waitFor(() => expect(screen.queryByText('Finishing this round broadcast before unlocking the room.')).toBeNull())
+    expect(screen.queryByText('r5-m1')).toBeNull()
+  })
+
+  it('keeps the held ending on screen when the ready deadline moves the room on', async () => {
+    // The ready deadline of this round is long past: the seat is marked ready on the room's clock,
+    // and the next round the server answers with waits behind the ending on screen.
+    const held = round(5, agoIso(60_000))
+    const nextRound = snapshot(round(6, new Date().toISOString()))
+    await joinRoom(snapshot(held), { mark_live_ready: () => ({ ok: true, snapshot: nextRound }) })
+    await waitFor(() => expect(readyCalls()).toHaveLength(1))
+    expect(readyCalls()[0][1]).toMatchObject({ playerId: 'p1' })
+    await settle()
+    expect(screen.getByTestId('broadcast').textContent).toBe('r5-m1')
+    expect(screen.getByText('Finishing this round broadcast before unlocking the room.')).toBeTruthy()
+    expect(readyCalls()).toHaveLength(1)
+
+    setPresentation('ended')
+    await waitFor(() => expect(screen.getByTestId('broadcast').textContent).toBe('r6-m1'))
+  })
+})

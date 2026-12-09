@@ -40,7 +40,7 @@ import { RankingExplainer } from '../components/RankingExplainer'
 import { MultiplayerSeriesChip, MultiplayerSeriesStatus } from '../components/MultiplayerSeriesStatus'
 import { MULTIPLAYER_SERIES, loadOwnMultiplayerSeriesTable, multiplayerSeriesLabel, multiplayerSeriesMovementLabel, multiplayerSeriesOrdinal, multiplayerSeriesStanding, multiplayerSeriesStatusLine, multiplayerSeriesText, type MultiplayerSeriesTable } from '../multiplayerSeries'
 import { BroadcastClock } from '../components/Broadcast'
-import { MultiplayerBroadcast } from '../components/MultiplayerBroadcast'
+import { MultiplayerBroadcast, type MultiplayerPresentationState } from '../components/MultiplayerBroadcast'
 import { broadcastClockLabel, fixtureMatchDuration, scoreAt, shootoutKicksShown, shootoutScoreAt } from '../multiplayerBroadcastFrame'
 import { StandingsCard, type StandingsTableCell, type StandingsTableRow } from '../components/StandingsTable'
 import { Bracket, BracketRound, BracketTie } from '../components/Bracket'
@@ -1204,7 +1204,7 @@ function renderBroadcastFixture(
   meId: string | undefined,
   clock: number,
   label: string,
-  options: { room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; playSounds?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition },
+  options: { room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; playSounds?: boolean; onPresentation?: (fixtureId: string, state: MultiplayerPresentationState | null) => void; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition },
 ) {
   const hasMe = !!meId && (fixture.homePlayerId === meId || fixture.awayPlayerId === meId)
   const perspectiveHome = hasMe ? fixture.homePlayerId === meId : true
@@ -1267,6 +1267,7 @@ function renderBroadcastFixture(
       )}
       incidentText={multiplayerPenaltyIncidentText}
       playSounds={!!options.playSounds && hasMe && !options.spectator}
+      onPresentation={options.onPresentation}
     />
   )
 }
@@ -2546,6 +2547,12 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const [playersOpen, setPlayersOpen] = useState(true)
   const [liveSpeed, setLiveSpeed] = useState<MultiplayerLiveSpeed>(initialMultiplayerPreferences.roomSpeed)
   const [spectatorFixture, setSpectatorFixture] = useState<{ key: string | null; fixtureId: string | null }>({ key: null, fixtureId: null })
+  // The broadcast on screen and whether it has shown the end of its fixture (MultiplayerBroadcast
+  // onPresentation). The 3D scene can trail the room clock; the round it presents is kept, so
+  // a snapshot that already moved the room on cannot replace it before the last play and whistle.
+  const [presentation, setPresentation] = useState<{
+    roomId: string; key: string; fixtureId: string; state: MultiplayerPresentationState; liveState: MultiplayerLiveState
+  } | null>(null)
   const [soundOn, setSoundOn] = useState(isSoundOn())
   const [headlineOpen, setHeadlineOpen] = useState(false)
   const [headlineSharedKey, setHeadlineSharedKey] = useState<string | null>(null)
@@ -3047,9 +3054,35 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const enoughHumansToStart = onlineHumanCount >= roomMinimumHumans
   const hostPlayer = room && !multiplayerQueueRoom(room) ? players.find((p) => p.id === room.host_player_id) ?? null : null
   const roomLink = room ? room.competition === 'weekend' ? new URL('/multi', roomInviteUrl(room.code)).href : roomInviteUrl(room.code) : ''
-  const liveState = room?.live_state ?? null
+  const roomLiveState = room?.live_state ?? null
+  const heldPresentation = presentation && presentation.roomId === room?.id && presentation.state !== 'ended' ? presentation : null
+  // The room moved to another round while the broadcast still holds the end of this one: the screen
+  // stays on the held round, with its actions closed, until the broadcast shows its ending.
+  const liveHeldOver = heldPresentation?.state === 'held' && heldPresentation.key !== roomEventRoundKey(room?.id, roomLiveState)
+  const liveState = liveHeldOver && heldPresentation ? heldPresentation.liveState : roomLiveState
   const liveCreatedAt = liveState?.createdAt
   const liveRoundKey = roomEventRoundKey(room?.id, liveState)
+  const presentationHeld = !!heldPresentation && heldPresentation.key === liveRoundKey
+  // The broadcast reports from its own effects, which run before this screen's effects in the same
+  // commit: the ref lets the automatic actions see a report the state does not hold yet.
+  const presentationRef = useRef<typeof presentation>(null)
+  const reportPresentation = useCallback((fixtureId: string, state: MultiplayerPresentationState | null) => {
+    const current = presentationRef.current
+    let next = current
+    if (state == null) {
+      if (current?.fixtureId === fixtureId) next = null
+    } else if (room && liveState && liveRoundKey &&
+      !(current?.key === liveRoundKey && current.fixtureId === fixtureId && current.state === state)) {
+      next = { roomId: room.id, key: liveRoundKey, fixtureId, state, liveState }
+    }
+    if (next === current) return
+    presentationRef.current = next
+    setPresentation(next)
+  }, [room?.id, liveRoundKey, liveState]) // eslint-disable-line react-hooks/exhaustive-deps
+  const presentationStillPlaying = () => {
+    const current = presentationRef.current
+    return !!current && current.roomId === room?.id && current.key === liveRoundKey && current.state !== 'ended'
+  }
   const spectatorFixtureId = spectatorFixture.key === liveRoundKey ? spectatorFixture.fixtureId : null
   const liveStateSpeed = liveState?.speed ?? 'normal'
   const liveDuration = liveState?.duration ?? 90
@@ -3134,8 +3167,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     ? Date.parse(liveState.createdAt) + multiplayerLiveDurationMs(liveState.speed, liveBroadcastDuration) + (liveState.holdMs ?? 0) + MULTIPLAYER_TIMING.roundReadyTimeoutMs
     : null
   const liveReadyMsLeft = liveReadyDeadlineAt ? liveReadyDeadlineAt - nowMs : null
-  const liveComplete = multiplayerLiveStateBroadcastComplete(liveState, liveClockForFixture)
-  const showLiveReplay = !!liveState && !liveComplete && room?.status !== 'live' && (room?.status === 'ready' || room?.status === 'finished')
+  // The round ends on screen when the room clock and the broadcast on screen have both ended it.
+  const liveComplete = multiplayerLiveStateBroadcastComplete(liveState, liveClockForFixture) && !presentationHeld
+  const showLiveReplay = !!liveState && !liveComplete && (liveHeldOver || (room?.status !== 'live' && (room?.status === 'ready' || room?.status === 'finished')))
   const liveDisplayStatus = showLiveReplay ? 'live' : room?.status
   const revealedLiveState = revealedMultiplayerLiveState(liveState, liveDisplayStatus, liveComplete)
   const transitionSnapshot = useMemo<MultiplayerSnapshot | null>(() => {
@@ -5034,18 +5068,19 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
 
   useEffect(() => {
     if (!room || room.status !== 'live' || !liveState || !session || isSpectating || !autoReady || !liveComplete || liveReady || busy) return
+    if (presentationStillPlaying()) return
     fireAutoRoundReady(false)
   }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, session?.playerId, isSpectating, autoReady, liveComplete, liveReady, busy]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!room || room.status !== 'live' || !liveState || !session || liveReady || busy) return
+    if (!room || room.status !== 'live' || !liveState || !session || liveReady || busy || liveHeldOver) return
     if (liveReadyMsLeft == null || liveReadyMsLeft > 0) return
     fireAutoRoundReady(true)
-  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, liveReadyMsLeft, session?.playerId, liveReady, busy]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, liveReadyMsLeft, session?.playerId, liveReady, busy, liveHeldOver]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!room || room.status !== 'live' || !liveState || !session || liveReady || busy) return
-    if (!meCampaignOver || !liveComplete) return
+    if (!meCampaignOver || !liveComplete || presentationStillPlaying()) return
     const timer = window.setTimeout(() => { void markRoundReady(true) }, 0)
     return () => window.clearTimeout(timer)
   }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, meCampaignOver, liveComplete, session?.playerId, liveReady, busy]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -8276,7 +8311,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                 const liveClockForFixture = (fixture: MultiplayerLiveFixture) => liveCreatedAt
                   ? liveClockFrom(liveCreatedAt, liveStateSpeed, multiplayerFixtureBroadcastDuration(fixture), broadcastNow, fixture)
                   : liveClock
-                const liveComplete = multiplayerLiveStateBroadcastComplete(liveState, liveClockForFixture)
+                const liveComplete = multiplayerLiveStateBroadcastComplete(liveState, liveClockForFixture) && !presentationHeld
                 // The one action of the round. The page shows it in the panel "A seguir"; the app
                 // shell fixes it to the bottom of the room, in every segment.
                 const finalRecapLabel = <>
@@ -8319,7 +8354,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                   const mine = revealedLiveState.fixtures.find((f) => f.homePlayerId === me?.id || f.awayPlayerId === me?.id)
                   const mineClock = mine && room.status === 'live' && mine.id === primaryLiveFixture?.id ? liveClock : mine ? liveClockForFixture(mine) : liveClock
                   const mineDone = mine ? multiplayerFixtureBroadcastComplete(mine, mineClock) : false
-                  const canSpectateOtherFixtures = !mine || mineDone
+                  // Another fixture opens once the viewer's own broadcast has shown its ending.
+                  const canSpectateOtherFixtures = !mine || (mineDone && !(presentationHeld && heldPresentation?.fixtureId === mine.id))
                   const selectedFixture = canSpectateOtherFixtures
                     ? revealedLiveState.fixtures.find((f) => f.id === spectatorFixtureId) ?? (!mine ? revealedLiveState.fixtures[0] ?? null : null)
                     : null
@@ -8337,7 +8373,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                         room,
                         speed: liveStateSpeed,
                         spectator: displayFixture.id !== mine?.id,
-                        playSounds: room.status === 'live',
+                        // The held ending keeps its crowd and whistles after the room moved on.
+                        playSounds: room.status === 'live' || presentationHeld,
+                        onPresentation: reportPresentation,
                         memberIds: memberPlayerIds,
                         adminIds: adminPlayerIds,
                         patronIds: patronPlayerIds,
@@ -8393,7 +8431,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                       <li key={player.id}><span>{player.display_name}</span><strong>{liveComplete && liveReadyIds.includes(player.id) ? L('✓ Pronto', '✓ Ready', '✓ Listo') : L('Aguardando', 'Waiting', 'Esperando')}</strong></li>
                     )}</ul>
                   </>}
-                {room.status === 'live' ? (
+                {room.status === 'live' && !liveHeldOver ? (
                   isSpectating ? (
                     finalLiveRound ? (
                       <>

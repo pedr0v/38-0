@@ -39,6 +39,7 @@ import {
 } from './Broadcast'
 
 type FixtureSide = 'home' | 'away'
+export type MultiplayerPresentationState = 'playing' | 'held' | 'ended'
 
 interface MultiplayerBroadcastProps {
   homeIdentity?: ClubIdentity
@@ -70,6 +71,11 @@ interface MultiplayerBroadcastProps {
   // The crowd and the whistles of the viewer's own live match. They follow the presentation, so
   // they go off with the scoreboard and the 3D scene, never with the room clock.
   playSounds?: boolean
+  // How far the broadcast has shown the fixture, reported while it is mounted and null once it goes
+  // away: 'playing' before the room clock ends it, 'held' while the 3D scene still shows its last
+  // moments after the room clock, 'ended' once the broadcast has shown its last play and whistle.
+  // The screen keeps the round's local actions closed until 'ended'.
+  onPresentation?: (fixtureId: string, state: MultiplayerPresentationState | null) => void
 }
 
 interface ActiveMoment {
@@ -143,6 +149,7 @@ export function MultiplayerBroadcast({
   style,
   incidentText,
   playSounds = false,
+  onPresentation,
 }: MultiplayerBroadcastProps) {
   const moments = useMemo(() => multiplayerMoments(fixture), [fixture])
 
@@ -157,7 +164,10 @@ export function MultiplayerBroadcast({
   const [lag, setLag] = useState(0)
   const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null }>({ played: -1, active: null })
   const [held, setHeld] = useState<ActiveMoment | null>(null)
+  // Radio, or a scene that fell back to it, follows the room clock at once: the moments the scene
+  // still held are shown with the room frame, each sound once (playedCues below).
   if (!sceneReady && queue.active) setQueue({ played: queue.active.position, active: null })
+  if (!sceneReady && lag !== 0) setLag(0)
   const pending = sceneReady ? queue.active : null
 
   // The presentation clock. The room clock stays authoritative; the broadcast stops at the minute
@@ -167,7 +177,9 @@ export function MultiplayerBroadcast({
   const trailing = Math.max(0, clock - lag)
   if (held !== pending) {
     setHeld(pending)
-    if (held) setLag(Math.max(0, clock - held.moment.minute))
+    // Only a moment the scene showed resumes the broadcast from its minute; one dropped by the
+    // switch to radio does not.
+    if (held && sceneReady) setLag(Math.max(0, clock - held.moment.minute))
   } else if (sceneReady && !queue.active) {
     // The scene plays the next moment when the broadcast reaches its minute.
     const reached = Math.min(trailing, duration)
@@ -213,6 +225,16 @@ export function MultiplayerBroadcast({
   const displayClockLabel = trails ? broadcastClockLabel(fixture, presentedClock) : clockLabel
   const matchDone = presentedClock >= duration && hiddenGoals.length === 0 && !pending
   const broadcastFinal = frameFinal && matchDone
+  const fixtureId = fixture.id
+  const presentationState: MultiplayerPresentationState = broadcastFinal ? 'ended' : final ? 'held' : 'playing'
+  useEffect(() => {
+    onPresentation?.(fixtureId, presentationState)
+  }, [fixtureId, presentationState, onPresentation])
+  const leave = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    leave.current = onPresentation ? () => onPresentation(fixtureId, null) : null
+  }, [fixtureId, onPresentation])
+  useEffect(() => () => leave.current?.(), [])
   const feedGoals = (fixture.events ?? [])
     .map((event, index) => ({ kind: 'goal' as const, minute: event.minute, index, event }))
     .filter(({ event, index }) => !event.penalty && presentation.goals(event, index))

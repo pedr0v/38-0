@@ -435,20 +435,79 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(sounds.heard).toHaveLength(4)
   })
 
-  it('keeps the radio on the room clock and catches up a held goal when the player goes back to radio', async () => {
+  it('drops to the room frame the moment the player goes back to radio, each sound once', async () => {
     const { view, at } = await live(20)
     view.rerender(at(30, { home: 1, away: 1 }))
     expect(sounds.heard).toEqual([])
+    expect(screen.getByText('0 × 0')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
-    expect(sounds.heard).toEqual(['groan'])
-    expect(screen.getByText('1 × 0')).toBeTruthy()
-    tick()
+    // No lag left behind: the score, the clock and the commentary are the room's 30th minute.
     expect(sounds.heard).toEqual(['groan', 'roar'])
     expect(screen.getByText('1 × 1')).toBeTruthy()
+    expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('30′')
+    expect(screen.getByText(/Alex/)).toBeTruthy()
+    expect(screen.getByText(/Sam/)).toBeTruthy()
     tick(10)
+    expect(sounds.heard).toEqual(['groan', 'roar'])
     view.rerender(at(36, { home: 2, away: 1 }))
     expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
     expect(screen.getByText('2 × 1')).toBeTruthy()
+    expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('36′')
+
+    // Back to 3D and to radio again: nothing the player already heard plays twice.
+    fireEvent.click(screen.getByRole('button', { name: '3D' }))
+    await act(async () => { await vi.dynamicImportSettled() })
+    expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
+    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
+    expect(screen.getByText('2 × 1')).toBeTruthy()
+  })
+
+  it('drops to the room frame when the scene times out on a moment, and keeps radio on request', async () => {
+    const { view, at } = await live(20)
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] })
+    view.rerender(at(30, { home: 1, away: 1 }))
+    expect(scene().nextGoal).toMatchObject({ index: 0, event: { scorer: 'Alex' } })
+    expect(screen.getByText('0 × 0')).toBeTruthy()
+    act(() => vi.advanceTimersByTime(29_999))
+    expect(sounds.heard).toEqual([])
+    act(() => vi.advanceTimersByTime(1))
+    expect(screen.getByText('3D unavailable. Continuing on radio.')).toBeTruthy()
+    expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+    expect(sounds.heard).toEqual(['groan', 'roar'])
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+    expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('30′')
+    expect(screen.getByText(/Alex/)).toBeTruthy()
+    expect(screen.getByText(/Sam/)).toBeTruthy()
+
+    tick(5)
+    expect(sounds.heard).toEqual(['groan', 'roar'])
+    view.rerender(at(36, { home: 2, away: 1 }))
+    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
+    expect(screen.getByText('2 × 1')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Keep radio for the next matches', pressed: false }))
+    expect(screen.getByRole('button', { name: 'Keep radio for the next matches', pressed: true })).toBeTruthy()
+    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
+    expect(screen.getByText('2 × 1')).toBeTruthy()
+  })
+
+  it('reports the presentation as playing, held past the room clock, then ended at the whistle', async () => {
+    const reports: Array<[string, string | null]> = []
+    const onPresentation = (id: string, state: string | null) => { reports.push([id, state]) }
+    const { view, at } = await live(100, { fixture, onPresentation } as Partial<typeof base>)
+    const last = () => reports.at(-1)
+    expect(last()).toEqual([fixture.id, 'playing'])
+    view.rerender(at(128, { home: 1, away: 1 }, { clockLabel: 'PENALTIES', shownKicks: 2, final: true, penaltyScore: { home: 1, away: 0 } }))
+    // The room is done; the scene still holds the extra-time goal.
+    expect(last()).toEqual([fixture.id, 'held'])
+    act(() => scene().onGoal?.(scene().nextGoal!))
+    tick(20)
+    expect(last()).toEqual([fixture.id, 'held'])
+    tick(10)
+    expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+    expect(last()).toEqual([fixture.id, 'ended'])
+    view.unmount()
+    expect(last()).toEqual([fixture.id, null])
   })
 
   it('stays quiet for a match the viewer only watches', async () => {

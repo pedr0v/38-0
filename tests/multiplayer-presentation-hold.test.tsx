@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { XIEntry } from '../src/engine/sim'
 import { AuthCtx, type AuthValue } from '../src/authContext'
@@ -19,6 +19,8 @@ import { openSeason7, SEASON_7_EVE, setCreateLockClock } from './season7'
 // real broadcast reaches each state.
 const presentation = vi.hoisted(() => ({
   state: 'held' as 'playing' | 'held' | 'ended',
+  // A state for one fixture, over the default above.
+  byFixture: {} as Record<string, 'playing' | 'held' | 'ended'>,
   listeners: new Set<() => void>(),
 }))
 vi.mock('../src/components/MultiplayerBroadcast', async () => {
@@ -32,8 +34,8 @@ vi.mock('../src/components/MultiplayerBroadcast', async () => {
       fixture: { id: string }
       onPresentation?: (fixtureId: string, state: 'playing' | 'held' | 'ended' | null) => void
     }) => {
-      const state = useSyncExternalStore(subscribe, () => presentation.state)
       const { fixture, onPresentation } = props
+      const state = useSyncExternalStore(subscribe, () => presentation.byFixture[fixture.id] ?? presentation.state)
       useEffect(() => { onPresentation?.(fixture.id, state) }, [fixture.id, state, onPresentation])
       const leave = useRef<() => void>(() => {})
       useEffect(() => { leave.current = () => onPresentation?.(fixture.id, null) }, [fixture.id, onPresentation])
@@ -114,7 +116,11 @@ function round(roundNumber: number, createdAt: string, extra: Partial<Multiplaye
   }
 }
 
-function snapshot(liveState: MultiplayerLiveState, status: MultiplayerSnapshot['room']['status'] = 'live'): MultiplayerSnapshot {
+function snapshot(
+  liveState: MultiplayerLiveState,
+  status: MultiplayerSnapshot['room']['status'] = 'live',
+  more: Array<[id: string, name: string]> = [],
+): MultiplayerSnapshot {
   const player = (id: string, slot: number, name: string) => ({
     id, room_id: 'room-1', user_key: null, slot_number: slot, display_name: name, draft_status: 'confirmed' as const,
     picks_count: 11, average: 82, xi: xi(), confirmed_at: '2026-07-02T09:55:00.000Z',
@@ -123,11 +129,11 @@ function snapshot(liveState: MultiplayerLiveState, status: MultiplayerSnapshot['
   return {
     room: {
       id: 'room-1', code: 'ABC123', visibility: 'private', competition: 'worldcup', league: 'selecoes',
-      mode: 'worldcup', capacity: 2, status, seed: 123, host_player_id: 'p1',
+      mode: 'worldcup', capacity: 2 + more.length, status, seed: 123, host_player_id: 'p1',
       current_round: liveState.roundNumber, live_state: liveState, settings: null,
       created_at: '2026-07-02T09:50:00.000Z', updated_at: new Date().toISOString(), started_at: '2026-07-02T09:55:00.000Z',
     },
-    players: [player('p1', 1, 'Host'), player('p2', 2, 'Rival')],
+    players: [player('p1', 1, 'Host'), player('p2', 2, 'Rival'), ...more.map(([id, name], index) => player(id, 3 + index, name))],
   }
 }
 
@@ -174,6 +180,7 @@ beforeEach(() => {
   multiplayerMocks.request.mockReset()
   multiplayerMocks.onSnapshot = null
   presentation.state = 'held'
+  presentation.byFixture = {}
   presentation.listeners.clear()
 })
 beforeEach(openSeason7)
@@ -272,5 +279,60 @@ describe('room actions wait for the broadcast on screen to show the last play an
 
     setPresentation('ended')
     await waitFor(() => expect(screen.getByTestId('broadcast').textContent).toBe('r6-m1'))
+  })
+
+  describe('another fixture watched after the player\'s own broadcast ended', () => {
+    // Two fixtures this round. The viewer's own match ended on screen; the other one still holds a
+    // delayed 3D moment (an extra-time goal) after the room clock.
+    function twoFixtureRound(): MultiplayerSnapshot {
+      const live = round(5, agoIso(10_000))
+      return snapshot({
+        ...live,
+        fixtures: [...live.fixtures, {
+          id: 'r5-m2', homePlayerId: 'p3', awayPlayerId: 'p4', homeName: 'Third', awayName: 'Fourth',
+          homeGoals: 2, awayGoals: 1, duration: 5, broadcastDuration: 5, winnerPlayerId: 'p3', note: null,
+          events: [{ minute: 2, team: 'home', scorer: 'Third' }, { minute: 4, team: 'away', scorer: 'Fourth' }, { minute: 5, team: 'home', scorer: 'Third' }],
+        }],
+      }, 'live', [['p3', 'Third'], ['p4', 'Fourth']])
+    }
+
+    async function watchTheOtherFixture(first: MultiplayerSnapshot) {
+      presentation.byFixture = { 'r5-m1': 'ended', 'r5-m2': 'held' }
+      const ready = { ...first, room: { ...first.room, live_state: { ...first.room.live_state!, readyPlayerIds: ['p1'] } } }
+      await joinRoom(first, { mark_live_ready: () => ({ ok: true, snapshot: ready }) })
+      expect(screen.getByTestId('broadcast').textContent).toBe('r5-m1')
+      fireEvent.click(within(await screen.findByLabelText('Other live matches')).getByRole('button', { name: /Third/ }))
+      await waitFor(() => expect(screen.getByTestId('broadcast').textContent).toBe('r5-m2'))
+      await settle()
+    }
+
+    it('keeps the manual Ready open while the watched fixture is held', async () => {
+      await watchTheOtherFixture(twoFixtureRound())
+      expect(screen.queryByRole('button', { name: /Wait for all players/ })).toBeNull()
+      const button = await screen.findByRole('button', { name: /Ready for next round/ }) as HTMLButtonElement
+      expect(button.disabled).toBe(false)
+      fireEvent.click(button)
+      await waitFor(() => expect(readyCalls()).toHaveLength(1))
+      expect(readyCalls()[0][1]).toMatchObject({ code: 'ABC123', playerId: 'p1' })
+      expect(screen.getByTestId('broadcast').textContent).toBe('r5-m2')
+    })
+
+    it('does not defer the auto-ready behind the watched fixture', async () => {
+      await watchTheOtherFixture(twoFixtureRound())
+      fireEvent.click(await screen.findByRole('button', { name: 'Auto-ready: off' }))
+      await waitFor(() => expect(readyCalls()).toHaveLength(1))
+      await settle()
+      expect(readyCalls()).toHaveLength(1)
+    })
+
+    it('still waits for the player\'s own fixture before the other one can be watched', async () => {
+      presentation.byFixture = { 'r5-m1': 'held', 'r5-m2': 'ended' }
+      await joinRoom(twoFixtureRound())
+      await settle()
+      const ticker = screen.queryByLabelText('Other live matches')
+      if (ticker) expect(within(ticker).queryByRole('button', { name: /Third/ })).toBeNull()
+      expect(screen.queryByRole('button', { name: /Ready for next round/ })).toBeNull()
+      expect(readyCalls()).toHaveLength(0)
+    })
   })
 })

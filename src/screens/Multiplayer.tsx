@@ -1199,6 +1199,19 @@ function broadcastCommentaryStyle(rows = BROADCAST_COMMENTARY_MIN_ROWS): CSSProp
   } as CSSProperties
 }
 
+// Whose broadcast holds the round. A seated player's actions wait only for their own fixture: a match
+// they watch after their own has ended never closes Ready, and a seat with no fixture this round waits
+// for none. A spectator has no actions, and the match they watch keeps its ending on screen.
+function presentationGatesFixture(
+  liveState: Pick<MultiplayerLiveState, 'fixtures'>,
+  fixtureId: string,
+  seatPlayerId: string | null | undefined,
+): boolean {
+  if (!seatPlayerId) return true
+  const fixture = liveState.fixtures.find((f) => f.id === fixtureId)
+  return !!fixture && (fixture.homePlayerId === seatPlayerId || fixture.awayPlayerId === seatPlayerId)
+}
+
 function renderBroadcastFixture(
   fixture: MultiplayerLiveFixture,
   meId: string | undefined,
@@ -3072,13 +3085,14 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     if (state == null) {
       if (current?.fixtureId === fixtureId) next = null
     } else if (room && liveState && liveRoundKey &&
+      presentationGatesFixture(liveState, fixtureId, isSpectating ? null : me?.id) &&
       !(current?.key === liveRoundKey && current.fixtureId === fixtureId && current.state === state)) {
       next = { roomId: room.id, key: liveRoundKey, fixtureId, state, liveState }
     }
     if (next === current) return
     presentationRef.current = next
     setPresentation(next)
-  }, [room?.id, liveRoundKey, liveState]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room?.id, liveRoundKey, liveState, isSpectating, me?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const presentationStillPlaying = () => {
     const current = presentationRef.current
     return !!current && current.roomId === room?.id && current.key === liveRoundKey && current.state !== 'ended'

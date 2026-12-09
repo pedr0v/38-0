@@ -3,7 +3,16 @@ import { trackPosthogEvent } from '../analytics'
 import { L } from '../i18n'
 import './MatchPitchMode.css'
 
-const VIEW_STORAGE_KEY = '38-0:match-broadcast-view'
+// Only Multiplayer remembers the broadcast view. Solo matches always open on radio.
+export const MULTIPLAYER_VIEW_STORAGE_KEY = '38-0:multiplayer-broadcast-view'
+
+function readSavedPitch(): boolean {
+  try { return localStorage.getItem(MULTIPLAYER_VIEW_STORAGE_KEY) === '3d' } catch { return false }
+}
+
+function savePitch(show: boolean) {
+  try { localStorage.setItem(MULTIPLAYER_VIEW_STORAGE_KEY, show ? '3d' : 'radio') } catch { /* Storage is optional. */ }
+}
 
 type ViewerProps = ComponentProps<typeof import('./MatchPitchViewer').MatchPitchViewer>
 type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load' | 'presentation-timeout'
@@ -28,12 +37,14 @@ const Viewer = lazy<(props: Omit<ViewerProps, 'onUnavailable'> & {
 ))
 
 export function MatchPitchMode({ mode, children }: ModeProps) {
-  const [showPitch, setShowPitch] = useState(() => {
-    try { return localStorage.getItem(VIEW_STORAGE_KEY) === '3d' } catch { return false }
-  })
+  const remember = mode === 'multiplayer'
+  const [savedPitch, setSavedPitch] = useState(() => remember && readSavedPitch())
+  const [showPitch, setShowPitch] = useState(savedPitch)
   function chooseView(show: boolean) {
     setShowPitch(show)
-    try { localStorage.setItem(VIEW_STORAGE_KEY, show ? '3d' : 'radio') } catch { /* Storage is optional. */ }
+    if (!remember) return
+    setSavedPitch(show)
+    savePitch(show)
   }
   const [failure, setFailure] = useState<FallbackReason | null>(null)
   const reported = useRef(false)
@@ -46,7 +57,20 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
     trackPosthogEvent('match_3d_fallback', { mode, reason: failure })
   }, [failure, mode])
 
-  if (failure) return <p role="status">{L('3D indisponível. Transmissão em Rádio.', '3D unavailable. Continuing on radio.', '3D no disponible. Continuamos en radio.')}</p>
+  const fallbackText = <p role="status">{L('3D indisponível. Transmissão em Rádio.', '3D unavailable. Continuing on radio.', '3D no disponible. Continuamos en radio.')}</p>
+  if (failure && !remember) return fallbackText
+  if (failure) return (
+    <div className="match-pitch-fallback">
+      {fallbackText}
+      {/* A saved 3D choice retries on the next match; keep a way to save radio instead. */}
+      <div className="match-pitch-mode-group">
+        <button type="button" className={`btn mini ${savedPitch ? 'ghost' : 'green'}`}
+          aria-pressed={!savedPitch} onClick={() => chooseView(false)}>
+          {L('Manter Rádio nas próximas partidas', 'Keep radio for the next matches', 'Mantener radio en los próximos partidos')}
+        </button>
+      </div>
+    </div>
+  )
 
   return (
     <div className="match-pitch-viewer">

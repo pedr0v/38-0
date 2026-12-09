@@ -221,7 +221,7 @@ it('preserves the room snapshot and radio through extra time, penalties and the 
     const radio = frames.map(frame => {
       view.rerender(<MultiplayerBroadcast {...frame} />)
       const copy = view.container.cloneNode(true) as HTMLElement
-      copy.querySelector('.match-pitch-viewer, [role=status]')?.remove()
+      copy.querySelector('.match-pitch-viewer, .match-pitch-fallback, [role=status]')?.remove()
       expect(snapshot).toEqual(original)
       return copy.innerHTML
     })
@@ -257,4 +257,30 @@ it('remembers the selected view for the next match and restores radio immediatel
 
   render(<MultiplayerBroadcast {...props} />)
   expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
+})
+
+it('lets the player save radio after a 3D fallback so the next match does not retry 3D', async () => {
+  renderer.enabled = true
+  const props = { ...base, clock: 20, score: { home: 0, away: 0 } }
+  const first = render(<MultiplayerBroadcast {...props} />)
+  fireEvent.click(screen.getByRole('button', { name: '3D' }))
+  await screen.findByLabelText('Fixture pitch')
+  first.unmount()
+
+  // A persistent failure: the saved 3D choice is retried, falls back, and still offers radio.
+  renderer.available = false
+  const failing = render(<MultiplayerBroadcast {...props} fixture={{ ...fixture, id: 'failing' }} />)
+  await screen.findByText('3D unavailable. Continuing on radio.')
+  const keepRadio = screen.getByRole('button', { name: 'Keep radio for the next matches', pressed: false })
+  fireEvent.click(keepRadio)
+  expect(screen.getByRole('button', { name: 'Keep radio for the next matches', pressed: true })).toBeTruthy()
+  failing.unmount()
+
+  renderer.props.mockClear()
+  render(<MultiplayerBroadcast {...props} fixture={{ ...fixture, id: 'after-fallback' }} />)
+  await vi.dynamicImportSettled()
+  expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
+  expect(screen.queryByText('3D unavailable. Continuing on radio.')).toBeNull()
+  expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+  expect(renderer.props).not.toHaveBeenCalled()
 })

@@ -2,8 +2,9 @@
 import './dom-setup'
 import { useEffect } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
+import { MultiplayerGoalSounds } from '../src/multiplayerGoalSounds'
 import { setLang } from '../src/i18n'
 import type { MultiplayerSnapshot } from '../src/multiplayer'
 import type { MultiplayerLiveState, MultiplayerRoom } from '../src/multiplayer'
@@ -283,4 +284,108 @@ it('lets the player save radio after a 3D fallback so the next match does not re
   expect(screen.queryByText('3D unavailable. Continuing on radio.')).toBeNull()
   expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
   expect(renderer.props).not.toHaveBeenCalled()
+})
+
+describe('crowd sound with the room clock and the 3D scene', () => {
+  const match = {
+    ...fixture,
+    homeGoals: 2,
+    events: [
+      { minute: 24, team: 'home' as const, scorer: 'Alex' },
+      { minute: 25, team: 'away' as const, scorer: 'Sam' },
+      { minute: 35, team: 'home' as const, scorer: 'Rui', penalty: true },
+      fixture.events[1],
+    ],
+  }
+  const kicksShown = (clock: number) => Math.max(0, Math.min(match.shootout.length, Math.floor((clock - 120) / 4)))
+
+  // The same wiring as the Multiplayer screen: the room clock and the scene feed one sound gate.
+  function room(withScene: boolean) {
+    renderer.enabled = withScene
+    const gate = new MultiplayerGoalSounds()
+    const heard: string[] = []
+    let clock = 20
+    const presenting = vi.fn((id: string, on: boolean) => {
+      heard.push(...gate.scenePresenting(match, 'away', on, clock, kicksShown(clock)))
+      return id
+    })
+    const sceneGoal = vi.fn((_id: string, index: number) => {
+      heard.push(...gate.sceneGoal(match, 'away', index, clock, kicksShown(clock)))
+    })
+    gate.begin('room:1', match, clock, 0)
+    const props = { ...base, fixture: match, onScenePresenting: presenting, onSceneGoal: sceneGoal }
+    const view = render(<MultiplayerBroadcast {...props} clock={clock} clockLabel={`${clock}′`} score={{ home: 0, away: 0 }} />)
+    const advance = (next: number, score: { home: number; away: number }) => {
+      heard.push(...gate.goalsOnClock(match, 'away', clock, next), ...gate.kicksOnClock(match, next, kicksShown(clock), kicksShown(next)))
+      clock = next
+      view.rerender(<MultiplayerBroadcast {...props} clock={next} clockLabel={`${next}′`} score={score} />)
+    }
+    return { heard, presenting, sceneGoal, advance, view }
+  }
+  const scene = () => renderer.props.mock.lastCall?.[0] as
+    Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]
+
+  it('plays each roar or groan on the scene reveal in 3D, never before, once per goal', async () => {
+    const { heard, presenting, sceneGoal, advance } = room(true)
+    fireEvent.click(screen.getByRole('button', { name: '3D' }))
+    await screen.findByLabelText('Fixture pitch')
+    expect(presenting).toHaveBeenLastCalledWith(fixture.id, true)
+
+    // Two goals in a row and an in-match penalty pass on the room clock while the scene is busy.
+    advance(36, { home: 2, away: 1 })
+    expect(heard).toEqual([])
+    expect(screen.getByText('0 × 0')).toBeTruthy()
+    const first = scene().nextGoal!
+    act(() => scene().onGoal?.(first))
+    act(() => scene().onGoal?.({ ...first }))
+    expect(heard).toEqual(['groan'])
+    expect(screen.getByText('1 × 0')).toBeTruthy()
+    act(() => scene().onGoal?.(scene().nextGoal!))
+    expect(heard).toEqual(['groan', 'roar'])
+    const penalty = scene().nextGoal!
+    expect(penalty.event).toMatchObject({ scorer: 'Rui', penalty: true })
+    advance(40, { home: 2, away: 1 })
+    expect(heard).toEqual(['groan', 'roar'])
+    act(() => scene().onGoal?.(penalty))
+    expect(heard).toEqual(['groan', 'roar', 'groan'])
+    expect(sceneGoal.mock.calls).toEqual([[fixture.id, 0], [fixture.id, 1], [fixture.id, 2]])
+
+    // The shootout waits behind a goal the scene still holds, then reacts to what it shows.
+    advance(125, { home: 2, away: 2 })
+    expect(heard).toHaveLength(3)
+    act(() => scene().onGoal?.(scene().nextGoal!))
+    expect(heard).toEqual(['groan', 'roar', 'groan', 'roar', 'roar'])
+    advance(128, { home: 2, away: 2 })
+    expect(heard.at(-1)).toBe('groan')
+    expect(heard).toHaveLength(6)
+  })
+
+  it('keeps radio sounds on the room clock', async () => {
+    const { heard, presenting, sceneGoal, advance } = room(true)
+    await vi.dynamicImportSettled()
+    expect(screen.getByRole('button', { name: 'Radio', pressed: true })).toBeTruthy()
+    advance(24, { home: 1, away: 0 })
+    expect(heard).toEqual(['groan'])
+    advance(36, { home: 2, away: 1 })
+    expect(heard).toEqual(['groan', 'roar', 'groan'])
+    advance(125, { home: 2, away: 2 })
+    expect(heard).toEqual(['groan', 'roar', 'groan', 'roar', 'roar'])
+    expect(presenting).not.toHaveBeenCalled()
+    expect(sceneGoal).not.toHaveBeenCalled()
+    expect(renderer.props).not.toHaveBeenCalled()
+  })
+
+  it('reacts to held goals once when the player goes back to radio', async () => {
+    const { heard, presenting, advance } = room(true)
+    fireEvent.click(screen.getByRole('button', { name: '3D' }))
+    await screen.findByLabelText('Fixture pitch')
+    advance(30, { home: 1, away: 1 })
+    expect(heard).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
+    expect(presenting).toHaveBeenLastCalledWith(fixture.id, false)
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+    expect(heard).toEqual(['roar'])
+    advance(36, { home: 2, away: 1 })
+    expect(heard).toEqual(['roar', 'groan'])
+  })
 })

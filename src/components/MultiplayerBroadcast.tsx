@@ -43,6 +43,10 @@ interface MultiplayerBroadcastProps {
   awayLabel: ReactNode
   style: CSSProperties
   incidentText: (incident: MultiplayerMatchIncident, side: FixtureSide) => string
+  /** The 3D scene started or stopped presenting this fixture. */
+  onScenePresenting?: (fixtureId: string, presenting: boolean) => void
+  /** The 3D scene showed the goal at this index of the fixture's events. */
+  onSceneGoal?: (fixtureId: string, index: number) => void
 }
 
 export function MultiplayerBroadcast({
@@ -72,6 +76,8 @@ export function MultiplayerBroadcast({
   awayLabel,
   style,
   incidentText,
+  onScenePresenting,
+  onSceneGoal,
 }: MultiplayerBroadcastProps) {
   const [pendingGoal, setPendingGoal] = useState<number | null>(null)
   const hiddenGoals = pendingGoal === null ? [] : (fixture.events ?? []).slice(pendingGoal).filter(event => event.minute <= clock)
@@ -181,6 +187,8 @@ export function MultiplayerBroadcast({
             duration={duration}
             score={displayScore}
             onPendingGoal={setPendingGoal}
+            onScenePresenting={onScenePresenting && (presenting => onScenePresenting(fixture.id, presenting))}
+            onSceneGoal={onSceneGoal && (index => onSceneGoal(fixture.id, index))}
             final={final}
             speed={speed}
             seed={seed}

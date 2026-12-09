@@ -279,6 +279,7 @@ import { PullToRefresh } from '../components/appShell/PullToRefresh'
 import { useAppRefresh } from '../appRefresh'
 import { MultiBoardRow, MultiLobbyChatButton, MultiMineRow } from './MultiplayerLobbyPhone'
 import { MultiplayerRoomChatBar } from './MultiplayerRoomChatBar'
+import { MultiplayerGoalSounds, type GoalSound } from '../multiplayerGoalSounds'
 import './MultiplayerLobby.css'
 import './GameEditorial.css'
 import './MultiplayerShell.css'
@@ -1246,7 +1247,11 @@ function renderBroadcastFixture(
   meId: string | undefined,
   clock: number,
   label: string,
-  options: { room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition },
+  options: {
+    room: Pick<MultiplayerRoom, 'id' | 'seed' | 'settings'>; speed: MultiplayerLiveSpeed; spectator?: boolean; memberIds?: Set<string>; adminIds?: Set<string>; patronIds?: Set<string>; players?: MultiplayerPlayer[]; competition?: MultiplayerCompetition
+    onScenePresenting?: (fixtureId: string, presenting: boolean) => void
+    onSceneGoal?: (fixtureId: string, index: number) => void
+  },
 ) {
   const hasMe = !!meId && (fixture.homePlayerId === meId || fixture.awayPlayerId === meId)
   const perspectiveHome = hasMe ? fixture.homePlayerId === meId : true
@@ -1308,8 +1313,15 @@ function renderBroadcastFixture(
         awayPatron,
       )}
       incidentText={multiplayerPenaltyIncidentText}
+      onScenePresenting={options.onScenePresenting}
+      onSceneGoal={options.onSceneGoal}
     />
   )
+}
+
+function playGoalSound(sound: GoalSound) {
+  if (sound === 'roar') playGoalRoar()
+  else playConcededGroan()
 }
 
 function playerName(players: MultiplayerPlayer[], playerId: string): string {
@@ -2825,6 +2837,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const analyticsRoomStatusRef = useRef<{ id: string; status: MultiplayerRoom['status'] } | null>(null)
   const inviteOpenedRef = useRef(false)
   const liveSoundClockRef = useRef<{ key: string; clock: number } | null>(null)
+  const goalSoundsRef = useRef<MultiplayerGoalSounds | null>(null)
   const liveRoundAnchorRef = useRef<{ key: string; localAt: number } | null>(null)
   const chatMessagesRef = useRef<HTMLDivElement | null>(null)
   const chatFollowBottomRef = useRef(true)
@@ -3815,12 +3828,16 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     liveSoundClockRef.current = null
   }, [room?.status, liveCreatedAt, liveRoundKey, liveStateSpeed, primaryLiveBroadcastDuration, primaryLiveFixture])
 
+  const goalSounds = () => (goalSoundsRef.current ??= new MultiplayerGoalSounds())
+
   const handleLiveBroadcastClock = (clock: number) => {
     if (room?.status !== 'live' || !liveState || !me) return
     const roundKey = `${room.id}:${liveState.roundNumber}:${liveState.createdAt}`
     const previous = liveSoundClockRef.current?.key === roundKey ? liveSoundClockRef.current.clock : null
+    const mine = myLiveFixture ?? undefined
     if (previous == null) {
       if (clock <= 1) playKickoffWhistle()
+      goalSounds().begin(roundKey, mine, clock, mine ? shootoutKicksShown(mine, clock) : 0)
       liveSoundClockRef.current = { key: roundKey, clock }
       return
     }
@@ -3828,31 +3845,41 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       liveSoundClockRef.current = { key: roundKey, clock }
       return
     }
-    const mine = liveState.fixtures.find((f) => f.homePlayerId === me.id || f.awayPlayerId === me.id)
     if (mine) {
       const mySide = mine.homePlayerId === me.id ? 'home' : 'away'
       ;(mine.incidents ?? []).forEach((incident) => {
         if (incident.minute <= previous || incident.minute > clock) return
         if (incident.icon === '⚪') playPenaltyWhistle()
       })
-      ;(mine.events ?? []).forEach((event) => {
-        if (event.minute <= previous || event.minute > clock) return
-        ;(event.team === mySide ? playGoalRoar : playConcededGroan)()
-      })
+      // On radio the crowd follows the room clock; with the 3D scene it waits for the scene's reveal.
+      goalSounds().goalsOnClock(mine, mySide, previous, clock).forEach(playGoalSound)
       const matchDuration = fixtureMatchDuration(mine)
       if (previous < 90 && clock >= 90) playFullTimeWhistle()
       if (matchDuration > 90 && previous < matchDuration && clock >= matchDuration) playFullTimeWhistle()
       if ((mine.shootout?.length ?? 0) > 0) {
-        const prevShown = shootoutKicksShown(mine, previous)
-        const nowShown = shootoutKicksShown(mine, clock)
-        ;(mine.shootout ?? []).slice(prevShown, nowShown).forEach((kick) => {
-          ;(kick.scored ? playGoalRoar : playConcededGroan)()
-        })
+        goalSounds().kicksOnClock(mine, clock, shootoutKicksShown(mine, previous), shootoutKicksShown(mine, clock))
+          .forEach(playGoalSound)
       }
     } else if (previous < liveDuration && clock >= liveDuration) {
       playFullTimeWhistle()
     }
     liveSoundClockRef.current = { key: roundKey, clock }
+  }
+
+  const handleScenePresenting = (fixtureId: string, presenting: boolean) => {
+    const mine = myLiveFixture ?? undefined
+    if (!mine || !me || mine.id !== fixtureId) return
+    const clock = liveSoundClockRef.current?.clock ?? 0
+    goalSounds().scenePresenting(mine, mine.homePlayerId === me.id ? 'home' : 'away', presenting, clock, shootoutKicksShown(mine, clock))
+      .forEach(playGoalSound)
+  }
+
+  const handleSceneGoal = (fixtureId: string, index: number) => {
+    const mine = myLiveFixture ?? undefined
+    if (!mine || !me || mine.id !== fixtureId) return
+    const clock = liveSoundClockRef.current?.clock ?? 0
+    goalSounds().sceneGoal(mine, mine.homePlayerId === me.id ? 'home' : 'away', index, clock, shootoutKicksShown(mine, clock))
+      .forEach(playGoalSound)
   }
 
   const rememberSession = useCallback((next: MultiplayerSession): boolean => {
@@ -8401,6 +8428,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                         patronIds: patronPlayerIds,
                         players,
                         competition: room.competition,
+                        onScenePresenting: handleScenePresenting,
+                        onSceneGoal: handleSceneGoal,
                       }) : (
                         <div className="match-card live multiplayer-broadcast" style={broadcastCommentaryStyle()}>
                           <div className="round-label">

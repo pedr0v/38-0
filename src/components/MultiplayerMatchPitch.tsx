@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, type ComponentProps } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
 import type { MultiplayerLiveFixture, MultiplayerLiveSpeed } from '../multiplayer'
 import type { Sim3DGoal } from '../match3d/sim3d'
 import { multiplayerMatchKits, type KitProfile } from '../match3d/kits'
@@ -9,6 +9,10 @@ interface Props {
   onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
   fixture: MultiplayerLiveFixture
   onPendingGoal: (index: number | null) => void
+  /** The scene started (true) or stopped (false) presenting this match. */
+  onScenePresenting?: (presenting: boolean) => void
+  /** The scene showed the goal at this index of the fixture's events. */
+  onSceneGoal?: (index: number) => void
   clock: number
   clockLabel: string
   duration: number
@@ -23,6 +27,7 @@ interface Props {
 
 export function MultiplayerMatchPitch({
   fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId, onUnavailable, onPendingGoal,
+  onScenePresenting, onSceneGoal,
 }: Props) {
   const [status, setStatus] = useState<MatchPitchStatus | null>(null)
   const [entryMinute, setEntryMinute] = useState(clock)
@@ -53,6 +58,17 @@ export function MultiplayerMatchPitch({
   }
 
   const pendingGoal = status ? queue.active : null
+  const sceneCallbacks = useRef({ onScenePresenting, onSceneGoal })
+  useLayoutEffect(() => {
+    sceneCallbacks.current = { onScenePresenting, onSceneGoal }
+  })
+  // While the scene presents the match, it is the one that reveals goals (and their sound).
+  const presenting = status !== null
+  useLayoutEffect(() => {
+    if (!presenting) return
+    sceneCallbacks.current.onScenePresenting?.(true)
+    return () => sceneCallbacks.current.onScenePresenting?.(false)
+  }, [presenting])
   const displayClock = pendingGoal?.event.minute ?? matchClock
   useLayoutEffect(() => {
     onPendingGoal(pendingGoal?.index ?? null)
@@ -66,6 +82,9 @@ export function MultiplayerMatchPitch({
   }, [pendingGoal, onUnavailable])
 
   function acknowledgeGoal(goal: Sim3DGoal) {
+    if (pendingGoal && goal.event === pendingGoal.event && goal.index === pendingGoal.index) {
+      sceneCallbacks.current.onSceneGoal?.(goal.index)
+    }
     setQueue(current => current.active?.event === goal.event && current.active.index === goal.index
       ? { acknowledgedIndex: goal.index, active: null }
       : current)

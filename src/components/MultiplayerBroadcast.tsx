@@ -1,7 +1,31 @@
 import type { ClubIdentity } from '../clubIdentity'
 import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
-import { useState, type CSSProperties, type ReactNode } from 'react'
-import type { MultiplayerLiveFixture, MultiplayerLiveSpeed, MultiplayerMatchIncident } from '../multiplayer'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  multiplayerFixtureBroadcastComplete,
+  multiplayerLiveTickMs,
+  type MultiplayerLiveFixture,
+  type MultiplayerLiveSpeed,
+  type MultiplayerMatchIncident,
+} from '../multiplayer'
+import {
+  broadcastClockLabel,
+  multiplayerBroadcastCues,
+  multiplayerMoments,
+  multiplayerPresentation,
+  scoreAt,
+  shootoutKicksShown,
+  shootoutScoreAt,
+  type MultiplayerMoment,
+} from '../multiplayerBroadcastFrame'
+import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
+import {
+  playConcededGroan,
+  playFullTimeWhistle,
+  playGoalRoar,
+  playPenaltyWhistle,
+} from '../engine/sound'
+import type { MatchPitchStatus } from './MatchPitchViewer'
 import { L } from '../i18n'
 import { match3dEnabled } from '../match3d/flag'
 import { MatchPitchMode } from './LazyMatchPitchViewer'
@@ -43,10 +67,52 @@ interface MultiplayerBroadcastProps {
   awayLabel: ReactNode
   style: CSSProperties
   incidentText: (incident: MultiplayerMatchIncident, side: FixtureSide) => string
-  /** The 3D scene started or stopped presenting this fixture. */
-  onScenePresenting?: (fixtureId: string, presenting: boolean) => void
-  /** The 3D scene showed the goal at this index of the fixture's events. */
-  onSceneGoal?: (fixtureId: string, index: number) => void
+  // The crowd and the whistles of the viewer's own live match. They follow the presentation, so
+  // they go off with the scoreboard and the 3D scene, never with the room clock.
+  playSounds?: boolean
+}
+
+interface ActiveMoment {
+  position: number
+  moment: MultiplayerMoment
+  goal?: Sim3DGoal
+  penalty?: Sim3DPenalty
+}
+
+function sceneTeam(team: FixtureSide): 'user' | 'opp' {
+  return team === 'home' ? 'user' : 'opp'
+}
+
+function activeMoment(moment: MultiplayerMoment, position: number): ActiveMoment {
+  if (moment.kind === 'goal') {
+    const { event, index } = moment
+    return {
+      position,
+      moment,
+      goal: { event: { ...event, team: sceneTeam(event.team), assist: event.assist ?? undefined }, index, ready: true },
+    }
+  }
+  const { incident, index } = moment
+  const team = sceneTeam(incident.team ?? 'home')
+  return {
+    position,
+    moment,
+    penalty: { incident: { ...incident, team }, index, kind: incident.penalty, team, takerName: incident.taker ?? '', ready: true },
+  }
+}
+
+function playCue(fixture: MultiplayerLiveFixture, cue: string, mySide: FixtureSide) {
+  const [kind, value] = cue.split(':')
+  const index = Number(value)
+  if (kind === 'whistle') playPenaltyWhistle()
+  else if (kind === 'fulltime') playFullTimeWhistle()
+  else if (kind === 'goal') {
+    const event = fixture.events?.[index]
+    if (event) (event.team === mySide ? playGoalRoar : playConcededGroan)()
+  } else if (kind === 'kick') {
+    const kick = fixture.shootout?.[index]
+    if (kick) (kick.scored ? playGoalRoar : playConcededGroan)()
+  }
 }
 
 export function MultiplayerBroadcast({
@@ -76,28 +142,106 @@ export function MultiplayerBroadcast({
   awayLabel,
   style,
   incidentText,
-  onScenePresenting,
-  onSceneGoal,
+  playSounds = false,
 }: MultiplayerBroadcastProps) {
-  const [pendingGoal, setPendingGoal] = useState<number | null>(null)
-  const hiddenGoals = pendingGoal === null ? [] : (fixture.events ?? []).slice(pendingGoal).filter(event => event.minute <= clock)
-  // The room clock stays authoritative. Only the local presentation waits for the scene.
-  const displayClock = hiddenGoals[0]?.minute ?? clock
-  const displayClockLabel = displayClock === clock ? clockLabel : `${displayClock}′`
+  const moments = useMemo(() => multiplayerMoments(fixture), [fixture])
+
+  // The 3D scene acts out the moments of the fixture one at a time: goals, penalty calls and
+  // missed penalties. The broadcast pins the first revealed, unplayed moment so a clock tick or a
+  // fresh room snapshot cannot replace it while it plays.
+  const [sceneReady, setSceneReady] = useState(false)
+  const handleStatus = useCallback((status: MatchPitchStatus | null) => setSceneReady(!!status), [])
+  const [entryMinute, setEntryMinute] = useState(clock)
+  if (!sceneReady && entryMinute !== clock) setEntryMinute(clock)
+  // How many minutes the presentation trails the room clock.
+  const [lag, setLag] = useState(0)
+  const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null }>({ played: -1, active: null })
+  const [held, setHeld] = useState<ActiveMoment | null>(null)
+  if (!sceneReady && queue.active) setQueue({ played: queue.active.position, active: null })
+  const pending = sceneReady ? queue.active : null
+
+  // The presentation clock. The room clock stays authoritative; the broadcast stops at the minute
+  // of the moment the scene is playing. Once the scene shows it, the broadcast resumes from that
+  // minute and gains one minute per room tick (twice the pace of the room) until it catches up, so
+  // the scoreboard, the commentary, the crowd and the whistles never run ahead of the pitch.
+  const trailing = Math.max(0, clock - lag)
+  if (held !== pending) {
+    setHeld(pending)
+    if (held) setLag(Math.max(0, clock - held.moment.minute))
+  } else if (sceneReady && !queue.active) {
+    // The scene plays the next moment when the broadcast reaches its minute.
+    const reached = Math.min(trailing, duration)
+    const position = moments.findIndex((moment, index) =>
+      index > queue.played && moment.minute > entryMinute && moment.minute <= reached)
+    if (position >= 0) setQueue({ played: queue.played, active: activeMoment(moments[position], position) })
+  }
+  const presentedClock = pending ? Math.min(trailing, pending.moment.minute) : trailing
+  const tickMs = multiplayerLiveTickMs(speed ?? 'normal')
+  const catchingUp = lag > 0
+  useEffect(() => {
+    if (!catchingUp) return
+    const timer = window.setInterval(() => setLag(current => Math.max(0, current - 1)), tickMs)
+    return () => window.clearInterval(timer)
+  }, [catchingUp, tickMs])
+
+  const onGoal = useCallback((goal: Sim3DGoal) => {
+    setQueue(current => current.active?.goal?.event === goal.event && current.active.goal.index === goal.index
+      ? { played: current.active.position, active: null }
+      : current)
+  }, [])
+  const onPenalty = useCallback((penalty: Sim3DPenalty) => {
+    setQueue(current => current.active?.penalty?.incident === penalty.incident && current.active.penalty.index === penalty.index
+      ? { played: current.active.position, active: null }
+      : current)
+  }, [])
+
+  // The props are the frame of the room clock. While the broadcast trails it, the frame is rebuilt
+  // at the presentation minute with the same helpers the room uses.
+  const trails = presentedClock !== clock
+  const presentation = multiplayerPresentation(presentedClock, pending?.moment ?? null)
+  const hiddenGoals = (fixture.events ?? []).filter((event, index) => event.minute <= presentedClock && !presentation.goals(event, index))
+  const frameScore = trails ? scoreAt(fixture, presentedClock) : score
   const displayScore = hiddenGoals.reduce((visible, event) => {
     visible[event.team] -= 1
     return visible
-  }, { ...score })
-  const matchDone = clock >= duration && hiddenGoals.length === 0
-  const broadcastFinal = final && hiddenGoals.length === 0
+  }, { ...frameScore })
+  const frameFinal = trails ? multiplayerFixtureBroadcastComplete(fixture, presentedClock) : final
+  const frameKicks = trails ? shootoutKicksShown(fixture, presentedClock) : shownKicks
+  const framePenaltyScore = trails
+    ? shootoutScoreAt(fixture, frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks)
+    : penaltyScore
+  const displayClockLabel = trails ? broadcastClockLabel(fixture, presentedClock) : clockLabel
+  const matchDone = presentedClock >= duration && hiddenGoals.length === 0 && !pending
+  const broadcastFinal = frameFinal && matchDone
   const feedGoals = (fixture.events ?? [])
     .map((event, index) => ({ kind: 'goal' as const, minute: event.minute, index, event }))
-    .filter(({ event, index }) => event.minute <= clock && !event.penalty && (pendingGoal === null || index < pendingGoal))
+    .filter(({ event, index }) => !event.penalty && presentation.goals(event, index))
   const feedIncidents = (fixture.incidents ?? [])
-    .filter((incident) => incident.minute <= displayClock && !(
-      incident.icon === '⚽' && hiddenGoals.some(goal => goal.penalty && goal.minute === incident.minute && goal.team === incident.team)
-    ))
     .map((incident, index) => ({ kind: 'incident' as const, minute: incident.minute, index, incident }))
+    .filter(({ incident, index }) => presentation.incidents(incident, index))
+  const cues = multiplayerBroadcastCues(fixture, presentedClock, presentation, pending?.moment ?? null,
+    frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks)
+  const cueKey = cues.join(' ')
+  const playedCues = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    if (!playSounds) {
+      playedCues.current = null
+      return
+    }
+    const played = playedCues.current
+    const presented = cueKey ? cueKey.split(' ') : []
+    // What was on screen before the sound was on is not news.
+    if (!played) {
+      playedCues.current = new Set(presented)
+      return
+    }
+    for (const cue of presented) {
+      if (played.has(cue)) continue
+      played.add(cue)
+      playCue(fixture, cue, mySide)
+    }
+  }, [cueKey, playSounds, fixture, mySide])
+
   const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents]
     .sort((a, b) => a.minute - b.minute || (a.kind === 'incident' ? -1 : 1) || a.index - b.index)
     .map((item) => {
@@ -123,12 +267,12 @@ export function MultiplayerBroadcast({
         }),
       }
     })
-  const shownShootout = (fixture.shootout ?? []).slice(0, final ? undefined : shownKicks)
+  const shownShootout = (fixture.shootout ?? []).slice(0, frameFinal ? undefined : frameKicks)
   const myShootout = shownShootout.filter((kick) => kick.team === mySide)
   const oppShootout = shownShootout.filter((kick) => kick.team !== mySide)
   const myShootoutGoals = myShootout.filter((kick) => kick.scored).length
   const oppShootoutGoals = oppShootout.filter((kick) => kick.scored).length
-  const lastKick = shownKicks > 0 ? (fixture.shootout ?? [])[Math.min(shownKicks, fixture.shootout?.length ?? 0) - 1] : null
+  const lastKick = frameKicks > 0 ? (fixture.shootout ?? [])[Math.min(frameKicks, fixture.shootout?.length ?? 0) - 1] : null
   const myName = perspectiveHome ? fixture.homeName : fixture.awayName
   const oppName = perspectiveHome ? fixture.awayName : fixture.homeName
   const shootout = matchDone && (fixture.shootout?.length ?? 0) > 0
@@ -136,21 +280,21 @@ export function MultiplayerBroadcast({
         ours={{
           name: myName,
           kicks: myShootout,
-          score: perspectiveHome ? penaltyScore.home : penaltyScore.away,
+          score: perspectiveHome ? framePenaltyScore.home : framePenaltyScore.away,
         }}
         theirs={{
           name: oppName,
           kicks: oppShootout,
-          score: perspectiveHome ? penaltyScore.away : penaltyScore.home,
+          score: perspectiveHome ? framePenaltyScore.away : framePenaltyScore.home,
         }}
-        call={shownKicks === 0 ? {
+        call={frameKicks === 0 ? {
           className: 'incident',
           content: L('Vai começar a disputa.', 'The shootout is about to start.', 'Va a empezar la tanda.'),
-        } : !final && lastKick ? {
+        } : !frameFinal && lastKick ? {
           className: lastKick.team === mySide ? 'ours' : 'theirs',
           content: <>{lastKick.taker} — {lastKick.scored ? L('GOL! ⚽', 'SCORES! ⚽', '¡GOL! ⚽') : L('PERDEU! 🧤', 'MISSES! 🧤', '¡FALLA! 🧤')}</>,
         } : undefined}
-        banner={final && fixture.penaltyHomeGoals != null && fixture.penaltyAwayGoals != null ? {
+        banner={frameFinal && fixture.penaltyHomeGoals != null && fixture.penaltyAwayGoals != null ? {
           className: !hasMe ? 'neutral' : fixture.winnerPlayerId === meId ? 'ours' : 'theirs',
           score: `${myShootoutGoals}–${oppShootoutGoals}`,
           content: !hasMe
@@ -171,35 +315,37 @@ export function MultiplayerBroadcast({
       label={localizedRoundLabel}
       ended={broadcastFinal}
       clock={displayClockLabel}
-      progress={broadcastFinal ? 1 : displayClock / duration}
+      progress={broadcastFinal ? 1 : presentedClock / duration}
       left={{ className: 'broadcast-team-side', goals: displayScore.home, name: homeIdentity ? <span className="club-broadcast-side"><ClubCrest identity={homeIdentity} name={fixture.homeName}/><span>{homeIdentity.clubName ? <>{homeIdentity.clubName}<small>{homeLabel}</small></> : homeLabel}</span></span> : homeLabel }}
       right={{ className: 'broadcast-team-side', goals: displayScore.away, name: awayIdentity ? <span className="club-broadcast-side"><ClubCrest identity={awayIdentity} name={fixture.awayName}/><span>{awayIdentity.clubName ? <>{awayIdentity.clubName}<small>{awayLabel}</small></> : awayLabel}</span></span> : awayLabel }}
     >
       {match3dEnabled() && (
         <MatchPitchMode key={fixture.id} mode="multiplayer">{onUnavailable => (
-          <MultiplayerMatchPitch
-            onUnavailable={onUnavailable}
-            fixture={fixture}
-            homeProfile={{ identity: homeIdentity, patron: homePatron }}
-            awayProfile={{ identity: awayIdentity, patron: awayPatron }}
-            clock={clock}
-            clockLabel={displayClockLabel}
-            duration={duration}
-            score={displayScore}
-            onPendingGoal={setPendingGoal}
-            onScenePresenting={onScenePresenting && (presenting => onScenePresenting(fixture.id, presenting))}
-            onSceneGoal={onSceneGoal && (index => onSceneGoal(fixture.id, index))}
-            final={final}
-            speed={speed}
-            seed={seed}
-            formationId={formationId}
-          />
+            <MultiplayerMatchPitch
+              onUnavailable={onUnavailable}
+              onStatusChange={handleStatus}
+              fixture={fixture}
+              homeProfile={{ identity: homeIdentity, patron: homePatron }}
+              awayProfile={{ identity: awayIdentity, patron: awayPatron }}
+              clock={presentedClock}
+              clockLabel={displayClockLabel}
+              duration={duration}
+              score={displayScore}
+              nextGoal={pending?.goal ?? null}
+              nextPenalty={pending?.penalty ?? null}
+              onGoal={onGoal}
+              onPenalty={onPenalty}
+              final={broadcastFinal}
+              speed={speed}
+              seed={seed}
+              formationId={formationId}
+            />
         )}</MatchPitchMode>
       )}
       <BroadcastCommentary
         events={feedEvents}
         emptyText={L('bola rolando...', 'kick-off...', 'rueda el balón...')}
-        afterEmpty={displayClock >= 90 && duration > 90 && !matchDone ? (
+        afterEmpty={presentedClock >= 90 && duration > 90 && !matchDone ? (
           <div className="event incident">⏱ {L('Prorrogação em andamento.', 'Extra time is on.', 'Prórroga en marcha.')}</div>
         ) : undefined}
         afterEvents={<>

@@ -2,9 +2,8 @@ const ELEMENT_TIMING_TIMEOUT_MS = 2000
 
 type BroadcastFrameMode = 'radio' | 'overlay' | WebGLRenderingContext | WebGL2RenderingContext
 
-// Element Timing can acknowledge the matching reveal directly. When it is late or
-// unavailable in 3D, wait for a rendering opportunity after the DOM commit. A
-// fence can guard the associated pitch draw, but it cannot acknowledge DOM paint.
+// A pitch fence covers the WebGL draw. A shootout overlay instead prefers its
+// own paint entry, or a visible rendering opportunity without Element Timing.
 export function afterBroadcastFrame(
   element: HTMLElement | null,
   identifier: string,
@@ -34,12 +33,41 @@ export function afterBroadcastFrame(
     onSettled(presented && !document.hidden)
   }
 
-  const bounds = element?.getBoundingClientRect()
-  const visible = !document.hidden && bounds && bounds.width > 0 && bounds.height > 0 &&
-    bounds.bottom > 0 && bounds.top < window.innerHeight && bounds.right > 0 && bounds.left < window.innerWidth
-  if (visible && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('element')) {
+  const overlay = mode === 'overlay'
+  const canPresent = () => {
+    if (document.hidden || !element) return false
+    const bounds = element.getBoundingClientRect()
+    const viewport = window.visualViewport
+    const left = viewport?.offsetLeft ?? 0
+    const top = viewport?.offsetTop ?? 0
+    const right = left + (viewport?.width ?? window.innerWidth)
+    const bottom = top + (viewport?.height ?? window.innerHeight)
+    return bounds.width > 0 && bounds.height > 0 && bounds.bottom > top &&
+      bounds.top < bottom && bounds.right > left && bounds.left < right
+  }
+  const beforeOverlayPaint = () => {
+    if (!canPresent()) {
+      frame = window.requestAnimationFrame(beforeOverlayPaint)
+      return
+    }
+    frame = window.requestAnimationFrame(() => {
+      if (canPresent()) finish(true)
+      else frame = window.requestAnimationFrame(beforeOverlayPaint)
+    })
+  }
+  if ((overlay ? element : canPresent()) && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('element')) {
     observer = new PerformanceObserver(list => {
-      if (list.getEntries().some(entry => 'identifier' in entry && entry.identifier === identifier)) finish(true)
+      if (!active) return
+      const entry = list.getEntries().find(candidate => 'identifier' in candidate && candidate.identifier === identifier)
+      if (!entry) return
+      const intersection = (entry as PerformanceEntry & { intersectionRect?: DOMRectReadOnly }).intersectionRect
+      if (overlay && intersection && (intersection.width === 0 || intersection.height === 0)) {
+        // An offscreen text paint can consume the browser's only timing entry.
+        // Wait for a new rendering opportunity after that text enters view.
+        if (frame === undefined) frame = window.requestAnimationFrame(beforeOverlayPaint)
+      } else if (!overlay || canPresent()) {
+        finish(true)
+      }
     })
     observer.observe({ type: 'element', buffered: true })
   }
@@ -58,7 +86,12 @@ export function afterBroadcastFrame(
       if (!observer || mode !== 'radio') finish(true)
     })
   }
-  if (typeof mode === 'string' || fence) frame = window.requestAnimationFrame(beforePaint)
+  if (overlay) {
+    if (element && !observer) frame = window.requestAnimationFrame(beforeOverlayPaint)
+  } else if (typeof mode === 'string' || fence) {
+    frame = window.requestAnimationFrame(beforePaint)
+  }
+  // If the overlay is still unconfirmed, let the caller continue on Radio.
   const deadline = window.setTimeout(() => finish(paintOpportunity), ELEMENT_TIMING_TIMEOUT_MS)
   return cancel
 }

@@ -360,6 +360,8 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     fireEvent.click(screen.getByRole('button', { name: '3D' }))
     await act(async () => { await vi.dynamicImportSettled() })
     await screen.findByLabelText('Fixture pitch')
+    // jsdom has no layout. Treat live shootout markers as in view unless the test says otherwise.
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 10, 10))
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] })
     return { view, at }
   }
@@ -610,7 +612,6 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     const { view, at } = await live(120, { fixture })
     let acknowledge: (identifier: string) => void = () => {}
     if (timing) {
-      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 10, 10))
       vi.stubGlobal('PerformanceObserver', class {
         static supportedEntryTypes = ['element']
         constructor(callback: (list: { getEntries: () => { identifier: string }[] }) => void) {
@@ -627,7 +628,10 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
       }
       const identifier = view.container.querySelector(marker)?.getAttribute('elementtiming')
       expect(identifier).toBeTruthy()
+      const heard = sounds.heard.length
+      paint()
       act(() => acknowledge('a different kick'))
+      expect(sounds.heard).toHaveLength(heard)
       act(() => acknowledge(identifier!))
     }
     const penaltyScore = { home: 1, away: 0 }
@@ -645,6 +649,27 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     view.rerender(at(129, { home: 1, away: 1 }, { ...final, fixture: structuredClone(fixture) }))
     paint()
     expect(sounds.heard).toEqual(['roar', 'groan'])
+  })
+
+  it('holds the first kick and its reaction below the fold until it can be shown', async () => {
+    const { view, at } = await live(120, { fixture })
+    const bounds = vi.mocked(HTMLElement.prototype.getBoundingClientRect)
+    bounds.mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
+    view.rerender(at(128, { home: 1, away: 1 }, {
+      shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true,
+    }))
+    paint()
+    expect(screen.getByText(/Alex — SCORES!/)).toBeTruthy()
+    expect(screen.queryByText(/Out on penalties/i)).toBeNull()
+    expect(sounds.heard).toEqual([])
+    expect(scene().isBroadcastOverlayPending?.()).toBe(true)
+
+    bounds.mockReturnValue(new DOMRect(0, 0, 10, 10))
+    frame()
+    expect(sounds.heard).toEqual([])
+    frame()
+    expect(sounds.heard).toEqual(['roar'])
+    expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
   })
 
   it('waits for the revealed kick to get a rendering opportunity when animation is delayed', async () => {

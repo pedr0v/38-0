@@ -27,9 +27,10 @@ import {
   playFullTimeWhistle,
   playGoalRoar,
   playPenaltyWhistle,
+  resumeBroadcastAudio,
 } from '../engine/sound'
 import type { MatchPitchStatus } from './MatchPitchViewer'
-import { afterBroadcastFrame, type BroadcastDraw } from './afterBroadcastFrame'
+import { afterBroadcastFrame } from './afterBroadcastFrame'
 import { L } from '../i18n'
 import { match3dEnabled } from '../match3d/flag'
 import { MatchPitchMode } from './LazyMatchPitchViewer'
@@ -124,14 +125,52 @@ const CUE_SOUNDS: Record<MultiplayerCueSound, (track: boolean) => BroadcastSound
   'full time': playFullTimeWhistle,
 }
 
-function pendingAudio(active: Set<BroadcastSoundPlayback>, waitForResume = false) {
+function pendingAudio(active: Set<BroadcastSoundPlayback>, foregroundTime?: number) {
   let remaining = 0
+  let stalled = false
   for (const cue of active) {
-    const ms = cue.remainingMs(waitForResume)
+    const ms = cue.remainingMs(foregroundTime)
+    if (ms === null) stalled = true
     if (!ms) active.delete(cue)
     else remaining = Math.max(remaining, ms)
   }
-  return remaining
+  return stalled && foregroundTime !== undefined ? -1 : remaining
+}
+
+function useRadioRecovery(enabled: boolean) {
+  const clock = useRef<{ elapsed: number; visibleSince?: number }>({ elapsed: 0 })
+  useLayoutEffect(() => {
+    if (!enabled) return
+    const time = clock.current
+    const resume = () => {
+      if (!document.hidden) resumeBroadcastAudio()
+    }
+    const onVisibility = () => {
+      const now = performance.now()
+      if (document.hidden) {
+        if (time.visibleSince !== undefined) time.elapsed += now - time.visibleSince
+        time.visibleSince = undefined
+      } else {
+        time.visibleSince ??= now
+        resume()
+      }
+    }
+    onVisibility()
+    document.addEventListener('visibilitychange', onVisibility)
+    document.addEventListener('pointerdown', resume)
+    document.addEventListener('keydown', resume)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      document.removeEventListener('pointerdown', resume)
+      document.removeEventListener('keydown', resume)
+      time.elapsed = 0
+      time.visibleSince = undefined
+    }
+  }, [enabled])
+  return useCallback(() => {
+    const { elapsed, visibleSince } = clock.current
+    return elapsed + (visibleSince === undefined ? 0 : performance.now() - visibleSince)
+  }, [])
 }
 
 export function MultiplayerBroadcast({
@@ -172,11 +211,7 @@ export function MultiplayerBroadcast({
   const [sceneReady, setSceneReady] = useState(false)
   const [sceneTimedOut, setSceneTimedOut] = useState(false)
   const onPresentationTimeout = useCallback(() => setSceneTimedOut(true), [])
-  const latestDraw = useRef<Parameters<BroadcastDraw>[0] | null>(null)
-  const handleStatus = useCallback((status: MatchPitchStatus | null) => {
-    if (!status) latestDraw.current = null
-    setSceneReady(!!status)
-  }, [])
+  const handleStatus = useCallback((status: MatchPitchStatus | null) => setSceneReady(!!status), [])
   const [entryMinute, setEntryMinute] = useState(clock)
   if (!sceneReady && entryMinute !== clock) setEntryMinute(clock)
   // How many minutes the presentation trails the room clock.
@@ -247,6 +282,9 @@ export function MultiplayerBroadcast({
   // A broadcast that opens on a finished fixture has nothing left to play. One that reaches its
   // ending on screen keeps it there for MULTIPLAYER_ENDING_HOLD_MS before it reports 'ended'.
   const activeAudio = useRef(new Set<BroadcastSoundPlayback>())
+  const radioCatchUp = sceneTimedOut && playSounds
+  const radioTime = useRadioRecovery(radioCatchUp)
+  const [radioAudioUnavailable, setRadioAudioUnavailable] = useState(false)
   useEffect(() => {
     const cues = activeAudio.current
     return () => {
@@ -262,13 +300,25 @@ export function MultiplayerBroadcast({
     if (!broadcastFinal || endingShown || (playSounds && !closingCuesStarted)) return
     let timer: number
     const finish = () => {
-      const remaining = pendingAudio(activeAudio.current, sceneTimedOut)
+      if (radioCatchUp && document.hidden && activeAudio.current.size) {
+        document.addEventListener('visibilitychange', onVisible)
+        return
+      }
+      const remaining = pendingAudio(activeAudio.current, radioCatchUp ? radioTime() : undefined)
       if (remaining > 0) timer = window.setTimeout(finish, Math.ceil(remaining))
       else setEndingShown(true)
     }
+    const onVisible = () => {
+      if (document.hidden) return
+      document.removeEventListener('visibilitychange', onVisible)
+      finish()
+    }
     timer = window.setTimeout(finish, MULTIPLAYER_ENDING_HOLD_MS)
-    return () => window.clearTimeout(timer)
-  }, [broadcastFinal, closingCuesStarted, endingShown, playSounds, sceneTimedOut])
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [broadcastFinal, closingCuesStarted, endingShown, playSounds, radioCatchUp, radioTime])
   const presentationState: MultiplayerPresentationState = broadcastFinal && endingShown
     ? 'ended'
     : final || broadcastFinal ? 'held' : 'playing'
@@ -289,27 +339,8 @@ export function MultiplayerBroadcast({
   const visibleKicks = frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks
   const shootoutRef = useRef<HTMLDivElement>(null)
   const shootoutId = useId()
-  const pendingDraw = useRef<{ onDraw: BroadcastDraw | null } | null>(null)
-  const overlayPending = useCallback(() => pendingDraw.current?.onDraw === null, [])
-  const onBroadcastDraw = useCallback((gl: Parameters<BroadcastDraw>[0]) => {
-    latestDraw.current = gl
-    const draw = pendingDraw.current
-    if (draw?.onDraw) {
-      const acknowledge = draw.onDraw
-      draw.onDraw = null
-      acknowledge(gl)
-    }
-    return overlayPending
-  }, [overlayPending])
-  const waitForDraw = useCallback((onDraw: BroadcastDraw) => {
-    const gl = latestDraw.current
-    const draw = { onDraw: gl ? null : onDraw }
-    pendingDraw.current = draw
-    if (gl) onDraw(gl)
-    return () => {
-      if (pendingDraw.current === draw) pendingDraw.current = null
-    }
-  }, [])
+  const pendingOverlay = useRef(false)
+  const isBroadcastOverlayPending = useCallback(() => pendingOverlay.current, [])
   const [shown3DKicks, setShown3DKicks] = useState(visibleKicks)
   const queue3DKicks = playSounds && sceneReady && !sceneTimedOut
   const shootoutFrame = queue3DKicks && matchDone && shown3DKicks > 0 ? `${shootoutId}-${fixtureId}-${shown3DKicks}` : undefined
@@ -318,8 +349,7 @@ export function MultiplayerBroadcast({
   const cueKey = cues.join(' ')
   const playedCues = useRef<Set<string> | null>(null)
   const [radioReveal, setRadioReveal] = useState<{ cue: string | null; earlier: ReadonlySet<string> } | null>(null)
-  const radioCatchUp = sceneTimedOut && playSounds
-  const radioCueShown = (cue: string) => !radioCatchUp || radioReveal?.earlier.has(cue) || cue === radioReveal?.cue
+  const radioCueShown = (cue: string) => !radioCatchUp || radioAudioUnavailable || radioReveal?.earlier.has(cue) || cue === radioReveal?.cue
   const radioCue = radioReveal?.cue
   const radioFrame = radioCatchUp && radioCue ? `${shootoutId}-${fixtureId}-radio-${radioCue}` : undefined
   const radioFrameRef = useRef<HTMLElement>(null)
@@ -346,7 +376,7 @@ export function MultiplayerBroadcast({
       return
     }
     const next = presented.filter(cue => !played.has(cue))
-    if (next.length === 0) {
+    if (radioAudioUnavailable || next.length === 0) {
       if (broadcastFinal) setClosingCuesStarted(true)
       return
     }
@@ -354,7 +384,7 @@ export function MultiplayerBroadcast({
       played.add(cue)
       const sound = multiplayerCueSound(fixture, cue, mySide)
       if (!sound) return
-      pendingAudio(audio, sceneTimedOut)
+      if (!sceneTimedOut) pendingAudio(audio)
       const playback = CUE_SOUNDS[sound](true)
       if (playback) audio.add(playback)
     }
@@ -385,7 +415,9 @@ export function MultiplayerBroadcast({
             setShown3DKicks(kick)
             return
           }
+          pendingOverlay.current = true
           stopWaitingForKick = afterBroadcastFrame(shootoutRef.current, shootoutFrame ?? '', shown => {
+            pendingOverlay.current = false
             if (!shown) {
               onPresentationTimeout()
               return
@@ -393,7 +425,7 @@ export function MultiplayerBroadcast({
             announce(cue)
             index++
             advance()
-          }, waitForDraw)
+          }, 'overlay')
           return
         }
         announce(cue)
@@ -415,6 +447,7 @@ export function MultiplayerBroadcast({
         current = false
         window.clearTimeout(timer)
         stopWaitingForKick?.()
+        pendingOverlay.current = false
       }
     }
 
@@ -435,13 +468,19 @@ export function MultiplayerBroadcast({
         if (broadcastFinal) setClosingCuesStarted(true)
         return
       }
-      const remaining = pendingAudio(audio, true)
-      if (remaining > 0) {
+      if (document.hidden) {
+        document.addEventListener('visibilitychange', onVisible)
+        return
+      }
+      const remaining = pendingAudio(audio, radioTime())
+      if (remaining < 0) {
+        for (const cue of audio) cue.cancel()
+        audio.clear()
+        setRadioAudioUnavailable(true)
+      } else if (remaining > 0) {
         timer = window.setTimeout(advance, Math.ceil(remaining))
       } else if (radioCue !== cue) {
         setRadioReveal({ cue, earlier: new Set(played) })
-      } else if (document.hidden) {
-        document.addEventListener('visibilitychange', onVisible)
       } else {
         stopWaitingForLine = afterBroadcastFrame(radioFrameRef.current, radioFrame ?? '', shown => {
           if (!shown) {
@@ -461,7 +500,7 @@ export function MultiplayerBroadcast({
       stopWaitingForLine?.()
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented, queue3DKicks, shown3DKicks, visibleKicks, shootoutFrame, waitForDraw, radioCue, radioFrame, onPresentationTimeout])
+  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented, queue3DKicks, shown3DKicks, visibleKicks, shootoutFrame, radioCue, radioFrame, radioTime, radioAudioUnavailable, onPresentationTimeout])
 
   const radioWhistles = radioCatchUp ? [90, ...(duration > 90 ? [duration] : [])]
     .filter(minute => cues.includes(`fulltime:${minute}`) && radioCueShown(`fulltime:${minute}`))
@@ -583,7 +622,7 @@ export function MultiplayerBroadcast({
               onPresentationTimeout={onPresentationTimeout}
               presentationTimedOut={sceneTimedOut}
               onStatusChange={handleStatus}
-              onBroadcastDraw={onBroadcastDraw}
+              isBroadcastOverlayPending={isBroadcastOverlayPending}
               fixture={fixture}
               homeProfile={{ identity: homeIdentity, patron: homePatron }}
               awayProfile={{ identity: awayIdentity, patron: awayPatron }}

@@ -13,7 +13,7 @@ it('waits for the presentation timeout when WebGL cannot fence the broadcast fra
   vi.useFakeTimers()
   const onSettled = vi.fn()
   const finish = vi.fn()
-  afterBroadcastFrame(null, 'goal', onSettled, undefined, { finish } as unknown as WebGLRenderingContext)
+  afterBroadcastFrame(null, 'goal', onSettled, { finish } as unknown as WebGLRenderingContext)
 
   vi.advanceTimersToNextFrame()
   vi.advanceTimersToNextFrame()
@@ -63,7 +63,7 @@ it('lets Element Timing settle a reveal before the next rendering opportunity', 
   const elementTiming = stubElementTiming(true)
   const { gl, deleteSync } = fencedFrame()
   const onSettled = vi.fn()
-  const cancel = afterBroadcastFrame(score, 'goal', onSettled, undefined, gl)
+  const cancel = afterBroadcastFrame(score, 'goal', onSettled, gl)
 
   expect(onSettled).not.toHaveBeenCalled()
 
@@ -78,41 +78,53 @@ it('lets Element Timing settle a reveal before the next rendering opportunity', 
   expect(deleteSync).toHaveBeenCalledTimes(1)
 })
 
-it('acknowledges a fenced pitch reveal even if its next frame callback is delayed', () => {
+it('waits for a rendering opportunity after the pitch fence signals', () => {
   vi.useFakeTimers()
   const score = visibleScore()
   stubElementTiming(true)
-  const { gl } = fencedFrame()
-  const onSettled = vi.fn()
-  vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
-  afterBroadcastFrame(score, 'goal', onSettled, undefined, gl)
-
-  vi.advanceTimersByTime(54)
-  expect(onSettled).not.toHaveBeenCalled()
-  vi.advanceTimersByTime(1)
-  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
-})
-
-it('acknowledges a fenced overlay without waiting for more animation callbacks', () => {
-  vi.useFakeTimers()
-  const score = visibleScore()
-  const elementTiming = stubElementTiming(false)
   const { gl, deleteSync } = fencedFrame()
+  const status = vi.spyOn(gl, 'getSyncParameter').mockReturnValue(0)
   const onSettled = vi.fn()
-  vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
-  afterBroadcastFrame(score, 'goal', onSettled, onDraw => {
-    onDraw(gl)
-    return () => {}
-  })
+  afterBroadcastFrame(score, 'goal', onSettled, gl)
 
+  vi.advanceTimersByTime(100)
   expect(onSettled).not.toHaveBeenCalled()
-  vi.advanceTimersByTime(54)
+  status.mockReturnValue(gl.SIGNALED)
+  vi.advanceTimersToNextFrame()
   expect(onSettled).not.toHaveBeenCalled()
-  vi.advanceTimersByTime(1)
-  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
-
-  elementTiming.acknowledge()
-  vi.runAllTimers()
+  vi.advanceTimersToNextFrame()
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
   expect(deleteSync).toHaveBeenCalledTimes(1)
+})
+
+it('does not acknowledge an overlay when Element Timing and animation callbacks are blocked', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  const onSettled = vi.fn()
+  const raf = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
+  afterBroadcastFrame(visibleScore(), 'goal', onSettled, 'overlay')
+
+  vi.advanceTimersByTime(100)
+  expect(raf).toHaveBeenCalled()
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.runAllTimers()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})
+
+it('waits for the current overlay to get a rendering opportunity after a delayed frame', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  let nextFrame: FrameRequestCallback = () => {}
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    nextFrame = callback
+    return 1
+  })
+  const onSettled = vi.fn()
+  afterBroadcastFrame(visibleScore(), 'goal', onSettled, 'overlay')
+  vi.advanceTimersByTime(250)
+  expect(onSettled).not.toHaveBeenCalled()
+  nextFrame(250)
+  expect(onSettled).not.toHaveBeenCalled()
+  nextFrame(266)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
 })

@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import * as THREE from 'three'
-import { afterBroadcastFrame, type BroadcastDraw } from './afterBroadcastFrame'
+import { afterBroadcastFrame } from './afterBroadcastFrame'
 import { CLUB_KIT_PATTERNS } from '../clubKit'
 import { goalkeeperMatchKits, type MatchKit } from '../match3d/kits'
 import type { PlayStyle } from '../engine/sim'
@@ -52,7 +52,7 @@ interface Props {
   userPlayerNames?: readonly string[]
   isReplay?: boolean
   syncLiveMoments?: boolean
-  onBroadcastDraw?: (gl: Parameters<BroadcastDraw>[0]) => (() => boolean) | undefined
+  isBroadcastOverlayPending?: () => boolean
   onReady: () => void
   onUnavailable: (reason: 'renderer' | 'context-lost' | 'scene-load') => void
   onSecondHalfKickoff?: () => void
@@ -646,7 +646,7 @@ function recordReplayFrame(sim: Sim3DState, time: number) {
 export function MatchPitch3D({
   nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
   halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false, syncLiveMoments = false,
-  onReady, onUnavailable, onBroadcastDraw, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
+  onReady, onUnavailable, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
 }: Props) {
   const timingId = useId()
   const momentSequence = useRef(0)
@@ -666,12 +666,12 @@ export function MatchPitch3D({
 
   const cameraModeRef = useRef<CameraMode>(cameraMode)
   const hudOpenRef = useRef<boolean>(hudOpen)
-  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onBroadcastDraw, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style })
+  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style })
   useEffect(() => { cameraModeRef.current = cameraMode }, [cameraMode])
   useEffect(() => { hudOpenRef.current = hudOpen }, [hudOpen])
   useLayoutEffect(() => {
-    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onBroadcastDraw, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style }
-  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, onBroadcastDraw, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style])
+    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style }
+  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style])
 
   const kitState = JSON.stringify(kits ?? null)
   const kitsRef = useRef({ kits, key: kitState })
@@ -904,7 +904,6 @@ export function MatchPitch3D({
     let physicsAccum = 0
     let rafId = 0
     let stopWaitingForFrame: (() => void) | undefined
-    let isBroadcastDrawPending: (() => boolean) | undefined
 
     const syncRigFromSim = (rig: PlayerRig, p: Sim3DPlayer, advanceStride: boolean, timeScale: number, effDt: number) => {
       const stepDist = Math.hypot(p.x - rig.prevX, p.z - rig.prevZ)
@@ -1040,7 +1039,7 @@ export function MatchPitch3D({
       lastNow = now
       // Keep the confirmed pitch draw on screen while the shootout overlay is being painted.
       // More WebGL work here can delay delivery of the overlay's paint notification.
-      if (isBroadcastDrawPending?.()) {
+      if (liveRef.current.isBroadcastOverlayPending?.()) {
         rafId = window.requestAnimationFrame(animate)
         return
       }
@@ -1316,7 +1315,6 @@ export function MatchPitch3D({
       }
 
       renderer.render(scene, camera)
-      isBroadcastDrawPending = live.onBroadcastDraw?.(renderer.getContext())
       if (!ready) {
         ready = true
         onReady()
@@ -1353,7 +1351,7 @@ export function MatchPitch3D({
           resolve(presented)
           lastNow = performance.now()
           rafId = window.requestAnimationFrame(animate)
-        }, undefined, gl)
+        }, gl)
         stopWaitingForFrame = () => {
           cancel()
           resolve(false)

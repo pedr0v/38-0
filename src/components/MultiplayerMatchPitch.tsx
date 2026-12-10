@@ -9,7 +9,7 @@ interface Props {
   onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
   onPresentationTimeout: () => void
   presentationTimedOut: boolean
-  onBroadcastDraw: ComponentProps<typeof LazyMatchPitchViewer>['onBroadcastDraw']
+  isBroadcastOverlayPending: ComponentProps<typeof LazyMatchPitchViewer>['isBroadcastOverlayPending']
   onStatusChange: (status: MatchPitchStatus | null) => void
   fixture: MultiplayerLiveFixture
   // The moment the scene acts out now. The broadcast holds it, and everything after it, until the
@@ -32,7 +32,7 @@ interface Props {
 
 export function MultiplayerMatchPitch({
   fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId,
-  onUnavailable, onPresentationTimeout, presentationTimedOut, onStatusChange, onBroadcastDraw, nextGoal, nextPenalty, onGoal, onPenalty,
+  onUnavailable, onPresentationTimeout, presentationTimedOut, onStatusChange, isBroadcastOverlayPending, nextGoal, nextPenalty, onGoal, onPenalty,
 }: Props) {
   const displayClock = Math.min(clock, duration)
   const presenting = nextGoal ?? nextPenalty
@@ -52,7 +52,7 @@ export function MultiplayerMatchPitch({
       matchKey={fixture.id}
       onUnavailable={onUnavailable}
       onStatusChange={onStatusChange}
-      onBroadcastDraw={onBroadcastDraw}
+      isBroadcastOverlayPending={isBroadcastOverlayPending}
       clock={displayClock}
       clockLabel={clockLabel}
       matchEnd={duration}

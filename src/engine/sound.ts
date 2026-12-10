@@ -4,8 +4,12 @@ let muted = typeof localStorage !== 'undefined' && localStorage.getItem('38-0:mu
 
 function ac(): AudioContext {
   if (!ctx) ctx = new AudioContext()
-  if (ctx.state === 'suspended') void ctx.resume().catch(() => {})
+  resumeBroadcastAudio()
   return ctx
+}
+
+export function resumeBroadcastAudio(): void {
+  if (ctx && !muted && ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume().catch(() => {})
 }
 
 export function isSoundOn(): boolean {
@@ -91,7 +95,7 @@ const BROADCAST_AUDIO_STALL_MS = 5000
 
 export interface BroadcastSoundPlayback {
   // null means playback was canceled because the audio clock failed to complete the cue.
-  remainingMs: (waitForResume?: boolean) => number | null
+  remainingMs: (foregroundTime?: number) => number | null
   cancel: () => void
 }
 
@@ -117,6 +121,7 @@ function playReaction(
 
     let active = true
     const deadline = performance.now() + durationMs + BROADCAST_AUDIO_STALL_MS
+    let foregroundDeadline: number | undefined
     const cancel = () => {
       if (!active) return
       active = false
@@ -124,7 +129,7 @@ function playReaction(
     }
     return {
       cancel,
-      remainingMs(waitForResume = false) {
+      remainingMs(foregroundTime) {
         if (!active) return 0
         // The output cursor can trail rendering by the device buffer. When the browser
         // reports it, wait until that cursor has also reached the end of the cue.
@@ -135,9 +140,12 @@ function playReaction(
           cancel()
           return 0
         }
-        // A catch-up broadcast still owns the round while audio is suspended. Its
-        // pending cues follow the audio clock through a background/foreground cycle.
-        const budget = waitForResume ? Infinity : deadline - performance.now()
+        // Radio recovery spends its budget only while the tab is visible.
+        let budget = deadline - performance.now()
+        if (foregroundTime !== undefined) {
+          foregroundDeadline ??= foregroundTime + remaining + BROADCAST_AUDIO_STALL_MS
+          budget = foregroundDeadline - foregroundTime
+        }
         if (c.state === 'closed' || budget <= 0) {
           cancel()
           return null

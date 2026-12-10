@@ -1,68 +1,37 @@
 const ELEMENT_TIMING_TIMEOUT_MS = 2000
-const COMPOSITION_GRACE_MS = 55
-const FENCE_POLL_MS = 16
 
-export type BroadcastDraw = (gl: WebGLRenderingContext | WebGL2RenderingContext) => void
-type WaitForDraw = (onDraw: BroadcastDraw) => () => void
+type BroadcastFrameMode = 'radio' | 'overlay' | WebGLRenderingContext | WebGL2RenderingContext
 
-function afterFence(gl: Parameters<BroadcastDraw>[0], schedule: (callback: () => void) => void,
-  finish: () => void) {
-  const webgl2 = 'fenceSync' in gl ? gl : undefined
-  const fence = webgl2?.fenceSync(webgl2.SYNC_GPU_COMMANDS_COMPLETE, 0)
-  if (webgl2 && fence) {
-    webgl2.flush()
-    const poll = () => {
-      if (webgl2.getSyncParameter(fence, webgl2.SYNC_STATUS) === webgl2.SIGNALED) finish()
-      else schedule(poll)
-    }
-    schedule(poll)
-    return () => webgl2.deleteSync(fence)
-  }
-}
-
-// Element Timing can acknowledge the actual reveal. A late notification must not stall
-// audio when the renderer has confirmed the pitch and the browser has had time to
-// compose the HUD or shootout overlay. DOM-only reveals wait for their paint.
+// Element Timing can acknowledge the matching reveal directly. When it is late or
+// unavailable in 3D, wait for a rendering opportunity after the DOM commit. A
+// fence can guard the associated pitch draw, but it cannot acknowledge DOM paint.
 export function afterBroadcastFrame(
   element: HTMLElement | null,
   identifier: string,
   onSettled: (presented: boolean) => void,
-  waitForDraw?: WaitForDraw,
-  drawn?: Parameters<BroadcastDraw>[0],
+  mode: BroadcastFrameMode = 'radio',
 ): () => void {
   let observer: PerformanceObserver | undefined
   let frame: number | undefined
-  let compositionGrace: number | undefined
-  let stopWaitingForDraw: (() => void) | undefined
-  let releaseFence: (() => void) | undefined
   let active = true
-  let drawComposited = false
+  let paintOpportunity = false
+  const webgl2 = typeof mode !== 'string' && 'fenceSync' in mode ? mode : undefined
+  let fence = webgl2?.fenceSync(webgl2.SYNC_GPU_COMMANDS_COMPLETE, 0)
+  if (fence) webgl2?.flush()
 
   function cancel() {
     if (!active) return
     active = false
     if (frame !== undefined) window.cancelAnimationFrame(frame)
-    window.clearTimeout(frameDeadline)
-    window.clearTimeout(compositionGrace)
+    window.clearTimeout(deadline)
     observer?.disconnect()
-    stopWaitingForDraw?.()
-    releaseFence?.()
+    if (fence) webgl2?.deleteSync(fence)
   }
 
   function finish(presented: boolean) {
     if (!active) return
     cancel()
-    onSettled(presented)
-  }
-
-  const waitForComposition: BroadcastDraw = gl => {
-    // The draw is already submitted. Give the browser time to compose the associated DOM
-    // commit without waiting for another pitch draw or a chain of animation callbacks.
-    let delay = COMPOSITION_GRACE_MS
-    releaseFence = afterFence(gl, callback => {
-      compositionGrace = window.setTimeout(callback, delay)
-      delay = FENCE_POLL_MS
-    }, () => finish(!document.hidden))
+    onSettled(presented && !document.hidden)
   }
 
   const bounds = element?.getBoundingClientRect()
@@ -74,14 +43,22 @@ export function afterBroadcastFrame(
     })
     observer.observe({ type: 'element', buffered: true })
   }
-  if (drawn) waitForComposition(drawn)
-  else if (waitForDraw) stopWaitingForDraw = waitForDraw(waitForComposition)
-  else frame = window.requestAnimationFrame(() => {
+
+  const beforePaint = () => {
+    if (webgl2 && fence) {
+      if (webgl2.getSyncParameter(fence, webgl2.SYNC_STATUS) !== webgl2.SIGNALED) {
+        frame = window.requestAnimationFrame(beforePaint)
+        return
+      }
+      webgl2.deleteSync(fence)
+      fence = undefined
+    }
     frame = window.requestAnimationFrame(() => {
-      drawComposited = true
-      if (!observer) finish(!document.hidden)
+      paintOpportunity = true
+      if (!observer || mode !== 'radio') finish(true)
     })
-  })
-  const frameDeadline = window.setTimeout(() => finish(drawComposited && !document.hidden), ELEMENT_TIMING_TIMEOUT_MS)
+  }
+  if (typeof mode === 'string' || fence) frame = window.requestAnimationFrame(beforePaint)
+  const deadline = window.setTimeout(() => finish(paintOpportunity), ELEMENT_TIMING_TIMEOUT_MS)
   return cancel
 }

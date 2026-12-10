@@ -230,3 +230,41 @@ it('holds a queued round through a long hidden audio suspension and finishes the
     visibility.mockRestore()
   }
 })
+
+it.each(['first cue', 'final whistle'])('releases the round when visible audio cannot resume during the %s', async stalled => {
+  const presentation = await reachTimeout()
+  if (stalled === 'final whistle') {
+    tick(1200)
+    paint()
+    tick(1700)
+    paint()
+    expect(audio.starts.map(cue => cue.type)).toEqual(['crowd', 'crowd', 'whistle', 'whistle', 'whistle'])
+  }
+  tick(200)
+  audio.suspend()
+  const visibility = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+  const resume = vi.spyOn(audio, 'resume')
+  const starts = audio.starts.length
+  try {
+    fireEvent(document, new Event('visibilitychange'))
+    tick(10_000)
+    expect(presentation).toHaveBeenLastCalledWith(match.id, 'held')
+    expect(audio.disconnects).toBe(stalled === 'final whistle' ? 2 : 0)
+    expect(resume).not.toHaveBeenCalled()
+
+    visibility.mockReturnValue(false)
+    fireEvent(document, new Event('visibilitychange'))
+    tick(1000)
+    expect(presentation).toHaveBeenLastCalledWith(match.id, 'held')
+    tick(5500)
+    tick(1800)
+    expect(presentation).toHaveBeenLastCalledWith(match.id, 'ended')
+    expect(resume).toHaveBeenCalled()
+    expect(audio.starts).toHaveLength(starts)
+    expect(audio.disconnects).toBe(stalled === 'final whistle' ? 3 : 1)
+    expect(screen.getByText(/Sam/)).toBeTruthy()
+  } finally {
+    visibility.mockRestore()
+    resume.mockRestore()
+  }
+})

@@ -322,24 +322,8 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
   type SceneProps = Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]
   const scene = () => renderer.props.mock.lastCall?.[0] as SceneProps
   const tick = (minutes = 1) => act(() => vi.advanceTimersByTime(240 * minutes))
-  const draw = () => {
-    let isPending: (() => boolean) | undefined
-    act(() => {
-      isPending = scene().onBroadcastDraw?.({
-        fenceSync: () => ({}),
-        flush() {},
-        getSyncParameter: () => 1,
-        SIGNALED: 1,
-        deleteSync() {},
-      } as unknown as WebGL2RenderingContext)
-    })
-    return isPending
-  }
-  // The submitted draw is fenced while the browser composes the overlay.
-  const paint = () => {
-    draw()
-    act(() => vi.advanceTimersByTime(55))
-  }
+  const frame = () => act(() => vi.advanceTimersToNextFrame())
+  const paint = () => { frame(); frame() }
   // The viewer plays away: an away goal is a roar, a home goal a groan.
   const match = {
     ...fixture,
@@ -663,14 +647,23 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(sounds.heard).toEqual(['roar', 'groan'])
   })
 
-  it('plays a revealed kick using the last pitch draw when the next renderer callback is delayed', async () => {
+  it('waits for the revealed kick to get a rendering opportunity when animation is delayed', async () => {
     const { view, at } = await live(120, { fixture })
-    draw()
+    const raf = window.requestAnimationFrame
+    const delayed = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
     view.rerender(at(124, { home: 1, away: 1 }, { shownKicks: 1, penaltyScore: { home: 1, away: 0 } }))
     expect(screen.getByText(/Alex — SCORES!/)).toBeTruthy()
+    expect(scene().isBroadcastOverlayPending?.()).toBe(true)
+    act(() => vi.advanceTimersByTime(250))
     expect(sounds.heard).toEqual([])
-    act(() => vi.advanceTimersByTime(100))
+    const onFrame = delayed.mock.calls[0][0]
+    delayed.mockRestore()
+    expect(window.requestAnimationFrame).toBe(raf)
+    act(() => onFrame(performance.now()))
+    expect(sounds.heard).toEqual([])
+    frame()
     expect(sounds.heard).toEqual(['roar'])
+    expect(scene().isBroadcastOverlayPending?.()).toBe(false)
   })
 
   it('finishes the extra-time reaction and whistle before revealing the first kick', async () => {

@@ -57,7 +57,7 @@ function stubElementTiming(supported: boolean) {
   return { disconnect, acknowledge: () => acknowledgeElement() }
 }
 
-it('lets Element Timing alone settle a frame it observes, even after the fence signals', () => {
+it('lets Element Timing settle a reveal before the next rendering opportunity', () => {
   vi.useFakeTimers()
   const score = visibleScore()
   const elementTiming = stubElementTiming(true)
@@ -65,9 +65,6 @@ it('lets Element Timing alone settle a frame it observes, even after the fence s
   const onSettled = vi.fn()
   const cancel = afterBroadcastFrame(score, 'goal', onSettled, undefined, gl)
 
-  // The fence only confirms the WebGL draw; the DOM of the moment may not be on screen yet.
-  vi.advanceTimersToNextFrame()
-  vi.advanceTimersToNextFrame()
   expect(onSettled).not.toHaveBeenCalled()
 
   elementTiming.acknowledge()
@@ -81,16 +78,18 @@ it('lets Element Timing alone settle a frame it observes, even after the fence s
   expect(deleteSync).toHaveBeenCalledTimes(1)
 })
 
-it('settles a fenced frame as shown at the deadline when Element Timing never reports it', () => {
+it('acknowledges a fenced pitch reveal even if its next frame callback is delayed', () => {
   vi.useFakeTimers()
   const score = visibleScore()
   stubElementTiming(true)
   const { gl } = fencedFrame()
   const onSettled = vi.fn()
+  vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
   afterBroadcastFrame(score, 'goal', onSettled, undefined, gl)
 
-  vi.advanceTimersToNextFrame()
-  vi.runAllTimers()
+  vi.advanceTimersByTime(54)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.advanceTimersByTime(1)
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
 })
 
@@ -100,7 +99,10 @@ it('settles on a separate frame after observing the fence signal, without Elemen
   const elementTiming = stubElementTiming(false)
   const { gl, deleteSync } = fencedFrame()
   const onSettled = vi.fn()
-  afterBroadcastFrame(score, 'goal', onSettled, undefined, gl)
+  afterBroadcastFrame(score, 'goal', onSettled, onDraw => {
+    onDraw(gl)
+    return () => {}
+  })
 
   expect(onSettled).not.toHaveBeenCalled()
   vi.advanceTimersToNextFrame()

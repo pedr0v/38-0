@@ -1,4 +1,5 @@
 const ELEMENT_TIMING_TIMEOUT_MS = 2000
+const OVERLAY_RENDER_GRACE_MS = 80
 
 type BroadcastFrameMode = 'radio' | 'overlay' | WebGLRenderingContext | WebGL2RenderingContext
 
@@ -45,15 +46,21 @@ export function afterBroadcastFrame(
     return bounds.width > 0 && bounds.height > 0 && bounds.bottom > top &&
       bounds.top < bottom && bounds.right > left && bounds.left < right
   }
-  const beforeOverlayPaint = () => {
-    if (!canPresent()) {
-      frame = window.requestAnimationFrame(beforeOverlayPaint)
-      return
+  let overlayVisibleSince = overlay && canPresent() ? performance.now() : undefined
+  let overlayFrameSeen = false
+  const beforeOverlayPaint = (timestamp: number) => {
+    if (canPresent()) {
+      overlayVisibleSince ??= timestamp
+      if (overlayFrameSeen && timestamp - overlayVisibleSince >= OVERLAY_RENDER_GRACE_MS) {
+        finish(true)
+        return
+      }
+      overlayFrameSeen = true
+    } else {
+      overlayFrameSeen = false
+      overlayVisibleSince = undefined
     }
-    frame = window.requestAnimationFrame(() => {
-      if (canPresent()) finish(true)
-      else frame = window.requestAnimationFrame(beforeOverlayPaint)
-    })
+    frame = window.requestAnimationFrame(beforeOverlayPaint)
   }
   if ((overlay ? element : canPresent()) && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('element')) {
     observer = new PerformanceObserver(list => {
@@ -64,7 +71,8 @@ export function afterBroadcastFrame(
       if (overlay && intersection && (intersection.width === 0 || intersection.height === 0)) {
         // An offscreen text paint can consume the browser's only timing entry.
         // Wait for a new rendering opportunity after that text enters view.
-        if (frame === undefined) frame = window.requestAnimationFrame(beforeOverlayPaint)
+        overlayFrameSeen = false
+        overlayVisibleSince = undefined
       } else if (!overlay || canPresent()) {
         finish(true)
       }
@@ -87,7 +95,9 @@ export function afterBroadcastFrame(
     })
   }
   if (overlay) {
-    if (element && !observer) frame = window.requestAnimationFrame(beforeOverlayPaint)
+    // A matching entry can settle early. Bound delayed delivery with multiple
+    // visible frame opportunities, since callback count alone depends on refresh rate.
+    if (element) frame = window.requestAnimationFrame(beforeOverlayPaint)
   } else if (typeof mode === 'string' || fence) {
     frame = window.requestAnimationFrame(beforePaint)
   }

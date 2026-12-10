@@ -4,7 +4,7 @@ let muted = typeof localStorage !== 'undefined' && localStorage.getItem('38-0:mu
 
 function ac(): AudioContext {
   if (!ctx) ctx = new AudioContext()
-  if (ctx.state === 'suspended') void ctx.resume()
+  if (ctx.state === 'suspended') void ctx.resume().catch(() => {})
   return ctx
 }
 
@@ -28,7 +28,7 @@ function play<T>(fn: (c: AudioContext) => T): T | undefined {
 }
 
 // Referee whistle: high-pitched square wave with a trill.
-function whistle(c: AudioContext, at: number, dur: number): void {
+function whistle(c: AudioContext, at: number, dur: number, output: AudioNode = c.destination): void {
   const osc = c.createOscillator()
   const trill = c.createOscillator()
   const trillGain = c.createGain()
@@ -44,7 +44,7 @@ function whistle(c: AudioContext, at: number, dur: number): void {
   g.gain.setValueAtTime(0.12, at + dur - 0.03)
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur)
   osc.connect(g)
-  g.connect(c.destination)
+  g.connect(output)
   osc.start(at)
   trill.start(at)
   osc.stop(at + dur)
@@ -53,7 +53,7 @@ function whistle(c: AudioContext, at: number, dur: number): void {
 
 // Crowd: filtered white noise with an envelope.
 const CROWD_ONSET = 0.012
-function crowd(c: AudioContext, at: number, dur: number, peak: number, freq: number, rise: number): void {
+function crowd(c: AudioContext, at: number, dur: number, peak: number, freq: number, rise: number, output: AudioNode = c.destination): void {
   const n = Math.floor(c.sampleRate * dur)
   const buf = c.createBuffer(1, n, c.sampleRate)
   const data = buf.getChannelData(0)
@@ -73,7 +73,7 @@ function crowd(c: AudioContext, at: number, dur: number, peak: number, freq: num
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur)
   src.connect(filter)
   filter.connect(g)
-  g.connect(c.destination)
+  g.connect(output)
   src.start(at)
 }
 
@@ -85,32 +85,83 @@ export const BROADCAST_SOUND_DURATION_MS = {
   'full time': 1250,
 } as const
 
-// A catch-up cue can start only after the previous envelope has cleared the audio clock.
-export function broadcastSoundRemainingMs(endAt: number): number {
-  return ctx?.state === 'running' ? Math.max(0, (endAt - ctx.currentTime) * 1000) : 0
+// A suspended context can stall indefinitely. Give a reaction time to resume, then disconnect
+// its output so a late resume cannot play a whistle belonging to a round that has already left.
+const BROADCAST_AUDIO_STALL_MS = 5000
+
+export interface BroadcastSoundPlayback {
+  // null means playback was canceled because the audio clock failed to complete the cue.
+  remainingMs: () => number | null
+  cancel: () => void
+}
+
+function playReaction(
+  durationMs: number,
+  track: boolean,
+  schedule: (context: AudioContext, at: number, duration: number, output: AudioNode) => void,
+): BroadcastSoundPlayback | undefined {
+  return play(c => {
+    if (c.state === 'closed') return
+    const bus = track ? c.createGain() : undefined
+    const start = c.currentTime
+    const duration = durationMs / 1000
+    const end = start + duration
+    try {
+      schedule(c, start, duration, bus ?? c.destination)
+      bus?.connect(c.destination)
+    } catch {
+      bus?.disconnect()
+      return
+    }
+    if (!bus) return
+
+    let active = true
+    const deadline = performance.now() + durationMs + BROADCAST_AUDIO_STALL_MS
+    const cancel = () => {
+      if (!active) return
+      active = false
+      bus.disconnect()
+    }
+    return {
+      cancel,
+      remainingMs() {
+        if (!active) return 0
+        // The output cursor can trail rendering by the device buffer. When the browser
+        // reports it, wait until that cursor has also reached the end of the cue.
+        const renderedAt = c.currentTime
+        const heardAt = c.getOutputTimestamp?.().contextTime
+        const remaining = (end - (heardAt ? Math.min(renderedAt, heardAt) : renderedAt)) * 1000
+        if (remaining <= 0) {
+          cancel()
+          return 0
+        }
+        const budget = deadline - performance.now()
+        if (c.state === 'closed' || budget <= 0) {
+          cancel()
+          return null
+        }
+        return Math.min(remaining, budget, c.state === 'running' ? Infinity : 100)
+      },
+    }
+  })
 }
 
 export function playKickoffWhistle(): void {
   play((c) => whistle(c, c.currentTime, 0.35))
 }
 
-export function playFullTimeWhistle() {
-  return play((c) => {
-    const t = c.currentTime
-    const duration = BROADCAST_SOUND_DURATION_MS['full time'] / 1000
-    whistle(c, t, 0.22)
-    whistle(c, t + 0.3, 0.22)
-    whistle(c, t + 0.6, duration - 0.6)
-    return t + duration
+export function playFullTimeWhistle(track = false) {
+  return playReaction(BROADCAST_SOUND_DURATION_MS['full time'], track, (c, t, duration, output) => {
+    whistle(c, t, 0.22, output)
+    whistle(c, t + 0.3, 0.22, output)
+    whistle(c, t + 0.6, duration - 0.6, output)
   })
 }
 
 // GOOOL: crowd roar + horn.
-export function playGoalRoar() {
-  return play((c) => {
-    const t = c.currentTime
-    const duration = BROADCAST_SOUND_DURATION_MS.roar / 1000
-    crowd(c, t, duration, 0.4, 900, 0.08)
+export function playGoalRoar(track = false) {
+  return playReaction(BROADCAST_SOUND_DURATION_MS.roar, track, (c, t, duration, output) => {
+    crowd(c, t, duration, 0.4, 900, 0.08, output)
     const horn = c.createOscillator()
     const g = c.createGain()
     horn.type = 'sawtooth'
@@ -120,30 +171,23 @@ export function playGoalRoar() {
     g.gain.linearRampToValueAtTime(0.07, t + 0.15)
     g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1)
     horn.connect(g)
-    g.connect(c.destination)
+    g.connect(output)
     horn.start(t + 0.1)
     horn.stop(t + 1.1)
-    return t + duration
   })
 }
 
 // Their goal: low groan from the stands.
-export function playConcededGroan() {
-  return play((c) => {
-    const t = c.currentTime
-    const duration = BROADCAST_SOUND_DURATION_MS.groan / 1000
-    crowd(c, t, duration, 0.22, 320, 0.25)
-    return t + duration
+export function playConcededGroan(track = false) {
+  return playReaction(BROADCAST_SOUND_DURATION_MS.groan, track, (c, t, duration, output) => {
+    crowd(c, t, duration, 0.22, 320, 0.25, output)
   })
 }
 
-export function playPenaltyWhistle() {
-  return play((c) => {
-    const t = c.currentTime
-    const duration = BROADCAST_SOUND_DURATION_MS['penalty whistle'] / 1000
-    whistle(c, t, 0.5)
-    crowd(c, t + 0.15, duration - 0.15, 0.15, 700, 0.3)
-    return t + duration
+export function playPenaltyWhistle(track = false) {
+  return playReaction(BROADCAST_SOUND_DURATION_MS['penalty whistle'], track, (c, t, duration, output) => {
+    whistle(c, t, 0.5, output)
+    crowd(c, t + 0.15, duration - 0.15, 0.15, 700, 0.3, output)
   })
 }
 

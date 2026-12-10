@@ -1,6 +1,6 @@
 import type { ClubIdentity } from '../clubIdentity'
 import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   multiplayerFixtureBroadcastComplete,
   multiplayerLiveTickMs,
@@ -22,14 +22,14 @@ import {
 } from '../multiplayerBroadcastFrame'
 import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
 import {
-  BROADCAST_SOUND_DURATION_MS,
-  broadcastSoundRemainingMs,
+  type BroadcastSoundPlayback,
   playConcededGroan,
   playFullTimeWhistle,
   playGoalRoar,
   playPenaltyWhistle,
 } from '../engine/sound'
 import type { MatchPitchStatus } from './MatchPitchViewer'
+import { afterBroadcastFrame, type BroadcastDraw } from './afterBroadcastFrame'
 import { L } from '../i18n'
 import { match3dEnabled } from '../match3d/flag'
 import { MatchPitchMode } from './LazyMatchPitchViewer'
@@ -117,11 +117,23 @@ function activeMoment(moment: MultiplayerMoment, position: number): ActiveMoment
   }
 }
 
-const CUE_SOUNDS: Record<MultiplayerCueSound, () => number | undefined> = {
+const CUE_SOUNDS: Record<MultiplayerCueSound, (track: boolean) => BroadcastSoundPlayback | undefined> = {
   roar: playGoalRoar,
   groan: playConcededGroan,
   'penalty whistle': playPenaltyWhistle,
   'full time': playFullTimeWhistle,
+}
+
+function pendingAudio(active: Set<BroadcastSoundPlayback>) {
+  let remaining = 0
+  let canceled = false
+  for (const cue of active) {
+    const ms = cue.remainingMs()
+    if (!ms) active.delete(cue)
+    else remaining = Math.max(remaining, ms)
+    if (ms === null) canceled = true
+  }
+  return { remaining, canceled }
 }
 
 export function MultiplayerBroadcast({
@@ -167,7 +179,7 @@ export function MultiplayerBroadcast({
   if (!sceneReady && entryMinute !== clock) setEntryMinute(clock)
   // How many minutes the presentation trails the room clock.
   const [lag, setLag] = useState(0)
-  const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null; presented?: Promise<void> }>({ played: -1, active: null })
+  const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null; presented?: Promise<boolean | void> }>({ played: -1, active: null })
   const [held, setHeld] = useState<ActiveMoment | null>(null)
   // Radio follows the room clock at once, including moments the scene was holding.
   if (!sceneReady && queue.active) setQueue({ played: queue.active.position, active: null })
@@ -200,12 +212,12 @@ export function MultiplayerBroadcast({
     return () => window.clearInterval(timer)
   }, [catchingUp, tickMs])
 
-  const onGoal = useCallback((goal: Sim3DGoal, presented?: Promise<void>) => {
+  const onGoal = useCallback((goal: Sim3DGoal, presented?: Promise<boolean | void>) => {
     setQueue(current => current.active?.goal?.event === goal.event && current.active.goal.index === goal.index
       ? { played: current.active.position, active: null, presented }
       : current)
   }, [])
-  const onPenalty = useCallback((penalty: Sim3DPenalty, presented?: Promise<void>) => {
+  const onPenalty = useCallback((penalty: Sim3DPenalty, presented?: Promise<boolean | void>) => {
     setQueue(current => current.active?.penalty?.incident === penalty.incident && current.active.penalty.index === penalty.index
       ? { played: current.active.position, active: null, presented }
       : current)
@@ -232,7 +244,14 @@ export function MultiplayerBroadcast({
   const fixtureId = fixture.id
   // A broadcast that opens on a finished fixture has nothing left to play. One that reaches its
   // ending on screen keeps it there for MULTIPLAYER_ENDING_HOLD_MS before it reports 'ended'.
-  const cueEndsAt = useRef({ wall: 0, audio: 0 })
+  const activeAudio = useRef(new Set<BroadcastSoundPlayback>())
+  useEffect(() => {
+    const cues = activeAudio.current
+    return () => {
+      for (const cue of cues) cue.cancel()
+      cues.clear()
+    }
+  }, [])
   const [endingShown, setEndingShown] = useState(broadcastFinal)
   const [closingCuesStarted, setClosingCuesStarted] = useState(false)
   if (!broadcastFinal && endingShown) setEndingShown(false)
@@ -241,9 +260,7 @@ export function MultiplayerBroadcast({
     if (!broadcastFinal || endingShown || (playSounds && !closingCuesStarted)) return
     let timer: number
     const finish = () => {
-      const remaining = playSounds && cueEndsAt.current.audio > 0
-        ? broadcastSoundRemainingMs(cueEndsAt.current.audio)
-        : 0
+      const { remaining } = pendingAudio(activeAudio.current)
       if (remaining > 0) timer = window.setTimeout(finish, Math.ceil(remaining))
       else setEndingShown(true)
     }
@@ -267,13 +284,44 @@ export function MultiplayerBroadcast({
   const feedIncidents = (fixture.incidents ?? [])
     .map((incident, index) => ({ kind: 'incident' as const, minute: incident.minute, index, incident }))
     .filter(({ incident, index }) => presentation.incidents(incident, index))
+  const visibleKicks = frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks
+  const shootoutRef = useRef<HTMLDivElement>(null)
+  const shootoutId = useId()
+  const pendingDraw = useRef<{ onDraw: BroadcastDraw; pending: boolean } | null>(null)
+  const onBroadcastDraw = useCallback((gl: Parameters<BroadcastDraw>[0]) => {
+    const draw = pendingDraw.current
+    if (!draw) return
+    pendingDraw.current = null
+    draw.onDraw(gl)
+    return () => draw.pending
+  }, [])
+  const waitForDraw = useCallback((onDraw: BroadcastDraw) => {
+    const draw = { onDraw, pending: true }
+    pendingDraw.current = draw
+    return () => {
+      if (pendingDraw.current === draw) pendingDraw.current = null
+      draw.pending = false
+    }
+  }, [])
+  const shootoutFrame = playSounds && sceneReady && matchDone && visibleKicks > 0 ? `${shootoutId}-${fixtureId}-${visibleKicks}` : undefined
   const cues = multiplayerBroadcastCues(fixture, presentedClock, presentation, pending?.moment ?? null,
-    frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks, sceneTimedOut)
+    matchDone ? visibleKicks : 0, sceneTimedOut)
   const cueKey = cues.join(' ')
   const playedCues = useRef<Set<string> | null>(null)
-  const lastSoundedFrame = useRef<Promise<void> | undefined>(undefined)
+  const [radioReveal, setRadioReveal] = useState<{ cue: string | null; earlier: ReadonlySet<string> } | null>(null)
+  const radioCatchUp = sceneTimedOut && playSounds
+  const radioCueShown = (cue: string) => !radioCatchUp || radioReveal?.earlier.has(cue) || cue === radioReveal?.cue
+  const radioCue = radioReveal?.cue
+  const radioFrame = radioCatchUp && radioCue ? `${shootoutId}-${fixtureId}-radio-${radioCue}` : undefined
+  const radioFrameRef = useRef<HTMLElement>(null)
+  const setRadioFrame = useCallback((node: HTMLElement | null) => { radioFrameRef.current = node }, [])
+  const radioMarkerFor = (cue: string) => radioFrame && radioCue === cue ? { id: radioFrame, ref: setRadioFrame } : undefined
+  const lastSoundedFrame = useRef<Promise<boolean | void> | undefined>(undefined)
   useLayoutEffect(() => {
+    const audio = activeAudio.current
     if (!playSounds) {
+      for (const cue of audio) cue.cancel()
+      audio.clear()
       playedCues.current = null
       return
     }
@@ -282,6 +330,7 @@ export function MultiplayerBroadcast({
     // What was on screen before the sound was on is not news.
     if (!played) {
       playedCues.current = new Set(presented)
+      if (sceneTimedOut) setRadioReveal({ cue: null, earlier: new Set(presented) })
       if (broadcastFinal) setClosingCuesStarted(true)
       return
     }
@@ -294,62 +343,124 @@ export function MultiplayerBroadcast({
       played.add(cue)
       const sound = multiplayerCueSound(fixture, cue, mySide)
       if (!sound) return
-      const audioEnd = CUE_SOUNDS[sound]()
-      if (audioEnd === undefined) return
-      cueEndsAt.current = {
-        wall: Math.max(cueEndsAt.current.wall, performance.now() + BROADCAST_SOUND_DURATION_MS[sound]),
-        audio: Math.max(cueEndsAt.current.audio, audioEnd),
-      }
+      pendingAudio(audio)
+      const playback = CUE_SOUNDS[sound](true)
+      if (playback) audio.add(playback)
     }
     if (!sceneTimedOut) {
       const presented = queue.presented
       const announceFrame = () => {
         lastSoundedFrame.current = presented
-        next.forEach(announce)
+        for (const cue of next) announce(cue)
         if (broadcastFinal) setClosingCuesStarted(true)
       }
       // React committed the scoreboard and HUD. Wait for the renderer's matching visible
       // frame; later room snapshots may replace this effect while that frame is pending.
-      if (sceneReady && presented && presented !== lastSoundedFrame.current) {
-        let current = true
-        void presented.then(() => { if (current) announceFrame() })
-        return () => { current = false }
+      let current = true
+      let stopWaitingForKick: (() => void) | undefined
+      const waitForKick = (shown?: boolean | void) => {
+        if (!current) return
+        if (shown === false) {
+          onPresentationTimeout()
+        } else if (shootoutFrame && next.some(cue => cue.startsWith('kick:'))) {
+          stopWaitingForKick = afterBroadcastFrame(shootoutRef.current, shootoutFrame, kickShown => {
+            if (kickShown) announceFrame()
+            else onPresentationTimeout()
+          }, waitForDraw)
+        } else {
+          announceFrame()
+        }
       }
-      announceFrame()
-      return
+      if (sceneReady && presented && presented !== lastSoundedFrame.current) {
+        void presented.then(waitForKick)
+      } else {
+        waitForKick()
+      }
+      return () => {
+        current = false
+        stopWaitingForKick?.()
+      }
     }
 
-    // The radio paints the latest room frame immediately. Play any sounds the stalled 3D
-    // scene missed in order, waiting for the current envelope to finish before the next one.
+    // The score and clock go straight to the room frame. Reveal each queued commentary
+    // line only once the preceding sound has finished, then give that DOM commit a paint.
     if (broadcastFinal) setClosingCuesStarted(false)
     let timer: number | undefined
+    let stopWaitingForLine: (() => void) | undefined
     let index = 0
-    const advance = () => {
-      while (index < next.length) {
-        const remaining = Math.max(
-          cueEndsAt.current.wall - performance.now(),
-          broadcastSoundRemainingMs(cueEndsAt.current.audio),
-        )
-        if (remaining > 0) {
-          timer = window.setTimeout(advance, Math.ceil(remaining))
-          return
-        }
-        announce(next[index++])
-      }
+    const discardRemaining = () => {
+      for (const cue of next) played.add(cue)
+      setRadioReveal({ cue: null, earlier: new Set(played) })
       if (broadcastFinal) setClosingCuesStarted(true)
     }
+    const advance = () => {
+      const cue = next[index]
+      if (cue === undefined) {
+        if (broadcastFinal) setClosingCuesStarted(true)
+        return
+      }
+      const { remaining, canceled } = pendingAudio(audio)
+      if (canceled) {
+        discardRemaining()
+      } else if (remaining > 0) {
+        timer = window.setTimeout(advance, Math.ceil(remaining))
+      } else if (radioCue !== cue) {
+        setRadioReveal({ cue, earlier: new Set(played) })
+      } else {
+        stopWaitingForLine = afterBroadcastFrame(radioFrameRef.current, radioFrame ?? '', shown => {
+          if (!shown) {
+            discardRemaining()
+            return
+          }
+          announce(cue)
+          index++
+          advance()
+        })
+      }
+    }
     advance()
-    return () => window.clearTimeout(timer)
-  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented])
+    return () => {
+      window.clearTimeout(timer)
+      stopWaitingForLine?.()
+    }
+  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented, shootoutFrame, waitForDraw, radioCue, radioFrame, onPresentationTimeout])
 
-  const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents]
-    .sort((a, b) => a.minute - b.minute || (a.kind === 'incident' ? -1 : 1) || a.index - b.index)
+  const radioWhistles = radioCatchUp ? [90, ...(duration > 90 ? [duration] : [])]
+    .filter(minute => cues.includes(`fulltime:${minute}`) && radioCueShown(`fulltime:${minute}`))
+    .map(minute => ({ kind: 'whistle' as const, minute, index: 0 })) : []
+  const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents, ...radioWhistles]
+    .filter(item => {
+      if (!radioCatchUp || item.kind === 'whistle') return true
+      if (item.kind === 'goal') return radioCueShown(`goal:${item.index}`)
+      if (item.incident.icon === '⚪' && !radioCueShown(`whistle:${item.index}`)) return false
+      if (item.incident.penalty !== 'scored') return true
+      const goal = fixture.events?.findIndex(event => event.penalty && event.minute === item.minute && event.team === item.incident.team) ?? -1
+      return goal < 0 || radioCueShown(`goal:${goal}`)
+    })
+    .sort((a, b) => a.minute - b.minute ||
+      Number(a.kind === 'whistle') - Number(b.kind === 'whistle') ||
+      Number(a.kind === 'goal') - Number(b.kind === 'goal') || a.index - b.index)
     .map((item) => {
+      if (item.kind === 'whistle') {
+        return {
+          key: `fulltime-${item.minute}`,
+          minute: item.minute,
+          className: 'incident',
+          frameMarker: radioMarkerFor(`fulltime:${item.minute}`),
+          content: duration > 90 && item.minute === 90
+            ? L('Fim do tempo normal', 'End of regular time', 'Fin del tiempo reglamentario')
+            : L('Apito final', 'Final whistle', 'Pitazo final'),
+        }
+      }
       if (item.kind === 'incident') {
+        const goal = item.incident.penalty === 'scored'
+          ? fixture.events?.findIndex(event => event.penalty && event.minute === item.minute && event.team === item.incident.team) ?? -1
+          : -1
         return {
           key: `i-${item.minute}-${item.index}`,
           minute: item.minute,
           className: 'incident',
+          frameMarker: radioMarkerFor(goal < 0 ? `whistle:${item.index}` : `goal:${goal}`),
           content: <>{item.incident.icon} {incidentText(item.incident, mySide)}</>,
         }
       }
@@ -359,6 +470,7 @@ export function MultiplayerBroadcast({
         key: `g-${event.minute}-${event.team}-${item.index}`,
         minute: event.minute,
         className: ours ? 'ours' : 'theirs',
+        frameMarker: radioMarkerFor(`goal:${item.index}`),
         content: broadcastGoalText({
           ours,
           scorer: event.scorer,
@@ -367,34 +479,39 @@ export function MultiplayerBroadcast({
         }),
       }
     })
-  const shownShootout = (fixture.shootout ?? []).slice(0, frameFinal ? undefined : frameKicks)
+  const shownShootout = (fixture.shootout ?? []).slice(0, visibleKicks).filter((_, index) => radioCueShown(`kick:${index}`))
+  const displayedPenaltyScore = radioCatchUp ? shootoutScoreAt(fixture, shownShootout.length) : framePenaltyScore
+  const displayedKicks = radioCatchUp ? shownShootout.length : frameKicks
+  const displayedShootoutFinal = frameFinal && (!radioCatchUp || displayedKicks === visibleKicks)
   const myShootout = shownShootout.filter((kick) => kick.team === mySide)
   const oppShootout = shownShootout.filter((kick) => kick.team !== mySide)
   const myShootoutGoals = myShootout.filter((kick) => kick.scored).length
   const oppShootoutGoals = oppShootout.filter((kick) => kick.scored).length
-  const lastKick = frameKicks > 0 ? (fixture.shootout ?? [])[Math.min(frameKicks, fixture.shootout?.length ?? 0) - 1] : null
+  const lastKick = shownShootout[Math.min(displayedKicks, shownShootout.length) - 1]
   const myName = perspectiveHome ? fixture.homeName : fixture.awayName
   const oppName = perspectiveHome ? fixture.awayName : fixture.homeName
   const shootout = matchDone && (fixture.shootout?.length ?? 0) > 0
     ? <BroadcastShootout
+        frameMarker={shootoutFrame ? { id: shootoutFrame, ref: shootoutRef } :
+          radioCue?.startsWith('kick:') ? radioMarkerFor(radioCue) : undefined}
         ours={{
           name: myName,
           kicks: myShootout,
-          score: perspectiveHome ? framePenaltyScore.home : framePenaltyScore.away,
+          score: perspectiveHome ? displayedPenaltyScore.home : displayedPenaltyScore.away,
         }}
         theirs={{
           name: oppName,
           kicks: oppShootout,
-          score: perspectiveHome ? framePenaltyScore.away : framePenaltyScore.home,
+          score: perspectiveHome ? displayedPenaltyScore.away : displayedPenaltyScore.home,
         }}
-        call={frameKicks === 0 ? {
+        call={displayedKicks === 0 ? {
           className: 'incident',
           content: L('Vai começar a disputa.', 'The shootout is about to start.', 'Va a empezar la tanda.'),
-        } : !frameFinal && lastKick ? {
+        } : !displayedShootoutFinal && lastKick ? {
           className: lastKick.team === mySide ? 'ours' : 'theirs',
           content: <>{lastKick.taker} — {lastKick.scored ? L('GOL! ⚽', 'SCORES! ⚽', '¡GOL! ⚽') : L('PERDEU! 🧤', 'MISSES! 🧤', '¡FALLA! 🧤')}</>,
         } : undefined}
-        banner={frameFinal && fixture.penaltyHomeGoals != null && fixture.penaltyAwayGoals != null ? {
+        banner={displayedShootoutFinal && fixture.penaltyHomeGoals != null && fixture.penaltyAwayGoals != null ? {
           className: !hasMe ? 'neutral' : fixture.winnerPlayerId === meId ? 'ours' : 'theirs',
           score: `${myShootoutGoals}–${oppShootoutGoals}`,
           content: !hasMe
@@ -424,7 +541,9 @@ export function MultiplayerBroadcast({
             <MultiplayerMatchPitch
               onUnavailable={onUnavailable}
               onPresentationTimeout={onPresentationTimeout}
+              presentationTimedOut={sceneTimedOut}
               onStatusChange={handleStatus}
+              onBroadcastDraw={onBroadcastDraw}
               fixture={fixture}
               homeProfile={{ identity: homeIdentity, patron: homePatron }}
               awayProfile={{ identity: awayIdentity, patron: awayPatron }}

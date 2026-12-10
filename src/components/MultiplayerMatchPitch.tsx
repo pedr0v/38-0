@@ -8,14 +8,16 @@ import { LazyMatchPitchViewer } from './LazyMatchPitchViewer'
 interface Props {
   onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
   onPresentationTimeout: () => void
+  presentationTimedOut: boolean
+  onBroadcastDraw: ComponentProps<typeof LazyMatchPitchViewer>['onBroadcastDraw']
   onStatusChange: (status: MatchPitchStatus | null) => void
   fixture: MultiplayerLiveFixture
   // The moment the scene acts out now. The broadcast holds it, and everything after it, until the
   // scene reports it through onGoal or onPenalty.
   nextGoal: Sim3DGoal | null
   nextPenalty: Sim3DPenalty | null
-  onGoal: (goal: Sim3DGoal, presented?: Promise<void>) => void
-  onPenalty: (penalty: Sim3DPenalty, presented?: Promise<void>) => void
+  onGoal: (goal: Sim3DGoal, presented?: Promise<boolean | void>) => void
+  onPenalty: (penalty: Sim3DPenalty, presented?: Promise<boolean | void>) => void
   clock: number
   clockLabel: string
   duration: number
@@ -30,25 +32,27 @@ interface Props {
 
 export function MultiplayerMatchPitch({
   fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId,
-  onUnavailable, onPresentationTimeout, onStatusChange, nextGoal, nextPenalty, onGoal, onPenalty,
+  onUnavailable, onPresentationTimeout, presentationTimedOut, onStatusChange, onBroadcastDraw, nextGoal, nextPenalty, onGoal, onPenalty,
 }: Props) {
   const displayClock = Math.min(clock, duration)
   const presenting = nextGoal ?? nextPenalty
   // A scene that never reaches the moment would hold the broadcast forever: drop to the radio.
   useEffect(() => {
-    if (!presenting) return
-    const timer = window.setTimeout(() => {
-      onPresentationTimeout()
+    if (presentationTimedOut) {
       onUnavailable('presentation-timeout')
-    }, 30_000)
+      return
+    }
+    if (!presenting) return
+    const timer = window.setTimeout(onPresentationTimeout, 30_000)
     return () => window.clearTimeout(timer)
-  }, [presenting, onPresentationTimeout, onUnavailable])
+  }, [presenting, presentationTimedOut, onPresentationTimeout, onUnavailable])
 
   return (
     <LazyMatchPitchViewer
       matchKey={fixture.id}
       onUnavailable={onUnavailable}
       onStatusChange={onStatusChange}
+      onBroadcastDraw={onBroadcastDraw}
       clock={displayClock}
       clockLabel={clockLabel}
       matchEnd={duration}

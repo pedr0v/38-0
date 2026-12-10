@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type Key,
   type ReactNode,
+  type Ref,
 } from 'react'
 import { L } from '../i18n'
 import '../screens/GameEditorial.css'
@@ -97,6 +98,7 @@ export interface BroadcastFeedEvent {
   minute?: number
   className?: string
   content: ReactNode
+  frameMarker?: { id: string; ref: Ref<HTMLSpanElement> }
 }
 
 interface BroadcastCommentaryProps {
@@ -126,7 +128,10 @@ export function BroadcastCommentary({ events, emptyText, afterEmpty, afterEvents
       {afterEmpty}
       {events.map((event) => (
         <div key={event.key} className={`event${event.className ? ` ${event.className}` : ''}`}>
-          {event.minute != null && <time className="event-minute">{event.minute}′</time>}<span className="event-copy">{event.content}</span>
+          {event.minute != null && <time className="event-minute">{event.minute}′</time>}
+          <span className="event-copy" ref={event.frameMarker?.ref} {...{ elementtiming: event.frameMarker?.id }}>
+            {event.content}
+          </span>
         </div>
       ))}
       {afterEvents}
@@ -145,6 +150,7 @@ export interface BroadcastShootoutSide {
 }
 
 interface BroadcastShootoutProps {
+  frameMarker?: { id: string; ref: Ref<HTMLDivElement> }
   ours: BroadcastShootoutSide
   theirs: BroadcastShootoutSide
   call?: {
@@ -158,10 +164,11 @@ interface BroadcastShootoutProps {
   }
 }
 
-export function BroadcastShootout({ ours, theirs, call, banner }: BroadcastShootoutProps) {
+export function BroadcastShootout({ ours, theirs, call, banner, frameMarker }: BroadcastShootoutProps) {
+  const timing = frameMarker && { ref: frameMarker.ref, elementtiming: frameMarker.id }
   return (
     <div className="shootout">
-      <div className="shootout-title">🥅 {L('DISPUTA DE PÊNALTIS', 'PENALTY SHOOTOUT', 'TANDA DE PENALES')}</div>
+      <div className="shootout-title" key={!call && !banner ? frameMarker?.id : undefined} {...(!call && !banner ? timing : undefined)}>🥅 {L('DISPUTA DE PÊNALTIS', 'PENALTY SHOOTOUT', 'TANDA DE PENALES')}</div>
       <div className="so-row ours">
         <span className="so-name">{ours.name}</span>
         <span className="so-marks">{ours.kicks.map((kick, index) => <span key={index} className={`so-mark ${kick.scored ? 'go' : 'miss'}`} />)}</span>
@@ -172,9 +179,9 @@ export function BroadcastShootout({ ours, theirs, call, banner }: BroadcastShoot
         <span className="so-marks">{theirs.kicks.map((kick, index) => <span key={index} className={`so-mark ${kick.scored ? 'go' : 'miss'}`} />)}</span>
         <span className="so-tally">{theirs.score}</span>
       </div>
-      {call && <div className={`so-call ${call.className}`}>{call.content}</div>}
+      {call && <div className={`so-call ${call.className}`} key={!banner ? frameMarker?.id : undefined} {...(!banner ? timing : undefined)}>{call.content}</div>}
       {banner && (
-        <div className={`pens-banner ${banner.className}`}>
+        <div className={`pens-banner ${banner.className}`} key={frameMarker?.id} {...timing}>
           🥅 <strong>{banner.score}</strong> · {banner.content}
         </div>
       )}

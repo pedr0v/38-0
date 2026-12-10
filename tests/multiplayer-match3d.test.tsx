@@ -3,7 +3,7 @@ import './dom-setup'
 import { useEffect } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
+import { MULTIPLAYER_ENDING_HOLD_MS, MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
 import { setLang } from '../src/i18n'
 import type { MultiplayerSnapshot } from '../src/multiplayer'
 import type { MultiplayerLiveState, MultiplayerRoom } from '../src/multiplayer'
@@ -330,6 +330,13 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     ],
   }
   const radioText = (incident: { text: string }) => incident.text
+  // A 90-minute fixture whose last goal comes at the 90th minute, with the full-time whistle.
+  const late = {
+    ...match, id: 'fixture-late', duration: 90, homeGoals: 2, awayGoals: 2,
+    winnerPlayerId: null, penaltyHomeGoals: null, penaltyAwayGoals: null, shootout: [],
+    events: [...match.events.slice(0, 3), { minute: 90, team: 'away' as const, scorer: 'Ivo' }],
+    incidents: match.incidents.slice(0, 2),
+  }
 
   async function live(clock: number, props: Partial<typeof base> = {}) {
     renderer.enabled = true
@@ -491,10 +498,11 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(screen.getByText('2 × 1')).toBeTruthy()
   })
 
-  it('reports the presentation as playing, held past the room clock, then ended at the whistle', async () => {
+  it('reports the presentation as playing, held past the room clock, then ended once the whistle is over', async () => {
     const reports: Array<[string, string | null]> = []
     const onPresentation = (id: string, state: string | null) => { reports.push([id, state]) }
     const { view, at } = await live(100, { fixture, onPresentation } as Partial<typeof base>)
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] })
     const last = () => reports.at(-1)
     expect(last()).toEqual([fixture.id, 'playing'])
     view.rerender(at(128, { home: 1, away: 1 }, { clockLabel: 'PENALTIES', shownKicks: 2, final: true, penaltyScore: { home: 1, away: 0 } }))
@@ -504,10 +512,49 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     tick(20)
     expect(last()).toEqual([fixture.id, 'held'])
     tick(10)
+    // The last kick is on screen with its sound: the broadcast keeps it there, still 'held', until
+    // that sound is over, so the room cannot open the next round on top of it.
     expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+    expect(sounds.heard.at(-1)).toBe('groan')
+    const heard = sounds.heard.length
+    expect(last()).toEqual([fixture.id, 'held'])
+    act(() => vi.advanceTimersByTime(MULTIPLAYER_ENDING_HOLD_MS - 1))
+    expect(last()).toEqual([fixture.id, 'held'])
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+    act(() => vi.advanceTimersByTime(1))
     expect(last()).toEqual([fixture.id, 'ended'])
+    expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+    expect(sounds.heard).toHaveLength(heard)
     view.unmount()
     expect(last()).toEqual([fixture.id, null])
+  })
+
+  it('keeps a goal at the 90th minute and the full-time whistle on screen before it reports ended', async () => {
+    const reports: Array<[string, string | null]> = []
+    const onPresentation = (id: string, state: string | null) => { reports.push([id, state]) }
+    const { view, at } = await live(85, { fixture: late, duration: 90, onPresentation } as Partial<typeof base>)
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] })
+    const last = () => reports.at(-1)
+    view.rerender(at(90, { home: 2, away: 2 }, { final: true }))
+    expect(last()).toEqual([late.id, 'held'])
+    expect(screen.getByText('2 × 1')).toBeTruthy()
+    act(() => scene().onGoal?.(scene().nextGoal!))
+    // The goal, the whistle and the final score come out together and stay for the whole whistle.
+    expect(screen.getByText('2 × 2')).toBeTruthy()
+    expect(sounds.heard.slice(-2)).toEqual(['roar', 'full time'])
+    expect(last()).toEqual([late.id, 'held'])
+    act(() => vi.advanceTimersByTime(MULTIPLAYER_ENDING_HOLD_MS - 1))
+    expect(last()).toEqual([late.id, 'held'])
+    act(() => vi.advanceTimersByTime(1))
+    expect(last()).toEqual([late.id, 'ended'])
+    expect(screen.getByText('2 × 2')).toBeTruthy()
+  })
+
+  it('reports ended at once for a fixture that was already over when the broadcast opened', async () => {
+    const reports: Array<[string, string | null]> = []
+    render(<MultiplayerBroadcast {...base} fixture={late} duration={90} incidentText={radioText} clock={90} clockLabel="90′"
+      score={{ home: 2, away: 2 }} final onPresentation={(id, state) => { reports.push([id, state]) }} />)
+    expect(reports.at(-1)).toEqual([late.id, 'ended'])
   })
 
   it('stays quiet for a match the viewer only watches', async () => {

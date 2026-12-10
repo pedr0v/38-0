@@ -52,6 +52,7 @@ function whistle(c: AudioContext, at: number, dur: number): void {
 }
 
 // Crowd: filtered white noise with an envelope.
+const CROWD_ONSET = 0.012
 function crowd(c: AudioContext, at: number, dur: number, peak: number, freq: number, rise: number): void {
   const n = Math.floor(c.sampleRate * dur)
   const buf = c.createBuffer(1, n, c.sampleRate)
@@ -64,8 +65,11 @@ function crowd(c: AudioContext, at: number, dur: number, peak: number, freq: num
   filter.frequency.value = freq
   filter.Q.value = 0.6
   const g = c.createGain()
+  // Audible from its first milliseconds, then swelling to its peak: an exponential ramp from
+  // silence alone stays inaudible for most of the rise and leaves the crowd behind the play.
   g.gain.setValueAtTime(0.0001, at)
-  g.gain.exponentialRampToValueAtTime(peak, at + rise)
+  g.gain.linearRampToValueAtTime(peak * 0.3, at + CROWD_ONSET)
+  g.gain.exponentialRampToValueAtTime(peak, at + Math.max(rise, CROWD_ONSET * 2))
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur)
   src.connect(filter)
   filter.connect(g)

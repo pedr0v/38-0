@@ -1,6 +1,6 @@
 import type { ClubIdentity } from '../clubIdentity'
 import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   multiplayerFixtureBroadcastComplete,
   multiplayerLiveTickMs,
@@ -42,6 +42,12 @@ import {
 
 type FixtureSide = 'home' | 'away'
 export type MultiplayerPresentationState = 'playing' | 'held' | 'ended'
+
+// How long the last frame of a fixture (its final score, commentary and round) stays on screen
+// before the broadcast reports 'ended' and the screen may open the round's actions or move to the
+// next round: longer than the closing sound it plays (the full-time whistle, 1.25 s, or the crowd
+// on the last shootout kick, 1.6 s), so neither the frame nor its sound is cut by the next round.
+export const MULTIPLAYER_ENDING_HOLD_MS = 1800
 
 interface MultiplayerBroadcastProps {
   homeIdentity?: ClubIdentity
@@ -226,7 +232,18 @@ export function MultiplayerBroadcast({
   const matchDone = presentedClock >= duration && hiddenGoals.length === 0 && !pending
   const broadcastFinal = frameFinal && matchDone
   const fixtureId = fixture.id
-  const presentationState: MultiplayerPresentationState = broadcastFinal ? 'ended' : final ? 'held' : 'playing'
+  // A broadcast that opens on a finished fixture has nothing left to play. One that reaches its
+  // ending on screen keeps it there for MULTIPLAYER_ENDING_HOLD_MS before it reports 'ended'.
+  const [endingShown, setEndingShown] = useState(broadcastFinal)
+  if (!broadcastFinal && endingShown) setEndingShown(false)
+  useEffect(() => {
+    if (!broadcastFinal || endingShown) return
+    const timer = window.setTimeout(() => setEndingShown(true), MULTIPLAYER_ENDING_HOLD_MS)
+    return () => window.clearTimeout(timer)
+  }, [broadcastFinal, endingShown])
+  const presentationState: MultiplayerPresentationState = broadcastFinal && endingShown
+    ? 'ended'
+    : final || broadcastFinal ? 'held' : 'playing'
   useEffect(() => {
     onPresentation?.(fixtureId, presentationState)
   }, [fixtureId, presentationState, onPresentation])
@@ -245,7 +262,9 @@ export function MultiplayerBroadcast({
     frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks)
   const cueKey = cues.join(' ')
   const playedCues = useRef<Set<string> | null>(null)
-  useEffect(() => {
+  // The sounds start in the commit that draws their frame, before the browser paints it: a passive
+  // effect would run after the paint and leave the crowd a frame or more behind the scoreboard.
+  useLayoutEffect(() => {
     if (!playSounds) {
       playedCues.current = null
       return

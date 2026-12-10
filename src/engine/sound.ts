@@ -91,7 +91,7 @@ const BROADCAST_AUDIO_STALL_MS = 5000
 
 export interface BroadcastSoundPlayback {
   // null means playback was canceled because the audio clock failed to complete the cue.
-  remainingMs: () => number | null
+  remainingMs: (waitForResume?: boolean) => number | null
   cancel: () => void
 }
 
@@ -124,7 +124,7 @@ function playReaction(
     }
     return {
       cancel,
-      remainingMs() {
+      remainingMs(waitForResume = false) {
         if (!active) return 0
         // The output cursor can trail rendering by the device buffer. When the browser
         // reports it, wait until that cursor has also reached the end of the cue.
@@ -135,7 +135,9 @@ function playReaction(
           cancel()
           return 0
         }
-        const budget = deadline - performance.now()
+        // A catch-up broadcast still owns the round while audio is suspended. Its
+        // pending cues follow the audio clock through a background/foreground cycle.
+        const budget = waitForResume ? Infinity : deadline - performance.now()
         if (c.state === 'closed' || budget <= 0) {
           cancel()
           return null

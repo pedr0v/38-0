@@ -114,7 +114,7 @@ it.each([
   view.rerender(<MultiplayerBroadcast {...props} fixture={structuredClone(match)} clock={75} score={{ home: 3, away: 1 }} />)
   expect(scene().nextGoal).toBe(first)
   expect(screen.getByText('1 × 0')).toBeTruthy()
-  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] })
   try {
     act(() => scene().onGoal?.({ ...first }))
     expect(screen.getByText('2 × 0')).toBeTruthy()
@@ -335,11 +335,10 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     })
     return isPending
   }
-  // The fence is polled first, then the renderer gives the completed draw a frame.
+  // The submitted draw is fenced while the browser composes the overlay.
   const paint = () => {
     draw()
-    act(() => vi.advanceTimersToNextFrame())
-    act(() => vi.advanceTimersToNextFrame())
+    act(() => vi.advanceTimersByTime(55))
   }
   // The viewer plays away: an away goal is a roar, a home goal a groan.
   const match = {
@@ -377,7 +376,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     fireEvent.click(screen.getByRole('button', { name: '3D' }))
     await act(async () => { await vi.dynamicImportSettled() })
     await screen.findByLabelText('Fixture pitch')
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] })
     return { view, at }
   }
   afterEach(() => {
@@ -662,6 +661,16 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     view.rerender(at(129, { home: 1, away: 1 }, { ...final, fixture: structuredClone(fixture) }))
     paint()
     expect(sounds.heard).toEqual(['roar', 'groan'])
+  })
+
+  it('plays a revealed kick using the last pitch draw when the next renderer callback is delayed', async () => {
+    const { view, at } = await live(120, { fixture })
+    draw()
+    view.rerender(at(124, { home: 1, away: 1 }, { shownKicks: 1, penaltyScore: { home: 1, away: 0 } }))
+    expect(screen.getByText(/Alex — SCORES!/)).toBeTruthy()
+    expect(sounds.heard).toEqual([])
+    act(() => vi.advanceTimersByTime(100))
+    expect(sounds.heard).toEqual(['roar'])
   })
 
   it('finishes the extra-time reaction and whistle before revealing the first kick', async () => {

@@ -100,8 +100,8 @@ const tick = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 const frame = () => act(() => vi.advanceTimersToNextFrame())
 const paint = () => { frame(); frame() }
 
-async function reachTimeout(present?: () => void) {
-  const onPresentation = vi.fn()
+async function reachTimeout(present?: () => void, report?: (state: string | null) => void) {
+  const onPresentation = vi.fn((_id: string, state: string | null) => report?.(state))
   const at = (clock: number) => <MultiplayerBroadcast {...broadcastProps} fixture={match} duration={90}
     clock={clock} clockLabel={`${clock}′`} score={clock === 20 ? { home: 0, away: 0 } : { home: 1, away: 1 }}
     final={clock === 90} playSounds onPresentation={onPresentation} />
@@ -191,14 +191,42 @@ it('serializes the catch-up on the audio clock and holds through a suspended fin
   expect(audio.starts).toHaveLength(5)
 })
 
-it('disconnects a stalled cue and releases the round without scheduling the remaining sounds', async () => {
-  const presentation = await reachTimeout()
-  audio.suspend()
-  tick(6200)
-  tick(1800)
-  expect(presentation).toHaveBeenLastCalledWith(match.id, 'ended')
-  expect(audio.disconnects).toBeGreaterThan(0)
-  audio.allowPlayback()
-  tick(2000)
-  expect(audio.starts.map(cue => cue.type)).toEqual(['crowd'])
+it('holds a queued round through a long hidden audio suspension and finishes the unheard cues in order', async () => {
+  let nextRoundWaiting = false
+  const startNextRound = vi.fn()
+  const presentation = await reachTimeout(undefined, state => {
+    if (nextRoundWaiting && state === 'ended') startNextRound()
+  })
+  tick(200)
+  const visibility = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+  try {
+    fireEvent(document, new Event('visibilitychange'))
+    audio.suspend()
+    nextRoundWaiting = true
+    tick(10_000)
+    expect(presentation).toHaveBeenLastCalledWith(match.id, 'held')
+    expect(startNextRound).not.toHaveBeenCalled()
+    expect(audio.starts.map(cue => cue.type)).toEqual(['crowd'])
+    expect(audio.disconnects).toBe(0)
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+
+    visibility.mockReturnValue(false)
+    fireEvent(document, new Event('visibilitychange'))
+    audio.allowPlayback()
+    tick(1401)
+    expect(screen.getByText(/Sam/)).toBeTruthy()
+    paint()
+    tick(1601)
+    expect(screen.getByText('Final whistle')).toBeTruthy()
+    paint()
+    expect(audio.starts.map(cue => cue.type)).toEqual(['crowd', 'crowd', 'whistle', 'whistle', 'whistle'])
+    expect(audio.starts[3].at - audio.starts[2].at).toBeCloseTo(0.3)
+    expect(audio.starts[4].at - audio.starts[2].at).toBeCloseTo(0.6)
+    expect(startNextRound).not.toHaveBeenCalled()
+    tick(1800)
+    expect(presentation).toHaveBeenLastCalledWith(match.id, 'ended')
+    expect(startNextRound).toHaveBeenCalledTimes(1)
+  } finally {
+    visibility.mockRestore()
+  }
 })

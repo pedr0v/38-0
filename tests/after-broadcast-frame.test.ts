@@ -93,21 +93,22 @@ it('acknowledges a fenced pitch reveal even if its next frame callback is delaye
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
 })
 
-it('settles on a separate frame after observing the fence signal, without Element Timing', () => {
+it('acknowledges a fenced overlay without waiting for more animation callbacks', () => {
   vi.useFakeTimers()
   const score = visibleScore()
   const elementTiming = stubElementTiming(false)
   const { gl, deleteSync } = fencedFrame()
   const onSettled = vi.fn()
+  vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
   afterBroadcastFrame(score, 'goal', onSettled, onDraw => {
     onDraw(gl)
     return () => {}
   })
 
   expect(onSettled).not.toHaveBeenCalled()
-  vi.advanceTimersToNextFrame()
+  vi.advanceTimersByTime(54)
   expect(onSettled).not.toHaveBeenCalled()
-  vi.advanceTimersToNextFrame()
+  vi.advanceTimersByTime(1)
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
 
   elementTiming.acknowledge()

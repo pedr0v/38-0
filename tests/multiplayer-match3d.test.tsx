@@ -104,7 +104,7 @@ it.each([
   view.rerender(<MultiplayerBroadcast {...props} fixture={structuredClone(match)} clock={75} score={{ home: 3, away: 1 }} />)
   expect(scene().nextGoal).toBe(first)
   expect(screen.getByText('1 × 0')).toBeTruthy()
-  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
   try {
     act(() => scene().onGoal?.({ ...first }))
     expect(screen.getByText('2 × 0')).toBeTruthy()
@@ -312,6 +312,10 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
   type SceneProps = Parameters<typeof import('../src/components/MatchPitch3D').MatchPitch3D>[0]
   const scene = () => renderer.props.mock.lastCall?.[0] as SceneProps
   const tick = (minutes = 1) => act(() => vi.advanceTimersByTime(240 * minutes))
+  const paint = () => {
+    act(() => vi.advanceTimersToNextFrame())
+    act(() => vi.advanceTimersToNextFrame())
+  }
   // The viewer plays away: an away goal is a roar, a home goal a groan.
   const match = {
     ...fixture,
@@ -347,7 +351,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     const view = render(at(clock, { home: 0, away: 0 }))
     fireEvent.click(screen.getByRole('button', { name: '3D' }))
     await screen.findByLabelText('Fixture pitch')
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'] })
     return { view, at }
   }
   afterEach(() => vi.useRealTimers())
@@ -362,6 +366,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(scene().nextGoal).toMatchObject({ index: 0, event: { scorer: 'Alex', team: 'user' } })
 
     act(() => scene().onGoal?.(scene().nextGoal!))
+    paint()
     expect(sounds.heard).toEqual(['groan'])
     expect(screen.getByText('1 × 0')).toBeTruthy()
     expect(screen.getByText(/Alex/)).toBeTruthy()
@@ -372,6 +377,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     tick()
     expect(scene().nextGoal).toMatchObject({ index: 1, event: { scorer: 'Sam', team: 'opp' } })
     act(() => scene().onGoal?.(scene().nextGoal!))
+    paint()
     expect(sounds.heard).toEqual(['groan', 'roar'])
     expect(screen.getByText('1 × 1')).toBeTruthy()
 
@@ -383,6 +389,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(screen.queryByText(/Penalty/)).toBeNull()
     expect(sounds.heard).toEqual(['groan', 'roar'])
     act(() => scene().onPenalty?.(call))
+    paint()
     expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle'])
     expect(screen.getByText(/Penalty/)).toBeTruthy()
 
@@ -391,6 +398,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(converted.event).toMatchObject({ scorer: 'Rui', penalty: true })
     expect(screen.queryByText(/Rui scores/)).toBeNull()
     act(() => scene().onGoal?.(converted))
+    paint()
     expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
     expect(screen.getByText('2 × 1')).toBeTruthy()
     expect(screen.getByText(/Rui scores/)).toBeTruthy()
@@ -399,9 +407,11 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     view.rerender(at(70, { home: 2, away: 2 }))
     tick(30)
     act(() => scene().onGoal?.(scene().nextGoal!))
+    paint()
     expect(sounds.heard.at(-1)).toBe('roar')
     tick(3)
     act(() => scene().onPenalty?.(scene().nextPenalty!))
+    paint()
     expect(sounds.heard.at(-1)).toBe('penalty whistle')
     tick()
     const missed = scene().nextPenalty!
@@ -423,19 +433,23 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(screen.queryByText(/Out on penalties/i)).toBeNull()
 
     act(() => scene().onGoal?.(scene().nextGoal!))
+    paint()
     expect(sounds.heard).toEqual(['roar'])
     expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('101′')
     expect(screen.getByText('1 × 1')).toBeTruthy()
     tick(18)
     expect(sounds.heard).toEqual(['roar'])
     tick()
+    paint()
     expect(sounds.heard).toEqual(['roar', 'full time'])
     expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('PENALTIES')
     tick(3)
     expect(sounds.heard).toEqual(['roar', 'full time'])
     tick()
+    paint()
     expect(sounds.heard).toEqual(['roar', 'full time', 'roar'])
     tick(4)
+    paint()
     expect(sounds.heard).toEqual(['roar', 'full time', 'roar', 'groan'])
     expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
     tick(10)
@@ -472,7 +486,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
 
   it('drops to the room frame when the scene times out on a moment, and keeps radio on request', async () => {
     const { view, at } = await live(20)
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] })
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] })
     view.rerender(at(30, { home: 1, away: 1 }))
     expect(scene().nextGoal).toMatchObject({ index: 0, event: { scorer: 'Alex' } })
     expect(screen.getByText('0 × 0')).toBeTruthy()
@@ -481,28 +495,44 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     act(() => vi.advanceTimersByTime(1))
     expect(screen.getByText('3D unavailable. Continuing on radio.')).toBeTruthy()
     expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
-    expect(sounds.heard).toEqual(['groan', 'roar'])
+    expect(sounds.heard).toEqual([])
     expect(screen.getByText('1 × 1')).toBeTruthy()
     expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('30′')
     expect(screen.getByText(/Alex/)).toBeTruthy()
     expect(screen.getByText(/Sam/)).toBeTruthy()
 
     tick(5)
-    expect(sounds.heard).toEqual(['groan', 'roar'])
+    expect(sounds.heard).toEqual([])
     view.rerender(at(36, { home: 2, away: 1 }))
-    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
+    expect(sounds.heard).toEqual(['penalty whistle', 'groan'])
     expect(screen.getByText('2 × 1')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Keep radio for the next matches', pressed: false }))
     expect(screen.getByRole('button', { name: 'Keep radio for the next matches', pressed: true })).toBeTruthy()
-    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
+    expect(sounds.heard).toEqual(['penalty whistle', 'groan'])
     expect(screen.getByText('2 × 1')).toBeTruthy()
+  })
+
+  it('keeps the final whistle when a 3D timeout skips to full time', async () => {
+    const { view, at } = await live(20, { fixture: late, duration: 90 })
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    view.rerender(at(91, { home: 2, away: 2 }, { final: true, clockLabel: '90′' }))
+    expect(scene().nextGoal?.event.minute).toBe(24)
+    expect(sounds.heard).toEqual([])
+
+    act(() => vi.advanceTimersByTime(30_000))
+    expect(screen.getByText('3D unavailable. Continuing on radio.')).toBeTruthy()
+    expect(screen.getByText('2 × 2')).toBeTruthy()
+    expect(screen.getByText(/Rui scores/)).toBeTruthy()
+    expect(sounds.heard).toEqual(['roar', 'full time'])
+    view.rerender(at(92, { home: 2, away: 2 }, { final: true, clockLabel: '90′' }))
+    expect(sounds.heard).toEqual(['roar', 'full time'])
   })
 
   it('reports the presentation as playing, held past the room clock, then ended once the whistle is over', async () => {
     const reports: Array<[string, string | null]> = []
     const onPresentation = (id: string, state: string | null) => { reports.push([id, state]) }
     const { view, at } = await live(100, { fixture, onPresentation } as Partial<typeof base>)
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] })
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] })
     const last = () => reports.at(-1)
     expect(last()).toEqual([fixture.id, 'playing'])
     view.rerender(at(128, { home: 1, away: 1 }, { clockLabel: 'PENALTIES', shownKicks: 2, final: true, penaltyScore: { home: 1, away: 0 } }))
@@ -515,6 +545,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     // The last kick is on screen with its sound: the broadcast keeps it there, still 'held', until
     // that sound is over, so the room cannot open the next round on top of it.
     expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+    paint()
     expect(sounds.heard.at(-1)).toBe('groan')
     const heard = sounds.heard.length
     expect(last()).toEqual([fixture.id, 'held'])
@@ -533,7 +564,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     const reports: Array<[string, string | null]> = []
     const onPresentation = (id: string, state: string | null) => { reports.push([id, state]) }
     const { view, at } = await live(85, { fixture: late, duration: 90, onPresentation } as Partial<typeof base>)
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout'] })
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] })
     const last = () => reports.at(-1)
     view.rerender(at(90, { home: 2, away: 2 }, { final: true }))
     expect(last()).toEqual([late.id, 'held'])
@@ -541,7 +572,11 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     act(() => scene().onGoal?.(scene().nextGoal!))
     // The goal, the whistle and the final score come out together and stay for the whole whistle.
     expect(screen.getByText('2 × 2')).toBeTruthy()
-    expect(sounds.heard.slice(-2)).toEqual(['roar', 'full time'])
+    expect(sounds.heard).toEqual([])
+    act(() => vi.advanceTimersToNextFrame())
+    expect(sounds.heard).toEqual([])
+    act(() => vi.advanceTimersToNextFrame())
+    expect(sounds.heard).toEqual(['roar', 'full time'])
     expect(last()).toEqual([late.id, 'held'])
     act(() => vi.advanceTimersByTime(MULTIPLAYER_ENDING_HOLD_MS - 1))
     expect(last()).toEqual([late.id, 'held'])

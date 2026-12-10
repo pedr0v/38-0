@@ -106,20 +106,23 @@ export function multiplayerBroadcastCues(
   presentation: MultiplayerPresentation,
   pending: MultiplayerMoment | null,
   shownKicks: number,
+  firstAudibleMinute = 0,
 ): string[] {
   // A period ends once the scene has played every moment up to its last minute.
-  const ended = (minute: number) => clock >= minute && (!pending || pending.minute > minute)
+  const ended = (minute: number) => clock >= minute && minute >= firstAudibleMinute && (!pending || pending.minute > minute)
   const cues: string[] = []
   ;(fixture.incidents ?? []).forEach((incident, index) => {
-    if (incident.icon === '⚪' && presentation.incidents(incident, index)) cues.push(`whistle:${index}`)
+    if (incident.icon === '⚪' && incident.minute >= firstAudibleMinute && presentation.incidents(incident, index)) cues.push(`whistle:${index}`)
   })
   ;(fixture.events ?? []).forEach((event, index) => {
-    if (presentation.goals(event, index)) cues.push(`goal:${index}`)
+    if (event.minute >= firstAudibleMinute && presentation.goals(event, index)) cues.push(`goal:${index}`)
   })
   if (ended(90)) cues.push('fulltime:90')
   const duration = fixtureMatchDuration(fixture)
   if (duration > 90 && ended(duration)) cues.push(`fulltime:${duration}`)
-  for (let kick = 0; kick < shownKicks; kick++) cues.push(`kick:${kick}`)
+  for (let kick = 0; kick < shownKicks; kick++) {
+    if (duration + (kick + 1) * PENALTY_KICK_BROADCAST_MINUTES >= firstAudibleMinute) cues.push(`kick:${kick}`)
+  }
   return cues
 }
 

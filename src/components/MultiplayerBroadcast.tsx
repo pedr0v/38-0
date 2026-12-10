@@ -3,6 +3,7 @@ import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   multiplayerFixtureBroadcastComplete,
+  multiplayerFixtureBroadcastDuration,
   multiplayerLiveTickMs,
   type MultiplayerLiveFixture,
   type MultiplayerLiveSpeed,
@@ -127,6 +128,15 @@ function playCue(fixture: MultiplayerLiveFixture, cue: string, mySide: FixtureSi
   if (sound) CUE_SOUNDS[sound]()
 }
 
+// Animation callbacks run before paint. Let the frame with the committed HUD and canvas
+// reach a rendering opportunity before starting Web Audio on the following frame.
+function afterBroadcastPaint(callback: () => void): () => void {
+  let frame = window.requestAnimationFrame(() => {
+    frame = window.requestAnimationFrame(callback)
+  })
+  return () => window.cancelAnimationFrame(frame)
+}
+
 export function MultiplayerBroadcast({
   fixture,
   homeIdentity,
@@ -163,6 +173,14 @@ export function MultiplayerBroadcast({
   // missed penalties. The broadcast pins the first revealed, unplayed moment so a clock tick or a
   // fresh room snapshot cannot replace it while it plays.
   const [sceneReady, setSceneReady] = useState(false)
+  const [sceneTimedOut, setSceneTimedOut] = useState(false)
+  const onPresentationTimeout = useCallback(() => setSceneTimedOut(true), [])
+  const [firstAudibleMinute, setFirstAudibleMinute] = useState<number | undefined>()
+  // Radio jumps straight to the live frame after a timeout. The old plays are still in the
+  // commentary, but their sounds expired with the frames that would have announced them.
+  if (sceneTimedOut && !sceneReady && firstAudibleMinute === undefined) {
+    setFirstAudibleMinute(Math.min(clock, multiplayerFixtureBroadcastDuration(fixture)))
+  }
   const handleStatus = useCallback((status: MatchPitchStatus | null) => setSceneReady(!!status), [])
   const [entryMinute, setEntryMinute] = useState(clock)
   if (!sceneReady && entryMinute !== clock) setEntryMinute(clock)
@@ -170,8 +188,7 @@ export function MultiplayerBroadcast({
   const [lag, setLag] = useState(0)
   const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null }>({ played: -1, active: null })
   const [held, setHeld] = useState<ActiveMoment | null>(null)
-  // Radio, or a scene that fell back to it, follows the room clock at once: the moments the scene
-  // still held are shown with the room frame, each sound once (playedCues below).
+  // Radio follows the room clock at once, including moments the scene was holding.
   if (!sceneReady && queue.active) setQueue({ played: queue.active.position, active: null })
   if (!sceneReady && lag !== 0) setLag(0)
   const pending = sceneReady ? queue.active : null
@@ -235,12 +252,14 @@ export function MultiplayerBroadcast({
   // A broadcast that opens on a finished fixture has nothing left to play. One that reaches its
   // ending on screen keeps it there for MULTIPLAYER_ENDING_HOLD_MS before it reports 'ended'.
   const [endingShown, setEndingShown] = useState(broadcastFinal)
+  const [closingCuesStarted, setClosingCuesStarted] = useState(false)
   if (!broadcastFinal && endingShown) setEndingShown(false)
+  if (!broadcastFinal && closingCuesStarted) setClosingCuesStarted(false)
   useEffect(() => {
-    if (!broadcastFinal || endingShown) return
+    if (!broadcastFinal || endingShown || (playSounds && !closingCuesStarted)) return
     const timer = window.setTimeout(() => setEndingShown(true), MULTIPLAYER_ENDING_HOLD_MS)
     return () => window.clearTimeout(timer)
-  }, [broadcastFinal, endingShown])
+  }, [broadcastFinal, closingCuesStarted, endingShown, playSounds])
   const presentationState: MultiplayerPresentationState = broadcastFinal && endingShown
     ? 'ended'
     : final || broadcastFinal ? 'held' : 'playing'
@@ -259,11 +278,9 @@ export function MultiplayerBroadcast({
     .map((incident, index) => ({ kind: 'incident' as const, minute: incident.minute, index, incident }))
     .filter(({ incident, index }) => presentation.incidents(incident, index))
   const cues = multiplayerBroadcastCues(fixture, presentedClock, presentation, pending?.moment ?? null,
-    frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks)
+    frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks, firstAudibleMinute)
   const cueKey = cues.join(' ')
   const playedCues = useRef<Set<string> | null>(null)
-  // The sounds start in the commit that draws their frame, before the browser paints it: a passive
-  // effect would run after the paint and leave the crowd a frame or more behind the scoreboard.
   useLayoutEffect(() => {
     if (!playSounds) {
       playedCues.current = null
@@ -274,14 +291,24 @@ export function MultiplayerBroadcast({
     // What was on screen before the sound was on is not news.
     if (!played) {
       playedCues.current = new Set(presented)
+      if (broadcastFinal) setClosingCuesStarted(true)
       return
     }
-    for (const cue of presented) {
-      if (played.has(cue)) continue
-      played.add(cue)
-      playCue(fixture, cue, mySide)
+    const next = presented.filter(cue => !played.has(cue))
+    if (next.length === 0) {
+      if (broadcastFinal) setClosingCuesStarted(true)
+      return
     }
-  }, [cueKey, playSounds, fixture, mySide])
+    const announce = () => {
+      for (const cue of next) {
+        played.add(cue)
+        playCue(fixture, cue, mySide)
+      }
+      if (broadcastFinal) setClosingCuesStarted(true)
+    }
+    if (sceneReady) return afterBroadcastPaint(announce)
+    announce()
+  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady])
 
   const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents]
     .sort((a, b) => a.minute - b.minute || (a.kind === 'incident' ? -1 : 1) || a.index - b.index)
@@ -364,6 +391,7 @@ export function MultiplayerBroadcast({
         <MatchPitchMode key={fixture.id} mode="multiplayer">{onUnavailable => (
             <MultiplayerMatchPitch
               onUnavailable={onUnavailable}
+              onPresentationTimeout={onPresentationTimeout}
               onStatusChange={handleStatus}
               fixture={fixture}
               homeProfile={{ identity: homeIdentity, patron: homePatron }}

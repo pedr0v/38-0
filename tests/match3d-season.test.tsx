@@ -7,6 +7,7 @@ import { createDailyChallengeTrace } from '../src/dailyLeaderboard'
 import { setLang } from '../src/i18n'
 import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
 import { REMOTE_FLAGS_OVERRIDE_KEY, resetRemoteFlagsForTests } from '../src/remoteFlags'
+import { MULTIPLAYER_VIEW_STORAGE_KEY } from '../src/components/LazyMatchPitchViewer'
 import { Season } from '../src/screens/Season'
 import { FORMATIONS } from '../src/engine/formations'
 import { mulberry32 } from '../src/engine/rng'
@@ -148,6 +149,20 @@ it('keeps the real home strip on the host at a neutral venue while putting the u
 it.each([{ practice: true }, { manager: false }])('offers 3D in a solo run with %j', async (config) => {
   start(config)
   expect(await choosePitch()).toBeTruthy()
+})
+
+it.each([
+  { daily: 321, manager: false },
+  { practice: true },
+  { manager: false },
+  { manager: true },
+])('opens a solo match on radio after Multiplayer saved 3D with %j', async (config) => {
+  localStorage.setItem(MULTIPLAYER_VIEW_STORAGE_KEY, '3d')
+  start(config)
+  expect(await choosePitch()).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
+  // Solo choices never touch the Multiplayer preference.
+  expect(localStorage.getItem(MULTIPLAYER_VIEW_STORAGE_KEY)).toBe('3d')
 })
 
 it('plays the same seeded Daily matches when finishing in 3D or staying on radio', async () => {

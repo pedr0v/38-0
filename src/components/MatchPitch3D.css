@@ -32,6 +32,11 @@
   white-space: nowrap;
 }
 
+.match-pitch-3d-score-goals {
+  /* Its own text block, so Element Timing reports the score's paint on its own. */
+  display: inline-block;
+}
+
 .match-pitch-3d-clock {
   font: 700 0.78rem/1 var(--font-mono, monospace);
   color: var(--green-dark);

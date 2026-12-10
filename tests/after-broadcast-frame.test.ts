@@ -1,0 +1,200 @@
+// @vitest-environment jsdom
+
+import { afterEach, expect, it, vi } from 'vitest'
+import { afterBroadcastFrame } from '../src/components/afterBroadcastFrame'
+
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+it('waits for the presentation timeout when WebGL cannot fence the broadcast frame', () => {
+  vi.useFakeTimers()
+  const onSettled = vi.fn()
+  const finish = vi.fn()
+  afterBroadcastFrame(null, 'goal', onSettled, { finish } as unknown as WebGLRenderingContext)
+
+  vi.advanceTimersToNextFrame()
+  vi.advanceTimersToNextFrame()
+  expect(onSettled).not.toHaveBeenCalled()
+  expect(finish).not.toHaveBeenCalled()
+
+  vi.runAllTimers()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})
+
+function fencedFrame() {
+  const deleteSync = vi.fn()
+  const gl = {
+    fenceSync: () => ({}),
+    flush() {},
+    getSyncParameter: () => 1,
+    SIGNALED: 1,
+    deleteSync,
+  } as unknown as WebGL2RenderingContext
+  return { gl, deleteSync }
+}
+
+function visibleScore() {
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+  const score = document.createElement('span')
+  vi.spyOn(score, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 10, 10))
+  return score
+}
+
+function stubElementTiming(supported: boolean) {
+  const disconnect = vi.fn()
+  let acknowledgeElement: (intersectionRect?: DOMRect) => void = () => {}
+  vi.stubGlobal('PerformanceObserver', class {
+    static supportedEntryTypes = supported ? ['element'] : []
+    disconnect = disconnect
+    observe() {}
+    constructor(callback: (list: { getEntries: () => { identifier: string; intersectionRect?: DOMRect }[] }) => void) {
+      acknowledgeElement = intersectionRect => callback({ getEntries: () => [{ identifier: 'goal', intersectionRect }] })
+    }
+  })
+  return { disconnect, acknowledge: (bounds?: DOMRect) => acknowledgeElement(bounds) }
+}
+
+it('lets Element Timing settle a reveal before the next rendering opportunity', () => {
+  vi.useFakeTimers()
+  const score = visibleScore()
+  const elementTiming = stubElementTiming(true)
+  const { gl, deleteSync } = fencedFrame()
+  const onSettled = vi.fn()
+  const cancel = afterBroadcastFrame(score, 'goal', onSettled, gl)
+
+  expect(onSettled).not.toHaveBeenCalled()
+
+  elementTiming.acknowledge()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+
+  elementTiming.acknowledge()
+  vi.runAllTimers()
+  cancel()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+  expect(elementTiming.disconnect).toHaveBeenCalledTimes(1)
+  expect(deleteSync).toHaveBeenCalledTimes(1)
+})
+
+it('waits for a rendering opportunity after the pitch fence signals', () => {
+  vi.useFakeTimers()
+  const score = visibleScore()
+  stubElementTiming(true)
+  const { gl, deleteSync } = fencedFrame()
+  const status = vi.spyOn(gl, 'getSyncParameter').mockReturnValue(0)
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, gl)
+
+  vi.advanceTimersByTime(100)
+  expect(onSettled).not.toHaveBeenCalled()
+  status.mockReturnValue(gl.SIGNALED)
+  vi.advanceTimersToNextFrame()
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.advanceTimersToNextFrame()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+  expect(deleteSync).toHaveBeenCalledTimes(1)
+})
+
+it('does not acknowledge an overlay when Element Timing and animation callbacks are blocked', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  const onSettled = vi.fn()
+  const raf = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
+  afterBroadcastFrame(visibleScore(), 'goal', onSettled, 'overlay')
+
+  vi.advanceTimersByTime(100)
+  expect(raf).toHaveBeenCalled()
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.runAllTimers()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})
+
+it('starts the grace window when an initially hidden overlay gets its first visible frame', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  let nextFrame: FrameRequestCallback = () => {}
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    nextFrame = callback
+    return 1
+  })
+  const onSettled = vi.fn()
+  const score = visibleScore()
+  const bounds = vi.mocked(score.getBoundingClientRect)
+  bounds.mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay')
+  vi.advanceTimersByTime(250)
+  expect(onSettled).not.toHaveBeenCalled()
+  bounds.mockReturnValue(new DOMRect(0, 0, 10, 10))
+  nextFrame(250)
+  expect(onSettled).not.toHaveBeenCalled()
+  nextFrame(266)
+  expect(onSettled).not.toHaveBeenCalled()
+  nextFrame(330)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+})
+
+it('does not restart the grace window when callbacks arrive late for an overlay already in view', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  let nextFrame: FrameRequestCallback = () => {}
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    nextFrame = callback
+    return 1
+  })
+  const onSettled = vi.fn()
+  afterBroadcastFrame(visibleScore(), 'goal', onSettled, 'overlay')
+
+  nextFrame(70)
+  expect(onSettled).not.toHaveBeenCalled()
+  nextFrame(100)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+})
+
+it.each([true, false])('does not present a below-fold overlay (Element Timing support: %s)', supported => {
+  vi.useFakeTimers()
+  stubElementTiming(supported)
+  const score = visibleScore()
+  vi.mocked(score.getBoundingClientRect).mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay')
+
+  vi.advanceTimersByTime(100)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.runAllTimers()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})
+
+it('settles a visible overlay without waiting indefinitely for Element Timing delivery', () => {
+  vi.useFakeTimers()
+  const timing = stubElementTiming(true)
+  const onSettled = vi.fn()
+  afterBroadcastFrame(visibleScore(), 'goal', onSettled, 'overlay')
+
+  vi.advanceTimersByTime(64)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.advanceTimersByTime(48)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+  timing.acknowledge()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+})
+
+it('waits for new visible frames when Element Timing reports an empty intersection', () => {
+  vi.useFakeTimers()
+  const score = visibleScore()
+  const bounds = vi.mocked(score.getBoundingClientRect)
+  bounds.mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
+  const timing = stubElementTiming(true)
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay')
+  timing.acknowledge(new DOMRect())
+  vi.advanceTimersByTime(100)
+  expect(onSettled).not.toHaveBeenCalled()
+
+  bounds.mockReturnValue(new DOMRect(0, 0, 10, 10))
+  vi.advanceTimersByTime(64)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.advanceTimersByTime(48)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+})

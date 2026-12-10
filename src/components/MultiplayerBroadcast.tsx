@@ -3,7 +3,6 @@ import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   multiplayerFixtureBroadcastComplete,
-  multiplayerFixtureBroadcastDuration,
   multiplayerLiveTickMs,
   type MultiplayerLiveFixture,
   type MultiplayerLiveSpeed,
@@ -23,6 +22,8 @@ import {
 } from '../multiplayerBroadcastFrame'
 import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
 import {
+  BROADCAST_SOUND_DURATION_MS,
+  broadcastSoundRemainingMs,
   playConcededGroan,
   playFullTimeWhistle,
   playGoalRoar,
@@ -116,25 +117,11 @@ function activeMoment(moment: MultiplayerMoment, position: number): ActiveMoment
   }
 }
 
-const CUE_SOUNDS: Record<MultiplayerCueSound, () => void> = {
+const CUE_SOUNDS: Record<MultiplayerCueSound, () => number | undefined> = {
   roar: playGoalRoar,
   groan: playConcededGroan,
   'penalty whistle': playPenaltyWhistle,
   'full time': playFullTimeWhistle,
-}
-
-function playCue(fixture: MultiplayerLiveFixture, cue: string, mySide: FixtureSide) {
-  const sound = multiplayerCueSound(fixture, cue, mySide)
-  if (sound) CUE_SOUNDS[sound]()
-}
-
-// Animation callbacks run before paint. Let the frame with the committed HUD and canvas
-// reach a rendering opportunity before starting Web Audio on the following frame.
-function afterBroadcastPaint(callback: () => void): () => void {
-  let frame = window.requestAnimationFrame(() => {
-    frame = window.requestAnimationFrame(callback)
-  })
-  return () => window.cancelAnimationFrame(frame)
 }
 
 export function MultiplayerBroadcast({
@@ -175,18 +162,12 @@ export function MultiplayerBroadcast({
   const [sceneReady, setSceneReady] = useState(false)
   const [sceneTimedOut, setSceneTimedOut] = useState(false)
   const onPresentationTimeout = useCallback(() => setSceneTimedOut(true), [])
-  const [firstAudibleMinute, setFirstAudibleMinute] = useState<number | undefined>()
-  // Radio jumps straight to the live frame after a timeout. The old plays are still in the
-  // commentary, but their sounds expired with the frames that would have announced them.
-  if (sceneTimedOut && !sceneReady && firstAudibleMinute === undefined) {
-    setFirstAudibleMinute(Math.min(clock, multiplayerFixtureBroadcastDuration(fixture)))
-  }
   const handleStatus = useCallback((status: MatchPitchStatus | null) => setSceneReady(!!status), [])
   const [entryMinute, setEntryMinute] = useState(clock)
   if (!sceneReady && entryMinute !== clock) setEntryMinute(clock)
   // How many minutes the presentation trails the room clock.
   const [lag, setLag] = useState(0)
-  const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null }>({ played: -1, active: null })
+  const [queue, setQueue] = useState<{ played: number; active: ActiveMoment | null; presented?: Promise<void> }>({ played: -1, active: null })
   const [held, setHeld] = useState<ActiveMoment | null>(null)
   // Radio follows the room clock at once, including moments the scene was holding.
   if (!sceneReady && queue.active) setQueue({ played: queue.active.position, active: null })
@@ -208,7 +189,7 @@ export function MultiplayerBroadcast({
     const reached = Math.min(trailing, duration)
     const position = moments.findIndex((moment, index) =>
       index > queue.played && moment.minute > entryMinute && moment.minute <= reached)
-    if (position >= 0) setQueue({ played: queue.played, active: activeMoment(moments[position], position) })
+    if (position >= 0) setQueue({ ...queue, active: activeMoment(moments[position], position) })
   }
   const presentedClock = pending ? Math.min(trailing, pending.moment.minute) : trailing
   const tickMs = multiplayerLiveTickMs(speed ?? 'normal')
@@ -219,14 +200,14 @@ export function MultiplayerBroadcast({
     return () => window.clearInterval(timer)
   }, [catchingUp, tickMs])
 
-  const onGoal = useCallback((goal: Sim3DGoal) => {
+  const onGoal = useCallback((goal: Sim3DGoal, presented?: Promise<void>) => {
     setQueue(current => current.active?.goal?.event === goal.event && current.active.goal.index === goal.index
-      ? { played: current.active.position, active: null }
+      ? { played: current.active.position, active: null, presented }
       : current)
   }, [])
-  const onPenalty = useCallback((penalty: Sim3DPenalty) => {
+  const onPenalty = useCallback((penalty: Sim3DPenalty, presented?: Promise<void>) => {
     setQueue(current => current.active?.penalty?.incident === penalty.incident && current.active.penalty.index === penalty.index
-      ? { played: current.active.position, active: null }
+      ? { played: current.active.position, active: null, presented }
       : current)
   }, [])
 
@@ -251,13 +232,22 @@ export function MultiplayerBroadcast({
   const fixtureId = fixture.id
   // A broadcast that opens on a finished fixture has nothing left to play. One that reaches its
   // ending on screen keeps it there for MULTIPLAYER_ENDING_HOLD_MS before it reports 'ended'.
+  const cueEndsAt = useRef({ wall: 0, audio: 0 })
   const [endingShown, setEndingShown] = useState(broadcastFinal)
   const [closingCuesStarted, setClosingCuesStarted] = useState(false)
   if (!broadcastFinal && endingShown) setEndingShown(false)
   if (!broadcastFinal && closingCuesStarted) setClosingCuesStarted(false)
   useEffect(() => {
     if (!broadcastFinal || endingShown || (playSounds && !closingCuesStarted)) return
-    const timer = window.setTimeout(() => setEndingShown(true), MULTIPLAYER_ENDING_HOLD_MS)
+    let timer: number
+    const finish = () => {
+      const remaining = playSounds && cueEndsAt.current.audio > 0
+        ? broadcastSoundRemainingMs(cueEndsAt.current.audio)
+        : 0
+      if (remaining > 0) timer = window.setTimeout(finish, Math.ceil(remaining))
+      else setEndingShown(true)
+    }
+    timer = window.setTimeout(finish, MULTIPLAYER_ENDING_HOLD_MS)
     return () => window.clearTimeout(timer)
   }, [broadcastFinal, closingCuesStarted, endingShown, playSounds])
   const presentationState: MultiplayerPresentationState = broadcastFinal && endingShown
@@ -278,9 +268,10 @@ export function MultiplayerBroadcast({
     .map((incident, index) => ({ kind: 'incident' as const, minute: incident.minute, index, incident }))
     .filter(({ incident, index }) => presentation.incidents(incident, index))
   const cues = multiplayerBroadcastCues(fixture, presentedClock, presentation, pending?.moment ?? null,
-    frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks, firstAudibleMinute)
+    frameFinal ? (fixture.shootout?.length ?? 0) : frameKicks, sceneTimedOut)
   const cueKey = cues.join(' ')
   const playedCues = useRef<Set<string> | null>(null)
+  const lastSoundedFrame = useRef<Promise<void> | undefined>(undefined)
   useLayoutEffect(() => {
     if (!playSounds) {
       playedCues.current = null
@@ -299,16 +290,57 @@ export function MultiplayerBroadcast({
       if (broadcastFinal) setClosingCuesStarted(true)
       return
     }
-    const announce = () => {
-      for (const cue of next) {
-        played.add(cue)
-        playCue(fixture, cue, mySide)
+    const announce = (cue: string) => {
+      played.add(cue)
+      const sound = multiplayerCueSound(fixture, cue, mySide)
+      if (!sound) return
+      const audioEnd = CUE_SOUNDS[sound]()
+      if (audioEnd === undefined) return
+      cueEndsAt.current = {
+        wall: Math.max(cueEndsAt.current.wall, performance.now() + BROADCAST_SOUND_DURATION_MS[sound]),
+        audio: Math.max(cueEndsAt.current.audio, audioEnd),
+      }
+    }
+    if (!sceneTimedOut) {
+      const presented = queue.presented
+      const announceFrame = () => {
+        lastSoundedFrame.current = presented
+        next.forEach(announce)
+        if (broadcastFinal) setClosingCuesStarted(true)
+      }
+      // React committed the scoreboard and HUD. Wait for the renderer's matching visible
+      // frame; later room snapshots may replace this effect while that frame is pending.
+      if (sceneReady && presented && presented !== lastSoundedFrame.current) {
+        let current = true
+        void presented.then(() => { if (current) announceFrame() })
+        return () => { current = false }
+      }
+      announceFrame()
+      return
+    }
+
+    // The radio paints the latest room frame immediately. Play any sounds the stalled 3D
+    // scene missed in order, waiting for the current envelope to finish before the next one.
+    if (broadcastFinal) setClosingCuesStarted(false)
+    let timer: number | undefined
+    let index = 0
+    const advance = () => {
+      while (index < next.length) {
+        const remaining = Math.max(
+          cueEndsAt.current.wall - performance.now(),
+          broadcastSoundRemainingMs(cueEndsAt.current.audio),
+        )
+        if (remaining > 0) {
+          timer = window.setTimeout(advance, Math.ceil(remaining))
+          return
+        }
+        announce(next[index++])
       }
       if (broadcastFinal) setClosingCuesStarted(true)
     }
-    if (sceneReady) return afterBroadcastPaint(announce)
-    announce()
-  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady])
+    advance()
+    return () => window.clearTimeout(timer)
+  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented])
 
   const feedEvents: BroadcastFeedEvent[] = [...feedGoals, ...feedIncidents]
     .sort((a, b) => a.minute - b.minute || (a.kind === 'incident' ? -1 : 1) || a.index - b.index)

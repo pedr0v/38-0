@@ -14,8 +14,8 @@ interface Props {
   // scene reports it through onGoal or onPenalty.
   nextGoal: Sim3DGoal | null
   nextPenalty: Sim3DPenalty | null
-  onGoal: (goal: Sim3DGoal) => void
-  onPenalty: (penalty: Sim3DPenalty) => void
+  onGoal: (goal: Sim3DGoal, presented?: Promise<void>) => void
+  onPenalty: (penalty: Sim3DPenalty, presented?: Promise<void>) => void
   clock: number
   clockLabel: string
   duration: number
@@ -65,6 +65,7 @@ export function MultiplayerMatchPitch({
       nextPenalty={nextPenalty}
       onGoal={onGoal}
       onPenalty={onPenalty}
+      syncLiveMoments
       canReplay={final && !nextGoal && !nextPenalty}
       formationId={formationId}
     />

@@ -18,10 +18,10 @@ export function toggleSound(): boolean {
   return !muted
 }
 
-function play(fn: (c: AudioContext) => void): void {
+function play<T>(fn: (c: AudioContext) => T): T | undefined {
   if (muted) return
   try {
-    fn(ac())
+    return fn(ac())
   } catch {
     // audio blocked by the browser: the game goes on in silence
   }
@@ -77,23 +77,40 @@ function crowd(c: AudioContext, at: number, dur: number, peak: number, freq: num
   src.start(at)
 }
 
+// The full envelope lengths, including later pulses or layered sounds.
+export const BROADCAST_SOUND_DURATION_MS = {
+  roar: 1600,
+  groan: 1100,
+  'penalty whistle': 1050,
+  'full time': 1250,
+} as const
+
+// A catch-up cue can start only after the previous envelope has cleared the audio clock.
+export function broadcastSoundRemainingMs(endAt: number): number {
+  return ctx?.state === 'running' ? Math.max(0, (endAt - ctx.currentTime) * 1000) : 0
+}
+
 export function playKickoffWhistle(): void {
   play((c) => whistle(c, c.currentTime, 0.35))
 }
 
-export function playFullTimeWhistle(): void {
-  play((c) => {
-    whistle(c, c.currentTime, 0.22)
-    whistle(c, c.currentTime + 0.3, 0.22)
-    whistle(c, c.currentTime + 0.6, 0.65)
+export function playFullTimeWhistle() {
+  return play((c) => {
+    const t = c.currentTime
+    const duration = BROADCAST_SOUND_DURATION_MS['full time'] / 1000
+    whistle(c, t, 0.22)
+    whistle(c, t + 0.3, 0.22)
+    whistle(c, t + 0.6, duration - 0.6)
+    return t + duration
   })
 }
 
 // GOOOL: crowd roar + horn.
-export function playGoalRoar(): void {
-  play((c) => {
+export function playGoalRoar() {
+  return play((c) => {
     const t = c.currentTime
-    crowd(c, t, 1.6, 0.4, 900, 0.08)
+    const duration = BROADCAST_SOUND_DURATION_MS.roar / 1000
+    crowd(c, t, duration, 0.4, 900, 0.08)
     const horn = c.createOscillator()
     const g = c.createGain()
     horn.type = 'sawtooth'
@@ -106,18 +123,27 @@ export function playGoalRoar(): void {
     g.connect(c.destination)
     horn.start(t + 0.1)
     horn.stop(t + 1.1)
+    return t + duration
   })
 }
 
 // Their goal: low groan from the stands.
-export function playConcededGroan(): void {
-  play((c) => crowd(c, c.currentTime, 1.1, 0.22, 320, 0.25))
+export function playConcededGroan() {
+  return play((c) => {
+    const t = c.currentTime
+    const duration = BROADCAST_SOUND_DURATION_MS.groan / 1000
+    crowd(c, t, duration, 0.22, 320, 0.25)
+    return t + duration
+  })
 }
 
-export function playPenaltyWhistle(): void {
-  play((c) => {
-    whistle(c, c.currentTime, 0.5)
-    crowd(c, c.currentTime + 0.15, 0.9, 0.15, 700, 0.3)
+export function playPenaltyWhistle() {
+  return play((c) => {
+    const t = c.currentTime
+    const duration = BROADCAST_SOUND_DURATION_MS['penalty whistle'] / 1000
+    whistle(c, t, 0.5)
+    crowd(c, t + 0.15, duration - 0.15, 0.15, 700, 0.3)
+    return t + duration
   })
 }
 

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import * as THREE from 'three'
 import { CLUB_KIT_PATTERNS } from '../clubKit'
 import { goalkeeperMatchKits, type MatchKit } from '../match3d/kits'
@@ -49,13 +50,14 @@ interface Props {
   style?: PlayStyle
   userPlayerNames?: readonly string[]
   isReplay?: boolean
+  syncLiveMoments?: boolean
   onReady: () => void
   onUnavailable: (reason: 'renderer' | 'context-lost' | 'scene-load') => void
   onSecondHalfKickoff?: () => void
   onPeriodEnd?: (request: PeriodEndRequest) => void
-  onGoal?: (goal: Sim3DGoal) => void
+  onGoal?: (goal: Sim3DGoal, presented?: Promise<void>) => void
   onFoul?: (foul: Sim3DFoul) => void
-  onPenalty?: (penalty: Sim3DPenalty) => void
+  onPenalty?: (penalty: Sim3DPenalty, presented?: Promise<void>) => void
   onReplayAvailable: (minute: number | null) => void
   onReplayEnd: () => void
 }
@@ -611,6 +613,7 @@ function addStadiumEnvironment(scene: THREE.Scene, crowdTex: THREE.CanvasTexture
 }
 
 interface LiveHudState {
+  presentationFrame?: string
   action: Sim3DAction
   possession: 'left' | 'right'
   carrierSlotIndex: number
@@ -638,12 +641,40 @@ function recordReplayFrame(sim: Sim3DState, time: number) {
   }
 }
 
+// Element Timing reports the presentation of a newly mounted piece of visible text. Browsers
+// without it use the next task, and off-screen or discarded paints cannot hold playback forever.
+const MOMENT_COMPOSITION_TIMEOUT_MS = 2000
+
+function afterMomentComposition(identifier: string, canSeeScore: boolean, onComposed: () => void): () => void {
+  let active = true
+  const supported = canSeeScore && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('element')
+  const observer = supported ? new PerformanceObserver(list => {
+    if (list.getEntries().some(entry => 'identifier' in entry && entry.identifier === identifier)) finish()
+  }) : undefined
+  const timer = window.setTimeout(finish, observer ? MOMENT_COMPOSITION_TIMEOUT_MS : 0)
+  observer?.observe({ type: 'element' })
+  function cleanup() {
+    active = false
+    window.clearTimeout(timer)
+    observer?.disconnect()
+  }
+  function finish() {
+    if (!active) return
+    cleanup()
+    onComposed()
+  }
+  return cleanup
+}
+
 export function MatchPitch3D({
   nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
-  halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false,
+  halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false, syncLiveMoments = false,
   onReady, onUnavailable, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
 }: Props) {
+  const timingId = useId()
+  const momentSequence = useRef(0)
   const mountRef = useRef<HTMLDivElement | null>(null)
+  const scoreRef = useRef<HTMLSpanElement | null>(null)
   const [cameraMode, setCameraMode] = useState<CameraMode>('tv')
   const [hudOpen, setHudOpen] = useState(true)
   const [hud, setHud] = useState<LiveHudState>({
@@ -895,6 +926,7 @@ export function MatchPitch3D({
     let lastHudSync = 0
     let physicsAccum = 0
     let rafId = 0
+    let stopWaitingForFrame: (() => void) | undefined
 
     const syncRigFromSim = (rig: PlayerRig, p: Sim3DPlayer, advanceStride: boolean, timeScale: number, effDt: number) => {
       const stepDist = Math.hypot(p.x - rig.prevX, p.z - rig.prevZ)
@@ -1083,6 +1115,7 @@ export function MatchPitch3D({
               break
             }
             const actionBeforeStep = liveSim.action
+            const penaltyBannerWasShown = liveSim.activeFoul?.cardShown
             scored = stepSim3D(
               liveSim,
               live.periodEnd ? live.periodEnd.minute - 1 : live.clock,
@@ -1092,8 +1125,16 @@ export function MatchPitch3D({
               live.nextFoul ?? null,
               (foul) => { foulTriggered = foul },
               live.nextPenalty ?? null,
-              (penalty) => { penaltyTriggered = penalty },
+              (penalty) => {
+                // Solo acknowledges the call when the kick is staged. In a room the call
+                // must sound when the penalty banner first appears, below.
+                if (!syncLiveMoments || penalty.kind === 'missed') penaltyTriggered = penalty
+              },
             )
+            const foul = liveSim.activeFoul
+            if (syncLiveMoments && !penaltyBannerWasShown && foul?.cardShown && foul.penaltyCall) {
+              penaltyTriggered = foul.penaltyCall
+            }
             if (periodEnding && !periodEnding.completed && stepPeriodEnding(periodEnding, liveSim, FIXED_DT)) {
               whistleShownFor = 0
             }
@@ -1250,7 +1291,8 @@ export function MatchPitch3D({
       const shownOffside = sim.action === 'offside' ? sim.activeOffside : null
       const shownFoulCard = Boolean(shownFoul?.cardShown)
       const shownWhistle = sim.action === 'halftime' || sim.action === 'fulltime'
-      if (now - lastHudSync > 180 || shownGoal !== lastGoalShown || shownFoul !== lastFoulShown ||
+      let frameHud: LiveHudState | undefined
+      if ((syncLiveMoments && (scored || penaltyTriggered)) || now - lastHudSync > 180 || shownGoal !== lastGoalShown || shownFoul !== lastFoulShown ||
           shownOffside !== lastOffsideShown || shownFoulCard !== lastFoulCardShown || shownWhistle !== lastWhistleShown) {
         lastGoalShown = shownGoal
         lastFoulShown = shownFoul
@@ -1263,7 +1305,7 @@ export function MatchPitch3D({
           lastAddedTime = addedTime
           if (periodEnding && addedTime) live.onAddedTimeChange?.(periodEnding.minute, addedTime)
         }
-        setHud({
+        frameHud = {
           action: sim.action,
           possession: sim.possession,
           carrierSlotIndex: carrier.slotIndex,
@@ -1286,7 +1328,7 @@ export function MatchPitch3D({
             slotIndex: shownOffside.slotIndex,
           },
           addedTime,
-        })
+        }
       }
 
       renderer.render(scene, camera)
@@ -1299,21 +1341,52 @@ export function MatchPitch3D({
       if (foulTriggered) {
         live.onFoul?.(foulTriggered)
       }
-      if (penaltyTriggered) {
-        live.onPenalty?.(penaltyTriggered)
+      const publishFrame = (presented?: Promise<void>) => {
+        if (frameHud) setHud(frameHud)
+        if (penaltyTriggered) {
+          if (presented) live.onPenalty?.(penaltyTriggered, presented)
+          else live.onPenalty?.(penaltyTriggered)
+        }
+        if (scored) {
+          replay = recording
+          recording = []
+          if (presented) live.onGoal?.(scored, presented)
+          else live.onGoal?.(scored)
+          onReplayAvailable(scored.event.minute)
+        }
       }
-      if (scored) {
-        replay = recording
-        recording = []
-        live.onGoal?.(scored)
-        onReplayAvailable(scored.event.minute)
+      if (syncLiveMoments && frameHud && (scored || penaltyTriggered)) {
+        // Publish the pitch, HUD and room scoreboard together. Let the composed reveal leave
+        // the renderer before drawing the next frame or playing any sound from this moment.
+        renderer.getContext().finish()
+        const identifier = `${timingId}-${++momentSequence.current}`
+        frameHud.presentationFrame = identifier
+        let resolve!: () => void
+        const promise = new Promise<void>(done => { resolve = done })
+        const bounds = scoreRef.current?.getBoundingClientRect()
+        const canSeeScore = !document.hidden && !!bounds && bounds.width > 0 && bounds.height > 0 &&
+          bounds.bottom > 0 && bounds.top < window.innerHeight && bounds.right > 0 && bounds.left < window.innerWidth
+        const cancel = afterMomentComposition(identifier, canSeeScore, () => {
+          stopWaitingForFrame = undefined
+          resolve()
+          lastNow = performance.now()
+          rafId = window.requestAnimationFrame(animate)
+        })
+        stopWaitingForFrame = () => {
+          cancel()
+          resolve()
+        }
+        flushSync(() => publishFrame(promise))
+        return
       }
+      publishFrame()
       rafId = window.requestAnimationFrame(animate)
     }
     rafId = window.requestAnimationFrame(animate)
 
     return () => {
       window.cancelAnimationFrame(rafId)
+      stopWaitingForFrame?.()
       observer?.disconnect()
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost)
       pitchTex.dispose()
@@ -1335,13 +1408,13 @@ export function MatchPitch3D({
       renderer.forceContextLoss()
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement)
     }
-  }, [home, seed, onReady, onUnavailable, onReplayAvailable, onReplayEnd])
+  }, [home, seed, syncLiveMoments, timingId, onReady, onUnavailable, onReplayAvailable, onReplayEnd])
 
   return (
     <section className="match-pitch-3d" aria-label={L('Transmissão 3D da partida', '3D match broadcast', 'Transmisión 3D del partido')}>
       <div className="match-pitch-3d-bar">
         <span className="match-pitch-3d-badge is-3d">3D</span>
-        <span className="match-pitch-3d-score">
+        <span className="match-pitch-3d-score" ref={scoreRef} key={hud.presentationFrame} {...{ elementtiming: hud.presentationFrame }}>
           <strong>{leftName}</strong>{' '}<span>{leftGoals} – {rightGoals}</span>{' '}<strong>{rightName}</strong>
         </span>
         <div className="match-pitch-3d-bar-right">

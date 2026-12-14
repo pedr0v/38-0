@@ -12,6 +12,7 @@ import { useAppRefresh, resetAppRefreshForTests } from '../src/appRefresh'
 import {
   BACKEND_PROBE_TIMEOUT_MS,
   BACKEND_RECHECK_MS,
+  BACKEND_RECOVERY_PROBE_TIMEOUT_MS,
   BACKEND_STALL_MS,
   backendAvailableNow,
   backendFetch,
@@ -141,6 +142,68 @@ describe('the detection', () => {
     controller.abort()
     await expect(call).rejects.toBeDefined()
     expect(net.calls).toHaveLength(1)
+    expect(backendAvailableNow()).toBe(true)
+  })
+})
+
+/**
+ * A healthy backend behind a slow network: every request answers 200, after `ms(url)` milliseconds.
+ * The health probe carries the apikey header (a preflight in the browser), so it is slow as well.
+ */
+function slowFetch(ms: (url: string) => number) {
+  const calls: string[] = []
+  const impl = ((input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+    calls.push(url)
+    return new Promise<Response>((resolve, reject) => {
+      const timer = setTimeout(() => resolve(new Response('{}', { status: 200 })), ms(url))
+      const signal = init?.signal
+      signal?.addEventListener('abort', () => { clearTimeout(timer); reject(signal.reason) }, { once: true })
+    })
+  }) as typeof fetch
+  return { impl, calls }
+}
+
+describe('a slow network with a healthy backend', () => {
+  it('a call that answers while the probe runs keeps the backend available', async () => {
+    vi.useFakeTimers()
+    // 3.5 s per request (past the 3 s of the probe), 7 s for a heavier read.
+    const net = slowFetch((url) => (url.includes('/big') ? 7_000 : 3_500))
+    const f = backendFetch(BASE, 'anon', net.impl)
+    let heavy = 'pending'
+    void f(`${BASE}/rest/v1/big`).then(() => { heavy = 'ok' }, () => { heavy = 'rejected' })
+    // The stall probe starts at 6 s; the read answers 200 at 7 s; the probe times out at 9 s.
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS + 100)
+    expect(heavy).toBe('ok')
+    expect(net.calls.filter((url) => url === HEALTH)).toHaveLength(1)
+    expect(backendAvailableNow()).toBe(true)
+    // The next call goes to the network.
+    const next = f(`${BASE}/rest/v1/small`)
+    await vi.advanceTimersByTimeAsync(3_500)
+    expect((await next).status).toBe(200)
+    expect(net.calls.at(-1)).toBe(`${BASE}/rest/v1/small`)
+  })
+
+  it('found down by the short probe, it comes back on the recheck and on "Tentar de novo"', async () => {
+    vi.useFakeTimers()
+    // The call takes 10 s and the probe 3.5 s: down at 9 s, with nothing answered in between.
+    const net = slowFetch((url) => (url === HEALTH ? 3_500 : 10_000))
+    const f = backendFetch(BASE, 'anon', net.impl)
+    void f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS + 100)
+    expect(backendAvailableNow()).toBe(false)
+    expect(BACKEND_RECOVERY_PROBE_TIMEOUT_MS).toBeLessThan(BACKEND_RECHECK_MS)
+    // The recheck waits longer than 3 s: the 3.5 s answer brings it back.
+    await vi.advanceTimersByTimeAsync(BACKEND_RECHECK_MS + 3_600)
+    expect(backendAvailableNow()).toBe(true)
+
+    // Down again; this time "Tentar de novo" finds the way back before the recheck.
+    void f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS + 100)
+    expect(backendAvailableNow()).toBe(false)
+    const retry = recheckBackend()
+    await vi.advanceTimersByTimeAsync(3_600)
+    expect(await retry).toBe(true)
     expect(backendAvailableNow()).toBe(true)
   })
 })

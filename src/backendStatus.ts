@@ -6,13 +6,16 @@
 // traffic of its own while the backend answers:
 // - a call that fails at the network level, that answers with a gateway error, or that is still
 //   without an answer after STALL_MS asks the health of Auth once (a probe of PROBE_TIMEOUT_MS);
-// - only a probe that fails too makes the backend unavailable: one slow call does not;
+// - only a probe that fails too makes the backend unavailable: one slow call does not, and neither
+//   does a probe that fails while some call got an answer from the backend after it started;
 // - while it is unavailable, the reads in flight (and a token refresh, which the server never got)
 //   are aborted and new calls fail at once, as a network error does, so no screen waits forever. A
 //   write already in flight is left alone. Nothing is signed out and nothing local is cleared: the
 //   Auth client keeps a session whose refresh failed at the network (fail open);
 // - a probe every RECHECK_MS while the page is visible, the online event, and "Tentar de novo"
-//   (recheckBackend) look for the way back. When it answers, the screens on view load again, once.
+//   (recheckBackend) look for the way back, with the longer RECOVERY_PROBE_TIMEOUT_MS: a network that
+//   is slow but works is not kept out by the short budget that found it down. When it answers, the
+//   screens on view load again, once.
 
 import { useSyncExternalStore } from 'react'
 import { refreshScreens } from './appRefresh'
@@ -20,8 +23,10 @@ import { onlineNow } from './network'
 
 /** A call still without an answer after this long asks the health of the backend. */
 export const BACKEND_STALL_MS = 6_000
-/** How long the health probe waits. STALL + PROBE stays under the ~10 s of the card. */
+/** How long the health probe waits while available. STALL + PROBE stays under the ~10 s of the card. */
 export const BACKEND_PROBE_TIMEOUT_MS = 3_000
+/** How long the health probe waits while unavailable (recheck, online, "Tentar de novo"). */
+export const BACKEND_RECOVERY_PROBE_TIMEOUT_MS = 15_000
 /** While unavailable, the probe runs again this often (only with the page visible). */
 export const BACKEND_RECHECK_MS = 30_000
 
@@ -34,6 +39,9 @@ type Fetch = typeof fetch
 type InFlight = { abortable: boolean; controller: AbortController }
 
 let available = true
+// Counts the answers (not gateway errors) the calls got: a probe that fails after one came in since
+// it started does not make the backend unavailable, the backend did answer.
+let answers = 0
 let probing: Promise<boolean> | null = null
 let recheckTimer: ReturnType<typeof setTimeout> | null = null
 let baseUrl: string | null = null
@@ -130,10 +138,10 @@ function scheduleRecheck(): void {
 
 // One request to the health of Auth, through the plain fetch. Any answer that is not a gateway error
 // means the project is there: a 401 too.
-async function probeOnce(): Promise<boolean> {
+async function probeOnce(timeoutMs: number): Promise<boolean> {
   if (!baseFetch || !baseUrl) return true
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), BACKEND_PROBE_TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
     const response = await baseFetch(`${baseUrl}/auth/v1/health`, {
       method: 'GET',
@@ -155,11 +163,16 @@ async function probeOnce(): Promise<boolean> {
  */
 function probe(reason: string): Promise<boolean> {
   if (!onlineNow()) return Promise.resolve(false)
-  probing ??= probeOnce().then((ok) => {
+  if (probing) return probing
+  const answersAtStart = answers
+  const timeoutMs = available ? BACKEND_PROBE_TIMEOUT_MS : BACKEND_RECOVERY_PROBE_TIMEOUT_MS
+  probing = probeOnce(timeoutMs).then((healthOk) => {
     probing = null
+    // A call answered while the probe ran: the backend is there, whatever the probe got.
+    const ok = healthOk || answers !== answersAtStart
     // The device may have gone offline while the probe ran: that is not the backend's fault.
     if (!ok && !onlineNow()) return false
-    setAvailable(ok, ok ? 'health answered' : reason)
+    setAvailable(ok, healthOk ? 'health answered' : ok ? 'a call answered during the probe' : reason)
     return ok
   })
   return probing
@@ -200,7 +213,10 @@ export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch
     try {
       const response = await plain(input, { ...init, signal: controller.signal })
       if (GATEWAY_STATUSES.has(response.status)) void probe(`gateway ${response.status}`)
-      else setAvailable(true, 'a call answered')
+      else {
+        answers++
+        setAvailable(true, 'a call answered')
+      }
       return response
     } catch (error) {
       // An abort the caller asked for is not the backend's fault, and neither is an offline device.
@@ -220,6 +236,7 @@ function onOnline(): void {
 // Test helper.
 export function resetBackendStatusForTests(): void {
   available = true
+  answers = 0
   probing = null
   clearRecheck()
   inFlight.clear()

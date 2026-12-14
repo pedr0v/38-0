@@ -110,6 +110,16 @@ describe('touch targets of the sheets on a phone', () => {
     expect(rulesFor(HELP, PHONE).map(declared)).toEqual([{ position: 'relative' }])
   })
 
+  it('keeps 14px between the open competition help summary and its first paragraph, on a phone only', () => {
+    // The touch adjustment of the browser took a tap on the top ~4px of the paragraph, 6px under the
+    // summary, to the summary, and closed the help. 12px or more keeps that tap on the paragraph.
+    const FIRST_PARAGRAPH = '.mpl-sheet .mpl-explainer .daily-ranking-help[open] summary + p'
+    const phone = rulesFor(FIRST_PARAGRAPH, PHONE)
+    expect(phone.map(declared)).toEqual([{ 'margin-top': '14px' }])
+    const outside = INDEX.filter((rule) => rule.media !== PHONE && selectorsOf(rule.selector).includes(FIRST_PARAGRAPH))
+    expect(outside).toEqual([])
+  })
+
   it('leaves no other rule to move or clip these controls out of their own box', () => {
     // A control taken out of the flow (absolute, fixed, sticky) would lose its place, and one with
     // its own ::after would lose that drawing. None of the controls has either anywhere else.

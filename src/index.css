@@ -4516,7 +4516,9 @@ table.standings {
    scoped to the chat head: the auto start and auto ready toggles share its class and sit right
    under the speed chips, so a grown area there would take the chips' taps. The help grows its
    summary only while it is closed: once open, its first paragraph sits 6px under the summary,
-   and a 44px area would take the top of that paragraph and close the help on a tap there. */
+   and a 44px area would take the top of that paragraph and close the help on a tap there. Even
+   without that area, the touch adjustment of the browser pulls a tap on the top few pixels of the
+   paragraph to the summary 6px above it, so on a phone the open help keeps 14px between them. */
 @media (max-width: 640px) {
   .close-paper,
   .multiplayer-gift-actions .link-btn,
@@ -4540,6 +4542,10 @@ table.standings {
     width: max(100%, 44px);
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
+  }
+
+  .mpl-sheet .mpl-explainer .daily-ranking-help[open] summary + p {
+    margin-top: 14px;
   }
 }
 

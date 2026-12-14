@@ -153,8 +153,15 @@ describe('radius tokens', () => {
       '.f{border-radius:0 4px}', // 9: not square
       '/* .g{border-radius:0} */', // 10: inside a comment
       '.h{border-top-left-radius:0}', // 11: another property
+      '.i{',
+      '  border-radius:', // 13: the value on the next line
+      '    0;',
+      '}',
+      '/* Square before the token pass:',
+      '   border-radius: 0; */ .j{color:red}', // 17: inside a comment, with no /* on its line
+      '.k{border-radius:0}', // 18: a real one right after the comment
     ].join('\n')
-    expect(silentSquareCorners(css)).toEqual([1, 3, 5])
+    expect(silentSquareCorners(css)).toEqual([1, 3, 5, 13, 18])
   })
 
   it('centres the call-up popup without pushing its top out of a short window', () => {

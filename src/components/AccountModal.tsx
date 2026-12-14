@@ -9,7 +9,8 @@ import {
 } from '../billing'
 import { PENDING_CHECKOUT_RECOVERY_MAX_ATTEMPTS, pendingCheckoutRecoveryDelayMs } from '../billingRecovery'
 import {
-  nativeBillingConfigured, nativePatronBillingConfigured, restoreNativePurchases, startNativeCheckout, syncNativePurchases,
+  NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, nativePatronBillingConfigured, nativeValidationFailedSince,
+  nativeValidationSettled, restoreNativePurchases, startNativeCheckout, syncNativePurchases,
 } from '../nativeBilling'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../nativeFeedback'
@@ -143,6 +144,18 @@ function memberPitch(): string {
     'Zero anúncios, sala privada e 2× Desafio.',
     'Zero ads, private rooms and 2× Daily Challenge.',
     'Cero anuncios, sala privada y 2× Desafío.',
+  )
+}
+
+/**
+ * The store returned a purchase but our server refused to confirm its receipt
+ * (native-store-validate): not the same as an account without a subscription.
+ */
+function storeValidationFailedMessage(): string {
+  return L(
+    'A loja encontrou sua assinatura, mas não conseguimos confirmá-la agora. Tente Restaurar compras de novo em alguns minutos.',
+    'The store found your subscription, but we couldn\'t confirm it right now. Try Restore purchases again in a few minutes.',
+    'La tienda encontró tu suscripción, pero no pudimos confirmarla ahora. Vuelve a intentar Restaurar compras en unos minutos.',
   )
 }
 
@@ -334,6 +347,9 @@ export function AccountModal({
   const [code, setCode] = useState('')
   const [notice, setNotice] = useState<Notice | null>(null)
   const [busy, setBusy] = useState(false)
+  // `busy` holds every button of the drawer while any action runs; this names the action, so a
+  // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
+  const [runningAction, setRunningAction] = useState<'restore' | 'manage' | 'reactivate' | 'discord' | null>(null)
   const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
@@ -802,6 +818,7 @@ export function AccountModal({
     const checkoutUserId = auth.userId
     try {
       const appStorePurchase = nativeBillingConfigured()
+      const orderStartedAt = Date.now()
       const r: CheckoutResult = appStorePurchase
         ? auth.userId
           ? await startNativeCheckout(intent.cycle, auth.userId)
@@ -809,6 +826,39 @@ export function AccountModal({
         : intent.trial
           ? await startMemberTrialCheckout(checkoutUserId, () => startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true }))
           : await startCheckout(checkoutPlanFor(intent.cycle, intent.method))
+      if (!r.ok && appStorePurchase && auth.userId && (r.code === NATIVE_ALREADY_SUBSCRIBED || r.code === NATIVE_ORDER_TIMEOUT)) {
+        // The store order did not end: the store account already holds the plan (StoreKit says
+        // "You're currently subscribed to this"), or the store gave no answer. Link what the store
+        // holds; the membership may already be on this account.
+        const timedOut = r.code === NATIVE_ORDER_TIMEOUT
+        await syncNativePurchases(auth.userId).catch(() => {})
+        let paid = await auth.refreshProfile()
+        if (!paid) {
+          await nativeValidationSettled()
+          if (nativeValidationFailedSince(orderStartedAt)) {
+            void nativeNotify(NotificationType.Warning)
+            setMsg(storeValidationFailedMessage())
+            return false
+          }
+          paid = await auth.refreshProfile()
+        }
+        if (paid) {
+          void nativeNotify(NotificationType.Success)
+          // Only a timed-out order may be a new purchase; an owned plan was bought before.
+          if (timedOut) trackMembershipPurchasedOnce()
+          setInfo(L('Assinatura ativada — sua membresia já está valendo.', 'Subscription active — your membership is ready.', 'Suscripción activa — tu membresía ya está lista.'))
+          return true
+        }
+        void nativeNotify(NotificationType.Warning)
+        setMsg(timedOut
+          ? L('A loja não respondeu à compra. Se você já assina, toque em Restaurar compras; senão, tente de novo em instantes.',
+              'The store did not answer the purchase. If you already subscribe, tap Restore purchases; otherwise try again in a moment.',
+              'La tienda no respondió a la compra. Si ya estás suscrito, toca Restaurar compras; si no, inténtalo de nuevo en un momento.')
+          : L('Esta conta da loja já tem este plano. Toque em Restaurar compras para vinculá-lo a esta conta do 38-0.',
+              'This store account already has this plan. Tap Restore purchases to link it to this 38-0 account.',
+              'Esta cuenta de tienda ya tiene este plan. Toca Restaurar compras para vincularlo a esta cuenta de 38-0.'))
+        return false
+      }
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         // A store subscription refusal already says where the plan changes (0184), and another try gets
@@ -832,6 +882,13 @@ export function AccountModal({
       if (appStorePurchase) {
         if (auth.userId) await syncNativePurchases(auth.userId).catch(() => {})
         const paid = auth.userId ? await auth.refreshProfile() : false
+        if (!paid) await nativeValidationSettled()
+        if (!paid && nativeValidationFailedSince(orderStartedAt)) {
+          // The store charged, but our server refused to confirm the receipt: not a pending purchase.
+          void nativeNotify(NotificationType.Warning)
+          setMsg(storeValidationFailedMessage())
+          return true
+        }
         void nativeNotify(paid ? NotificationType.Success : NotificationType.Warning)
         if (paid) trackMembershipPurchasedOnce()
         setInfo(paid
@@ -856,7 +913,7 @@ export function AccountModal({
     if ((auth.provider === 'asaas' || auth.provider === 'abacatepay' || auth.provider === 'woovi') && !confirm(L('Cancelar sua assinatura de membro?', 'Cancel your membership?', '¿Cancelar tu membresía?'))) return
     void nativeImpact(ImpactStyle.Light)
     if ((auth.provider === 'apple' || auth.provider === 'google') && blockNativeOffline()) return
-    setBusy(true); setMsg(null)
+    setBusy(true); setRunningAction('manage'); setMsg(null)
     const base = L('Não consegui abrir o gerenciamento agora.', 'Couldn\'t open management right now.', 'No pude abrir la gestión ahora.')
     try {
       const r = await manageSubscription(auth.provider)
@@ -874,14 +931,14 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      setBusy(false)
+      setBusy(false); setRunningAction(null)
     }
   }
 
   const reactivate = async () => {
     if (appStoreBilling) return
     void nativeImpact(ImpactStyle.Light)
-    setBusy(true); setMsg(null)
+    setBusy(true); setRunningAction('reactivate'); setMsg(null)
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription()
@@ -897,18 +954,36 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      setBusy(false)
+      setBusy(false); setRunningAction(null)
     }
   }
 
   const restorePurchases = async () => {
     void nativeImpact(ImpactStyle.Light)
     if (blockNativeOffline()) return
-    setBusy(true); setMsg(null)
-    const r = await restoreNativePurchases(auth.userId)
-    if (r.ok) await syncNativePurchases(auth.userId).catch(() => {})
-    const paid = r.ok ? await auth.refreshProfile() : false
-    setBusy(false)
+    setBusy(true); setRunningAction('restore'); setMsg(null)
+    const restoreStartedAt = Date.now()
+    let r: { ok: boolean; error?: string }
+    let paid = false
+    let unconfirmed = false
+    try {
+      r = await restoreNativePurchases(auth.userId)
+      if (r.ok) {
+        await syncNativePurchases(auth.userId).catch(() => {})
+        paid = await auth.refreshProfile()
+        // The store may hand back a purchase that our server then refuses to confirm: that is not an
+        // account without a subscription, and the message must not say so.
+        if (!paid) {
+          await nativeValidationSettled()
+          unconfirmed = nativeValidationFailedSince(restoreStartedAt)
+          if (unconfirmed) paid = await auth.refreshProfile()
+        }
+      }
+    } catch (e) {
+      r = { ok: false, error: e instanceof Error ? e.message : undefined }
+    } finally {
+      setBusy(false); setRunningAction(null)
+    }
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
       const base = L('Não consegui restaurar compras agora.', 'Couldn\'t restore purchases right now.', 'No pude restaurar compras ahora.')
@@ -916,6 +991,10 @@ export function AccountModal({
       return
     }
     void nativeNotify(paid ? NotificationType.Success : NotificationType.Warning)
+    if (!paid && unconfirmed) {
+      setMsg(storeValidationFailedMessage())
+      return
+    }
     setInfo(paid
       ? L('Compra restaurada — sua assinatura de membro está ativa.', 'Purchase restored — your membership is active.', 'Compra restaurada — tu membresía está activa.')
       : L('Nenhuma assinatura ativa encontrada nesta conta da loja.', 'No active subscription found for this store account.', 'No encontré una suscripción activa en esta cuenta de tienda.'))
@@ -925,9 +1004,8 @@ export function AccountModal({
     void nativeImpact(ImpactStyle.Light)
     if (blockNativeOffline()) return
     trackEvent('discord_link_started', { surface: 'account_modal' })
-    setBusy(true); setMsg(null)
-    const r = await startDiscordLink()
-    setBusy(false)
+    setBusy(true); setRunningAction('discord'); setMsg(null)
+    const r = await startDiscordLink().finally(() => { setBusy(false); setRunningAction(null) })
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
       const base = L(
@@ -1164,7 +1242,12 @@ export function AccountModal({
   const webPrice = appStoreBilling ? monthlyPrice : memberCallPrice?.label ?? monthlyPrice
   const annualPrice = !canUseAnnual || !appStoreBilling ? null : storePriceLabel('annual')
   const hasPix = !appStoreBilling && (pixAvailable() || wooviPixAvailable())
-  const offerLine = annualPrice ? L(`ou ${annualPrice}`, `or ${annualPrice}`, `o ${annualPrice}`) : null
+  // The plan the player picked (the yearly one of the offer) leads the store line, with its own
+  // price; the other plan is the "or". Without a pick, the monthly price leads as before.
+  const annualFirst = !!annualPrice && (pendingCheckout ?? initialCheckoutIntent)?.cycle === 'annual'
+  const ctaStorePrice = annualFirst ? annualPrice : monthlyPrice
+  const otherStorePrice = annualFirst ? monthlyPrice : annualPrice
+  const offerLine = otherStorePrice ? L(`ou ${otherStorePrice}`, `or ${otherStorePrice}`, `o ${otherStorePrice}`) : null
   const termsHref = L('/termos.html', '/terms.html', '/terms.html')
   const privacyHref = L('/privacidade.html', '/privacy-policy.html', '/privacy-policy.html')
   const captchaBridgeSrc = captchaBridge && turnstileSiteKey
@@ -1288,7 +1371,7 @@ export function AccountModal({
         <>
           {checkoutEmailIntent && (
             <p className="account-renew account-checkout-summary">
-              <strong>{checkoutIntentLabel(checkoutEmailIntent)}</strong>
+              <strong>{checkoutIntentLabel(checkoutEmailIntent, appStoreBilling ? storePriceLabel(checkoutEmailIntent.cycle) : null)}</strong>
             </p>
           )}
           <div className="account-signin-hero">
@@ -1569,7 +1652,7 @@ export function AccountModal({
       // switch also leaves asaas_canceled, on a subscription that no longer exists.
       ? (
         <button type="button" className="link-btn account-plan-link" disabled={busy} onClick={reactivate}>
-          {busy ? L('Reativando…', 'Reactivating…', 'Reactivando…') : L('Reativar assinatura', 'Reactivate subscription', 'Reactivar suscripción')}
+          {runningAction === 'reactivate' ? L('Reativando…', 'Reactivating…', 'Reactivando…') : L('Reativar assinatura', 'Reactivate subscription', 'Reactivar suscripción')}
         </button>
       )
       : onManageSubscription && (auth.paid || (!!auth.provider && !domesticOneOff))
@@ -1589,7 +1672,7 @@ export function AccountModal({
           ? null
           : (
             <button type="button" className="link-btn account-plan-link" disabled={busy} onClick={manage}>
-              {busy
+              {runningAction === 'manage'
                 ? L('Abrindo…', 'Opening…', 'Abriendo…')
                 : auth.provider === 'asaas' || auth.provider === 'abacatepay' || auth.provider === 'woovi'
                   ? L('Cancelar assinatura', 'Cancel subscription', 'Cancelar suscripción')
@@ -1598,7 +1681,7 @@ export function AccountModal({
           )
   const restoreAction = nativeBillingConfigured() ? (
     <button type="button" className="link-btn account-plan-link" disabled={busy} onClick={restorePurchases}>
-      {busy ? L('Restaurando…', 'Restoring…', 'Restaurando…') : L('Restaurar compras', 'Restore purchases', 'Restaurar compras')}
+      {runningAction === 'restore' ? L('Restaurando…', 'Restoring…', 'Restaurando…') : L('Restaurar compras', 'Restore purchases', 'Restaurar compras')}
     </button>
   ) : null
   const providerNotes = (
@@ -1721,8 +1804,8 @@ export function AccountModal({
       </div>
     </section>
   )
-  const nativeSubscribeLabel = monthlyPrice
-    ? L(`Assinar pelo app · ${monthlyPrice}`, `Subscribe in app · ${monthlyPrice}`, `Suscribirse en la app · ${monthlyPrice}`)
+  const nativeSubscribeLabel = ctaStorePrice
+    ? L(`Assinar pelo app · ${ctaStorePrice}`, `Subscribe in app · ${ctaStorePrice}`, `Suscribirse en la app · ${ctaStorePrice}`)
     : L('Assinar pelo app', 'Subscribe in app', 'Suscribirse en la app')
   const webSubscribeLabel = webPrice
     ? L(`Assinar · ${webPrice}`, `Subscribe · ${webPrice}`, `Suscribirse · ${webPrice}`)
@@ -1802,7 +1885,7 @@ export function AccountModal({
         >
           <span className="account-action-title">Discord</span>
           <span id="account-discord-sub" className="account-action-sub">
-            {busy ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Pegar cargo de membro', 'Get the member role', 'Obtener el rol de miembro')}
+            {runningAction === 'discord' ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Pegar cargo de membro', 'Get the member role', 'Obtener el rol de miembro')}
           </span>
         </button>
       )

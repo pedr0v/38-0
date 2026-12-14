@@ -686,8 +686,9 @@ it.each(STORE_APPS)('renders the Season pause of a store app as the membership f
     expect(fallback).toBeTruthy()
     expect(fallback?.querySelector('.ad-tag')?.textContent).toBe('member')
     expect(fallback?.textContent).toContain('Become a 38-0 member')
-    // The price of the card is the store's, never one of the website.
-    expect(fallback?.querySelector('.support-slot-sub')?.textContent).toContain('Member store price/month')
+    // The store sets the price of the card: no website price and no "store price" placeholder.
+    expect(fallback?.querySelector('.support-slot-sub')?.textContent).toMatch(/^Member( · Patron)? · /)
+    expect(fallback?.textContent).not.toMatch(/store price/)
     expect(fallback?.textContent).not.toMatch(/R\$|US\$/)
     expect(fallback?.querySelector('.ad-membership-line')).toBeNull()
     expect(fallback?.querySelector('ins.adsbygoogle')).toBeNull()
@@ -1482,7 +1483,8 @@ describe('Standalone screens mount', () => {
         expect(fallbackRail?.style.width).toBe('300px')
         expect(fallbackRail?.querySelector('.ad-tag')?.textContent).toBe(L('membro', 'member', 'miembro'))
         expect(fallbackRail?.textContent).toContain(L('Vire membro do 38-0', 'Become a 38-0 member', 'Hazte miembro de 38-0'))
-        expect(fallbackRail?.querySelector('.support-slot-sub')?.textContent).toContain('Membro preço da loja/mês')
+        expect(fallbackRail?.querySelector('.support-slot-sub')?.textContent).toMatch(/^Membro( · Patrono)? · /)
+        expect(fallbackRail?.textContent).not.toMatch(/preço da loja/)
         expect(fallbackRail?.textContent).not.toMatch(/R\$|US\$/)
         expect(fallbackRail?.querySelector('ins.adsbygoogle')).toBeNull()
         fireEvent.click(fallbackRail!)

@@ -417,14 +417,14 @@ describe.sequential('PaperInsert unit lifecycle', () => {
 describe.sequential('PaperInsert house card in the store apps', () => {
   const expected: Record<'ios' | 'android', Record<Lang, string>> = {
     ios: {
-      pt: 'Membro preço da loja/mês · Patrono preço da loja/mês · zero anúncios, +1 sorteio e nick livre no Multiplayer.',
-      en: 'Member store price/month · Patron store price/month · zero ads, +1 re-roll and free nickname changes in Multiplayer.',
-      es: 'Miembro precio de tienda/mes · Patrono precio de tienda/mes · cero anuncios, +1 sorteo y nick libre en Multijugador.',
+      pt: 'Membro · Patrono · zero anúncios, +1 sorteio e nick livre no Multiplayer.',
+      en: 'Member · Patron · zero ads, +1 re-roll and free nickname changes in Multiplayer.',
+      es: 'Miembro · Patrono · cero anuncios, +1 sorteo y nick libre en Multijugador.',
     },
     android: {
-      pt: 'Membro preço da loja/mês · zero anúncios, +1 sorteio e nick livre no Multiplayer.',
-      en: 'Member store price/month · zero ads, +1 re-roll and free nickname changes in Multiplayer.',
-      es: 'Miembro precio de tienda/mes · cero anuncios, +1 sorteo y nick libre en Multijugador.',
+      pt: 'Membro · zero anúncios, +1 sorteio e nick livre no Multiplayer.',
+      en: 'Member · zero ads, +1 re-roll and free nickname changes in Multiplayer.',
+      es: 'Miembro · cero anuncios, +1 sorteo y nick libre en Multijugador.',
     },
   }
 

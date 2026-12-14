@@ -220,8 +220,9 @@ function VisiblePaperInsert(props: PaperInsertProps) {
 
   if (!nativeExperience && !houseAd) return null
 
-  // The website names the one price of the membership; the store apps keep their store wording. The
-  // 7-day trial is no price: "Membro: 7 dias grátis".
+  // The website names the one price of the membership; the store apps print no price (the store
+  // sets it per account, and a "store price" placeholder read as a price). The 7-day trial is no
+  // price: "Membro: 7 dias grátis".
   // Only the App Store sells Patrono (`nativePatronBillingConfigured`, the same gate the plans page
   // and every Patrono call use inside the apps), so a store app without it names Membro alone.
   const storeWithoutPatron = nativeBillingConfigured() && !nativePatronBillingConfigured()
@@ -230,7 +231,7 @@ function VisiblePaperInsert(props: PaperInsertProps) {
     : memberPrice
       ? L(`Membro ${memberPrice.label}`, `Member ${memberPrice.label}`, `Miembro ${memberPrice.label}`)
       : storeWithoutPatron
-        ? L(`Membro ${priceLabel()}`, `Member ${priceLabel()}`, `Miembro ${priceLabel()}`)
+        ? [L('Membro', 'Member', 'Miembro'), priceLabel()].filter(Boolean).join(' ')
         : membershipTiersPriceLine()
 
   return (

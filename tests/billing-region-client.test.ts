@@ -112,7 +112,9 @@ describe('web billing by visitor country', () => {
       expect(billing.checkoutIntentLabel({ method: 'pix-recurring', cycle: 'monthly' })).toBe(`${words.pix} · R$10/${words.month}`)
     })
 
-    it.each(['pt', 'en', 'es'] as const)('keeps the store wording of the apps in %s', async (lang) => {
+    // The store sets the price per account: until it answers there is no price, and a "store price"
+    // placeholder read as one (#336 QA: "Yearly · store price/year" on the sign-in sheet).
+    it.each(['pt', 'en', 'es'] as const)('prints no placeholder price in the apps in %s', async (lang) => {
       mocks.native.mockReturnValue('apple')
       const { initializeBillingRegion } = await import('../src/billingRegion')
       await initializeBillingRegion()
@@ -120,10 +122,11 @@ describe('web billing by visitor country', () => {
       setLang(lang)
       const billing = await import('../src/billing')
       const words = WORDS[lang]
-      expect(billing.priceLabel()).toBe(`${words.store}/${words.month}`)
-      expect(billing.priceLabel('annual')).toBe(`${words.store}/${words.year}`)
-      expect(billing.patronPriceLabel()).toBe(`${words.store}/${words.month}`)
-      expect(billing.priceLabelParts('annual')).toEqual({ amount: words.store, period: words.year })
+      expect(billing.priceLabel()).toBe('')
+      expect(billing.priceLabel('annual')).toBe('')
+      expect(billing.patronPriceLabel()).toBe('')
+      expect(billing.priceLabelParts('annual')).toEqual({ amount: '', period: '' })
+      expect(billing.membershipTiersPriceLine()).toBe(`${words.member} · ${words.patron}`)
     })
 
     // The sign-in sheet of a purchase picked signed out prints this line. In the apps the store
@@ -139,8 +142,8 @@ describe('web billing by visitor country', () => {
       setLang(lang)
       const billing = await import('../src/billing')
       const words = WORDS[lang]
-      const monthly = `${words.monthly} · ${words.store}/${words.month}`
-      const yearly = `${words.yearly} · ${words.store}/${words.year}`
+      const monthly = words.monthly
+      const yearly = words.yearly
 
       expect(billing.checkoutIntentLabel({ method: 'card', cycle: 'monthly' })).toBe(monthly)
       expect(billing.checkoutIntentLabel({ method: 'card', cycle: 'annual' })).toBe(yearly)
@@ -151,8 +154,14 @@ describe('web billing by visitor country', () => {
           const label = billing.checkoutIntentLabel({ method, cycle })
           expect(label).toBe(cycle === 'annual' ? yearly : monthly)
           expect(label).not.toMatch(PAYMENT_WORDS)
+          expect(label).not.toContain(words.store)
         }
       }
+      // With the price the store returned, the line names it after the period, as the store wrote it.
+      expect(billing.checkoutIntentLabel({ method: 'card', cycle: 'annual' }, `R$119,90/${words.year}`))
+        .toBe(`${words.yearly} · R$119,90/${words.year}`)
+      expect(billing.checkoutIntentLabel({ method: 'pix', cycle: 'monthly' }, `R$14,90/${words.month}`))
+        .toBe(`${words.monthly} · R$14,90/${words.month}`)
     })
 
     it.each(['pt', 'en', 'es'] as const)('keeps the way to pay on the purchase line of the website in %s', async (lang) => {
@@ -322,7 +331,7 @@ describe('web billing by visitor country', () => {
     const billing = await import('../src/billing')
     expect(fetchMock).not.toHaveBeenCalled()
     expect(billing.checkoutProvider('card')).toBe(store)
-    expect(billing.priceLabel()).toBe('preço da loja/mês')
+    expect(billing.priceLabel()).toBe('')
     expect(billing.pixAvailable()).toBe(false)
   })
   it('ends a failed lookup after the timeout without blocking the game', async () => {

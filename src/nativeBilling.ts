@@ -40,6 +40,34 @@ let purchaseBusyUntil = 0
 // An order placed by startNativeCheckout whose membership_purchased is still owed. Restores and
 // launch-time receipt refreshes also reach `.verified` and must not count as a purchase.
 let purchaseAwaitingAnalytics = false
+// Checkouts started since the app opened: a late failure of an older order must not clear the
+// pending record of a newer one.
+let checkoutsStarted = 0
+
+// The codes a store order can end with besides the store's own errors (AccountModal words them).
+// Already subscribed: the store account holds this plan, so StoreKit only says "You're currently
+// subscribed to this" and the order never comes back. Timeout: the store gave no answer at all.
+export const NATIVE_ALREADY_SUBSCRIBED = 'native-already-subscribed'
+export const NATIVE_ORDER_TIMEOUT = 'native-order-timeout'
+// How long an order may wait for the store. Long enough for the purchase sheet and a password; an
+// order still open after it is left to the purchase chain below (it still syncs the plan if it ends).
+export const NATIVE_ORDER_TIMEOUT_MS = 90_000
+
+// The answers of our validator (native-store-validate) since the app opened: a store that returned
+// the purchase while our server refused to confirm it is not an account without a subscription.
+let validationsInFlight = 0
+let lastValidationFailureAt = 0
+
+/** True when our server refused to confirm a store receipt at or after `since` (ms). */
+export function nativeValidationFailedSince(since: number): boolean {
+  return lastValidationFailureAt >= since
+}
+
+/** Waits until the receipts sent to our validator have their answer, up to `maxMs`. */
+export async function nativeValidationSettled(maxMs = 10_000): Promise<void> {
+  const until = Date.now() + maxMs
+  while (validationsInFlight > 0 && Date.now() < until) await new Promise((resolve) => setTimeout(resolve, 100))
+}
 
 // Escape hatch: an abandoned StoreKit sheet never reaches `.verified`, and without a deadline that
 // device would refuse every future update — trading a refund risk for a permanently unpatchable app.
@@ -114,18 +142,24 @@ async function ensureNativeStore(): Promise<{ ok: boolean; error?: string }> {
     store.applicationUsername = () => nativeStoreUserId ?? undefined
     store.validator_privacy_policy = ['fraud', 'support']
     store.validator = (receipt, callback) => {
+      validationsInFlight += 1
+      const answer = (payload: CdvPurchase.Validator.Response.Payload) => {
+        validationsInFlight = Math.max(0, validationsInFlight - 1)
+        if (!payload.ok) lastValidationFailureAt = Date.now()
+        callback(payload)
+      }
       void supabase.functions.invoke('native-store-validate', { body: { receipt } })
         .then(({ data, error }) => {
           if (error) {
-            callback({ ok: false, message: error.message })
+            answer({ ok: false, message: error.message })
             return
           }
-          callback((data as { validator?: CdvPurchase.Validator.Response.Payload } | null)?.validator ?? {
+          answer((data as { validator?: CdvPurchase.Validator.Response.Payload } | null)?.validator ?? {
             ok: false,
             message: 'invalid-validator-response',
           })
         })
-        .catch((e: unknown) => callback({ ok: false, message: e instanceof Error ? e.message : 'validator-failed' }))
+        .catch((e: unknown) => answer({ ok: false, message: e instanceof Error ? e.message : 'validator-failed' }))
     }
 
     if (!nativeStoreHandlersInstalled) {
@@ -223,7 +257,7 @@ export async function startNativeCheckout(
   userId: string | null,
   tier: NativeBillingTier = 'member',
   analyticsProduct: 'membership' | 'gift' = 'membership',
-): Promise<{ ok: boolean; error?: string }> {
+): Promise<{ ok: boolean; error?: string; code?: typeof NATIVE_ALREADY_SUBSCRIBED | typeof NATIVE_ORDER_TIMEOUT }> {
   setNativeStoreUserId(userId)
   const ready = await ensureNativeStore()
   if (!ready.ok) return ready
@@ -234,22 +268,52 @@ export async function startNativeCheckout(
   const product = store.get(id, platform)
   const offer = product?.getOffer()
   if (!product || !offer) return { ok: false, error: 'native-product-unavailable' }
+  // The store account already holds this plan: StoreKit would show its own "already subscribed"
+  // notice and leave the order open. Nothing is sold; the caller links the plan instead.
+  if (product.owned === true || offer.canPurchase === false) {
+    return { ok: false, error: NATIVE_ALREADY_SUBSCRIBED, code: NATIVE_ALREADY_SUBSCRIBED }
+  }
   const registered = await registerNativeStoreAccount()
   if (!registered.ok) return registered
   trackNativeCheckoutStarted(cycle, tier, analyticsProduct)
+  const checkout = ++checkoutsStarted
   beginNativePurchase()
-  const error = await offer.order()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timedOut = Symbol('timeout')
+  const order = offer.order()
+  const error = await Promise.race([
+    order,
+    new Promise<typeof timedOut>((resolve) => { timer = setTimeout(() => resolve(timedOut), NATIVE_ORDER_TIMEOUT_MS) }),
+  ]).finally(() => clearTimeout(timer))
+  // No answer from the store (it showed "already subscribed", or the sheet hangs). The order may
+  // still end. A success goes on through the approved -> verified chain, which syncs the plan, counts
+  // the purchase and releases the OTA hold. A late failure (the player cancels the sheet after the
+  // timeout, or the store fails late) never reaches that chain, so it is settled here when it comes.
+  if (error === timedOut) {
+    void order.then(
+      (late) => { if (late) settleFailedOrder(checkout) },
+      () => settleFailedOrder(checkout),
+    )
+    return { ok: false, error: NATIVE_ORDER_TIMEOUT, code: NATIVE_ORDER_TIMEOUT }
+  }
   // On failure no approved/verified chain will ever run, so release immediately rather than
   // making the device wait out the deadline before it can accept an update.
   if (error) {
-    purchaseAwaitingAnalytics = false
-    // A failed or cancelled order must not leave a pending record that a later, unrelated payment
-    // (e.g. a Pix confirmation in the account modal) would be attributed to.
-    clearPendingMembershipPurchase()
-    endNativePurchase()
+    settleFailedOrder(checkout)
     return { ok: false, error: error.message ?? error.code?.toString() ?? 'native-order-failed' }
   }
   return { ok: true }
+}
+
+/** An order that failed or was cancelled: no approved -> verified chain will run for it. */
+function settleFailedOrder(checkout: number): void {
+  if (checkout === checkoutsStarted) {
+    purchaseAwaitingAnalytics = false
+    // A failed or cancelled order must not leave a pending record that a later, unrelated payment
+    // (e.g. a Pix confirmation in the account modal, or a Restore) would be attributed to.
+    clearPendingMembershipPurchase()
+  }
+  endNativePurchase()
 }
 
 export async function restoreNativePurchases(userId?: string | null): Promise<{ ok: boolean; error?: string }> {

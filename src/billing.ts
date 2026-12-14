@@ -3,7 +3,7 @@ import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
 import { cloudEnabled, getSupabase } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
-import { manageNativeSubscription, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
+import { manageNativeSubscription, NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
 import { L } from './i18n'
 import { rememberPendingMembershipPurchase, trackEvent } from './analytics'
 import { claimPendingReferral } from './referrals'
@@ -239,9 +239,9 @@ export function priceLabel(cycle: BillingCycle = 'monthly'): string {
   const provider = newSubProvider()
   if (provider === 'unavailable') return ''
   const period = pricePeriodLabel(cycle)
-  if (provider === 'apple' || provider === 'google') {
-    return `${L('preço da loja', 'store price', 'precio de tienda')}${period}`
-  }
+  // In the apps the store sets the price (and its currency) per account: until the store answers
+  // there is no price to print, so the line prints none instead of a "store price" placeholder.
+  if (provider === 'apple' || provider === 'google') return ''
   if (isBrazil() || provider === 'asaas' || provider === 'abacatepay') {
     return `${cycle === 'annual' ? 'R$90' : 'R$10'}${period}`
   }
@@ -262,23 +262,20 @@ export function priceLabelParts(cycle: BillingCycle = 'monthly'): { amount: stri
 // price of its own.
 export function patronPriceLabel(): string {
   const provider = newSubProvider()
-  if (provider === 'unavailable') return ''
-  if (provider === 'apple' || provider === 'google') {
-    return `${L('preço da loja', 'store price', 'precio de tienda')}${pricePeriodLabel('monthly')}`
-  }
+  if (provider === 'unavailable' || provider === 'apple' || provider === 'google') return ''
   if (isBrazil() || provider === 'asaas' || provider === 'abacatepay') {
     return `R$${membershipPlan('patron-card')?.amountBrl ?? INTERNATIONAL_PRICES.patron}${pricePeriodLabel('monthly')}`
   }
   return internationalPriceLabel('patron')
 }
 
-/** The short two-tier price line the ad slots and banners print. */
+/** The short two-tier price line the ad slots and banners print (no price where the store sets it). */
 export function membershipTiersPriceLine(): string {
-  return L(
-    `Membro ${priceLabel()} · Patrono ${patronPriceLabel()}`,
-    `Member ${priceLabel()} · Patron ${patronPriceLabel()}`,
-    `Miembro ${priceLabel()} · Patrono ${patronPriceLabel()}`,
-  )
+  const tier = (name: string, price: string) => (price ? `${name} ${price}` : name)
+  return [
+    tier(L('Membro', 'Member', 'Miembro'), priceLabel()),
+    tier(L('Patrono', 'Patron', 'Patrono'), patronPriceLabel()),
+  ].join(' · ')
 }
 
 // PIX is offered only by the Brazilian providers and is a one-off payment, so its label is kept
@@ -287,11 +284,11 @@ export function pixPriceLabel(cycle: BillingCycle = 'monthly'): string {
   return cycle === 'annual' ? 'R$90' : 'R$12'
 }
 
-export function checkoutIntentLabel(intent: CheckoutIntent): string {
+export function checkoutIntentLabel(intent: CheckoutIntent, storePrice?: string | null): string {
   const cycle = intent.cycle === 'annual' ? L('Anual', 'Yearly', 'Anual') : L('Mensal', 'Monthly', 'Mensual')
   // In the apps the store charges, and how the account pays is set in the store: the line names
-  // the period and the store price only, whatever the method the plan carries.
-  if (nativeStoreProvider()) return `${cycle} · ${priceLabel(intent.cycle)}`
+  // the period and the price the store returned for it (with its period), or the period alone.
+  if (nativeStoreProvider()) return storePrice ? `${cycle} · ${storePrice}` : cycle
   if (intent.method === 'pix' && wooviPixAvailable()) return L('PIX avulso · R$12 · 30 dias · sem renovação', 'One-time PIX · R$12 · 30 days · no renewal', 'PIX único · R$12 · 30 días · sin renovación')
   if (intent.method === 'pix-recurring') return `${L('PIX Automático', 'Automatic PIX', 'PIX Automático')} · ${pixRecurringPriceLabel()}`
   const method = intent.method === 'pix' ? L('PIX', 'PIX', 'PIX') : L('Cartão', 'Card', 'Tarjeta')
@@ -423,9 +420,11 @@ export type CheckoutResult = {
    * subscription that renews (0184). `error` then says where the plan changes. The payer codes ask the
    * caller that sent `payerStep` for the payer's name and CPF/CNPJ (required) or to fix them (invalid).
    * An open card checkout that could not be closed asks the player to wait: `error` is that sentence
-   * for any plan, so a caller shows it as it is.
+   * for any plan, so a caller shows it as it is. The native codes say the store order did not end:
+   * the store account already holds the plan, or the store gave no answer in time.
    */
   code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | TrialRefusalCode
+    | typeof NATIVE_ALREADY_SUBSCRIBED | typeof NATIVE_ORDER_TIMEOUT
   /** A checkout that started the 7-day trial: the server's day of the first charge. */
   trial?: { days: number; firstChargeAt: string }
   inline?: {

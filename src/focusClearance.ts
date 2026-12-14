@@ -1,0 +1,120 @@
+// The focused control of a modal dialog stays clear of the dialog's fixed parts.
+//
+// A sheet keeps its head or its action bar on screen with `position: sticky` (the head of the
+// account sheet, the CTA of CRIAR SALA, the actions of the campaign ticket). When Tab moves the
+// focus, the browser scrolls the scroll area only as far as the control needs to enter it, and a
+// sticky part covers that edge of the area: the control and its focus ring stayed behind the head
+// or the foot (WCAG 2.4.11). A `scroll-padding` would fix one sheet at a time with a height kept by
+// hand, and the heads change height with the language and the text size.
+//
+// After a keyboard focus inside a modal dialog this looks at what is drawn over the control. When a
+// sticky or fixed box that does not hold the control covers its top or its bottom, the nearest
+// scroll area of the control scrolls by the overlap and a small gap. A focus by touch or by mouse,
+// and the focus a sheet gives itself when it opens, do not scroll anything.
+
+/** Space kept between the control and the fixed part that covered it, in px. */
+export const FOCUS_CLEARANCE_GAP = 8
+
+const SCROLLING = new Set(['auto', 'scroll', 'overlay'])
+const PINNED = new Set(['sticky', 'fixed'])
+
+function isScrollArea(node: HTMLElement): boolean {
+  return SCROLLING.has(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight
+}
+
+function scrollAreaOf(target: HTMLElement, dialog: Element): HTMLElement | null {
+  for (let node = target.parentElement; node; node = node.parentElement) {
+    if (isScrollArea(node)) return node
+    if (node === dialog) break
+  }
+  return null
+}
+
+/** The sticky or fixed box drawn at a point over the target, when it does not hold the target. */
+function pinnedCoverAt(target: HTMLElement, x: number, y: number): HTMLElement | null {
+  const hit = document.elementFromPoint(x, y)
+  if (!(hit instanceof HTMLElement) || target.contains(hit) || hit.contains(target)) return null
+  for (let node: HTMLElement | null = hit; node; node = node.parentElement) {
+    if (node.contains(target)) return null
+    if (PINNED.has(getComputedStyle(node).position)) return node
+  }
+  return null
+}
+
+/**
+ * How far the scroll area must move so no fixed part covers the target: negative scrolls up. A
+ * cover in the upper half of the scroll area is a head, in the lower half a foot: a control can sit
+ * wholly inside a foot, so the edges of the two boxes alone do not tell.
+ */
+function overlapOf(target: HTMLElement, area: HTMLElement): number {
+  const rect = target.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return 0
+  const frame = area.getBoundingClientRect()
+  const middle = (frame.top + frame.bottom) / 2
+  const x = Math.min(Math.max(rect.left + rect.width / 2, 0), window.innerWidth - 1)
+  const covers = [rect.top + 1, rect.top + rect.height / 2, rect.bottom - 1]
+    .map((y) => pinnedCoverAt(target, x, y))
+    .filter((cover): cover is HTMLElement => cover !== null)
+  let head = -Infinity
+  let foot = Infinity
+  for (const cover of covers) {
+    const box = cover.getBoundingClientRect()
+    if ((box.top + box.bottom) / 2 < middle) head = Math.max(head, box.bottom)
+    else foot = Math.min(foot, box.top)
+  }
+  if (head > -Infinity && rect.top < head) return rect.top - head - FOCUS_CLEARANCE_GAP
+  if (foot < Infinity && rect.bottom > foot) return rect.bottom - foot + FOCUS_CLEARANCE_GAP
+  return 0
+}
+
+function scrollAreaBy(area: HTMLElement, delta: number): void {
+  const top = area.scrollTop + delta
+  if (typeof area.scrollTo === 'function') area.scrollTo({ top, behavior: 'instant' })
+  else area.scrollTop = top
+}
+
+function focusFromKeyboard(target: HTMLElement): boolean {
+  try {
+    return target.matches(':focus-visible')
+  } catch {
+    // A browser without :focus-visible: every focus counts.
+    return true
+  }
+}
+
+/** Scrolls the target's scroll area until no fixed part of its dialog covers it. */
+export function clearFocusedControl(target: HTMLElement): void {
+  if (!target.isConnected || document.activeElement !== target) return
+  const dialog = target.closest('[aria-modal="true"]')
+  if (!dialog) return
+  const area = scrollAreaOf(target, dialog)
+  if (!area) return
+  // Twice at most: a control pushed out from under the foot can land under the head when the
+  // free band is shorter than the control. The second pass then shows its top.
+  for (let pass = 0; pass < 2; pass += 1) {
+    const delta = overlapOf(target, area)
+    if (Math.abs(delta) < 1) return
+    const before = area.scrollTop
+    scrollAreaBy(area, delta)
+    if (Math.abs(area.scrollTop - before) < 1) return
+  }
+}
+
+let installed = false
+
+/** Installs the document listener once. The check runs a frame after the focus, once the browser has done its own scroll. */
+export function installFocusClearance(): void {
+  if (installed || typeof document === 'undefined') return
+  installed = true
+  let frame = 0
+  document.addEventListener('focusin', (event) => {
+    const target = event.target
+    if (!(target instanceof HTMLElement) || !target.closest('[aria-modal="true"]')) return
+    if (!focusFromKeyboard(target)) return
+    if (frame) cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      clearFocusedControl(target)
+    })
+  })
+}

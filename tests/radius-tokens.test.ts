@@ -11,6 +11,8 @@ const rulesOf = (path: string) => parseRules(read(path)).filter((rule) => !rule.
 const INDEX = rulesOf('src/index.css')
 const SHEET = rulesOf('src/components/OverlaySheet.css')
 const DESK = rulesOf('src/components/career/CareerSeasonDesk.css')
+// The first-paint shell (HomeFirstPaintShell) draws .btn before the async app stylesheet lands.
+const CRITICAL = parseRules(/<style id="critical-shell-css">([\s\S]*?)<\/style>/.exec(read('index.html'))![1]).filter((rule) => !rule.keyframes)
 
 /** The last rule (outside any @media unless one is given) whose selector list holds `selector`. */
 function find(rules: CssRule[], selector: string, media: string | null = null): Record<string, string> {
@@ -77,6 +79,14 @@ describe('radius tokens', () => {
     expect(find(rulesOf('src/components/MultiplayerLobbyFrame.css'), '.mpl-btn')['border-radius']).toBe('var(--radius-sm)')
     expect(find(rulesOf('src/components/career/CareerControls.css'), '.career-action-group > .btn.mini')['border-radius']).toBe('var(--radius-sm)')
     expect(find(DESK, '.career-desk-close')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(DESK, '.career-press-choice')['border-radius']).toBe('var(--radius-md)')
+  })
+
+  it('paints the first-paint buttons with the same corner as the app stylesheet', () => {
+    // index.html repeats .btn with the same values; without the token the Home shell paints square
+    // buttons that round once the async stylesheet applies.
+    expect(find(CRITICAL, ':root')['--radius-sm']).toBe(find(INDEX, ':root')['--radius-sm'])
+    expect(find(CRITICAL, '.btn')).toEqual(find(INDEX, '.btn'))
   })
 
   it('centres the call-up popup without pushing its top out of a short window', () => {

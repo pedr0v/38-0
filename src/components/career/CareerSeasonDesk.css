@@ -448,7 +448,7 @@
   padding: 12px 14px;
   text-align: left;
   border: 2px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   cursor: pointer;

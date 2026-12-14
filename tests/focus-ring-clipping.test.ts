@@ -1,0 +1,93 @@
+// A keyboard focus ring is drawn whole, not cut by the box around it.
+//
+// The account sheet: Tab scrolls a control of the scroll area only until its box meets the bottom
+// edge, and the ring drawn outside the box (PRESENTEAR UM AMIGO, DISCORD at 360 × 640) was cut by the
+// account foot below the area. The address field of the Multiplayer profile: the frame clips its
+// corners, so it cut the ring of the input inside it. jsdom has no layout, so these read the rules;
+// the pixels are measured in the PR.
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { type CssRule, declarations, parseRules, selectorsOf } from './css-rules'
+
+const sheet = (path: string): CssRule[] => parseRules(readFileSync(resolve(__dirname, '..', path), 'utf8'))
+const INDEX = sheet('src/index.css')
+const ACCOUNT = sheet('src/components/AccountModal.css')
+
+/** Every declaration of `property` for `selector`, in source order, with the media query it sits in. */
+function settings(rules: CssRule[], selector: string, property: string): { media: string | null; value: string }[] {
+  return rules
+    .filter((rule) => !rule.keyframes && selectorsOf(rule.selector).includes(selector))
+    .flatMap((rule) => declarations(rule.body)
+      .filter((declaration) => declaration.property === property)
+      .map((declaration) => ({ media: rule.media, value: declaration.value })))
+}
+
+const px = (text: string): number => {
+  const match = /^(-?\d+(?:\.\d+)?)px$/.exec(text)
+  if (!match) throw new Error(`Expected a px length, got ${text}`)
+  return Number(match[1])
+}
+
+describe('account sheet · the ring of a control at the bottom of the scroll area', () => {
+  const ACTION = '.account-drawer .account-action:focus-visible'
+  const AREA = '.account-drawer .overlay-sheet-scroll'
+
+  it('keeps room below the scroll position for the whole ring of the account actions', () => {
+    const outline = settings(ACCOUNT, ACTION, 'outline')
+    const offset = settings(ACCOUNT, ACTION, 'outline-offset')
+    expect(outline.length).toBeGreaterThan(0)
+    expect(offset.length).toBeGreaterThan(0)
+    // The ring reaches its width plus its offset past the box, at every size.
+    const reach = Math.max(...outline.map(({ value }) => px(value.split(/\s+/)[0]))) + Math.max(...offset.map(({ value }) => px(value)))
+    expect(reach).toBe(5)
+
+    const padding = settings(ACCOUNT, AREA, 'scroll-padding-bottom')
+    expect(padding.map(({ media }) => media)).toEqual([null])
+    expect(px(padding[0].value)).toBeGreaterThanOrEqual(reach)
+  })
+
+  it('leaves the other sheets and the top of the area alone', () => {
+    for (const property of ['scroll-padding', 'scroll-padding-top', 'scroll-padding-block', 'scroll-padding-block-start']) {
+      expect(settings(ACCOUNT, AREA, property), property).toEqual([])
+    }
+    const anySheet = sheet('src/components/OverlaySheet.css')
+      .filter((rule) => !rule.keyframes && declarations(rule.body).some((declaration) => declaration.property.startsWith('scroll-padding')))
+    expect(anySheet).toEqual([])
+  })
+})
+
+describe('Multiplayer profile · the ring of the address field', () => {
+  const FRAME = '.multiplayer-profile-slug-field'
+  const FOCUSED_FRAME = `${FRAME}:has(> input:focus-visible)`
+
+  it('still clips the corners of the frame, which is why the frame draws the ring', () => {
+    expect(settings(INDEX, FRAME, 'overflow').map(({ value }) => value)).toEqual(['hidden'])
+  })
+
+  it('draws the browser ring of the other editor fields on the frame, only for a keyboard focus', () => {
+    expect(settings(INDEX, FOCUSED_FRAME, 'outline')).toEqual([
+      // Firefox has no -webkit-focus-ring-color and keeps the first, with its own ring color.
+      { media: null, value: 'auto 1px' },
+      { media: null, value: '-webkit-focus-ring-color auto 1px' },
+    ])
+    // No ring on a focus by mouse or touch, nor while any control inside merely has the focus.
+    for (const rule of INDEX.filter((candidate) => selectorsOf(candidate.selector).some((selector) => selector.startsWith(FRAME)))) {
+      for (const selector of selectorsOf(rule.selector)) {
+        expect(selector, 'focus rule of the frame').not.toMatch(/:focus-within|:focus(?!-visible)/)
+      }
+    }
+    // The other editor fields keep the browser's own ring: no rule of the editor restyles it.
+    const editorFocus = INDEX.filter((candidate) => selectorsOf(candidate.selector)
+      .some((selector) => selector.startsWith('.multiplayer-profile-editor') && /:focus/.test(selector)))
+    expect(editorFocus).toEqual([])
+  })
+
+  it('takes the cut ring off the input only when the frame draws one', () => {
+    expect(settings(INDEX, `${FOCUSED_FRAME} > input`, 'outline').map(({ value }) => value)).toEqual(['none'])
+    // A browser without :has drops both rules and keeps the input's own ring, not none at all.
+    const bareInputOutline = INDEX.filter((rule) => selectorsOf(rule.selector).some((selector) => /^\.multiplayer-profile-slug-field > input(:|$)/.test(selector))
+      && declarations(rule.body).some((declaration) => declaration.property.startsWith('outline')))
+    expect(bareInputOutline).toEqual([])
+  })
+})

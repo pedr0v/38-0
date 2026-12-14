@@ -12167,6 +12167,13 @@ table.standings {
 .multiplayer-profile-slug-field > span { padding: 0 0 0 10px; }
 /* The field draws the frame and clips its corners; a rounded input inside notched the tinted /multi/user/ band. */
 .multiplayer-profile-slug-field > input { border: 0; border-radius: 0; }
+/* The clipped frame cut the input's own focus ring, so the frame draws it: the browser's ring, as
+   on the other fields of the editor, only for a keyboard focus. Without :has the input keeps its own. */
+.multiplayer-profile-slug-field:has(> input:focus-visible) {
+  outline: auto 1px;
+  outline: -webkit-focus-ring-color auto 1px;
+}
+.multiplayer-profile-slug-field:has(> input:focus-visible) > input { outline: none; }
 .multiplayer-profile-editor fieldset {
   min-width: 0;
   border: 0;

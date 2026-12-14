@@ -19,6 +19,7 @@ import {
   backendFetch,
   failureCause,
   failureMessage,
+  onBackendAvailabilityChange,
   recheckBackend,
   resetBackendStatusForTests,
 } from '../src/backendStatus'
@@ -543,7 +544,9 @@ describe('the cause kept of an Edge Function call', () => {
 
 // #842: postgrest-js tries a read again 3 times on a network error (1 s, 2 s, 4 s apart, with
 // X-Retry-Count). While the backend was unavailable each try waited a probe of its own (up to 15 s),
-// so a read with the server stuck took ~60 s to fail. Only the first try asks the health now.
+// so a read with the server stuck took ~60 s to fail. Once a recovery probe hung, the tries are
+// refused at once. Before that (#886: a blip whose probes fail fast) each try still asks the health,
+// so the read gets its data as soon as the blip ends.
 describe('a read of postgrest-js while unavailable', () => {
   async function goDownStuck() {
     vi.useFakeTimers()
@@ -573,10 +576,47 @@ describe('a read of postgrest-js while unavailable', () => {
     expect(net.calls.map((c) => c.url)).toEqual([HEALTH])
   })
 
-  it('a try of the client that carries X-Retry-Count is refused at once, without a probe nor the network', async () => {
+  it('a try of the client that carries X-Retry-Count is refused at once once a recovery probe hung, without a probe nor the network', async () => {
     const { f, net } = await goDownStuck()
-    await expect(f(`${BASE}/rest/v1/profiles`, { headers: { 'X-Retry-Count': '1' } })).rejects.toThrow('Failed to fetch: backend unavailable')
+    // Down by the short probe only: the try still asks the health (with the recovery budget).
+    const first = f(`${BASE}/rest/v1/profiles`, { headers: { 'X-Retry-Count': '1' } })
+    const firstFailure = expect(first).rejects.toThrow('Failed to fetch: backend unavailable')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(net.calls.map((c) => c.url)).toEqual([HEALTH])
+    await vi.advanceTimersByTimeAsync(BACKEND_RECOVERY_PROBE_TIMEOUT_MS)
+    await firstFailure
+    // That probe hung: the next try is refused at once.
+    net.calls.length = 0
+    await expect(f(`${BASE}/rest/v1/profiles`, { headers: { 'X-Retry-Count': '2' } })).rejects.toThrow('Failed to fetch: backend unavailable')
     expect(net.calls).toHaveLength(0)
+  })
+
+  it('a new fall starts over: a try after the backend answered and went down again asks the health', async () => {
+    const { f, net } = await goDownStuck()
+    void recheckBackend()
+    await vi.advanceTimersByTimeAsync(BACKEND_RECOVERY_PROBE_TIMEOUT_MS)
+    expect(await f(`${BASE}/rest/v1/profiles`, { headers: { 'X-Retry-Count': '1' } }).catch((e: Error) => e.message))
+      .toContain('backend unavailable')
+    // Back, then down again by a short probe that failed fast.
+    let health: Answer = 'ok'
+    let call: Answer = 'ok'
+    const impl = ((input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      net.calls.push({ url })
+      const answer = url === HEALTH ? health : call
+      return answer === 'ok' ? Promise.resolve(new Response('{}', { status: 200 })) : Promise.reject(new TypeError('Failed to fetch'))
+    }) as typeof fetch
+    const g = backendFetch(BASE, 'anon', impl)
+    await g(`${BASE}/rest/v1/profiles`)
+    expect(backendAvailableNow()).toBe(true)
+    health = 'network'
+    call = 'network'
+    await g(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    net.calls.length = 0
+    await g(`${BASE}/rest/v1/profiles`, { headers: { 'X-Retry-Count': '1' } }).catch(() => {})
+    expect(net.calls.map((c) => c.url)).toEqual([HEALTH])
   })
 
   it('with the backend available, the client still tries a failed read again and gets its answer', async () => {
@@ -599,6 +639,55 @@ describe('a read of postgrest-js while unavailable', () => {
     expect(result.data).toEqual([{ id: 1 }])
     expect(backendAvailableNow()).toBe(true)
     expect(calls.filter((url) => url.includes('/rest/v1/profiles'))).toHaveLength(2)
+  })
+})
+
+// #886: one blip (the network refuses every request, the health too, for a moment) on a read that
+// started with the backend available. The first try only fires a short probe, which fails fast and
+// marks the backend down; the retries of the client must still ask the health, or the read waits for
+// the 5 s recheck (and a blip of 5 to 7 s becomes an error).
+describe('a read of postgrest-js during a blip', () => {
+  async function readThroughBlip(blipMs: number) {
+    vi.useFakeTimers()
+    const started = Date.now()
+    let backAt: number | null = null
+    const impl = ((input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (Date.now() - started < blipMs) return Promise.reject(new TypeError('Failed to fetch'))
+      if (url === HEALTH) return Promise.resolve(new Response('{}', { status: 200 }))
+      return Promise.resolve(new Response('[{"id":1}]', { status: 200, headers: { 'content-type': 'application/json' } }))
+    }) as typeof fetch
+    const f = backendFetch(BASE, 'anon', impl)
+    onBackendAvailabilityChange(() => { if (backendAvailableNow() && backAt === null) backAt = Date.now() - started })
+    const client = new PostgrestClient(`${BASE}/rest/v1`, { fetch: f })
+    let settledAt: number | null = null
+    const read = client.from('profiles').select('*').then((result) => { settledAt = Date.now() - started; return result })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    await vi.advanceTimersByTimeAsync(8_000)
+    return { result: await read, settledAt: settledAt as number | null, backAt: backAt as number | null }
+  }
+
+  it.each([
+    [500, 1_000],
+    [2_500, 3_000],
+    [6_000, 7_000],
+  ])('a blip of %i ms: the read gets its data on the next try of the client (%i ms), not after the recheck', async (blipMs, tryAt) => {
+    const { result, settledAt, backAt } = await readThroughBlip(blipMs)
+    expect(result.error).toBeNull()
+    expect(result.data).toEqual([{ id: 1 }])
+    expect(settledAt).not.toBeNull()
+    expect(settledAt!).toBeLessThanOrEqual(tryAt + 50)
+    // The bar leaves with that try too, not with a later recheck.
+    expect(backAt).not.toBeNull()
+    expect(backAt!).toBeLessThanOrEqual(tryAt + 50)
+  })
+
+  it('a blip longer than the tries of the client still fails the read after its last try (~7 s)', async () => {
+    const { result, settledAt } = await readThroughBlip(12_000)
+    expect(result.error?.message).toContain('Failed to fetch')
+    expect(settledAt).not.toBeNull()
+    expect(settledAt!).toBeLessThanOrEqual(7_000 + 50)
   })
 })
 

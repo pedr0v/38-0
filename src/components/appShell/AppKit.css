@@ -228,6 +228,7 @@
   margin: 0;
   border: 0;
   border-top: 1px solid var(--app-hair);
+  /* A row inside .app-group, whose rounded border clips it (overflow: hidden). */
   border-radius: 0;
   background: transparent;
   padding: 8px 12px 8px 14px;

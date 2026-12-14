@@ -2944,6 +2944,7 @@ body .app:has(.multiplayer-screen) {
   appearance: none;
   width: 100%;
   border: 0;
+  /* A transparent row inside the ticker box, which draws the edge. */
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -7893,7 +7894,7 @@ table.standings {
 .account-field input {
   font: inherit; font-size: 16px; width: 100%; box-sizing: border-box;
   padding: 11px 13px; color: var(--ink); background: var(--paper);
-  border: 2px solid var(--ink); border-radius: 0; outline: none;
+  border: 2px solid var(--ink); border-radius: var(--radius-sm); outline: none;
   transition: box-shadow 0.12s, border-color 0.12s;
 }
 .account-field input::placeholder { color: rgba(var(--ink-rgb), 0.4); }
@@ -9956,7 +9957,7 @@ table.standings {
   min-width: 0;
   min-height: 48px;
   border: 3px solid var(--ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--paper);
   color: var(--ink);
   padding: 9px 12px;
@@ -10566,6 +10567,7 @@ table.standings {
   --season-frame-easing: linear;
   --season-stripe-period: 49.497px;
   --passport-border-gradient: repeating-linear-gradient(135deg, var(--passport-base) 0 7px, var(--passport-primary) 7px 14px, var(--passport-bright) 14px 18px, var(--passport-secondary) 18px 25px, var(--medal-highlight) 25px 28px, var(--passport-base) 28px 35px);
+  /* The clip-path below cuts the chamfered shape; a radius would only fight it. */
   border-radius: 0;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
@@ -10758,6 +10760,7 @@ table.standings {
   --season-frame-easing: linear;
   --season-stripe-period: 39.598px;
   --arena-season-border-gradient: repeating-linear-gradient(45deg, #070a18 0 6px, var(--medal-accent) 6px 12px, var(--arena-season-orbit) 12px 18px, var(--medal-highlight) 18px 21px, #070a18 21px 28px);
+  /* The clip-path below cuts the chamfered shape; a radius would only fight it. */
   border-radius: 0;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
@@ -10765,6 +10768,7 @@ table.standings {
 .player-actions-profile-frame.is-arena-season-frame .player-actions-frame-medal,
 .player-seat.is-arena-season-frame .player-seat-frame-icon {
   border: 2px solid var(--medal-highlight);
+  /* The hexagon clip-path below is the shape of the medal. */
   border-radius: 0;
   clip-path: polygon(24% 4%, 76% 4%, 100% 50%, 76% 96%, 24% 96%, 0 50%);
   background: #070a18;
@@ -11189,6 +11193,7 @@ table.standings {
   --medal-highlight: #bff1f8;
   --medal-soft: rgba(23, 162, 184, 0.28);
   --patron-border-gradient: conic-gradient(from 210deg, #0a3d4d, #0e6f88 22%, #17a2b8 42%, #bff1f8 58%, #1c4f9c 78%, #0a3d4d);
+  /* The wave clip-path below is the shape of the frame. */
   border-radius: 0;
   clip-path: polygon(
     0 0, 100% 0,
@@ -11217,6 +11222,7 @@ table.standings {
   --medal-highlight: #9ff4ff;
   --medal-soft: rgba(212, 47, 162, 0.26);
   --patron-border-gradient: linear-gradient(115deg, #d42fa2 0 46%, #7a1060 46% 50%, #17b8d4 50% 96%, #9ff4ff 96%);
+  /* The octagon clip-path below is the shape of the frame. */
   border-radius: 0;
   clip-path: polygon(
     15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px),
@@ -11245,6 +11251,7 @@ table.standings {
   --medal-highlight: #ffd79a;
   --medal-soft: rgba(226, 97, 15, 0.3);
   --patron-border-gradient: conic-gradient(from 60deg, #7a2408, #a93208 20%, #e2610f 42%, #ffd79a 58%, #c9271d 78%, #7a2408);
+  /* The notched clip-path below is the shape of the frame. */
   border-radius: 0;
   clip-path: polygon(
     0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%,
@@ -11277,6 +11284,7 @@ table.standings {
   --medal-highlight: #ffe89a;
   --medal-soft: rgba(47, 158, 79, 0.28);
   --patron-border-gradient: repeating-linear-gradient(90deg, #0d4a26 0 14px, #2f9e4f 14px 28px);
+  /* Relva Dourada is square by design: the turf band runs edge to edge along the bottom. */
   border-radius: 0;
   border-width: 3px 3px 14px;
 }
@@ -11387,6 +11395,7 @@ table.standings {
 .player-seat.is-patron-frame-mare::before {
   inset: auto -30% 6px -30%;
   height: 26px;
+  /* The band is clipped by the wave polygon of the frame. */
   border-radius: 0;
   /* Soft stops only: hard edges read as blocks once the wave polygon clips the band. */
   background: repeating-linear-gradient(
@@ -11408,6 +11417,7 @@ table.standings {
 .multiplayer-medal.is-patron-frame-prisma::before,
 .player-actions-profile-frame.is-patron-frame-prisma::before,
 .player-seat.is-patron-frame-prisma::before {
+  /* The sweep is clipped by the octagon of the frame. */
   border-radius: 0;
   background: linear-gradient(
     115deg,
@@ -12123,7 +12133,7 @@ table.standings {
 .multiplayer-profile-editor textarea {
   width: 100%;
   border: 2px solid var(--profile-ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--profile-surface);
   color: var(--profile-ink);
   padding: 10px;

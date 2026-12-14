@@ -89,6 +89,46 @@ describe('radius tokens', () => {
     expect(find(CRITICAL, '.btn')).toEqual(find(INDEX, '.btn'))
   })
 
+  it('rounds the fields, the room settings row and the result dialog left square outside the Career', () => {
+    const sm = 'var(--radius-sm)'
+    expect(find(INDEX, '.account-field input')['border-radius']).toBe(sm)
+    expect(find(INDEX, '.multiplayer-lobby-nick-control input')['border-radius']).toBe(sm)
+    expect(find(INDEX, '.multiplayer-profile-editor input')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/screens/FreeDraft.css'), '.free-draft .fd-field input')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/components/FreeDraftEntry.css'), '.free-draft-entry .fde-field select')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/components/WooviPixCheckout.css'), '.woovi-pix-field input')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/screens/MultiplayerShell.css'), '.app.app-shell-on .room-shell-settings')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/screens/GameEditorial.css'), '.final-paper.campaign-edition')['border-radius']).toBe('var(--radius-md)')
+  })
+
+  it('says why next to every square corner left on purpose', () => {
+    // A square corner that stays (a full-screen sheet, a row clipped by a rounded parent, a frame cut
+    // by clip-path) carries a comment right above it. Minified one-line rules are out of scope.
+    const files = [
+      'src/index.css',
+      'src/screens/MultiplayerRail.css',
+      'src/screens/MultiplayerShell.css',
+      'src/screens/FreeDraft.css',
+      'src/screens/GameEditorial.css',
+      'src/components/FreeDraftEntry.css',
+      'src/components/DraftAlbum.css',
+      'src/components/StickerCard.css',
+      'src/components/WooviPixCheckout.css',
+      'src/components/appShell/ProfileHubPhone.css',
+      'src/components/appShell/AppKit.css',
+      'src/components/OverlaySheet.css',
+    ]
+    const silent: string[] = []
+    for (const file of files) {
+      const lines = read(file).split('\n')
+      lines.forEach((line, i) => {
+        if (!/^\s*border-radius:\s*0;\s*$/.test(line)) return
+        if (!/\*\/\s*$/.test(lines[i - 1] ?? '')) silent.push(`${file}:${i + 1}`)
+      })
+    }
+    expect(silent).toEqual([])
+  })
+
   it('centres the call-up popup without pushing its top out of a short window', () => {
     const overlay = find(INDEX, '.callup-overlay')
     expect(overlay['align-items']).toBeUndefined()

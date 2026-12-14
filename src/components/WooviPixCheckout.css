@@ -126,7 +126,7 @@
   min-width: 0;
   padding: 10px 11px;
   border: 2px solid var(--ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   outline: 0;
   background: var(--paper);
   color: var(--ink);

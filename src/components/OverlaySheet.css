@@ -148,6 +148,7 @@
 
   .overlay-sheet--full .overlay-sheet-panel {
     border-width: 0;
+    /* Full screen on a phone: flush with every edge of the window, no free corner to round. */
     border-radius: 0;
     padding-top: var(--safe-top);
   }

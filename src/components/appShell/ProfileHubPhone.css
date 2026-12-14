@@ -180,6 +180,7 @@
   min-height: 34px;
   margin: 0;
   border: 0;
+  /* A segment inside .perfil-miniseg, whose rounded border clips it (overflow: hidden). */
   border-radius: 0;
   background: transparent;
   padding: 0 10px;

@@ -366,6 +366,7 @@
 
 .app.app-shell-rail .room-aside-card .app-bottombar.is-docked {
   border: 0;
+  /* Docked inside the rounded aside card, with no border or paper of its own: the card gives the corner. */
   border-radius: 0;
   background: transparent;
   padding: 0;

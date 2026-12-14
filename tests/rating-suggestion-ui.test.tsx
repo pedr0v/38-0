@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -10,6 +12,8 @@ import type { Player, Squad } from '../src/data/types'
 import type { DraftState } from '../src/engine/draft'
 import { setLang } from '../src/i18n'
 import { Draft } from '../src/screens/Draft'
+import { cascade } from './css-cascade'
+import { parseRules } from './css-rules'
 
 const suggestionMocks = vi.hoisted(() => ({
   insert: vi.fn(),
@@ -190,5 +194,27 @@ describe('multiplayer rating suggestion UI', () => {
       reason: 'Improved this season',
     })
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  // iOS Safari and the Capacitor shell zoom into a focused field whose font is under 16px, and the
+  // dialog then opens magnified on its left half. The fields must win a font of at least 16px, with
+  // no screen-size rule lowering it (cascade() fails on one), and the viewport must stay zoomable.
+  it('keeps every field of the dialog at 16px or more so iOS does not zoom on focus', () => {
+    const rules = parseRules(readFileSync(resolve(__dirname, '../src/index.css'), 'utf8'))
+    render(
+      <RatingSuggestionDialog userId="user-1" pool="copa-do-brasil" team="Test Club 1999" player={player} onClose={() => {}} />,
+    )
+    const fields = [...screen.getByRole('dialog').querySelectorAll('input, textarea, select')]
+    expect(fields.map((field) => field.tagName)).toEqual(['INPUT', 'TEXTAREA'])
+    for (const field of fields) {
+      const winner = cascade(rules, field, ['font', 'font-size'])
+      expect(winner, field.tagName).not.toBeNull()
+      const size = /(\d+(?:\.\d+)?)px/.exec(winner!.value)
+      expect(size, `${winner!.selector} { ${winner!.property}: ${winner!.value} }`).not.toBeNull()
+      expect(Number(size![1]), winner!.selector).toBeGreaterThanOrEqual(16)
+    }
+    const viewport = /<meta name="viewport" content="([^"]*)"/.exec(readFileSync(resolve(__dirname, '../index.html'), 'utf8'))?.[1]
+    expect(viewport).toContain('width=device-width')
+    expect(viewport).not.toMatch(/maximum-scale|user-scalable/)
   })
 })

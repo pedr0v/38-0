@@ -2516,7 +2516,8 @@ body .app:has(.multiplayer-screen) {
   background: var(--paper);
   color: var(--ink);
   padding: 7px 9px;
-  font: 700 13px/1.35 'Courier Prime', monospace;
+  /* 16px, like the chat, DM and account fields: iOS zooms into a focused field set smaller. */
+  font: 700 16px/1.35 'Courier Prime', monospace;
   text-transform: none;
 }
 .rating-suggestion-form textarea {

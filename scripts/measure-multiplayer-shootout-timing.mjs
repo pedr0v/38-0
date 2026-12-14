@@ -54,7 +54,8 @@ const surfaces = pick(process.env.SHOOTOUT_SURFACES, [
   { id: 'desktop', viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
   { id: 'pwa', viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, standalone: true },
 ])
-const paths = pick(process.env.SHOOTOUT_PATHS, [{ id: 'native' }, { id: 'delayed' }, { id: 'disabled' }])
+const elementTimingPaths = ['native', 'delayed', 'disabled']
+const paths = pick(process.env.SHOOTOUT_PATHS, elementTimingPaths.map(id => ({ id })))
 const renderers = pick(process.env.SHOOTOUT_RENDERERS, [{ id: 'normal' }, { id: 'slow' }])
 
 const server = await createServer({
@@ -71,13 +72,16 @@ const server = await createServer({
           res.setHeader('Content-Type', 'text/javascript')
           res.end(worklet)
         } else if (url.pathname === path) {
+          // Only the known paths reach the page; anything else falls back to native.
+          const et = url.searchParams.get('et')
+          const elementTiming = elementTimingPaths.includes(et) ? et : 'native'
           res.setHeader('Content-Type', 'text/html')
           res.end(await transformIndexHtml(path, `<!doctype html><html lang="en"><head><meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
             <title>Multiplayer shootout timing</title></head><body><div id="app" style="max-width:640px;margin:auto"></div>
             <div id="frame-marker" style="position:fixed;top:0;left:0;width:24px;height:24px;background:#000;z-index:10000"></div>
             <script type="application/json" id="probe-options">${JSON.stringify({
-              elementTiming: url.searchParams.get('et') ?? 'native', delayMs, slow: url.searchParams.has('slow'),
+              elementTiming, delayMs, slow: url.searchParams.has('slow'),
             })}</script>
             <script type="module" src="/tests/fixtures/multiplayer-3d/shootout-timing.tsx"></script></body></html>`))
         } else next()

@@ -9,13 +9,16 @@
 // - only a probe that fails too makes the backend unavailable: one slow call does not, and neither
 //   does a probe that fails while some call got an answer from the backend after it started;
 // - while it is unavailable, the reads in flight (and a token refresh, which the server never got)
-//   are aborted and new calls fail at once, as a network error does, so no screen waits forever. A
-//   write already in flight is left alone. Nothing is signed out and nothing local is cleared: the
-//   Auth client keeps a session whose refresh failed at the network (fail open);
-// - a probe every RECHECK_MS while the page is visible, the online event, and "Tentar de novo"
-//   (recheckBackend) look for the way back, with the longer RECOVERY_PROBE_TIMEOUT_MS: a network that
-//   is slow but works is not kept out by the short budget that found it down. When it answers, the
-//   screens on view load again, once.
+//   are aborted. A write already in flight is left alone. Nothing is signed out and nothing local is
+//   cleared: the Auth client keeps a session whose refresh failed at the network (fail open);
+// - a new call while it is unavailable asks the health first (the probe in flight, if there is one)
+//   and waits for it: when the backend answers, the call goes on; when it does not, the call fails as
+//   a network error does, so no screen waits forever. One blip (the app back from the background on a
+//   phone) does not keep a login or a checkout out until the next recheck;
+// - a probe every RECHECK_MS while the page is visible, the page becoming visible again, the online
+//   event, and "Tentar de novo" (recheckBackend) look for the way back, with the longer
+//   RECOVERY_PROBE_TIMEOUT_MS: a network that is slow but works is not kept out by the short budget
+//   that found it down. When it answers, the screens on view load again, once.
 
 import { useSyncExternalStore } from 'react'
 import { refreshScreens } from './appRefresh'
@@ -195,14 +198,20 @@ export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch
   if (typeof window !== 'undefined') {
     window.addEventListener('online', onOnline)
   }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisible)
+  }
   return async (input, init) => {
+    const outer = init?.signal
     if (!available && onlineNow()) {
+      // Ask the health (or join the probe in flight) before refusing: the state may be a blip.
+      const ok = await probe('new call')
+      if (outer?.aborted) throw outer.reason
       // Logged once, when it went down (setAvailable); each refused call only rejects.
-      throw unavailableError()
+      if (!ok && !available && onlineNow()) throw unavailableError()
     }
     const method = requestMethod(input, init)
     const controller = new AbortController()
-    const outer = init?.signal
     if (outer) {
       if (outer.aborted) controller.abort(outer.reason)
       else outer.addEventListener('abort', () => controller.abort(outer.reason), { once: true })
@@ -233,6 +242,10 @@ function onOnline(): void {
   if (!available) void probe('online')
 }
 
+function onVisible(): void {
+  if (!available && document.visibilityState === 'visible') void probe('visible')
+}
+
 // Test helper.
 export function resetBackendStatusForTests(): void {
   available = true
@@ -245,4 +258,5 @@ export function resetBackendStatusForTests(): void {
   apiKey = null
   baseFetch = null
   if (typeof window !== 'undefined') window.removeEventListener('online', onOnline)
+  if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible)
 }

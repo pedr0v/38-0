@@ -218,11 +218,15 @@ describe('while unavailable (fail open)', () => {
     return { f, net }
   }
 
-  it('new calls fail at once, as a network error, without reaching the network', async () => {
+  it('new calls ask the health once and, still down, fail as a network error without reaching the network', async () => {
     const { f, net } = await goDown()
-    await expect(f(`${BASE}/auth/v1/user`)).rejects.toThrow(TypeError)
-    await expect(f(`${BASE}/rest/v1/rpc/submit_daily`, { method: 'POST', body: '{}' })).rejects.toThrow(TypeError)
-    expect(net.calls).toHaveLength(0)
+    await Promise.all([
+      expect(f(`${BASE}/auth/v1/user`)).rejects.toThrow(TypeError),
+      expect(f(`${BASE}/rest/v1/rpc/submit_daily`, { method: 'POST', body: '{}' })).rejects.toThrow(TypeError),
+    ])
+    // One probe for both calls, and neither call went out.
+    expect(net.calls.map((c) => c.url)).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(false)
   })
 
   it('drops the token refresh in flight, but leaves a write in flight alone', async () => {
@@ -280,6 +284,104 @@ describe('while unavailable (fail open)', () => {
     expect(healthCalls()).toBe(1)
     await vi.advanceTimersByTimeAsync(1)
     expect(healthCalls()).toBe(2)
+  })
+})
+
+describe('one blip (the app back from the background)', () => {
+  let visibility: DocumentVisibilityState = 'visible'
+
+  beforeEach(() => {
+    visibility = 'visible'
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility })
+  })
+
+  afterEach(() => {
+    delete (document as { visibilityState?: unknown }).visibilityState
+  })
+
+  function setVisibility(next: DocumentVisibilityState) {
+    visibility = next
+    document.dispatchEvent(new Event('visibilitychange'))
+  }
+
+  /** Down after one failed call; then the backend answers again, the probe after `healthMs`. */
+  async function downThenBack(healthMs = 0) {
+    vi.useFakeTimers()
+    let back = false
+    const calls: string[] = []
+    const impl = ((input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      calls.push(url)
+      if (!back) return Promise.reject(new TypeError('Failed to fetch'))
+      const delay = url === HEALTH ? healthMs : 0
+      return new Promise<Response>((resolve) => setTimeout(() => resolve(new Response('{}', { status: 200 })), delay))
+    }) as typeof fetch
+    const f = backendFetch(BASE, 'anon', impl)
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    calls.length = 0
+    back = true
+    return { f, calls }
+  }
+
+  it('the page becoming visible asks the health at once, not after the 30 s recheck', async () => {
+    const { calls } = await downThenBack()
+    setVisibility('hidden')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(calls).toEqual([])
+    setVisibility('visible')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(calls).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('the page becoming visible joins the probe in flight instead of starting another', async () => {
+    const { calls } = await downThenBack(2_000)
+    const retry = recheckBackend()
+    setVisibility('hidden')
+    setVisibility('visible')
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(await retry).toBe(true)
+    expect(calls).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a new call (a login, a checkout) waits for the probe and goes on when the backend answers', async () => {
+    const { f, calls } = await downThenBack(1_000)
+    const login = f(`${BASE}/auth/v1/token?grant_type=password`, { method: 'POST', body: '{}' })
+    const checkout = f(`${BASE}/functions/v1/asaas-checkout`, { method: 'POST', body: '{}' })
+    await vi.advanceTimersByTimeAsync(1_000)
+    // The calls go out once the probe answered.
+    await vi.advanceTimersByTimeAsync(1)
+    expect((await login).status).toBe(200)
+    expect((await checkout).status).toBe(200)
+    // One probe for both, then the calls themselves.
+    expect(calls[0]).toBe(HEALTH)
+    expect(calls.filter((url) => url === HEALTH)).toHaveLength(1)
+    expect(calls).toContain(`${BASE}/functions/v1/asaas-checkout`)
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a caller that gives up while the call waits for the probe gets its abort, and the call never goes out', async () => {
+    const { f, calls } = await downThenBack(1_000)
+    const controller = new AbortController()
+    const call = f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })
+    const settled = call.then(() => 'answered', (error: unknown) => error)
+    controller.abort(new DOMException('gave up', 'AbortError'))
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(await settled).toBeInstanceOf(DOMException)
+    expect(calls).toEqual([HEALTH])
+  })
+
+  it('leaves no listener behind on teardown', () => {
+    const added = vi.spyOn(document, 'addEventListener')
+    const removed = vi.spyOn(document, 'removeEventListener')
+    backendFetch(BASE, 'anon', fakeFetch({ health: 'ok', call: 'ok' }).impl)
+    const listener = added.mock.calls.find(([type]) => type === 'visibilitychange')?.[1]
+    expect(listener).toBeDefined()
+    resetBackendStatusForTests()
+    expect(removed).toHaveBeenCalledWith('visibilitychange', listener)
   })
 })
 

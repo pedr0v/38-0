@@ -110,7 +110,7 @@ html.app-shell .room-header-code:focus-visible {
   min-height: 52px;
   margin: 2px 0 0;
   border: 2px solid var(--ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--paper-card);
   box-shadow: 3px 3px 0 var(--ink);
   padding: 8px 12px;
@@ -231,6 +231,7 @@ html.app-shell .room-header-code:focus-visible {
   height: 44px;
   margin: 0 auto;
   border: 0;
+  /* A borderless, transparent row of the chat bar: no edge to round. */
   border-radius: 0;
   background: transparent;
   padding: 0 8px;

@@ -408,6 +408,7 @@
 /* Drag to swap on the rows (Draft with `allowSwap`, outside the app shell). The states come from
    SlotSwap.css; a row keeps its marks inside the panel, and the row in the hand is opaque. */
 .draft-screen .lineup-panel .slot-row.swap-slot {
+  /* A row inside the lineup panel, which owns the corner: a rounded row would gap at the panel edge. */
   border-radius: 0;
   outline-offset: -2px;
 }

@@ -21,6 +21,25 @@ function find(rules: CssRule[], selector: string, media: string | null = null): 
   return Object.assign({}, ...found.map(declared))
 }
 
+/**
+ * The lines of a CSS text holding a square `border-radius` (every length zero, `!important` or not)
+ * with no comment on that line or ending the line above. Each declaration counts, whatever else
+ * shares its line, with or without a closing `;`. Text inside comments is ignored.
+ */
+function silentSquareCorners(source: string): number[] {
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '))
+  const lines = source.split('\n')
+  const silent: number[] = []
+  for (const match of code.matchAll(/(?<![-\w])border-radius\s*:\s*([^;{}]*)/g)) {
+    const value = match[1].replace(/!important/, '').trim()
+    if (!value || !value.split(/[\s/]+/).every((part) => /^0(px|rem|em|%)?$/.test(part))) continue
+    const line = code.slice(0, match.index).split('\n').length
+    if (lines[line - 1].includes('/*') || /\*\/\s*$/.test(lines[line - 2] ?? '')) continue
+    silent.push(line)
+  }
+  return silent
+}
+
 const MOBILE = '@media (max-width: 640px)'
 const DESKTOP = '@media (min-width: 641px)'
 
@@ -87,6 +106,67 @@ describe('radius tokens', () => {
     // buttons that round once the async stylesheet applies.
     expect(find(CRITICAL, ':root')['--radius-sm']).toBe(find(INDEX, ':root')['--radius-sm'])
     expect(find(CRITICAL, '.btn')).toEqual(find(INDEX, '.btn'))
+  })
+
+  it('rounds the fields, the room settings row and the result dialog left square outside the Career', () => {
+    const sm = 'var(--radius-sm)'
+    expect(find(INDEX, '.account-field input')['border-radius']).toBe(sm)
+    expect(find(INDEX, '.multiplayer-profile-editor input')['border-radius']).toBe(sm)
+    // The address field draws its own frame: the frame takes the corner and clips it, and the input
+    // inside stays square, or its corners notch the tinted /multi/user/ band.
+    const slug = find(INDEX, '.multiplayer-profile-slug-field')
+    expect(slug['border-radius']).toBe(sm)
+    expect(slug.overflow).toBe('hidden')
+    expect(find(INDEX, '.multiplayer-profile-slug-field > input')['border-radius']).toBe('0')
+    expect(find(rulesOf('src/screens/FreeDraft.css'), '.free-draft .fd-field input')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/components/FreeDraftEntry.css'), '.free-draft-entry .fde-field select')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/components/WooviPixCheckout.css'), '.woovi-pix-field input')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/screens/MultiplayerShell.css'), '.app.app-shell-on .room-shell-settings')['border-radius']).toBe(sm)
+    expect(find(rulesOf('src/screens/GameEditorial.css'), '.final-paper.campaign-edition')['border-radius']).toBe('var(--radius-md)')
+  })
+
+  it('says why next to every square corner left on purpose', () => {
+    // A square corner that stays (a full-screen sheet, a row clipped by a rounded parent, a frame cut
+    // by clip-path) carries a comment on the line above it or on its own line.
+    const files = [
+      'src/index.css',
+      'src/screens/MultiplayerRail.css',
+      'src/screens/MultiplayerShell.css',
+      'src/screens/FreeDraft.css',
+      'src/screens/GameEditorial.css',
+      'src/components/FreeDraftEntry.css',
+      'src/components/DraftAlbum.css',
+      'src/components/StickerCard.css',
+      'src/components/WooviPixCheckout.css',
+      'src/components/appShell/ProfileHubPhone.css',
+      'src/components/appShell/AppKit.css',
+      'src/components/OverlaySheet.css',
+    ]
+    expect(files.flatMap((file) => silentSquareCorners(read(file)).map((line) => `${file}:${line}`))).toEqual([])
+  })
+
+  it('finds a silent square corner per declaration, not per line', () => {
+    const css = [
+      '.a{border-radius:0px}', // 1: 0px, last declaration with no ;
+      '.b{',
+      '  color:red;border-radius:0 0 0 0;padding:0', // 3: compact line, four zeros
+      '}',
+      '.c{border-radius: 0 !important;}', // 5
+      '/* Flush with the edge. */',
+      '.d{border-radius:0}', // 7: commented above
+      '.e{margin:0;border-radius:0; /* clipped by the parent */}', // 8: commented on its line
+      '.f{border-radius:0 4px}', // 9: not square
+      '/* .g{border-radius:0} */', // 10: inside a comment
+      '.h{border-top-left-radius:0}', // 11: another property
+      '.i{',
+      '  border-radius:', // 13: the value on the next line
+      '    0;',
+      '}',
+      '/* Square before the token pass:',
+      '   border-radius: 0; */ .j{color:red}', // 17: inside a comment, with no /* on its line
+      '.k{border-radius:0}', // 18: a real one right after the comment
+    ].join('\n')
+    expect(silentSquareCorners(css)).toEqual([1, 3, 5, 13, 18])
   })
 
   it('centres the call-up popup without pushing its top out of a short window', () => {

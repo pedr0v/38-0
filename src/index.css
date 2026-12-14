@@ -2944,6 +2944,7 @@ body .app:has(.multiplayer-screen) {
   appearance: none;
   width: 100%;
   border: 0;
+  /* A transparent row inside the ticker box, which draws the edge. */
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -7893,7 +7894,7 @@ table.standings {
 .account-field input {
   font: inherit; font-size: 16px; width: 100%; box-sizing: border-box;
   padding: 11px 13px; color: var(--ink); background: var(--paper);
-  border: 2px solid var(--ink); border-radius: 0; outline: none;
+  border: 2px solid var(--ink); border-radius: var(--radius-sm); outline: none;
   transition: box-shadow 0.12s, border-color 0.12s;
 }
 .account-field input::placeholder { color: rgba(var(--ink-rgb), 0.4); }
@@ -9945,23 +9946,6 @@ table.standings {
   color: var(--ink);
   font-weight: 700;
 }
-.multiplayer-lobby-nick-control {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: stretch;
-}
-.multiplayer-lobby-nick-control input {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  border: 3px solid var(--ink);
-  border-radius: 0;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 9px 12px;
-  font: 700 18px 'Courier Prime', monospace;
-}
 .multiplayer-nick-status {
   display: inline-flex;
   align-items: center;
@@ -10331,9 +10315,6 @@ table.standings {
   .multiplayer-lobby-back {
     align-self: stretch;
   }
-  .multiplayer-lobby-nick-control {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .multiplayer-create-cta-row {
     align-items: stretch;
     flex-direction: column;
@@ -10566,6 +10547,7 @@ table.standings {
   --season-frame-easing: linear;
   --season-stripe-period: 49.497px;
   --passport-border-gradient: repeating-linear-gradient(135deg, var(--passport-base) 0 7px, var(--passport-primary) 7px 14px, var(--passport-bright) 14px 18px, var(--passport-secondary) 18px 25px, var(--medal-highlight) 25px 28px, var(--passport-base) 28px 35px);
+  /* The clip-path below cuts the chamfered shape; a radius would only fight it. */
   border-radius: 0;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
@@ -10758,6 +10740,7 @@ table.standings {
   --season-frame-easing: linear;
   --season-stripe-period: 39.598px;
   --arena-season-border-gradient: repeating-linear-gradient(45deg, #070a18 0 6px, var(--medal-accent) 6px 12px, var(--arena-season-orbit) 12px 18px, var(--medal-highlight) 18px 21px, #070a18 21px 28px);
+  /* The clip-path below cuts the chamfered shape; a radius would only fight it. */
   border-radius: 0;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
@@ -10765,6 +10748,7 @@ table.standings {
 .player-actions-profile-frame.is-arena-season-frame .player-actions-frame-medal,
 .player-seat.is-arena-season-frame .player-seat-frame-icon {
   border: 2px solid var(--medal-highlight);
+  /* The hexagon clip-path below is the shape of the medal. */
   border-radius: 0;
   clip-path: polygon(24% 4%, 76% 4%, 100% 50%, 76% 96%, 24% 96%, 0 50%);
   background: #070a18;
@@ -11189,6 +11173,7 @@ table.standings {
   --medal-highlight: #bff1f8;
   --medal-soft: rgba(23, 162, 184, 0.28);
   --patron-border-gradient: conic-gradient(from 210deg, #0a3d4d, #0e6f88 22%, #17a2b8 42%, #bff1f8 58%, #1c4f9c 78%, #0a3d4d);
+  /* The wave clip-path below is the shape of the frame. */
   border-radius: 0;
   clip-path: polygon(
     0 0, 100% 0,
@@ -11217,6 +11202,7 @@ table.standings {
   --medal-highlight: #9ff4ff;
   --medal-soft: rgba(212, 47, 162, 0.26);
   --patron-border-gradient: linear-gradient(115deg, #d42fa2 0 46%, #7a1060 46% 50%, #17b8d4 50% 96%, #9ff4ff 96%);
+  /* The octagon clip-path below is the shape of the frame. */
   border-radius: 0;
   clip-path: polygon(
     15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px),
@@ -11245,6 +11231,7 @@ table.standings {
   --medal-highlight: #ffd79a;
   --medal-soft: rgba(226, 97, 15, 0.3);
   --patron-border-gradient: conic-gradient(from 60deg, #7a2408, #a93208 20%, #e2610f 42%, #ffd79a 58%, #c9271d 78%, #7a2408);
+  /* The notched clip-path below is the shape of the frame. */
   border-radius: 0;
   clip-path: polygon(
     0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%,
@@ -11277,6 +11264,7 @@ table.standings {
   --medal-highlight: #ffe89a;
   --medal-soft: rgba(47, 158, 79, 0.28);
   --patron-border-gradient: repeating-linear-gradient(90deg, #0d4a26 0 14px, #2f9e4f 14px 28px);
+  /* Relva Dourada is square by design: the turf band runs edge to edge along the bottom. */
   border-radius: 0;
   border-width: 3px 3px 14px;
 }
@@ -11387,6 +11375,7 @@ table.standings {
 .player-seat.is-patron-frame-mare::before {
   inset: auto -30% 6px -30%;
   height: 26px;
+  /* The band is clipped by the wave polygon of the frame. */
   border-radius: 0;
   /* Soft stops only: hard edges read as blocks once the wave polygon clips the band. */
   background: repeating-linear-gradient(
@@ -11408,6 +11397,7 @@ table.standings {
 .multiplayer-medal.is-patron-frame-prisma::before,
 .player-actions-profile-frame.is-patron-frame-prisma::before,
 .player-seat.is-patron-frame-prisma::before {
+  /* The sweep is clipped by the octagon of the frame. */
   border-radius: 0;
   background: linear-gradient(
     115deg,
@@ -12123,7 +12113,7 @@ table.standings {
 .multiplayer-profile-editor textarea {
   width: 100%;
   border: 2px solid var(--profile-ink);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   background: var(--profile-surface);
   color: var(--profile-ink);
   padding: 10px;
@@ -12136,10 +12126,13 @@ table.standings {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   border: 2px solid var(--profile-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   background: var(--profile-soft);
 }
 .multiplayer-profile-slug-field > span { padding: 0 0 0 10px; }
-.multiplayer-profile-slug-field > input { border: 0; }
+/* The field draws the frame and clips its corners; a rounded input inside notched the tinted /multi/user/ band. */
+.multiplayer-profile-slug-field > input { border: 0; border-radius: 0; }
 .multiplayer-profile-editor fieldset {
   min-width: 0;
   border: 0;
@@ -14253,6 +14246,7 @@ table.standings {
    tiers and ::after the glow. Season 5 drops the corner inlays of the earlier seasons. */
 :is(.player-seat,.multiplayer-medal).is-arena-season-frame.is-arena-season-5-frame:not(.is-patron-frame):not(.is-member-frame)::before{content:none}
 :is(.player-seat,.multiplayer-medal).is-arena-season-frame.is-arena-season-5-frame.is-member-tuned:not(.is-patron-frame):not(.is-member-frame):is(.is-arena-season-champion-frame,.is-arena-season-runner-up-frame,.is-arena-season-third-place-frame)::before{
+  /* Square on purpose: three flat podium steps drawn as background blocks. */
   content:"";inset:auto 6px 0 auto;width:35px;height:13px;z-index:-1;border-radius:0;
   background:var(--a5-step-2) left bottom/11px 8px no-repeat,var(--a5-step-1) center bottom/11px 13px no-repeat,var(--a5-step-3) right bottom/11px 5px no-repeat;
 }
@@ -14280,6 +14274,7 @@ table.standings {
 :is(.player-seat,.player-actions-profile-frame).is-arena-season-frame.is-arena-season-5-frame .player-seat-frame-icon,
 .multiplayer-medal.is-arena-season-frame.is-arena-season-5-frame .multiplayer-medal-icon,
 .player-actions-profile-frame.is-arena-season-frame.is-arena-season-5-frame .player-actions-frame-medal{
+  /* Square on purpose: the box only holds the number; ::before draws the hexagon of the seal. */
   border:0;border-radius:0;clip-path:none;background:transparent;box-shadow:none;isolation:isolate;color:var(--a5-seal-ink);
 }
 .multiplayer-medal.is-arena-season-frame.is-arena-season-5-frame .multiplayer-medal-icon{position:relative}
@@ -14298,6 +14293,7 @@ table.standings {
 .player-actions-profile-frame.has-equipped-frame.is-arena-season-5-frame::after{
   content:"T5";content:"T5" / "";
   position:absolute;left:50%;top:100%;z-index:2;transform:translate(-50%,-40%);
+  /* Square on purpose: the T5 plaque is a hard-edged LED readout. */
   padding:2px 3px 1px;border:1px solid var(--medal-mid);border-radius:0;
   background:var(--a5-night);color:var(--a5-led);box-shadow:0 0 6px color-mix(in srgb,var(--a5-led) 30%,transparent);
   font:700 8px/1 'Courier Prime',monospace;letter-spacing:.06em;white-space:nowrap;pointer-events:none;

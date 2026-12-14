@@ -1635,6 +1635,40 @@ describe('account drawer · every plan reaches its checkout', () => {
     await waitFor(() => expect((screen.getByRole('button', { name: 'Restaurar compras' }) as HTMLButtonElement).disabled).toBe(false))
   })
 
+  // Same QA: the manage link of a store subscriber read "Abrindo…" while a purchase (the Patrono
+  // upgrade) ran. It reads "Abrindo…" only while it opens the store's own page.
+  it('keeps the manage link of a store subscriber on its own label during a purchase', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    const manageLink = () => screen.getByRole('button', { name: /Gerenciar \/ cancelar assinatura|Abrindo…/ }) as HTMLButtonElement
+    let finish: (value: { ok: boolean }) => void = () => {}
+    mocks.startCheckout.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve }))
+    const storeMember = member({ provider: 'apple', subscriptionActive: true, renewsAt: '2031-10-27T12:00:00Z', paidUntil: '2031-10-27T12:00:00Z' })
+    const view = renderDrawer(storeMember, { initialCheckoutPlan: { plan: 'native-patron-monthly' } })
+
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('native-patron-monthly', { payerStep: true }))
+    expect(manageLink().disabled).toBe(true)
+    expect(manageLink().textContent).toBe('Gerenciar / cancelar assinatura')
+    // No other link reads "Abrindo…" either: the Discord role link of a member did, by `busy`.
+    expect(screen.queryByText('Abrindo…')).toBeNull()
+    expect(document.getElementById('account-discord-sub')?.textContent).toBe('Pegar cargo de membro')
+    expect((screen.getByRole('button', { name: 'Restaurar compras' }) as HTMLButtonElement).textContent).toBe('Restaurar compras')
+    await act(async () => finish({ ok: true }))
+    await waitFor(() => expect(manageLink().disabled).toBe(false))
+    expect(manageLink().textContent).toBe('Gerenciar / cancelar assinatura')
+    view.unmount()
+
+    // Opening the store's page is the one action that reads "Abrindo…", and only on this link.
+    let opened: (value: { ok: boolean }) => void = () => {}
+    mocks.manageSubscription.mockImplementationOnce(() => new Promise((resolve) => { opened = resolve }))
+    renderDrawer(storeMember)
+    fireEvent.click(manageLink())
+    await waitFor(() => expect(manageLink().textContent).toBe('Abrindo…'))
+    expect((screen.getByRole('button', { name: 'Restaurar compras' }) as HTMLButtonElement).textContent).toBe('Restaurar compras')
+    await act(async () => opened({ ok: true }))
+    await waitFor(() => expect(manageLink().textContent).toBe('Gerenciar / cancelar assinatura'))
+  })
+
   it('names the store price of the plan on the sign-in of the apps, and no placeholder', async () => {
     mocks.native = true
     mocks.nativeExperience = true

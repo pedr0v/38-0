@@ -347,10 +347,9 @@ export function AccountModal({
   const [code, setCode] = useState('')
   const [notice, setNotice] = useState<Notice | null>(null)
   const [busy, setBusy] = useState(false)
-  // `busy` holds every button of the drawer while any action runs; these name the action, so a
+  // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
-  const [restoring, setRestoring] = useState(false)
-  const [managing, setManaging] = useState(false)
+  const [runningAction, setRunningAction] = useState<'restore' | 'manage' | 'reactivate' | 'discord' | null>(null)
   const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
@@ -914,7 +913,7 @@ export function AccountModal({
     if ((auth.provider === 'asaas' || auth.provider === 'abacatepay' || auth.provider === 'woovi') && !confirm(L('Cancelar sua assinatura de membro?', 'Cancel your membership?', '¿Cancelar tu membresía?'))) return
     void nativeImpact(ImpactStyle.Light)
     if ((auth.provider === 'apple' || auth.provider === 'google') && blockNativeOffline()) return
-    setBusy(true); setManaging(true); setMsg(null)
+    setBusy(true); setRunningAction('manage'); setMsg(null)
     const base = L('Não consegui abrir o gerenciamento agora.', 'Couldn\'t open management right now.', 'No pude abrir la gestión ahora.')
     try {
       const r = await manageSubscription(auth.provider)
@@ -932,14 +931,14 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      setBusy(false); setManaging(false)
+      setBusy(false); setRunningAction(null)
     }
   }
 
   const reactivate = async () => {
     if (appStoreBilling) return
     void nativeImpact(ImpactStyle.Light)
-    setBusy(true); setMsg(null)
+    setBusy(true); setRunningAction('reactivate'); setMsg(null)
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription()
@@ -955,14 +954,14 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      setBusy(false)
+      setBusy(false); setRunningAction(null)
     }
   }
 
   const restorePurchases = async () => {
     void nativeImpact(ImpactStyle.Light)
     if (blockNativeOffline()) return
-    setBusy(true); setRestoring(true); setMsg(null)
+    setBusy(true); setRunningAction('restore'); setMsg(null)
     const restoreStartedAt = Date.now()
     let r: { ok: boolean; error?: string }
     let paid = false
@@ -983,7 +982,7 @@ export function AccountModal({
     } catch (e) {
       r = { ok: false, error: e instanceof Error ? e.message : undefined }
     } finally {
-      setBusy(false); setRestoring(false)
+      setBusy(false); setRunningAction(null)
     }
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
@@ -1005,9 +1004,8 @@ export function AccountModal({
     void nativeImpact(ImpactStyle.Light)
     if (blockNativeOffline()) return
     trackEvent('discord_link_started', { surface: 'account_modal' })
-    setBusy(true); setMsg(null)
-    const r = await startDiscordLink()
-    setBusy(false)
+    setBusy(true); setRunningAction('discord'); setMsg(null)
+    const r = await startDiscordLink().finally(() => { setBusy(false); setRunningAction(null) })
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
       const base = L(
@@ -1654,7 +1652,7 @@ export function AccountModal({
       // switch also leaves asaas_canceled, on a subscription that no longer exists.
       ? (
         <button type="button" className="link-btn account-plan-link" disabled={busy} onClick={reactivate}>
-          {busy ? L('Reativando…', 'Reactivating…', 'Reactivando…') : L('Reativar assinatura', 'Reactivate subscription', 'Reactivar suscripción')}
+          {runningAction === 'reactivate' ? L('Reativando…', 'Reactivating…', 'Reactivando…') : L('Reativar assinatura', 'Reactivate subscription', 'Reactivar suscripción')}
         </button>
       )
       : onManageSubscription && (auth.paid || (!!auth.provider && !domesticOneOff))
@@ -1674,7 +1672,7 @@ export function AccountModal({
           ? null
           : (
             <button type="button" className="link-btn account-plan-link" disabled={busy} onClick={manage}>
-              {managing
+              {runningAction === 'manage'
                 ? L('Abrindo…', 'Opening…', 'Abriendo…')
                 : auth.provider === 'asaas' || auth.provider === 'abacatepay' || auth.provider === 'woovi'
                   ? L('Cancelar assinatura', 'Cancel subscription', 'Cancelar suscripción')
@@ -1683,7 +1681,7 @@ export function AccountModal({
           )
   const restoreAction = nativeBillingConfigured() ? (
     <button type="button" className="link-btn account-plan-link" disabled={busy} onClick={restorePurchases}>
-      {restoring ? L('Restaurando…', 'Restoring…', 'Restaurando…') : L('Restaurar compras', 'Restore purchases', 'Restaurar compras')}
+      {runningAction === 'restore' ? L('Restaurando…', 'Restoring…', 'Restaurando…') : L('Restaurar compras', 'Restore purchases', 'Restaurar compras')}
     </button>
   ) : null
   const providerNotes = (
@@ -1887,7 +1885,7 @@ export function AccountModal({
         >
           <span className="account-action-title">Discord</span>
           <span id="account-discord-sub" className="account-action-sub">
-            {busy ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Pegar cargo de membro', 'Get the member role', 'Obtener el rol de miembro')}
+            {runningAction === 'discord' ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Pegar cargo de membro', 'Get the member role', 'Obtener el rol de miembro')}
           </span>
         </button>
       )

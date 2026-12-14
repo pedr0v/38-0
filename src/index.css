@@ -4508,6 +4508,36 @@ table.standings {
 
 .close-paper:hover { background: var(--yellow); }
 
+/* ───────── phone: 44px touch targets in the sheets ─────────
+   The small controls of the sheets keep their look. Each touch area grows to at least 44×44px
+   around the control (::after, centred), so FECHAR, "cancelar", "Sair", "trocar nick", the
+   competition help and the profanity filter take a thumb without moving a pixel. */
+@media (max-width: 640px) {
+  .close-paper,
+  .multiplayer-gift-actions .link-btn,
+  .account-drawer .link-btn.account-foot-signout,
+  .mpl-sheet .mpl-create-as .mpl-inline-link,
+  .mpl-sheet .mpl-explainer .daily-ranking-help summary,
+  .chat-filter-toggle {
+    position: relative;
+  }
+
+  .close-paper::after,
+  .multiplayer-gift-actions .link-btn::after,
+  .account-drawer .link-btn.account-foot-signout::after,
+  .mpl-sheet .mpl-create-as .mpl-inline-link::after,
+  .mpl-sheet .mpl-explainer .daily-ranking-help summary::after,
+  .chat-filter-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* The way out of the extra edition is a full touch target, not a 24px label. */
 .final-paper .close-paper {
   display: inline-flex;

@@ -47,6 +47,17 @@ export function trialFirstChargeAt(now: number, days: number): Date {
   return new Date(Date.UTC(year, month - 1, day + days) + NOON_BRASILIA_UTC_MS)
 }
 
+/**
+ * Brasília calendar days from the day of `now` to the day of `until`: 7 on the day a 7-day trial
+ * starts, at any hour, 1 on the eve of its first charge and 0 on the day of that charge. It is the
+ * count of the date every surface prints (`brasiliaDay`), not of the hours left.
+ */
+export function brasiliaDaysUntil(until: number, now: number): number {
+  const to = brasiliaCalendar(until)
+  const from = brasiliaCalendar(now)
+  return Math.round((Date.UTC(to.year, to.month - 1, to.day) - Date.UTC(from.year, from.month - 1, from.day)) / DAY_MS)
+}
+
 /** True for an instant at noon in Brasília to the second, as every date of a trial is. */
 export function atNoonBrasilia(ms: number): boolean {
   return Number.isFinite(ms) && ((ms % DAY_MS) + DAY_MS) % DAY_MS === NOON_BRASILIA_UTC_MS

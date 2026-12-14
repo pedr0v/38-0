@@ -527,6 +527,65 @@ describe('the account drawer during a trial', () => {
   })
 })
 
+// ─── Benefícios ───
+
+function renderBenefits(auth: AuthValue = account()) {
+  return render(
+    <AuthCtx.Provider value={auth}>
+      <Benefits onBack={() => {}} onSubscribe={() => {}} onCheckoutPlan={() => {}} />
+    </AuthCtx.Provider>,
+  )
+}
+
+describe('Benefícios during a trial', () => {
+  // 22/11 at noon: 5 days to the first charge of 27/11, 8 to the end of the grace on 30/11.
+  // The Patrono note of the same count is in tests/benefits-screen.test.tsx, on the PIX rails.
+  it.each([
+    ['pt', 'Membro por mais 5 dias'],
+    ['en', 'Member for 5 more days'],
+    ['es', 'Miembro por 5 días más'],
+  ])('counts the days of a running trial to its first charge in %s, the date Minha assinatura shows', async (lang, label) => {
+    setLang(lang as Lang)
+    const { container } = renderBenefits()
+    await waitFor(() => expect(container.textContent).toContain(label))
+    expect(statusReads()).toBe(1)
+    expect(container.textContent).not.toMatch(/\b8\b.{0,12}(dias|days|días)/)
+  })
+
+  it('names no count while the trial read is on its way, never the clock with the grace', async () => {
+    let answer: (value: unknown) => void = () => {}
+    harness.rpc.mockImplementation((name: string) => name === 'membership_trial_status'
+      ? new Promise((done) => { answer = done })
+      : Promise.resolve({ data: null, error: { message: 'not in this test' } }))
+    const { container } = renderBenefits()
+    await settle()
+    expect(container.textContent).toContain('Membro ativo')
+    expect(container.textContent).not.toMatch(/Membro por mais/)
+    await act(async () => { answer({ data: harness.trial, error: null }) })
+    await waitFor(() => expect(container.textContent).toContain('Membro por mais 5 dias'))
+  })
+
+  it('counts the clock of the profile once the trial is cancelled, converted or not a trial at all', async () => {
+    harness.trial = canceledRow()
+    const canceled = renderBenefits(account({ subscriptionActive: false, renewsAt: null, paidUntil: FIRST_CHARGE }))
+    await waitFor(() => expect(canceled.container.textContent).toContain('Membro por mais 5 dias'))
+    canceled.unmount()
+
+    resetMemberTrialStatusForTests()
+    harness.trial = trialRow({ convertedAt: '2026-11-21T15:00:00.000Z' })
+    const converted = renderBenefits()
+    await waitFor(() => expect(statusReads()).toBe(2))
+    await waitFor(() => expect(converted.container.textContent).toContain('Membro por mais 8 dias'))
+    converted.unmount()
+
+    // A paid month: its clock is not shaped like a trial, and the page asks nothing.
+    resetMemberTrialStatusForTests()
+    const paid = renderBenefits(account({ renewsAt: '2026-12-20T15:00:00.000Z', paidUntil: '2026-12-20T15:00:00.000Z' }))
+    expect(paid.container.textContent).toContain('Membro por mais 28 dias')
+    expect(statusReads()).toBe(2)
+  })
+})
+
 describe.each(['unknown', 'ios-without-bridge'] as const)('native billing without a usable store (%s)', (platform) => {
   beforeEach(() => {
     harness.platform = platform
@@ -660,6 +719,25 @@ describe('the return from a trial checkout', () => {
     await settle(50)
     expect(screen.getAllByRole('dialog', { name: 'Teste grátis não disponível' })).toHaveLength(1)
     expect(posthogCalls('trial_refused')).toHaveLength(1)
+    // The payer had a trial: the refusal the offer and the trial checkout read is kept on this
+    // device, so "7 days free" stops at once, and the promo status is read again.
+    expect(localStorage.getItem(`38-0:trial-7d:refused:${USER}`)).toBe('billing-trial-payer-used')
+  })
+
+  it('keeps offering the trial after a refusal that says nothing of the payer for good', async () => {
+    harness.sync.mockResolvedValue({ ok: true, paid: false, trial: { state: 'refused', reason: 'billing-trial-check-failed' } })
+    await renderApp(account({ paid: false, paidUntil: null, renewsAt: null, subscriptionActive: false, refreshProfile: async () => false }), '/?paid=1')
+    await screen.findByRole('dialog', { name: 'Teste grátis não disponível' })
+    expect(localStorage.getItem(`38-0:trial-7d:refused:${USER}`)).toBeNull()
+  })
+
+  it.each([
+    ['pt', 'Teste grátis não disponível', 'O teste grátis não vale para este pagador (CPF ou cartão já usado em outro teste). Nada foi cobrado. Você pode assinar normalmente.'],
+    ['en', 'Free trial not available', 'The free trial does not apply to this payer (the CPF or card was already used in another trial). Nothing was charged. You can subscribe as usual.'],
+    ['es', 'Prueba gratis no disponible', 'La prueba gratis no vale para este pagador (CPF o tarjeta ya usados en otra prueba). No se cobró nada. Puedes suscribirte normalmente.'],
+  ] as const)('names the used payer in %s', (lang, title, text) => {
+    setLang(lang)
+    expect(trialModule.checkoutTrialWords({ kind: 'refused', reason: 'billing-trial-payer-used' }, true)).toEqual({ title, text })
   })
 
   it('names another refusal in general words', () => {

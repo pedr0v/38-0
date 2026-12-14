@@ -417,6 +417,14 @@ export async function settleCheckoutTrial(
   if (answer.state === 'refused') {
     if (refusedShown.has(userId)) return { refused: true, notice: null }
     refusedShown.add(userId)
+    // A lasting refusal (this payer had a trial) stops the "7 days free" offer on this device at
+    // once, as a refusal of the checkout itself does; the promo status read again says the rest.
+    try {
+      const { forgetMemberTrialOffer } = await import('./memberTrial')
+      forgetMemberTrialOffer(userId, answer.reason)
+    } catch (error) {
+      console.warn('[member-trial] refusal not kept', error instanceof Error ? error.name : 'unknown-error')
+    }
     trackPosthogEvent('trial_refused', { reason: answer.reason })
     return { refused: true, notice: { kind: 'refused', reason: answer.reason } }
   }

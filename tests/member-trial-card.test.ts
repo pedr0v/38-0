@@ -718,6 +718,8 @@ describe('the first charge of a trial checkout starts the trial (PAYMENT_CREATED
     })])
     expect(db.profile()).toMatchObject({ paid: false })
     expect(db.tables.membership_trials).toHaveLength(1)
+    // The log no longer shows the removed charge as pending.
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED', event_type: 'PAYMENT_CREATED' })
 
     // The next event asks Asaas again: 404 counts as removed.
     const deletes = () => asaas.calls.filter((call) => call === 'DELETE /v3/subscriptions/sub_trial').length
@@ -736,6 +738,49 @@ describe('the first charge of a trial checkout starts the trial (PAYMENT_CREATED
     const back = await reconcile(db)
     expect(await back.json()).toEqual({ paid: false, trial: { state: 'refused', reason: 'billing-trial-payer-used' } })
     expect(asaas.asaas.subscriptions.get('sub_trial')).toMatchObject({ deleted: true })
+  })
+
+  it('answers the stored refusal to the browser when the webhook refused and removed the subscription first', async () => {
+    quiet()
+    const { db, asaas, payment } = await trialSale({
+      trials: [{ id: 1, user_id: otherUser, provider: 'asaas', plan: 'card', subscription_id: 'sub_earlier',
+        payer_hash: await trialPayerHash(env.SUPABASE_SERVICE_ROLE_KEY, 'doc', CPF_DIGITS) }],
+    })
+    await webhook(db, 'PAYMENT_CREATED', payment)
+    expect(asaas.asaas.payments.get('pay_trial')).toMatchObject({ deleted: true })
+    const back = await reconcile(db)
+    expect(await back.json()).toEqual({ paid: false, trial: { state: 'refused', reason: 'billing-trial-payer-used' } })
+    expect(db.profile()).toMatchObject({ paid: false })
+    expect(db.rpcCalls('start_membership_trial')).toHaveLength(1)
+    // The deleted charge stays closed in the log after the reconcile read it again.
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED' })
+  })
+
+  it('answers not-paid-yet, not an older refusal, for a newer checkout Asaas has not shown as paid', async () => {
+    quiet()
+    const { db, asaas, payment } = await trialSale({
+      trials: [{ id: 1, user_id: otherUser, provider: 'asaas', plan: 'card', subscription_id: 'sub_earlier',
+        payer_hash: await trialPayerHash(env.SUPABASE_SERVICE_ROLE_KEY, 'doc', CPF_DIGITS) }],
+    })
+    await webhook(db, 'PAYMENT_CREATED', payment)
+    expect(trialRows(db)).toEqual([expect.objectContaining({ checkout_id: 'chk_1', error: 'billing-trial-payer-used' })])
+    // The player then buys the plan without a trial and comes back before its charge shows as paid.
+    expect((await openCheckout(db, { plan: 'card' })).status).toBe(200)
+    const sessions = db.tables.asaas_checkout_sessions
+    expect(sessions.map((row) => row.checkout_id)).toEqual(['chk_1', 'chk_2'])
+    Object.assign(sessions[0], { created_at: '2026-12-01T10:00:00.000Z' })
+    Object.assign(sessions[1], { created_at: '2026-12-01T10:05:00.000Z' })
+    const back = await reconcile(db)
+    expect(await back.json()).toMatchObject({ paid: false, reason: 'not-paid-yet' })
+    expect(asaas.calls).toContain('GET /v3/payments')
+    expect(db.profile()).toMatchObject({ paid: false })
+  })
+
+  it('stores a deleted charge as DELETED, not as the PENDING status Asaas still reports', async () => {
+    quiet()
+    const { db, payment } = await trialSale()
+    await webhook(db, 'PAYMENT_DELETED', { ...payment, status: 'PENDING', deleted: true })
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED', event_type: 'PAYMENT_DELETED' })
   })
 
   it('treats a refusal the database raises like one it answers: the subscription is removed', async () => {
@@ -774,6 +819,8 @@ describe('the first charge of a trial checkout starts the trial (PAYMENT_CREATED
       context: expect.objectContaining({ removed: false }),
     })])
     expect(logs.error).toHaveBeenCalledWith('[member-trial] refused trial: subscription NOT removed', expect.any(String))
+    // The charge still exists at Asaas, so the log keeps it pending.
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'started', provider_status: 'PENDING' })
 
     asaas.asaas.refuse.remove = false
     await webhook(db, 'PAYMENT_CREATED', payment, 'evt_again')
@@ -896,6 +943,7 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     expect(asaas.calls).toContain('DELETE /v3/subscriptions/sub_trial')
     expect(asaas.calls.filter((call) => call.startsWith('PUT'))).toEqual([])
     expect(asaas.asaas.payments.get('pay_trial')).toMatchObject({ deleted: true })
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED' })
     expect(db.rpcCalls('cancel_membership_trial')).toEqual([{ p_user_id: userId }])
     expect(db.tables.membership_trials[0]).toMatchObject({ canceled_at: expect.any(String), access_until: firstChargeAt })
   })
@@ -1265,6 +1313,7 @@ describe('the scheduled sweep starts the trials no event started and removes the
       event_type: 'TRIAL_REFUSED', error: 'billing-trial-payer-used',
       context: { subscription: 'sub_trial', payment: 'pay_trial', customer: CUSTOMER, removed: true },
     })])
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED' })
     // The checkout of the refused trial left the queue on the first run, without Asaas.
     expect(db.attempt('checkout:chk_1')!.context).toMatchObject({ trialSweep: 'done' })
     expect(lists(asaas)).toEqual([])

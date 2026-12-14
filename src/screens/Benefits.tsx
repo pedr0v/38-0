@@ -57,6 +57,8 @@ import {
 import type { MemberCallPromise } from '../memberCallPrice'
 import { useMemberPlanChoice } from '../memberPlanChoice'
 import { memberPlanFootnote } from '../memberTrial'
+import { trialRuns, useMemberTrialState } from '../memberTrialStatus'
+import { brasiliaDaysUntil } from '../memberTrialDates'
 import { cachedPublicMemberCount, loadPublicMemberCount } from '../publicMemberCount'
 import { WELCOME_BACK_VARIANT, welcomeBackKicker, withWelcomeBackHeadline } from '../welcomeBack'
 import { useOfferAccountSettled } from '../useWelcomeBack'
@@ -74,6 +76,19 @@ function daysLeft(until: string | null | undefined, now: number): number | null 
   const left = Date.parse(until) - now
   if (!Number.isFinite(left) || left <= 0) return null
   return Math.max(1, Math.ceil(left / DAY_MS))
+}
+
+/**
+ * Days left of a running trial: Brasília calendar days to its first charge, the date Home and "Minha
+ * assinatura" print. The charge is at noon in Brasília, so counting hours would show 8 on the morning
+ * a 7-day trial starts. On the day of the charge it names no count, as a clock that ran out.
+ */
+function trialDaysLeft(firstChargeAt: string | null | undefined, now: number): number | null {
+  if (!firstChargeAt) return null
+  const at = Date.parse(firstChargeAt)
+  if (!Number.isFinite(at)) return null
+  const days = brasiliaDaysUntil(at, now)
+  return days > 0 ? days : null
 }
 
 /**
@@ -247,7 +262,13 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
     ? L('renovação automática pela App Store', 'renews automatically through the App Store', 'renovación automática por App Store')
     : patronPlan ? membershipPlanCadenceLabel(patronPlan) : ''
   const lifetimePatron = auth.lifetimePatron || isLifetimeUntil(auth.patronUntil)
-  const memberDays = daysLeft(auth.paidUntil, now)
+  // A running card trial counts its days to the first charge, the date Home and "Minha assinatura"
+  // show: its `paid_until` adds the 3 days of grace after that charge (`start_membership_trial`).
+  // While the trial read is on its way the page names no count rather than the longer one.
+  const memberTrial = useMemberTrialState()
+  const memberDays = trialRuns(memberTrial.phase) && memberTrial.status
+    ? trialDaysLeft(memberTrial.status.firstChargeAt, now)
+    : memberTrial.settled ? daysLeft(auth.paidUntil, now) : null
   // A member subscribes to Patrono like anyone else, at the catalog price of the rail picked. What
   // becomes of the member days already paid depends on that rail: a one-off PIX and an Asaas card
   // payment add their period after the member clock (`grant_billing_entitlement`, 0188), so those
@@ -374,7 +395,9 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
   const memberOwnedLabel = auth.lifetimeMember
     ? L('Membro vitalício', 'Lifetime member', 'Miembro vitalicio')
     : memberDays
-      ? L(`Membro por mais ${memberDays} dias`, `Member for ${memberDays} more days`, `Miembro por ${memberDays} días más`)
+      ? memberDays === 1
+        ? L('Membro por mais 1 dia', 'Member for 1 more day', 'Miembro por 1 día más')
+        : L(`Membro por mais ${memberDays} dias`, `Member for ${memberDays} more days`, `Miembro por ${memberDays} días más`)
       : L('Membro ativo', 'Member active', 'Miembro activo')
   const patronNote = auth.patron
     ? lifetimePatron
@@ -390,7 +413,13 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
             : memberRailFate === 'continues'
               ? L('No PIX avulso, sua assinatura de Membro continua cobrando.', 'With a one-time PIX, your Member subscription keeps charging.', 'Con el PIX por única vez, tu suscripción de Miembro sigue cobrando.')
               : null,
-          auth.paid && memberDays && memberDaysKept
+          auth.paid && memberDays === 1 && memberDaysKept
+            ? L(
+                'Seu 1 dia de membro fica guardado e volta quando o Patrono acabar.',
+                'Your 1 member day is kept and comes back when the Patron period ends.',
+                'Tu 1 día de miembro se guarda y vuelve cuando termine el Patrono.',
+              )
+            : auth.paid && memberDays && memberDaysKept
             ? L(
                 `Seus ${memberDays} dias de membro ficam guardados e voltam quando o Patrono acabar.`,
                 `Your ${memberDays} member days are kept and come back when the Patron period ends.`,

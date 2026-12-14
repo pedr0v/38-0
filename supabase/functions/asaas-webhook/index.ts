@@ -6,7 +6,7 @@
 import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
-import { asaasAttemptStatus } from '../_shared/billingAudit.ts'
+import { asaasAttemptStatus, asaasPaymentStatus } from '../_shared/billingAudit.ts'
 import { brAccessPeriodMs, brVisiblePeriodMs, type BrCheckoutPlan } from '../_shared/brPlans.ts'
 import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, resolveBillingUser, type AttemptRow } from '../_shared/membership.ts'
 import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memberTrial.ts'
@@ -88,8 +88,8 @@ Deno.serve(async (req) => {
     customer_id: auditCustomer,
     subscription_id: auditSubscription,
     plan: auditPlan?.key,
-    status: asaasAttemptStatus(event, text(source.status)),
-    provider_status: text(source.status),
+    status: asaasAttemptStatus(event, asaasPaymentStatus(source)),
+    provider_status: asaasPaymentStatus(source),
     event_id: body.id,
     event_type: event,
     amount: auditAmount,

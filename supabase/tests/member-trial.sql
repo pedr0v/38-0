@@ -234,6 +234,29 @@ begin
   perform pg_temp.assert_true(
     not coalesce((select paid from public.profiles where id = v_payer), false) and not coalesce((select paid from public.profiles where id = v_card), false),
     'a refused trial grants nothing');
+
+  -- 0266: the checkout records the refusal of a used payer, and the account is offered no trial since.
+  perform pg_temp.as_user(v_payer);
+  perform pg_temp.assert_true(
+    (select eligible from public.membership_promo_status() where key = 'trial-7d'),
+    'an account whose payer was not refused yet is still offered the trial');
+  perform pg_temp.as_service();
+  insert into public.billing_attempts (provider, attempt_key, user_id, status, provider_status, event_type, error) values
+    ('asaas', 'trial:sub_trial_payer', v_payer, 'ignored', 'TRIAL', 'TRIAL_REFUSED', 'billing-trial-payer-used | asaas-subscription-delete-failed'),
+    ('asaas', 'trial:sub_trial_card', v_card, 'ignored', 'TRIAL', 'TRIAL_REFUSED', 'billing-trial-check-failed');
+  perform pg_temp.assert_true(
+    pg_temp.raised(format('select public.membership_trial_checkout(%L, %L)', v_payer, 'card')) = 'billing-trial-payer-used',
+    'an account refused for its payer opens no trial checkout');
+  perform pg_temp.as_user(v_payer);
+  perform pg_temp.assert_true(
+    (select eligible = false from public.membership_promo_status() where key = 'trial-7d'),
+    'an account refused for its payer is no longer offered the trial');
+  perform pg_temp.as_user(v_card);
+  perform pg_temp.assert_true(
+    (select eligible from public.membership_promo_status() where key = 'trial-7d'),
+    'a refusal that says nothing of the payer keeps the offer');
+  perform pg_temp.as_service();
+
   perform pg_temp.assert_true(
     pg_temp.raised(format('select public.membership_trial_checkout(%L, %L)', v_new, 'card')) = 'billing-trial-used',
     'an account in its trial opens no second trial checkout');

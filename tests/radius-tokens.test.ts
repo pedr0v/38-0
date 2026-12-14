@@ -1,0 +1,87 @@
+// The corner scale: every dialog and sheet uses --radius-md, a button --radius-sm (or a pill), and
+// a short landscape window never pushes a popup's top out of reach.
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { declared, parseRules, selectorsOf, type CssRule } from './css-rules'
+
+const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
+const rulesOf = (path: string) => parseRules(read(path)).filter((rule) => !rule.keyframes)
+
+const INDEX = rulesOf('src/index.css')
+const SHEET = rulesOf('src/components/OverlaySheet.css')
+const DESK = rulesOf('src/components/career/CareerSeasonDesk.css')
+
+/** The last rule (outside any @media unless one is given) whose selector list holds `selector`. */
+function find(rules: CssRule[], selector: string, media: string | null = null): Record<string, string> {
+  const found = rules.filter((rule) => rule.media === media && selectorsOf(rule.selector).includes(selector))
+  expect(found.length, `no rule for ${selector} (${media ?? 'no media'})`).toBeGreaterThan(0)
+  return Object.assign({}, ...found.map(declared))
+}
+
+const MOBILE = '@media (max-width: 640px)'
+const DESKTOP = '@media (min-width: 641px)'
+
+describe('radius tokens', () => {
+  it('defines the scale on :root', () => {
+    const root = find(INDEX, ':root')
+    expect(root['--radius-sm']).toBe('4px')
+    expect(root['--radius-md']).toBe('8px')
+    expect(root['--radius-lg']).toBe('12px')
+    expect(root['--radius-pill']).toBe('999px')
+  })
+
+  it('gives every club notice and the lifetime offer the same corner', () => {
+    // The launch, trial, Black Friday, weekend and account notices all add .app-launch-dialog to
+    // .lifetime-dialog: both must land on the same token.
+    expect(find(INDEX, '.lifetime-dialog')['border-radius']).toBe('var(--radius-md)')
+    expect(find(INDEX, '.app-launch-dialog')['border-radius']).toBe('var(--radius-md)')
+    expect(find(INDEX, '.app-launch-masthead button')['border-radius']).toBe('var(--radius-sm)')
+  })
+
+  it('rounds the in-page dialogs with the same token', () => {
+    for (const panel of ['.choice-box', '.nag-box', '.midseason-box', '.callup-box', '.player-actions-sheet', '.rating-suggestion-dialog', '.support-modal']) {
+      expect(find(INDEX, panel)['border-radius'], panel).toBe('var(--radius-md)')
+    }
+    expect(find(DESK, '.career-desk-modal')['border-radius']).toBe('var(--radius-md)')
+    expect(find(DESK, '.overlay-sheet-panel.season-sheet:has(.career-desk-modal)', DESKTOP)['border-radius']).toBe('var(--radius-md)')
+  })
+
+  it('rounds the overlay sheet as a modal, a popover and a bottom sheet', () => {
+    expect(find(SHEET, '.overlay-sheet-panel')['border-radius']).toBe('var(--radius-md)')
+    expect(find(SHEET, '.overlay-sheet--popover .overlay-sheet-panel', DESKTOP)['border-radius']).toBe('var(--radius-md)')
+    expect(find(SHEET, '.overlay-sheet--modal .overlay-sheet-panel', MOBILE)['border-radius']).toBe('var(--radius-md) var(--radius-md) 0 0')
+    // Flush with the window edges: no free corner to round.
+    expect(find(SHEET, '.overlay-sheet--drawer .overlay-sheet-panel')['border-radius']).toBe('0')
+    expect(find(SHEET, '.overlay-sheet--full .overlay-sheet-panel', MOBILE)['border-radius']).toBe('0')
+  })
+
+  it('leaves no dialog or sheet on a corner outside the scale', () => {
+    const files = ['src/index.css', 'src/components/OverlaySheet.css', 'src/components/career/CareerSeasonDesk.css']
+    const offScale: string[] = []
+    for (const file of files) {
+      for (const rule of rulesOf(file)) {
+        const radius = declared(rule)['border-radius']
+        if (!radius || radius.includes('var(--radius-') || radius === '0' || radius === '50%' || radius === 'inherit') continue
+        if (selectorsOf(rule.selector).some((selector) => /(dialog|-sheet|-modal|-box)$/.test(selector) && !/grip|handle/.test(selector))) {
+          offScale.push(`${file}: ${rule.selector} ${radius}`)
+        }
+      }
+    }
+    expect(offScale).toEqual([])
+  })
+
+  it('uses the small token on the primary and secondary buttons', () => {
+    expect(find(INDEX, '.btn')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(rulesOf('src/components/appShell/AppKit.css'), '.app-btn')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(rulesOf('src/components/MultiplayerLobbyFrame.css'), '.mpl-btn')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(rulesOf('src/components/career/CareerControls.css'), '.career-action-group > .btn.mini')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(DESK, '.career-desk-close')['border-radius']).toBe('var(--radius-sm)')
+  })
+
+  it('centres the call-up popup without pushing its top out of a short window', () => {
+    const overlay = find(INDEX, '.callup-overlay')
+    expect(overlay['align-items']).toBeUndefined()
+    expect(find(INDEX, '.callup-overlay > *')['margin-block']).toBe('auto')
+  })
+})

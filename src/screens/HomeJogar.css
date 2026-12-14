@@ -191,7 +191,7 @@
   min-height: 48px;
   margin: 0;
   border: 1.5px solid var(--yellow);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.22);
   padding: 8px 12px;
   color: var(--app-on-fill);

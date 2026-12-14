@@ -150,7 +150,10 @@ Deno.serve(async (req) => {
         if (trial) return json({ paid: false, trial })
       }
       // The webhook refused the trial first and removed the subscription with its charge: the
-      // refusal it recorded is still the browser's answer, so the player reads why.
+      // refusal it recorded is still the browser's answer, so the player reads why. Only for the
+      // newest checkout: the browser came back from that one, and an older refusal must not answer
+      // for a newer checkout Asaas has not shown as paid yet.
+      if (checkoutSession !== checkoutSessions[0]) continue
       const refused = await refusedTrialOfCheckout(db, checkoutSession)
       if (refused) return json({ paid: false, trial: refused })
     }

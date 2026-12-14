@@ -756,6 +756,26 @@ describe('the first charge of a trial checkout starts the trial (PAYMENT_CREATED
     expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED' })
   })
 
+  it('answers not-paid-yet, not an older refusal, for a newer checkout Asaas has not shown as paid', async () => {
+    quiet()
+    const { db, asaas, payment } = await trialSale({
+      trials: [{ id: 1, user_id: otherUser, provider: 'asaas', plan: 'card', subscription_id: 'sub_earlier',
+        payer_hash: await trialPayerHash(env.SUPABASE_SERVICE_ROLE_KEY, 'doc', CPF_DIGITS) }],
+    })
+    await webhook(db, 'PAYMENT_CREATED', payment)
+    expect(trialRows(db)).toEqual([expect.objectContaining({ checkout_id: 'chk_1', error: 'billing-trial-payer-used' })])
+    // The player then buys the plan without a trial and comes back before its charge shows as paid.
+    expect((await openCheckout(db, { plan: 'card' })).status).toBe(200)
+    const sessions = db.tables.asaas_checkout_sessions
+    expect(sessions.map((row) => row.checkout_id)).toEqual(['chk_1', 'chk_2'])
+    Object.assign(sessions[0], { created_at: '2026-12-01T10:00:00.000Z' })
+    Object.assign(sessions[1], { created_at: '2026-12-01T10:05:00.000Z' })
+    const back = await reconcile(db)
+    expect(await back.json()).toMatchObject({ paid: false, reason: 'not-paid-yet' })
+    expect(asaas.calls).toContain('GET /v3/payments')
+    expect(db.profile()).toMatchObject({ paid: false })
+  })
+
   it('stores a deleted charge as DELETED, not as the PENDING status Asaas still reports', async () => {
     quiet()
     const { db, payment } = await trialSale()

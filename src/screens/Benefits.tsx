@@ -82,8 +82,10 @@ function daysLeft(until: string | null | undefined, now: number): number | null 
  * Days left of a running trial: Brasília calendar days to its first charge, the date Home and "Minha
  * assinatura" print. The charge is at noon in Brasília, so counting hours would show 8 on the morning
  * a 7-day trial starts. On the day of the charge it names no count, as a clock that ran out.
+ * Not `trialDaysLeft` of `memberTrialStatus`: that one rounds hours up for the analytics `days_left`
+ * (8 on the first day), and this one counts calendar days for the page (7 on the same day).
  */
-function trialDaysLeft(firstChargeAt: string | null | undefined, now: number): number | null {
+function trialCalendarDaysLeft(firstChargeAt: string | null | undefined, now: number): number | null {
   if (!firstChargeAt) return null
   const at = Date.parse(firstChargeAt)
   if (!Number.isFinite(at)) return null
@@ -267,7 +269,7 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
   // While the trial read is on its way the page names no count rather than the longer one.
   const memberTrial = useMemberTrialState()
   const memberDays = trialRuns(memberTrial.phase) && memberTrial.status
-    ? trialDaysLeft(memberTrial.status.firstChargeAt, now)
+    ? trialCalendarDaysLeft(memberTrial.status.firstChargeAt, now)
     : memberTrial.settled ? daysLeft(auth.paidUntil, now) : null
   // A member subscribes to Patrono like anyone else, at the catalog price of the rail picked. What
   // becomes of the member days already paid depends on that rail: a one-off PIX and an Asaas card

@@ -15,6 +15,8 @@
 //   and waits for it: when the backend answers, the call goes on; when it does not, the call fails as
 //   a network error does, so no screen waits forever. One blip (the app back from the background on a
 //   phone) does not keep a login or a checkout out until the next recheck;
+// - a retry of the client (postgrest-js tries a read again on a network error, with X-Retry-Count)
+//   while it is unavailable fails at once: its first try already asked the health;
 // - a probe while the page is visible, first FIRST_RECHECK_MS after it went down and then twice as
 //   long each time up to RECHECK_MS (one blip with nobody touching the screen clears in seconds, and
 //   a backend that stays down gets a few probes a minute, not a burst), the page becoming visible
@@ -105,6 +107,13 @@ function abortableCall(method: string, url: string): boolean {
   return url.includes('/auth/v1/token') && url.includes('grant_type=refresh_token')
 }
 
+// postgrest-js sends this header on each new try of a read (1, 2, 3); the first try has none.
+function isClientRetry(init?: RequestInit): boolean {
+  if (!init?.headers) return false
+  const count = new Headers(init.headers).get('X-Retry-Count')
+  return !!count && count !== '0'
+}
+
 const UNAVAILABLE_MESSAGE = 'Failed to fetch: backend unavailable'
 
 function unavailableError(): TypeError {
@@ -117,6 +126,15 @@ function unavailableError(): TypeError {
 export function isBackendUnavailableError(error: unknown): boolean {
   const message = typeof error === 'string' ? error : error instanceof Error ? error.message : ''
   return message.includes(UNAVAILABLE_MESSAGE)
+}
+
+/**
+ * The text to keep of a failed client call. An Edge Function call that never left (FunctionsFetchError)
+ * says only "Failed to send a request to the Edge Function" and keeps the fetch error as its
+ * `context`: a call refused because the backend is down is kept as such, so failureMessage() tells it.
+ */
+export function failureCause(error: { message: string; context?: unknown }): string {
+  return isBackendUnavailableError(error.context) ? UNAVAILABLE_MESSAGE : error.message
 }
 
 /**
@@ -258,6 +276,10 @@ export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch
     // A caller that already gave up neither asks the health nor reaches the network.
     if (outer?.aborted) throw outer.reason
     if (!available && onlineNow()) {
+      // A retry of the client (postgrest-js tries a read again 3 times on a network error) comes
+      // after this read already asked the health and was refused: it fails at once, so a read with
+      // the server stuck fails within one probe, not one probe per try.
+      if (isClientRetry(init)) throw unavailableError()
       // Ask the health (or join the probe in flight) before refusing: the state may be a blip.
       const ok = await probeOrAbort(probe('new call'), outer)
       // Logged once, when it went down (setAvailable); each refused call only rejects.

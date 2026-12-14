@@ -3,6 +3,7 @@ import { accountDeletionWarning } from '../../accountDeletion'
 import { accountName } from '../../accountName'
 import { trackEvent } from '../../analytics'
 import { useAuth } from '../../authContext'
+import { failureMessage } from '../../backendStatus'
 import { askConfirm } from '../../confirm'
 import { challengeDayIndex } from '../../engine/daily'
 import { hapticsEnabled, setHapticsEnabled } from '../../hapticsPreference'
@@ -203,7 +204,7 @@ export function ProfileHubPhone({
       }
       void nativeNotify(NotificationType.Error)
       const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
-      setDeleteError(result.error ? `${base} (${result.error})` : base)
+      setDeleteError(failureMessage(base, result.error))
     } finally {
       setLeaving(null)
     }

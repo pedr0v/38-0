@@ -2072,3 +2072,67 @@ describe('the rail of an account that paid by card and by PIX Automático', () =
     })
   })
 })
+
+// #842 (follow-up of #817): the actions of the drawer built "base (cause)" by hand, and a call refused
+// while the server is down read "(Failed to fetch: backend unavailable)" in every language. They go
+// through failureMessage() now, like the sign-in; any other cause keeps its text in parentheses.
+describe('an action refused while the server is down', () => {
+  const DOWN = 'Failed to fetch: backend unavailable'
+  const SENTENCE = 'O servidor está indisponível no momento. Tente de novo daqui a pouco.'
+  const storeMember = () => member({ provider: 'apple', subscriptionActive: true, renewsAt: '2031-10-27T12:00:00Z', paidUntil: '2031-10-27T12:00:00Z' })
+  const pausedCard = () => member({
+    provider: 'asaas',
+    renewsAt: '2031-10-27T12:00:00Z',
+    paidUntil: '2031-10-27T12:00:00Z',
+    ...billingStateFromProfile({ asaas_customer_id: 'cus_a', asaas_subscription_id: 'sub_a', asaas_canceled: true }, true),
+  })
+
+  it('Reativar says the server is unavailable; another refusal keeps its cause', async () => {
+    vi.mocked(reactivateSubscription).mockResolvedValueOnce({ ok: false, error: DOWN })
+    const view = renderDrawer(pausedCard(), { onManageSubscription: vi.fn() })
+    fireEvent.click(screen.getByRole('button', { name: 'Reativar assinatura' }))
+    expect(await screen.findByText(`Não consegui reativar agora. ${SENTENCE}`)).toBeTruthy()
+    expect(drawer().textContent).not.toContain('Failed to fetch')
+    view.unmount()
+
+    vi.mocked(reactivateSubscription).mockResolvedValueOnce({ ok: false, error: 'rate-limited' })
+    renderDrawer(pausedCard(), { onManageSubscription: vi.fn() })
+    fireEvent.click(screen.getByRole('button', { name: 'Reativar assinatura' }))
+    expect(await screen.findByText('Não consegui reativar agora. (rate-limited)')).toBeTruthy()
+  })
+
+  it('the manage link of a store subscriber says the server is unavailable', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    mocks.manageSubscription.mockResolvedValueOnce({ ok: false, error: DOWN })
+    renderDrawer(storeMember())
+    fireEvent.click(screen.getByRole('button', { name: 'Gerenciar / cancelar assinatura' }))
+    expect(await screen.findByText(`Não consegui abrir o gerenciamento agora. ${SENTENCE}`)).toBeTruthy()
+  })
+
+  it('Restaurar compras says the server is unavailable', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    mocks.restoreNativePurchases.mockResolvedValueOnce({ ok: false, error: DOWN })
+    renderDrawer(storeMember())
+    fireEvent.click(await screen.findByRole('button', { name: 'Restaurar compras' }))
+    expect(await screen.findByText(`Não consegui restaurar compras agora. ${SENTENCE}`)).toBeTruthy()
+  })
+
+  it('a checkout says the server is unavailable; another refusal keeps its cause, and its own refusals their sentence', async () => {
+    mocks.startCheckout.mockResolvedValueOnce({ ok: false, error: DOWN })
+    let view = renderDrawer(authValue(), { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } })
+    expect(await screen.findByText(`Não consegui abrir o pagamento agora. ${SENTENCE}`)).toBeTruthy()
+    expect(drawer().textContent).not.toContain('Failed to fetch')
+    view.unmount()
+
+    mocks.startCheckout.mockResolvedValueOnce({ ok: false, error: 'rate-limited' })
+    view = renderDrawer(authValue(), { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } })
+    expect(await screen.findByText('Não consegui abrir o pagamento agora. (rate-limited)')).toBeTruthy()
+    view.unmount()
+
+    mocks.startCheckout.mockResolvedValueOnce({ ok: false, code: 'billing-store-subscription-active', error: 'Assinatura da loja ativa: mude o plano na loja.' })
+    renderDrawer(authValue(), { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } })
+    expect(await screen.findByText('Assinatura da loja ativa: mude o plano na loja.')).toBeTruthy()
+  })
+})

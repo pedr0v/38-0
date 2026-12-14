@@ -1,3 +1,4 @@
+import { failureCause } from './backendStatus'
 import { cloudEnabled, getSupabase } from './lib/supabase'
 
 export const DISCORD_INVITE_URL = 'https://discord.gg/DSvbKmnUPJ'
@@ -19,7 +20,7 @@ async function detailOf(error: FunctionError): Promise<string> {
   } catch {
     // Keep the generic Functions error.
   }
-  return error.message
+  return failureCause(error)
 }
 
 export async function startDiscordLink(): Promise<{ ok: boolean; error?: string }> {

@@ -865,7 +865,7 @@ export function AccountModal({
         // the same answer: no "could not open" in front of it. An open card checkout says to wait, a
         // whole sentence too.
         // A refused trial says so in a sentence (startMemberTrialCheckout also told the offers): the plans still sell.
-        setMsg((r.code === STORE_SUBSCRIPTION_ACTIVE || r.code === CARD_CHECKOUT_PENDING || isTrialRefusal(r.code)) && r.error ? r.error : r.error ? `${base} (${r.error})` : base)
+        setMsg((r.code === STORE_SUBSCRIPTION_ACTIVE || r.code === CARD_CHECKOUT_PENDING || isTrialRefusal(r.code)) && r.error ? r.error : failureMessage(base, r.error))
         return false
       }
       if (r.inline) {
@@ -919,7 +919,7 @@ export function AccountModal({
       const r = await manageSubscription(auth.provider)
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
-        setMsg(r.error ? `${base} (${r.error})` : base)
+        setMsg(failureMessage(base, r.error))
         return
       }
       if (r.canceled) {
@@ -944,7 +944,7 @@ export function AccountModal({
       const r = await reactivateSubscription()
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
-        setMsg(r.error ? `${base} (${r.error})` : base)
+        setMsg(failureMessage(base, r.error))
         return
       }
       await auth.refreshProfile()
@@ -987,7 +987,7 @@ export function AccountModal({
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
       const base = L('Não consegui restaurar compras agora.', 'Couldn\'t restore purchases right now.', 'No pude restaurar compras ahora.')
-      setMsg(r.error ? `${base} (${r.error})` : base)
+      setMsg(failureMessage(base, r.error))
       return
     }
     void nativeNotify(paid ? NotificationType.Success : NotificationType.Warning)
@@ -1013,7 +1013,7 @@ export function AccountModal({
         'Could not open Discord right now.',
         'No pude abrir Discord ahora.',
       )
-      setMsg(r.error ? `${base} (${r.error})` : base)
+      setMsg(failureMessage(base, r.error))
     }
   }
 
@@ -1119,7 +1119,7 @@ export function AccountModal({
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
       const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
-      setMsg(r.error ? `${base} (${r.error})` : base)
+      setMsg(failureMessage(base, r.error))
     } else {
       trackEvent('account_deleted', { surface: 'account_modal' })
       void nativeNotify(NotificationType.Success)

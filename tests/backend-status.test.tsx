@@ -17,11 +17,14 @@ import {
   BACKEND_STALL_MS,
   backendAvailableNow,
   backendFetch,
+  failureCause,
   failureMessage,
   recheckBackend,
   resetBackendStatusForTests,
 } from '../src/backendStatus'
 import { setLang } from '../src/i18n'
+import { FunctionsFetchError } from '@supabase/functions-js'
+import { PostgrestClient } from '@supabase/postgrest-js'
 
 vi.mock('../src/nativeFeedback', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/nativeFeedback')>()),
@@ -508,6 +511,94 @@ describe('the message of a failed action', () => {
     expect(failureMessage('Não consegui entrar com a Apple.', new Error('')))
       .toBe('Não consegui entrar com a Apple.')
     expect(failureMessage('Não consegui enviar o código.')).toBe('Não consegui enviar o código.')
+  })
+})
+
+// #842: an Edge Function call refused while the server is down does not carry the refusal in its
+// message ("Failed to send a request to the Edge Function"), only in its context. The checkout,
+// manage, reactivate, Discord and delete-account paths keep it through failureCause().
+describe('the cause kept of an Edge Function call', () => {
+  it('a call refused while the server is down keeps the refusal, and the message says it in three languages', () => {
+    const refused = new FunctionsFetchError(new TypeError('Failed to fetch: backend unavailable'))
+    expect(refused.message).toBe('Failed to send a request to the Edge Function')
+    expect(failureCause(refused)).toBe('Failed to fetch: backend unavailable')
+    setLang('pt')
+    expect(failureMessage('Não consegui reativar agora.', failureCause(refused)))
+      .toBe('Não consegui reativar agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+    setLang('en')
+    expect(failureMessage('Couldn\'t open management right now.', failureCause(refused)))
+      .toBe('Couldn\'t open management right now. The server is unavailable right now. Try again in a moment.')
+    setLang('es')
+    expect(failureMessage('No pude borrar la cuenta ahora.', failureCause(refused)))
+      .toBe('No pude borrar la cuenta ahora. El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.')
+  })
+
+  it('any other failure keeps its own message', () => {
+    expect(failureCause(new FunctionsFetchError(new TypeError('Failed to fetch')))).toBe('Failed to send a request to the Edge Function')
+    expect(failureCause(new Error('rate-limited'))).toBe('rate-limited')
+    expect(failureMessage('Não consegui reativar agora.', failureCause(new Error('rate-limited'))))
+      .toBe('Não consegui reativar agora. (rate-limited)')
+  })
+})
+
+// #842: postgrest-js tries a read again 3 times on a network error (1 s, 2 s, 4 s apart, with
+// X-Retry-Count). While the backend was unavailable each try waited a probe of its own (up to 15 s),
+// so a read with the server stuck took ~60 s to fail. Only the first try asks the health now.
+describe('a read of postgrest-js while unavailable', () => {
+  async function goDownStuck() {
+    vi.useFakeTimers()
+    const net = fakeFetch({ health: 'hang', call: 'hang' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    void f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS)
+    expect(backendAvailableNow()).toBe(false)
+    net.calls.length = 0
+    return { f, net }
+  }
+
+  it('with the server stuck, fails within one probe plus the backoff of the client, not one probe per try', async () => {
+    const { f, net } = await goDownStuck()
+    const client = new PostgrestClient(`${BASE}/rest/v1`, { fetch: f })
+    const started = Date.now()
+    let settledAt: number | null = null
+    const read = client.from('profiles').select('*').then((result) => { settledAt = Date.now(); return result })
+    // One probe (15 s), then the 3 tries of the client after 1 + 2 + 4 s, each refused at once.
+    const budget = BACKEND_RECOVERY_PROBE_TIMEOUT_MS + 7_000
+    await vi.advanceTimersByTimeAsync(budget + 10)
+    expect(settledAt).not.toBeNull()
+    expect(settledAt! - started).toBeLessThanOrEqual(budget + 10)
+    const result = await read
+    expect(result.error?.message).toContain('Failed to fetch: backend unavailable')
+    // One probe for the read and its 3 tries, and none of them reached the network.
+    expect(net.calls.map((c) => c.url)).toEqual([HEALTH])
+  })
+
+  it('a try of the client that carries X-Retry-Count is refused at once, without a probe nor the network', async () => {
+    const { f, net } = await goDownStuck()
+    await expect(f(`${BASE}/rest/v1/profiles`, { headers: { 'X-Retry-Count': '1' } })).rejects.toThrow('Failed to fetch: backend unavailable')
+    expect(net.calls).toHaveLength(0)
+  })
+
+  it('with the backend available, the client still tries a failed read again and gets its answer', async () => {
+    vi.useFakeTimers()
+    let failures = 1
+    const calls: string[] = []
+    const impl = vi.fn((input: RequestInfo | URL): Promise<Response> => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      calls.push(url)
+      if (url === HEALTH) return Promise.resolve(new Response('{}', { status: 200 }))
+      if (failures-- > 0) return Promise.reject(new TypeError('Failed to fetch'))
+      return Promise.resolve(new Response('[{"id":1}]', { status: 200, headers: { 'content-type': 'application/json' } }))
+    }) as unknown as typeof fetch
+    const client = new PostgrestClient(`${BASE}/rest/v1`, { fetch: backendFetch(BASE, 'anon', impl) })
+    // The builder only fetches once something waits on it.
+    const read = client.from('profiles').select('*').then((result) => result)
+    await vi.advanceTimersByTimeAsync(1_000 + 10)
+    const result = await read
+    expect(result.error).toBeNull()
+    expect(result.data).toEqual([{ id: 1 }])
+    expect(backendAvailableNow()).toBe(true)
+    expect(calls.filter((url) => url.includes('/rest/v1/profiles'))).toHaveLength(2)
   })
 })
 

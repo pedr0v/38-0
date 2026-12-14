@@ -328,6 +328,65 @@ describe('membership page tiers', () => {
     expect(document.body.textContent).not.toMatch(/\b1[01]\b dias/)
   })
 
+  // The trial counts Brasília calendar days to its first charge (noon in Brasília), the date Home and
+  // Minha assinatura print, not hours: 7 at any hour of the first day, 1 on the eve of the charge.
+  describe('the days of a running trial on the Brasília calendar', () => {
+    const trialAt = (startedAt: string, firstChargeAt: string, now: number) => {
+      trialMocks.view = {
+        status: {
+          provider: 'asaas', plan: 'card', startedAt, firstChargeAt,
+          accessUntil: new Date(Date.parse(firstChargeAt) + 3 * 86_400_000).toISOString(),
+          canceledAt: null, convertedAt: null, amountBrl: 10,
+        },
+        phase: 'running', now, settled: true,
+      }
+      renderPage({
+        paid: true, provider: 'asaas', subscriptionActive: true, renewsAt: firstChargeAt,
+        paidUntil: new Date(Date.parse(firstChargeAt) + 3 * 86_400_000).toISOString(),
+      })
+    }
+    const at = (iso: string) => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(new Date(iso))
+      return Date.parse(iso)
+    }
+    afterEach(() => { vi.useRealTimers() })
+
+    it.each([
+      ['05:00', '2026-12-14T08:00:00Z'],
+      ['23:30', '2026-12-15T02:30:00Z'],
+    ])('shows 7 days on the day the trial starts at %s in Brasília', (_hour, startedAt) => {
+      const now = at(startedAt)
+      // Started on 14/12 in Brasília: the first charge is at noon of 21/12.
+      trialAt(startedAt, '2026-12-21T15:00:00Z', now)
+      expect(screen.getByText('Membro por mais 7 dias')).toBeTruthy()
+      expect(document.body.textContent).not.toMatch(/mais 8 dias/)
+    })
+
+    it('shows 1 day on the eve of the first charge and no count on its day', () => {
+      const eve = at('2026-12-20T12:00:00Z')
+      trialAt('2026-12-14T08:00:00Z', '2026-12-21T15:00:00Z', eve)
+      expect(screen.getByText('Membro por mais 1 dia')).toBeTruthy()
+      fireEvent.click(within(patronRails()).getByRole('radio', { name: /PIX avulso/ }))
+      expect(screen.getByText(/Seu 1 dia de membro fica guardado e volta quando o Patrono acabar\.$/)).toBeTruthy()
+      cleanup()
+
+      const chargeDay = at('2026-12-21T12:00:00Z')
+      trialAt('2026-12-14T08:00:00Z', '2026-12-21T15:00:00Z', chargeDay)
+      expect(screen.queryByText(/^Membro por mais/)).toBeNull()
+      expect(document.body.textContent).not.toMatch(/mais -?\d+ dias/)
+    })
+
+    it('keeps counting a paying member without a trial by the clock of the profile', () => {
+      const now = at('2026-12-14T08:00:00Z')
+      // The trial read came back empty: this account never started one.
+      trialMocks.view = { status: null, phase: null, now, settled: true }
+      renderPage({ paid: true, subscriptionActive: true, paidUntil: '2026-12-21T15:00:00Z' })
+      // 7 days and 7 hours on the clock: the paid path rounds up, as before.
+      expect(screen.getByText('Membro por mais 8 dias')).toBeTruthy()
+    })
+  })
+
   // Owner's decision of 18/11: the Member to Patrono upgrade ended. A member subscribes to Patrono like
   // anyone else, so the card prints the catalog price of the rail picked: no credit for the member days
   // left, no struck price, no "today".

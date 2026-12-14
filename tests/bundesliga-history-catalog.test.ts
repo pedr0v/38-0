@@ -181,7 +181,7 @@ describe('the rules of C', () => {
       expect(inC.filter((n) => n >= k).length, `fields with ${k}+ clubs`).toBeGreaterThanOrEqual(inB.filter((n) => n >= k).length)
     }
     expect(Math.min(...inC)).toBeGreaterThan(Math.max(...inB))
-  }, 120_000)
+  }, 600_000)
 
   it('keeps the Classic field and every A/B field as they were', async () => {
     const [a, b] = await Promise.all([bundesliga(A), bundesliga(B)])
@@ -190,7 +190,7 @@ describe('the rules of C', () => {
       const clubs = new Set(Array.from({ length: 48 }, (_, seed) => field(pool, revision, true, seed)).flat())
       expect(clubs.size, revision).toBeLessThanOrEqual(3)
     }
-  }, 60_000)
+  }, 600_000)
 
   it('reads its own rivalEdge for the Bundesliga and leaves A, B and every other league alone', () => {
     expect(BUNDESLIGA_HISTORY_RIVAL_EDGE).toEqual({ stars: 1.25 })

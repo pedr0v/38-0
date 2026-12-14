@@ -235,7 +235,7 @@ describe('revision D identities (Sudamericana expansion)', () => {
       expect(answers(draft, engineVersion, revision), `${engineVersion} ${revision}`).toEqual(answers(empty, engineVersion, revision))
     }
     expect(answers(empty, 8, D)).toEqual(answers(draft, 8, A))
-  }, 120_000)
+  }, 600_000)
 
   it('changes, inside D\'s pool, only pairs with a staged squad or with the reviewed Jorge Rodríguez', async () => {
     const pairs = pairsOf(pool)

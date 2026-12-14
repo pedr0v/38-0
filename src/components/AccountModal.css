@@ -93,6 +93,12 @@
   outline-offset: 2px;
 }
 
+/* Tab scrolls a control only until its box meets the bottom of the scroll area, so the 5px of the
+   ring above (3px + 2px offset) were cut by the foot below it. Keep room for the whole ring. */
+.account-drawer .overlay-sheet-scroll {
+  scroll-padding-bottom: 8px;
+}
+
 .account-drawer .account-sheet-body {
   display: flex;
   flex-direction: column;

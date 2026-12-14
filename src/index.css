@@ -4509,6 +4509,40 @@ table.standings {
 
 .close-paper:hover { background: var(--yellow); }
 
+/* ───────── phone: 44px touch targets in the sheets ─────────
+   The small controls of the sheets keep their look. Each touch area grows to at least 44×44px
+   around the control (::after, centred), so FECHAR, "cancelar", "Sair", "trocar nick", the
+   competition help and the profanity filter take a thumb without moving a pixel. The filter is
+   scoped to the chat head: the auto start and auto ready toggles share its class and sit right
+   under the speed chips, so a grown area there would take the chips' taps. The help grows its
+   summary only while it is closed: once open, its first paragraph sits 6px under the summary,
+   and a 44px area would take the top of that paragraph and close the help on a tap there. */
+@media (max-width: 640px) {
+  .close-paper,
+  .multiplayer-gift-actions .link-btn,
+  .account-drawer .link-btn.account-foot-signout,
+  .mpl-sheet .mpl-create-as .mpl-inline-link,
+  .mpl-sheet .mpl-explainer .daily-ranking-help summary,
+  .chat-head-actions .chat-filter-toggle {
+    position: relative;
+  }
+
+  .close-paper::after,
+  .multiplayer-gift-actions .link-btn::after,
+  .account-drawer .link-btn.account-foot-signout::after,
+  .mpl-sheet .mpl-create-as .mpl-inline-link::after,
+  .mpl-sheet .mpl-explainer .daily-ranking-help:not([open]) summary::after,
+  .chat-head-actions .chat-filter-toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* The way out of the extra edition is a full touch target, not a 24px label. */
 .final-paper .close-paper {
   display: inline-flex;

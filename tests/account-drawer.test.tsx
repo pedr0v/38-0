@@ -34,6 +34,8 @@ const mocks = vi.hoisted(() => ({
   startNativeCheckout: vi.fn(async () => ({ ok: true })),
   syncNativePurchases: vi.fn(async () => ({ ok: true })),
   restoreNativePurchases: vi.fn(async () => ({ ok: true })),
+  // Our validator (native-store-validate) refused a receipt during the action.
+  validationFailed: false,
   nativePriceLabel: vi.fn(async (cycle: string) => cycle === 'annual' ? 'R$ 89,90' : 'R$ 9,90'),
   trackEvent: vi.fn(),
   trackPosthogEvent: vi.fn(),
@@ -61,7 +63,7 @@ vi.mock('../src/billing', () => ({
   patronCardAvailable: () => !mocks.native && mocks.patronCard,
   pixRecurringAvailable: () => !mocks.native && mocks.wooviPix,
   pixRecurringPriceLabel: () => 'R$10/mês',
-  checkoutIntentLabel: (intent: CheckoutIntent) => `${intent.method} · ${intent.cycle}`,
+  checkoutIntentLabel: (intent: CheckoutIntent, storePrice?: string | null) => [intent.method, intent.cycle, storePrice].filter(Boolean).join(' · '),
   isBrazilBillingHost: () => !mocks.native,
   // The Brazilian card rail of the website, with no campaign open: the member calls print the plan price.
   asaasCardOffersAvailable: () => !mocks.native,
@@ -77,6 +79,10 @@ vi.mock('../src/billing', () => ({
   clearPendingAsaasCheckoutRecovery: vi.fn(),
 }))
 vi.mock('../src/nativeBilling', () => ({
+  NATIVE_ALREADY_SUBSCRIBED: 'native-already-subscribed',
+  NATIVE_ORDER_TIMEOUT: 'native-order-timeout',
+  nativeValidationSettled: async () => {},
+  nativeValidationFailedSince: () => mocks.validationFailed,
   nativeBillingConfigured: () => mocks.native,
   nativePatronBillingConfigured: () => mocks.native && mocks.nativePatron,
   nativePriceLabel: mocks.nativePriceLabel,
@@ -225,6 +231,7 @@ beforeEach(() => {
   mocks.wooviPix = true
   mocks.patronCard = false
   mocks.nativePatron = false
+  mocks.validationFailed = false
   mocks.snapshot = null
   for (const mock of [
     mocks.startCheckout, mocks.manageSubscription, mocks.startNativeCheckout, mocks.syncNativePurchases,
@@ -1607,6 +1614,86 @@ describe('account drawer · every plan reaches its checkout', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Tentar carregar preços novamente' }))
     await waitFor(() => expect(mocks.startNativeCheckout).toHaveBeenCalledWith('monthly', 'user-1'))
+  })
+
+  // #336 QA on iOS: the restore link read "Restaurando…" while a purchase ran, and the offer led
+  // with the monthly price after the yearly plan was picked.
+  it('keeps the restore link on its own label during a store purchase, and leads with the plan picked', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    let finish: (value: { ok: boolean }) => void = () => {}
+    mocks.startNativeCheckout.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve }))
+    renderDrawer(authValue({ refreshProfile: vi.fn(async () => false) }), { initialCheckoutIntent: { method: 'card', cycle: 'annual' } })
+
+    await waitFor(() => expect(mocks.startNativeCheckout).toHaveBeenCalledWith('annual', 'user-1'))
+    const restore = screen.getByRole('button', { name: 'Restaurar compras' }) as HTMLButtonElement
+    expect(restore.disabled).toBe(true)
+    expect(screen.queryByText('Restaurando…')).toBeNull()
+    expect(screen.getByRole('button', { name: /Assinar pelo app/ }).textContent).toBe('Assinar pelo app · R$ 89,90/ano')
+    expect(screen.getByText('ou R$ 9,90/mês')).toBeTruthy()
+    await act(async () => finish({ ok: true }))
+    await waitFor(() => expect((screen.getByRole('button', { name: 'Restaurar compras' }) as HTMLButtonElement).disabled).toBe(false))
+  })
+
+  it('names the store price of the plan on the sign-in of the apps, and no placeholder', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    renderDrawer(authValue({ userId: null, email: null, isRegistered: false }), {
+      initialCheckoutIntent: { method: 'card', cycle: 'annual' },
+    })
+    await waitFor(() => expect(document.querySelector('.account-checkout-summary strong')?.textContent).toBe('card · annual · R$ 89,90/ano'))
+  })
+
+  it.each([
+    ['native-already-subscribed', 'Esta conta da loja já tem este plano. Toque em Restaurar compras para vinculá-lo a esta conta do 38-0.'],
+    ['native-order-timeout', 'A loja não respondeu à compra. Se você já assina, toque em Restaurar compras; senão, tente de novo em instantes.'],
+  ])('links the store plan when the order ends with %s, and says what to do when nothing is linked', async (code, copy) => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    mocks.startNativeCheckout.mockResolvedValueOnce({ ok: false, error: code, code } as never)
+    const refreshProfile = vi.fn(async () => false)
+    renderDrawer(authValue({ refreshProfile }), { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } })
+
+    expect(await screen.findByText(copy)).toBeTruthy()
+    expect(mocks.syncNativePurchases).toHaveBeenCalledWith('user-1')
+    expect(refreshProfile).toHaveBeenCalled()
+    expect(screen.queryByText(/Não consegui abrir o pagamento/)).toBeNull()
+    expect(mocks.trackMembershipPurchasedOnce).not.toHaveBeenCalled()
+  })
+
+  it('activates the plan when a store order that timed out was linked after all', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    mocks.startNativeCheckout.mockResolvedValueOnce({ ok: false, error: 'native-order-timeout', code: 'native-order-timeout' } as never)
+    renderDrawer(authValue({ refreshProfile: vi.fn(async () => true) }), { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } })
+
+    expect(await screen.findByText('Assinatura ativada — sua membresia já está valendo.')).toBeTruthy()
+    expect(mocks.trackMembershipPurchasedOnce).toHaveBeenCalledOnce()
+  })
+
+  it('tells a refused receipt apart from an account without a subscription on restore', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    const view = renderDrawer(authValue({ refreshProfile: vi.fn(async () => false) }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Restaurar compras' }))
+    expect(await screen.findByText('Nenhuma assinatura ativa encontrada nesta conta da loja.')).toBeTruthy()
+    view.unmount()
+
+    mocks.validationFailed = true
+    renderDrawer(authValue({ refreshProfile: vi.fn(async () => false) }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Restaurar compras' }))
+    expect(await screen.findByText('A loja encontrou sua assinatura, mas não conseguimos confirmá-la agora. Tente Restaurar compras de novo em alguns minutos.')).toBeTruthy()
+    expect(screen.queryByText('Nenhuma assinatura ativa encontrada nesta conta da loja.')).toBeNull()
+  })
+
+  it('says a refused receipt after a store purchase instead of "purchase submitted"', async () => {
+    mocks.native = true
+    mocks.nativeExperience = true
+    mocks.validationFailed = true
+    renderDrawer(authValue({ refreshProfile: vi.fn(async () => false) }), { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } })
+
+    expect(await screen.findByText(/A loja encontrou sua assinatura, mas não conseguimos confirmá-la agora/)).toBeTruthy()
+    expect(screen.queryByText(/Compra enviada/)).toBeNull()
   })
 
   it('sends the native Patrono plan to the App Store', async () => {

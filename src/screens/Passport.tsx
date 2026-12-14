@@ -674,7 +674,7 @@ export function Passport({ onBack, onSignIn, onUpsell, onMultiplayer, onOpenProf
           {/* A membership does not open a page of the Patrono, so with one on screen it does not say "everything". */}
           ★ {perks.includes('patron')
             ? L('Virar membro', 'Become a member', 'Hazte miembro')
-            : L('Liberar tudo', 'Unlock everything', 'Liberar todo')} · {memberPrice}
+            : L('Liberar tudo', 'Unlock everything', 'Liberar todo')}{memberPrice ? ` · ${memberPrice}` : ''}
         </button>
       )}
     </section>

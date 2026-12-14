@@ -14263,6 +14263,7 @@ table.standings {
    tiers and ::after the glow. Season 5 drops the corner inlays of the earlier seasons. */
 :is(.player-seat,.multiplayer-medal).is-arena-season-frame.is-arena-season-5-frame:not(.is-patron-frame):not(.is-member-frame)::before{content:none}
 :is(.player-seat,.multiplayer-medal).is-arena-season-frame.is-arena-season-5-frame.is-member-tuned:not(.is-patron-frame):not(.is-member-frame):is(.is-arena-season-champion-frame,.is-arena-season-runner-up-frame,.is-arena-season-third-place-frame)::before{
+  /* Square on purpose: three flat podium steps drawn as background blocks. */
   content:"";inset:auto 6px 0 auto;width:35px;height:13px;z-index:-1;border-radius:0;
   background:var(--a5-step-2) left bottom/11px 8px no-repeat,var(--a5-step-1) center bottom/11px 13px no-repeat,var(--a5-step-3) right bottom/11px 5px no-repeat;
 }
@@ -14290,6 +14291,7 @@ table.standings {
 :is(.player-seat,.player-actions-profile-frame).is-arena-season-frame.is-arena-season-5-frame .player-seat-frame-icon,
 .multiplayer-medal.is-arena-season-frame.is-arena-season-5-frame .multiplayer-medal-icon,
 .player-actions-profile-frame.is-arena-season-frame.is-arena-season-5-frame .player-actions-frame-medal{
+  /* Square on purpose: the box only holds the number; ::before draws the hexagon of the seal. */
   border:0;border-radius:0;clip-path:none;background:transparent;box-shadow:none;isolation:isolate;color:var(--a5-seal-ink);
 }
 .multiplayer-medal.is-arena-season-frame.is-arena-season-5-frame .multiplayer-medal-icon{position:relative}
@@ -14308,6 +14310,7 @@ table.standings {
 .player-actions-profile-frame.has-equipped-frame.is-arena-season-5-frame::after{
   content:"T5";content:"T5" / "";
   position:absolute;left:50%;top:100%;z-index:2;transform:translate(-50%,-40%);
+  /* Square on purpose: the T5 plaque is a hard-edged LED readout. */
   padding:2px 3px 1px;border:1px solid var(--medal-mid);border-radius:0;
   background:var(--a5-night);color:var(--a5-led);box-shadow:0 0 6px color-mix(in srgb,var(--a5-led) 30%,transparent);
   font:700 8px/1 'Courier Prime',monospace;letter-spacing:.06em;white-space:nowrap;pointer-events:none;

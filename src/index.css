@@ -4513,7 +4513,9 @@ table.standings {
    around the control (::after, centred), so FECHAR, "cancelar", "Sair", "trocar nick", the
    competition help and the profanity filter take a thumb without moving a pixel. The filter is
    scoped to the chat head: the auto start and auto ready toggles share its class and sit right
-   under the speed chips, so a grown area there would take the chips' taps. */
+   under the speed chips, so a grown area there would take the chips' taps. The help grows its
+   summary only while it is closed: once open, its first paragraph sits 6px under the summary,
+   and a 44px area would take the top of that paragraph and close the help on a tap there. */
 @media (max-width: 640px) {
   .close-paper,
   .multiplayer-gift-actions .link-btn,
@@ -4528,7 +4530,7 @@ table.standings {
   .multiplayer-gift-actions .link-btn::after,
   .account-drawer .link-btn.account-foot-signout::after,
   .mpl-sheet .mpl-create-as .mpl-inline-link::after,
-  .mpl-sheet .mpl-explainer .daily-ranking-help summary::after,
+  .mpl-sheet .mpl-explainer .daily-ranking-help:not([open]) summary::after,
   .chat-head-actions .chat-filter-toggle::after {
     content: '';
     position: absolute;

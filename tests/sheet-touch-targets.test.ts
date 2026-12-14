@@ -19,6 +19,13 @@ const CONTROLS = [
   '.chat-head-actions .chat-filter-toggle', // the profanity filter of the room chat: 22 tall
 ]
 
+// The competition help is a <details>: its first paragraph sits 6px under the summary once open, so
+// the summary grows its touch area only while the help is closed (a 44px area would take the top
+// 8px of that paragraph, and a tap there would close the help).
+const HELP = '.mpl-sheet .mpl-explainer .daily-ranking-help summary'
+const HELP_CLOSED = '.mpl-sheet .mpl-explainer .daily-ranking-help:not([open]) summary'
+const afterOf = (control: string) => `${control === HELP ? HELP_CLOSED : control}::after`
+
 function rulesFor(selector: string, media: string | null): CssRule[] {
   return INDEX.filter((rule) => rule.media === media && selectorsOf(rule.selector).includes(selector))
 }
@@ -33,8 +40,8 @@ function cssFiles(dir: string): string[] {
 
 describe('touch targets of the sheets on a phone', () => {
   it.each(CONTROLS)('grows the touch area of %s to 44×44px around the control', (selector) => {
-    const after = rulesFor(`${selector}::after`, PHONE)
-    expect(after.length, `${selector}::after`).toBe(1)
+    const after = rulesFor(afterOf(selector), PHONE)
+    expect(after.length, afterOf(selector)).toBe(1)
     expect(declared(after[0])).toEqual({
       content: "''",
       position: 'absolute',
@@ -54,7 +61,7 @@ describe('touch targets of the sheets on a phone', () => {
 
   it('adds no touch area on a desktop', () => {
     for (const selector of CONTROLS) {
-      const outside = INDEX.filter((rule) => rule.media !== PHONE && selectorsOf(rule.selector).includes(`${selector}::after`))
+      const outside = INDEX.filter((rule) => rule.media !== PHONE && selectorsOf(rule.selector).includes(afterOf(selector)))
       expect(outside, selector).toEqual([])
     }
   })
@@ -83,6 +90,26 @@ describe('touch targets of the sheets on a phone', () => {
     expect(anchored.map((rule) => rule.selector)).toEqual([])
   })
 
+  it('grows the competition help summary only while the help is closed, so its first paragraph keeps its taps', () => {
+    // Any ::after on the summary of the help in the CRIAR SALA sheet must need the closed help.
+    const grown: string[] = []
+    for (const file of cssFiles(SRC)) {
+      for (const rule of parseRules(readFileSync(file, 'utf8'))) {
+        if (rule.keyframes) continue
+        for (const selector of selectorsOf(rule.selector)) {
+          if (!/\.mpl-(sheet|explainer)(?![\w-])/.test(selector)) continue
+          if (!/\.daily-ranking-help(:not\(\[open\]\))?\s+summary::(after|before)$/.test(selector)) continue
+          if (!/\.daily-ranking-help:not\(\[open\]\)\s+summary::/.test(selector)) grown.push(`${file}: ${selector}`)
+        }
+      }
+    }
+    expect(grown).toEqual([])
+    // The summary itself keeps one anchor, open or closed: no box, paint or layer change on opening.
+    const anchors = INDEX.filter((rule) => selectorsOf(rule.selector).some((selector) => selector.startsWith(HELP_CLOSED)))
+    expect(anchors.map((rule) => selectorsOf(rule.selector).filter((selector) => selector.startsWith(HELP_CLOSED)))).toEqual([[`${HELP_CLOSED}::after`]])
+    expect(rulesFor(HELP, PHONE).map(declared)).toEqual([{ position: 'relative' }])
+  })
+
   it('leaves no other rule to move or clip these controls out of their own box', () => {
     // A control taken out of the flow (absolute, fixed, sticky) would lose its place, and one with
     // its own ::after would lose that drawing. None of the controls has either anywhere else.
@@ -91,7 +118,7 @@ describe('touch targets of the sheets on a phone', () => {
       const last = selector.split(' ').pop()!
       return classes.some((name) => new RegExp(`\\.${name.replace('.', '\\.')}(?![\\w-])`).test(last))
     }
-    const ours = new Set(CONTROLS.flatMap((control) => [control, `${control}::after`]))
+    const ours = new Set(CONTROLS.flatMap((control) => [control, afterOf(control)]))
     const clash: string[] = []
     for (const file of cssFiles(SRC)) {
       for (const rule of parseRules(readFileSync(file, 'utf8'))) {

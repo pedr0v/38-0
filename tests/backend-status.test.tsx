@@ -445,6 +445,36 @@ describe('one blip (the app back from the background)', () => {
     expect(calls).toEqual([HEALTH])
   })
 
+  it('a caller that gives up 1 s into a stuck probe gets its abort at once; the others waiting on it go on', async () => {
+    const { f, calls } = await downThenBack(10_000)
+    const controller = new AbortController()
+    const gaveUp = new DOMException('gave up', 'AbortError')
+    let rejected: unknown = null
+    const call = f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })
+    call.catch((error: unknown) => { rejected = error })
+    const login = f(`${BASE}/auth/v1/token?grant_type=password`, { method: 'POST', body: '{}' })
+    await vi.advanceTimersByTimeAsync(1_000)
+    controller.abort(gaveUp)
+    await vi.advanceTimersByTimeAsync(0)
+    // Its own abort, right away (not when the probe ends, 9 s later), and nothing of it went out.
+    expect(rejected).toBe(gaveUp)
+    expect(calls).toEqual([HEALTH])
+    // The probe goes on, and the login waiting on it goes out once the backend answered.
+    await vi.advanceTimersByTimeAsync(9_000)
+    await vi.advanceTimersByTimeAsync(1)
+    expect((await login).status).toBe(200)
+    expect(calls).toEqual([HEALTH, `${BASE}/auth/v1/token?grant_type=password`])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a caller already aborted before the call never waits for the probe nor reaches the network', async () => {
+    const { f, calls } = await downThenBack(10_000)
+    const controller = new AbortController()
+    controller.abort(new DOMException('gave up', 'AbortError'))
+    await expect(f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })).rejects.toBeInstanceOf(DOMException)
+    expect(calls).toEqual([])
+  })
+
   it('leaves no listener behind on teardown', () => {
     const added = vi.spyOn(document, 'addEventListener')
     const removed = vi.spyOn(document, 'removeEventListener')

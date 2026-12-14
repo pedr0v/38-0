@@ -216,6 +216,23 @@ function probe(reason: string): Promise<boolean> {
   return probing
 }
 
+/**
+ * A call waiting for the probe: a caller that gives up gets its own abort at once, without waiting
+ * for the probe (up to the recovery budget). The probe is shared and goes on for the other calls.
+ */
+function probeOrAbort(answer: Promise<boolean>, signal: AbortSignal | null | undefined): Promise<boolean> {
+  if (!signal) return answer
+  if (signal.aborted) return Promise.reject(signal.reason)
+  return new Promise<boolean>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason)
+    signal.addEventListener('abort', onAbort, { once: true })
+    void answer.then(
+      (ok) => { signal.removeEventListener('abort', onAbort); resolve(ok) },
+      (error: unknown) => { signal.removeEventListener('abort', onAbort); reject(error) },
+    )
+  })
+}
+
 /** "Tentar de novo": asks the backend again. Resolves whether it answered. */
 export function recheckBackend(): Promise<boolean> {
   return probe('retry')
@@ -238,10 +255,11 @@ export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch
   }
   return async (input, init) => {
     const outer = init?.signal
+    // A caller that already gave up neither asks the health nor reaches the network.
+    if (outer?.aborted) throw outer.reason
     if (!available && onlineNow()) {
       // Ask the health (or join the probe in flight) before refusing: the state may be a blip.
-      const ok = await probe('new call')
-      if (outer?.aborted) throw outer.reason
+      const ok = await probeOrAbort(probe('new call'), outer)
       // Logged once, when it went down (setAvailable); each refused call only rejects.
       if (!ok && !available && onlineNow()) throw unavailableError()
     }

@@ -17,6 +17,7 @@ import { initializeOta } from './ota.ts'
 import { L } from './i18n.ts'
 import { captureReferralLink } from './referrals.ts'
 import { initializeBillingRegion } from './billingRegion'
+import { installFocusClearance } from './focusClearance'
 
 captureEmailAttribution()
 captureReferralLink()
@@ -30,6 +31,8 @@ installNativeAnalytics()
 void loadNativeBinaryVersion()
 initializeAnalytics(reloadForStaleChunk)
 void recordEmailFunnelEvent('visited')
+// Tab inside a sheet never leaves the focused control behind its sticky head or foot.
+installFocusClearance()
 
 const nativeClass = nativePlatformClass()
 if (nativeClass) {

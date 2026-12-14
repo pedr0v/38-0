@@ -20,6 +20,7 @@ import {
   type Sim3DPlayer,
   type Sim3DState,
 } from '../match3d/sim3d'
+import { cappedPixelRatio } from '../match3d/pixelRatio'
 import { createPeriodEnding, periodClock, stepPeriodEnding, type PeriodEnding, type PeriodEndRequest } from '../match3d/period'
 import { broadcastCameraTarget, PENALTY_ARC_ANGLE, PITCH_LENGTH_M, PITCH_WIDTH_M, type WorldPoint } from '../match3d/support'
 import './MatchPitch3D.css'
@@ -700,7 +701,7 @@ export function MatchPitch3D({
       onUnavailable('renderer')
       return
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+    renderer.setPixelRatio(cappedPixelRatio())
     renderer.setSize(container.clientWidth || 480, container.clientHeight || 300)
     renderer.setClearColor(0x0b1220)
     renderer.shadowMap.enabled = true

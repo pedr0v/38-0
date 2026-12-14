@@ -8,6 +8,7 @@ import type { MatchIncident } from '../engine/roster'
 import type { GoalEvent } from '../engine/season'
 import type { PlayStyle } from '../engine/sim'
 import { L } from '../i18n'
+import { cappedPixelRatio } from '../match3d/pixelRatio'
 import { pitchLines } from '../pitchLayout'
 import './ManagerMatchPitchScene.css'
 
@@ -72,7 +73,7 @@ function presentScene(canvas: HTMLCanvasElement, read: () => ManagerMatchPitchPr
 
   try {
     renderer.setClearColor(0x101a17)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(cappedPixelRatio())
     canvas.addEventListener('webglcontextlost', loss)
     const stripe = 2 * HALF_LENGTH / 10
     for (let i = 0; i < 10; i += 1) {

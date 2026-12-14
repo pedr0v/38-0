@@ -4511,14 +4511,16 @@ table.standings {
 /* ───────── phone: 44px touch targets in the sheets ─────────
    The small controls of the sheets keep their look. Each touch area grows to at least 44×44px
    around the control (::after, centred), so FECHAR, "cancelar", "Sair", "trocar nick", the
-   competition help and the profanity filter take a thumb without moving a pixel. */
+   competition help and the profanity filter take a thumb without moving a pixel. The filter is
+   scoped to the chat head: the auto start and auto ready toggles share its class and sit right
+   under the speed chips, so a grown area there would take the chips' taps. */
 @media (max-width: 640px) {
   .close-paper,
   .multiplayer-gift-actions .link-btn,
   .account-drawer .link-btn.account-foot-signout,
   .mpl-sheet .mpl-create-as .mpl-inline-link,
   .mpl-sheet .mpl-explainer .daily-ranking-help summary,
-  .chat-filter-toggle {
+  .chat-head-actions .chat-filter-toggle {
     position: relative;
   }
 
@@ -4527,7 +4529,7 @@ table.standings {
   .account-drawer .link-btn.account-foot-signout::after,
   .mpl-sheet .mpl-create-as .mpl-inline-link::after,
   .mpl-sheet .mpl-explainer .daily-ranking-help summary::after,
-  .chat-filter-toggle::after {
+  .chat-head-actions .chat-filter-toggle::after {
     content: '';
     position: absolute;
     top: 50%;

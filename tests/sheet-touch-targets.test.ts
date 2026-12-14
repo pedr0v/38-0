@@ -16,7 +16,7 @@ const CONTROLS = [
   '.account-drawer .link-btn.account-foot-signout', // "Sair" of the account sheet: 22×44
   '.mpl-sheet .mpl-create-as .mpl-inline-link', // "trocar nick" of CRIAR SALA: 86×17
   '.mpl-sheet .mpl-explainer .daily-ranking-help summary', // "como funciona a competição?": 16 tall
-  '.chat-filter-toggle', // the profanity filter of the room: 22 tall
+  '.chat-head-actions .chat-filter-toggle', // the profanity filter of the room chat: 22 tall
 ]
 
 function rulesFor(selector: string, media: string | null): CssRule[] {
@@ -57,6 +57,30 @@ describe('touch targets of the sheets on a phone', () => {
       const outside = INDEX.filter((rule) => rule.media !== PHONE && selectorsOf(rule.selector).includes(`${selector}::after`))
       expect(outside, selector).toEqual([])
     }
+  })
+
+  it('grows no touch area on the auto start and auto ready toggles, which share the filter class', () => {
+    // Multiplayer.tsx renders them as `chat-filter-toggle multiplayer-auto-ready-toggle` right under
+    // the speed chips of the ready panel: a 44px area there would take the bottom of the chips.
+    // Only a selector that needs the chat head may give the filter class a touch area.
+    const grown: string[] = []
+    for (const file of cssFiles(SRC)) {
+      for (const rule of parseRules(readFileSync(file, 'utf8'))) {
+        if (rule.keyframes) continue
+        for (const selector of selectorsOf(rule.selector)) {
+          if (!/::(after|before)$/.test(selector)) continue
+          const target = selector.replace(/::(after|before)$/, '')
+          if (/\.multiplayer-auto-ready-toggle(?![\w-])/.test(target)) grown.push(`${file}: ${selector}`)
+          else if (/\.chat-filter-toggle(?![\w-])/.test(target) && !/\.chat-head-actions(?![\w-])/.test(target)) {
+            grown.push(`${file}: ${selector}`)
+          }
+        }
+      }
+    }
+    expect(grown).toEqual([])
+    const anchored = INDEX.filter((rule) => rule.media === PHONE && selectorsOf(rule.selector).some((selector) =>
+      /\.chat-filter-toggle(?![\w-])/.test(selector) && !/\.chat-head-actions(?![\w-])/.test(selector)))
+    expect(anchored.map((rule) => rule.selector)).toEqual([])
   })
 
   it('leaves no other rule to move or clip these controls out of their own box', () => {

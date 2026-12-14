@@ -1,0 +1,231 @@
+// Whether the backend (Supabase) answers, apart from whether the device has a connection
+// (src/useOnline.ts). When the project stops answering (paused, down) while the site is up and the
+// device is online, the screens that read the cloud would wait on fetches that never settle.
+//
+// The fetch of the Supabase client goes through backendFetch(). It watches the calls, it starts no
+// traffic of its own while the backend answers:
+// - a call that fails at the network level, that answers with a gateway error, or that is still
+//   without an answer after STALL_MS asks the health of Auth once (a probe of PROBE_TIMEOUT_MS);
+// - only a probe that fails too makes the backend unavailable: one slow call does not;
+// - while it is unavailable, the reads in flight (and a token refresh, which the server never got)
+//   are aborted and new calls fail at once, as a network error does, so no screen waits forever. A
+//   write already in flight is left alone. Nothing is signed out and nothing local is cleared: the
+//   Auth client keeps a session whose refresh failed at the network (fail open);
+// - a probe every RECHECK_MS while the page is visible, the online event, and "Tentar de novo"
+//   (recheckBackend) look for the way back. When it answers, the screens on view load again, once.
+
+import { useSyncExternalStore } from 'react'
+import { refreshScreens } from './appRefresh'
+import { onlineNow } from './network'
+
+/** A call still without an answer after this long asks the health of the backend. */
+export const BACKEND_STALL_MS = 6_000
+/** How long the health probe waits. STALL + PROBE stays under the ~10 s of the card. */
+export const BACKEND_PROBE_TIMEOUT_MS = 3_000
+/** While unavailable, the probe runs again this often (only with the page visible). */
+export const BACKEND_RECHECK_MS = 30_000
+
+// Statuses that mean the gateway in front of the project answered for a project that did not:
+// 540 is Supabase's "project paused", 544 its upstream timeout.
+const GATEWAY_STATUSES = new Set([502, 503, 504, 520, 521, 522, 523, 524, 540, 544])
+
+type Fetch = typeof fetch
+
+type InFlight = { abortable: boolean; controller: AbortController }
+
+let available = true
+let probing: Promise<boolean> | null = null
+let recheckTimer: ReturnType<typeof setTimeout> | null = null
+let baseUrl: string | null = null
+let apiKey: string | null = null
+let baseFetch: Fetch | null = null
+const inFlight = new Set<InFlight>()
+const listeners = new Set<() => void>()
+
+function emit(): void {
+  for (const listener of [...listeners]) listener()
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+
+function getAvailable(): boolean {
+  return available
+}
+
+/** True while the backend answers (or nobody found out otherwise yet). */
+export function backendAvailableNow(): boolean {
+  return available
+}
+
+/** True while the backend answers; false once a call and the health probe both found it down. */
+export function useBackendAvailable(): boolean {
+  return useSyncExternalStore(subscribe, getAvailable, () => true)
+}
+
+/** A plain listener of the state, for code outside React. */
+export function onBackendAvailabilityChange(listener: () => void): () => void {
+  return subscribe(listener)
+}
+
+function requestMethod(input: RequestInfo | URL, init?: RequestInit): string {
+  const method = init?.method ?? (typeof Request !== 'undefined' && input instanceof Request ? input.method : 'GET')
+  return method.toUpperCase()
+}
+
+function requestUrl(input: RequestInfo | URL): string {
+  if (typeof input === 'string') return input
+  if (input instanceof URL) return input.href
+  return input.url
+}
+
+// A read, or the refresh of the session token: safe to drop when the server is known to be gone.
+// The refresh is retried by the Auth client, which keeps the session on a network failure.
+function abortableCall(method: string, url: string): boolean {
+  if (method === 'GET' || method === 'HEAD') return true
+  return url.includes('/auth/v1/token') && url.includes('grant_type=refresh_token')
+}
+
+function unavailableError(): TypeError {
+  // The same kind of error a fetch throws without a network: every client of the app already
+  // handles it as "could not reach", and the Auth client counts it as retryable.
+  return new TypeError('Failed to fetch: backend unavailable')
+}
+
+function setAvailable(next: boolean, reason: string): void {
+  if (available === next) return
+  available = next
+  if (!next) {
+    console.warn(`[backend] unavailable (${reason}): reads in flight dropped, new calls fail until it answers`)
+    for (const call of [...inFlight]) {
+      if (call.abortable) call.controller.abort(unavailableError())
+    }
+    scheduleRecheck()
+  } else {
+    console.info(`[backend] available again (${reason})`)
+    clearRecheck()
+    // The screens on view load their data again, once.
+    void refreshScreens()
+  }
+  emit()
+}
+
+function clearRecheck(): void {
+  if (recheckTimer) clearTimeout(recheckTimer)
+  recheckTimer = null
+}
+
+function scheduleRecheck(): void {
+  clearRecheck()
+  recheckTimer = setTimeout(() => {
+    recheckTimer = null
+    if (available) return
+    const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden'
+    if (hidden) { scheduleRecheck(); return }
+    void probe('recheck').then((ok) => { if (!ok) scheduleRecheck() })
+  }, BACKEND_RECHECK_MS)
+}
+
+// One request to the health of Auth, through the plain fetch. Any answer that is not a gateway error
+// means the project is there: a 401 too.
+async function probeOnce(): Promise<boolean> {
+  if (!baseFetch || !baseUrl) return true
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), BACKEND_PROBE_TIMEOUT_MS)
+  try {
+    const response = await baseFetch(`${baseUrl}/auth/v1/health`, {
+      method: 'GET',
+      headers: apiKey ? { apikey: apiKey } : undefined,
+      cache: 'no-store',
+      signal: controller.signal,
+    })
+    return !GATEWAY_STATUSES.has(response.status)
+  } catch {
+    return false
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/**
+ * Asks the health of the backend (one probe at a time) and records the answer. Without a connection
+ * the device is offline, not the backend: the state does not change and the answer is false.
+ */
+function probe(reason: string): Promise<boolean> {
+  if (!onlineNow()) return Promise.resolve(false)
+  probing ??= probeOnce().then((ok) => {
+    probing = null
+    // The device may have gone offline while the probe ran: that is not the backend's fault.
+    if (!ok && !onlineNow()) return false
+    setAvailable(ok, ok ? 'health answered' : reason)
+    return ok
+  })
+  return probing
+}
+
+/** "Tentar de novo": asks the backend again. Resolves whether it answered. */
+export function recheckBackend(): Promise<boolean> {
+  return probe('retry')
+}
+
+/**
+ * Wraps the fetch of the Supabase client. `url` and `key` are the public project URL and anon key the
+ * client is created with; the probe reads the health of Auth there.
+ */
+export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch {
+  baseUrl = url.replace(/\/+$/, '')
+  apiKey = key
+  const plain: Fetch = fetchImpl ?? ((...args) => fetch(...args))
+  baseFetch = plain
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', onOnline)
+  }
+  return async (input, init) => {
+    if (!available && onlineNow()) {
+      // Logged once, when it went down (setAvailable); each refused call only rejects.
+      throw unavailableError()
+    }
+    const method = requestMethod(input, init)
+    const controller = new AbortController()
+    const outer = init?.signal
+    if (outer) {
+      if (outer.aborted) controller.abort(outer.reason)
+      else outer.addEventListener('abort', () => controller.abort(outer.reason), { once: true })
+    }
+    const call: InFlight = { abortable: abortableCall(method, requestUrl(input)), controller }
+    inFlight.add(call)
+    const stall = setTimeout(() => { void probe('no answer') }, BACKEND_STALL_MS)
+    try {
+      const response = await plain(input, { ...init, signal: controller.signal })
+      if (GATEWAY_STATUSES.has(response.status)) void probe(`gateway ${response.status}`)
+      else setAvailable(true, 'a call answered')
+      return response
+    } catch (error) {
+      // An abort the caller asked for is not the backend's fault, and neither is an offline device.
+      if (!outer?.aborted && onlineNow() && available) void probe('network error')
+      throw error
+    } finally {
+      clearTimeout(stall)
+      inFlight.delete(call)
+    }
+  }
+}
+
+function onOnline(): void {
+  if (!available) void probe('online')
+}
+
+// Test helper.
+export function resetBackendStatusForTests(): void {
+  available = true
+  probing = null
+  clearRecheck()
+  inFlight.clear()
+  listeners.clear()
+  baseUrl = null
+  apiKey = null
+  baseFetch = null
+  if (typeof window !== 'undefined') window.removeEventListener('online', onOnline)
+}

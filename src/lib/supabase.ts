@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { backendFetch } from '../backendStatus'
 
 // Both values are public/anon by design — Row Level Security (see supabase/migrations) is what
 // actually guards the data. When they're absent (local dev, or before the project is wired) the
@@ -20,6 +21,8 @@ export async function getSupabase(): Promise<SupabaseClient | null> {
         detectSessionInUrl: true,
         flowType: 'pkce',
       },
+      // Tells "the backend does not answer" apart from "the device is offline" (src/backendStatus.ts).
+      global: { fetch: backendFetch(url, anon) },
     }),
   ).catch((error) => {
     clientPromise = null

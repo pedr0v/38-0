@@ -1,0 +1,63 @@
+/* "Servidor indisponível" on top of the page outside the shell of a phone (the site, the rail of a
+   desktop, the store app with the shell off). The shell of a phone shows it in the "sem conexão"
+   strip instead (AppOfflineBar.css). Ink and paper swap in the dark theme, so it keeps its contrast. */
+
+.backend-unavailable-banner {
+  position: sticky;
+  top: var(--safe-top, 0px);
+  /* Where the old native offline banner sits: over the page, under the sheets. */
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 4px calc(12px + var(--safe-right, 0px)) 4px calc(16px + var(--safe-left, 0px));
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.backend-unavailable-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--paper);
+  font: 700 14px/1.25 'Archivo Narrow', system-ui, sans-serif;
+}
+
+.backend-unavailable-retry {
+  appearance: none;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  border: 2px solid #221c13;
+  border-radius: 6px;
+  background: var(--yellow);
+  padding: 0 14px;
+  color: #221c13;
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.backend-unavailable-retry:active { transform: translate(1px, 1px); }
+
+/* "Verificando…" and "Ainda indisponível": the same button, in the paper of the strip's text. */
+.backend-unavailable-retry.is-still {
+  border-color: var(--paper);
+  background: transparent;
+  color: var(--paper);
+  font-family: 'Archivo Narrow', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}

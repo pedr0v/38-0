@@ -15,6 +15,12 @@
 //   and waits for it: when the backend answers, the call goes on; when it does not, the call fails as
 //   a network error does, so no screen waits forever. One blip (the app back from the background on a
 //   phone) does not keep a login or a checkout out until the next recheck;
+// - a retry of the client (postgrest-js tries a read again on a network error, with X-Retry-Count)
+//   asks the health like any new call, until a probe made while unavailable ran out of its recovery
+//   budget (a server that hangs). From then on, and until it answers again, a retry fails at once:
+//   a read with the server stuck pays one recovery probe, not one per try. A probe that fails fast
+//   (a blip, a paused project) costs little, so the retries of a read keep asking and the read gets
+//   its data as soon as the blip ends;
 // - a probe while the page is visible, first FIRST_RECHECK_MS after it went down and then twice as
 //   long each time up to RECHECK_MS (one blip with nobody touching the screen clears in seconds, and
 //   a backend that stays down gets a few probes a minute, not a burst), the page becoming visible
@@ -51,6 +57,9 @@ let available = true
 // it started does not make the backend unavailable, the backend did answer.
 let answers = 0
 let probing: Promise<boolean> | null = null
+// Since it went down, the last probe made while unavailable ran out of its (recovery) budget: the
+// server hangs, and a retry of the client is refused at once instead of waiting another probe.
+let recoveryProbeTimedOut = false
 let recheckTimer: ReturnType<typeof setTimeout> | null = null
 let recheckDelay = BACKEND_FIRST_RECHECK_MS
 let baseUrl: string | null = null
@@ -105,6 +114,13 @@ function abortableCall(method: string, url: string): boolean {
   return url.includes('/auth/v1/token') && url.includes('grant_type=refresh_token')
 }
 
+// postgrest-js sends this header on each new try of a read (1, 2, 3); the first try has none.
+function isClientRetry(init?: RequestInit): boolean {
+  if (!init?.headers) return false
+  const count = new Headers(init.headers).get('X-Retry-Count')
+  return !!count && count !== '0'
+}
+
 const UNAVAILABLE_MESSAGE = 'Failed to fetch: backend unavailable'
 
 function unavailableError(): TypeError {
@@ -117,6 +133,15 @@ function unavailableError(): TypeError {
 export function isBackendUnavailableError(error: unknown): boolean {
   const message = typeof error === 'string' ? error : error instanceof Error ? error.message : ''
   return message.includes(UNAVAILABLE_MESSAGE)
+}
+
+/**
+ * The text to keep of a failed client call. An Edge Function call that never left (FunctionsFetchError)
+ * says only "Failed to send a request to the Edge Function" and keeps the fetch error as its
+ * `context`: a call refused because the backend is down is kept as such, so failureMessage() tells it.
+ */
+export function failureCause(error: { message: string; context?: unknown }): string {
+  return isBackendUnavailableError(error.context) ? UNAVAILABLE_MESSAGE : error.message
 }
 
 /**
@@ -138,6 +163,7 @@ export function failureMessage(base: string, cause?: unknown): string {
 function setAvailable(next: boolean, reason: string): void {
   if (available === next) return
   available = next
+  recoveryProbeTimedOut = false
   if (!next) {
     console.warn(`[backend] unavailable (${reason}): reads in flight dropped, new calls fail until it answers`)
     for (const call of [...inFlight]) {
@@ -175,11 +201,12 @@ function scheduleRecheck(): void {
 }
 
 // One request to the health of Auth, through the plain fetch. Any answer that is not a gateway error
-// means the project is there: a 401 too.
-async function probeOnce(timeoutMs: number): Promise<boolean> {
-  if (!baseFetch || !baseUrl) return true
+// means the project is there: a 401 too. 'timeout' when it got no answer within its budget.
+async function probeOnce(timeoutMs: number): Promise<'ok' | 'down' | 'timeout'> {
+  if (!baseFetch || !baseUrl) return 'ok'
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  let timedOut = false
+  const timer = setTimeout(() => { timedOut = true; controller.abort() }, timeoutMs)
   try {
     const response = await baseFetch(`${baseUrl}/auth/v1/health`, {
       method: 'GET',
@@ -187,9 +214,9 @@ async function probeOnce(timeoutMs: number): Promise<boolean> {
       cache: 'no-store',
       signal: controller.signal,
     })
-    return !GATEWAY_STATUSES.has(response.status)
+    return GATEWAY_STATUSES.has(response.status) ? 'down' : 'ok'
   } catch {
-    return false
+    return timedOut ? 'timeout' : 'down'
   } finally {
     clearTimeout(timer)
   }
@@ -203,14 +230,18 @@ function probe(reason: string): Promise<boolean> {
   if (!onlineNow()) return Promise.resolve(false)
   if (probing) return probing
   const answersAtStart = answers
-  const timeoutMs = available ? BACKEND_PROBE_TIMEOUT_MS : BACKEND_RECOVERY_PROBE_TIMEOUT_MS
-  probing = probeOnce(timeoutMs).then((healthOk) => {
+  const recovery = !available
+  const timeoutMs = recovery ? BACKEND_RECOVERY_PROBE_TIMEOUT_MS : BACKEND_PROBE_TIMEOUT_MS
+  probing = probeOnce(timeoutMs).then((health) => {
     probing = null
+    const healthOk = health === 'ok'
     // A call answered while the probe ran: the backend is there, whatever the probe got.
     const ok = healthOk || answers !== answersAtStart
     // The device may have gone offline while the probe ran: that is not the backend's fault.
     if (!ok && !onlineNow()) return false
     setAvailable(ok, healthOk ? 'health answered' : ok ? 'a call answered during the probe' : reason)
+    // Still down after a probe made while down: remember whether it hung (the last one decides).
+    if (!ok && recovery && !available) recoveryProbeTimedOut = health === 'timeout'
     return ok
   })
   return probing
@@ -258,6 +289,11 @@ export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch
     // A caller that already gave up neither asks the health nor reaches the network.
     if (outer?.aborted) throw outer.reason
     if (!available && onlineNow()) {
+      // A retry of the client (postgrest-js tries a read again 3 times on a network error) once a
+      // recovery probe hung: it fails at once, so a read with the server stuck fails within one
+      // probe, not one probe per try. Before that (a blip, found by a short probe or by a probe that
+      // failed fast) it asks the health like a new call and goes on as soon as the backend answers.
+      if (recoveryProbeTimedOut && isClientRetry(init)) throw unavailableError()
       // Ask the health (or join the probe in flight) before refusing: the state may be a blip.
       const ok = await probeOrAbort(probe('new call'), outer)
       // Logged once, when it went down (setAvailable); each refused call only rejects.
@@ -304,6 +340,7 @@ export function resetBackendStatusForTests(): void {
   available = true
   answers = 0
   probing = null
+  recoveryProbeTimedOut = false
   clearRecheck()
   recheckDelay = BACKEND_FIRST_RECHECK_MS
   inFlight.clear()

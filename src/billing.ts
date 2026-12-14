@@ -1,6 +1,7 @@
 import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
+import { failureCause } from './backendStatus'
 import { cloudEnabled, getSupabase } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { manageNativeSubscription, NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
@@ -396,7 +397,7 @@ async function detailOf(error: { message: string; context?: { json?: () => Promi
     const body = await error.context?.json?.()
     if (body?.error) return body.error
   } catch { /* keep the generic message */ }
-  return error.message
+  return failureCause(error)
 }
 
 // Start a checkout. Domestic providers receive a concrete plan:

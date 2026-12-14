@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
+import { failureCause } from './backendStatus'
 import { cloudEnabled, getSupabase } from './lib/supabase'
 import { syncTrophyRoom, pushTrophyRoom } from './cloud'
 import { RECORDS_CHANGED } from './records'
@@ -552,7 +553,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
     const { error } = await supabase.functions.invoke('delete-account', { body: {} })
-    if (error) return { ok: false, error: error.message }
+    if (error) return { ok: false, error: failureCause(error) }
     await signOut()
     return { ok: true }
   }

@@ -778,6 +778,15 @@ describe('signing out and deleting the account', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 
+  it('a deletion refused while the server is down says so in a sentence, without the fetch text (#842)', async () => {
+    const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'Failed to fetch: backend unavailable' })) })
+    mount({ auth })
+    fireEvent.click(row('Excluir conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir conta?' })).getByRole('button', { name: 'Excluir conta' }))
+    expect((await screen.findByRole('alert')).textContent)
+      .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+  })
+
   it('a deletion the server refuses says so and leaves the buttons ready again', async () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'rate-limited' })) })
     mount({ auth })

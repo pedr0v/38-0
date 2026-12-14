@@ -10,12 +10,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppRefresh, resetAppRefreshForTests } from '../src/appRefresh'
 import {
+  BACKEND_FIRST_RECHECK_MS,
   BACKEND_PROBE_TIMEOUT_MS,
   BACKEND_RECHECK_MS,
   BACKEND_RECOVERY_PROBE_TIMEOUT_MS,
   BACKEND_STALL_MS,
   backendAvailableNow,
   backendFetch,
+  failureMessage,
   recheckBackend,
   resetBackendStatusForTests,
 } from '../src/backendStatus'
@@ -271,7 +273,7 @@ describe('while unavailable (fail open)', () => {
     expect(loader).toHaveBeenCalledTimes(1)
   })
 
-  it('asks again on its own every 30 s, not before', async () => {
+  it('asks again on its own after 5 s, then 10, 20 and every 30 s, not before', async () => {
     vi.useFakeTimers()
     const net = fakeFetch({ health: 'network', call: 'network' })
     const f = backendFetch(BASE, 'anon', net.impl)
@@ -280,10 +282,39 @@ describe('while unavailable (fail open)', () => {
     expect(backendAvailableNow()).toBe(false)
     const healthCalls = () => net.calls.filter((c) => c.url === HEALTH).length
     expect(healthCalls()).toBe(1)
-    await vi.advanceTimersByTimeAsync(BACKEND_RECHECK_MS - 1)
-    expect(healthCalls()).toBe(1)
-    await vi.advanceTimersByTimeAsync(1)
-    expect(healthCalls()).toBe(2)
+    expect(BACKEND_FIRST_RECHECK_MS).toBe(5_000)
+    // The probe of a dead server fails at once here, so the waits add up exactly.
+    for (const wait of [5_000, 10_000, 20_000, 30_000, 30_000]) {
+      const before = healthCalls()
+      await vi.advanceTimersByTimeAsync(wait - 1)
+      expect(healthCalls()).toBe(before)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(healthCalls()).toBe(before + 1)
+    }
+    expect(BACKEND_RECHECK_MS).toBe(30_000)
+  })
+
+  it('a dead server gets a few probes a minute, not a burst: refused at once or hanging', async () => {
+    vi.useFakeTimers()
+    for (const health of ['network', 'hang'] as const) {
+      resetBackendStatusForTests()
+      const net = fakeFetch({ health, call: 'network' })
+      const f = backendFetch(BASE, 'anon', net.impl)
+      await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+      await vi.advanceTimersByTimeAsync(BACKEND_PROBE_TIMEOUT_MS)
+      expect(backendAvailableNow()).toBe(false)
+      const start = net.calls.filter((c) => c.url === HEALTH).length
+      await vi.advanceTimersByTimeAsync(60_000)
+      const inAMinute = net.calls.filter((c) => c.url === HEALTH).length - start
+      // 5 s, 10 s and 20 s apart (plus the 15 s of each probe that hangs): at most 3 in the first minute.
+      expect(inAMinute).toBeGreaterThan(0)
+      expect(inAMinute).toBeLessThanOrEqual(3)
+      // Then one every 30 s at most.
+      const later = net.calls.filter((c) => c.url === HEALTH).length
+      await vi.advanceTimersByTimeAsync(60_000)
+      expect(net.calls.filter((c) => c.url === HEALTH).length - later).toBeLessThanOrEqual(2)
+      expect(backendAvailableNow()).toBe(false)
+    }
   })
 })
 
@@ -324,6 +355,46 @@ describe('one blip (the app back from the background)', () => {
     back = true
     return { f, calls }
   }
+
+  it('with nobody touching the screen, the backend that answers again is back within 5 s', async () => {
+    const { calls } = await downThenBack()
+    await vi.advanceTimersByTimeAsync(BACKEND_FIRST_RECHECK_MS - 1)
+    expect(calls).toEqual([])
+    expect(backendAvailableNow()).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(calls).toEqual([HEALTH])
+    // The health answers 1 ms later in this fake (a 0 ms timer set inside a timer only runs on the next tick).
+    await vi.advanceTimersByTimeAsync(1)
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('the backoff starts over once the backend answered: the next fall is rechecked after 5 s again', async () => {
+    vi.useFakeTimers()
+    let down = true
+    const calls: string[] = []
+    const impl = ((input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      calls.push(url)
+      return down ? Promise.reject(new TypeError('Failed to fetch')) : Promise.resolve(new Response('{}', { status: 200 }))
+    }) as typeof fetch
+    const f = backendFetch(BASE, 'anon', impl)
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(5_000 + 10_000 + 20_000)
+    expect(backendAvailableNow()).toBe(false)
+    // The wait is at 30 s now; the backend comes back on "Tentar de novo".
+    down = false
+    expect(await recheckBackend()).toBe(true)
+    // Down again: the first recheck is 5 s away, not 30.
+    down = true
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    down = false
+    calls.length = 0
+    await vi.advanceTimersByTimeAsync(BACKEND_FIRST_RECHECK_MS)
+    expect(calls).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(true)
+  })
 
   it('the page becoming visible asks the health at once, not after the 30 s recheck', async () => {
     const { calls } = await downThenBack()
@@ -382,6 +453,31 @@ describe('one blip (the app back from the background)', () => {
     expect(listener).toBeDefined()
     resetBackendStatusForTests()
     expect(removed).toHaveBeenCalledWith('visibilitychange', listener)
+  })
+})
+
+describe('the message of a failed action', () => {
+  it('a call refused while the server is down says so in three languages, without the fetch text', () => {
+    const refused = new TypeError('Failed to fetch: backend unavailable')
+    setLang('pt')
+    expect(failureMessage('Não consegui enviar o código.', refused))
+      .toBe('Não consegui enviar o código. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+    setLang('en')
+    expect(failureMessage('Couldn\'t send the code.', refused.message))
+      .toBe('Couldn\'t send the code. The server is unavailable right now. Try again in a moment.')
+    setLang('es')
+    expect(failureMessage('No pude enviar el código.', refused))
+      .toBe('No pude enviar el código. El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.')
+  })
+
+  it('any other cause keeps its text in parentheses, and no cause leaves the base alone', () => {
+    expect(failureMessage('Não consegui enviar o código.', 'Email rate limit exceeded'))
+      .toBe('Não consegui enviar o código. (Email rate limit exceeded)')
+    expect(failureMessage('Não consegui entrar com a Apple.', new Error('popup closed')))
+      .toBe('Não consegui entrar com a Apple. (popup closed)')
+    expect(failureMessage('Não consegui entrar com a Apple.', new Error('')))
+      .toBe('Não consegui entrar com a Apple.')
+    expect(failureMessage('Não consegui enviar o código.')).toBe('Não consegui enviar o código.')
   })
 })
 

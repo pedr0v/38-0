@@ -15,13 +15,16 @@
 //   and waits for it: when the backend answers, the call goes on; when it does not, the call fails as
 //   a network error does, so no screen waits forever. One blip (the app back from the background on a
 //   phone) does not keep a login or a checkout out until the next recheck;
-// - a probe every RECHECK_MS while the page is visible, the page becoming visible again, the online
-//   event, and "Tentar de novo" (recheckBackend) look for the way back, with the longer
+// - a probe while the page is visible, first FIRST_RECHECK_MS after it went down and then twice as
+//   long each time up to RECHECK_MS (one blip with nobody touching the screen clears in seconds, and
+//   a backend that stays down gets a few probes a minute, not a burst), the page becoming visible
+//   again, the online event, and "Tentar de novo" (recheckBackend) look for the way back, with the longer
 //   RECOVERY_PROBE_TIMEOUT_MS: a network that is slow but works is not kept out by the short budget
 //   that found it down. When it answers, the screens on view load again, once.
 
 import { useSyncExternalStore } from 'react'
 import { refreshScreens } from './appRefresh'
+import { L } from './i18n'
 import { onlineNow } from './network'
 
 /** A call still without an answer after this long asks the health of the backend. */
@@ -30,7 +33,9 @@ export const BACKEND_STALL_MS = 6_000
 export const BACKEND_PROBE_TIMEOUT_MS = 3_000
 /** How long the health probe waits while unavailable (recheck, online, "Tentar de novo"). */
 export const BACKEND_RECOVERY_PROBE_TIMEOUT_MS = 15_000
-/** While unavailable, the probe runs again this often (only with the page visible). */
+/** While unavailable, the first probe of its own runs this long after it went down. */
+export const BACKEND_FIRST_RECHECK_MS = 5_000
+/** Each probe of its own that finds it still down doubles the wait, up to this (page visible only). */
 export const BACKEND_RECHECK_MS = 30_000
 
 // Statuses that mean the gateway in front of the project answered for a project that did not:
@@ -47,6 +52,7 @@ let available = true
 let answers = 0
 let probing: Promise<boolean> | null = null
 let recheckTimer: ReturnType<typeof setTimeout> | null = null
+let recheckDelay = BACKEND_FIRST_RECHECK_MS
 let baseUrl: string | null = null
 let apiKey: string | null = null
 let baseFetch: Fetch | null = null
@@ -99,10 +105,34 @@ function abortableCall(method: string, url: string): boolean {
   return url.includes('/auth/v1/token') && url.includes('grant_type=refresh_token')
 }
 
+const UNAVAILABLE_MESSAGE = 'Failed to fetch: backend unavailable'
+
 function unavailableError(): TypeError {
   // The same kind of error a fetch throws without a network: every client of the app already
   // handles it as "could not reach", and the Auth client counts it as retryable.
-  return new TypeError('Failed to fetch: backend unavailable')
+  return new TypeError(UNAVAILABLE_MESSAGE)
+}
+
+/** Whether a failure (an error, or the message a client kept of it) is a call refused while the backend is down. */
+export function isBackendUnavailableError(error: unknown): boolean {
+  const message = typeof error === 'string' ? error : error instanceof Error ? error.message : ''
+  return message.includes(UNAVAILABLE_MESSAGE)
+}
+
+/**
+ * The message of a failed action: `base` with its cause in parentheses. A call refused because the
+ * backend is down says so in the language of the player, not with the technical text of the fetch.
+ */
+export function failureMessage(base: string, cause?: unknown): string {
+  if (isBackendUnavailableError(cause)) {
+    return `${base} ${L(
+      'O servidor está indisponível no momento. Tente de novo daqui a pouco.',
+      'The server is unavailable right now. Try again in a moment.',
+      'El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.',
+    )}`
+  }
+  const detail = typeof cause === 'string' ? cause : cause instanceof Error ? cause.message : ''
+  return detail ? `${base} (${detail})` : base
 }
 
 function setAvailable(next: boolean, reason: string): void {
@@ -113,10 +143,12 @@ function setAvailable(next: boolean, reason: string): void {
     for (const call of [...inFlight]) {
       if (call.abortable) call.controller.abort(unavailableError())
     }
+    recheckDelay = BACKEND_FIRST_RECHECK_MS
     scheduleRecheck()
   } else {
     console.info(`[backend] available again (${reason})`)
     clearRecheck()
+    recheckDelay = BACKEND_FIRST_RECHECK_MS
     // The screens on view load their data again, once.
     void refreshScreens()
   }
@@ -128,6 +160,8 @@ function clearRecheck(): void {
   recheckTimer = null
 }
 
+// Backoff: 5 s, 10 s, 20 s, then every 30 s, counted from the end of the last probe of its own. A
+// hidden page only waits (no request) and the wait does not grow.
 function scheduleRecheck(): void {
   clearRecheck()
   recheckTimer = setTimeout(() => {
@@ -135,8 +169,9 @@ function scheduleRecheck(): void {
     if (available) return
     const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden'
     if (hidden) { scheduleRecheck(); return }
+    recheckDelay = Math.min(recheckDelay * 2, BACKEND_RECHECK_MS)
     void probe('recheck').then((ok) => { if (!ok) scheduleRecheck() })
-  }, BACKEND_RECHECK_MS)
+  }, recheckDelay)
 }
 
 // One request to the health of Auth, through the plain fetch. Any answer that is not a gateway error
@@ -252,6 +287,7 @@ export function resetBackendStatusForTests(): void {
   answers = 0
   probing = null
   clearRecheck()
+  recheckDelay = BACKEND_FIRST_RECHECK_MS
   inFlight.clear()
   listeners.clear()
   baseUrl = null

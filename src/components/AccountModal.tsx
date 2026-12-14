@@ -16,6 +16,7 @@ import { isNativeExperience, nativeStoreProvider } from '../native'
 import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../nativeFeedback'
 import { useNativeBackHandler } from '../nativeBack'
 import { nativeOffline } from '../network'
+import { failureMessage } from '../backendStatus'
 import {
   CAPTCHA_BRIDGE_READY_TIMEOUT_MS, captchaBridgeUrl, loadTurnstile, readCaptchaBridgeMessage, resetCaptchaBridge,
   turnstileSiteKey,
@@ -705,8 +706,7 @@ export function AccountModal({
         ))
         return
       }
-      const base = L('Não consegui enviar o código.', 'Couldn\'t send the code.', 'No pude enviar el código.')
-      setMsg(r.error ? `${base} (${r.error})` : base)
+      setMsg(failureMessage(L('Não consegui enviar o código.', 'Couldn\'t send the code.', 'No pude enviar el código.'), r.error))
     }
   }
 
@@ -745,12 +745,12 @@ export function AccountModal({
       if (!r.ok) {
         forgetCheckoutForOAuth()
         void nativeNotify(NotificationType.Error)
-        setMsg(r.error ? `${base} (${r.error})` : base)
+        setMsg(failureMessage(base, r.error))
       }
     } catch (e) {
       forgetCheckoutForOAuth()
       void nativeNotify(NotificationType.Error)
-      setMsg(e instanceof Error && e.message ? `${base} (${e.message})` : base)
+      setMsg(failureMessage(base, e))
     } finally {
       setBusy(false)
       setSocialProvider(null)

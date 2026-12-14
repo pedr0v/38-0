@@ -111,8 +111,13 @@ describe('radius tokens', () => {
   it('rounds the fields, the room settings row and the result dialog left square outside the Career', () => {
     const sm = 'var(--radius-sm)'
     expect(find(INDEX, '.account-field input')['border-radius']).toBe(sm)
-    expect(find(INDEX, '.multiplayer-lobby-nick-control input')['border-radius']).toBe(sm)
     expect(find(INDEX, '.multiplayer-profile-editor input')['border-radius']).toBe(sm)
+    // The address field draws its own frame: the frame takes the corner and clips it, and the input
+    // inside stays square, or its corners notch the tinted /multi/user/ band.
+    const slug = find(INDEX, '.multiplayer-profile-slug-field')
+    expect(slug['border-radius']).toBe(sm)
+    expect(slug.overflow).toBe('hidden')
+    expect(find(INDEX, '.multiplayer-profile-slug-field > input')['border-radius']).toBe('0')
     expect(find(rulesOf('src/screens/FreeDraft.css'), '.free-draft .fd-field input')['border-radius']).toBe(sm)
     expect(find(rulesOf('src/components/FreeDraftEntry.css'), '.free-draft-entry .fde-field select')['border-radius']).toBe(sm)
     expect(find(rulesOf('src/components/WooviPixCheckout.css'), '.woovi-pix-field input')['border-radius']).toBe(sm)

@@ -9946,23 +9946,6 @@ table.standings {
   color: var(--ink);
   font-weight: 700;
 }
-.multiplayer-lobby-nick-control {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: stretch;
-}
-.multiplayer-lobby-nick-control input {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  border: 3px solid var(--ink);
-  border-radius: var(--radius-sm);
-  background: var(--paper);
-  color: var(--ink);
-  padding: 9px 12px;
-  font: 700 18px 'Courier Prime', monospace;
-}
 .multiplayer-nick-status {
   display: inline-flex;
   align-items: center;
@@ -10331,9 +10314,6 @@ table.standings {
   }
   .multiplayer-lobby-back {
     align-self: stretch;
-  }
-  .multiplayer-lobby-nick-control {
-    grid-template-columns: minmax(0, 1fr);
   }
   .multiplayer-create-cta-row {
     align-items: stretch;
@@ -12146,10 +12126,13 @@ table.standings {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   border: 2px solid var(--profile-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   background: var(--profile-soft);
 }
 .multiplayer-profile-slug-field > span { padding: 0 0 0 10px; }
-.multiplayer-profile-slug-field > input { border: 0; }
+/* The field draws the frame and clips its corners; a rounded input inside notched the tinted /multi/user/ band. */
+.multiplayer-profile-slug-field > input { border: 0; border-radius: 0; }
 .multiplayer-profile-editor fieldset {
   min-width: 0;
   border: 0;

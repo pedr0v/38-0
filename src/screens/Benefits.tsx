@@ -57,6 +57,7 @@ import {
 import type { MemberCallPromise } from '../memberCallPrice'
 import { useMemberPlanChoice } from '../memberPlanChoice'
 import { memberPlanFootnote } from '../memberTrial'
+import { trialRuns, useMemberTrialState } from '../memberTrialStatus'
 import { cachedPublicMemberCount, loadPublicMemberCount } from '../publicMemberCount'
 import { WELCOME_BACK_VARIANT, welcomeBackKicker, withWelcomeBackHeadline } from '../welcomeBack'
 import { useOfferAccountSettled } from '../useWelcomeBack'
@@ -247,7 +248,13 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
     ? L('renovação automática pela App Store', 'renews automatically through the App Store', 'renovación automática por App Store')
     : patronPlan ? membershipPlanCadenceLabel(patronPlan) : ''
   const lifetimePatron = auth.lifetimePatron || isLifetimeUntil(auth.patronUntil)
-  const memberDays = daysLeft(auth.paidUntil, now)
+  // A running card trial counts its days to the first charge, the date Home and "Minha assinatura"
+  // show: its `paid_until` adds the 3 days of grace after that charge (`start_membership_trial`).
+  // While the trial read is on its way the page names no count rather than the longer one.
+  const memberTrial = useMemberTrialState()
+  const memberDays = trialRuns(memberTrial.phase) && memberTrial.status
+    ? daysLeft(memberTrial.status.firstChargeAt, now)
+    : memberTrial.settled ? daysLeft(auth.paidUntil, now) : null
   // A member subscribes to Patrono like anyone else, at the catalog price of the rail picked. What
   // becomes of the member days already paid depends on that rail: a one-off PIX and an Asaas card
   // payment add their period after the member clock (`grant_billing_entitlement`, 0188), so those

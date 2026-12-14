@@ -8,7 +8,7 @@
 // Deploy: `supabase functions deploy asaas-cancel`.
 // Secrets needed: ASAAS_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
-import { removeAsaasSubscription } from '../_shared/memberTrial.ts'
+import { closeRemovedSubscriptionCharges, removeAsaasSubscription } from '../_shared/memberTrial.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
 const ASAAS_API = 'https://api.asaas.com/v3'
@@ -57,6 +57,8 @@ Deno.serve(async (req) => {
         console.error('[asaas-cancel] trial subscription not removed', removal.reason, removal.detail ?? '')
         return json({ error: removal.description || 'asaas-error' }, 400)
       }
+      // The pending first charge went with it: its row reads canceled, as a PAYMENT_DELETED writes it.
+      await closeRemovedSubscriptionCharges(admin as unknown as Parameters<typeof closeRemovedSubscriptionCharges>[0], subId)
       const { data: canceled, error: cancelError } = await admin.rpc('cancel_membership_trial', { p_user_id: user.id })
       if (cancelError) {
         // The subscription is gone at Asaas; trying again finds it removed (404) and saves the cancel.

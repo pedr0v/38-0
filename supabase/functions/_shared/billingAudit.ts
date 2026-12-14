@@ -13,6 +13,17 @@ const ASAAS_STARTED_STATUSES = new Set(['PENDING', 'AWAITING_RISK_ANALYSIS'])
 const ASAAS_CANCELED_STATUSES = new Set(['DELETED', 'REFUNDED', 'REFUND_REQUESTED', 'CANCELLED', 'CANCELED'])
 const ASAAS_REJECTED_STATUSES = new Set(['OVERDUE', 'CHARGEBACK_REQUESTED', 'CHARGEBACK_DISPUTE', 'AWAITING_CHARGEBACK_REVERSAL'])
 
+/**
+ * The status an Asaas payment (or checkout) object reports, for `provider_status`. A charge removed
+ * with its subscription keeps `status: PENDING` and carries `deleted: true`: it reads DELETED, which
+ * `asaasAttemptStatus` takes as canceled.
+ */
+export function asaasPaymentStatus(source: Record<string, unknown> | null | undefined): string | undefined {
+  if (source?.deleted === true) return 'DELETED'
+  const status = source?.status
+  return typeof status === 'string' && status.trim() ? status.trim() : undefined
+}
+
 export function asaasAttemptStatus(eventType: string | undefined, providerStatus?: string): BillingAttemptStatus {
   const event = (eventType ?? '').toUpperCase()
   const status = (providerStatus ?? '').toUpperCase()

@@ -9,9 +9,9 @@ import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } fr
 import { isPromoInvoiceId } from '../_shared/asaasPromoInvoice.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient, type BillingDbClient } from '../_shared/billing.ts'
-import { asaasAttemptStatus } from '../_shared/billingAudit.ts'
+import { asaasAttemptStatus, asaasPaymentStatus } from '../_shared/billingAudit.ts'
 import { recordBillingAttempt, resolveBillingPlan, type AttemptRow } from '../_shared/membership.ts'
-import { memberTrialDepsFromEnv, startCardTrial } from '../_shared/memberTrial.ts'
+import { memberTrialDepsFromEnv, refusedTrialOfCheckout, startCardTrial } from '../_shared/memberTrial.ts'
 import { railDepsFromEnv } from '../_shared/membershipRails.ts'
 import { retryRailReplacementsInBackground } from '../_shared/railReplacementRetry.ts'
 
@@ -110,8 +110,8 @@ Deno.serve(async (req) => {
           customer_id: text(latest.customer),
           subscription_id: text(latest.subscription),
           plan: latestPlan.key,
-          status: asaasAttemptStatus('RECONCILE', text(latest.status)),
-          provider_status: text(latest.status),
+          status: asaasAttemptStatus('RECONCILE', asaasPaymentStatus(latest)),
+          provider_status: asaasPaymentStatus(latest),
           amount: amount(latest.value),
           event_type: 'RECONCILE',
         } as AttemptRow : {
@@ -149,6 +149,10 @@ Deno.serve(async (req) => {
         const trial = await startCardTrial(db, { payment: trialCharge, checkoutId: checkoutSession }, memberTrialDepsFromEnv())
         if (trial) return json({ paid: false, trial })
       }
+      // The webhook refused the trial first and removed the subscription with its charge: the
+      // refusal it recorded is still the browser's answer, so the player reads why.
+      const refused = await refusedTrialOfCheckout(db, checkoutSession)
+      if (refused) return json({ paid: false, trial: refused })
     }
     return json({ paid: false, reason: 'not-paid-yet', status: latestStatus })
   } catch (e) {

@@ -91,6 +91,17 @@ vi.mock('../src/multiplayerProfile', () => ({
   }),
 }))
 
+// The card trial of the account (src/memberTrialStatus.ts), when a test sets one; else the real read.
+const trialMocks = vi.hoisted(() => ({ view: null as null | Record<string, unknown> }))
+
+vi.mock('../src/memberTrialStatus', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/memberTrialStatus')>()
+  return {
+    ...actual,
+    useMemberTrialState: () => (trialMocks.view ?? actual.useMemberTrialState()) as ReturnType<typeof actual.useMemberTrialState>,
+  }
+})
+
 const memberCountMocks = vi.hoisted(() => ({ count: null as number | null }))
 
 // The read of the last plan of an account that was a member (`membership_subscription_status`).
@@ -210,6 +221,7 @@ beforeEach(() => {
   localStorage.clear()
   delete (window as unknown as { gtag?: unknown }).gtag
   memberCountMocks.count = null
+  trialMocks.view = null
   billingMocks.pix = true
   billingMocks.wooviPix = true
   billingMocks.pixRecurring = true
@@ -291,6 +303,29 @@ describe('membership page tiers', () => {
     // A one-off PIX adds its 30 days after the member clock, so the days run again afterwards.
     fireEvent.click(within(patronRails()).getByRole('radio', { name: /PIX avulso/ }))
     expect(screen.getByText('Seus 20 dias de membro ficam guardados e voltam quando o Patrono acabar.')).toBeTruthy()
+  })
+
+  // A running 7-day card trial: the profile clock adds the 3 days of grace after the first charge
+  // (`start_membership_trial`), but the member days are the ones to that charge, the date Home and
+  // Minha assinatura show.
+  it('counts the member days of a running trial to its first charge, in the label and the Patrono note', () => {
+    const noon = Date.now()
+    const firstChargeAt = new Date(noon + 7 * 86_400_000).toISOString()
+    const paidUntil = new Date(noon + 10 * 86_400_000).toISOString()
+    trialMocks.view = {
+      status: {
+        provider: 'asaas', plan: 'card', startedAt: new Date(noon).toISOString(), firstChargeAt, accessUntil: paidUntil,
+        canceledAt: null, convertedAt: null, amountBrl: 10,
+      },
+      phase: 'running', now: noon, settled: true,
+    }
+    renderPage({ paid: true, provider: 'asaas', subscriptionActive: true, renewsAt: firstChargeAt, paidUntil })
+
+    expect(screen.getByText('Membro por mais 7 dias')).toBeTruthy()
+    fireEvent.click(within(patronRails()).getByRole('radio', { name: /PIX avulso/ }))
+    // After the line about the card subscription that keeps charging on a one-off PIX.
+    expect(screen.getByText(/Seus 7 dias de membro ficam guardados e voltam quando o Patrono acabar\.$/)).toBeTruthy()
+    expect(document.body.textContent).not.toMatch(/\b1[01]\b dias/)
   })
 
   // Owner's decision of 18/11: the Member to Patrono upgrade ended. A member subscribes to Patrono like

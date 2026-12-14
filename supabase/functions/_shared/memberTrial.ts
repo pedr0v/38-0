@@ -38,7 +38,14 @@ export const TRIAL_REFUSAL_CODES: ReadonlySet<string> = new Set([
   'billing-trial-plan',
 ])
 
-/** The bookkeeping row of a trial's start, one per subscription. */
+/**
+ * The bookkeeping row of a trial's start, one per subscription. Its `status` is `ignored` on
+ * purpose, with what happened in `event_type`: no money moved, so it is no attempt to pay. Every
+ * reader of `status` takes another value as a payment: `approved` counts as a paid checkout
+ * (promo once, card checkouts, the admin's payments), `rejected`/`canceled`/`error` as a refused
+ * payment (admin-members) and queue the abandoned-checkout e-mail (the 0112 trigger), which only
+ * `ignored` leaves alone. The checkout and charge rows of the same sale say where the money stands.
+ */
 export const TRIAL_STARTED_EVENT = 'TRIAL_STARTED'
 export const TRIAL_REFUSED_EVENT = 'TRIAL_REFUSED'
 /** The first charge was not the pending day-7 charge the checkout asked for: no trial, nothing removed. */
@@ -179,6 +186,66 @@ export async function removeAsaasSubscription(subscriptionId: string, deps: Rail
   } catch (error) {
     return { removed: false, reason: error instanceof Error && error.name === 'TimeoutError' ? 'asaas-subscription-delete-timeout' : 'asaas-subscription-delete-failed' }
   }
+}
+
+/**
+ * After Asaas removed a subscription, its pending charges are gone (`deleted: true`; a paid one
+ * stays). Their `payment:<id>` rows still read `started`/`PENDING` when no PAYMENT_DELETED event
+ * came for them: they now read `canceled`/`DELETED`, what the webhook writes for that event
+ * (`asaasAttemptStatus`). Only rows still `started`: a paid or already closed charge keeps its row.
+ * Never throws; the count of rows closed.
+ */
+export async function closeRemovedSubscriptionCharges(db: BillingDbClient, subscriptionId: string): Promise<number> {
+  try {
+    const { data, error } = await db.from('billing_attempts')
+      .select('attempt_key')
+      .eq('provider', 'asaas')
+      .eq('subscription_id', subscriptionId)
+      .eq('status', 'started')
+      .limit(20)
+    if (error) throw new Error(`charges-read-failed:${error.code ?? 'unknown'}`)
+    let closed = 0
+    for (const row of data ?? []) {
+      const attemptKey = text(row.attempt_key)
+      if (!attemptKey?.startsWith('payment:')) continue
+      const { error: closeError } = await db.from('billing_attempts')
+        .update({ status: 'canceled', provider_status: 'DELETED', updated_at: new Date().toISOString() })
+        .eq('provider', 'asaas')
+        .eq('attempt_key', attemptKey)
+        .eq('status', 'started')
+      if (closeError) throw new Error(`charge-close-failed:${closeError.code ?? 'unknown'}`)
+      closed += 1
+    }
+    return closed
+  } catch (error) {
+    console.warn('[member-trial] removed charges not closed', JSON.stringify({
+      subscriptionId,
+      reason: error instanceof Error ? error.message : 'unknown-error',
+    }))
+    return 0
+  }
+}
+
+/**
+ * The refusal a trial checkout already got (its `trial:<subscription>` row is TRIAL_REFUSED), for
+ * the buyer's browser that comes back after the webhook removed the subscription: the charge is
+ * gone, so `startCardTrial` has nothing to run, and the refusal is still the answer. Null without
+ * one, or when the read fails (logged).
+ */
+export async function refusedTrialOfCheckout(db: BillingDbClient, checkoutId: string): Promise<CardTrialResult | null> {
+  const { data, error } = await db.from('billing_attempts')
+    .select('error')
+    .eq('provider', 'asaas')
+    .eq('checkout_id', checkoutId)
+    .eq('event_type', TRIAL_REFUSED_EVENT)
+    .limit(1)
+  if (error) {
+    console.warn('[member-trial] refusal read failed', error.code ?? 'unknown')
+    return null
+  }
+  const row = Array.isArray(data) ? data[0] : undefined
+  if (!row) return null
+  return { state: 'refused', reason: (text(row.error) ?? 'billing-trial-refused').split(' | ')[0] }
 }
 
 /** The ids the bookkeeping row keeps (`context` is capped at 512 bytes by a check constraint). */
@@ -325,6 +392,7 @@ export async function startCardTrial(
         console.error('[member-trial] refused trial: subscription NOT removed', JSON.stringify({ subscriptionId, reason, removal: removal.reason, detail: removal.detail }))
       } else {
         console.warn('[member-trial] refused', JSON.stringify({ subscriptionId, reason }))
+        await closeRemovedSubscriptionCharges(db, subscriptionId)
       }
       await recordBillingAttempt(db, 'asaas', {
         attempt_key: attemptKey,
@@ -534,6 +602,7 @@ export async function sweepTrialCheckouts(
         if (removal.removed) {
           sweep.removed += 1
           console.warn('[member-trial] sweep: refused trial removed', JSON.stringify({ subscriptionId, reason }))
+          await closeRemovedSubscriptionCharges(db, subscriptionId)
           const { error } = await db.from('billing_attempts')
             .update({ context: { ...context, removed: true }, error: reason, updated_at: new Date().toISOString() })
             .eq('provider', 'asaas')

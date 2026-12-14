@@ -27,7 +27,7 @@
 .career-action-group > .btn.mini {
   min-height: 44px;
   padding: 7px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 480px) {

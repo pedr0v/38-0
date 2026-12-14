@@ -31,6 +31,7 @@
   background: var(--paper-card);
   color: var(--ink);
   border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
   box-shadow: 6px 6px 0 var(--ink);
   outline: none;
   animation: overlay-sheet-pop 180ms ease-out;
@@ -69,6 +70,8 @@
   height: 100%;
   max-height: none;
   border-width: 0 0 0 4px;
+  /* Flush with three edges of the window: no free corner to round. */
+  border-radius: 0;
   box-shadow: none;
   padding: var(--safe-top) var(--safe-right) 0 0;
   animation: overlay-sheet-from-right 220ms ease-out;
@@ -97,7 +100,7 @@
     width: min(var(--overlay-sheet-width, 400px), calc(100% - 24px));
     max-height: calc(100% - var(--overlay-popover-y) - var(--overlay-popover-bottom, 12px));
     border-width: 2.5px;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     box-shadow: 5px 5px 0 var(--ink);
     animation: overlay-sheet-fade 120ms ease-out;
   }
@@ -132,7 +135,7 @@
     height: auto;
     max-height: none;
     border-width: 3px 0 0;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
     box-shadow: none;
     padding: 0 var(--safe-right) 0 var(--safe-left);
     animation: overlay-sheet-from-bottom 220ms ease-out;

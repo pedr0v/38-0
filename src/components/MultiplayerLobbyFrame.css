@@ -205,6 +205,7 @@
   min-height: 44px;
   padding: 12px 22px;
   border: 3px solid var(--ink);
+  border-radius: var(--radius-sm);
   box-shadow: 4px 4px 0 var(--ink);
   background: var(--paper-card);
   color: var(--ink);

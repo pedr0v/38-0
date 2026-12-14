@@ -88,6 +88,7 @@ import { GiftNotice } from './components/GiftNotice'
 import { shouldPromptFavoriteClub } from './favoriteClub'
 import { NativeUpdateNotice } from './components/NativeUpdateNotice'
 import { NativeOfflineBanner } from './components/NativeOfflineBanner'
+import { BackendUnavailableBar } from './components/BackendUnavailableBar'
 import { AppOfflineBar } from './components/appShell/AppOfflineBar'
 import { AppErrorCard } from './components/appShell/AppKit'
 import { PushOptInPrompt } from './components/PushOptInPrompt'
@@ -2663,6 +2664,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       <GiftNotice />
       {/* In the shell of a phone the "sem conexão" bar under the header takes its place. */}
       {(!shell || shellRail) && <NativeOfflineBanner />}
+      {/* Online with the backend down: "servidor indisponível" (the phone shell shows it in its bar). */}
+      {(!shell || shellRail) && <BackendUnavailableBar variant="banner" />}
       <NativeUpdateNotice onHome={screen === 'home'} />
       {shell && (shellRail ? (
         <AppRail

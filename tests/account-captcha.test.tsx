@@ -233,6 +233,27 @@ describe('account modal captcha bridge (native app)', () => {
     expect(sendButton().disabled).toBe(false)
   })
 
+  it('a code request refused while the server is down says so in the language of the player, without the fetch text', async () => {
+    const cases = [
+      { lang: 'pt', email: 'seu@email.com', send: 'Enviar código', text: 'Não consegui enviar o código. O servidor está indisponível no momento. Tente de novo daqui a pouco.' },
+      { lang: 'en', email: 'you@email.com', send: 'Send code', text: 'Couldn\'t send the code. The server is unavailable right now. Try again in a moment.' },
+      { lang: 'es', email: 'tu@email.com', send: 'Enviar código', text: 'No pude enviar el código. El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.' },
+    ] as const
+    for (const { lang, email, send, text } of cases) {
+      setLang(lang)
+      // The message the Auth client keeps of the error backendFetch throws while the backend is down.
+      const view = renderModal(vi.fn(async (): Promise<SignInResult> => ({ ok: false, error: 'Failed to fetch: backend unavailable' })))
+      fireEvent.change(screen.getByPlaceholderText(email), { target: { value: 'player@test.local' } })
+      const source = document.querySelector('iframe')!.contentWindow
+      bridgeMessage({ type: 'ready' }, { source })
+      bridgeMessage({ type: 'token', token: 'tok-1' }, { source })
+      fireEvent.click(screen.getByRole('button', { name: send }))
+      await screen.findByText(text)
+      expect(document.body.textContent).not.toContain('Failed to fetch')
+      view.unmount()
+    }
+  })
+
   it('shows a retry notice when the bridge sends no ready message in 12 seconds', () => {
     vi.useFakeTimers()
     renderModal(vi.fn(async () => ({ ok: true })))

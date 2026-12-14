@@ -1,0 +1,565 @@
+// @vitest-environment jsdom
+//
+// "Servidor indisponível" (card #817): the fetch of the Supabase client tells a backend that does not
+// answer apart from a device that is offline. A network error or a call without an answer asks the
+// health of Auth; only when that fails too is the backend unavailable. Then the reads in flight are
+// dropped, new calls fail at once (no endless spinner), nothing is signed out, and the way back loads
+// the screens again once. The bar says it in three languages, apart from "sem conexão".
+import './dom-setup'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useAppRefresh, resetAppRefreshForTests } from '../src/appRefresh'
+import {
+  BACKEND_FIRST_RECHECK_MS,
+  BACKEND_PROBE_TIMEOUT_MS,
+  BACKEND_RECHECK_MS,
+  BACKEND_RECOVERY_PROBE_TIMEOUT_MS,
+  BACKEND_STALL_MS,
+  backendAvailableNow,
+  backendFetch,
+  failureMessage,
+  recheckBackend,
+  resetBackendStatusForTests,
+} from '../src/backendStatus'
+import { setLang } from '../src/i18n'
+
+vi.mock('../src/nativeFeedback', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/nativeFeedback')>()),
+  nativeNotify: vi.fn(async () => {}),
+}))
+
+// A local address that does not exist: never the official services.
+const BASE = 'http://127.0.0.1:9'
+const HEALTH = `${BASE}/auth/v1/health`
+
+type Answer = 'ok' | 'network' | 'hang' | number
+
+/** A fetch whose answer depends on the path: the health probe and the calls of the app apart. */
+function fakeFetch(answers: { health: Answer; call: Answer }) {
+  const calls: { url: string; init?: RequestInit }[] = []
+  const impl = vi.fn((input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+    calls.push({ url, init })
+    const answer = url === HEALTH ? answers.health : answers.call
+    if (answer === 'network') return Promise.reject(new TypeError('Failed to fetch'))
+    if (answer === 'hang') {
+      return new Promise<Response>((_resolve, reject) => {
+        const signal = init?.signal
+        signal?.addEventListener('abort', () => reject(signal.reason ?? new DOMException('aborted', 'AbortError')), { once: true })
+      })
+    }
+    return Promise.resolve(new Response('{}', { status: answer === 'ok' ? 200 : answer }))
+  })
+  return { impl: impl as unknown as typeof fetch, calls }
+}
+
+let online = true
+
+beforeEach(() => {
+  resetBackendStatusForTests()
+  resetAppRefreshForTests()
+  localStorage.clear()
+  setLang('pt')
+  online = true
+  Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => online })
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  vi.spyOn(console, 'info').mockImplementation(() => {})
+})
+
+afterEach(() => {
+  cleanup()
+  resetBackendStatusForTests()
+  delete (navigator as { onLine?: unknown }).onLine
+  vi.useRealTimers()
+  vi.restoreAllMocks()
+})
+
+describe('the detection', () => {
+  it('a network error with a health probe that fails too: unavailable, with the reason logged', async () => {
+    const net = fakeFetch({ health: 'network', call: 'network' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    await expect(f(`${BASE}/rest/v1/profiles`)).rejects.toThrow(TypeError)
+    await waitFor(() => expect(backendAvailableNow()).toBe(false))
+    expect(net.calls.map((c) => c.url)).toEqual([`${BASE}/rest/v1/profiles`, HEALTH])
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('[backend] unavailable (network error)'))
+  })
+
+  it('a call without an answer: unavailable within ~10 s, and the read in flight is dropped', async () => {
+    vi.useFakeTimers()
+    const net = fakeFetch({ health: 'hang', call: 'hang' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    const read = f(`${BASE}/rest/v1/daily_scores?select=*`)
+    const settled = read.then(() => 'answered', (error: unknown) => error)
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS - 1)
+    expect(backendAvailableNow()).toBe(true)
+    await vi.advanceTimersByTimeAsync(1 + BACKEND_PROBE_TIMEOUT_MS)
+    expect(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS).toBeLessThanOrEqual(10_000)
+    expect(backendAvailableNow()).toBe(false)
+    const outcome = await settled
+    expect(outcome).toBeInstanceOf(TypeError)
+  })
+
+  it('one slow call with a health that answers: still available, nothing dropped', async () => {
+    vi.useFakeTimers()
+    const net = fakeFetch({ health: 'ok', call: 'hang' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    let settled = false
+    void f(`${BASE}/rest/v1/profiles`).finally(() => { settled = true }).catch(() => {})
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS)
+    expect(backendAvailableNow()).toBe(true)
+    expect(net.calls.filter((c) => c.url === HEALTH)).toHaveLength(1)
+    expect(settled).toBe(false)
+  })
+
+  it('an answer, any status but a gateway error: available, and no probe', async () => {
+    const net = fakeFetch({ health: 'network', call: 401 })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    const response = await f(`${BASE}/rest/v1/profiles`)
+    expect(response.status).toBe(401)
+    expect(backendAvailableNow()).toBe(true)
+    expect(net.calls).toHaveLength(1)
+  })
+
+  it('the gateway of a paused project (540) with a health that fails: unavailable', async () => {
+    const net = fakeFetch({ health: 540, call: 540 })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    await f(`${BASE}/functions/v1/daily-leaderboard`)
+    await waitFor(() => expect(backendAvailableNow()).toBe(false))
+  })
+
+  it('an offline device is not a backend down: no probe, the state stays', async () => {
+    online = false
+    const net = fakeFetch({ health: 'network', call: 'network' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    await expect(f(`${BASE}/rest/v1/profiles`)).rejects.toThrow()
+    expect(net.calls).toHaveLength(1)
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a call the caller aborted is not a backend down', async () => {
+    const net = fakeFetch({ health: 'network', call: 'hang' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    const controller = new AbortController()
+    const call = f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })
+    controller.abort()
+    await expect(call).rejects.toBeDefined()
+    expect(net.calls).toHaveLength(1)
+    expect(backendAvailableNow()).toBe(true)
+  })
+})
+
+/**
+ * A healthy backend behind a slow network: every request answers 200, after `ms(url)` milliseconds.
+ * The health probe carries the apikey header (a preflight in the browser), so it is slow as well.
+ */
+function slowFetch(ms: (url: string) => number) {
+  const calls: string[] = []
+  const impl = ((input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+    calls.push(url)
+    return new Promise<Response>((resolve, reject) => {
+      const timer = setTimeout(() => resolve(new Response('{}', { status: 200 })), ms(url))
+      const signal = init?.signal
+      signal?.addEventListener('abort', () => { clearTimeout(timer); reject(signal.reason) }, { once: true })
+    })
+  }) as typeof fetch
+  return { impl, calls }
+}
+
+describe('a slow network with a healthy backend', () => {
+  it('a call that answers while the probe runs keeps the backend available', async () => {
+    vi.useFakeTimers()
+    // 3.5 s per request (past the 3 s of the probe), 7 s for a heavier read.
+    const net = slowFetch((url) => (url.includes('/big') ? 7_000 : 3_500))
+    const f = backendFetch(BASE, 'anon', net.impl)
+    let heavy = 'pending'
+    void f(`${BASE}/rest/v1/big`).then(() => { heavy = 'ok' }, () => { heavy = 'rejected' })
+    // The stall probe starts at 6 s; the read answers 200 at 7 s; the probe times out at 9 s.
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS + 100)
+    expect(heavy).toBe('ok')
+    expect(net.calls.filter((url) => url === HEALTH)).toHaveLength(1)
+    expect(backendAvailableNow()).toBe(true)
+    // The next call goes to the network.
+    const next = f(`${BASE}/rest/v1/small`)
+    await vi.advanceTimersByTimeAsync(3_500)
+    expect((await next).status).toBe(200)
+    expect(net.calls.at(-1)).toBe(`${BASE}/rest/v1/small`)
+  })
+
+  it('found down by the short probe, it comes back on the recheck and on "Tentar de novo"', async () => {
+    vi.useFakeTimers()
+    // The call takes 10 s and the probe 3.5 s: down at 9 s, with nothing answered in between.
+    const net = slowFetch((url) => (url === HEALTH ? 3_500 : 10_000))
+    const f = backendFetch(BASE, 'anon', net.impl)
+    void f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS + 100)
+    expect(backendAvailableNow()).toBe(false)
+    expect(BACKEND_RECOVERY_PROBE_TIMEOUT_MS).toBeLessThan(BACKEND_RECHECK_MS)
+    // The recheck waits longer than 3 s: the 3.5 s answer brings it back.
+    await vi.advanceTimersByTimeAsync(BACKEND_RECHECK_MS + 3_600)
+    expect(backendAvailableNow()).toBe(true)
+
+    // Down again; this time "Tentar de novo" finds the way back before the recheck.
+    void f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS + 100)
+    expect(backendAvailableNow()).toBe(false)
+    const retry = recheckBackend()
+    await vi.advanceTimersByTimeAsync(3_600)
+    expect(await retry).toBe(true)
+    expect(backendAvailableNow()).toBe(true)
+  })
+})
+
+describe('while unavailable (fail open)', () => {
+  async function goDown(answers: { health: Answer; call: Answer } = { health: 'network', call: 'network' }) {
+    const net = fakeFetch(answers)
+    const f = backendFetch(BASE, 'anon', net.impl)
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await waitFor(() => expect(backendAvailableNow()).toBe(false))
+    net.calls.length = 0
+    return { f, net }
+  }
+
+  it('new calls ask the health once and, still down, fail as a network error without reaching the network', async () => {
+    const { f, net } = await goDown()
+    await Promise.all([
+      expect(f(`${BASE}/auth/v1/user`)).rejects.toThrow(TypeError),
+      expect(f(`${BASE}/rest/v1/rpc/submit_daily`, { method: 'POST', body: '{}' })).rejects.toThrow(TypeError),
+    ])
+    // One probe for both calls, and neither call went out.
+    expect(net.calls.map((c) => c.url)).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(false)
+  })
+
+  it('drops the token refresh in flight, but leaves a write in flight alone', async () => {
+    vi.useFakeTimers()
+    const net = fakeFetch({ health: 'hang', call: 'hang' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    const refresh = f(`${BASE}/auth/v1/token?grant_type=refresh_token`, { method: 'POST', body: '{}' })
+      .then(() => 'answered', () => 'dropped')
+    let write = 'pending'
+    void f(`${BASE}/rest/v1/rpc/submit_daily`, { method: 'POST', body: '{}' })
+      .then(() => { write = 'answered' }, () => { write = 'dropped' })
+    await vi.advanceTimersByTimeAsync(BACKEND_STALL_MS + BACKEND_PROBE_TIMEOUT_MS)
+    expect(backendAvailableNow()).toBe(false)
+    expect(await refresh).toBe('dropped')
+    expect(write).toBe('pending')
+  })
+
+  it('never touches the saved session or the local data', async () => {
+    localStorage.setItem('sb-local-auth-token', '{"access_token":"made-up"}')
+    localStorage.setItem('38-0:career', '{"season":3}')
+    await goDown()
+    expect(localStorage.getItem('sb-local-auth-token')).toBe('{"access_token":"made-up"}')
+    expect(localStorage.getItem('38-0:career')).toBe('{"season":3}')
+  })
+
+  it('"Tentar de novo" with the backend back: available, and the screens load again once', async () => {
+    const loader = vi.fn(async () => {})
+    function Screen() {
+      useAppRefresh(loader)
+      return null
+    }
+    render(<Screen />)
+    const { net } = await goDown()
+    expect(await recheckBackend()).toBe(false)
+    expect(loader).not.toHaveBeenCalled()
+    // The backend is back: every request answers.
+    ;(net.impl as unknown as ReturnType<typeof vi.fn>).mockImplementation(() => Promise.resolve(new Response('{}', { status: 200 })))
+    expect(await recheckBackend()).toBe(true)
+    expect(backendAvailableNow()).toBe(true)
+    expect(loader).toHaveBeenCalledTimes(1)
+    expect(await recheckBackend()).toBe(true)
+    expect(loader).toHaveBeenCalledTimes(1)
+  })
+
+  it('asks again on its own after 5 s, then 10, 20 and every 30 s, not before', async () => {
+    vi.useFakeTimers()
+    const net = fakeFetch({ health: 'network', call: 'network' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    const healthCalls = () => net.calls.filter((c) => c.url === HEALTH).length
+    expect(healthCalls()).toBe(1)
+    expect(BACKEND_FIRST_RECHECK_MS).toBe(5_000)
+    // The probe of a dead server fails at once here, so the waits add up exactly.
+    for (const wait of [5_000, 10_000, 20_000, 30_000, 30_000]) {
+      const before = healthCalls()
+      await vi.advanceTimersByTimeAsync(wait - 1)
+      expect(healthCalls()).toBe(before)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(healthCalls()).toBe(before + 1)
+    }
+    expect(BACKEND_RECHECK_MS).toBe(30_000)
+  })
+
+  it('a dead server gets a few probes a minute, not a burst: refused at once or hanging', async () => {
+    vi.useFakeTimers()
+    for (const health of ['network', 'hang'] as const) {
+      resetBackendStatusForTests()
+      const net = fakeFetch({ health, call: 'network' })
+      const f = backendFetch(BASE, 'anon', net.impl)
+      await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+      await vi.advanceTimersByTimeAsync(BACKEND_PROBE_TIMEOUT_MS)
+      expect(backendAvailableNow()).toBe(false)
+      const start = net.calls.filter((c) => c.url === HEALTH).length
+      await vi.advanceTimersByTimeAsync(60_000)
+      const inAMinute = net.calls.filter((c) => c.url === HEALTH).length - start
+      // 5 s, 10 s and 20 s apart (plus the 15 s of each probe that hangs): at most 3 in the first minute.
+      expect(inAMinute).toBeGreaterThan(0)
+      expect(inAMinute).toBeLessThanOrEqual(3)
+      // Then one every 30 s at most.
+      const later = net.calls.filter((c) => c.url === HEALTH).length
+      await vi.advanceTimersByTimeAsync(60_000)
+      expect(net.calls.filter((c) => c.url === HEALTH).length - later).toBeLessThanOrEqual(2)
+      expect(backendAvailableNow()).toBe(false)
+    }
+  })
+})
+
+describe('one blip (the app back from the background)', () => {
+  let visibility: DocumentVisibilityState = 'visible'
+
+  beforeEach(() => {
+    visibility = 'visible'
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility })
+  })
+
+  afterEach(() => {
+    delete (document as { visibilityState?: unknown }).visibilityState
+  })
+
+  function setVisibility(next: DocumentVisibilityState) {
+    visibility = next
+    document.dispatchEvent(new Event('visibilitychange'))
+  }
+
+  /** Down after one failed call; then the backend answers again, the probe after `healthMs`. */
+  async function downThenBack(healthMs = 0) {
+    vi.useFakeTimers()
+    let back = false
+    const calls: string[] = []
+    const impl = ((input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      calls.push(url)
+      if (!back) return Promise.reject(new TypeError('Failed to fetch'))
+      const delay = url === HEALTH ? healthMs : 0
+      return new Promise<Response>((resolve) => setTimeout(() => resolve(new Response('{}', { status: 200 })), delay))
+    }) as typeof fetch
+    const f = backendFetch(BASE, 'anon', impl)
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    calls.length = 0
+    back = true
+    return { f, calls }
+  }
+
+  it('with nobody touching the screen, the backend that answers again is back within 5 s', async () => {
+    const { calls } = await downThenBack()
+    await vi.advanceTimersByTimeAsync(BACKEND_FIRST_RECHECK_MS - 1)
+    expect(calls).toEqual([])
+    expect(backendAvailableNow()).toBe(false)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(calls).toEqual([HEALTH])
+    // The health answers 1 ms later in this fake (a 0 ms timer set inside a timer only runs on the next tick).
+    await vi.advanceTimersByTimeAsync(1)
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('the backoff starts over once the backend answered: the next fall is rechecked after 5 s again', async () => {
+    vi.useFakeTimers()
+    let down = true
+    const calls: string[] = []
+    const impl = ((input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      calls.push(url)
+      return down ? Promise.reject(new TypeError('Failed to fetch')) : Promise.resolve(new Response('{}', { status: 200 }))
+    }) as typeof fetch
+    const f = backendFetch(BASE, 'anon', impl)
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(5_000 + 10_000 + 20_000)
+    expect(backendAvailableNow()).toBe(false)
+    // The wait is at 30 s now; the backend comes back on "Tentar de novo".
+    down = false
+    expect(await recheckBackend()).toBe(true)
+    // Down again: the first recheck is 5 s away, not 30.
+    down = true
+    await f(`${BASE}/rest/v1/profiles`).catch(() => {})
+    await vi.advanceTimersByTimeAsync(0)
+    expect(backendAvailableNow()).toBe(false)
+    down = false
+    calls.length = 0
+    await vi.advanceTimersByTimeAsync(BACKEND_FIRST_RECHECK_MS)
+    expect(calls).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('the page becoming visible asks the health at once, not after the 30 s recheck', async () => {
+    const { calls } = await downThenBack()
+    setVisibility('hidden')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(calls).toEqual([])
+    setVisibility('visible')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(calls).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('the page becoming visible joins the probe in flight instead of starting another', async () => {
+    const { calls } = await downThenBack(2_000)
+    const retry = recheckBackend()
+    setVisibility('hidden')
+    setVisibility('visible')
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(await retry).toBe(true)
+    expect(calls).toEqual([HEALTH])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a new call (a login, a checkout) waits for the probe and goes on when the backend answers', async () => {
+    const { f, calls } = await downThenBack(1_000)
+    const login = f(`${BASE}/auth/v1/token?grant_type=password`, { method: 'POST', body: '{}' })
+    const checkout = f(`${BASE}/functions/v1/asaas-checkout`, { method: 'POST', body: '{}' })
+    await vi.advanceTimersByTimeAsync(1_000)
+    // The calls go out once the probe answered.
+    await vi.advanceTimersByTimeAsync(1)
+    expect((await login).status).toBe(200)
+    expect((await checkout).status).toBe(200)
+    // One probe for both, then the calls themselves.
+    expect(calls[0]).toBe(HEALTH)
+    expect(calls.filter((url) => url === HEALTH)).toHaveLength(1)
+    expect(calls).toContain(`${BASE}/functions/v1/asaas-checkout`)
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a caller that gives up while the call waits for the probe gets its abort, and the call never goes out', async () => {
+    const { f, calls } = await downThenBack(1_000)
+    const controller = new AbortController()
+    const call = f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })
+    const settled = call.then(() => 'answered', (error: unknown) => error)
+    controller.abort(new DOMException('gave up', 'AbortError'))
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(await settled).toBeInstanceOf(DOMException)
+    expect(calls).toEqual([HEALTH])
+  })
+
+  it('a caller that gives up 1 s into a stuck probe gets its abort at once; the others waiting on it go on', async () => {
+    const { f, calls } = await downThenBack(10_000)
+    const controller = new AbortController()
+    const gaveUp = new DOMException('gave up', 'AbortError')
+    let rejected: unknown = null
+    const call = f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })
+    call.catch((error: unknown) => { rejected = error })
+    const login = f(`${BASE}/auth/v1/token?grant_type=password`, { method: 'POST', body: '{}' })
+    await vi.advanceTimersByTimeAsync(1_000)
+    controller.abort(gaveUp)
+    await vi.advanceTimersByTimeAsync(0)
+    // Its own abort, right away (not when the probe ends, 9 s later), and nothing of it went out.
+    expect(rejected).toBe(gaveUp)
+    expect(calls).toEqual([HEALTH])
+    // The probe goes on, and the login waiting on it goes out once the backend answered.
+    await vi.advanceTimersByTimeAsync(9_000)
+    await vi.advanceTimersByTimeAsync(1)
+    expect((await login).status).toBe(200)
+    expect(calls).toEqual([HEALTH, `${BASE}/auth/v1/token?grant_type=password`])
+    expect(backendAvailableNow()).toBe(true)
+  })
+
+  it('a caller already aborted before the call never waits for the probe nor reaches the network', async () => {
+    const { f, calls } = await downThenBack(10_000)
+    const controller = new AbortController()
+    controller.abort(new DOMException('gave up', 'AbortError'))
+    await expect(f(`${BASE}/rest/v1/profiles`, { signal: controller.signal })).rejects.toBeInstanceOf(DOMException)
+    expect(calls).toEqual([])
+  })
+
+  it('leaves no listener behind on teardown', () => {
+    const added = vi.spyOn(document, 'addEventListener')
+    const removed = vi.spyOn(document, 'removeEventListener')
+    backendFetch(BASE, 'anon', fakeFetch({ health: 'ok', call: 'ok' }).impl)
+    const listener = added.mock.calls.find(([type]) => type === 'visibilitychange')?.[1]
+    expect(listener).toBeDefined()
+    resetBackendStatusForTests()
+    expect(removed).toHaveBeenCalledWith('visibilitychange', listener)
+  })
+})
+
+describe('the message of a failed action', () => {
+  it('a call refused while the server is down says so in three languages, without the fetch text', () => {
+    const refused = new TypeError('Failed to fetch: backend unavailable')
+    setLang('pt')
+    expect(failureMessage('Não consegui enviar o código.', refused))
+      .toBe('Não consegui enviar o código. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+    setLang('en')
+    expect(failureMessage('Couldn\'t send the code.', refused.message))
+      .toBe('Couldn\'t send the code. The server is unavailable right now. Try again in a moment.')
+    setLang('es')
+    expect(failureMessage('No pude enviar el código.', refused))
+      .toBe('No pude enviar el código. El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.')
+  })
+
+  it('any other cause keeps its text in parentheses, and no cause leaves the base alone', () => {
+    expect(failureMessage('Não consegui enviar o código.', 'Email rate limit exceeded'))
+      .toBe('Não consegui enviar o código. (Email rate limit exceeded)')
+    expect(failureMessage('Não consegui entrar com a Apple.', new Error('popup closed')))
+      .toBe('Não consegui entrar com a Apple. (popup closed)')
+    expect(failureMessage('Não consegui entrar com a Apple.', new Error('')))
+      .toBe('Não consegui entrar com a Apple.')
+    expect(failureMessage('Não consegui enviar o código.')).toBe('Não consegui enviar o código.')
+  })
+})
+
+describe('the bar', () => {
+  async function downWithBar(variant: 'shell' | 'banner') {
+    const { BackendUnavailableBar } = await import('../src/components/BackendUnavailableBar')
+    const net = fakeFetch({ health: 'network', call: 'network' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    render(<BackendUnavailableBar variant={variant} />)
+    expect(screen.queryByRole('status')).toBeNull()
+    await act(async () => { await f(`${BASE}/rest/v1/profiles`).catch(() => {}) })
+    await waitFor(() => expect(backendAvailableNow()).toBe(false))
+    return net
+  }
+
+  it('says it in three languages, with "Tentar de novo"', async () => {
+    await downWithBar('banner')
+    expect(screen.getByRole('status').textContent).toBe('Servidor indisponível no momento. Os modos offline continuam funcionando.')
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
+    cleanup()
+    const { BackendUnavailableBar } = await import('../src/components/BackendUnavailableBar')
+    setLang('en')
+    render(<BackendUnavailableBar variant="banner" />)
+    expect(screen.getByRole('status').textContent).toBe('The server is unavailable right now. Offline modes still work.')
+    cleanup()
+    setLang('es')
+    render(<BackendUnavailableBar variant="banner" />)
+    expect(screen.getByRole('status').textContent).toBe('El servidor no está disponible en este momento. Los modos sin conexión siguen funcionando.')
+  })
+
+  it('in the shell of a phone it takes the place of the "sem conexão" bar, which wins while offline', async () => {
+    const { AppOfflineBar } = await import('../src/components/appShell/AppOfflineBar')
+    const net = fakeFetch({ health: 'network', call: 'network' })
+    const f = backendFetch(BASE, 'anon', net.impl)
+    render(<AppOfflineBar />)
+    expect(document.querySelector('.app-offline-bar')).toBeNull()
+    await act(async () => { await f(`${BASE}/rest/v1/profiles`).catch(() => {}) })
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Servidor indisponível'))
+    expect(document.querySelector('.app-offline-bar.is-backend')).toBeTruthy()
+    act(() => {
+      online = false
+      window.dispatchEvent(new Event('offline'))
+    })
+    expect(screen.getByRole('status').textContent).toBe('Sem conexão. Mostrando o que já estava salvo.')
+  })
+
+  it('"Tentar de novo" still down: "Ainda indisponível"; with the backend back the bar leaves', async () => {
+    const net = await downWithBar('banner')
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' })) })
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Ainda indisponível' })).toBeTruthy())
+    ;(net.impl as unknown as ReturnType<typeof vi.fn>).mockImplementation(() => Promise.resolve(new Response('{}', { status: 200 })))
+    await act(async () => { fireEvent.click(screen.getByRole('button')) })
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull())
+  })
+})

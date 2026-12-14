@@ -3,6 +3,7 @@ import { refreshScreens } from '../../appRefresh'
 import { L } from '../../i18n'
 import { nativeNotify, NotificationType } from '../../nativeFeedback'
 import { recheckOnline, useOnline } from '../../useOnline'
+import { BackendUnavailableBar } from '../BackendUnavailableBar'
 import './AppOfflineBar.css'
 
 // How long "Tentar" says "Ainda sem conexão" after a try that found no connection.
@@ -36,7 +37,8 @@ export function AppOfflineBar() {
     if (timer.current) clearTimeout(timer.current)
   }, [])
 
-  if (online) return null
+  // Online, but the backend does not answer: the "servidor indisponível" strip in the same place.
+  if (online) return <BackendUnavailableBar variant="shell" />
 
   const retry = () => {
     // Online: the readers of useOnline() hear it, the bar leaves and the effect above refreshes.

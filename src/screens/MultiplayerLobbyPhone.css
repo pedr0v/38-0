@@ -303,3 +303,21 @@ html.app-shell .multi-chat-sheet .friends-chat-panel {
   position: static;
   width: 100%;
 }
+
+/* In the bottom sheet of a phone the friends list takes the height of the sheet. The panel already
+   fills it (.room-chat-sheet .chat-panel, MultiplayerShell.css); the list now scrolls in all that its
+   head and the tabs at the foot leave. The cap of the dock (.friends-dock-body, 58vh) belongs to the
+   floating dock and the desktop drawer: in the sheet it cut the list mid-row over a blank band. The
+   collapse button gets a 44px target there too. */
+@media (max-width: 640px) {
+  html.app-shell .multi-chat-sheet .friends-dock-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  html.app-shell .multi-chat-sheet .chat-collapse {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

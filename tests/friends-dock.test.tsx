@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { useState, type ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -11,6 +13,8 @@ import { FriendsDock } from '../src/components/FriendsDock'
 import { L, setLang } from '../src/i18n'
 import { getSupabase } from '../src/lib/supabase'
 import { resetFriendsStore } from '../src/friendsStore'
+import { OverlaySheet } from '../src/components/OverlaySheet'
+import { createCssResolver } from './css-computed'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
 const myUserKey = 'a'.repeat(64)
@@ -332,5 +336,98 @@ describe('FriendsDock', () => {
         clientMessageId: expect.any(String),
       },
     })
+  })
+})
+
+// The sheets the friends dock is drawn with, in the Multi lobby of a phone and in the desktop drawer.
+const DOCK_STYLESHEETS = [
+  'index.css',
+  'components/OverlaySheet.css',
+  'screens/MultiplayerLobbyPhone.css',
+  'screens/MultiplayerShell.css',
+].map((path) => readFileSync(resolve(__dirname, '../src', path), 'utf8'))
+
+describe('FriendsDock in the chat sheet of the Multi lobby', () => {
+  afterEach(() => {
+    document.documentElement.classList.remove('app-shell')
+  })
+
+  async function renderLobbySheet() {
+    const invoke = vi.fn(async (_name: string, options: { body: { action: string } }) => {
+      if (options.body.action === 'overview') {
+        return {
+          data: overview({
+            friends: [friend()],
+            incoming: [{ userKey: requesterUserKey, displayName: 'Convite', isMember: false }],
+            outgoing: [{ userKey: '9'.repeat(64), displayName: 'Enviado', isMember: false }],
+          }),
+          error: null,
+        }
+      }
+      return { data: { ok: true }, error: null }
+    })
+    mockedGetSupabase.mockResolvedValue(clientWithInvoke(invoke) as never)
+    document.documentElement.classList.add('app-shell')
+    // As Multiplayer.tsx mounts it: the dock, open, in a drawer sheet (a bottom sheet on a phone).
+    render(
+      <AuthCtx.Provider value={authValue()}>
+        <OverlaySheet open onClose={noop} desktop="drawer" labelledBy="multi-chat-title" className="room-chat-sheet multi-chat-sheet">
+          <span id="multi-chat-title">Chat com amigos</span>
+          <FriendsDock myUserKey={myUserKey} onOpenProfile={noop} open onOpenChange={noop} />
+        </OverlaySheet>
+      </AuthCtx.Provider>,
+    )
+    await screen.findByText('Enviado')
+    const one = (selector: string) => {
+      const node = document.querySelector(selector)
+      if (!node) throw new Error(`missing ${selector}`)
+      return node
+    }
+    return {
+      panel: one('.multi-chat-sheet .friends-chat-panel'),
+      body: one('.multi-chat-sheet .friends-dock-body'),
+      collapse: one('.multi-chat-sheet .chat-collapse'),
+    }
+  }
+
+  it.each([360, 390, 640])('lets the list fill the bottom sheet at %ipx, with a 44px collapse button', async (width) => {
+    const { panel, body, collapse } = await renderLobbySheet()
+    const resolver = createCssResolver(DOCK_STYLESHEETS, { width })
+    // The panel takes the height of the sheet (MultiplayerShell.css); the list takes what its head and
+    // the tabs leave, and scrolls there. No cap of the viewport cuts it above the tabs.
+    expect(resolver.winners(panel).get('flex')?.value).toBe('1 1 auto')
+    expect(resolver.winners(panel).get('min-height')?.value).toBe('0')
+    expect(resolver.winners(panel).get('max-height')?.value).toBe('none')
+    expect(resolver.winners(body).get('flex')?.value).toBe('1 1 auto')
+    expect(resolver.winners(body).get('min-height')?.value).toBe('0')
+    expect(resolver.winners(body).get('max-height')?.value).toBe('none')
+    expect(resolver.winners(body).get('overflow-y')?.value).toBe('auto')
+    expect(resolver.winners(collapse).get('min-width')?.value).toBe('44px')
+    expect(resolver.winners(collapse).get('min-height')?.value).toBe('44px')
+  })
+
+  it('keeps the drawer of a desktop as it was: the list capped, the collapse button at 34×30', async () => {
+    const { body, collapse } = await renderLobbySheet()
+    for (const width of [641, 1440]) {
+      const resolver = createCssResolver(DOCK_STYLESHEETS, { width })
+      expect(resolver.winners(body).get('max-height')?.value).toBe('min(460px, 58vh)')
+      expect(resolver.winners(collapse).get('min-width')?.value).toBe('34px')
+      expect(resolver.winners(collapse).get('min-height')?.value).toBe('30px')
+    }
+  })
+
+  it('leaves the dock outside the sheet alone on a phone', () => {
+    const invoke = vi.fn(async () => ({ data: overview({ friends: [friend()] }), error: null }))
+    mockedGetSupabase.mockResolvedValue(clientWithInvoke(invoke) as never)
+    document.documentElement.classList.add('app-shell')
+    const view = render(
+      <AuthCtx.Provider value={authValue()}>
+        <FriendsDock myUserKey={myUserKey} onOpenProfile={noop} open onOpenChange={noop} />
+      </AuthCtx.Provider>,
+    )
+    const resolver = createCssResolver(DOCK_STYLESHEETS, { width: 390 })
+    const body = view.container.querySelector('.friends-dock-body')!
+    expect(resolver.winners(body).get('max-height')?.value).toBe('min(460px, 58vh)')
+    expect(resolver.winners(view.container.querySelector('.chat-collapse')!).get('min-height')?.value).toBe('30px')
   })
 })

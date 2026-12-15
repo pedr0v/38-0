@@ -9,8 +9,10 @@
 //
 // After a keyboard focus inside a modal dialog this looks at what is drawn over the control. When a
 // sticky or fixed box that does not hold the control covers its top or its bottom, or the control
-// runs past an edge of its scroll area, the nearest scroll area of the control scrolls by the
-// overlap and a small gap. A focus by touch or by mouse,
+// or its focus ring runs past an edge of its scroll area, the nearest scroll area of the control
+// scrolls by the overlap and a small gap. Firefox scrolls nothing for a control that is partly in
+// view, and no browser scrolls for a ring that is cut while its control is not, so this does it
+// for them. A focus by touch or by mouse,
 // and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
 // `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
 // is never a keyboard focus.
@@ -44,9 +46,25 @@ function pinnedCoverAt(target: HTMLElement, x: number, y: number): HTMLElement |
   return null
 }
 
+/** Whether the target sits in a sticky or fixed box of its scroll area: scrolling does not move it. */
+function pinnedInArea(target: HTMLElement, area: HTMLElement): boolean {
+  for (let node: HTMLElement | null = target; node && node !== area; node = node.parentElement) {
+    if (PINNED.has(getComputedStyle(node).position)) return true
+  }
+  return false
+}
+
+/** How far the target's focus ring reaches past its box, in px: outline width plus offset. */
+function ringReach(target: HTMLElement): number {
+  const style = getComputedStyle(target)
+  if (!style.outlineStyle || style.outlineStyle === 'none') return 0
+  const reach = (parseFloat(style.outlineWidth) || 0) + (parseFloat(style.outlineOffset) || 0)
+  return Math.max(0, reach)
+}
+
 /**
  * How far the scroll area must move so no fixed part covers the target and no edge of the area
- * cuts it: negative scrolls up. A
+ * cuts it or its focus ring: negative scrolls up. A
  * cover in the upper half of the scroll area is a head, in the lower half a foot: a control can sit
  * wholly inside a foot, so the edges of the two boxes alone do not tell.
  */
@@ -70,12 +88,20 @@ function overlapOf(target: HTMLElement, area: HTMLElement): number {
   if (foot < Infinity && rect.bottom > foot) return rect.bottom - foot + FOCUS_CLEARANCE_GAP
   // The scroll area's own edges. The browser scrolls a focused text field only as far as its
   // caret, so a tall field (the copy-paste code of the Pix gift) kept its first line in view and
-  // the rest under the bottom edge of a sheet that has no sticky part. A control the browser left
-  // flush with an edge has nothing cut, so only an overlap of a whole pixel or more counts.
+  // the rest under the bottom edge of a sheet that has no sticky part. Firefox does not scroll at
+  // all for a control partly in view (the actions of the account sheet above its foot), and every
+  // browser leaves a control flush with an edge, where the edge cuts its ring (3px + 2px offset in
+  // the account sheet). So the ring counts as part of the control, and only a cut of a whole pixel
+  // or more scrolls: a ring with room to spare, as `scroll-padding` leaves it, scrolls nothing.
+  // A control of a sticky head (the close button of the account sheet, its ring 1px over the top
+  // edge) stays where it is however far the area scrolls: scrolling would only move the content.
+  if (pinnedInArea(target, area)) return 0
+  const reach = ringReach(target)
   const top = frame.top + area.clientTop
   const bottom = top + area.clientHeight
-  if (top - rect.top >= 1) return rect.top - top - FOCUS_CLEARANCE_GAP
-  if (rect.bottom - bottom >= 1) return rect.bottom - bottom + FOCUS_CLEARANCE_GAP
+  const gap = Math.max(FOCUS_CLEARANCE_GAP, Math.ceil(reach))
+  if (top - (rect.top - reach) >= 1) return rect.top - top - gap
+  if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap
   return 0
 }
 

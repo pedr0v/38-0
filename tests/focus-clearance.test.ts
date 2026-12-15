@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { FOCUS_CLEARANCE_GAP, clearFocusedControl, installFocusClearance } from '../src/focusClearance'
+import { FOCUS_CLEARANCE_GAP, OVERLAY_SCROLLBAR_STRIP, clearFocusedControl, installFocusClearance } from '../src/focusClearance'
 
 // jsdom has no layout. The sheet below is laid out by hand: a scroll area 400px tall at y 100, a
 // sticky head over its first 60px and a sticky foot over its last 60px, and a column of 44px
@@ -223,8 +223,9 @@ describe('clearFocusedControl with a passing notice over the sheet', () => {
     const before = sheet.area.scrollTop
     sheet.buttons[8].focus()
     clearFocusedControl(sheet.buttons[8])
-    // A cover in the upper half of the area is a head: the control goes down below it.
-    expect(sheet.area.scrollTop).toBe(before - (300 - 250) - FOCUS_CLEARANCE_GAP)
+    // The part covers the control's bottom (280-294 of 250-294) and reaches past it: a foot, though
+    // it sits in the upper half of the area. The control goes up above it.
+    expect(sheet.area.scrollTop).toBe(before + (294 - 280) + FOCUS_CLEARANCE_GAP)
   })
 })
 
@@ -251,6 +252,136 @@ describe('clearFocusedControl with a cover over one corner of the control', () =
     sheet.buttons[8].focus()
     clearFocusedControl(sheet.buttons[8])
     expect(before - sheet.area.scrollTop).toBe(200 - 180 + FOCUS_CLEARANCE_GAP)
+  })
+})
+
+// WebKit at 360/390, right after a scroll: its overlay scrollbar answers elementFromPoint with the
+// scroll area itself in a 17px strip along the area's right edge (x 373-390 here), over whatever is
+// drawn there, and the area holds the control, so a probe there sees no cover. The options of the
+// campaign ticket and the actions of the account sheet are 14-16px in from that edge.
+const STRIP_START = 390 - 17
+
+function withOverlayScrollbar(sheet: Sheet, button: HTMLButtonElement, inset: number): void {
+  Object.defineProperty(sheet.area, 'clientWidth', { configurable: true, get: () => 390 })
+  Object.defineProperty(sheet.area, 'clientLeft', { configurable: true, get: () => 0 })
+  const own = button.getBoundingClientRect.bind(button)
+  button.getBoundingClientRect = () => {
+    const box = own()
+    return { ...box, left: inset, right: 390 - inset, x: inset, width: 390 - 2 * inset, toJSON: () => ({}) } as DOMRect
+  }
+  const below = document.elementFromPoint
+  document.elementFromPoint = (x: number, y: number) =>
+    x >= STRIP_START && y >= AREA_TOP && y < AREA_TOP + AREA_HEIGHT ? sheet.area : below.call(document, x, y)
+}
+
+describe('clearFocusedControl next to the overlay scrollbar of WebKit', () => {
+  it('looks left of the whole strip the bar takes', () => {
+    expect(OVERLAY_SCROLLBAR_STRIP).toBeGreaterThan(390 - STRIP_START)
+  })
+
+  it.each([14, 15, 16])('brings up a control %ipx in from the edge whose right corner alone is under a pinned box of the foot', (inset) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 380)
+    // A badge over the control's right corner (from x 360), reaching up to 400 over the control (380-424).
+    overlay({ top: 400, bottom: FOOT.bottom, left: 360 }, 'sticky', sheet.area)
+    withOverlayScrollbar(sheet, withRing(sheet.buttons[8]), inset)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop - before).toBe(424 - 400 + FOCUS_CLEARANCE_GAP)
+  })
+
+  it.each([14, 15, 16])('brings down a control %ipx in from the edge whose right corner alone is under a pinned box of the head', (inset) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 180)
+    overlay({ top: HEAD.top, bottom: 200, left: 360 }, 'sticky', sheet.area)
+    withOverlayScrollbar(sheet, withRing(sheet.buttons[8]), inset)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(before - sheet.area.scrollTop).toBe(200 - 180 + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a control clear of the badge where it is, strip or not', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 250)
+    overlay({ top: 400, bottom: FOOT.bottom, left: 360 }, 'sticky', sheet.area)
+    withOverlayScrollbar(sheet, withRing(sheet.buttons[8]), 14)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
+  })
+})
+
+// CRIAR SALA at 360/390: its scroll area runs on under the fixed foot, so the middle of the area is
+// lower than the middle of the part in view. A badge on the lower left corner of a league above that
+// middle was taken for a head, and the sheet went 64-76px the wrong way. Here the area's middle is
+// at 300.
+describe('clearFocusedControl telling a head from a foot by the side of the control', () => {
+  it.each([
+    ['inside the control', 280, 294],
+    ['past its bottom', 280, 310],
+  ])('brings up a control with a badge on its lower left corner %s, above the middle of the area', (_name, top, bottom) => {
+    const sheet = buildSheet()
+    // The control at 250-294.
+    placeButton(sheet, 8, 250)
+    overlay({ top, bottom, right: 40 }, 'sticky', sheet.area)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    // The least scroll: the control's bottom goes the gap above the badge's top.
+    expect(sheet.area.scrollTop - before).toBe(294 - top + FOCUS_CLEARANCE_GAP)
+  })
+
+  it.each([
+    ['inside the control', 320, 336],
+    ['past its top', 310, 340],
+  ])('brings down a control with a badge on its upper left corner %s, below the middle of the area', (_name, top, bottom) => {
+    const sheet = buildSheet()
+    // The control at 320-364.
+    placeButton(sheet, 8, 320)
+    overlay({ top, bottom, right: 40 }, 'sticky', sheet.area)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(before - sheet.area.scrollTop).toBe(bottom - 320 + FOCUS_CLEARANCE_GAP)
+  })
+})
+
+// Tab brings a control in from below only until its bottom meets the bottom edge of the area, which
+// is also the bottom of a sticky `bottom: 0` foot (CRIAR SALA's CTA on a phone, the actions of the
+// Home setup). Firefox and WebKit leave it a little past that edge. The foot then reaches past the
+// control's top only, as a head would: the edge it sits on says it is a foot.
+describe('clearFocusedControl with a control brought in from below a sticky bottom: 0 foot', () => {
+  it.each([
+    ['flush with the bottom of the foot', 456, BUTTON_HEIGHT],
+    ['past the bottom of the foot', 470, BUTTON_HEIGHT],
+    ['taller than the foot', 430, 100],
+  ])('brings up a control %s until it clears the foot', (_name, top, height) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, top)
+    const button = sheet.buttons[8]
+    const atRest = AREA_TOP + ROW + 8 * ROW
+    button.getBoundingClientRect = () => rect(atRest - sheet.area.scrollTop, atRest - sheet.area.scrollTop + height)
+    const before = sheet.area.scrollTop
+    button.focus()
+    clearFocusedControl(button)
+    expect(sheet.area.scrollTop - before).toBe(top + height - FOOT.top + FOCUS_CLEARANCE_GAP)
+    expect(button.getBoundingClientRect().bottom).toBe(FOOT.top - FOCUS_CLEARANCE_GAP)
+  })
+
+  it('still brings down a control under a sticky top: 0 head that ends past the control', () => {
+    const sheet = buildSheet()
+    // Shift+Tab mirror: the control's top meets the top edge, the head's top, and the head reaches
+    // past the control's bottom only.
+    placeButton(sheet, 8, AREA_TOP)
+    const button = sheet.buttons[8]
+    const atRest = AREA_TOP + ROW + 8 * ROW
+    button.getBoundingClientRect = () => rect(atRest - sheet.area.scrollTop, atRest - sheet.area.scrollTop + 30)
+    button.focus()
+    clearFocusedControl(button)
+    expect(button.getBoundingClientRect().top).toBe(HEAD.bottom + FOCUS_CLEARANCE_GAP)
   })
 })
 
@@ -480,7 +611,8 @@ describe('clearFocusedControl with the focus ring at an edge of the scroll area'
     head.style.position = 'sticky'
     area.prepend(head)
     head.append(action)
-    // The close button of the account sheet: 4px under the top edge, its 5px ring 1px over it.
+    // A control of a sticky head 4px under the top edge, its 5px ring 1px over it (the close button
+    // of the account sheet sat so before #63; it now sits 6px under, its ring 1px inside).
     action.getBoundingClientRect = () => rect(ACCOUNT.top + 4, ACCOUNT.top + 4 + ACTION_HEIGHT)
     area.scrollTop = 215
     action.focus()

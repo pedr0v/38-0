@@ -88,13 +88,31 @@ function scrollAreaOf(target: HTMLElement, dialog: Element): HTMLElement | null 
 /** A fixed bar of a page that stays put while a part of the page is open: it covers that part too. */
 const PAGE_COVER = '[data-focus-cover]'
 
-/** A live region: a toast or a status line that comes and goes, announced as it changes. */
-const LIVE_REGION = '[role="status"],[role="alert"],[aria-live]:not([aria-live="off"])'
+/**
+ * A live region: a toast or a status line that comes and goes, announced as it changes. `aria-live`
+ * counts only as `polite` or `assertive`: an empty or unknown value is `off` for the browser.
+ */
+const LIVE_REGION = '[role="status"],[role="alert"],[aria-live="polite" i],[aria-live="assertive" i]'
+
+/**
+ * Whether a pinned box in a live region is a notice that goes away: only a fixed one is, the pinned
+ * box itself or a fixed box between it and its live region (a toast). A sticky part stays in its
+ * scroll area, so it is a head or a foot even with `role="status"` on its root, and so is a bar of
+ * the page marked `data-focus-cover`, which says it stays put.
+ */
+function isPassingNotice(node: HTMLElement, live: Element): boolean {
+  if (node.matches(PAGE_COVER)) return false
+  for (let box: HTMLElement | null = node; box; box = box.parentElement) {
+    if (getComputedStyle(box).position === 'fixed') return true
+    if (box === live) break
+  }
+  return false
+}
 
 /**
  * The sticky or fixed box drawn at a point over the target, when it does not hold the target. Only a
  * part of the dialog itself counts, the head or the foot that stays where it is: a fixed box outside
- * the dialog, or one in a live region (a toast passing over the sheet), is a notice that goes away,
+ * the dialog, or a fixed one in a live region (a toast passing over the sheet), is a notice that goes away,
  * and the sheet does not move for it (WCAG 2.4.11 is about the author's content that stays put).
  * A part of a page (not a dialog) also counts a pinned bar of the page marked `data-focus-cover`.
  */
@@ -106,9 +124,9 @@ function pinnedCoverAt(target: HTMLElement, dialog: Element, x: number, y: numbe
     if (!PINNED.has(getComputedStyle(node).position)) continue
     if (!dialog.contains(node) && !(node.matches(PAGE_COVER) && !dialog.matches('[aria-modal="true"]'))) return null
     // The pinned box itself is the notice (or sits in one). A live counter inside a sticky foot is
-    // still part of the foot, which stays put.
+    // still part of the foot, which stays put, and so is a sticky foot whose root is the live region.
     const live = node.closest(LIVE_REGION)
-    if (live && !live.contains(target)) return null
+    if (live && !live.contains(target) && isPassingNotice(node, live)) return null
     return node
   }
   return null

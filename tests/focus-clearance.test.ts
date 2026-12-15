@@ -155,6 +155,105 @@ describe('clearFocusedControl', () => {
   })
 })
 
+/**
+ * A pinned box laid over the sheet: from `top` to `bottom`, and from `left` to `right` (the whole
+ * 390px width by default). elementFromPoint answers it there and the sheet's layout elsewhere.
+ */
+function overlay(box: { top: number; bottom: number; left?: number; right?: number }, position = 'fixed', parent: HTMLElement = document.body): HTMLElement {
+  const node = document.createElement('div')
+  node.style.position = position
+  node.textContent = 'Saved'
+  parent.append(node)
+  const left = box.left ?? 0
+  const right = box.right ?? 390
+  node.getBoundingClientRect = () => ({ ...rect(box.top, box.bottom), left, right, x: left, width: right - left }) as DOMRect
+  const below = document.elementFromPoint
+  document.elementFromPoint = (x: number, y: number) =>
+    x >= left && x < right && y >= box.top && y < box.bottom ? node : below.call(document, x, y)
+  return node
+}
+
+describe('clearFocusedControl with a passing notice over the sheet', () => {
+  it('leaves the sheet where it is for a toast fixed outside the dialog', () => {
+    const sheet = buildSheet()
+    // The control (250–294) is clear of the head and the foot; a toast of the page covers it.
+    placeButton(sheet, 8, 250)
+    overlay({ top: 240, bottom: 300 })
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
+  })
+
+  it.each([
+    ['role=status', (node: HTMLElement) => node.setAttribute('role', 'status')],
+    ['role=alert', (node: HTMLElement) => node.setAttribute('role', 'alert')],
+    ['aria-live=polite', (node: HTMLElement) => node.setAttribute('aria-live', 'polite')],
+  ])('leaves the sheet where it is for a live region of the dialog (%s) over the control', (_name, mark) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 420)
+    // A notice pinned at the bottom of the sheet, over the control's lower half (440–464 of 420–464).
+    mark(overlay({ top: 440, bottom: 470 }, 'fixed', sheet.dialog))
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
+  })
+
+  it('still clears the control of a sticky foot that holds a live counter', () => {
+    const sheet = buildSheet()
+    // CRIAR SALA (420–464) under the foot (440), where a "3 selected" status line answers the point.
+    placeButton(sheet, 8, 420)
+    const counter = document.createElement('span')
+    counter.setAttribute('role', 'status')
+    sheet.foot.append(counter)
+    const below = document.elementFromPoint
+    document.elementFromPoint = (x: number, y: number) =>
+      y >= FOOT.top && y < FOOT.top + 40 ? counter : below.call(document, x, y)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop - before).toBe(24 + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('still clears the control of a pinned part of the dialog with aria-live="off"', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 250)
+    overlay({ top: 280, bottom: 300 }, 'sticky', sheet.dialog).setAttribute('aria-live', 'off')
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    // A cover in the upper half of the area is a head: the control goes down below it.
+    expect(sheet.area.scrollTop).toBe(before - (300 - 250) - FOCUS_CLEARANCE_GAP)
+  })
+})
+
+describe('clearFocusedControl with a cover over one corner of the control', () => {
+  it('brings up a control whose right corner alone is under a pinned box of the foot', () => {
+    const sheet = buildSheet()
+    // The control (380–424) is above the foot (440); a sticky badge from x 350 reaches up to 400.
+    placeButton(sheet, 8, 380)
+    overlay({ top: 400, bottom: FOOT.bottom, left: 350 }, 'sticky', sheet.area)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    // The least scroll that clears it: its bottom goes the gap above the badge, no further.
+    expect(sheet.area.scrollTop - before).toBe(424 - 400 + FOCUS_CLEARANCE_GAP)
+    expect(sheet.buttons[8].getBoundingClientRect().bottom).toBe(400 - FOCUS_CLEARANCE_GAP)
+  })
+
+  it('brings down a control whose left corner alone is under a pinned box of the head', () => {
+    const sheet = buildSheet()
+    // The control (180–224) is below the head (160); a sticky box over x 0–40 reaches down to 200.
+    placeButton(sheet, 8, 180)
+    overlay({ top: HEAD.top, bottom: 200, right: 40 }, 'sticky', sheet.area)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(before - sheet.area.scrollTop).toBe(200 - 180 + FOCUS_CLEARANCE_GAP)
+  })
+})
+
 // The Pix gift at 390x664 in PT: a sheet with no sticky part, scrolling 20-636, whose copy-paste
 // code (a 69px textarea) the browser's own focus scroll left at 606-675, its caret line in view and
 // the rest under the bottom edge.

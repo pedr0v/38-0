@@ -83,15 +83,29 @@ function ringReach(target: HTMLElement): number {
  */
 export const OVERLAY_SCROLLBAR_STRIP = 20
 
+/** The top and the bottom of the part of a scroll area in view, inside its borders, in px. */
+interface AreaEdges {
+  top: number
+  bottom: number
+}
+
 /**
  * Whether a cover over the target is a head (it holds the target down from above) rather than a
- * foot. The side of the target it is on decides: a cover that reaches past the target's top and not
- * its bottom is a head, past its bottom and not its top a foot. A badge shorter than the control
- * is on the side of the control's middle where its own middle is. A cover that spans the whole
- * control, as a foot that holds a control wholly inside it, is a head in the upper half of the
- * scroll area and a foot in the lower half.
+ * foot. An edge of the area in view decides first: a cover that reaches the bottom edge and not the
+ * top one is a foot, the top and not the bottom a head. That holds where the side of the control
+ * can't tell: Tab brings a control in from below only until its bottom meets the bottom edge, which
+ * is also the bottom of a sticky `bottom: 0` foot, so the foot reaches past the control's top only.
+ * A cover that reaches neither edge (a badge, or the foot of an area that runs on under it, as in
+ * CRIAR SALA) goes by the side of the control: past its top and not its bottom is a head, past its
+ * bottom and not its top a foot, and a badge shorter than the control is on the side of the
+ * control's middle where its own middle is. A cover that spans the whole control, as a foot that
+ * holds a control wholly inside it, is a head in the upper half of the scroll area and a foot in the
+ * lower half.
  */
-function coverIsHead(box: DOMRect, rect: DOMRect, frame: DOMRect): boolean {
+function coverIsHead(box: DOMRect, rect: DOMRect, frame: DOMRect, edges: AreaEdges): boolean {
+  const atTop = box.top <= edges.top + 1
+  const atBottom = box.bottom >= edges.bottom - 1
+  if (atTop !== atBottom) return atTop
   const pastTop = box.top < rect.top
   const pastBottom = box.bottom > rect.bottom
   if (pastTop !== pastBottom) return pastTop
@@ -131,11 +145,14 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   const covers = columns
     .flatMap((x) => probes.map((y) => pinnedCoverAt(target, dialog, x, y)))
     .filter((cover): cover is HTMLElement => cover !== null)
+  const top = frame.top + area.clientTop
+  const bottom = top + area.clientHeight
+  const inView = { top: Math.max(top, 0), bottom: Math.min(bottom, window.innerHeight) }
   let head = -Infinity
   let foot = Infinity
   for (const cover of covers) {
     const box = cover.getBoundingClientRect()
-    if (coverIsHead(box, rect, frame)) head = Math.max(head, box.bottom)
+    if (coverIsHead(box, rect, frame, inView)) head = Math.max(head, box.bottom)
     else foot = Math.min(foot, box.top)
   }
   const gap = Math.max(FOCUS_CLEARANCE_GAP, Math.ceil(reach))
@@ -148,11 +165,9 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   // browser leaves a control flush with an edge, where the edge cuts its ring (3px + 2px offset in
   // the account sheet). So the ring counts as part of the control, and only a cut of a whole pixel
   // or more scrolls: a ring with room to spare, as `scroll-padding` leaves it, scrolls nothing.
-  // A control of a sticky head (the close button of the account sheet, its ring 1px over the top
+  // A control of a sticky head (the close button of the account sheet, its ring right under the top
   // edge) stays where it is however far the area scrolls: scrolling would only move the content.
   if (pinnedInArea(target, area)) return 0
-  const top = frame.top + area.clientTop
-  const bottom = top + area.clientHeight
   if (top - (rect.top - reach) >= 1) return rect.top - top - gap
   if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap
   return 0

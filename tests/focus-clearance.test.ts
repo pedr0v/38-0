@@ -349,6 +349,42 @@ describe('clearFocusedControl telling a head from a foot by the side of the cont
   })
 })
 
+// Tab brings a control in from below only until its bottom meets the bottom edge of the area, which
+// is also the bottom of a sticky `bottom: 0` foot (CRIAR SALA's CTA on a phone, the actions of the
+// Home setup). Firefox and WebKit leave it a little past that edge. The foot then reaches past the
+// control's top only, as a head would: the edge it sits on says it is a foot.
+describe('clearFocusedControl with a control brought in from below a sticky bottom: 0 foot', () => {
+  it.each([
+    ['flush with the bottom of the foot', 456, BUTTON_HEIGHT],
+    ['past the bottom of the foot', 470, BUTTON_HEIGHT],
+    ['taller than the foot', 430, 100],
+  ])('brings up a control %s until it clears the foot', (_name, top, height) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, top)
+    const button = sheet.buttons[8]
+    const atRest = AREA_TOP + ROW + 8 * ROW
+    button.getBoundingClientRect = () => rect(atRest - sheet.area.scrollTop, atRest - sheet.area.scrollTop + height)
+    const before = sheet.area.scrollTop
+    button.focus()
+    clearFocusedControl(button)
+    expect(sheet.area.scrollTop - before).toBe(top + height - FOOT.top + FOCUS_CLEARANCE_GAP)
+    expect(button.getBoundingClientRect().bottom).toBe(FOOT.top - FOCUS_CLEARANCE_GAP)
+  })
+
+  it('still brings down a control under a sticky top: 0 head that ends past the control', () => {
+    const sheet = buildSheet()
+    // Shift+Tab mirror: the control's top meets the top edge, the head's top, and the head reaches
+    // past the control's bottom only.
+    placeButton(sheet, 8, AREA_TOP)
+    const button = sheet.buttons[8]
+    const atRest = AREA_TOP + ROW + 8 * ROW
+    button.getBoundingClientRect = () => rect(atRest - sheet.area.scrollTop, atRest - sheet.area.scrollTop + 30)
+    button.focus()
+    clearFocusedControl(button)
+    expect(button.getBoundingClientRect().top).toBe(HEAD.bottom + FOCUS_CLEARANCE_GAP)
+  })
+})
+
 // The Pix gift at 390x664 in PT: a sheet with no sticky part, scrolling 20-636, whose copy-paste
 // code (a 69px textarea) the browser's own focus scroll left at 606-675, its caret line in view and
 // the rest under the bottom edge.
@@ -575,7 +611,8 @@ describe('clearFocusedControl with the focus ring at an edge of the scroll area'
     head.style.position = 'sticky'
     area.prepend(head)
     head.append(action)
-    // The close button of the account sheet: 4px under the top edge, its 5px ring 1px over it.
+    // A control of a sticky head 4px under the top edge, its 5px ring 1px over it (the close button
+    // of the account sheet sat so before #63; it now sits 6px under, its ring 1px inside).
     action.getBoundingClientRect = () => rect(ACCOUNT.top + 4, ACCOUNT.top + 4 + ACTION_HEIGHT)
     area.scrollTop = 215
     action.focus()

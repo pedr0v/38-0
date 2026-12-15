@@ -113,7 +113,7 @@ beforeAll(() => {
     '--engine-version=7,8', `--out-dir=${dir}`], { stdio: 'pipe' })
   v8 = readExport(8)
   v7 = readExport(7)
-}, 120_000)
+}, SLOW_CHILD_TIMEOUT_MS)
 
 afterAll(() => {
   if (dir) rmSync(dir, { recursive: true, force: true })

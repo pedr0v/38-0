@@ -125,6 +125,26 @@ describe('radius tokens', () => {
     expect(find(rulesOf('src/screens/GameEditorial.css'), '.final-paper.campaign-edition')['border-radius']).toBe('var(--radius-md)')
   })
 
+  it('rounds the club editor controls and the live ticker box, and keeps the club entries square', () => {
+    const sm = 'var(--radius-sm)'
+    const editor = rulesOf('src/components/ClubCustomizer.css')
+    expect(find(editor, '.club-controls input')['border-radius']).toBe(sm)
+    expect(find(editor, '.club-controls textarea')['border-radius']).toBe(sm)
+    expect(find(editor, '.club-customizer .club-options>button')['border-radius']).toBe(sm)
+    expect(find(editor, '.club-savebar .btn')['border-radius']).toBe(sm)
+    // The label draws the frame of the initials; a fully rounded input would notch its divider.
+    expect(find(editor, '#club-crest>label')['border-radius']).toBe(sm)
+    expect(find(editor, '#club-crest>label input')['border-radius']).toBe(`0 calc(${sm} - 2px) calc(${sm} - 2px) 0`)
+    expect(find(INDEX, '.live-ticker')['border-radius']).toBe(sm)
+    // No other rule of the editor, in any media query, squares one of these controls again.
+    const squared = editor.filter((rule) => /^0(px)?$/.test(declared(rule)['border-radius'] ?? ''))
+    expect(squared.map((rule) => rule.selector)).toEqual([])
+    // Stadium banner and tifo: decoration, square on purpose.
+    const identity = rulesOf('src/components/ClubIdentity.css')
+    expect(find(identity, '.club-entry.is-banner')['border-radius']).toBe('0')
+    expect(find(identity, '.club-entry.is-tifo')['border-radius']).toBe('0')
+  })
+
   it('says why next to every square corner left on purpose', () => {
     // A square corner that stays (a full-screen sheet, a row clipped by a rounded parent, a frame cut
     // by clip-path) carries a comment on the line above it or on its own line.

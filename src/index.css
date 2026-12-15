@@ -2937,6 +2937,7 @@ body .app:has(.multiplayer-screen) {
   max-height: 190px;
   overflow-y: auto;
   border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
   background: var(--paper-card);
   padding: 6px;
 }

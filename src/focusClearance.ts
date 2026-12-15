@@ -35,13 +35,27 @@ function scrollAreaOf(target: HTMLElement, dialog: Element): HTMLElement | null 
   return null
 }
 
-/** The sticky or fixed box drawn at a point over the target, when it does not hold the target. */
-function pinnedCoverAt(target: HTMLElement, x: number, y: number): HTMLElement | null {
+/** A live region: a toast or a status line that comes and goes, announced as it changes. */
+const LIVE_REGION = '[role="status"],[role="alert"],[aria-live]:not([aria-live="off"])'
+
+/**
+ * The sticky or fixed box drawn at a point over the target, when it does not hold the target. Only a
+ * part of the dialog itself counts, the head or the foot that stays where it is: a fixed box outside
+ * the dialog, or one in a live region (a toast passing over the sheet), is a notice that goes away,
+ * and the sheet does not move for it (WCAG 2.4.11 is about the author's content that stays put).
+ */
+function pinnedCoverAt(target: HTMLElement, dialog: Element, x: number, y: number): HTMLElement | null {
   const hit = document.elementFromPoint(x, y)
   if (!(hit instanceof HTMLElement) || target.contains(hit) || hit.contains(target)) return null
   for (let node: HTMLElement | null = hit; node; node = node.parentElement) {
     if (node.contains(target)) return null
-    if (PINNED.has(getComputedStyle(node).position)) return node
+    if (!PINNED.has(getComputedStyle(node).position)) continue
+    if (!dialog.contains(node)) return null
+    // The pinned box itself is the notice (or sits in one). A live counter inside a sticky foot is
+    // still part of the foot, which stays put.
+    const live = node.closest(LIVE_REGION)
+    if (live && !live.contains(target)) return null
+    return node
   }
   return null
 }
@@ -68,20 +82,23 @@ function ringReach(target: HTMLElement): number {
  * cover in the upper half of the scroll area is a head, in the lower half a foot: a control can sit
  * wholly inside a foot, so the edges of the two boxes alone do not tell.
  */
-function overlapOf(target: HTMLElement, area: HTMLElement): number {
+function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): number {
   const rect = target.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return 0
   const frame = area.getBoundingClientRect()
   const middle = (frame.top + frame.bottom) / 2
-  const x = Math.min(Math.max(rect.left + rect.width / 2, 0), window.innerWidth - 1)
+  const inWindow = (x: number) => Math.min(Math.max(x, 0), window.innerWidth - 1)
+  // The middle of the control and 1px inside its left and right edges: a box over one corner of
+  // the ring (a rounded foot, a badge in the corner of a head) misses the middle column.
+  const columns = [...new Set([rect.left + rect.width / 2, rect.left + 1, rect.right - 1].map(inWindow))]
   // The ring counts as part of the control here too: a control that ends right above a sticky foot
   // (the second draft card of the campaign ticket in Firefox at 360x640, 0.4px over its foot) has its
   // ring under the foot while none of its own points is, so the points 1px inside the ring look too.
   const reach = ringReach(target)
   const probes = [rect.top + 1, rect.top + rect.height / 2, rect.bottom - 1]
   if (reach >= 1) probes.push(rect.top - reach + 1, rect.bottom + reach - 1)
-  const covers = probes
-    .map((y) => pinnedCoverAt(target, x, y))
+  const covers = columns
+    .flatMap((x) => probes.map((y) => pinnedCoverAt(target, dialog, x, y)))
     .filter((cover): cover is HTMLElement => cover !== null)
   let head = -Infinity
   let foot = Infinity
@@ -139,7 +156,7 @@ export function clearFocusedControl(target: HTMLElement): void {
   // Twice at most: a control pushed out from under the foot can land under the head when the
   // free band is shorter than the control. The second pass then shows its top.
   for (let pass = 0; pass < 2; pass += 1) {
-    const delta = overlapOf(target, area)
+    const delta = overlapOf(target, area, dialog)
     if (Math.abs(delta) < 1) return
     const before = area.scrollTop
     scrollAreaBy(area, delta)

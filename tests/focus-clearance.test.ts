@@ -212,7 +212,7 @@ describe('clearFocusedControl at the edges of a scroll area with no sticky part'
     expect(code.getBoundingClientRect().top).toBe(PANEL.top + FOCUS_CLEARANCE_GAP)
   })
 
-  it('leaves a control flush with an edge, or less than a pixel over it, where it is', () => {
+  it('leaves a control with no ring flush with an edge, or less than a pixel over it, where it is', () => {
     for (const bottom of [PANEL.bottom, PANEL.bottom + 0.6]) {
       const { panel, code } = buildGiftSheet(bottom - CODE_HEIGHT + 100)
       panel.scrollTop = 100
@@ -221,6 +221,113 @@ describe('clearFocusedControl at the edges of a scroll area with no sticky part'
       expect(panel.scrollTop).toBe(100)
       document.body.replaceChildren()
     }
+  })
+})
+
+// The account sheet at 360x640: its scroll area ends at y 590, right above the foot (a sibling of
+// the area, not a sticky part). Its actions are 44px buttons with a 3px ring 2px out (5px past the
+// box). Firefox scrolls nothing when Tab focuses a button that is partly in view, and no browser
+// scrolls for a button that is in view when only its ring is cut.
+const ACCOUNT = { top: 95, bottom: 590 }
+const ACTION_HEIGHT = 44
+const ACCOUNT_CONTENT = 1200
+const RING = 3 + 2
+
+function buildAccountSheet(actionTopAtRest: number, ring = true) {
+  const dialog = document.createElement('div')
+  dialog.setAttribute('role', 'dialog')
+  dialog.setAttribute('aria-modal', 'true')
+  const area = document.createElement('div')
+  area.style.overflowY = 'auto'
+  const action = document.createElement('button')
+  action.textContent = 'PRESENTEAR UM AMIGO'
+  if (ring) {
+    action.style.outlineStyle = 'solid'
+    action.style.outlineWidth = '3px'
+    action.style.outlineOffset = '2px'
+  }
+  area.append(action)
+  dialog.append(area)
+  document.body.append(dialog)
+  let scrollTop = 0
+  const height = ACCOUNT.bottom - ACCOUNT.top
+  Object.defineProperty(area, 'scrollTop', {
+    configurable: true,
+    get: () => scrollTop,
+    set: (value: number) => {
+      scrollTop = Math.max(0, Math.min(value, ACCOUNT_CONTENT - height))
+    },
+  })
+  Object.defineProperty(area, 'scrollHeight', { configurable: true, get: () => ACCOUNT_CONTENT })
+  Object.defineProperty(area, 'clientHeight', { configurable: true, get: () => height })
+  area.getBoundingClientRect = () => rect(ACCOUNT.top, ACCOUNT.bottom)
+  action.getBoundingClientRect = () => rect(actionTopAtRest - scrollTop, actionTopAtRest - scrollTop + ACTION_HEIGHT)
+  document.elementFromPoint = (_x: number, y: number) => {
+    const box = action.getBoundingClientRect()
+    return y >= box.top && y < box.bottom ? action : area
+  }
+  // The action sits `under` px below the bottom edge (negative: above it) with the area at scrollTop 300.
+  const placeUnder = (under: number) => {
+    area.scrollTop = 300
+    actionTopAtRest = ACCOUNT.bottom + under - ACTION_HEIGHT + 300
+  }
+  return { area, action, placeUnder }
+}
+
+describe('clearFocusedControl with the focus ring at an edge of the scroll area', () => {
+  it('brings an action of the account sheet 2px or 20px under the edge up, ring and all', () => {
+    for (const under of [2, 20]) {
+      const { area, action, placeUnder } = buildAccountSheet(0)
+      placeUnder(under)
+      action.focus()
+      clearFocusedControl(action)
+      const box = action.getBoundingClientRect()
+      expect(box.bottom).toBe(ACCOUNT.bottom - FOCUS_CLEARANCE_GAP)
+      expect(box.bottom + RING).toBeLessThan(ACCOUNT.bottom)
+      expect(area.scrollTop).toBe(300 + under + FOCUS_CLEARANCE_GAP)
+      document.body.replaceChildren()
+    }
+  })
+
+  it('brings up an action that is in view but whose ring the edge cuts', () => {
+    for (const under of [0, 0.6, -2, -4]) {
+      const { action, placeUnder } = buildAccountSheet(0)
+      placeUnder(under)
+      action.focus()
+      clearFocusedControl(action)
+      expect(action.getBoundingClientRect().bottom).toBeCloseTo(ACCOUNT.bottom - FOCUS_CLEARANCE_GAP)
+      document.body.replaceChildren()
+    }
+  })
+
+  it('leaves an action whose ring has room, as scroll-padding-bottom: 8px leaves it in Chromium and WebKit', () => {
+    for (const under of [-8, -4.5]) {
+      const { area, action, placeUnder } = buildAccountSheet(0)
+      placeUnder(under)
+      action.focus()
+      clearFocusedControl(action)
+      expect(area.scrollTop).toBe(300)
+      document.body.replaceChildren()
+    }
+  })
+
+  it('brings down an action whose ring the top edge cuts', () => {
+    const { area, action } = buildAccountSheet(300 + ACCOUNT.top + 1)
+    area.scrollTop = 300
+    action.focus()
+    clearFocusedControl(action)
+    expect(action.getBoundingClientRect().top).toBe(ACCOUNT.top + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('keeps the gap at least as wide as a ring wider than it', () => {
+    const { area, action, placeUnder } = buildAccountSheet(0)
+    action.style.outlineWidth = '6px'
+    action.style.outlineOffset = '4px'
+    placeUnder(0)
+    action.focus()
+    clearFocusedControl(action)
+    expect(action.getBoundingClientRect().bottom).toBe(ACCOUNT.bottom - 10)
+    expect(area.scrollTop).toBe(310)
   })
 })
 
@@ -276,5 +383,24 @@ describe('installFocusClearance', () => {
     gift.code.focus()
     flush()
     expect(gift.panel.scrollTop).toBeGreaterThan(4)
+  })
+
+  it('scrolls the account sheet on Tab where Firefox leaves an action 2px under the edge, and not on a tap', () => {
+    const flush = runFrames()
+    const sheet = buildAccountSheet(0)
+    sheet.placeUnder(2)
+    vi.spyOn(sheet.action, 'matches').mockImplementation((selector) => selector === ':focus-visible')
+    sheet.action.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    sheet.action.focus()
+    flush()
+    expect(sheet.area.scrollTop).toBe(300)
+
+    sheet.action.blur()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+    sheet.action.focus()
+    expect(sheet.area.scrollTop).toBe(300)
+    flush()
+    expect(sheet.action.getBoundingClientRect().bottom + RING).toBeLessThan(ACCOUNT.bottom)
+    expect(sheet.area.scrollTop).toBe(300 + 2 + FOCUS_CLEARANCE_GAP)
   })
 })

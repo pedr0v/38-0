@@ -25,6 +25,7 @@ import { BUNDESLIGA_HISTORY_V8_DIGESTS } from '../supabase/functions/_shared/bun
 import { SUDAMERICANA_EXPANSION_V8_DIGESTS } from '../supabase/functions/_shared/sudamericanaExpansionCatalogV8.generated'
 import { catalogPoolRef, roomCatalogPoolRef } from '../supabase/functions/_shared/catalogReplayPool'
 import { replayPoolContentHash } from '../supabase/functions/_shared/replayPoolHash'
+import { SLOW_CHILD_TIMEOUT_MS, spawnTimeoutMs } from './spawn-timeout'
 
 type ExportItem = { group: string, body: string, objectPath: string }
 
@@ -112,7 +113,7 @@ beforeAll(() => {
     '--engine-version=7,8', `--out-dir=${dir}`], { stdio: 'pipe' })
   v8 = readExport(8)
   v7 = readExport(7)
-}, 120_000)
+}, SLOW_CHILD_TIMEOUT_MS)
 
 afterAll(() => {
   if (dir) rmSync(dir, { recursive: true, force: true })
@@ -247,7 +248,7 @@ describe('`npm run replay-pools:upload` without credentials', () => {
     delete env.SUPABASE_URL
     delete env.SUPABASE_SERVICE_ROLE_KEY
     return spawnSync('npm', ['run', 'replay-pools:upload', '--', `--out-dir=${outDir}`],
-      { cwd: root, env, encoding: 'utf8', timeout: 60_000 })
+      { cwd: root, env, encoding: 'utf8', timeout: spawnTimeoutMs() })
   }
 
   // What the script reads, copied aside, with one player of one v8 squad changed.
@@ -268,7 +269,7 @@ describe('`npm run replay-pools:upload` without credentials', () => {
     expect(run.stderr).not.toContain('Refusing to upload')
     expect(run.stderr).not.toContain(NETWORK_MARK)
     expect(run.stdout).not.toMatch(/^(uploaded|unchanged) /m)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 
   it('refuses other v8 squads before it asks for credentials, and exits non-zero', () => {
     const run = runUpload(checkoutWithOtherSquads(), join(dir, 'upload-b'))
@@ -281,7 +282,7 @@ describe('`npm run replay-pools:upload` without credentials', () => {
     expect(run.stderr).not.toContain('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required')
     expect(run.stderr).not.toContain(NETWORK_MARK)
     expect(run.stdout).not.toMatch(/^(uploaded|unchanged) /m)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 })
 
 // Catalog revision B (`v8-league-positions`): six immutable room objects whose digests are frozen in
@@ -293,7 +294,7 @@ describe('the export of catalog revision B (v8-league-positions)', () => {
 
   function exportB(root: string, outDir: string) {
     return spawnSync(process.execPath, ['scripts/build-engine-bundle.mjs', '--skip-engine', '--export-replay-pools', '--positions-catalog',
-      `--out-dir=${outDir}`], { cwd: root, encoding: 'utf8', timeout: 100_000 })
+      `--out-dir=${outDir}`], { cwd: root, encoding: 'utf8', timeout: spawnTimeoutMs(SLOW_CHILD_TIMEOUT_MS) })
   }
 
   beforeAll(() => {
@@ -304,7 +305,7 @@ describe('the export of catalog revision B (v8-league-positions)', () => {
     expect(readdirSync(join(out, 'v8'))).toEqual(['revisions'])
     expect(readdirSync(join(out, 'v8/revisions'))).toEqual([POSITION_CATALOG_REVISION])
     b = readExportDir(out, B_PATH)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 
   it('writes exactly the six registered room objects, each at its immutable key, with the manifest digest', () => {
     expect(Object.keys(POSITION_V8_DIGESTS).sort()).toEqual(POSITION_CATALOG_LEAGUES.map((league) => `multi-${league}`).sort())
@@ -390,14 +391,14 @@ describe('the export of catalog revision B (v8-league-positions)', () => {
     // The same copy still exports A, group by group, as LEGACY_V8_DIGESTS.
     const aOut = join(dir, 'positions-drift-a')
     const a = spawnSync(process.execPath, ['scripts/build-engine-bundle.mjs', '--skip-engine', '--export-replay-pools', '--engine-version=8',
-      `--out-dir=${aOut}`], { cwd: copy, encoding: 'utf8', timeout: 100_000 })
+      `--out-dir=${aOut}`], { cwd: copy, encoding: 'utf8', timeout: spawnTimeoutMs() })
     expect(a.status, a.stderr).toBe(0)
     const legacy = readExportDir(aOut, 'v8')
     expect(legacy).toHaveLength(27)
     expect(Object.fromEntries(legacy.map((item) => [item.group, replayPoolBodyDigest(item.body)]))).toEqual({ ...LEGACY_V8_DIGESTS })
     expect(pinnedAliasDrift(legacy, LEGACY_V8_DIGESTS)).toEqual([])
     expect(readFileSync(manifestPath).equals(manifestBefore)).toBe(true)
-  }, 240_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 })
 
 // Catalog revision C (`v8-bundesliga-history`): one immutable room object, multi-bundesliga, whose
@@ -408,7 +409,7 @@ describe('the export of catalog revision C (v8-bundesliga-history)', () => {
 
   function exportC(root: string, outDir: string) {
     return spawnSync(process.execPath, ['scripts/build-engine-bundle.mjs', '--skip-engine', '--export-replay-pools', `--catalog-revision=${C}`,
-      `--out-dir=${outDir}`], { cwd: root, encoding: 'utf8', timeout: 100_000 })
+      `--out-dir=${outDir}`], { cwd: root, encoding: 'utf8', timeout: spawnTimeoutMs() })
   }
 
   it('writes only the Bundesliga room object, with the manifest digest, and B\'s Bundesliga inside it', () => {
@@ -425,7 +426,7 @@ describe('the export of catalog revision C (v8-bundesliga-history)', () => {
     expect(positionCatalogDrift(items, BUNDESLIGA_HISTORY_V8_DIGESTS, C)).toEqual([])
     const squads = JSON.parse(items[0].body).pools['bundesliga:base'] as { id: string }[]
     expect(squads).toHaveLength(41 + 89)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 
   // The command itself, in a copy where one frozen C squad changed: it refuses before writing.
   it('refuses another C squad before writing anything and never rewrites the manifest', () => {
@@ -444,7 +445,7 @@ describe('the export of catalog revision C (v8-bundesliga-history)', () => {
     expect(run.stdout).not.toMatch(/^exported /m)
     expect(existsSync(join(out, 'v8'))).toBe(false)
     expect(readFileSync(manifestPath).equals(manifestBefore)).toBe(true)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 })
 
 // Catalog revision D (`v8-sudamericana-expansion`): one immutable room object, multi-sudamericana,
@@ -456,7 +457,7 @@ describe('the export of catalog revision D (v8-sudamericana-expansion)', () => {
 
   function exportD(root: string, outDir: string) {
     return spawnSync(process.execPath, ['scripts/build-engine-bundle.mjs', '--skip-engine', '--export-replay-pools', `--catalog-revision=${D}`,
-      `--out-dir=${outDir}`], { cwd: root, encoding: 'utf8', timeout: 100_000 })
+      `--out-dir=${outDir}`], { cwd: root, encoding: 'utf8', timeout: spawnTimeoutMs() })
   }
 
   it('writes only the Sudamericana room object, with the manifest digest, and A\'s 48 finalists first inside it', () => {
@@ -473,7 +474,7 @@ describe('the export of catalog revision D (v8-sudamericana-expansion)', () => {
     expect(positionCatalogDrift(items, SUDAMERICANA_EXPANSION_V8_DIGESTS, D)).toEqual([])
     const squads = JSON.parse(items[0].body).pools['sudamericana:base'] as { id: string }[]
     expect(squads).toHaveLength(48 + 69)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 
   // The command itself, in a copy where one frozen D squad changed: it refuses before writing.
   it('refuses another D squad before writing anything and never rewrites the manifest', () => {
@@ -492,5 +493,5 @@ describe('the export of catalog revision D (v8-sudamericana-expansion)', () => {
     expect(run.stdout).not.toMatch(/^exported /m)
     expect(existsSync(join(out, 'v8'))).toBe(false)
     expect(readFileSync(manifestPath).equals(manifestBefore)).toBe(true)
-  }, 120_000)
+  }, SLOW_CHILD_TIMEOUT_MS)
 })

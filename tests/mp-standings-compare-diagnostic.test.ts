@@ -840,6 +840,10 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
       '--allow-env', '--allow-read', '--allow-write', join(repo, 'scripts/mp-refactor/standings-compare.ts'), ...args,
     ]
     const result = spawnSync('sh', ['-c', `umask ${options.umask ?? '022'}; exec deno "$@"`, 'sh', ...deno], {
+      // A fixed limit, not spawnTimeoutMs(): each test runs two or more of these children before its first
+      // assertion and spawnSync does not throw on a timeout, so a share of the test's timeout per child would
+      // let a hung Deno hold the test for several times its timeout. This file runs only in CI's `functions`
+      // job (15 min) and not in the private-suite gate, where 2 x 120 s fails with both children's stderr.
       cwd, encoding: 'utf8', timeout: 120_000,
       env: { ...process.env, NO_COLOR: '1', MP_SETTLEMENT_DB_URL: SECRET_URL, FAKE_PG_SCENARIO: join(cwd, 'scenario.json'), FAKE_PG_WRITES: join(cwd, 'writes.jsonl') },
     })

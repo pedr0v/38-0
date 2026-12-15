@@ -25,6 +25,7 @@ import type { GameConfig } from '../src/screens/Home'
 import { multiplayerReplayPoolPath, readReplayPoolFile } from '../supabase/functions/_shared/multiplayerAutoDrafts'
 import { honestConfirm } from './mpRoomPools'
 import { SEASON_7_DAY } from './season7'
+import { SLOW_CHILD_TIMEOUT_MS, spawnTimeoutMs } from './spawn-timeout'
 
 // Substitute only the catalog boundary. Draft, opponent draw and match simulation are real;
 // the override is populated from the staged input and never mutates the cached live array.
@@ -60,7 +61,7 @@ function poolFile(dir: string, league: AmericasLeague) {
 }
 
 function exportPools(root: string, out: string) {
-  execFileSync(process.execPath, ['scripts/build-engine-bundle.mjs', '--skip-engine', '--export-replay-pools', `--out-dir=${out}`], { cwd: root, timeout: 90_000 })
+  execFileSync(process.execPath, ['scripts/build-engine-bundle.mjs', '--skip-engine', '--export-replay-pools', `--out-dir=${out}`], { cwd: root, timeout: spawnTimeoutMs(SLOW_CHILD_TIMEOUT_MS) })
 }
 
 function assertExports(before: string, after: string, version: number, expectedChanges: string[]) {
@@ -141,7 +142,7 @@ beforeAll(async () => {
       pools.set(`candidate:${league}`, exported.map((squad) => byId.get(squad.id)!))
     }
   }
-}, 150_000)
+}, SLOW_CHILD_TIMEOUT_MS)
 
 afterAll(() => {
   if (scratch) rmSync(scratch, { recursive: true, force: true })
@@ -302,7 +303,7 @@ for (const leagueSpec of LEAGUES) {
         const result = spawnSync('deno', ['run', '--cached-only', '--no-check', '--allow-import',
           `--allow-read=${scratch}`, '--allow-env',
           ...DENO_MODULE_FLAGS, 'tests/deno/americas-legacy-room.ts'], {
-          cwd: ROOT, encoding: 'utf8', timeout: 60_000,
+          cwd: ROOT, encoding: 'utf8', timeout: spawnTimeoutMs(),
           input: JSON.stringify({ ...room, capacity, total, path, poolHash: pool!.contentHash, now: SEASON_7_DAY, clientBuildId: CLIENT_BUILD_ID, drafts }),
           env: Object.fromEntries(['PATH', 'HOME', 'DENO_DIR', 'XDG_CACHE_HOME'].flatMap((key) => process.env[key] ? [[key, process.env[key]]] : [])),
         })
@@ -311,6 +312,6 @@ for (const leagueSpec of LEAGUES) {
         console.info('[americas legacy router / mocked DB]', JSON.stringify({ edition, league, stars, seed, poolHash: pool!.contentHash, ...report }))
         expect(report).toMatchObject({ status: 'finished', rounds: total, cpus: capacity - 2, confirmations: 2, progressWrites: 2, poolReads: 1, mockedResultRows: 2 })
       }
-    }, 120_000)
+    }, SLOW_CHILD_TIMEOUT_MS)
   })
 }

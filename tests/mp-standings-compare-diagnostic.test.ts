@@ -41,7 +41,6 @@ import {
   cleanScenario, fakeSql, FIXTURE_COMPETITIONS, FIXTURE_EVENT_ID, FIXTURE_MISMATCH_ID, FIXTURE_NAME_MARKERS, FIXTURE_RELEASE_ID,
   fixtureUserId, mismatchScenario, type ExpectedDelta, type FakeScenario, type FakeWrite,
 } from './mpStandingsCompareFixture'
-import { SLOW_CHILD_TIMEOUT_MS, spawnTimeoutMs } from './spawn-timeout'
 
 /** The operator's cron keeps this many characters of each line (it is not in this repository). */
 const CRON_LINE_MAX = 300
@@ -841,7 +840,11 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
       '--allow-env', '--allow-read', '--allow-write', join(repo, 'scripts/mp-refactor/standings-compare.ts'), ...args,
     ]
     const result = spawnSync('sh', ['-c', `umask ${options.umask ?? '022'}; exec deno "$@"`, 'sh', ...deno], {
-      cwd, encoding: 'utf8', timeout: spawnTimeoutMs(),
+      // A fixed limit, not spawnTimeoutMs(): each test runs two or more of these children before its first
+      // assertion and spawnSync does not throw on a timeout, so a share of the test's timeout per child would
+      // let a hung Deno hold the test for several times its timeout. This file runs only in CI's `functions`
+      // job (15 min) and not in the private-suite gate, where 2 x 120 s fails with both children's stderr.
+      cwd, encoding: 'utf8', timeout: 120_000,
       env: { ...process.env, NO_COLOR: '1', MP_SETTLEMENT_DB_URL: SECRET_URL, FAKE_PG_SCENARIO: join(cwd, 'scenario.json'), FAKE_PG_WRITES: join(cwd, 'writes.jsonl') },
     })
     const idsFile = join(cwd, `standings-compare-mismatch-${FIXTURE_MISMATCH_ID}.txt`)
@@ -912,7 +915,7 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
     expect(Math.abs(Date.parse(document.generated_at) - Date.now())).toBeLessThan(10 * 60_000)
     for (const [path, hash] of Object.entries(document.sources)) expect(hash, path).toBe(createHash('sha256').update(readFileSync(path)).digest('hex'))
     expectNoLeak(text, 'export')
-  }, SLOW_CHILD_TIMEOUT_MS)
+  }, 240_000)
 
   it('explained and clean nights: same exit code and same release row', () => {
     const { scenario, userIds } = mismatchScenario()
@@ -944,7 +947,7 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
     expect(cleanFlagged.stdout[cleanFlagged.stdout.length - 1]).toBe(JSON.stringify({ diagnostic_export: 'none', deltas: 0, removed: 0, kept: 0 }))
     expect(readdirSync(cleanDir)).toEqual([DIAGNOSTIC_ALIAS_KEY_FILE])
     expect([cleanPlain.ids, cleanFlagged.ids]).toEqual([null, null])
-  }, SLOW_CHILD_TIMEOUT_MS)
+  }, 240_000)
 
   it('usage errors and a refused directory: exit codes and rows as without the flag', () => {
     const { scenario } = mismatchScenario()
@@ -980,7 +983,7 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
       expect(existsSync(join(refused.cwd, 'relative'))).toBe(false)
     }
     expect(existsSync(IN_REPO)).toBe(false)
-  }, SLOW_CHILD_TIMEOUT_MS)
+  }, 240_000)
 
   it('an ids file that cannot be written and a compare that dies: as without the flag, and the export is kept', () => {
     const { scenario, userIds } = mismatchScenario()
@@ -1042,7 +1045,7 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
     expect(document.outcome).toEqual({ complete: false, exit_code: null, mismatch: null, release: null })
     expect(document.windows).toHaveLength(WINDOWS - 1)
     expectNoLeak(deadFlagged.stdout.join('\n'), 'terminal')
-  }, SLOW_CHILD_TIMEOUT_MS)
+  }, 240_000)
 
   it('after the read switch (0244), refuses to compare the RPCs with themselves unless --load-legacy', () => {
     const { scenario } = mismatchScenario()
@@ -1061,7 +1064,7 @@ describe.skipIf(!denoAvailable)('standings-compare.ts under Deno, with and witho
     expect(flagged.stderr.trim()).toBe(plain.stderr.trim())
     expect(JSON.parse(flagged.stdout[flagged.stdout.length - 1])).toMatchObject({ diagnostic_export: 'none', deltas: 0 })
     expect(exportsIn(dir)).toEqual([])
-  }, SLOW_CHILD_TIMEOUT_MS)
+  }, 240_000)
 })
 
 describe('the fixture of these tests', () => {

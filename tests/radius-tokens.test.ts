@@ -136,6 +136,10 @@ describe('radius tokens', () => {
     expect(find(editor, '#club-crest>label')['border-radius']).toBe(sm)
     expect(find(editor, '#club-crest>label input')['border-radius']).toBe(`0 calc(${sm} - 2px) calc(${sm} - 2px) 0`)
     expect(find(INDEX, '.live-ticker')['border-radius']).toBe(sm)
+    // In the room, the frame around the ticker draws its box: both round, or the corners show a notch.
+    const room = rulesOf('src/screens/GameEditorial.css')
+    expect(find(room, '.room-other-matches')['border-radius']).toBe(sm)
+    expect(find(room, '.room-other-matches .live-ticker')['border-radius']).toBe(`0 0 calc(${sm} - 2px) calc(${sm} - 2px)`)
     // No other rule of the editor, in any media query, squares one of these controls again.
     const squared = editor.filter((rule) => /^0(px)?$/.test(declared(rule)['border-radius'] ?? ''))
     expect(squared.map((rule) => rule.selector)).toEqual([])

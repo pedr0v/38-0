@@ -129,9 +129,10 @@
 .room-edition .multiplayer-room-side { min-width: 0; }
 .room-edition .live-panel { padding: 18px; }
 .room-broadcast-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 235px; gap: 18px; align-items: start; }
-.room-other-matches { min-width: 0; border: 2px solid var(--ink); }
-.room-other-matches h3 { padding: 12px; background: var(--ink); color: var(--paper); font: 400 20px/1.2 'Anton', sans-serif; text-transform: uppercase; }
-.room-other-matches .live-ticker { margin: 0; border: 0; }
+/* This frame is the box of the ticker here: the heading and the list inside follow its corners. */
+.room-other-matches { min-width: 0; border: 2px solid var(--ink); border-radius: var(--radius-sm); }
+.room-other-matches h3 { border-radius: calc(var(--radius-sm) - 2px) calc(var(--radius-sm) - 2px) 0 0; padding: 12px; background: var(--ink); color: var(--paper); font: 400 20px/1.2 'Anton', sans-serif; text-transform: uppercase; }
+.room-other-matches .live-ticker { margin: 0; border: 0; border-radius: 0 0 calc(var(--radius-sm) - 2px) calc(var(--radius-sm) - 2px); }
 .room-other-matches .live-ticker-row { padding: 12px 8px; border-bottom: 1px solid rgba(var(--ink-rgb), .25); }
 
 /* Shared single-player and multiplayer broadcast. Scores retain their real clock and

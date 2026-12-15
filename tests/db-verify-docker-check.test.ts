@@ -9,6 +9,7 @@ import {
   checkDocker,
   dockerCheckPlan,
 } from '../scripts/dockerAvailability.mjs'
+import { spawnTimeoutMs } from './spawn-timeout'
 
 // db:verify asks `docker info` whether Docker is up before it touches the database. On a CI
 // runner the daemon can take more than 5 s to answer, and the single short try made the `db`
@@ -186,7 +187,7 @@ describe('scripts/verify-migrations.mjs', () => {
 
     const env: Record<string, string> = { PATH: `${bin}:/usr/bin:/bin` }
     if (ci !== undefined) env.CI = ci
-    const result = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', env, timeout: 50_000 })
+    const result = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', env, timeout: spawnTimeoutMs() })
     const read = (name: string) => (existsSync(join(bin, name)) ? readFileSync(join(bin, name), 'utf8') : '')
     return {
       status: result.status,

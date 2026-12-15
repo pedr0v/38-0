@@ -193,6 +193,62 @@ function buildGiftSheet(codeTopAtRest: number) {
   return { panel, code }
 }
 
+// The campaign ticket at 360x640 with the sheet scrolled to its top: Tab from CLÁSSICO focuses
+// ENCICLOPÉDIA, whose box ends 0.4px over the sticky foot in Firefox (11.4px in Chromium). None of
+// the box's own points is under the foot, but its ring (3px + 2px offset) is, 4.6px of it.
+function withRing(button: HTMLButtonElement, width = 3, offset = 2): HTMLButtonElement {
+  button.style.outlineStyle = 'solid'
+  button.style.outlineWidth = `${width}px`
+  button.style.outlineOffset = `${offset}px`
+  return button
+}
+
+describe('clearFocusedControl with the focus ring under a sticky part', () => {
+  it('brings up a control whose ring alone is under the sticky foot, as ENCICLOPÉDIA in Firefox', () => {
+    const sheet = buildSheet()
+    const option = withRing(sheet.buttons[8])
+    placeButton(sheet, 8, FOOT.top - 0.4 - BUTTON_HEIGHT)
+    const before = sheet.area.scrollTop
+    option.focus()
+    clearFocusedControl(option)
+    const after = option.getBoundingClientRect()
+    expect(sheet.area.scrollTop - before).toBeCloseTo(FOCUS_CLEARANCE_GAP - 0.4)
+    expect(after.bottom).toBeCloseTo(FOOT.top - FOCUS_CLEARANCE_GAP)
+    expect(after.bottom + RING).toBeLessThan(FOOT.top)
+  })
+
+  it('leaves a control whose ring clears the foot, as ENCICLOPÉDIA in Chromium', () => {
+    for (const above of [11.4, RING + 0.5]) {
+      const sheet = buildSheet()
+      const option = withRing(sheet.buttons[8])
+      placeButton(sheet, 8, FOOT.top - above - BUTTON_HEIGHT)
+      const before = sheet.area.scrollTop
+      option.focus()
+      clearFocusedControl(option)
+      expect(sheet.area.scrollTop).toBe(before)
+      document.body.replaceChildren()
+    }
+  })
+
+  it('brings down a control whose ring alone is under the sticky head', () => {
+    const sheet = buildSheet()
+    const option = withRing(sheet.buttons[8])
+    placeButton(sheet, 8, HEAD.bottom + 2)
+    option.focus()
+    clearFocusedControl(option)
+    expect(option.getBoundingClientRect().top).toBe(HEAD.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('keeps the gap from a sticky foot at least as wide as a ring wider than it', () => {
+    const sheet = buildSheet()
+    const option = withRing(sheet.buttons[8], 6, 4)
+    placeButton(sheet, 8, FOOT.top - 1 - BUTTON_HEIGHT)
+    option.focus()
+    clearFocusedControl(option)
+    expect(option.getBoundingClientRect().bottom).toBe(FOOT.top - 10)
+  })
+})
+
 describe('clearFocusedControl at the edges of a scroll area with no sticky part', () => {
   it('brings the whole copy-paste code of the Pix gift above the bottom edge', () => {
     const { panel, code } = buildGiftSheet(610.45)

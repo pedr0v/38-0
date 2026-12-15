@@ -46,6 +46,14 @@ function pinnedCoverAt(target: HTMLElement, x: number, y: number): HTMLElement |
   return null
 }
 
+/** Whether the target sits in a sticky or fixed box of its scroll area: scrolling does not move it. */
+function pinnedInArea(target: HTMLElement, area: HTMLElement): boolean {
+  for (let node: HTMLElement | null = target; node && node !== area; node = node.parentElement) {
+    if (PINNED.has(getComputedStyle(node).position)) return true
+  }
+  return false
+}
+
 /** How far the target's focus ring reaches past its box, in px: outline width plus offset. */
 function ringReach(target: HTMLElement): number {
   const style = getComputedStyle(target)
@@ -85,6 +93,9 @@ function overlapOf(target: HTMLElement, area: HTMLElement): number {
   // browser leaves a control flush with an edge, where the edge cuts its ring (3px + 2px offset in
   // the account sheet). So the ring counts as part of the control, and only a cut of a whole pixel
   // or more scrolls: a ring with room to spare, as `scroll-padding` leaves it, scrolls nothing.
+  // A control of a sticky head (the close button of the account sheet, its ring 1px over the top
+  // edge) stays where it is however far the area scrolls: scrolling would only move the content.
+  if (pinnedInArea(target, area)) return 0
   const reach = ringReach(target)
   const top = frame.top + area.clientTop
   const bottom = top + area.clientHeight

@@ -290,6 +290,28 @@ describe('section tabs of the profile customizer on a phone', () => {
     press(tab('Medalha', 336, 70))
     expect(nav.scrollLeft).toBe(0)
   })
+
+  // On a phone `.app` clips its sides with `overflow-x: hidden`, which makes it a scroll container,
+  // and a sticky element sticks to its nearest one: the strip scrolled away with the page and a
+  // Shift+Tab from the first field scrolled the page back up to it. Under the editor `.app` clips
+  // without scrolling, so the strip sticks to the screen. Another screen keeps `hidden`.
+  it.each([320, 360, 390, 640, 641, 760])('lets the strip stick to the screen at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const other = document.createElement('div')
+    other.className = 'app'
+    document.body.append(other)
+    const resolver = createCssResolver(css, { width, hover: false })
+    const declared = (element: Element, property: string) => resolver.winners(element).get(property)?.value
+    const app = view.container.querySelector('.app') as HTMLElement
+    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+    expect(declared(nav, 'position')).toBe('sticky')
+    expect(declared(nav, 'top')).toBe('0')
+    expect(declared(app, 'overflow-x')).toBe(width <= 640 ? 'clip' : undefined)
+    expect(declared(other, 'overflow-x')).toBe(width <= 640 ? 'hidden' : undefined)
+    other.remove()
+  })
 })
 
 // The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the

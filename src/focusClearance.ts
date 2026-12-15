@@ -12,7 +12,14 @@
 // or its focus ring runs past an edge of its scroll area, the nearest scroll area of the control
 // scrolls by the overlap and a small gap. Firefox scrolls nothing for a control that is partly in
 // view, and no browser scrolls for a ring that is cut while its control is not, so this does it
-// for them. A focus by touch or by mouse,
+// for them.
+//
+// A part of a page can ask for the same (`data-focus-clearance`): the club editor's section tabs stick
+// to the top of the screen on a phone, and Shift+Tab left a crest or a theme under them. There the
+// window is the scroll area when no closer one holds the control, and only a sticky or fixed box of
+// that part counts as a cover, or a fixed bar of the page that stays put for as long as the part is
+// open and says so (`data-focus-cover`): the editor's save bar, outside its controls, left a field
+// a few pixels under it in WebKit. A focus by touch or by mouse,
 // and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
 // `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
 // is never a keyboard focus.
@@ -22,6 +29,49 @@ export const FOCUS_CLEARANCE_GAP = 8
 
 const SCROLLING = new Set(['auto', 'scroll', 'overlay'])
 const PINNED = new Set(['sticky', 'fixed'])
+
+/** What keeps its focused control clear: a modal dialog, or a part of a page that asks for it. */
+const SCOPE = '[aria-modal="true"],[data-focus-clearance]'
+
+/** The scroll area of a page: the window. */
+function pageArea(): HTMLElement | null {
+  const page = document.scrollingElement ?? document.documentElement
+  return page instanceof HTMLElement ? page : null
+}
+
+/** A scroll area in window coordinates: its box, and the band it shows inside its borders. */
+interface AreaView {
+  /** The box whose upper and lower halves tell a head from a foot when nothing else does. */
+  frame: { top: number; bottom: number }
+  /** The left edge of the band, inside the border. */
+  left: number
+  top: number
+  bottom: number
+  /**
+   * How much of the top of the band a page keeps for its fixed head, as its `scroll-padding-top`
+   * says: the app's header, over which the club editor's tabs stick. 0 in a scroll area of a dialog.
+   */
+  held: number
+  /**
+   * The same at the bottom, as `scroll-padding-bottom` says: the save bar of the club editor, and the
+   * shell's tab bar under it. A pinned box that reaches into it is a foot.
+   */
+  heldBottom: number
+}
+
+/** Where a scroll area sits in the window. */
+function viewOf(area: HTMLElement): AreaView {
+  // The root's box is the whole document, not the window it shows.
+  if (area === document.scrollingElement || area === document.documentElement) {
+    const style = getComputedStyle(area)
+    const held = parseFloat(style.scrollPaddingTop) || 0
+    const heldBottom = parseFloat(style.scrollPaddingBottom) || 0
+    return { frame: { top: 0, bottom: area.clientHeight }, left: 0, top: 0, bottom: area.clientHeight, held, heldBottom }
+  }
+  const box = area.getBoundingClientRect()
+  const top = box.top + area.clientTop
+  return { frame: box, left: box.left + area.clientLeft, top, bottom: top + area.clientHeight, held: 0, heldBottom: 0 }
+}
 
 function isScrollArea(node: HTMLElement): boolean {
   return SCROLLING.has(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight
@@ -35,6 +85,9 @@ function scrollAreaOf(target: HTMLElement, dialog: Element): HTMLElement | null 
   return null
 }
 
+/** A fixed bar of a page that stays put while a part of the page is open: it covers that part too. */
+const PAGE_COVER = '[data-focus-cover]'
+
 /** A live region: a toast or a status line that comes and goes, announced as it changes. */
 const LIVE_REGION = '[role="status"],[role="alert"],[aria-live]:not([aria-live="off"])'
 
@@ -43,6 +96,7 @@ const LIVE_REGION = '[role="status"],[role="alert"],[aria-live]:not([aria-live="
  * part of the dialog itself counts, the head or the foot that stays where it is: a fixed box outside
  * the dialog, or one in a live region (a toast passing over the sheet), is a notice that goes away,
  * and the sheet does not move for it (WCAG 2.4.11 is about the author's content that stays put).
+ * A part of a page (not a dialog) also counts a pinned bar of the page marked `data-focus-cover`.
  */
 function pinnedCoverAt(target: HTMLElement, dialog: Element, x: number, y: number): HTMLElement | null {
   const hit = document.elementFromPoint(x, y)
@@ -50,7 +104,7 @@ function pinnedCoverAt(target: HTMLElement, dialog: Element, x: number, y: numbe
   for (let node: HTMLElement | null = hit; node; node = node.parentElement) {
     if (node.contains(target)) return null
     if (!PINNED.has(getComputedStyle(node).position)) continue
-    if (!dialog.contains(node)) return null
+    if (!dialog.contains(node) && !(node.matches(PAGE_COVER) && !dialog.matches('[aria-modal="true"]'))) return null
     // The pinned box itself is the notice (or sits in one). A live counter inside a sticky foot is
     // still part of the foot, which stays put.
     const live = node.closest(LIVE_REGION)
@@ -102,7 +156,12 @@ interface AreaEdges {
  * holds a control wholly inside it, is a head in the upper half of the scroll area and a foot in the
  * lower half.
  */
-function coverIsHead(box: DOMRect, rect: DOMRect, frame: DOMRect, edges: AreaEdges): boolean {
+function coverIsHead(
+  box: DOMRect,
+  rect: DOMRect,
+  frame: AreaView['frame'],
+  edges: AreaEdges,
+): boolean {
   const atTop = box.top <= edges.top + 1
   const atBottom = box.bottom >= edges.bottom - 1
   if (atTop !== atBottom) return atTop
@@ -124,7 +183,7 @@ function coverIsHead(box: DOMRect, rect: DOMRect, frame: DOMRect, edges: AreaEdg
 function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): number {
   const rect = target.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return 0
-  const frame = area.getBoundingClientRect()
+  const view = viewOf(area)
   const inWindow = (x: number) => Math.min(Math.max(x, 0), window.innerWidth - 1)
   // The middle of the control and 1px inside its left and right edges: a box over one corner of
   // the ring (a rounded foot, a badge in the corner of a head) misses the middle column. Right
@@ -132,7 +191,7 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   // over whatever is drawn there, so a control 14-16px in from that edge (the campaign ticket, the
   // account sheet) also looks just left of the strip.
   const right = rect.right - 1
-  const clearOfBar = frame.left + area.clientLeft + area.clientWidth - OVERLAY_SCROLLBAR_STRIP - 1
+  const clearOfBar = view.left + area.clientWidth - OVERLAY_SCROLLBAR_STRIP - 1
   const edges = [rect.left + rect.width / 2, rect.left + 1, right]
   if (right > clearOfBar && clearOfBar > rect.left + 1) edges.push(clearOfBar)
   const columns = [...new Set(edges.map(inWindow))]
@@ -145,14 +204,18 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   const covers = columns
     .flatMap((x) => probes.map((y) => pinnedCoverAt(target, dialog, x, y)))
     .filter((cover): cover is HTMLElement => cover !== null)
-  const top = frame.top + area.clientTop
-  const bottom = top + area.clientHeight
-  const inView = { top: Math.max(top, 0), bottom: Math.min(bottom, window.innerHeight) }
+  const { top, bottom } = view
+  // A page's sticky tabs under its fixed header reach the top of the band the page keeps free
+  // (WebKit with the app shell left a name field above the tabs, under the header, where the side of
+  // the control alone took the tabs for a foot and scrolled the field further under them).
+  // The same at the bottom: the editor's save bar sits on the shell's tab bar, so it reaches neither
+  // edge of the window, and a field that ran past the bar into the tab bar took the bar for a head.
+  const inView = { top: Math.max(top, 0) + view.held, bottom: Math.min(bottom, window.innerHeight) - view.heldBottom }
   let head = -Infinity
   let foot = Infinity
   for (const cover of covers) {
     const box = cover.getBoundingClientRect()
-    if (coverIsHead(box, rect, frame, inView)) head = Math.max(head, box.bottom)
+    if (coverIsHead(box, rect, view.frame, inView)) head = Math.max(head, box.bottom)
     else foot = Math.min(foot, box.top)
   }
   const gap = Math.max(FOCUS_CLEARANCE_GAP, Math.ceil(reach))
@@ -192,12 +255,12 @@ function focusFromKeyboard(target: HTMLElement): boolean {
   }
 }
 
-/** Scrolls the target's scroll area until no fixed part of its dialog covers it. */
+/** Scrolls the target's scroll area until no fixed part of its dialog (or page part) covers it. */
 export function clearFocusedControl(target: HTMLElement): void {
   if (!target.isConnected || document.activeElement !== target) return
-  const dialog = target.closest('[aria-modal="true"]')
+  const dialog = target.closest(SCOPE)
   if (!dialog) return
-  const area = scrollAreaOf(target, dialog)
+  const area = scrollAreaOf(target, dialog) ?? (dialog.matches('[aria-modal="true"]') ? null : pageArea())
   if (!area) return
   // Twice at most: a control pushed out from under the foot can land under the head when the
   // free band is shorter than the control. The second pass then shows its top.
@@ -231,7 +294,7 @@ export function installFocusClearance(): void {
   document.addEventListener('touchstart', fromPointer, { capture: true, passive: true })
   document.addEventListener('focusin', (event) => {
     const target = event.target
-    if (!(target instanceof HTMLElement) || !target.closest('[aria-modal="true"]')) return
+    if (!(target instanceof HTMLElement) || !target.closest(SCOPE)) return
     if (!focusFromKeyboard(target)) return
     if (frame) cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => {

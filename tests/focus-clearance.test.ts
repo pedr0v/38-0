@@ -155,6 +155,168 @@ describe('clearFocusedControl', () => {
   })
 })
 
+// A part of a page that asks for the same (`data-focus-clearance`): the club editor on a 390x664
+// phone, scrolled by the window. Its section tabs stick to the top of the screen (y 0–59), and
+// Shift+Tab left a crest or a theme tile under them: Chromium and WebKit with its top at y 0–40,
+// Firefox with all but its last few pixels above the strip's bottom.
+describe('clearFocusedControl in a part of a page', () => {
+  const VIEW = 664
+  const STRIP = { top: 0, bottom: 59 }
+  const TILE = 95
+
+  function buildPage({ marked = true, strip: stripBox = STRIP, header: headerBox = null as { top: number; bottom: number } | null } = {}) {
+    const root = document.documentElement
+    // The app shell's header, fixed over the top of the window outside the editor.
+    const header = document.createElement('header')
+    header.style.position = 'fixed'
+    if (headerBox) document.body.append(header)
+    const part = document.createElement('section')
+    if (marked) part.setAttribute('data-focus-clearance', '')
+    const strip = document.createElement('nav')
+    strip.style.position = 'sticky'
+    const tab = document.createElement('button')
+    tab.textContent = 'Escudo'
+    strip.append(tab)
+    const tile = document.createElement('button')
+    tile.textContent = 'Círculos'
+    part.append(strip, tile)
+    document.body.append(part)
+    let scrollTop = 0
+    const tileAt = 1000
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
+    strip.getBoundingClientRect = () => rect(stripBox.top, stripBox.bottom)
+    tab.getBoundingClientRect = () => rect(stripBox.top + 10, stripBox.bottom - 10)
+    tile.getBoundingClientRect = () => rect(tileAt - scrollTop, tileAt - scrollTop + TILE)
+    document.elementFromPoint = (_x: number, y: number) => {
+      if (headerBox && y >= headerBox.top && y < headerBox.bottom) return header
+      if (y >= stripBox.top && y < stripBox.bottom) return y >= stripBox.top + 10 && y < stripBox.bottom - 10 ? tab : strip
+      if (y >= tileAt - scrollTop && y < tileAt - scrollTop + TILE) return tile
+      return y >= 0 && y < VIEW ? part : null
+    }
+    const place = (top: number) => { scrollTop = tileAt - top }
+    return { root, part, strip, tab, tile, place }
+  }
+
+  afterEach(() => {
+    delete (document as { scrollingElement?: unknown }).scrollingElement
+    delete (document.documentElement as { scrollTop?: unknown }).scrollTop
+    delete (document.documentElement as { clientHeight?: unknown }).clientHeight
+    document.documentElement.style.removeProperty('scroll-padding-top')
+  })
+
+  it.each([
+    { engine: 'Chromium and WebKit', top: 0 },
+    { engine: 'Firefox', top: -52 },
+  ])('scrolls the window to bring a tile out from under the sticky tabs, as Shift+Tab leaves it in $engine', ({ top }) => {
+    const page = buildPage()
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(STRIP.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  // With the app shell, the tabs stick under its 48px header (y 48–107) and the page keeps the
+  // header and the tabs free with `scroll-padding-top`. WebKit put a name field above the tabs,
+  // under the header, where the field reached past the bottom of the tabs and not their top.
+  it.each([
+    { where: 'above the window', top: -69 },
+    { where: 'under the header and the top of the tabs', top: 8 },
+  ])('brings a field $where down below the tabs that stick under the app header', ({ top }) => {
+    const shellStrip = { top: 48, bottom: 107 }
+    const page = buildPage({ strip: shellStrip, header: { top: 0, bottom: 48 } })
+    document.documentElement.style.setProperty('scroll-padding-top', `${shellStrip.bottom + 11}px`)
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(shellStrip.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a tile that the tabs do not cover where it is', () => {
+    const page = buildPage()
+    page.place(300)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(300)
+  })
+
+  it('leaves a tab of the sticky strip where it is', () => {
+    const page = buildPage()
+    page.place(0)
+    page.tab.focus()
+    clearFocusedControl(page.tab)
+    expect(page.root.scrollTop).toBe(1000)
+  })
+
+  it('does nothing in a page part that does not ask for it', () => {
+    const page = buildPage({ marked: false })
+    page.place(0)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(0)
+  })
+
+  // The editor's save bar is fixed over the bottom of the window (y 586–664), outside the editor's
+  // controls, for as long as the editor is open. Tab brought a field in from below with its last few
+  // pixels, or its focus ring, under the bar in WebKit and Firefox, past the page's scroll-padding-bottom.
+  const SAVE_BAR = { top: 586, bottom: VIEW }
+
+  it.each([
+    { where: 'its last pixels', top: 520 },
+    { where: 'its whole box', top: 600 },
+  ])('brings up a tile with $where under a fixed bar of the page marked as a cover', ({ top }) => {
+    const page = buildPage()
+    overlay(SAVE_BAR).setAttribute('data-focus-cover', '')
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().bottom).toBe(SAVE_BAR.top - FOCUS_CLEARANCE_GAP)
+  })
+
+  it('still clears the strip at the top with the marked bar at the bottom', () => {
+    const page = buildPage()
+    overlay(SAVE_BAR).setAttribute('data-focus-cover', '')
+    page.place(0)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(STRIP.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  // Under the phone shell the bar sits on the tab bar (y 608–664 at 664 tall), so it reaches neither
+  // edge of the window, and the page keeps both free with scroll-padding-bottom. WebKit brought the
+  // Nick field in at 556–599 under a bar at 530–608; the field ran past the bar's bottom into the tab
+  // bar, and the side of the control alone took the bar for a head and scrolled the field down.
+  it.each([
+    { where: 'running past the bar into the tab bar', top: 556 },
+    { where: 'with its last pixels under the bar', top: 500 },
+  ])('brings up a tile $where when the marked bar sits on another fixed bar', ({ top }) => {
+    const page = buildPage()
+    const TAB_BAR = { top: 608, bottom: VIEW }
+    const BAR = { top: 530, bottom: TAB_BAR.top }
+    overlay(TAB_BAR)
+    overlay(BAR).setAttribute('data-focus-cover', '')
+    document.documentElement.style.setProperty('scroll-padding-bottom', `${VIEW - BAR.top + 12}px`)
+    try {
+      page.place(top)
+      page.tile.focus()
+      clearFocusedControl(page.tile)
+      expect(page.tile.getBoundingClientRect().bottom).toBe(BAR.top - FOCUS_CLEARANCE_GAP)
+    } finally {
+      document.documentElement.style.removeProperty('scroll-padding-bottom')
+    }
+  })
+
+  it('leaves a tile under a fixed bar of the page that is not marked as a cover where it is', () => {
+    const page = buildPage()
+    overlay(SAVE_BAR)
+    page.place(520)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(520)
+  })
+})
+
 /**
  * A pinned box laid over the sheet: from `top` to `bottom`, and from `left` to `right` (the whole
  * 390px width by default). elementFromPoint answers it there and the sheet's layout elsewhere.
@@ -179,6 +341,16 @@ describe('clearFocusedControl with a passing notice over the sheet', () => {
     // The control (250–294) is clear of the head and the foot; a toast of the page covers it.
     placeButton(sheet, 8, 250)
     overlay({ top: 240, bottom: 300 })
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
+  })
+
+  it('leaves the sheet where it is for a bar of the page marked as a cover of a page part', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 250)
+    overlay({ top: 240, bottom: 300 }).setAttribute('data-focus-cover', '')
     const before = sheet.area.scrollTop
     sheet.buttons[8].focus()
     clearFocusedControl(sheet.buttons[8])

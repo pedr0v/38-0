@@ -290,6 +290,112 @@ describe('section tabs of the profile customizer on a phone', () => {
     press(tab('Medalha', 336, 70))
     expect(nav.scrollLeft).toBe(0)
   })
+
+  // On a phone `.app` clips its sides with `overflow-x: hidden`, which makes it a scroll container,
+  // and a sticky element sticks to its nearest one: the strip scrolled away with the page and a
+  // Shift+Tab from the first field scrolled the page back up to it. Under the editor `.app` clips
+  // without scrolling, so the strip sticks to the screen. Another screen keeps `hidden`.
+  it.each([320, 360, 390, 640, 641, 760])('lets the strip stick to the screen at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const other = document.createElement('div')
+    other.className = 'app'
+    document.body.append(other)
+    const resolver = createCssResolver(css, { width, hover: false })
+    const declared = (element: Element, property: string) => resolver.winners(element).get(property)?.value
+    const app = view.container.querySelector('.app') as HTMLElement
+    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+    expect(declared(nav, 'position')).toBe('sticky')
+    expect(declared(nav, 'top')).toBe('0')
+    expect(declared(app, 'overflow-x')).toBe(width <= 640 ? 'clip' : undefined)
+    expect(declared(other, 'overflow-x')).toBe(width <= 640 ? 'hidden' : undefined)
+    other.remove()
+  })
+
+  // With the strip stuck to the top of the screen, Shift+Tab left 9 of 46 controls under it at 390 px
+  // (a crest or a theme tile at y 0–99 under a strip ending at y 59) and 13 at 700. The page keeps
+  // 70 px free at its top (under the shell's header and its offline bar when they show), a strip tab
+  // lands its section on that line without the section's own 65 px on top, and the controls ask
+  // focusClearance to scroll on where Firefox leaves a control partly under the strip.
+  it.each([320, 360, 390, 640, 641, 700, 760, 761, 1440])('keeps a focused control clear of the stuck strip at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/appShell/AppShell.css', '../src/components/appShell/AppOfflineBar.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const root = document.documentElement
+    // A fresh resolver for each state of the page: it keeps what it matched.
+    const declared = (element: Element, property: string) => createCssResolver(css, { width, hover: false }).winners(element).get(property)?.value
+    const phone = width <= 760
+    const offline = document.createElement('div')
+    offline.className = 'app-offline-bar'
+    try {
+      expect(view.container.querySelector('.club-controls')?.hasAttribute('data-focus-clearance')).toBe(true)
+      expect(declared(root, 'scroll-padding-top')).toBe(phone ? '70px' : undefined)
+      expect(declared(view.container.querySelector('#club-crest') as HTMLElement, 'scroll-margin-top')).toBe(phone ? '0' : '24px')
+      root.classList.add('app-shell')
+      expect(declared(root, 'scroll-padding-top')).toBe(phone
+        ? 'calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + 70px)'
+        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h))')
+      document.body.prepend(offline)
+      expect(declared(root, 'scroll-padding-top')).toBe(phone
+        ? 'calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + var(--shell-offline-h) + 70px)'
+        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h))')
+    } finally {
+      offline.remove()
+      root.classList.remove('app-shell')
+    }
+  })
+
+  // The save bar stays fixed over the bottom of the screen (66-78px on a phone). With 70px kept at
+  // the top, Tab brought a control in from below flush with the bottom of the window, under the bar:
+  // up to 42 controls wholly hidden in WebKit at 700 px with the shell. The page keeps the bar's
+  // height and 12px more free at its bottom, and the bar is a cover for focusClearance, which brings
+  // up a control that a taller bar (a larger text, the Patrono offer) still covers.
+  it.each([320, 360, 390, 640, 700, 760, 761, 1440])('keeps a focused control clear of the save bar at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/appShell/AppShell.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const root = document.documentElement
+    const declared = (element: Element, property: string) => createCssResolver(css, { width, hover: false }).winners(element).get(property)?.value
+    const bar = view.container.querySelector('.club-savebar') as HTMLElement
+    expect(declared(bar, 'position')).toBe('fixed')
+    expect(bar.hasAttribute('data-focus-cover')).toBe(true)
+    expect(bar.closest('[data-focus-clearance]')).toBeNull()
+    expect(declared(root, 'scroll-padding-bottom')).toBe(width <= 760
+      ? 'calc(90px + env(safe-area-inset-bottom,0px))'
+      : 'calc(96px + env(safe-area-inset-bottom,0px))')
+    root.classList.add('app-shell')
+    try {
+      expect(declared(root, 'scroll-padding-bottom')).toBe(width <= 760
+        ? 'calc(90px + env(safe-area-inset-bottom,0px))'
+        : 'calc(96px + env(safe-area-inset-bottom,0px))')
+    } finally {
+      root.classList.remove('app-shell')
+    }
+    // Without the editor, the page keeps nothing at its bottom.
+    view.unmount()
+    expect(declared(root, 'scroll-padding-bottom')).toBeUndefined()
+  })
+
+  // Under the phone shell the profile screen shows the tab bar, and the save bar sits on top of it
+  // (56px of tab bar + 78px of bar at 390). With 90px kept at the bottom, Tab still left up to 6
+  // controls wholly under the bar in WebKit: the page keeps the tab bar free too.
+  it.each([360, 390, 700, 760, 761])('keeps a focused control clear of the save bar on the shell tab bar at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/appShell/AppShell.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app app-shell-on has-app-tabbar"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const root = document.documentElement
+    const declared = (element: Element, property: string) => createCssResolver(css, { width, hover: false }).winners(element).get(property)?.value
+    root.classList.add('app-shell')
+    try {
+      expect(declared(view.container.querySelector('.club-savebar') as HTMLElement, 'bottom')).toBe('var(--shell-bottom)')
+      expect(declared(root, 'scroll-padding-bottom')).toBe(width <= 760
+        ? 'calc(90px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))'
+        : 'calc(96px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))')
+    } finally {
+      root.classList.remove('app-shell')
+    }
+  })
 })
 
 // The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the

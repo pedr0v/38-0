@@ -274,6 +274,18 @@ describe('clearFocusedControl in a part of a page', () => {
     expect(page.tile.getBoundingClientRect().bottom).toBe(SAVE_BAR.top - FOCUS_CLEARANCE_GAP)
   })
 
+  // The save bar announces "Saved" in place (role="status" on its root); it stays put all the same.
+  it('brings up a tile under a fixed bar marked as a cover that is also a live region', () => {
+    const page = buildPage()
+    const bar = overlay(SAVE_BAR)
+    bar.setAttribute('data-focus-cover', '')
+    bar.setAttribute('role', 'status')
+    page.place(520)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().bottom).toBe(SAVE_BAR.top - FOCUS_CLEARANCE_GAP)
+  })
+
   it('still clears the strip at the top with the marked bar at the bottom', () => {
     const page = buildPage()
     overlay(SAVE_BAR).setAttribute('data-focus-cover', '')
@@ -361,6 +373,8 @@ describe('clearFocusedControl with a passing notice over the sheet', () => {
     ['role=status', (node: HTMLElement) => node.setAttribute('role', 'status')],
     ['role=alert', (node: HTMLElement) => node.setAttribute('role', 'alert')],
     ['aria-live=polite', (node: HTMLElement) => node.setAttribute('aria-live', 'polite')],
+    ['aria-live=assertive', (node: HTMLElement) => node.setAttribute('aria-live', 'assertive')],
+    ['aria-live=POLITE', (node: HTMLElement) => node.setAttribute('aria-live', 'POLITE')],
   ])('leaves the sheet where it is for a live region of the dialog (%s) over the control', (_name, mark) => {
     const sheet = buildSheet()
     placeButton(sheet, 8, 420)
@@ -398,6 +412,66 @@ describe('clearFocusedControl with a passing notice over the sheet', () => {
     // The part covers the control's bottom (280-294 of 250-294) and reaches past it: a foot, though
     // it sits in the upper half of the area. The control goes up above it.
     expect(sheet.area.scrollTop).toBe(before + (294 - 280) + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves the sheet where it is for a fixed toast inside a live region of the dialog', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 420)
+    // The live region is a plain wrapper; the toast it announces is fixed inside it.
+    const region = document.createElement('div')
+    region.setAttribute('role', 'status')
+    sheet.dialog.append(region)
+    overlay({ top: 440, bottom: 470 }, 'fixed', region)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
+  })
+
+  // `aria-live` with an empty or unknown value is `off` for the browser: no live region, so a fixed
+  // part of the dialog that carries it is a part that stays put, like any other.
+  it.each([
+    ['aria-live=""', ''],
+    ['aria-live="OFF"', 'OFF'],
+    ['aria-live="loud"', 'loud'],
+  ])('still clears the control of a fixed part of the dialog with %s', (_name, value) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 250)
+    overlay({ top: 280, bottom: 300 }, 'fixed', sheet.dialog).setAttribute('aria-live', value)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before + (294 - 280) + FOCUS_CLEARANCE_GAP)
+  })
+
+  // A sticky foot whose own root is the live region (a running total announced as it changes) stays
+  // in its scroll area: it is still a foot, and the control goes up above it.
+  it.each([
+    ['role=status', (node: HTMLElement) => node.setAttribute('role', 'status')],
+    ['aria-live=polite', (node: HTMLElement) => node.setAttribute('aria-live', 'polite')],
+  ])('still clears the control of a sticky foot whose root has %s', (_name, mark) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 250)
+    mark(overlay({ top: 280, bottom: 300 }, 'sticky', sheet.area))
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before + (294 - 280) + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('still leaves the sheet where it is for a sticky part inside a fixed toast of the dialog', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 420)
+    // A toast fixed over the sheet with a sticky line of its own: the toast as a whole goes away.
+    const toast = document.createElement('div')
+    toast.style.position = 'fixed'
+    toast.setAttribute('role', 'status')
+    sheet.dialog.append(toast)
+    overlay({ top: 440, bottom: 470 }, 'sticky', toast)
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
   })
 })
 

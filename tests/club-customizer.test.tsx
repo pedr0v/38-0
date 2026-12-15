@@ -312,6 +312,39 @@ describe('section tabs of the profile customizer on a phone', () => {
     expect(declared(other, 'overflow-x')).toBe(width <= 640 ? 'hidden' : undefined)
     other.remove()
   })
+
+  // With the strip stuck to the top of the screen, Shift+Tab left 9 of 46 controls under it at 390 px
+  // (a crest or a theme tile at y 0–99 under a strip ending at y 59) and 13 at 700. The page keeps
+  // 70 px free at its top (under the shell's header and its offline bar when they show), a strip tab
+  // lands its section on that line without the section's own 65 px on top, and the controls ask
+  // focusClearance to scroll on where Firefox leaves a control partly under the strip.
+  it.each([320, 360, 390, 640, 641, 700, 760, 761, 1440])('keeps a focused control clear of the stuck strip at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/appShell/AppShell.css', '../src/components/appShell/AppOfflineBar.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const root = document.documentElement
+    // A fresh resolver for each state of the page: it keeps what it matched.
+    const declared = (element: Element, property: string) => createCssResolver(css, { width, hover: false }).winners(element).get(property)?.value
+    const phone = width <= 760
+    const offline = document.createElement('div')
+    offline.className = 'app-offline-bar'
+    try {
+      expect(view.container.querySelector('.club-controls')?.hasAttribute('data-focus-clearance')).toBe(true)
+      expect(declared(root, 'scroll-padding-top')).toBe(phone ? '70px' : undefined)
+      expect(declared(view.container.querySelector('#club-crest') as HTMLElement, 'scroll-margin-top')).toBe(phone ? '0' : '24px')
+      root.classList.add('app-shell')
+      expect(declared(root, 'scroll-padding-top')).toBe(phone
+        ? 'calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + 70px)'
+        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h))')
+      document.body.prepend(offline)
+      expect(declared(root, 'scroll-padding-top')).toBe(phone
+        ? 'calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + var(--shell-offline-h) + 70px)'
+        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h))')
+    } finally {
+      offline.remove()
+      root.classList.remove('app-shell')
+    }
+  })
 })
 
 // The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the

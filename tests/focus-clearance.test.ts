@@ -155,6 +155,87 @@ describe('clearFocusedControl', () => {
   })
 })
 
+// A part of a page that asks for the same (`data-focus-clearance`): the club editor on a 390x664
+// phone, scrolled by the window. Its section tabs stick to the top of the screen (y 0–59), and
+// Shift+Tab left a crest or a theme tile under them: Chromium and WebKit with its top at y 0–40,
+// Firefox with all but its last few pixels above the strip's bottom.
+describe('clearFocusedControl in a part of a page', () => {
+  const VIEW = 664
+  const STRIP = { top: 0, bottom: 59 }
+  const TILE = 95
+
+  function buildPage({ marked = true } = {}) {
+    const root = document.documentElement
+    const part = document.createElement('section')
+    if (marked) part.setAttribute('data-focus-clearance', '')
+    const strip = document.createElement('nav')
+    strip.style.position = 'sticky'
+    const tab = document.createElement('button')
+    tab.textContent = 'Escudo'
+    strip.append(tab)
+    const tile = document.createElement('button')
+    tile.textContent = 'Círculos'
+    part.append(strip, tile)
+    document.body.append(part)
+    let scrollTop = 0
+    const tileAt = 1000
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
+    strip.getBoundingClientRect = () => rect(STRIP.top, STRIP.bottom)
+    tab.getBoundingClientRect = () => rect(STRIP.top + 10, STRIP.bottom - 10)
+    tile.getBoundingClientRect = () => rect(tileAt - scrollTop, tileAt - scrollTop + TILE)
+    document.elementFromPoint = (_x: number, y: number) => {
+      if (y >= STRIP.top && y < STRIP.bottom) return y >= STRIP.top + 10 && y < STRIP.bottom - 10 ? tab : strip
+      if (y >= tileAt - scrollTop && y < tileAt - scrollTop + TILE) return tile
+      return y >= 0 && y < VIEW ? part : null
+    }
+    const place = (top: number) => { scrollTop = tileAt - top }
+    return { root, part, strip, tab, tile, place }
+  }
+
+  afterEach(() => {
+    delete (document as { scrollingElement?: unknown }).scrollingElement
+    delete (document.documentElement as { scrollTop?: unknown }).scrollTop
+    delete (document.documentElement as { clientHeight?: unknown }).clientHeight
+  })
+
+  it.each([
+    { engine: 'Chromium and WebKit', top: 0 },
+    { engine: 'Firefox', top: -52 },
+  ])('scrolls the window to bring a tile out from under the sticky tabs, as Shift+Tab leaves it in $engine', ({ top }) => {
+    const page = buildPage()
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(STRIP.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a tile that the tabs do not cover where it is', () => {
+    const page = buildPage()
+    page.place(300)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(300)
+  })
+
+  it('leaves a tab of the sticky strip where it is', () => {
+    const page = buildPage()
+    page.place(0)
+    page.tab.focus()
+    clearFocusedControl(page.tab)
+    expect(page.root.scrollTop).toBe(1000)
+  })
+
+  it('does nothing in a page part that does not ask for it', () => {
+    const page = buildPage({ marked: false })
+    page.place(0)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(0)
+  })
+})
+
 /**
  * A pinned box laid over the sheet: from `top` to `bottom`, and from `left` to `right` (the whole
  * 390px width by default). elementFromPoint answers it there and the sheet's layout elsewhere.

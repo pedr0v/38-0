@@ -12,7 +12,12 @@
 // or its focus ring runs past an edge of its scroll area, the nearest scroll area of the control
 // scrolls by the overlap and a small gap. Firefox scrolls nothing for a control that is partly in
 // view, and no browser scrolls for a ring that is cut while its control is not, so this does it
-// for them. A focus by touch or by mouse,
+// for them.
+//
+// A part of a page can ask for the same (`data-focus-clearance`): the club editor's section tabs stick
+// to the top of the screen on a phone, and Shift+Tab left a crest or a theme under them. There the
+// window is the scroll area when no closer one holds the control, and only a sticky or fixed box of
+// that part counts as a cover. A focus by touch or by mouse,
 // and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
 // `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
 // is never a keyboard focus.
@@ -22,6 +27,26 @@ export const FOCUS_CLEARANCE_GAP = 8
 
 const SCROLLING = new Set(['auto', 'scroll', 'overlay'])
 const PINNED = new Set(['sticky', 'fixed'])
+
+/** What keeps its focused control clear: a modal dialog, or a part of a page that asks for it. */
+const SCOPE = '[aria-modal="true"],[data-focus-clearance]'
+
+/** The scroll area of a page: the window. */
+function pageArea(): HTMLElement | null {
+  const page = document.scrollingElement ?? document.documentElement
+  return page instanceof HTMLElement ? page : null
+}
+
+/** The visible band of a scroll area, in window coordinates, and the line between its head and foot halves. */
+function viewOf(area: HTMLElement): { top: number; bottom: number; middle: number } {
+  // The root's box is the whole document, not the window it shows.
+  if (area === document.scrollingElement || area === document.documentElement) {
+    return { top: 0, bottom: area.clientHeight, middle: area.clientHeight / 2 }
+  }
+  const box = area.getBoundingClientRect()
+  const top = box.top + area.clientTop
+  return { top, bottom: top + area.clientHeight, middle: (box.top + box.bottom) / 2 }
+}
 
 function isScrollArea(node: HTMLElement): boolean {
   return SCROLLING.has(getComputedStyle(node).overflowY) && node.scrollHeight > node.clientHeight
@@ -85,8 +110,8 @@ function ringReach(target: HTMLElement): number {
 function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): number {
   const rect = target.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return 0
-  const frame = area.getBoundingClientRect()
-  const middle = (frame.top + frame.bottom) / 2
+  const view = viewOf(area)
+  const middle = view.middle
   const inWindow = (x: number) => Math.min(Math.max(x, 0), window.innerWidth - 1)
   // The middle of the control and 1px inside its left and right edges: a box over one corner of
   // the ring (a rounded foot, a badge in the corner of a head) misses the middle column.
@@ -120,8 +145,7 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   // A control of a sticky head (the close button of the account sheet, its ring 1px over the top
   // edge) stays where it is however far the area scrolls: scrolling would only move the content.
   if (pinnedInArea(target, area)) return 0
-  const top = frame.top + area.clientTop
-  const bottom = top + area.clientHeight
+  const { top, bottom } = view
   if (top - (rect.top - reach) >= 1) return rect.top - top - gap
   if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap
   return 0
@@ -146,12 +170,12 @@ function focusFromKeyboard(target: HTMLElement): boolean {
   }
 }
 
-/** Scrolls the target's scroll area until no fixed part of its dialog covers it. */
+/** Scrolls the target's scroll area until no fixed part of its dialog (or page part) covers it. */
 export function clearFocusedControl(target: HTMLElement): void {
   if (!target.isConnected || document.activeElement !== target) return
-  const dialog = target.closest('[aria-modal="true"]')
+  const dialog = target.closest(SCOPE)
   if (!dialog) return
-  const area = scrollAreaOf(target, dialog)
+  const area = scrollAreaOf(target, dialog) ?? (dialog.matches('[aria-modal="true"]') ? null : pageArea())
   if (!area) return
   // Twice at most: a control pushed out from under the foot can land under the head when the
   // free band is shorter than the control. The second pass then shows its top.
@@ -185,7 +209,7 @@ export function installFocusClearance(): void {
   document.addEventListener('touchstart', fromPointer, { capture: true, passive: true })
   document.addEventListener('focusin', (event) => {
     const target = event.target
-    if (!(target instanceof HTMLElement) || !target.closest('[aria-modal="true"]')) return
+    if (!(target instanceof HTMLElement) || !target.closest(SCOPE)) return
     if (!focusFromKeyboard(target)) return
     if (frame) cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => {

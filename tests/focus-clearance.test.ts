@@ -319,6 +319,20 @@ describe('clearFocusedControl with the focus ring at an edge of the scroll area'
     expect(action.getBoundingClientRect().top).toBe(ACCOUNT.top + FOCUS_CLEARANCE_GAP)
   })
 
+  it('does not scroll for the ring of a control in a sticky head, which scrolling does not move', () => {
+    const { area, action } = buildAccountSheet(0)
+    const head = document.createElement('div')
+    head.style.position = 'sticky'
+    area.prepend(head)
+    head.append(action)
+    // The close button of the account sheet: 4px under the top edge, its 5px ring 1px over it.
+    action.getBoundingClientRect = () => rect(ACCOUNT.top + 4, ACCOUNT.top + 4 + ACTION_HEIGHT)
+    area.scrollTop = 215
+    action.focus()
+    clearFocusedControl(action)
+    expect(area.scrollTop).toBe(215)
+  })
+
   it('keeps the gap at least as wide as a ring wider than it', () => {
     const { area, action, placeUnder } = buildAccountSheet(0)
     action.style.outlineWidth = '6px'

@@ -57,6 +57,36 @@ describe('account sheet · the ring of a control at the bottom of the scroll are
   })
 })
 
+describe('account sheet · the ring of the close button at the top of the scroll area', () => {
+  // On a phone the sticky head is the first thing in the scroll area, whose top edge clips what
+  // passes it. The 44px close button fills the head's height, so the room above its ring is the
+  // head's top padding minus the ring's reach (360 and 390 px, every engine: it was 1px short).
+  const HEAD = '.account-drawer .account-sheet-head'
+  const CLOSE = '.account-drawer .account-sheet-close'
+  const CLOSE_FOCUS = `${CLOSE}:focus-visible`
+  const PHONE = '@media (max-width: 640px)'
+  const padding = (media: string | null) => settings(ACCOUNT, HEAD, 'padding').filter((setting) => setting.media === media).map(({ value }) => value.split(/\s+/))
+
+  it('keeps the whole ring of the close button inside the scroll area on a phone', () => {
+    const reach = px(settings(ACCOUNT, CLOSE_FOCUS, 'outline')[0].value.split(/\s+/)[0]) + px(settings(ACCOUNT, CLOSE_FOCUS, 'outline-offset')[0].value)
+    expect(reach).toBe(5)
+    const phone = padding(PHONE)
+    expect(phone).toHaveLength(1)
+    const [top, , bottom] = phone[0]
+    // At least 1px between the ring and the clipping edge.
+    expect(px(top)).toBeGreaterThanOrEqual(reach + 1)
+    // The head keeps its height: the ring's room comes from below the button, not from a taller head.
+    expect(px(top) + px(bottom)).toBe(14)
+    // The close button keeps the full head height and its touch target.
+    expect(settings(ACCOUNT, CLOSE, 'height').map(({ media, value }) => [media, value])).toEqual([[null, '44px']])
+    expect(settings(ACCOUNT, CLOSE, 'width').map(({ media, value }) => [media, value])).toEqual([[null, '44px']])
+  })
+
+  it('leaves the head of the wide drawer as it was', () => {
+    expect(padding(null)).toEqual([['18px', '24px']])
+  })
+})
+
 describe('Multiplayer profile · the ring of the address field', () => {
   const FRAME = '.multiplayer-profile-slug-field'
   const FOCUSED_FRAME = `${FRAME}:has(> input:focus-visible)`

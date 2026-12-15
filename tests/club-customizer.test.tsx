@@ -313,6 +313,35 @@ describe('section tabs of the profile customizer on a phone', () => {
     other.remove()
   })
 
+  // The strip clips what passes its sides, and with no padding the ring of the first tab at the start
+  // of the scroll (Firefox) and of the last tab at its end (every engine) lost 3.6 to 4.4 px of the
+  // 4 px room the strip keeps for it. Nothing scrolls further there, so the strip pads its sides by
+  // the 6 px gap between its tabs and pulls them out by as much, which keeps the first tab in line
+  // with the fields below.
+  it.each([320, 360, 390, 700, 760])('pads the ends of the strip for the ring of the first and last tab at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    render(<ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} />)
+    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+    const declared = (property: string) => createCssResolver(css, { width, hover: false }).winners(nav).get(property)?.value
+    expect(declared('display')).toBe('flex')
+    const [block, inline] = (declared('padding') ?? '').split(/\s+/)
+    expect(block).toBe('10px')
+    // The ring's 4 px room plus the 0.4 px Firefox's ring reaches past it.
+    expect(Number.parseFloat(inline)).toBeGreaterThanOrEqual(4.4)
+    expect(declared('margin-inline')).toBe(`-${inline}`)
+    expect(declared('scroll-padding-inline')).toBe(inline)
+  })
+
+  it.each([761, 1024, 1440])('leaves the strip hidden above 760 px (%d px)', (width) => {
+    const css = ['../src/index.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    render(<ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} />)
+    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+    const declared = (property: string) => createCssResolver(css, { width, hover: false }).winners(nav).get(property)?.value
+    expect(declared('display')).toBe('none')
+  })
+
   // With the strip stuck to the top of the screen, Shift+Tab left 9 of 46 controls under it at 390 px
   // (a crest or a theme tile at y 0–99 under a strip ending at y 59) and 13 at 700. The page keeps
   // 70 px free at its top (under the shell's header and its offline bar when they show), a strip tab

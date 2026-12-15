@@ -17,7 +17,9 @@
 // A part of a page can ask for the same (`data-focus-clearance`): the club editor's section tabs stick
 // to the top of the screen on a phone, and Shift+Tab left a crest or a theme under them. There the
 // window is the scroll area when no closer one holds the control, and only a sticky or fixed box of
-// that part counts as a cover. A focus by touch or by mouse,
+// that part counts as a cover, or a fixed bar of the page that stays put for as long as the part is
+// open and says so (`data-focus-cover`): the editor's save bar, outside its controls, left a field
+// a few pixels under it in WebKit. A focus by touch or by mouse,
 // and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
 // `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
 // is never a keyboard focus.
@@ -76,6 +78,9 @@ function scrollAreaOf(target: HTMLElement, dialog: Element): HTMLElement | null 
   return null
 }
 
+/** A fixed bar of a page that stays put while a part of the page is open: it covers that part too. */
+const PAGE_COVER = '[data-focus-cover]'
+
 /** A live region: a toast or a status line that comes and goes, announced as it changes. */
 const LIVE_REGION = '[role="status"],[role="alert"],[aria-live]:not([aria-live="off"])'
 
@@ -84,6 +89,7 @@ const LIVE_REGION = '[role="status"],[role="alert"],[aria-live]:not([aria-live="
  * part of the dialog itself counts, the head or the foot that stays where it is: a fixed box outside
  * the dialog, or one in a live region (a toast passing over the sheet), is a notice that goes away,
  * and the sheet does not move for it (WCAG 2.4.11 is about the author's content that stays put).
+ * A part of a page (not a dialog) also counts a pinned bar of the page marked `data-focus-cover`.
  */
 function pinnedCoverAt(target: HTMLElement, dialog: Element, x: number, y: number): HTMLElement | null {
   const hit = document.elementFromPoint(x, y)
@@ -91,7 +97,7 @@ function pinnedCoverAt(target: HTMLElement, dialog: Element, x: number, y: numbe
   for (let node: HTMLElement | null = hit; node; node = node.parentElement) {
     if (node.contains(target)) return null
     if (!PINNED.has(getComputedStyle(node).position)) continue
-    if (!dialog.contains(node)) return null
+    if (!dialog.contains(node) && !(node.matches(PAGE_COVER) && !dialog.matches('[aria-modal="true"]'))) return null
     // The pinned box itself is the notice (or sits in one). A live counter inside a sticky foot is
     // still part of the foot, which stays put.
     const live = node.closest(LIVE_REGION)

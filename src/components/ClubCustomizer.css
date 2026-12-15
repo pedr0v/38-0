@@ -113,3 +113,11 @@
  html.app-shell:has(.app-offline-bar):has(.club-section-tabs){scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + var(--shell-offline-h) + 70px)}
  html:has(.club-section-tabs) .club-customizer .club-controls fieldset{scroll-margin-top:0}
 }
+/* The save bar stays fixed over the bottom of the screen while the editor is open (66-78px tall on a
+   phone, more with a home indicator), so the page keeps that much and 12px more free at its bottom: a
+   control that Tab brings in from below lands above the bar, not under it. With the 70px kept at the
+   top, Chromium, Firefox and WebKit left up to 42 controls wholly under the bar. A taller bar (a larger
+   text, a third line) is left to focusClearance.ts, for which the bar is a cover of the controls
+   (`data-focus-cover`). */
+html:has(.club-savebar){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){html:has(.club-savebar){scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}

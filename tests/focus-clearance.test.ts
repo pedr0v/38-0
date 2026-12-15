@@ -256,6 +256,41 @@ describe('clearFocusedControl in a part of a page', () => {
     clearFocusedControl(page.tile)
     expect(page.tile.getBoundingClientRect().top).toBe(0)
   })
+
+  // The editor's save bar is fixed over the bottom of the window (y 586–664), outside the editor's
+  // controls, for as long as the editor is open. Tab brought a field in from below with its last few
+  // pixels, or its focus ring, under the bar in WebKit and Firefox, past the page's scroll-padding-bottom.
+  const SAVE_BAR = { top: 586, bottom: VIEW }
+
+  it.each([
+    { where: 'its last pixels', top: 520 },
+    { where: 'its whole box', top: 600 },
+  ])('brings up a tile with $where under a fixed bar of the page marked as a cover', ({ top }) => {
+    const page = buildPage()
+    overlay(SAVE_BAR).setAttribute('data-focus-cover', '')
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().bottom).toBe(SAVE_BAR.top - FOCUS_CLEARANCE_GAP)
+  })
+
+  it('still clears the strip at the top with the marked bar at the bottom', () => {
+    const page = buildPage()
+    overlay(SAVE_BAR).setAttribute('data-focus-cover', '')
+    page.place(0)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(STRIP.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a tile under a fixed bar of the page that is not marked as a cover where it is', () => {
+    const page = buildPage()
+    overlay(SAVE_BAR)
+    page.place(520)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(520)
+  })
 })
 
 /**
@@ -288,8 +323,18 @@ describe('clearFocusedControl with a passing notice over the sheet', () => {
     expect(sheet.area.scrollTop).toBe(before)
   })
 
+  it('leaves the sheet where it is for a bar of the page marked as a cover of a page part', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 250)
+    overlay({ top: 240, bottom: 300 }).setAttribute('data-focus-cover', '')
+    const before = sheet.area.scrollTop
+    sheet.buttons[8].focus()
+    clearFocusedControl(sheet.buttons[8])
+    expect(sheet.area.scrollTop).toBe(before)
+  })
+
   it.each([
-    ['role=status', (node: HTMLElement) => node.setAttribute('role', 'status')],
+    ['role=status',(node: HTMLElement) => node.setAttribute('role', 'status')],
     ['role=alert', (node: HTMLElement) => node.setAttribute('role', 'alert')],
     ['aria-live=polite', (node: HTMLElement) => node.setAttribute('aria-live', 'polite')],
   ])('leaves the sheet where it is for a live region of the dialog (%s) over the control', (_name, mark) => {

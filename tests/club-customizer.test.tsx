@@ -345,6 +345,37 @@ describe('section tabs of the profile customizer on a phone', () => {
       root.classList.remove('app-shell')
     }
   })
+
+  // The save bar stays fixed over the bottom of the screen (66-78px on a phone). With 70px kept at
+  // the top, Tab brought a control in from below flush with the bottom of the window, under the bar:
+  // up to 42 controls wholly hidden in WebKit at 700 px with the shell. The page keeps the bar's
+  // height and 12px more free at its bottom, and the bar is a cover for focusClearance, which brings
+  // up a control that a taller bar (a larger text, the Patrono offer) still covers.
+  it.each([320, 360, 390, 640, 700, 760, 761, 1440])('keeps a focused control clear of the save bar at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/appShell/AppShell.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const root = document.documentElement
+    const declared = (element: Element, property: string) => createCssResolver(css, { width, hover: false }).winners(element).get(property)?.value
+    const bar = view.container.querySelector('.club-savebar') as HTMLElement
+    expect(declared(bar, 'position')).toBe('fixed')
+    expect(bar.hasAttribute('data-focus-cover')).toBe(true)
+    expect(bar.closest('[data-focus-clearance]')).toBeNull()
+    expect(declared(root, 'scroll-padding-bottom')).toBe(width <= 760
+      ? 'calc(90px + env(safe-area-inset-bottom,0px))'
+      : 'calc(96px + env(safe-area-inset-bottom,0px))')
+    root.classList.add('app-shell')
+    try {
+      expect(declared(root, 'scroll-padding-bottom')).toBe(width <= 760
+        ? 'calc(90px + env(safe-area-inset-bottom,0px))'
+        : 'calc(96px + env(safe-area-inset-bottom,0px))')
+    } finally {
+      root.classList.remove('app-shell')
+    }
+    // Without the editor, the page keeps nothing at its bottom.
+    view.unmount()
+    expect(declared(root, 'scroll-padding-bottom')).toBeUndefined()
+  })
 })
 
 // The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the

@@ -674,6 +674,13 @@
   cursor: not-allowed;
 }
 
+/* The shared ring above is yellow, the color of this card, so ASSINAR's ring could not be seen. The
+   card's dark text color draws it here: ink on yellow in the light theme, paper on yellow in the dark
+   one. Same width and offset as every other ring of the drawer. */
+.account-drawer .account-offer .account-offer-cta:focus-visible {
+  outline-color: var(--account-dark-text);
+}
+
 .account-drawer .account-offer .account-terms.account-offer-terms {
   margin: 0;
   color: var(--account-dark-text);

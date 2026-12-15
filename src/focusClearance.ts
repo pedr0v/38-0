@@ -45,17 +45,23 @@ interface AreaView {
   left: number
   top: number
   bottom: number
+  /**
+   * How much of the top of the band a page keeps for its fixed head, as its `scroll-padding-top`
+   * says: the app's header, over which the club editor's tabs stick. 0 in a scroll area of a dialog.
+   */
+  held: number
 }
 
 /** Where a scroll area sits in the window. */
 function viewOf(area: HTMLElement): AreaView {
   // The root's box is the whole document, not the window it shows.
   if (area === document.scrollingElement || area === document.documentElement) {
-    return { frame: { top: 0, bottom: area.clientHeight }, left: 0, top: 0, bottom: area.clientHeight }
+    const held = parseFloat(getComputedStyle(area).scrollPaddingTop) || 0
+    return { frame: { top: 0, bottom: area.clientHeight }, left: 0, top: 0, bottom: area.clientHeight, held }
   }
   const box = area.getBoundingClientRect()
   const top = box.top + area.clientTop
-  return { frame: box, left: box.left + area.clientLeft, top, bottom: top + area.clientHeight }
+  return { frame: box, left: box.left + area.clientLeft, top, bottom: top + area.clientHeight, held: 0 }
 }
 
 function isScrollArea(node: HTMLElement): boolean {
@@ -186,7 +192,10 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
     .flatMap((x) => probes.map((y) => pinnedCoverAt(target, dialog, x, y)))
     .filter((cover): cover is HTMLElement => cover !== null)
   const { top, bottom } = view
-  const inView = { top: Math.max(top, 0), bottom: Math.min(bottom, window.innerHeight) }
+  // A page's sticky tabs under its fixed header reach the top of the band the page keeps free
+  // (WebKit with the app shell left a name field above the tabs, under the header, where the side of
+  // the control alone took the tabs for a foot and scrolled the field further under them).
+  const inView = { top: Math.max(top, 0) + view.held, bottom: Math.min(bottom, window.innerHeight) }
   let head = -Infinity
   let foot = Infinity
   for (const cover of covers) {

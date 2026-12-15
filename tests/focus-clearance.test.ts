@@ -164,8 +164,12 @@ describe('clearFocusedControl in a part of a page', () => {
   const STRIP = { top: 0, bottom: 59 }
   const TILE = 95
 
-  function buildPage({ marked = true } = {}) {
+  function buildPage({ marked = true, strip: stripBox = STRIP, header: headerBox = null as { top: number; bottom: number } | null } = {}) {
     const root = document.documentElement
+    // The app shell's header, fixed over the top of the window outside the editor.
+    const header = document.createElement('header')
+    header.style.position = 'fixed'
+    if (headerBox) document.body.append(header)
     const part = document.createElement('section')
     if (marked) part.setAttribute('data-focus-clearance', '')
     const strip = document.createElement('nav')
@@ -182,11 +186,12 @@ describe('clearFocusedControl in a part of a page', () => {
     Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
     Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
     Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
-    strip.getBoundingClientRect = () => rect(STRIP.top, STRIP.bottom)
-    tab.getBoundingClientRect = () => rect(STRIP.top + 10, STRIP.bottom - 10)
+    strip.getBoundingClientRect = () => rect(stripBox.top, stripBox.bottom)
+    tab.getBoundingClientRect = () => rect(stripBox.top + 10, stripBox.bottom - 10)
     tile.getBoundingClientRect = () => rect(tileAt - scrollTop, tileAt - scrollTop + TILE)
     document.elementFromPoint = (_x: number, y: number) => {
-      if (y >= STRIP.top && y < STRIP.bottom) return y >= STRIP.top + 10 && y < STRIP.bottom - 10 ? tab : strip
+      if (headerBox && y >= headerBox.top && y < headerBox.bottom) return header
+      if (y >= stripBox.top && y < stripBox.bottom) return y >= stripBox.top + 10 && y < stripBox.bottom - 10 ? tab : strip
       if (y >= tileAt - scrollTop && y < tileAt - scrollTop + TILE) return tile
       return y >= 0 && y < VIEW ? part : null
     }
@@ -198,6 +203,7 @@ describe('clearFocusedControl in a part of a page', () => {
     delete (document as { scrollingElement?: unknown }).scrollingElement
     delete (document.documentElement as { scrollTop?: unknown }).scrollTop
     delete (document.documentElement as { clientHeight?: unknown }).clientHeight
+    document.documentElement.style.removeProperty('scroll-padding-top')
   })
 
   it.each([
@@ -209,6 +215,22 @@ describe('clearFocusedControl in a part of a page', () => {
     page.tile.focus()
     clearFocusedControl(page.tile)
     expect(page.tile.getBoundingClientRect().top).toBe(STRIP.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  // With the app shell, the tabs stick under its 48px header (y 48–107) and the page keeps the
+  // header and the tabs free with `scroll-padding-top`. WebKit put a name field above the tabs,
+  // under the header, where the field reached past the bottom of the tabs and not their top.
+  it.each([
+    { where: 'above the window', top: -69 },
+    { where: 'under the header and the top of the tabs', top: 8 },
+  ])('brings a field $where down below the tabs that stick under the app header', ({ top }) => {
+    const shellStrip = { top: 48, bottom: 107 }
+    const page = buildPage({ strip: shellStrip, header: { top: 0, bottom: 48 } })
+    document.documentElement.style.setProperty('scroll-padding-top', `${shellStrip.bottom + 11}px`)
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(shellStrip.bottom + FOCUS_CLEARANCE_GAP)
   })
 
   it('leaves a tile that the tabs do not cover where it is', () => {

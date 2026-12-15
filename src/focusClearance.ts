@@ -8,9 +8,12 @@
 // hand, and the heads change height with the language and the text size.
 //
 // After a keyboard focus inside a modal dialog this looks at what is drawn over the control. When a
-// sticky or fixed box that does not hold the control covers its top or its bottom, the nearest
-// scroll area of the control scrolls by the overlap and a small gap. A focus by touch or by mouse,
-// and the focus a sheet gives itself when it opens, do not scroll anything.
+// sticky or fixed box that does not hold the control covers its top or its bottom, or the control
+// runs past an edge of its scroll area, the nearest scroll area of the control scrolls by the
+// overlap and a small gap. A focus by touch or by mouse,
+// and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
+// `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
+// is never a keyboard focus.
 
 /** Space kept between the control and the fixed part that covered it, in px. */
 export const FOCUS_CLEARANCE_GAP = 8
@@ -42,7 +45,8 @@ function pinnedCoverAt(target: HTMLElement, x: number, y: number): HTMLElement |
 }
 
 /**
- * How far the scroll area must move so no fixed part covers the target: negative scrolls up. A
+ * How far the scroll area must move so no fixed part covers the target and no edge of the area
+ * cuts it: negative scrolls up. A
  * cover in the upper half of the scroll area is a head, in the lower half a foot: a control can sit
  * wholly inside a foot, so the edges of the two boxes alone do not tell.
  */
@@ -64,6 +68,14 @@ function overlapOf(target: HTMLElement, area: HTMLElement): number {
   }
   if (head > -Infinity && rect.top < head) return rect.top - head - FOCUS_CLEARANCE_GAP
   if (foot < Infinity && rect.bottom > foot) return rect.bottom - foot + FOCUS_CLEARANCE_GAP
+  // The scroll area's own edges. The browser scrolls a focused text field only as far as its
+  // caret, so a tall field (the copy-paste code of the Pix gift) kept its first line in view and
+  // the rest under the bottom edge of a sheet that has no sticky part. A control the browser left
+  // flush with an edge has nothing cut, so only an overlap of a whole pixel or more counts.
+  const top = frame.top + area.clientTop
+  const bottom = top + area.clientHeight
+  if (top - rect.top >= 1) return rect.top - top - FOCUS_CLEARANCE_GAP
+  if (rect.bottom - bottom >= 1) return rect.bottom - bottom + FOCUS_CLEARANCE_GAP
   return 0
 }
 
@@ -73,7 +85,11 @@ function scrollAreaBy(area: HTMLElement, delta: number): void {
   else area.scrollTop = top
 }
 
+/** Whether the last input before a focus was a key. Until a first input, a focus counts as before. */
+let lastInputWasKey = true
+
 function focusFromKeyboard(target: HTMLElement): boolean {
+  if (!lastInputWasKey) return false
   try {
     return target.matches(':focus-visible')
   } catch {
@@ -107,6 +123,18 @@ export function installFocusClearance(): void {
   if (installed || typeof document === 'undefined') return
   installed = true
   let frame = 0
+  // Capture, so a press a control stops still counts. A tap on the copy-paste code of the Pix gift
+  // focuses a text field, which matches `:focus-visible` like a Tab, and must not scroll the sheet.
+  const fromKey = () => {
+    lastInputWasKey = true
+  }
+  const fromPointer = () => {
+    lastInputWasKey = false
+  }
+  document.addEventListener('keydown', fromKey, true)
+  document.addEventListener('pointerdown', fromPointer, true)
+  document.addEventListener('mousedown', fromPointer, true)
+  document.addEventListener('touchstart', fromPointer, { capture: true, passive: true })
   document.addEventListener('focusin', (event) => {
     const target = event.target
     if (!(target instanceof HTMLElement) || !target.closest('[aria-modal="true"]')) return

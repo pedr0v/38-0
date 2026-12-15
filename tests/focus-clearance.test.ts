@@ -155,6 +155,75 @@ describe('clearFocusedControl', () => {
   })
 })
 
+// The Pix gift at 390x664 in PT: a sheet with no sticky part, scrolling 20-636, whose copy-paste
+// code (a 69px textarea) the browser's own focus scroll left at 606-675, its caret line in view and
+// the rest under the bottom edge.
+const PANEL = { top: 20, bottom: 636 }
+const CODE_HEIGHT = 69
+const PANEL_CONTENT = 869
+
+function buildGiftSheet(codeTopAtRest: number) {
+  const dialog = document.createElement('div')
+  dialog.setAttribute('role', 'dialog')
+  dialog.setAttribute('aria-modal', 'true')
+  const panel = document.createElement('div')
+  panel.style.overflowY = 'auto'
+  const code = document.createElement('textarea')
+  code.readOnly = true
+  panel.append(code)
+  dialog.append(panel)
+  document.body.append(dialog)
+  let scrollTop = 0
+  const height = PANEL.bottom - PANEL.top
+  Object.defineProperty(panel, 'scrollTop', {
+    configurable: true,
+    get: () => scrollTop,
+    set: (value: number) => {
+      scrollTop = Math.max(0, Math.min(value, PANEL_CONTENT - height))
+    },
+  })
+  Object.defineProperty(panel, 'scrollHeight', { configurable: true, get: () => PANEL_CONTENT })
+  Object.defineProperty(panel, 'clientHeight', { configurable: true, get: () => height })
+  panel.getBoundingClientRect = () => rect(PANEL.top, PANEL.bottom)
+  code.getBoundingClientRect = () => rect(codeTopAtRest - scrollTop, codeTopAtRest - scrollTop + CODE_HEIGHT)
+  document.elementFromPoint = (_x: number, y: number) => {
+    const box = code.getBoundingClientRect()
+    return y >= box.top && y < box.bottom ? code : panel
+  }
+  return { panel, code }
+}
+
+describe('clearFocusedControl at the edges of a scroll area with no sticky part', () => {
+  it('brings the whole copy-paste code of the Pix gift above the bottom edge', () => {
+    const { panel, code } = buildGiftSheet(610.45)
+    panel.scrollTop = 4
+    code.focus()
+    clearFocusedControl(code)
+    const after = code.getBoundingClientRect()
+    expect(after.bottom).toBeCloseTo(PANEL.bottom - FOCUS_CLEARANCE_GAP)
+    expect(after.top).toBeGreaterThanOrEqual(PANEL.top)
+  })
+
+  it('brings down a control cut by the top edge', () => {
+    const { panel, code } = buildGiftSheet(200)
+    panel.scrollTop = 200
+    code.focus()
+    clearFocusedControl(code)
+    expect(code.getBoundingClientRect().top).toBe(PANEL.top + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a control flush with an edge, or less than a pixel over it, where it is', () => {
+    for (const bottom of [PANEL.bottom, PANEL.bottom + 0.6]) {
+      const { panel, code } = buildGiftSheet(bottom - CODE_HEIGHT + 100)
+      panel.scrollTop = 100
+      code.focus()
+      clearFocusedControl(code)
+      expect(panel.scrollTop).toBe(100)
+      document.body.replaceChildren()
+    }
+  })
+})
+
 describe('installFocusClearance', () => {
   beforeAll(() => {
     installFocusClearance()
@@ -190,5 +259,22 @@ describe('installFocusClearance', () => {
     sheet.buttons[8].focus()
     flush()
     expect(sheet.area.scrollTop).toBe(before)
+  })
+
+  it('leaves a text field focused by a tap where the browser put it, though it matches :focus-visible', () => {
+    const flush = runFrames()
+    const gift = buildGiftSheet(610.45)
+    gift.panel.scrollTop = 4
+    vi.spyOn(gift.code, 'matches').mockImplementation((selector) => selector === ':focus-visible')
+    gift.code.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    gift.code.focus()
+    flush()
+    expect(gift.panel.scrollTop).toBe(4)
+
+    gift.code.blur()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+    gift.code.focus()
+    flush()
+    expect(gift.panel.scrollTop).toBeGreaterThan(4)
   })
 })

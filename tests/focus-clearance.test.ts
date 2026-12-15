@@ -169,7 +169,10 @@ describe('clearFocusedControl in a part of a page', () => {
     // The app shell's header, fixed over the top of the window outside the editor.
     const header = document.createElement('header')
     header.style.position = 'fixed'
-    if (headerBox) document.body.append(header)
+    if (headerBox) {
+      header.getBoundingClientRect = () => rect(headerBox.top, headerBox.bottom)
+      document.body.append(header)
+    }
     const part = document.createElement('section')
     if (marked) part.setAttribute('data-focus-clearance', '')
     const strip = document.createElement('nav')
@@ -196,7 +199,7 @@ describe('clearFocusedControl in a part of a page', () => {
       return y >= 0 && y < VIEW ? part : null
     }
     const place = (top: number) => { scrollTop = tileAt - top }
-    return { root, part, strip, tab, tile, place }
+    return { root, header, part, strip, tab, tile, place }
   }
 
   afterEach(() => {
@@ -220,17 +223,55 @@ describe('clearFocusedControl in a part of a page', () => {
   // With the app shell, the tabs stick under its 48px header (y 48–107) and the page keeps the
   // header and the tabs free with `scroll-padding-top`. WebKit put a name field above the tabs,
   // under the header, where the field reached past the bottom of the tabs and not their top.
+  // The header is marked as a cover of the page (see below), and the tabs under it still set the head.
   it.each([
-    { where: 'above the window', top: -69 },
-    { where: 'under the header and the top of the tabs', top: 8 },
-  ])('brings a field $where down below the tabs that stick under the app header', ({ top }) => {
+    { where: 'above the window', top: -69, cover: true },
+    { where: 'under the header and the top of the tabs', top: 8, cover: true },
+    { where: 'under the tabs alone', top: 60, cover: true },
+    { where: 'above the window', top: -69, cover: false },
+    { where: 'under the header and the top of the tabs', top: 8, cover: false },
+  ])('brings a field $where down below the tabs that stick under the app header (header marked: $cover)', ({ top, cover }) => {
     const shellStrip = { top: 48, bottom: 107 }
     const page = buildPage({ strip: shellStrip, header: { top: 0, bottom: 48 } })
+    if (cover) page.header.setAttribute('data-focus-cover', '')
     document.documentElement.style.setProperty('scroll-padding-top', `${shellStrip.bottom + 11}px`)
     page.place(top)
     page.tile.focus()
     clearFocusedControl(page.tile)
     expect(page.tile.getBoundingClientRect().top).toBe(shellStrip.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  // Above 760px the tabs don't stick: only the app shell's 48px header (y 0–48) stays over the page,
+  // and `scroll-padding-top` keeps that band free. Shift+Tab brought a theme tile to the header's
+  // bottom with its focus ring under it (Chromium and WebKit), or left it with its top a few pixels
+  // under the header (Firefox scrolls nothing for a control partly in view), at 1180x820 and 1440x900.
+  // The header is marked as a cover of the page.
+  const SHELL_HEADER = { top: 0, bottom: 48 }
+  const OFF_SCREEN = { top: -500, bottom: -441 }
+
+  it.each([
+    { engine: 'Chromium and WebKit', top: SHELL_HEADER.bottom + 1 },
+    { engine: 'Firefox', top: 4 },
+  ])('brings a tile out from under the app header when the tabs do not stick, as Shift+Tab leaves it in $engine', ({ top }) => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    document.documentElement.style.setProperty('scroll-padding-top', `${SHELL_HEADER.bottom}px`)
+    withRing(page.tile)
+    page.place(top)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a tile whose ring clears the marked app header where it is', () => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    document.documentElement.style.setProperty('scroll-padding-top', `${SHELL_HEADER.bottom}px`)
+    withRing(page.tile)
+    page.place(SHELL_HEADER.bottom + RING + 0.5)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + RING + 0.5)
   })
 
   it('leaves a tile that the tabs do not cover where it is', () => {

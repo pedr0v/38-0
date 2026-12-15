@@ -19,7 +19,8 @@
 // window is the scroll area when no closer one holds the control, and only a sticky or fixed box of
 // that part counts as a cover, or a fixed bar of the page that stays put for as long as the part is
 // open and says so (`data-focus-cover`): the editor's save bar, outside its controls, left a field
-// a few pixels under it in WebKit. A focus by touch or by mouse,
+// a few pixels under it in WebKit, and the app shell's header, over the page once the tabs stop
+// sticking above 760px wide, kept a ring under it after Shift+Tab. A focus by touch or by mouse,
 // and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
 // `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
 // is never a keyboard focus.

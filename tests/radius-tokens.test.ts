@@ -140,6 +140,14 @@ describe('radius tokens', () => {
     const room = rulesOf('src/screens/GameEditorial.css')
     expect(find(room, '.room-other-matches')['border-radius']).toBe(sm)
     expect(find(room, '.room-other-matches .live-ticker')['border-radius']).toBe(`0 0 calc(${sm} - 2px) calc(${sm} - 2px)`)
+    // Under the heading's top corners the frame is filled with its border colour, the heading's own ink,
+    // so the corners don't leave a 1px seam of page background against the frame's inner curve. Only the
+    // top 14px of the frame (border + 12px): the shortest heading (16px type, 6px padding) is taller,
+    // and the list's bottom corners keep the page behind them as before.
+    const frame = find(room, '.room-other-matches')
+    const ink = frame.border.replace(/^2px solid /, '')
+    expect(find(room, '.room-other-matches h3').background).toBe(ink)
+    expect(frame.background).toBe(`linear-gradient(${ink} 0 14px, transparent 0) border-box no-repeat`)
     // No other rule of the editor, in any media query, squares one of these controls again.
     const squared = editor.filter((rule) => /^0(px)?$/.test(declared(rule)['border-radius'] ?? ''))
     expect(squared.map((rule) => rule.selector)).toEqual([])

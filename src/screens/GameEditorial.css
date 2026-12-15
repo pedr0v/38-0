@@ -129,8 +129,12 @@
 .room-edition .multiplayer-room-side { min-width: 0; }
 .room-edition .live-panel { padding: 18px; }
 .room-broadcast-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 235px; gap: 18px; align-items: start; }
-/* This frame is the box of the ticker here: the heading and the list inside follow its corners. */
-.room-other-matches { min-width: 0; border: 2px solid var(--ink); border-radius: var(--radius-sm); }
+/* This frame is the box of the ticker here: the heading and the list inside follow its corners.
+   Its top edge (the 2px border plus 12px, always under the heading's ink bar) is filled with the border
+   colour, so where the bar's corners meet the frame's inner curve the anti-aliased pixel blends ink with
+   ink instead of letting a 1px seam of page show through. Only the top: the list's bottom corners keep
+   the page behind them, as before. */
+.room-other-matches { min-width: 0; border: 2px solid var(--ink); border-radius: var(--radius-sm); background: linear-gradient(var(--ink) 0 14px, transparent 0) border-box no-repeat; }
 .room-other-matches h3 { border-radius: calc(var(--radius-sm) - 2px) calc(var(--radius-sm) - 2px) 0 0; padding: 12px; background: var(--ink); color: var(--paper); font: 400 20px/1.2 'Anton', sans-serif; text-transform: uppercase; }
 .room-other-matches .live-ticker { margin: 0; border: 0; border-radius: 0 0 calc(var(--radius-sm) - 2px) calc(var(--radius-sm) - 2px); }
 .room-other-matches .live-ticker-row { padding: 12px 8px; border-bottom: 1px solid rgba(var(--ink-rgb), .25); }

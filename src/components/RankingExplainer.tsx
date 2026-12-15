@@ -152,20 +152,22 @@ export function RankingExplainer({ variant = 'daily' }: Props) {
   // click closes the help. The pointerdown keeps the finger's real coordinates, so a touch whose
   // centre is at or below the top of the paragraph is not a toggle of an open help. Only in the room
   // sheet (`.mpl-sheet`), on touch: a mouse, the keyboard (Enter and Space click with no press), a tap
-  // on the summary itself and the closed help's 44px tap area toggle as before.
+  // on the summary itself and the closed help's 44px tap area toggle as before. A press that turns
+  // into a scroll ends in a pointercancel with no click: the mark is dropped there, and a keyboard
+  // click (detail 0) never counts as the adjusted tap.
   const notePress = (event: PointerEvent<HTMLDetailsElement>) => {
     const first = event.currentTarget.querySelector('summary')?.nextElementSibling
     touchOnParagraph.current = event.pointerType === 'touch' && first != null && event.clientY >= first.getBoundingClientRect().top
   }
   const keepOpenOnAdjustedTap = (event: MouseEvent<HTMLElement>) => {
     const details = event.currentTarget.parentElement
-    if (touchOnParagraph.current && details instanceof HTMLDetailsElement && details.open && details.closest('.mpl-sheet')) {
+    if (touchOnParagraph.current && event.detail > 0 && details instanceof HTMLDetailsElement && details.open && details.closest('.mpl-sheet')) {
       event.preventDefault()
     }
   }
 
   return (
-    <details className="daily-ranking-help" onPointerDown={notePress} onClick={() => { touchOnParagraph.current = false }}>
+    <details className="daily-ranking-help" onPointerDown={notePress} onPointerCancel={() => { touchOnParagraph.current = false }} onClick={() => { touchOnParagraph.current = false }}>
       <summary onClick={keepOpenOnAdjustedTap}>{summary}</summary>
       {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       {variant === 'multiplayer-arena' && <ArenaSeasonBalanceNote />}

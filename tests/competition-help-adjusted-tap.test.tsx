@@ -60,6 +60,17 @@ describe('the competition help of the room sheet and an adjusted tap', () => {
     expect(details.open).toBe(false)
   })
 
+  it.each([
+    ['a pointercancel', true],
+    ['no pointercancel', false],
+  ])('toggles from the keyboard after a touch in the paragraph that scrolled (%s)', (_label, cancel) => {
+    const { details, summary } = openHelp(true)
+    fireEvent.pointerDown(summary, { pointerType: 'touch', clientY: PARAGRAPH_TOP + 4, clientX: 60 })
+    if (cancel) fireEvent.pointerCancel(summary, { pointerType: 'touch' })
+    fireEvent.click(summary, { detail: 0 })
+    expect(details.open).toBe(false)
+  })
+
   it('leaves a mouse and the helps outside the room sheet as they were', () => {
     const mouse = openHelp(true)
     adjustedTap(mouse.summary, PARAGRAPH_TOP + 1, 'mouse')

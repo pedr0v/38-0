@@ -14,6 +14,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { migrationVersion, migrationVersionError, migrationVersionProblems } from '../scripts/migrationVersions.mjs'
+import { spawnTimeoutMs } from './spawn-timeout'
 
 // `supabase db push` records the version of a migration (the digits before the first "_" of its
 // file name) under a primary key. Two migrations with one version merge without a git conflict and
@@ -136,7 +137,7 @@ describe('scripts/verify-migrations.mjs with bad migration names', () => {
     const result = spawnSync(process.execPath, [join(root, 'scripts/verify-migrations.mjs')], {
       encoding: 'utf8',
       env: { PATH: `${bin}:/usr/bin:/bin` },
-      timeout: 50_000,
+      timeout: spawnTimeoutMs(),
     })
     const argsFile = join(bin, 'supabase-args')
     return {

@@ -36,6 +36,7 @@ import {
   validateProvenance,
   validateStagedSquads,
 } from '../scripts/stagedSquads.mjs'
+import { spawnTimeoutMs } from './spawn-timeout'
 
 interface Problem { chunk: string | null; id: string | null; rule: string; message: string }
 interface PoolSummary { chunk: string; squads: number; replacements: number }
@@ -1101,7 +1102,7 @@ describe('scripts/activate-staged-squads.mjs', () => {
   })
 
   it('prints the plan and the follow-up steps from the command line', () => {
-    const run = (...args: string[]) => spawnSync(process.execPath, [ACTIVATE_SCRIPT, ...args], { encoding: 'utf8', timeout: 50_000 })
+    const run = (...args: string[]) => spawnSync(process.execPath, [ACTIVATE_SCRIPT, ...args], { encoding: 'utf8', timeout: spawnTimeoutMs() })
     const root = fixtureCopy()
     const before = snapshot(root)
 
@@ -1131,7 +1132,7 @@ describe('scripts/activate-staged-squads.mjs', () => {
   })
 
   it('hands the draft identity references of a replaced squad to the activation PR, and still moves the pool', () => {
-    const run = (...args: string[]) => spawnSync(process.execPath, [ACTIVATE_SCRIPT, ...args], { encoding: 'utf8', timeout: 50_000 })
+    const run = (...args: string[]) => spawnSync(process.execPath, [ACTIVATE_SCRIPT, ...args], { encoding: 'utf8', timeout: spawnTimeoutMs() })
     const root = fixtureCopy()
     albionWithout('Fixture Player 14')(root)
     const before = snapshot(root)

@@ -121,3 +121,7 @@
    (`data-focus-cover`). */
 html:has(.club-savebar){scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){html:has(.club-savebar){scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+/* Under the phone shell the bar sits on top of the tab bar (`bottom: var(--shell-bottom)`), which owns
+   the safe area, so the page keeps the tab bar free too. */
+html:has(.app.has-app-tabbar .club-savebar){scroll-padding-bottom:calc(96px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){html:has(.app.has-app-tabbar .club-savebar){scroll-padding-bottom:calc(90px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))}}

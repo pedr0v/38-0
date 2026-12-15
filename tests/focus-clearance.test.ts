@@ -283,6 +283,30 @@ describe('clearFocusedControl in a part of a page', () => {
     expect(page.tile.getBoundingClientRect().top).toBe(STRIP.bottom + FOCUS_CLEARANCE_GAP)
   })
 
+  // Under the phone shell the bar sits on the tab bar (y 608–664 at 664 tall), so it reaches neither
+  // edge of the window, and the page keeps both free with scroll-padding-bottom. WebKit brought the
+  // Nick field in at 556–599 under a bar at 530–608; the field ran past the bar's bottom into the tab
+  // bar, and the side of the control alone took the bar for a head and scrolled the field down.
+  it.each([
+    { where: 'running past the bar into the tab bar', top: 556 },
+    { where: 'with its last pixels under the bar', top: 500 },
+  ])('brings up a tile $where when the marked bar sits on another fixed bar', ({ top }) => {
+    const page = buildPage()
+    const TAB_BAR = { top: 608, bottom: VIEW }
+    const BAR = { top: 530, bottom: TAB_BAR.top }
+    overlay(TAB_BAR)
+    overlay(BAR).setAttribute('data-focus-cover', '')
+    document.documentElement.style.setProperty('scroll-padding-bottom', `${VIEW - BAR.top + 12}px`)
+    try {
+      page.place(top)
+      page.tile.focus()
+      clearFocusedControl(page.tile)
+      expect(page.tile.getBoundingClientRect().bottom).toBe(BAR.top - FOCUS_CLEARANCE_GAP)
+    } finally {
+      document.documentElement.style.removeProperty('scroll-padding-bottom')
+    }
+  })
+
   it('leaves a tile under a fixed bar of the page that is not marked as a cover where it is', () => {
     const page = buildPage()
     overlay(SAVE_BAR)
@@ -334,7 +358,7 @@ describe('clearFocusedControl with a passing notice over the sheet', () => {
   })
 
   it.each([
-    ['role=status',(node: HTMLElement) => node.setAttribute('role', 'status')],
+    ['role=status', (node: HTMLElement) => node.setAttribute('role', 'status')],
     ['role=alert', (node: HTMLElement) => node.setAttribute('role', 'alert')],
     ['aria-live=polite', (node: HTMLElement) => node.setAttribute('aria-live', 'polite')],
   ])('leaves the sheet where it is for a live region of the dialog (%s) over the control', (_name, mark) => {

@@ -376,6 +376,26 @@ describe('section tabs of the profile customizer on a phone', () => {
     view.unmount()
     expect(declared(root, 'scroll-padding-bottom')).toBeUndefined()
   })
+
+  // Under the phone shell the profile screen shows the tab bar, and the save bar sits on top of it
+  // (56px of tab bar + 78px of bar at 390). With 90px kept at the bottom, Tab still left up to 6
+  // controls wholly under the bar in WebKit: the page keeps the tab bar free too.
+  it.each([360, 390, 700, 760, 761])('keeps a focused control clear of the save bar on the shell tab bar at %d px', (width) => {
+    const css = ['../src/index.css', '../src/components/appShell/AppShell.css', '../src/components/ClubCustomizer.css'].map((file) => readFileSync(resolve(__dirname, file), 'utf8'))
+    setLang('pt')
+    const view = render(<div className="app app-shell-on has-app-tabbar"><ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} /></div>)
+    const root = document.documentElement
+    const declared = (element: Element, property: string) => createCssResolver(css, { width, hover: false }).winners(element).get(property)?.value
+    root.classList.add('app-shell')
+    try {
+      expect(declared(view.container.querySelector('.club-savebar') as HTMLElement, 'bottom')).toBe('var(--shell-bottom)')
+      expect(declared(root, 'scroll-padding-bottom')).toBe(width <= 760
+        ? 'calc(90px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))'
+        : 'calc(96px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))')
+    } finally {
+      root.classList.remove('app-shell')
+    }
+  })
 })
 
 // The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the

@@ -1176,8 +1176,11 @@
 
 /* ─── phone: the bottom sheet ─── */
 @media (max-width: 640px) {
+  /* The head starts at the top edge of the scroll area, which clips what passes it. The close
+     button fills the head's height, so its ring (3px + 2px offset) needs more than 5px above it:
+     6px on top and 2px less below keep the head's height (the title moves down with the button). */
   .account-drawer .account-sheet-head {
-    padding: 4px 16px 10px;
+    padding: 6px 16px 8px;
     border-bottom-width: 2px;
   }
 

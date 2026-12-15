@@ -3,7 +3,7 @@ import './dom-setup'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { ClubCustomizer } from '../src/components/ClubCustomizer'
 import { newClubEntrances } from '../src/components/ClubEntrances'
@@ -226,6 +226,70 @@ describe('club cosmetics', () => {
   await waitFor(() => expect(document.querySelector('.club-entry.is-floodlights')).toBeTruthy())
   expect(document.querySelectorAll('.club-entry')).toHaveLength(1)
  })
+})
+
+// On a phone the section tabs are a strip that scrolls sideways. Chromium at 390 px left the last tab
+// ("Medalha") 65 px past the right edge after Tab focused it (scrollLeft 241 of 306), and "Estádio"
+// 40 px past it: the strip brings a tab focused by the keyboard wholly inside, with room for its focus
+// outline, and leaves the page where it is.
+describe('section tabs of the profile customizer on a phone', () => {
+  afterEach(() => vi.restoreAllMocks())
+  function strip(scrollWidth = 668) {
+    setLang('pt')
+    render(<ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} />)
+    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+    // 390 px wide with the editor's 14 px padding: 362 px of strip and 306 px to scroll.
+    Object.defineProperties(nav, { clientLeft: { value: 0 }, clientWidth: { value: 362 }, scrollWidth: { value: scrollWidth } })
+    vi.spyOn(nav, 'getBoundingClientRect').mockReturnValue(new DOMRect(14, 56, 362, 60))
+    return nav
+  }
+  const tab = (name: string, left: number, width: number) => {
+    const button = within(screen.getByRole('navigation', { name: 'Seções do perfil' })).getByRole('button', { name })
+    vi.spyOn(button, 'getBoundingClientRect').mockReturnValue(new DOMRect(left, 66, width, 40))
+    return button
+  }
+
+  // Focus the way Tab does, so the tab matches :focus-visible whatever earlier tests clicked.
+  const press = (button: HTMLElement) => {
+    fireEvent.keyDown(document.body, { key: 'Tab' })
+    button.focus()
+  }
+
+  it.each([
+    { name: 'Medalha', scrolled: 200, left: 336, width: 70, expected: 200 + 30 + 4 },
+    { name: 'Estádio', scrolled: 0, left: 344, width: 72, expected: 40 + 4 },
+    { name: 'Identidade', scrolled: 120, left: -46, width: 92, expected: 120 - 60 - 4 },
+    { name: 'Escudo', scrolled: 60, left: 120, width: 62, expected: 60 },
+  ])('scrolls only the strip to bring $name inside it (scroll $scrolled → $expected)', ({ name, scrolled, left, width, expected }) => {
+    const nav = strip()
+    const button = tab(name, left, width)
+    const scrollIntoView = vi.fn()
+    Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, writable: true, value: scrollIntoView })
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    nav.scrollLeft = scrolled
+    press(button)
+    expect(document.activeElement).toBe(button)
+    expect(nav.scrollLeft).toBe(expected)
+    expect(nav.scrollTop).toBe(0)
+    expect(scrollIntoView).not.toHaveBeenCalled()
+    expect(scrollTo).not.toHaveBeenCalled()
+    expect(within(nav).getByRole('button', { name: 'Identidade' }).getAttribute('aria-pressed')).toBe('true')
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView
+  })
+
+  it('leaves a tab focused by a pointer where it is', () => {
+    const nav = strip()
+    const button = tab('Medalha', 336, 70)
+    nav.scrollLeft = 200
+    vi.spyOn(button, 'matches').withImplementation(() => false, () => button.focus())
+    expect(nav.scrollLeft).toBe(200)
+  })
+
+  it('does nothing when every tab fits', () => {
+    const nav = strip(362)
+    press(tab('Medalha', 336, 70))
+    expect(nav.scrollLeft).toBe(0)
+  })
 })
 
 // The Patrono lock is where the wish for the tier is born: every locked tap is measured, and the

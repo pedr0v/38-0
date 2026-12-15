@@ -77,20 +77,51 @@ function ringReach(target: HTMLElement): number {
 }
 
 /**
+ * The strip at the right edge of a scroll area where WebKit's overlay scrollbar takes the hits of
+ * `elementFromPoint` for a moment after a scroll, in px: 17px at 360 and 390 wide, with room to
+ * spare. The bar takes no layout width, so the page can't measure it.
+ */
+export const OVERLAY_SCROLLBAR_STRIP = 20
+
+/**
+ * Whether a cover over the target is a head (it holds the target down from above) rather than a
+ * foot. The side of the target it is on decides: a cover that reaches past the target's top and not
+ * its bottom is a head, past its bottom and not its top a foot. A badge shorter than the control
+ * is on the side of the control's middle where its own middle is. A cover that spans the whole
+ * control, as a foot that holds a control wholly inside it, is a head in the upper half of the
+ * scroll area and a foot in the lower half.
+ */
+function coverIsHead(box: DOMRect, rect: DOMRect, frame: DOMRect): boolean {
+  const pastTop = box.top < rect.top
+  const pastBottom = box.bottom > rect.bottom
+  if (pastTop !== pastBottom) return pastTop
+  const own = (box.top + box.bottom) / 2
+  const control = (rect.top + rect.bottom) / 2
+  if (!pastTop && Math.abs(own - control) >= 1) return own < control
+  return own < (frame.top + frame.bottom) / 2
+}
+
+/**
  * How far the scroll area must move so no fixed part covers the target or its focus ring and no
- * edge of the area cuts them: negative scrolls up. A
- * cover in the upper half of the scroll area is a head, in the lower half a foot: a control can sit
- * wholly inside a foot, so the edges of the two boxes alone do not tell.
+ * edge of the area cuts them: negative scrolls up. Whether a cover is a head or a foot is up to
+ * `coverIsHead`: a control can sit wholly inside a foot, so the edges of the two boxes alone do not
+ * tell, and a scroll area that runs on under a fixed foot has its middle below the part in view.
  */
 function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): number {
   const rect = target.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return 0
   const frame = area.getBoundingClientRect()
-  const middle = (frame.top + frame.bottom) / 2
   const inWindow = (x: number) => Math.min(Math.max(x, 0), window.innerWidth - 1)
   // The middle of the control and 1px inside its left and right edges: a box over one corner of
-  // the ring (a rounded foot, a badge in the corner of a head) misses the middle column.
-  const columns = [...new Set([rect.left + rect.width / 2, rect.left + 1, rect.right - 1].map(inWindow))]
+  // the ring (a rounded foot, a badge in the corner of a head) misses the middle column. Right
+  // after a scroll, WebKit answers the scroll area itself in the strip of its overlay scrollbar,
+  // over whatever is drawn there, so a control 14-16px in from that edge (the campaign ticket, the
+  // account sheet) also looks just left of the strip.
+  const right = rect.right - 1
+  const clearOfBar = frame.left + area.clientLeft + area.clientWidth - OVERLAY_SCROLLBAR_STRIP - 1
+  const edges = [rect.left + rect.width / 2, rect.left + 1, right]
+  if (right > clearOfBar && clearOfBar > rect.left + 1) edges.push(clearOfBar)
+  const columns = [...new Set(edges.map(inWindow))]
   // The ring counts as part of the control here too: a control that ends right above a sticky foot
   // (the second draft card of the campaign ticket in Firefox at 360x640, 0.4px over its foot) has its
   // ring under the foot while none of its own points is, so the points 1px inside the ring look too.
@@ -104,7 +135,7 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   let foot = Infinity
   for (const cover of covers) {
     const box = cover.getBoundingClientRect()
-    if ((box.top + box.bottom) / 2 < middle) head = Math.max(head, box.bottom)
+    if (coverIsHead(box, rect, frame)) head = Math.max(head, box.bottom)
     else foot = Math.min(foot, box.top)
   }
   const gap = Math.max(FOCUS_CLEARANCE_GAP, Math.ceil(reach))

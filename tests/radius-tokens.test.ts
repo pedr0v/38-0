@@ -132,6 +132,8 @@ describe('radius tokens', () => {
     expect(find(editor, '.club-controls textarea')['border-radius']).toBe(sm)
     expect(find(editor, '.club-customizer .club-options>button')['border-radius']).toBe(sm)
     expect(find(editor, '.club-savebar .btn')['border-radius']).toBe(sm)
+    // The section tabs (sticky on a phone, hidden on a wide screen) are plain controls too.
+    expect(find(editor, '.club-section-tabs button')['border-radius']).toBe(sm)
     // The label draws the frame of the initials; a fully rounded input would notch its divider.
     expect(find(editor, '#club-crest>label')['border-radius']).toBe(sm)
     expect(find(editor, '#club-crest>label input')['border-radius']).toBe(`0 calc(${sm} - 2px) calc(${sm} - 2px) 0`)

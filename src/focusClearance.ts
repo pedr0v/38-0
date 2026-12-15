@@ -63,8 +63,8 @@ function ringReach(target: HTMLElement): number {
 }
 
 /**
- * How far the scroll area must move so no fixed part covers the target and no edge of the area
- * cuts it or its focus ring: negative scrolls up. A
+ * How far the scroll area must move so no fixed part covers the target or its focus ring and no
+ * edge of the area cuts them: negative scrolls up. A
  * cover in the upper half of the scroll area is a head, in the lower half a foot: a control can sit
  * wholly inside a foot, so the edges of the two boxes alone do not tell.
  */
@@ -74,7 +74,13 @@ function overlapOf(target: HTMLElement, area: HTMLElement): number {
   const frame = area.getBoundingClientRect()
   const middle = (frame.top + frame.bottom) / 2
   const x = Math.min(Math.max(rect.left + rect.width / 2, 0), window.innerWidth - 1)
-  const covers = [rect.top + 1, rect.top + rect.height / 2, rect.bottom - 1]
+  // The ring counts as part of the control here too: a control that ends right above a sticky foot
+  // (the second draft card of the campaign ticket in Firefox at 360x640, 0.4px over its foot) has its
+  // ring under the foot while none of its own points is, so the points 1px inside the ring look too.
+  const reach = ringReach(target)
+  const probes = [rect.top + 1, rect.top + rect.height / 2, rect.bottom - 1]
+  if (reach >= 1) probes.push(rect.top - reach + 1, rect.bottom + reach - 1)
+  const covers = probes
     .map((y) => pinnedCoverAt(target, x, y))
     .filter((cover): cover is HTMLElement => cover !== null)
   let head = -Infinity
@@ -84,8 +90,9 @@ function overlapOf(target: HTMLElement, area: HTMLElement): number {
     if ((box.top + box.bottom) / 2 < middle) head = Math.max(head, box.bottom)
     else foot = Math.min(foot, box.top)
   }
-  if (head > -Infinity && rect.top < head) return rect.top - head - FOCUS_CLEARANCE_GAP
-  if (foot < Infinity && rect.bottom > foot) return rect.bottom - foot + FOCUS_CLEARANCE_GAP
+  const gap = Math.max(FOCUS_CLEARANCE_GAP, Math.ceil(reach))
+  if (head > -Infinity && rect.top - reach < head) return rect.top - head - gap
+  if (foot < Infinity && rect.bottom + reach > foot) return rect.bottom - foot + gap
   // The scroll area's own edges. The browser scrolls a focused text field only as far as its
   // caret, so a tall field (the copy-paste code of the Pix gift) kept its first line in view and
   // the rest under the bottom edge of a sheet that has no sticky part. Firefox does not scroll at
@@ -96,10 +103,8 @@ function overlapOf(target: HTMLElement, area: HTMLElement): number {
   // A control of a sticky head (the close button of the account sheet, its ring 1px over the top
   // edge) stays where it is however far the area scrolls: scrolling would only move the content.
   if (pinnedInArea(target, area)) return 0
-  const reach = ringReach(target)
   const top = frame.top + area.clientTop
   const bottom = top + area.clientHeight
-  const gap = Math.max(FOCUS_CLEARANCE_GAP, Math.ceil(reach))
   if (top - (rect.top - reach) >= 1) return rect.top - top - gap
   if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap
   return 0

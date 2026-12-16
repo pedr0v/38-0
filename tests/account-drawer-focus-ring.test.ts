@@ -27,7 +27,11 @@ const ACCOUNT = read('src/components/AccountModal.css')
 const ANNUAL = read('src/components/AnnualSwitchOffer.css')
 const DISCLOSURE = read('src/components/SubscriptionDisclosure.css')
 // index.css loads first (main.tsx), then the stylesheets of the drawer and of the parts it renders.
-const ALL = [INDEX, ACCOUNT, ANNUAL, DISCLOSURE].flatMap((source) => parseRules(source)).filter((rule) => !rule.keyframes)
+const rulesOf = (sources: string[]) => sources.flatMap((source) => parseRules(source)).filter((rule) => !rule.keyframes)
+const ALL = rulesOf([INDEX, ACCOUNT, ANNUAL, DISCLOSURE])
+/** The same rules with the drawer's stylesheets loaded before index.css: a ring exception that
+ * holds only by load order loses here. */
+const REVERSED = rulesOf([ACCOUNT, ANNUAL, DISCLOSURE, INDEX])
 
 const FOCUS = ':focus-visible'
 const PAYMENT = `.account-payment-methods button${FOCUS}`
@@ -70,9 +74,9 @@ const px = (text: string) => {
 
 /** The ring of a control: the winning outline color, width and offset of the :focus-visible rules
  * that match it, as a browser cascades them. Only rules outside a media query style the ring. */
-function ringOf(control: Element) {
+function ringOf(control: Element, rules = ALL) {
   const won = new Map<string, { value: string; specificity: number[]; order: number }>()
-  ALL.forEach((rule, order) => {
+  rules.forEach((rule, order) => {
     for (const selector of selectorsOf(rule.selector)) {
       if (!selector.endsWith(FOCUS) || !control.matches(selector.slice(0, -FOCUS.length))) continue
       expect(rule.media, selector).toBeNull()
@@ -251,6 +255,20 @@ describe('account drawer · one keyboard ring for every control', () => {
       return { control: (element as HTMLElement).dataset.control, ratio: Math.min(...ratios) }
     })
     for (const { control: name, ratio } of rows) expect(ratio, `${name} ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
+  })
+
+  it('keeps every exception to the ring by specificity, whatever order the stylesheets load in', () => {
+    mount('light')
+    const controls = [...document.querySelectorAll('[data-control]')]
+    expect(controls).toHaveLength(34)
+    // The exceptions: yellow on the player card, the dark text on the yellow cards, inside the box
+    // on the foot.
+    const rings = controls.map((element) => [(element as HTMLElement).dataset.control, ringOf(element)] as const)
+    expect(rings.filter(([, ring]) => ring.color !== 'var(--green-dark)' || ring.offset !== '2px').map(([name]) => name))
+      .toEqual(['frames', 'cta', 'offer-retry', 'offer-eula', 'offer-link', 'member', 'signout', 'delete'])
+    for (const [name, ring] of rings) {
+      expect(ringOf(document.querySelector(`[data-control="${name}"]`) as Element, REVERSED), name).toEqual(ring)
+    }
   })
 
   it('draws the ring of the member line inside its box, below its top rule', () => {

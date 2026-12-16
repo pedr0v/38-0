@@ -858,9 +858,11 @@
 
 /* The foot keeps 4px above and below its links (2px on a phone) and the panel's bottom edge clips
    what passes it, so a ring 5px off the box lost its bottom. Drawn just inside the 44px box it
-   clears the text by 5px on the sides and more above and below, and nothing cuts it. */
-.account-drawer .link-btn.account-foot-signout:focus-visible,
-.account-drawer .link-btn.account-foot-delete:focus-visible {
+   clears the text by 5px on the sides and more above and below, and nothing cuts it. The foot's
+   class in the selector lets it win over the drawer's ring in index.css by specificity, whatever
+   the order the stylesheets load in. */
+.account-drawer .account-sheet-foot .link-btn.account-foot-signout:focus-visible,
+.account-drawer .account-sheet-foot .link-btn.account-foot-delete:focus-visible {
   outline-offset: -3px;
 }
 

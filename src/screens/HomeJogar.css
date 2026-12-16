@@ -22,7 +22,7 @@
 .jogar-hero {
   position: relative;
   border: 2.5px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background-color: #19713a;
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 7px 7px;
@@ -53,7 +53,7 @@
 
 .jogar-hero-timer {
   flex: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.22);
   padding: 3px 7px;
   color: var(--app-on-fill);
@@ -89,7 +89,7 @@
 .jogar-hero-pending i {
   flex: 0 1 96px;
   height: 20px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: rgba(250, 243, 227, 0.22);
 }
 
@@ -128,7 +128,7 @@
   width: 22px;
   height: 26px;
   border: 1.5px solid rgba(250, 243, 227, 0.55);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   color: var(--app-on-fill);
   font: 700 11px/1 'Courier Prime', monospace;
 }
@@ -166,7 +166,7 @@
   min-height: 52px;
   margin: 0;
   border: 2px dashed rgba(250, 243, 227, 0.6);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 8px 12px;
   color: var(--app-on-fill);
   font: 400 17px/1.1 'Anton', sans-serif;
@@ -263,7 +263,7 @@
   min-height: 56px;
   margin: 0;
   border: 2px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--paper-card);
   padding: 8px 14px;
   color: var(--ink);
@@ -291,7 +291,7 @@
 
 /* The red of the day theme in both themes: white on the night red reads 3.7:1. */
 .jogar-chip-new {
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   background: #bd3327;
   padding: 2px 5px;
   color: #fff;

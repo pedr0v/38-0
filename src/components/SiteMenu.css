@@ -148,7 +148,7 @@
   justify-content: center;
   min-width: 26px;
   height: 26px;
-  border-radius: 13px;
+  border-radius: var(--radius-pill);
   background: var(--red);
   padding: 0 8px;
   color: var(--paper-card);
@@ -211,7 +211,7 @@
   width: 56px;
   height: 32px;
   border: 2px solid var(--ink);
-  border-radius: 16px;
+  border-radius: var(--radius-pill);
   padding: 3px;
 }
 

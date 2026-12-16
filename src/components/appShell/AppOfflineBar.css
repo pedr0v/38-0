@@ -37,7 +37,7 @@ html.app-shell .app-offline-retry {
   min-height: 44px;
   margin: 0;
   border: 2px solid #221c13;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--yellow);
   padding: 0 14px;
   color: #221c13;

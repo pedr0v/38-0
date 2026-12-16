@@ -8,7 +8,7 @@
   color: var(--ink);
   background: var(--paper-card);
   border: 1px solid var(--ink);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font: 700 12px/1.25 'Courier Prime', monospace;
   overflow-wrap: anywhere;

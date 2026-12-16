@@ -26,14 +26,14 @@
      lineup panel, on the paper, take the ring token (DraftAlbum.css). */
   outline: 2px solid var(--yellow);
   outline-offset: 1px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(240, 179, 19, 0.22);
 }
 
 .swap-slot.is-swap-target {
   outline: 2px dashed var(--green);
   outline-offset: 1px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(25, 113, 58, 0.12);
   cursor: pointer;
 }

@@ -666,7 +666,7 @@ body .app:has(.home-1a) { padding-bottom: max(20px, var(--safe-bottom)); }
   justify-content: center;
   min-width: 22px;
   height: 22px;
-  border-radius: 11px;
+  border-radius: var(--radius-pill);
   background: var(--red);
   padding: 0 6px;
   color: var(--paper-card);

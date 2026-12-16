@@ -198,6 +198,8 @@
         --shadow: 0 1px 0 rgba(var(--ink-rgb), 0.22), 0 8px 18px -10px rgba(var(--ink-rgb), 0.65);
         --shadow-sm: 0 1px 0 rgba(var(--ink-rgb), 0.18), 0 4px 10px -6px rgba(var(--ink-rgb), 0.55);
         --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-pill: 999px;
       }
       :root[data-theme='dark'] {
         --paper: #16130d;
@@ -828,7 +830,7 @@
         width: 100%;
         min-height: var(--rail-item-h);
         border: 2px solid transparent;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         background: transparent;
         padding: var(--rail-item-pad);
         color: var(--ink-soft);
@@ -941,7 +943,7 @@
         width: 44px;
         height: 44px;
         border: 0;
-        border-radius: 22px;
+        border-radius: var(--radius-pill);
         background: transparent;
         color: var(--ink);
       }

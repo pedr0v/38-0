@@ -358,6 +358,17 @@ describe('radius tokens · no hand-written corner in any stylesheet', () => {
     }
   })
 
+  it('holds in the first-paint CSS of index.html, which has the tokens before any stylesheet loads', () => {
+    const html = readFileSync(resolve(__dirname, '../index.html'), 'utf8')
+    const critical = html.slice(html.indexOf('>', html.indexOf('<style id="critical-shell-css"')) + 1, html.indexOf('</style>'))
+    expect(looseIn(critical)).toEqual([])
+    const tokens = (css: string) => new Map([...css.matchAll(/(--radius-[a-z]+):\s*([^;]+);/g)].map((match) => [match[1], match[2]]))
+    const here = tokens(critical)
+    const used = new Set([...critical.matchAll(/var\((--radius-[a-z]+)\)/g)].map((match) => match[1]))
+    expect(used.size).toBeGreaterThan(2)
+    for (const name of used) expect(here.get(name), name).toBe(tokens(read('src/index.css')).get(name))
+  })
+
   it('keeps every listed exception in use', () => {
     const used = new Set(SHEETS.flatMap((file) => radii(file).filter(({ value }) => !scaled(value)).flatMap(({ selectors }) => selectors)))
     for (const selector of Object.keys(KEPT)) expect(used, selector).toContain(selector)

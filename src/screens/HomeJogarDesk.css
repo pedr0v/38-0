@@ -162,6 +162,7 @@
 }
 
 .app.app-shell-rail .jogar-hero-side-link:focus-visible {
+  /* Keep yellow: the hero is #19713a in both themes (3.2:1); the dark green ring holds 1.6:1 there. */
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }

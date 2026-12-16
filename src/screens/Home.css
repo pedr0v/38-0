@@ -32,9 +32,23 @@
 .home-1a button:focus-visible,
 .home-1a a:focus-visible,
 .home-1a input:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
+/* Keep yellow: the Multi card is --h1a-pitch, dark green in light and green on dark paper in dark (5.2:1, 5.9:1). */
+.home-1a .h1a-multi button:focus-visible,
+.home-1a .h1a-multi a:focus-visible,
+.home-1a .h1a-multi input:focus-visible { outline-color: var(--yellow); }
+/* Keep yellow: the Daily hero of the Jogar tab is #19713a in both themes (3.2:1); the ring token holds
+   1.6:1 there in light and 2.9:1 in dark. */
+.home-1a .jogar-hero button:focus-visible,
+.home-1a .jogar-hero a:focus-visible { outline-color: var(--yellow); }
+/* The retry strip of the Daily is --ink: the paper holds 13.8:1 and 14:1 on it. */
+.home-1a .h1a-daily-retry button:focus-visible,
+.home-1a .h1a-daily-retry a:focus-visible { outline-color: var(--paper); }
+/* The member strip is yellow in both themes: its own dark text holds 9:1 and 9.6:1 on it. */
+.home-1a .h1a-member button:focus-visible,
+.home-1a .h1a-member a:focus-visible { outline-color: var(--h1a-on-yellow); }
 
 /* The old sticky action bar is gone, so the Home keeps no reserve for it below the footer.
    `body` keeps this above the app-level rules, the native one included. */

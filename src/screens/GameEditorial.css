@@ -228,7 +228,7 @@
 .campaign-edition .title-win-upsell .btn { white-space: normal; }
 .campaign-squad { margin-top: 24px; border-top: 2px solid var(--ink); padding-top: 12px; }
 .campaign-squad summary { cursor: pointer; font: 400 22px/1.4 'Anton', sans-serif; text-transform: uppercase; }
-.campaign-squad summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.campaign-squad summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 
 @media (max-width: 1200px) {
   .room-edition .multiplayer-room-grid { grid-template-columns: minmax(0, 1fr); }
@@ -366,7 +366,10 @@
 .room-championship [role='tabpanel'][hidden] { display: none; }
 .room-championship [role='tabpanel'] > .paper-panel { margin: 0; }
 .room-championship .multiplayer-room-side { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-.room-round-navigation button:focus-visible, .room-round-rail:focus-visible, .room-championship-tabs button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+/* The round arrows and the championship tabs draw the ring inside, on their own fill (ink, or the page when
+   a tab is not selected): their text color contrasts with it. The rail sits on the paper card. */
+.room-round-navigation button:focus-visible, .room-championship-tabs button:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+.room-round-rail:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 @media (max-width: 1000px) {
   .room-round-rail li { flex-basis: 20%; }
   .room-edition.is-playing .room-now-panel { grid-template-columns: minmax(0, 1fr) 275px; gap: 16px; }

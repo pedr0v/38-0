@@ -415,6 +415,9 @@
 
 .draft-screen .lineup-panel .slot-row.is-swap-dragging { background: var(--paper-card); }
 
+/* The picked row is drawn on the paper of the panel, where the yellow mark of the pitch held 1.5:1. */
+.draft-screen .lineup-panel .slot-row.swap-slot.is-swap-picked { outline-color: var(--focus-ring); }
+
 /* The marks above are outlines too: the keyboard focus needs one of its own over them. */
 .draft-screen .lineup-panel .slot-row.swap-slot:focus-visible {
   outline: 3px solid var(--blue);

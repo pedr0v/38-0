@@ -4,3 +4,10 @@
 /* The links take the disclosure's own text colour: without it they fell back to the browser's link
    blue (#0000ee), which reads at 1.8:1 on the dark sheets and on the Patron card. Visited links match. */
 .subscription-disclosure a, .subscription-disclosure a:visited { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* The plans page and the member offer drew the browser's own ring on these links (2.8-3.1:1 on the
+   dark theme). The ring of the account drawer, from the token; the drawer's own rule still wins there. */
+.subscription-disclosure a:focus-visible,
+.subscription-disclosure .link-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}

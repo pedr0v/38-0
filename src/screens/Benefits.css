@@ -214,8 +214,13 @@
 
 .benefits-cta:focus-visible,
 .benefits-patron-link:focus-visible,
-.benefits-plan-secondary:focus-visible,
+.benefits-plan-secondary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .benefits-patron-options button:focus-visible {
+  /* Keep yellow: these sit on the Patron card, #241d10 in both themes (8.9:1). */
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }
@@ -516,7 +521,7 @@
 }
 
 .benefits-fold-head button:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -593,7 +598,7 @@
 }
 
 .benefits-plan-card:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 

@@ -37,10 +37,16 @@
   cursor: pointer;
 }
 
-.member-offer-x:focus-visible,
+/* The close button sits on the strip at the top (the member pitch, or red for the Daily offer): its own
+   text color holds 4.9:1 or more on either. The link and the CTA sit on the paper card of the sheet. */
+.member-offer-x:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
 .member-offer-link:focus-visible,
 .member-offer-cta:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

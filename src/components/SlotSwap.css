@@ -22,6 +22,8 @@
 
 /* Selected by a tap: waiting for its destination. */
 .swap-slot.is-swap-picked {
+  /* Keep yellow: the pitch map is --ink in light and #000 in dark (9:1, 11.2:1). The rows of the
+     lineup panel, on the paper, take the ring token (DraftAlbum.css). */
   outline: 2px solid var(--yellow);
   outline-offset: 1px;
   border-radius: var(--radius-sm);

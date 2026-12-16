@@ -216,6 +216,7 @@
 }
 
 .mpl-league-create-form input:focus-visible {
+  /* Keep yellow: the form sits on --mpl-pitch (dark green in light, #264a2c in dark), 5.2:1 and 5.3:1. */
   outline: 3px solid var(--yellow);
   outline-offset: 2px;
 }

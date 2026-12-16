@@ -1,4 +1,5 @@
-// Why the 3D viewer's chunk failed to load on the web, as a fixed value for analytics.
+// Why a 3D chunk (the viewer's, or the scene's the viewer imports) failed to load on the web, as a
+// fixed value for analytics.
 //
 // A tab opened before a deploy still asks for the old hashed chunk, which the new deploy no longer
 // serves (functions/_asset-guard.ts answers 404), so it fails the same way on every match until the

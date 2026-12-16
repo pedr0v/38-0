@@ -3,6 +3,9 @@ import { isWebGLAvailable } from '../match3d/support'
 import { retryableLazy } from './retryableLazy'
 import './MatchPitch3D.css'
 
+// The only source of `scene-load`: the scene's import failed. MatchPitch3D itself reports
+// `renderer` and `context-lost`, never `scene-load`, so the web fallback can tell the player that
+// a reload brings the file back (LazyMatchPitchViewer).
 function UnavailablePitch({ onUnavailable }: { onUnavailable: (reason: 'scene-load') => void }) {
   useEffect(() => onUnavailable('scene-load'), [onUnavailable])
   return null

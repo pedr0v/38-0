@@ -52,11 +52,13 @@ afterEach(() => {
   document.head.innerHTML = ''
 })
 
-describe('a viewer that failed to load on the web', () => {
+// The viewer's file, or the scene's file the viewer imports: a tab from before a deploy asks for
+// either by its old name.
+describe.each(['viewer-load', 'scene-load'] as const)('a 3D file that failed to load on the web (%s)', (failure) => {
   it.each(['pt', 'en', 'es'] as const)('tells the player to reload the page after the match (%s)', async (lang) => {
     setLang(lang)
     fetchMock.mockResolvedValue(new Response(shell(RUNNING)))
-    playMatch('viewer-load')
+    playMatch(failure)
     expect(await screen.findByText(reloadHint[lang])).toBeTruthy()
   })
 
@@ -65,7 +67,7 @@ describe('a viewer that failed to load on the web', () => {
     fetchMock.mockReturnValue(new Promise<Response>((resolve) => { answer = resolve }))
     const reload = vi.fn()
     vi.stubGlobal('location', { ...window.location, reload, replace: reload, assign: reload })
-    playMatch('viewer-load')
+    playMatch(failure)
 
     expect(screen.getByRole('status').textContent).toBe(reloadHint.en)
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith('/', expect.objectContaining({ cache: 'no-store' }))
@@ -84,22 +86,26 @@ describe('a viewer that failed to load on the web', () => {
     ['network', () => Promise.reject(new TypeError('Failed to fetch'))],
   ] as const)('reports the load cause %s with fixed values only', async (loadCause, answer) => {
     fetchMock.mockImplementation(answer)
-    playMatch('viewer-load')
+    playMatch(failure)
     await waitFor(() => expect(env.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', {
-      mode: 'multiplayer', reason: 'viewer-load', load_cause: loadCause,
+      mode: 'multiplayer', reason: failure, load_cause: loadCause,
     }))
+  })
+
+  it('keeps the current text and event in the app, where the 3D files are local', async () => {
+    env.native = true
+    playMatch(failure)
+    expect(await screen.findByText(unavailable)).toBeTruthy()
+    await waitFor(() => expect(env.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: failure }))
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 })
 
-it('keeps the current text and event in the app, where the viewer is a local file', async () => {
-  env.native = true
-  playMatch('viewer-load')
-  expect(await screen.findByText(unavailable)).toBeTruthy()
-  await waitFor(() => expect(env.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'viewer-load' }))
-  expect(fetchMock).not.toHaveBeenCalled()
-})
-
-it.each(['scene-load', 'renderer', 'context-lost', 'presentation-stall'] as const)('keeps the current text and event for %s', async (reason) => {
+// `webgl-unavailable` keeps the next match off 3D for the page, so tests/match3d-no-webgl.test.tsx covers it.
+it.each([
+  'renderer', 'context-lost',
+  'presentation-stall', 'scene-frame-unconfirmed', 'shootout-overlay-unconfirmed', 'second-half-kickoff-timeout',
+] as const)('keeps the current text and event for %s', async (reason) => {
   playMatch(reason)
   expect(await screen.findByText(unavailable)).toBeTruthy()
   await waitFor(() => expect(env.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason }))

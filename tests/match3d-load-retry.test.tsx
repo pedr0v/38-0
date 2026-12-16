@@ -48,7 +48,7 @@ vi.mock('../src/components/MatchPitch3D', () => {
 })
 
 const fallback = '3D unavailable. Continuing on radio.'
-// What the web says when the viewer itself failed to load.
+// What the web says when the viewer's or the scene's file failed to load.
 const reloadHint = "Couldn't load the 3D. Reload the page after the match to try again."
 const props = { ...broadcastProps, clock: 20, score: { home: 0, away: 0 } }
 const playMatch = (id: string) => render(<MultiplayerBroadcast {...props} fixture={{ ...fixture, id }} />)
@@ -77,8 +77,8 @@ it('imports the viewer, then the scene, again on the next match after a failed i
 
   load.track.mockClear()
   const sceneFails = playMatch('second')
-  expect(await screen.findByText(fallback)).toBeTruthy()
-  await waitFor(() => expect(load.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'scene-load' }))
+  expect(await screen.findByText(reloadHint)).toBeTruthy()
+  await waitFor(() => expect(load.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'scene-load', load_cause: 'unknown' }))
   expect(load.viewerImports).toBe(2)
   sceneFails.unmount()
 

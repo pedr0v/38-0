@@ -30,6 +30,10 @@ export type PresentationFallbackReason =
   // A solo second half the scene did not kick off within 10 s.
   | 'second-half-kickoff-timeout'
 type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load' | PresentationFallbackReason
+// A 3D file that never arrived: the viewer's own import (`viewer-load`) or the scene's, which the
+// viewer imports in turn (`scene-load`, only from MatchPitchViewer's stand-in). A viewer cached
+// before a deploy still asks for the old scene file, which the new deploy no longer serves.
+const CHUNK_LOAD_FAILURES: ReadonlySet<FallbackReason> = new Set<FallbackReason>(['viewer-load', 'scene-load'])
 interface ModeProps {
   children: (onUnavailable: (reason: FallbackReason) => void) => ReactNode
   mode: 'career' | 'manager' | 'campaign' | 'practice' | 'daily' | 'multiplayer'
@@ -74,7 +78,7 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
   // On the web, a tab from before a deploy fails on every match until the page reloads. After a
   // dropped connection the next match may load it, and a reload helps too. In the app the file is
   // local and a reload changes nothing.
-  const reloadHelps = failure === 'viewer-load' && !isNativeApp()
+  const reloadHelps = failure !== null && CHUNK_LOAD_FAILURES.has(failure) && !isNativeApp()
   useEffect(() => {
     if (!failure || reported.current) return
     reported.current = true

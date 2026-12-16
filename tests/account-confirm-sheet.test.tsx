@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const harness = vi.hoisted(() => ({
   nativeBilling: false,
+  offline: false,
   sheets: [] as [string, string | undefined][],
   manageSubscription: vi.fn(),
   scheduleDowngrade: vi.fn(),
@@ -36,6 +37,10 @@ vi.mock('../src/billing', async (importOriginal) => ({
 vi.mock('../src/nativeBilling', async (importOriginal) => ({
   ...await importOriginal<typeof import('../src/nativeBilling')>(),
   nativeBillingConfigured: () => harness.nativeBilling,
+}))
+vi.mock('../src/network', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/network')>(),
+  nativeOffline: () => harness.offline,
 }))
 vi.mock('../src/membershipManage', () => ({
   fetchSubscriptionStatus: harness.fetchSubscriptionStatus,
@@ -196,6 +201,7 @@ const settle = () => act(async () => { await new Promise((done) => setTimeout(do
 beforeEach(() => {
   vi.clearAllMocks()
   harness.nativeBilling = false
+  harness.offline = false
   harness.sheets = []
   harness.manageSubscription.mockResolvedValue({ ok: true, canceled: true })
   harness.scheduleDowngrade.mockResolvedValue({ ok: true, action: 'scheduled', effectiveAt: null, status: null })
@@ -223,6 +229,24 @@ describe.each(QUESTIONS)('$name', (question) => {
     expect(within(dialog).getByRole('button', { name: copy.yes }).classList.contains('red')).toBe(danger)
     expect(harness.sheets).toEqual([['confirm', surface]])
     expect(browser).not.toHaveBeenCalled()
+    expect(server).not.toHaveBeenCalled()
+  })
+
+  it(`opens with the focus on ${danger ? 'the cancel button' : 'the action'}, so a held Enter cannot ${danger ? 'drop anything' : 'skip the question'}`, async () => {
+    const { opener } = await mount(question)
+    opener.focus()
+    fireEvent.click(opener)
+    const dialog = await openSheet(pt.title)
+    const focused = document.activeElement as HTMLElement
+    expect(dialog.contains(focused)).toBe(true)
+    expect(focused.textContent).toBe(danger ? pt.no : pt.yes)
+    // The order on screen stays: the action first, then the cancel button.
+    expect(within(dialog).getAllByRole('button').map((button) => button.textContent)).toEqual([pt.yes, pt.no])
+    if (!danger) return
+    // What a second Enter of a held key does: it clicks the focused button.
+    fireEvent.click(focused)
+    await settle()
+    expect(sheet()).toBeNull()
     expect(server).not.toHaveBeenCalled()
   })
 
@@ -328,6 +352,32 @@ describe('what deleting the account says about the subscription', () => {
     fireEvent.click(opener)
     const dialog = await openSheet('Apagar sua conta e sala de troféus do 38-0?')
     expect(dialog.textContent).toContain('Sua assinatura Apple/Google ainda está ativa. Use "Gerenciar / cancelar assinatura" para parar futuras cobranças na loja.')
+    expect(deleteAccount).not.toHaveBeenCalled()
+  })
+})
+
+describe('deleting the account in the drawer without a connection', () => {
+  const question = QUESTIONS[1]
+
+  it('says so before the question and asks nothing', async () => {
+    harness.offline = true
+    const { opener } = await mount(question)
+    fireEvent.click(opener)
+    await settle()
+    expect(screen.getByRole('status').textContent).toContain('Sem internet.')
+    expect(sheet()).toBeNull()
+    expect(harness.sheets).toEqual([])
+    expect(deleteAccount).not.toHaveBeenCalled()
+  })
+
+  it('checks again after the yes: the connection can drop while the question is open', async () => {
+    const { opener } = await mount(question)
+    fireEvent.click(opener)
+    const dialog = await openSheet(question.copy.pt.title)
+    harness.offline = true
+    fireEvent.click(within(dialog).getByRole('button', { name: question.copy.pt.yes }))
+    await settle()
+    expect(screen.getByRole('status').textContent).toContain('Sem internet.')
     expect(deleteAccount).not.toHaveBeenCalled()
   })
 })

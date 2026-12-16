@@ -133,7 +133,14 @@ export function ConfirmSheetHost() {
           >
             {request.confirmLabel ?? L('Confirmar', 'Confirm', 'Confirmar')}
           </button>
-          <button type="button" className="btn ghost" onClick={() => answer(false)}>
+          <button
+            type="button"
+            className="btn ghost"
+            // A question that drops something opens on its cancel button: a held or double Enter
+            // on the control that asked lands on "no", not on the red button.
+            data-sheet-initial-focus={request.danger ? '' : undefined}
+            onClick={() => answer(false)}
+          >
             {request.cancelLabel ?? L('Cancelar', 'Cancel', 'Cancelar')}
           </button>
         </div>

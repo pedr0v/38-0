@@ -763,18 +763,18 @@ describe('signing out and deleting the account', () => {
     expect(auth.deleteAccount).not.toHaveBeenCalled()
   })
 
-  it('Excluir conta says what it does not cancel, in red, and deletes only after a yes', async () => {
+  it('Apagar conta says what it does not cancel, in red, and deletes only after a yes', async () => {
     const { auth } = mount()
-    fireEvent.click(row('Excluir conta'))
+    fireEvent.click(row('Apagar conta'))
     const question = await screen.findByRole('dialog', { name: DELETE_QUESTION })
     expect(question.textContent).toContain('Essa ação não cancela assinaturas ativas nos provedores de pagamento.')
-    expect(within(question).getByRole('button', { name: 'Excluir conta' }).className).toContain('red')
+    expect(within(question).getByRole('button', { name: 'Apagar conta' }).className).toContain('red')
     fireEvent.click(within(question).getByRole('button', { name: 'Cancelar' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(auth.deleteAccount).not.toHaveBeenCalled()
 
-    fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
     await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(harness.events).toContainEqual(['account_deleted', { surface: 'profile_hub' }]))
     expect(auth.signOut).not.toHaveBeenCalled()
@@ -784,8 +784,8 @@ describe('signing out and deleting the account', () => {
   it('a deletion refused while the server is down says so in a sentence, without the fetch text (#842)', async () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'Failed to fetch: backend unavailable' })) })
     mount({ auth })
-    fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
     expect((await screen.findByRole('alert')).textContent)
       .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
   })
@@ -793,27 +793,72 @@ describe('signing out and deleting the account', () => {
   it('a deletion the server refuses says so and leaves the buttons ready again', async () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'rate-limited' })) })
     mount({ auth })
-    fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
     expect((await screen.findByRole('alert')).textContent).toBe('Não consegui apagar a conta agora. (rate-limited)')
     expect(harness.events.some(([name]) => name === 'account_deleted')).toBe(false)
-    expect((row('Excluir conta') as HTMLButtonElement).disabled).toBe(false)
+    expect((row('Apagar conta') as HTMLButtonElement).disabled).toBe(false)
     expect((row('Sair da conta') as HTMLButtonElement).disabled).toBe(false)
   })
 
-  it('the store app without a connection does not try: it asks for one', async () => {
+  it('the store app without a connection does not ask: it asks for one first', async () => {
     harness.native = true
     harness.online = false
     const { auth } = mount()
-    fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(row('Apagar conta'))
+    expect((await screen.findByRole('alert')).textContent).toBe('Sem internet. Conecte-se para apagar a conta pelo app.')
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(harness.sheets).toEqual([])
+    expect(auth.deleteAccount).not.toHaveBeenCalled()
+  })
+
+  it('a connection lost while the question is open is checked again after the yes', async () => {
+    harness.native = true
+    const { auth } = mount()
+    fireEvent.click(row('Apagar conta'))
+    const question = await screen.findByRole('dialog', { name: DELETE_QUESTION })
+    harness.online = false
+    fireEvent.click(within(question).getByRole('button', { name: 'Apagar conta' }))
     expect((await screen.findByRole('alert')).textContent).toBe('Sem internet. Conecte-se para apagar a conta pelo app.')
     expect(auth.deleteAccount).not.toHaveBeenCalled()
   })
 
+  it('a yes given after the account changed deletes nothing', async () => {
+    const first = account()
+    const view = mount({ auth: first })
+    fireEvent.click(row('Apagar conta'))
+    const question = await screen.findByRole('dialog', { name: DELETE_QUESTION })
+    const second = account({ userId: 'other-user', email: 'other@example.test' })
+    view.rerender(
+      <AuthCtx.Provider value={second}>
+        <AppShellProvider value>
+          <ProfileHub lang="pt" theme="light" {...view.on} />
+          <ConfirmSheetHost />
+        </AppShellProvider>
+      </AuthCtx.Provider>,
+    )
+    fireEvent.click(within(question).getByRole('button', { name: 'Apagar conta' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await Promise.resolve()
+    expect(first.deleteAccount).not.toHaveBeenCalled()
+    expect(second.deleteAccount).not.toHaveBeenCalled()
+    expect((row('Apagar conta') as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it('a second tap while the question is open asks nothing more', async () => {
+    const { auth } = mount()
+    const hubButton = row('Apagar conta')
+    fireEvent.click(hubButton)
+    await screen.findByRole('dialog', { name: DELETE_QUESTION })
+    fireEvent.click(hubButton)
+    expect(screen.getAllByRole('dialog')).toHaveLength(1)
+    fireEvent.click(within(screen.getByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledTimes(1))
+  })
+
   it('the question names an Apple or Google subscription that is still active', async () => {
     mount({ auth: account({ provider: 'apple', subscriptionActive: true }) })
-    fireEvent.click(row('Excluir conta'))
+    fireEvent.click(row('Apagar conta'))
     const question = await screen.findByRole('dialog', { name: DELETE_QUESTION })
     expect(question.textContent).toContain('Sua assinatura Apple/Google ainda está ativa. Use "Gerenciar / cancelar assinatura" para parar futuras cobranças na loja.')
   })
@@ -831,7 +876,7 @@ describe('a visitor', () => {
     expect(container.querySelectorAll('[data-account-entry]')).toHaveLength(1)
     expect(screen.queryByRole('button', { name: 'Abrir conta' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Sair da conta' })).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Excluir conta' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Apagar conta' })).toBeNull()
     expect(row(/Troféus/)).toBeTruthy()
     // No profile is read for a visitor.
     expect(harness.profileCalls).toBe(0)

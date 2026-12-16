@@ -23,6 +23,7 @@ import { effectiveCareer, loadCareer, loadRecords } from '../../records'
 import { trackSheetOpen } from '../../shellEvents'
 import { fanGameNote, guideLinks, siteLinks } from '../../siteLinks'
 import { trophyTotals } from '../../trophyTotals'
+import { useConfirmedAction } from '../../useConfirmedAction'
 import { ClubCrest } from '../ClubIdentity'
 import { MembershipBadge } from '../MembershipBadge'
 import { OverlaySheet } from '../OverlaySheet'
@@ -82,6 +83,7 @@ export function ProfileHubPhone({
   const [helpPage, setHelpPage] = useState<HelpPage | null>(null)
   const [leaving, setLeaving] = useState<'signout' | 'delete' | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  const confirmedAction = useConfirmedAction(auth.userId)
   // Beside the side rail of a desktop: the same blocks, in two columns.
   const desk = useAppShellRail()
 
@@ -173,40 +175,48 @@ export function ProfileHubPhone({
     }
   }
 
-  const deleteAccount = async () => {
+  // Offline is told before the question, and again after the yes: the connection can drop while
+  // the sheet is open.
+  const blockOffline = () => {
+    if (!nativeOffline()) return false
+    void nativeNotify(NotificationType.Warning)
+    setDeleteError(L(
+      'Sem internet. Conecte-se para apagar a conta pelo app.',
+      'Offline. Connect to delete the account in the app.',
+      'Sin internet. Conéctate para borrar la cuenta en la app.',
+    ))
+    return true
+  }
+
+  // The same guarantees as the drawer's delete: one question at a time, and a yes given after the
+  // account changed deletes nothing. `leaving` draws the buttons while the call runs.
+  const deleteAccount = (button: HTMLElement) => {
     if (leaving) return
     setDeleteError(null)
-    const yes = await askConfirm({
+    if (blockOffline()) return
+    void confirmedAction(button, {
       ...accountDeletionQuestion(auth),
-      confirmLabel: L('Excluir conta', 'Delete account', 'Borrar cuenta'),
+      confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
       danger: true,
       surface: 'profile_hub_delete',
-    })
-    if (!yes) return
-    void nativeImpact(ImpactStyle.Medium)
-    if (nativeOffline()) {
-      void nativeNotify(NotificationType.Warning)
-      setDeleteError(L(
-        'Sem internet. Conecte-se para apagar a conta pelo app.',
-        'Offline. Connect to delete the account in the app.',
-        'Sin internet. Conéctate para borrar la cuenta en la app.',
-      ))
-      return
-    }
-    setLeaving('delete')
-    try {
-      const result = await auth.deleteAccount()
-      if (result.ok) {
-        trackEvent('account_deleted', { surface: 'profile_hub' })
-        void nativeNotify(NotificationType.Success)
-        return
+    }, async () => {
+      void nativeImpact(ImpactStyle.Medium)
+      if (blockOffline()) return
+      setLeaving('delete')
+      try {
+        const result = await auth.deleteAccount()
+        if (result.ok) {
+          trackEvent('account_deleted', { surface: 'profile_hub' })
+          void nativeNotify(NotificationType.Success)
+          return
+        }
+        void nativeNotify(NotificationType.Error)
+        const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
+        setDeleteError(failureMessage(base, result.error))
+      } finally {
+        setLeaving(null)
       }
-      void nativeNotify(NotificationType.Error)
-      const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
-      setDeleteError(failureMessage(base, result.error))
-    } finally {
-      setLeaving(null)
-    }
+    })
   }
 
   const title = L('Perfil', 'Profile', 'Perfil')
@@ -417,8 +427,8 @@ export function ProfileHubPhone({
       <button type="button" className="app-btn is-plain is-danger" disabled={leaving !== null} onClick={() => void signOut()}>
         {leaving === 'signout' ? L('Saindo…', 'Signing out…', 'Saliendo…') : L('Sair da conta', 'Sign out', 'Salir de la cuenta')}
       </button>
-      <button type="button" className="app-btn is-plain perfil-delete" disabled={leaving !== null} onClick={() => void deleteAccount()}>
-        {leaving === 'delete' ? L('Apagando…', 'Deleting…', 'Borrando…') : L('Excluir conta', 'Delete account', 'Borrar cuenta')}
+      <button type="button" className="app-btn is-plain perfil-delete" disabled={leaving !== null} onClick={(event) => deleteAccount(event.currentTarget)}>
+        {leaving === 'delete' ? L('Apagando…', 'Deleting…', 'Borrando…') : L('Apagar conta', 'Delete account', 'Borrar cuenta')}
       </button>
       {deleteError && <p className="perfil-leave-error" role="alert">{deleteError}</p>}
     </div>

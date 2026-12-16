@@ -148,7 +148,7 @@ describe('the Perfil tab beside the side rail', () => {
     expect(titles(right())).toEqual(['Tema', 'Idioma', 'Sobre', 'Privacidade', 'Termos', 'Contato', '@jogue38zero', 'Discord'])
     expect(right().lastElementChild?.matches('.perfil-leave')).toBe(true)
     expect(within(right()).getByRole('button', { name: 'Sair da conta' })).toBeTruthy()
-    expect(within(right()).getByRole('button', { name: 'Excluir conta' })).toBeTruthy()
+    expect(within(right()).getByRole('button', { name: 'Apagar conta' })).toBeTruthy()
 
     // The footer of the page ends with the fan game note: the tab does not say it twice.
     expect(document.querySelector('.app-hub-note')).toBeNull()
@@ -207,8 +207,8 @@ describe('the Perfil tab beside the side rail', () => {
     fireEvent.click(within(right()).getByRole('button', { name: 'Sair da conta' }))
     fireEvent.click(within(await screen.findByRole('dialog', { name: 'Sair da conta?' })).getByRole('button', { name: 'Sair' }))
     await waitFor(() => expect(auth.signOut).toHaveBeenCalledTimes(1))
-    fireEvent.click(within(right()).getByRole('button', { name: 'Excluir conta' }))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Apagar sua conta e sala de troféus do 38-0?' })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(within(right()).getByRole('button', { name: 'Apagar conta' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Apagar sua conta e sala de troféus do 38-0?' })).getByRole('button', { name: 'Apagar conta' }))
     await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledTimes(1))
   })
 

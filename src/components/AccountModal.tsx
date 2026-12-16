@@ -1114,12 +1114,17 @@ export function AccountModal({
     setInfo(L('Time removido.', 'Club removed.', 'Equipo eliminado.'))
   }
 
-  const deleteAccount = (event: MouseEvent<HTMLButtonElement>) => confirmedAction(event.currentTarget, {
-    ...accountDeletionQuestion(auth),
-    confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
-    danger: true,
-    surface: 'account_delete',
-  }, removeAccount)
+  // Offline is told before the question, and again after the yes (removeAccount): the connection
+  // can drop while the sheet is open.
+  const deleteAccount = (event: MouseEvent<HTMLButtonElement>) => {
+    if (blockNativeOffline()) return
+    void confirmedAction(event.currentTarget, {
+      ...accountDeletionQuestion(auth),
+      confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
+      danger: true,
+      surface: 'account_delete',
+    }, removeAccount)
+  }
 
   const removeAccount = async () => {
     void nativeImpact(ImpactStyle.Medium)

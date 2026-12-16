@@ -4,8 +4,8 @@
 // 1.5:1 (--paper) and 1.7:1 (--paper-card), short of the 3:1 of WCAG 1.4.11. The rings on the paper
 // now read `--focus-ring` (the dark green of the account drawer's ring); the rings drawn on a dark or
 // green surface (the Patron card, the night pitch, the pitch-colored lobby cards, the draft tray)
-// keep the yellow, each with a comment saying which surface and what it measures there. A new rule
-// that paints a ring yellow without that comment fails here.
+// keep the yellow, each with a `Keep yellow:` comment saying which surface and what it measures there. A
+// new rule that paints a ring yellow without that marker fails here.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -22,10 +22,12 @@ const CSS_FILES = (readdirSync(SRC, { recursive: true }) as string[])
   .sort()
 
 const YELLOW_OUTLINE = /outline(?:-color)?\s*:[^;}]*var\(--yellow\)/g
+/** The marker of an exception, with its reason. A comment that only mentions the color is not one. */
+const KEEP_YELLOW = /\bKeep yellow:\s*(?!\*\/)\S/
 
 /**
- * The outlines that paint `var(--yellow)` with no comment naming the yellow between the end of the
- * previous rule and the declaration (above the selector, or inside the rule before the line).
+ * The outlines that paint `var(--yellow)` with no `Keep yellow:` comment between the end of the previous
+ * rule and the declaration (above the selector, or inside the rule before the line).
  */
 export function unexplainedYellowRings(css: string): string[] {
   const found: string[] = []
@@ -34,7 +36,7 @@ export function unexplainedYellowRings(css: string): string[] {
     const start = css.lastIndexOf('}', at) + 1
     const before = css.slice(start, at)
     const comments = before.match(/\/\*[\s\S]*?\*\//g) ?? []
-    if (!comments.some((comment) => /yellow/i.test(comment))) {
+    if (!comments.some((comment) => KEEP_YELLOW.test(comment))) {
       const line = css.slice(0, at).split('\n').length
       found.push(`${line}: ${css.slice(start, at + match[0].length).trim().replace(/\s+/g, ' ')}`)
     }
@@ -92,6 +94,14 @@ describe('the yellow focus rings', () => {
     expect(unexplainedYellowRings('/* The pitch. */\n.a:focus-visible {\n  outline-color: var(--yellow);\n}')).toHaveLength(1)
     expect(unexplainedYellowRings('/* Keep yellow: the card is night blue. */\n.a:focus-visible { outline: 3px solid var(--yellow); }\n.b:focus-visible { outline: 2px solid var(--yellow); }')).toHaveLength(1)
     expect(unexplainedYellowRings('.a:focus-visible {\n  /* Keep yellow: on the pitch. */\n  outline: 3px solid var(--yellow);\n}')).toEqual([])
+  })
+
+  it('the guard takes only the marker with a reason, not a comment that mentions the color', () => {
+    const ring = '.a:focus-visible { outline: 3px solid var(--yellow); }'
+    for (const comment of ['/* The yellow ring of the card. */', '/* It used to be yellow: 1.7:1. */', '/* Do not keep yellow. */', '/* Keep yellow: */', '/* Keep yellow:*/']) {
+      expect(unexplainedYellowRings(`${comment}\n${ring}`), comment).toHaveLength(1)
+    }
+    expect(unexplainedYellowRings(`/* Keep yellow: the card is night blue. */\n${ring}`)).toEqual([])
   })
 })
 

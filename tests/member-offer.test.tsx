@@ -24,6 +24,7 @@ import nativeStoreProducts from '../src/nativeStoreProducts.json'
 import { emptyCareer, writeTrophyRoom } from '../src/records'
 import { resetWelcomeBackForTests } from '../src/useWelcomeBack'
 import { setLang } from '../src/i18n'
+import { contrastRatio, createCssResolver } from './css-computed'
 import { declarations, parseRules } from './css-rules'
 
 const billingMocks = vi.hoisted(() => ({
@@ -391,6 +392,35 @@ describe('in-place member offer', () => {
     expect(declared(true).filter(({ property }) => ['display', 'visibility', 'width', 'height', 'opacity'].includes(property))).toEqual([])
     fireEvent.click(screen.getByRole('button', { name: 'Fechar oferta' }))
     expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('draws the focus ring of the close button inside the strip, and around the button on a phone', () => {
+    const sheet = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
+    const rules = parseRules(sheet('src/components/MemberOffer.css'))
+    const value = (selector: string, property: string, phone: boolean) => rules
+      .filter((rule) => rule.selector === selector && (rule.media?.includes('max-width: 640px') ?? false) === phone)
+      .flatMap((rule) => declarations(rule.body))
+      .find((declaration) => declaration.property === property)?.value
+    const RING = '.member-offer-x:focus-visible'
+
+    // The strip is as tall as the button: 2px outside it is the paper, or past the edge of the modal.
+    expect(value('.member-offer-strip', 'min-height', false)).toBe(value('.member-offer-x', 'height', false))
+    expect(value(RING, 'outline', false)).toBe('3px solid currentColor')
+    // 3px of ring and 2px of strip around it.
+    expect(value(RING, 'outline-offset', false)).toBe('-5px')
+    expect(value(RING, 'outline-offset', true)).toBe('2px')
+
+    const sheets = ['src/index.css', 'src/components/memberRoles.css', 'src/components/MemberOffer.css'].map(sheet)
+    for (const theme of ['light', 'dark']) for (const daily of ['', ' member-offer--daily']) {
+      document.documentElement.dataset.theme = theme
+      document.body.innerHTML = `<div class="member-offer${daily}"><header class="member-offer-strip"><button class="member-offer-x">✕</button></header></div>`
+      const css = createCssResolver(sheets, { width: 1366 })
+      const ring = css.textColor(document.querySelector('.member-offer-x')!)
+      const strip = css.background(document.querySelector('.member-offer-strip')!).color
+      expect(contrastRatio(ring, strip), `${theme}${daily}`).toBeGreaterThanOrEqual(3)
+    }
+    delete document.documentElement.dataset.theme
+    document.body.innerHTML = ''
   })
 
   it('keeps the button text of a phone on one line from 320px up, in the three languages', () => {

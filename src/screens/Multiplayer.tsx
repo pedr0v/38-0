@@ -58,6 +58,13 @@ import {
 } from '../chatModeration'
 import { getAcquisitionContext, trackEvent, type AnalyticsEventName } from '../analytics'
 import { multiplayerFinalRank, multiplayerRoomKind } from '../multiplayerAnalytics'
+import {
+  multiplayerRoomLeftSent,
+  multiplayerSeatLossExit,
+  trackMultiplayerRoomLeft,
+  type MultiplayerRoomExit,
+  type MultiplayerRoomLeftSeat,
+} from '../multiplayerRoomLeft'
 import { multiplayerLastMatchLost, multiplayerRoomTopThree } from '../multiplayerReviewMoment'
 import { setReviewPromptHold, useReviewPromptMoment } from '../reviewPrompt'
 import { isValidUserKey } from '../friends'
@@ -2761,6 +2768,21 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     onRoomViewActiveChange?.(false)
   }, [onRoomViewActiveChange])
 
+  // The seat on screen, for multiplayer_room_left (src/multiplayerRoomLeft.ts): the ways out below
+  // read the seat of the last render, including the ones that run after the room left the screen.
+  const roomLeftSeatRef = useRef<MultiplayerRoomLeftSeat | null>(null)
+  // Code of the room whose "Abandonar de vez" waits for the server. The server records the leave
+  // before it answers, so a snapshot or a refusal can report the lost seat first: still an abandon.
+  const abandoningRoomRef = useRef<string | null>(null)
+  const trackRoomLeft = useCallback((exit: MultiplayerRoomExit, options?: { roomCode?: string; roomId?: string; beacon?: boolean }) => {
+    const seat = roomLeftSeatRef.current
+    if (!seat) return
+    if (options?.roomCode && seat.room.code !== options.roomCode) return
+    if (options?.roomId && seat.room.id !== options.roomId) return
+    const abandoning = abandoningRoomRef.current === seat.room.code && (exit === 'draft_abandoned' || exit === 'seat_lost')
+    trackMultiplayerRoomLeft(seat, abandoning ? 'abandoned' : exit, options?.beacon ? { beacon: true } : undefined)
+  }, [])
+
   const clearRoomTimers = useCallback(() => {
     draftSyncRef.current?.reset()
     if (restoreRetryTimerRef.current != null) {
@@ -2773,6 +2795,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     }
   }, [])
   const showDraftAbandonment = useCallback((code: string) => {
+    trackRoomLeft('draft_abandoned', { roomCode: code })
     clearRoomTimers()
     removeMultiplayerSession(code, auth.userId)
     setSavedSessions(loadMultiplayerSessions(auth.userId))
@@ -2783,7 +2806,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     setSpectateOffer(null)
     setDraftAbandonedCode(code)
     setMsg(null)
-  }, [auth.userId, clearRoomTimers])
+  }, [auth.userId, clearRoomTimers, trackRoomLeft])
   const autoConfirmedRef = useRef(false)
   const autoLobbyStartRef = useRef<string | null>(null)
   // Auto-ready guard: `settled` blocks re-entry while a request is in flight (and permanently
@@ -2882,6 +2905,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     previousInitialCodeRef.current = nextInitialCode
     const clearedLoadedDeepLink = !!previousInitialCode && !nextInitialCode && !!loadedRoomCode
     if (!firstRun && !identityChanged && !clearedLoadedDeepLink && (!nextInitialCode || nextInitialCode === loadedRoomCode)) return
+    if (!firstRun && loadedRoomCode) trackRoomLeft('navigated_away', { roomCode: loadedRoomCode })
     identityTransitionInitializedRef.current = true
     authUserRef.current = auth.userId
     setRoomAuthUserId(auth.userId)
@@ -3228,6 +3252,32 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     onlyAfterTransition: true,
   })
 
+  // multiplayer_room_left: the seat of this render, and the ways out that are not a button or a
+  // refusal of the server (src/multiplayerRoomLeft.ts lists them all).
+  useEffect(() => {
+    roomLeftSeatRef.current = room && session && me
+      ? {
+          room,
+          me,
+          spectating: isSpectating,
+          participantRole: isHost ? 'host' : 'guest',
+          humanCount,
+          cpuCount,
+          campaignOver: isPlayerCampaignOver(room.live_state ?? null, me.id),
+        }
+      : null
+  })
+  useEffect(() => {
+    const onPageHide = () => trackRoomLeft('page_closed', { beacon: true })
+    window.addEventListener('pagehide', onPageHide)
+    return () => {
+      window.removeEventListener('pagehide', onPageHide)
+      // The screen went away with the room on it: another tab or screen of the app, or another
+      // account (App keys the screen by the account).
+      trackRoomLeft('navigated_away')
+    }
+  }, [trackRoomLeft])
+
   // Every seated player emits the same low-cardinality lifecycle boundaries. The local room/player
   // IDs are used only for in-memory duplicate suppression and are never included in GA payloads.
   useEffect(() => {
@@ -3263,7 +3313,12 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
         cpu_count: cpuCount,
         participant_role: isHost ? 'host' : 'guest',
         tournament_duration_msec: Number.isFinite(startedAt) ? Math.max(0, Date.now() - startedAt) : undefined,
-      }, { room_kind: multiplayerRoomKind(room), final_rank: multiplayerFinalRank(room, players, me.id) })
+      }, {
+        room_kind: multiplayerRoomKind(room),
+        final_rank: multiplayerFinalRank(room, players, me.id),
+        // The seat sent multiplayer_room_left (a way out that kept the seat) and came back.
+        returned_after_exit: multiplayerRoomLeftSent(room.id, me.id),
+      })
     }
     analyticsRoomStatusRef.current = { id: room.id, status: room.status }
   }, [room?.id, room?.status, session?.playerId, me?.id, isSpectating, humanCount, cpuCount, isHost, trackMultiplayerTransition]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -3960,6 +4015,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       }
     }
     settleLoss()
+    trackRoomLeft(multiplayerSeatLossExit(expiredError), { roomId })
     forgetSavedSeat(roomCode)
     setSession(null)
     setSnapshot(null)
@@ -5340,6 +5396,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     // Mark the leave as intentional before any state update: clearing the snapshot re-runs the
     // initial-URL restore effect, which must not put the player back into this room.
     if (room) intentionalLeaveRef.current = room.code
+    // In a room in progress the seat stays saved ("Só sair"); in the lobby or a finished room no
+    // event goes (multiplayerRoomPhase).
+    if (room) trackRoomLeft('left_kept_seat', { roomId: room.id })
     clearRoomTimers()
     setCopied(false)
     setLeaveChoiceOpen(false)
@@ -5375,6 +5434,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const abandonCurrentRoom = async () => {
     if (!canChooseLeaveMode || !session) return
     const abandonedSession = session
+    const abandonedSeat = roomLeftSeatRef.current
+    abandoningRoomRef.current = abandonedSession.roomCode
     setBusy(true)
     setMsg(null)
     let errorMessage: string | null = null
@@ -5383,6 +5444,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     } catch (e) {
       errorMessage = multiplayerErrorMessage(e)
     } finally {
+      // A refused abandon leaves the seat on the server, like "Só sair" (leaveLocalRoom below).
+      if (abandonedSeat) trackMultiplayerRoomLeft(abandonedSeat, errorMessage ? 'left_kept_seat' : 'abandoned')
+      if (abandoningRoomRef.current === abandonedSession.roomCode) abandoningRoomRef.current = null
       removeMultiplayerSession(abandonedSession.roomCode, auth.userId)
       setSavedSessions(loadMultiplayerSessions(auth.userId))
       leaveLocalRoom()

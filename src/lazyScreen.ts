@@ -4,6 +4,8 @@ import { otaRevertToLastSuccessful } from './ota'
 
 // Holds the version of the page that already spent its automatic reload (see chunkReloadPageVersion).
 export const CHUNK_RELOAD_STORAGE_KEY = '38-0:chunk-reload'
+// Set by the inline script of index.html when a boot script fails and the page reloads for it.
+export const BOOT_RELOAD_STORAGE_KEY = '38-0:boot-reload'
 
 const DYNAMIC_IMPORT_ERROR_PATTERN =
   /failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|importing binding name\s+['"][^'"\r\n]+['"]\s+is not found\b|the requested module\s+['"][^'"\r\n]+['"]\s+does not provide an export named\s+['"][^'"\r\n]+['"]|import not found:\s*(?:['"][^'"\r\n]+['"]|[\w$]+)|ambiguous indirect export\b/i
@@ -15,6 +17,18 @@ function browserChunkReloadStorage(): ChunkReloadStorage | null {
     return typeof sessionStorage === 'undefined' ? null : sessionStorage
   } catch {
     return null
+  }
+}
+
+/**
+ * Called once the entry runs: every file it imports statically has loaded, so the next boot failure
+ * in this tab is a new one and gets its own reload.
+ */
+export function clearBootReload(storage: ChunkReloadStorage | null = browserChunkReloadStorage()) {
+  try {
+    storage?.removeItem(BOOT_RELOAD_STORAGE_KEY)
+  } catch {
+    // Storage is blocked, so the inline script could not have set the key either.
   }
 }
 
@@ -30,7 +44,8 @@ export function isStaleChunkLoadError(error: unknown): boolean {
  * Which release this page runs: the build commit plus the module scripts it booted from. The
  * published HTML only declares the career bootstrap, which appends the real entry, so the hashed
  * entry is among them by the time any chunk can fail. A deploy changes the hashes; a reload that
- * gets the same release back does not.
+ * gets the same release back does not. Only /assets/ counts: a script injected by an extension may
+ * change its address on every load, which would make every load a new version.
  */
 export function chunkReloadPageVersion(): string {
   const sha = typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : ''
@@ -38,7 +53,7 @@ export function chunkReloadPageVersion(): string {
   try {
     scripts = typeof document === 'undefined'
       ? []
-      : Array.from(document.querySelectorAll('script[type="module"][src]'), (script) => script.getAttribute('src') ?? '')
+      : Array.from(document.querySelectorAll('script[type="module"][src^="/assets/"]'), (script) => script.getAttribute('src') ?? '')
   } catch {
     // No document to read: the build commit alone still tells releases apart.
   }

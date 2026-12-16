@@ -52,6 +52,15 @@ describe('chunkReloadPageVersion', () => {
     expect(chunkReloadPageVersion()).toBe(before)
     expect(bootstrap.isConnected).toBe(true)
   })
+
+  it('ignores a module script the release did not publish', () => {
+    moduleScript('/assets/index-a1.js')
+    const before = chunkReloadPageVersion()
+
+    moduleScript('https://extension.example/inject.js?t=1')
+
+    expect(chunkReloadPageVersion()).toBe(before)
+  })
 })
 
 describe('reloadForStaleChunk', () => {

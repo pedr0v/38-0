@@ -10,6 +10,9 @@ const mainMocks = vi.hoisted(() => ({
   reportFatalAnalyticsError: vi.fn(),
 }))
 
+// Runs before main.tsx is imported: a boot that failed once and reloaded left this key behind.
+vi.hoisted(() => sessionStorage.setItem('38-0:boot-reload', '1'))
+
 vi.mock('react-dom/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('react-dom/client')>()
   return {
@@ -77,6 +80,12 @@ beforeEach(() => {
 
 afterEach(() => {
   consoleError.mockRestore()
+})
+
+describe('main entry', () => {
+  it('gives the next boot failure its own reload once the entry runs', () => {
+    expect(sessionStorage.getItem('38-0:boot-reload')).toBeNull()
+  })
 })
 
 describe('RootErrorBoundary', () => {

@@ -39,13 +39,15 @@ function useScrolled(): boolean {
 
 /**
  * The header of the app shell: Back with the name of the screen under this one, the compact title
- * and the actions. It stays at the top while the page scrolls under it.
+ * and the actions. It stays at the top while the page scrolls under it, so focus clearance counts it
+ * as a cover of the page (`data-focus-cover`, src/focusClearance.ts): above 760px the club editor's
+ * tabs don't stick, and Shift+Tab left a control's focus ring under this header.
  */
 export function AppHeader({ title, titleAlways = false, back, notifications = null }: AppHeaderProps) {
   const scrolled = useScrolled()
   const unread = notifications?.unread ?? 0
   return (
-    <header className={`app-header${scrolled ? ' is-scrolled' : ''}${titleAlways ? ' is-compact' : ''}`}>
+    <header className={`app-header${scrolled ? ' is-scrolled' : ''}${titleAlways ? ' is-compact' : ''}`} data-focus-cover="">
       <div className="app-header-row">
         <div className="app-header-left">
           {back && (

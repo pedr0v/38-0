@@ -234,6 +234,9 @@ describe('with desktop_shell off nothing changes', () => {
     await waitFor(() => expect(document.querySelector('.app-header')).not.toBeNull())
     expect(document.querySelector('.app-rail')).toBeNull()
     expect(htmlClasses()).toBe('app-shell')
+    // At 1180x820 the club editor's tabs don't stick, and the header is what stays over the page:
+    // focus clearance counts it as a cover, so Shift+Tab leaves no focus ring under it (tests/focus-clearance.test.ts).
+    expect(document.querySelector('.app-header')?.hasAttribute('data-focus-cover')).toBe(true)
   })
 })
 

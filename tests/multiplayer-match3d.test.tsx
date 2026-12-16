@@ -629,17 +629,19 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(analytics.track).not.toHaveBeenCalled()
   })
 
-  it('plays shootout kicks the player scrolled away from without counting them against the scene', async () => {
+  it('plays shootout kicks the player scrolled away from without the frame timeout or counting them against the scene', async () => {
     const { view, at } = await live(120, { fixture })
     vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
     view.rerender(at(128, { home: 1, away: 1 }, { shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true }))
-    paint()
     expect(sounds.heard).toEqual([])
-    act(() => vi.advanceTimersByTime(2000))
+    // Each kick out of view waits only the short out-of-view grace, not the 2 s frame timeout.
+    act(() => vi.advanceTimersByTime(64))
+    expect(sounds.heard).toEqual([])
+    act(() => vi.advanceTimersByTime(64))
     expect(sounds.heard).toEqual(['roar'])
-    paint()
-    act(() => vi.advanceTimersByTime(2000))
+    act(() => vi.advanceTimersByTime(128))
     expect(sounds.heard).toEqual(['roar', 'groan'])
+    expect(scene().isBroadcastOverlayPending?.()).toBe(false)
     expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
     expect(screen.queryByText(fallbackNotice)).toBeNull()
     expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
@@ -771,7 +773,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     expect(sounds.heard).toEqual(['roar', 'groan'])
   })
 
-  it('holds the first kick and its reaction below the fold until it can be shown', async () => {
+  it('holds a kick below the fold that the player scrolls into view within the grace until it is painted', async () => {
     const { view, at } = await live(120, { fixture })
     const bounds = vi.mocked(HTMLElement.prototype.getBoundingClientRect)
     bounds.mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
@@ -780,7 +782,6 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     }))
     paint()
     expect(screen.getByText(/Alex — SCORES!/)).toBeTruthy()
-    expect(screen.queryByText(/Out on penalties/i)).toBeNull()
     expect(sounds.heard).toEqual([])
     expect(scene().isBroadcastOverlayPending?.()).toBe(true)
 
@@ -790,6 +791,31 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     paintOverlay()
     expect(sounds.heard).toEqual(['roar'])
     expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+  })
+
+  it('plays a kick in view only once it is painted, and the next one soon after the player scrolls away', async () => {
+    const { view, at } = await live(120, { fixture })
+    const bounds = vi.mocked(HTMLElement.prototype.getBoundingClientRect)
+    view.rerender(at(128, { home: 1, away: 1 }, {
+      shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true,
+    }))
+    frame()
+    expect(screen.getByText(/Alex — SCORES!/)).toBeTruthy()
+    expect(sounds.heard).toEqual([])
+    expect(scene().isBroadcastOverlayPending?.()).toBe(true)
+    paintOverlay()
+    expect(sounds.heard).toEqual(['roar'])
+
+    // The second kick is waiting for its paint when the overlay leaves the view.
+    expect(scene().isBroadcastOverlayPending?.()).toBe(true)
+    bounds.mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
+    frame()
+    expect(sounds.heard).toEqual(['roar'])
+    act(() => vi.advanceTimersByTime(128))
+    expect(sounds.heard).toEqual(['roar', 'groan'])
+    expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    expect(analytics.track).not.toHaveBeenCalled()
   })
 
   it('waits for the revealed kick to get a rendering opportunity when animation is delayed', async () => {

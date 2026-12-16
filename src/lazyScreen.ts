@@ -2,6 +2,7 @@ import { lazy, type ComponentType } from 'react'
 import { isNativeApp } from './native'
 import { otaRevertToLastSuccessful } from './ota'
 
+// Holds the version of the page that already spent its automatic reload (see chunkReloadPageVersion).
 export const CHUNK_RELOAD_STORAGE_KEY = '38-0:chunk-reload'
 
 const DYNAMIC_IMPORT_ERROR_PATTERN =
@@ -25,10 +26,30 @@ export function isStaleChunkLoadError(error: unknown): boolean {
     (typeof message === 'string' && DYNAMIC_IMPORT_ERROR_PATTERN.test(message))
 }
 
+/**
+ * Which release this page runs: the build commit plus the module scripts it booted from. The
+ * published HTML only declares the career bootstrap, which appends the real entry, so the hashed
+ * entry is among them by the time any chunk can fail. A deploy changes the hashes; a reload that
+ * gets the same release back does not.
+ */
+export function chunkReloadPageVersion(): string {
+  const sha = typeof __BUILD_SHA__ === 'string' ? __BUILD_SHA__ : ''
+  let scripts: string[] = []
+  try {
+    scripts = typeof document === 'undefined'
+      ? []
+      : Array.from(document.querySelectorAll('script[type="module"][src]'), (script) => script.getAttribute('src') ?? '')
+  } catch {
+    // No document to read: the build commit alone still tells releases apart.
+  }
+  return [sha, ...scripts].join(' ')
+}
+
 export function reloadForStaleChunk(
   error: unknown,
   reloadPage: () => void = () => location.reload(),
   storage: ChunkReloadStorage | null = browserChunkReloadStorage(),
+  pageVersion: string = chunkReloadPageVersion(),
 ): boolean {
   if (!isStaleChunkLoadError(error)) return false
   // Native is handled first, and deliberately INSIDE the body rather than in the reloadPage
@@ -48,25 +69,22 @@ export function reloadForStaleChunk(
     void otaRevertToLastSuccessful()
     return true
   }
+  // At most one reload per page version. A chunk that is gone because a deploy replaced this
+  // release comes back under the new release after the reload, which then has a version of its
+  // own: a later deploy in the same tab gets its reload too. A chunk that fails for any other reason
+  // (a blocked or flaky file, like the login client) fails again on the same version, and the page
+  // stays put. The flag is never cleared on a successful load: another screen loading fine says
+  // nothing about the chunk that failed, and clearing it there re-armed the reload on every page
+  // load, a loop.
   if (!storage) return false
   try {
-    if (storage.getItem(CHUNK_RELOAD_STORAGE_KEY)) return false
-    storage.setItem(CHUNK_RELOAD_STORAGE_KEY, '1')
+    if (storage.getItem(CHUNK_RELOAD_STORAGE_KEY) === pageVersion) return false
+    storage.setItem(CHUNK_RELOAD_STORAGE_KEY, pageVersion)
   } catch {
     return false
   }
   reloadPage()
   return true
-}
-
-function clearChunkReloadFlag(
-  storage: ChunkReloadStorage | null = browserChunkReloadStorage(),
-): void {
-  try {
-    storage?.removeItem(CHUNK_RELOAD_STORAGE_KEY)
-  } catch {
-    // Storage can be unavailable in privacy modes; a successful render needs no recovery.
-  }
 }
 
 // The code of a lazy component, by component: `preloadLazy` asks for it ahead of the render.
@@ -82,7 +100,6 @@ export function lazyWithChunkRecovery<T extends ComponentType<any>>(
   const loadOnce = () => {
     pending ??= load().then(
       (module) => {
-        clearChunkReloadFlag()
         loaded = module
         return module
       },

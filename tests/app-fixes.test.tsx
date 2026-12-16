@@ -132,12 +132,18 @@ afterEach(() => {
 })
 
 describe('stale chunk recovery', () => {
-  it('clears the one-shot reload flag after a successful screen render', async () => {
-    sessionStorage.setItem('38-0:chunk-reload', '1')
+  it('keeps the reload already spent on this page version after a screen renders fine', async () => {
+    // Clearing it here re-armed the reload on every load while another chunk kept failing: a loop.
+    localStorage.setItem('38-0:lang', 'en')
+    setLang('en')
+    const { chunkReloadPageVersion } = await import('../src/lazyScreen')
+    sessionStorage.setItem('38-0:chunk-reload', chunkReloadPageVersion())
 
     await renderApp()
 
-    await waitFor(() => expect(sessionStorage.getItem('38-0:chunk-reload')).toBeNull())
+    expect(await screen.findByRole('button', { name: /Play the challenge/i })).toBeTruthy()
+    expect(sessionStorage.getItem('38-0:chunk-reload')).toBe(chunkReloadPageVersion())
+    sessionStorage.removeItem('38-0:chunk-reload')
   })
 })
 

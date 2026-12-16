@@ -41,6 +41,7 @@ import {
   reloadForStaleChunk,
   type ChunkReloadStorage,
 } from '../src/App'
+import { chunkReloadPageVersion } from '../src/lazyScreen'
 import { RootErrorBoundary } from '../src/main'
 import { L, setLang } from '../src/i18n'
 
@@ -57,7 +58,7 @@ const MODULE_BINDING_ERROR_MESSAGES = [
 
 function storageMock(flagAlreadySet = false) {
   const values = new Map<string, string>()
-  if (flagAlreadySet) values.set(CHUNK_RELOAD_STORAGE_KEY, '1')
+  if (flagAlreadySet) values.set(CHUNK_RELOAD_STORAGE_KEY, chunkReloadPageVersion())
   const storage: ChunkReloadStorage = {
     getItem: vi.fn((key: string) => values.get(key) ?? null),
     setItem: vi.fn((key: string, value: string) => { values.set(key, value) }),
@@ -95,8 +96,8 @@ describe('RootErrorBoundary', () => {
     )
 
     expect(reload).toHaveBeenCalledTimes(1)
-    expect(storage.setItem).toHaveBeenCalledWith(CHUNK_RELOAD_STORAGE_KEY, '1')
-    expect(values.get(CHUNK_RELOAD_STORAGE_KEY)).toBe('1')
+    expect(storage.setItem).toHaveBeenCalledWith(CHUNK_RELOAD_STORAGE_KEY, chunkReloadPageVersion())
+    expect(values.get(CHUNK_RELOAD_STORAGE_KEY)).toBe(chunkReloadPageVersion())
   })
 
   it('shows the crash UI instead of reloading a stale chunk twice', () => {

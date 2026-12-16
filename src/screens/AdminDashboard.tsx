@@ -30,6 +30,7 @@ import { L } from '../i18n'
 import { MembershipBadge } from '../components/MembershipBadge'
 import { BackButton } from '../components/BackButton'
 import { getSupabase } from '../lib/supabase'
+import { matchesFocusVisible } from '../focusVisible'
 // Before the sections' own sheets, as when these rules lived in src/index.css.
 import './AdminDashboard.css'
 import { AdminReferrals } from '../components/AdminReferrals'
@@ -242,21 +243,13 @@ function AnalyticsStats({ children }: { children: ReactNode }) {
  */
 function revealFocusedCell(event: FocusEvent<HTMLElement>) {
   const wrap = event.currentTarget
-  if (!(event.target instanceof Element) || !matchesFocusVisible(event.target)) return
+  if (!(event.target instanceof Element) || !matchesFocusVisible(event.target, false)) return
   const target = event.target.closest('td, th') ?? event.target
   if (!target || target === wrap) return
   const view = wrap.getBoundingClientRect()
   const cell = target.getBoundingClientRect()
   if (cell.left < view.left) wrap.scrollLeft -= view.left - cell.left
   else if (cell.right > view.right) wrap.scrollLeft += Math.min(cell.right - view.right, cell.left - view.left)
-}
-
-function matchesFocusVisible(element: Element): boolean {
-  try {
-    return element.matches(':focus-visible')
-  } catch {
-    return false
-  }
 }
 
 function shortDay(day: string): string {

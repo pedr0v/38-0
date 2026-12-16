@@ -27,6 +27,8 @@
 // text field matches `:focus-visible` whatever focused it, so the last input counts too: a focus
 // after a pointer press is never a keyboard focus.
 
+import { matchesFocusVisible } from './focusVisible'
+
 /** Space kept between the control and the fixed part that covered it, in px. */
 export const FOCUS_CLEARANCE_GAP = 8
 
@@ -278,12 +280,8 @@ let lastInputWasKey = true
 
 function focusFromKeyboard(target: HTMLElement): boolean {
   if (!lastInputWasKey) return false
-  try {
-    return target.matches(':focus-visible')
-  } catch {
-    // A browser without :focus-visible: every focus counts.
-    return true
-  }
+  // A browser without :focus-visible: every focus counts.
+  return matchesFocusVisible(target, true)
 }
 
 /** Scrolls the target's scroll area until no fixed part of its dialog (or page part) covers it. */

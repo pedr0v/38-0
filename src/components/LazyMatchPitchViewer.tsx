@@ -2,6 +2,8 @@ import { Suspense, useCallback, useEffect, useId, useRef, useState, type Compone
 import { trackPosthogEvent } from '../analytics'
 import { L } from '../i18n'
 import { rememberMissingWebGL, webglKnownMissing } from '../match3d/missingWebGL'
+import { viewerLoadCause } from '../match3d/viewerLoadCause'
+import { isNativeApp } from '../native'
 import { retryableLazy, retryFailedImports } from './retryableLazy'
 import './MatchPitchMode.css'
 
@@ -69,13 +71,30 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
     if (reason === 'webgl-unavailable') rememberMissingWebGL()
     setFailure(previous => previous ?? reason)
   }, [])
+  // On the web, a viewer that failed to load stays failed until the page reloads (a tab from before
+  // a deploy, or a dropped connection). In the app the file is local and a reload changes nothing.
+  const reloadHelps = failure === 'viewer-load' && !isNativeApp()
   useEffect(() => {
     if (!failure || reported.current) return
     reported.current = true
-    trackPosthogEvent('match_3d_fallback', { mode, reason: failure })
-  }, [failure, mode])
+    if (!reloadHelps) {
+      trackPosthogEvent('match_3d_fallback', { mode, reason: failure })
+      return
+    }
+    // The match is already on radio; the check only delays the event.
+    void viewerLoadCause().then((loadCause) => {
+      trackPosthogEvent('match_3d_fallback', { mode, reason: failure, load_cause: loadCause })
+    })
+  }, [failure, mode, reloadHelps])
 
-  const fallbackText = <p role="status">{L('3D indisponível. Transmissão em Rádio.', '3D unavailable. Continuing on radio.', '3D no disponible. Continuamos en radio.')}</p>
+  // Never reloads by itself: the player is in the middle of a match (see retryableLazy).
+  const fallbackText = <p role="status">{reloadHelps
+    ? L(
+      'Não deu para carregar o 3D. Recarregue a página depois da partida para tentar de novo.',
+      "Couldn't load the 3D. Reload the page after the match to try again.",
+      'No se pudo cargar el 3D. Recarga la página después del partido para intentarlo de nuevo.',
+    )
+    : L('3D indisponível. Transmissão em Rádio.', '3D unavailable. Continuing on radio.', '3D no disponible. Continuamos en radio.')}</p>
   if (failure && !remember) return fallbackText
   if (failure) return (
     <div className="match-pitch-fallback">

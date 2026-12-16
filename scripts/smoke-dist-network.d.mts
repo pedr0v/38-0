@@ -70,6 +70,8 @@ export interface RequestDescription {
   role?: string
   /** The optional host whose script asked for a request of another third-party host. */
   optionalInitiator?: string
+  /** The collector of the CSP report a Google frame had the browser send (csp.withgoogle.com). */
+  browserReport?: string
   state: RequestState
   url: string | null
   requestedUrl?: string

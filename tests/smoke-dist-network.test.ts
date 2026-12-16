@@ -466,6 +466,75 @@ describe('verdict of the Pages smoke', () => {
     expect(verdict.warnings[0]).toMatchObject({ class: 'optional', message: 'load failed, blocked: csp', request: { url: 'https://ep2.adtrafficquality.google/sodar/sodar2.js' } })
   })
 
+  describe('the CSP report a Google frame sends to csp.withgoogle.com', () => {
+    // As the production smoke saw it (December 2026): the browser's own POST, no answer it would read.
+    const REPORT = 'https://csp.withgoogle.com/csp/frame-ancestors/a1b2c3'
+    const ORB = { fail: { errorText: 'net::ERR_BLOCKED_BY_ORB' } }
+    const report = (id: string, over: Partial<Load> = {}): Load => ({ id, url: REPORT, type: 'Other', method: 'POST', initiator: { type: 'other' }, ...ORB, ...over })
+
+    it('warns, and stays green, when the release is healthy', () => {
+      for (const type of ['Other', 'CSPViolationReport']) {
+        const verdict = run([...healthyLoads(), report('9', { type }), report('10', { type })])
+        expect(verdict.failures, type).toEqual([])
+        expect(verdict.ok, type).toBe(true)
+        expect(verdict.warnings, type).toHaveLength(1)
+        expect(verdict.warnings[0], type).toMatchObject({
+          class: 'optional',
+          count: 2,
+          message: 'net::ERR_BLOCKED_BY_ORB',
+          request: { class: 'optional', browserReport: 'csp.withgoogle.com', url: REPORT, method: 'POST' },
+        })
+        expect(verdict.counts.unknown, type).toBeUndefined()
+        expect(formatFinding(verdict.warnings[0])).toContain('[optional: a CSP report of a Google frame to csp.withgoogle.com] net::ERR_BLOCKED_BY_ORB (2 times)')
+      }
+    })
+
+    it('fails when the critical graph is broken or the Home did not mount', () => {
+      const broken = run([...replace(healthyLoads(), '4', NOT_FOUND), report('9')])
+      expect(broken.ok).toBe(false)
+      expect(broken.failures.map((finding) => [finding.class, finding.request.url])).toEqual([['critical', `${ORIGIN}${CSS}`], ['optional', REPORT]])
+      expect(broken.failures[1].message).toContain('not excused: the critical graph is not intact')
+
+      const unmounted = run([...healthyLoads(), report('9')], { mounted: { ok: false, reason: '#root stayed empty' } })
+      expect(unmounted.warnings).toEqual([])
+      expect(unmounted.failures.map((finding) => finding.class)).toEqual(['critical', 'optional'])
+    })
+
+    it('excuses that report only: any other request to the host, or to a lookalike, stays unknown', () => {
+      const releaseScript = { type: 'script', stack: { callFrames: [{ url: `${ORIGIN}${ENTRY}` }] } }
+      const adsScript = { type: 'script', stack: { callFrames: [{ url: 'https://unlisted.example/ad.js' }] } }
+      const cases: [string, Load][] = [
+        ['a GET of the report path', report('9', { method: 'GET' })],
+        ['a script of the host', report('9', { type: 'Script', method: 'GET', initiator: { type: 'parser', url: `${ORIGIN}/` } })],
+        ['a stylesheet of the host', report('9', { type: 'Stylesheet', method: 'GET' })],
+        ['a POST a script made with fetch', report('9', { type: 'Fetch', initiator: releaseScript })],
+        ['a POST with a script initiator', report('9', { initiator: adsScript })],
+        ['a POST of another type, with no script initiator', report('9', { type: 'Ping' })],
+        ['a POST outside /csp/', report('9', { url: 'https://csp.withgoogle.com/upload/a1b2c3' })],
+        ['a POST to a path that only starts like /csp', report('9', { url: 'https://csp.withgoogle.com/cspx/frame-ancestors/a1b2c3' })],
+        ['a lookalike: a subdomain', report('9', { url: 'https://x.csp.withgoogle.com/csp/frame-ancestors/a1b2c3' })],
+        ['a lookalike: a longer host', report('9', { url: 'https://csp.withgoogle.com.evil.example/csp/frame-ancestors/a1b2c3' })],
+        ['a lookalike: a prefix', report('9', { url: 'https://xcsp.withgoogle.com/csp/frame-ancestors/a1b2c3' })],
+        ['a lookalike: the parent domain', report('9', { url: 'https://withgoogle.com/csp/frame-ancestors/a1b2c3' })],
+        ['the same request over a WebSocket scheme', report('9', { url: 'wss://csp.withgoogle.com/csp/frame-ancestors/a1b2c3' })],
+      ]
+      for (const [what, load] of cases) {
+        const verdict = run([...healthyLoads(), load])
+        expect(verdict.ok, what).toBe(false)
+        expect(verdict.warnings, what).toEqual([])
+        expect(verdict.failures, what).toHaveLength(1)
+        expect(verdict.failures[0], what).toMatchObject({ class: 'unknown', request: { class: 'unknown' } })
+        expect(verdict.failures[0].request.browserReport, what).toBeUndefined()
+      }
+    })
+
+    it('keeps the host out of the hosts list and out of the CSP of the release', () => {
+      expect(OPTIONAL_THIRD_PARTY_HOSTS.has('csp.withgoogle.com')).toBe(false)
+      expect(CONTENT_SECURITY_POLICY).not.toContain('withgoogle')
+      expect(classifyUrl('https://csp.withgoogle.com/csp/frame-ancestors/a1b2c3', { origin: ORIGIN, graph: null }).class).toBe('unknown')
+    })
+  })
+
   describe('a third-party request an optional script asked for', () => {
     // Keep this host unlisted: these tests exercise optionality by initiator, not by hostname.
     const ADS_SCRIPT = 'https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202611110101/show_ads_impl.js'

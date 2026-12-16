@@ -3,6 +3,7 @@
 
 import { failureMessage, isBackendUnavailableError } from './backendStatus'
 import { L } from './i18n'
+import { isStaleChunkLoadError } from './lazyScreen'
 
 export type SignInFailure = 'wrong_code' | 'rate_limit' | 'unavailable' | 'captcha' | 'other'
 
@@ -28,6 +29,9 @@ export function signInFailure(error: unknown): SignInFailure {
   if (status === 429) return 'rate_limit'
   if (typeof status === 'number' && status >= 500) return 'unavailable'
   if (typeof name === 'string' && UNREACHED.has(name)) return 'unavailable'
+  // The chunk of the Auth client that never loaded, in the words of each browser (Firefox: "error loading
+  // dynamically imported module"): the same test the lazy screens use to tell a missing chunk.
+  if (!code && isStaleChunkLoadError(error)) return 'unavailable'
   if (code || typeof message !== 'string') return 'other'
   if (/captcha/i.test(message)) return 'captcha'
   if (/rate limit/i.test(message)) return 'rate_limit'
@@ -76,7 +80,13 @@ export function sendCodeFailureMessage(reason: SignInFailure | undefined, cause?
     )
   }
   const base = L('Não consegui enviar o código.', 'Couldn\'t send the code.', 'No pude enviar el código.')
-  return reason === 'unavailable' ? unreachedMessage(base, cause) : failureMessage(base, cause)
+  if (reason === 'unavailable' || isBackendUnavailableError(cause)) return unreachedMessage(base, cause)
+  // Any other refusal gets a fixed text: the message of Auth, or of the error, never reaches the screen.
+  return `${base} ${L(
+    'Confira o e-mail e tente de novo.',
+    'Check the e-mail and try again.',
+    'Revisa el correo e inténtalo de nuevo.',
+  )}`
 }
 
 /** The text when the code could not be confirmed. Only `wrong_code` blames the code. */

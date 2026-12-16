@@ -170,20 +170,51 @@ describe('asking for the code', () => {
     }
   })
 
-  it('a refusal of another kind keeps its detail on the screen and out of the event', async () => {
-    serve({ '/auth/v1/otp': refused(400, 'email_address_invalid') })
-    await askForCode('pt')
-    await screen.findByText(`Não consegui enviar o código. (${RAW})`)
-    expect(events('auth_code_failed')).toEqual([
-      ['auth_code_failed', { surface: 'account_modal', stage: 'request_code', reason: 'other' }],
-    ])
+  it.each<[string, () => void]>([
+    ['a refusal of another kind', () => { serve({ '/auth/v1/otp': refused(400, 'email_address_invalid') }) }],
+    ['a refusal without a code', () => { serve({ '/auth/v1/otp': json(400, { msg: RAW }) }) }],
+    ['an error the client throws', () => { mocks.getSupabase.mockRejectedValue(new TypeError(RAW)) }],
+  ])('%s gets a fixed text, never the text of the server or of the error', async (_name, arrange) => {
+    const texts: Record<Lang, string> = {
+      pt: 'Não consegui enviar o código. Confira o e-mail e tente de novo.',
+      en: 'Couldn\'t send the code. Check the e-mail and try again.',
+      es: 'No pude enviar el código. Revisa el correo e inténtalo de nuevo.',
+    }
+    for (const lang of Object.keys(LANGS) as Lang[]) {
+      mocks.trackEvent.mockClear()
+      arrange()
+      const view = await askForCode(lang)
+      await screen.findByText(texts[lang])
+      expect(events('auth_code_failed')).toEqual([
+        ['auth_code_failed', { surface: 'account_modal', stage: 'request_code', reason: 'other' }],
+      ])
+      expect(document.body.textContent).not.toContain(RAW)
+      expect(document.body.textContent).not.toContain('(')
+      view.unmount()
+    }
   })
 
-  it('a client that never loads leaves the drawer ready for another try', async () => {
-    mocks.getSupabase.mockRejectedValue(new TypeError('Failed to fetch dynamically imported module: https://38zero.test/a.js'))
-    await askForCode('pt')
-    await screen.findByText('Não consegui enviar o código. A conexão ou o servidor falhou. Tente de novo daqui a pouco.')
-    expect((screen.getByRole('button', { name: 'Enviar código' }) as HTMLButtonElement).disabled).toBe(false)
+  it.each([
+    ['Chrome', 'Failed to fetch dynamically imported module: https://38zero.test/assets/supabase-js.js'],
+    ['Firefox', 'error loading dynamically imported module: https://38zero.test/assets/supabase-js.js'],
+    ['Safari', 'Importing a module script failed.'],
+  ])('a client that never loads in %s says the connection failed and leaves the drawer ready', async (_browser, message) => {
+    for (const lang of Object.keys(LANGS) as Lang[]) {
+      mocks.trackEvent.mockClear()
+      mocks.getSupabase.mockRejectedValue(new TypeError(message))
+      const view = await askForCode(lang)
+      await screen.findByText({
+        pt: 'Não consegui enviar o código. A conexão ou o servidor falhou. Tente de novo daqui a pouco.',
+        en: 'Couldn\'t send the code. The connection or the server failed. Try again in a moment.',
+        es: 'No pude enviar el código. Falló la conexión o el servidor. Inténtalo de nuevo en un rato.',
+      }[lang])
+      expect(events('auth_code_failed')).toEqual([
+        ['auth_code_failed', { surface: 'account_modal', stage: 'request_code', reason: 'unavailable' }],
+      ])
+      expect(document.body.textContent).not.toContain('38zero.test')
+      expect((screen.getByRole('button', { name: LANGS[lang].send }) as HTMLButtonElement).disabled).toBe(false)
+      view.unmount()
+    }
   })
 })
 
@@ -236,5 +267,14 @@ describe('signInFailure', () => {
     expect(reviewSignInFailure(null)).toBe('unavailable')
     expect(thrownSignInFailure(new TypeError('Load failed'))).toEqual({ ok: false, error: 'Load failed', reason: 'unavailable' })
     expect(thrownSignInFailure(new TypeError('x is not a function')).reason).toBe('other')
+  })
+
+  it('tells the chunk of the Auth client that never loaded in Firefox', () => {
+    const firefox = new TypeError('error loading dynamically imported module: https://38zero.test/assets/supabase-js.js')
+    expect(signInFailure(firefox)).toBe('unavailable')
+    expect(thrownSignInFailure(firefox).reason).toBe('unavailable')
+    expect(signInFailure({ name: 'ChunkLoadError', message: 'Loading chunk 7 failed.' })).toBe('unavailable')
+    // An answer of Auth keeps its code, whatever its text says.
+    expect(signInFailure({ code: 'validation_failed', message: 'error loading dynamically imported module' })).toBe('other')
   })
 })

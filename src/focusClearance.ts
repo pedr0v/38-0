@@ -21,10 +21,11 @@
 // open and says so (`data-focus-cover`): the editor's save bar, outside its controls, left a field
 // a few pixels under it in WebKit, and the app shell's header, over the page once the tabs stop
 // sticking above 760px wide, kept a ring under it after Shift+Tab, as did the "sem conexão" or
-// "servidor indisponível" bar that sticks under the header. A focus by touch or by mouse,
-// and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
-// `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
-// is never a keyboard focus.
+// "servidor indisponível" bar that sticks under the header. The editor's own header asks too: its
+// "VER COMO VISITANTE" button came to rest flush with those bars, its ring under them. A focus by
+// touch or by mouse, and the focus a sheet gives itself when it opens, do not scroll anything. A
+// text field matches `:focus-visible` whatever focused it, so the last input counts too: a focus
+// after a pointer press is never a keyboard focus.
 
 /** Space kept between the control and the fixed part that covered it, in px. */
 export const FOCUS_CLEARANCE_GAP = 8
@@ -143,12 +144,21 @@ function pinnedInArea(target: HTMLElement, area: HTMLElement): boolean {
   return false
 }
 
+/**
+ * How far a browser's own focus ring (`outline-style: auto`) reaches past the box at least, in px.
+ * Its computed width does not say how far it is drawn (Chromium computes 1px for a ring drawn
+ * wider): the "VER COMO VISITANTE" button of the club editor, flush with the bottom of the app
+ * header or of the "sem conexão" bar, had 1px of its ring under the header in Chromium and 3px
+ * under the bar in WebKit.
+ */
+export const AUTO_RING_REACH = 4
+
 /** How far the target's focus ring reaches past its box, in px: outline width plus offset. */
 function ringReach(target: HTMLElement): number {
   const style = getComputedStyle(target)
   if (!style.outlineStyle || style.outlineStyle === 'none') return 0
-  const reach = (parseFloat(style.outlineWidth) || 0) + (parseFloat(style.outlineOffset) || 0)
-  return Math.max(0, reach)
+  const reach = Math.max(0, (parseFloat(style.outlineWidth) || 0) + (parseFloat(style.outlineOffset) || 0))
+  return style.outlineStyle === 'auto' ? Math.max(reach, AUTO_RING_REACH) : reach
 }
 
 /**

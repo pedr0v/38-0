@@ -124,7 +124,7 @@ html.app-shell {
 .app-rail-signin:focus-visible,
 .app-rail-account:focus-visible,
 .app-page-back:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: -3px;
 }
 
@@ -544,6 +544,13 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   pointer-events: none;
 }
 
+/* The link is yellow in both themes, and the night green of the ring token holds 1.1:1 on it: the
+   ring takes the dark of the text, inside the border, with the yellow on both sides of it. */
+.app-rail-skip:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -7px;
+}
+
 .app-rail-item:hover,
 .app-rail-item[aria-expanded='true'] {
   background: rgba(var(--ink-rgb), 0.07);
@@ -803,7 +810,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
 }
 
 .app-seg [role='tab']:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 1px;
 }
 

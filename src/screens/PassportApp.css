@@ -268,9 +268,15 @@
 .pass-card-step:focus-visible,
 .pass-stamp-open:focus-visible,
 .pass-info-close:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
+/* The season card is dark in both themes, and the day green of the ring token holds 1.7:1 on it:
+   the ring of its buttons takes the cream of its text. */
+.pass-card .pass-card-info:focus-visible,
+.pass-card .pass-card-step:focus-visible,
+.pass-card .pass-card-signin:focus-visible { outline-color: var(--pass-card-ink); }
 
 /* ───────────── Carimbos ───────────── */
 

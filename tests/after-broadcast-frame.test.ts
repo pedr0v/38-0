@@ -264,6 +264,33 @@ it('confirms an overlay scrolled into view within the grace instead of releasing
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
 })
 
+it('restarts the grace when an overlay at the edge of the view leaves it, comes back and leaves again', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  const frameAt = manualFrames()
+  const score = visibleScore()
+  const bounds = vi.mocked(score.getBoundingClientRect)
+  bounds.mockReturnValue(belowFold())
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay', { releaseOutOfView: true })
+
+  // First time out of view, from 16 ms.
+  frameAt(16)
+  frameAt(48)
+  // Back in view for a single frame: too short to confirm it.
+  bounds.mockReturnValue(new DOMRect(0, 0, 10, 10))
+  frameAt(64)
+  expect(onSettled).not.toHaveBeenCalled()
+  // Out again from 80 ms: 100 ms after the first exit is not enough, the grace counts from here.
+  bounds.mockReturnValue(belowFold())
+  frameAt(80)
+  frameAt(116)
+  frameAt(170)
+  expect(onSettled).not.toHaveBeenCalled()
+  frameAt(180)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})
+
 it('still confirms an overlay in view when asked to release one out of view', () => {
   vi.useFakeTimers()
   stubElementTiming(false)

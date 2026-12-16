@@ -308,9 +308,13 @@ describe('clearFocusedControl in a part of a page', () => {
     expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + AUTO_RING_REACH + 0.5)
   })
 
-  // The 4px floor is the reach of the browser's own ring, and of that ring alone. At rest 2.5px under
-  // the header, a ring that reaches 4px is 1.5px under it and one that reaches 3px is clear; a solid
-  // ring of 1 or 2px, which reaches as far as its computed width says, is clear too.
+  // The 4px floor is the reach of the browser's own ring, and of that ring alone. The module looks for
+  // a cover 1px inside the outer edge of the ring, so a ring less than 1px under the header scrolls
+  // nothing. With the control 2.5px below the header, a ring that reaches 3px is 0.5px under it and
+  // its measured point, 0.5px below the header, does not touch it; a ring that reaches 4px is 1.5px
+  // under it and its point does. Hence 2.5px: at 3px the point of a 4px ring would be on the header's
+  // edge and miss it too. A solid ring of 1 or 2px, which reaches as far as its computed width says,
+  // ends short of the header.
   const UNDER_HEADER = SHELL_HEADER.bottom + 2.5
 
   it('brings down a control whose browser ring reaches 4px, though its computed width is 1px', () => {
@@ -323,6 +327,20 @@ describe('clearFocusedControl in a part of a page', () => {
     page.tile.focus()
     clearFocusedControl(page.tile)
     expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  // The same floor from above: 3.5px below the header, the measured point of a 4px ring is 0.5px clear
+  // of the header, and that of a 5px ring would be 0.5px under it.
+  it('leaves a control whose browser ring reaches 4px, and no further, where it is', () => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    page.tile.style.outlineStyle = 'auto'
+    page.tile.style.outlineWidth = '1px'
+    page.tile.style.outlineOffset = '0px'
+    page.place(SHELL_HEADER.bottom + 3.5)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + 3.5)
   })
 
   it.each([1, 2])('leaves a control with a solid %spx ring that clears the cover where it is', (width) => {

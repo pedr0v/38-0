@@ -127,18 +127,19 @@
   padding: 10px 11px;
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
-  outline: 0;
   background: var(--paper);
   color: var(--ink);
   font: inherit;
 }
 
-.woovi-pix-field input:focus,
-.woovi-pix-code textarea:focus {
+.woovi-pix-field input:focus-visible,
+.woovi-pix-code textarea:focus-visible {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(25, 113, 58, 0.18);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
+/* After the focus rule: with focus, the green ring goes around a border that stays red. */
 .woovi-pix-field input[aria-invalid='true'] {
   border-color: var(--red);
 }

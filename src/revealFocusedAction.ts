@@ -3,6 +3,25 @@ import type { FocusEvent } from 'react'
 const FOCUS_OUTLINE_CLEARANCE = 4
 
 /**
+ * Scrolls a horizontal strip so one of its items sits wholly inside it, with room for a focus outline.
+ * Only the strip moves: the page keeps its vertical position, and the focus stays where it is.
+ */
+export function revealInStrip(strip: HTMLElement, item: Element) {
+  if (strip.scrollWidth <= strip.clientWidth) return
+
+  const left = strip.getBoundingClientRect().left + strip.clientLeft
+  const right = left + strip.clientWidth
+  const box = item.getBoundingClientRect()
+  const clippedLeft = box.left - FOCUS_OUTLINE_CLEARANCE - left
+  const clippedRight = box.right + FOCUS_OUTLINE_CLEARANCE - right
+  if (clippedLeft < 0) {
+    strip.scrollLeft += Math.floor(clippedLeft)
+  } else if (clippedRight > 0) {
+    strip.scrollLeft += Math.ceil(clippedRight)
+  }
+}
+
+/**
  * Scrolls a horizontal strip so the button that Tab just focused sits wholly inside it, with room for
  * its focus outline. A browser may leave a partially visible button in place when Tab focuses it
  * (Chromium does with the club editor's last section tab at 390 px). Only the strip moves: the page
@@ -10,16 +29,5 @@ const FOCUS_OUTLINE_CLEARANCE = 4
  */
 export function revealFocusedAction({ currentTarget, target }: FocusEvent<HTMLElement>) {
   if (!(target instanceof HTMLButtonElement) || !target.matches(':focus-visible')) return
-  if (currentTarget.scrollWidth <= currentTarget.clientWidth) return
-
-  const left = currentTarget.getBoundingClientRect().left + currentTarget.clientLeft
-  const right = left + currentTarget.clientWidth
-  const button = target.getBoundingClientRect()
-  const clippedLeft = button.left - FOCUS_OUTLINE_CLEARANCE - left
-  const clippedRight = button.right + FOCUS_OUTLINE_CLEARANCE - right
-  if (clippedLeft < 0) {
-    currentTarget.scrollLeft += Math.floor(clippedLeft)
-  } else if (clippedRight > 0) {
-    currentTarget.scrollLeft += Math.ceil(clippedRight)
-  }
+  revealInStrip(currentTarget, target)
 }

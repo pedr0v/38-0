@@ -1,5 +1,5 @@
 import { ClubProfileIdentity } from './ClubProfileIdentity'
-import { Fragment, useEffect, useId, useState } from 'react'
+import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import { useAuth } from '../authContext'
 import { CLUB_ENTRANCES, CLUB_KITS, CLUB_PITCHES, CLUB_SHAPES, CLUB_TITLES, normalizeClubIdentity, type ClubIdentity } from '../clubIdentity'
 import { clubKitLabel, clubKitSectionLabel, clubKitToSave } from '../clubKit'
@@ -22,6 +22,7 @@ import { ClubPicker } from './ClubPicker'
 import { ClubKit } from './ClubKit'
 import { MultiplayerMedalGallery } from './MultiplayerMedalGallery'
 import { revealFocusedAction } from '../revealFocusedAction'
+import { useSectionSpy } from '../useSectionSpy'
 import './ClubCustomizer.css'
 
 interface Props {
@@ -77,7 +78,6 @@ export function ClubCustomizer({profile,medals,onBack,onSaved,onPatronOffer}: Pr
   const statusId = useId()
   const [visitor,setVisitor] = useState(false)
   const [entry,setEntry] = useState(false)
-  const [activeSection,setActiveSection] = useState('identity')
   // The season in progress and its Patrono frames, by the server's calendar (0218). Until it answers,
   // or when it cannot, the editor shows only the season frames the account owns (among its medals).
   const [seasonWindow,setSeasonWindow] = useState<PatronSeasonFrameWindow|null>(null)
@@ -173,7 +173,9 @@ export function ClubCustomizer({profile,medals,onBack,onSaved,onPatronOffer}: Pr
     trackEvent('profile_lock_tapped',{tier:'patron',lock_section:'season_frame'})
     setMessage(L(`Moldura da Temporada ${seasonWindow?.seasonNumber}: exclusiva de quem é Patrono durante a temporada.`,`Season ${seasonWindow?.seasonNumber} frame: only for those who are Patrons during the season.`,`Marco de la Temporada ${seasonWindow?.seasonNumber}: exclusivo de quien es Patrono durante la temporada.`))
   }
+  const sectionTabs=useRef<HTMLElement>(null)
   const sections=[['identity',L('Identidade','Identity','Identidad')],['frame',L('Moldura','Frame','Marco')],['crest',L('Escudo','Crest','Escudo')],['kit',clubKitSectionLabel()],['stadium',L('Estádio','Stadium','Estadio')],['theme',L('Tema','Theme','Tema')],['title',L('Título','Title','Título')],['entrance',L('Entrada','Entrance','Entrada')],['medal',L('Medalha','Medal','Medalla')]]
+  const [activeSection,chooseSection]=useSectionSpy(sectionTabs,sections.map(([id])=>id),'club-')
   const tag=(text:string)=>text.includes('PATRON')?<MembershipBadge tier="patron" className="club-tier-tag" label={text}/>:<span className="club-tier-tag">{text}</span>
   const preview=<>
     <div className="club-preview-head"><h2>{L('Prévia ao vivo','Live preview','Vista previa')}</h2><button type="button" className="btn mini" disabled={c.entrance==='none'} onClick={playEntry}>▶ {L('Testar entrada','Test entrance','Probar entrada')}</button></div>
@@ -192,7 +194,7 @@ export function ClubCustomizer({profile,medals,onBack,onSaved,onPatronOffer}: Pr
     <div className="club-customizer-layout"><aside className="club-preview">{preview}</aside>
     {!visitor&&<section className="club-controls" data-focus-clearance="" aria-label={L('Customizar perfil','Customize profile','Personalizar perfil')}>
       <header><h1>{L('Customizar','Customize','Personalizar')}</h1>{tag(patron?'💠 PATRONO':member?L('★ MEMBRO','★ MEMBER','★ MIEMBRO'):L('GRÁTIS','FREE','GRATIS'))}</header>
-      <nav className="club-section-tabs" aria-label={L('Seções do perfil','Profile sections','Secciones del perfil')} onFocus={revealFocusedAction}>{sections.map(([id,label])=><button type="button" key={id} aria-pressed={activeSection===id} onClick={()=>{setActiveSection(id);document.getElementById(`club-${id}`)?.scrollIntoView({behavior:'smooth',block:'start'})}}>{label}</button>)}</nav>
+      <nav ref={sectionTabs} className="club-section-tabs" aria-label={L('Seções do perfil','Profile sections','Secciones del perfil')} onFocus={revealFocusedAction}>{sections.map(([id,label])=><button type="button" key={id} data-section={id} aria-pressed={activeSection===id} onClick={()=>chooseSection(id)}>{label}</button>)}</nav>
       <fieldset disabled={busy} id="club-identity"><legend>{L('Identidade','Identity','Identidad')}</legend>{tag(L('GRÁTIS','FREE','GRATIS'))}<div className="club-fields"><label>Nick<input value={draft.name} maxLength={24} onChange={e=>setDraft(d=>({...d,name:e.target.value}))}/></label><label>{L('Nome do clube','Club name','Nombre del club')}<input value={c.clubName} maxLength={32} onChange={e=>change('clubName',e.target.value)}/></label><label>{L('Link do perfil','Profile link','Enlace del perfil')}<input value={draft.slug} maxLength={48} onChange={e=>setDraft(d=>({...d,slug:e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,'')}))}/></label></div><label>Bio · {draft.bio.length}/160<textarea value={draft.bio} maxLength={160} rows={3} onChange={e=>setDraft(d=>({...d,bio:e.target.value}))}/></label><ClubPicker key={saved.favoriteClub ?? 'none'} value={draft.favoriteClub} onChange={favoriteClub=>setDraft(d=>({...d,favoriteClub}))} label={L('Time do coração','Favorite club','Equipo del corazón')} disabled={busy}/>{draft.favoriteClub&&<button type="button" className="btn mini ghost" onClick={()=>setDraft(d=>({...d,favoriteClub:null}))}>{L('Remover time','Remove club','Quitar equipo')}</button>}</fieldset>
       <fieldset disabled={busy} id="club-frame"><legend>{L('Moldura','Frame','Marco')}</legend><p>{L('Seu estilo no card, no ranking e no perfil.','Your style on cards, rankings and your profile.','Tu estilo en tarjetas, rankings y perfil.')}</p><div className="club-options club-frame-options">{[{key:'none',label:L('Sem moldura','No frame','Sin marco'),locked:false},{key:'member',label:L('Membro','Member','Miembro'),locked:!member},...medals.map(m=>({key:`medal:${m.id}`,label:multiplayerMedalAwardLabel(m),locked:false})),...MULTIPLAYER_PATRON_FRAMES.map(f=>({key:f.key,label:multiplayerFrameLabel(f.key),locked:!patron}))].map((f,index)=><Fragment key={f.key}>{(index===0||f.key===MULTIPLAYER_PATRON_FRAMES[0].key)&&<p className="club-option-category">{index===0?L('CONQUISTADAS E DE MEMBRO','EARNED AND MEMBER','CONSEGUIDOS Y DE MIEMBRO'):<MembershipBadge tier="patron"/>}</p>}<button type="button" aria-pressed={draft.frame===f.key} aria-disabled={f.locked} onClick={()=>choose(f.locked,()=>setDraft(d=>({...d,frame:f.key})),'frame',f.key.startsWith('patron_')?'patron':'member')}><PlayerFrame frameKey={f.key==='none'?null:f.key.startsWith('medal:')?medals.find(m=>`medal:${m.id}`===f.key)?.medalKey??null:f.key} isMember={member} isPatron={patron}><span>{draft.name.slice(0,2)}</span></PlayerFrame><span>{f.label}</span>{f.locked&&(f.key.startsWith('patron_')?<MembershipBadge tier="patron" className="club-option-lock"/>:<small>{L('MEMBRO','MEMBER','MIEMBRO')}</small>)}</button></Fragment>)}</div>
         {seasonMissing.length>0&&seasonWindow&&<div className="club-options club-frame-options club-season-frames" aria-label={L(`Molduras da Temporada ${seasonWindow.seasonNumber}`,`Season ${seasonWindow.seasonNumber} frames`,`Marcos de la Temporada ${seasonWindow.seasonNumber}`)}>

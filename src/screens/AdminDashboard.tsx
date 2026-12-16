@@ -30,6 +30,8 @@ import { L } from '../i18n'
 import { MembershipBadge } from '../components/MembershipBadge'
 import { BackButton } from '../components/BackButton'
 import { getSupabase } from '../lib/supabase'
+// Before the sections' own sheets, as when these rules lived in src/index.css.
+import './AdminDashboard.css'
 import { AdminReferrals } from '../components/AdminReferrals'
 import { AdminNameResets } from '../components/AdminNameResets'
 import { AdminNameResetLog } from '../components/AdminNameResetLog'

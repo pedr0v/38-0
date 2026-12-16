@@ -322,6 +322,14 @@
   color: var(--admin-ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+/* The bleed above centres a 100vw band on the page, which is right only while the page is
+   centred in the viewport. Beside the desktop rail the page is the column right of the rail,
+   so the band ran under the rail and past the right edge (118 px of sideways scroll at 1440).
+   There the plane stays inside the column; a table wider than it scrolls in its own wrap. */
+html.app-shell-rail .admin-members-analytics {
+  margin-inline: 0;
+  padding-inline: 16px;
+}
 .admin-members-analytics h2,
 .admin-members-analytics h3,
 .admin-members-analytics strong,

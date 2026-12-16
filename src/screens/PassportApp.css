@@ -27,7 +27,7 @@
   --pass-card-rule: rgba(250, 243, 227, 0.24);
   margin: 0 4px 18px 0;
   border: 2px solid #221c13;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #221c13;
   box-shadow: 4px 4px 0 var(--yellow);
   padding: 14px;
@@ -41,7 +41,7 @@
 
 .pass-card-sk.app-sk {
   margin: 0 4px 18px 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .pass-card p { margin: 0; }
@@ -100,7 +100,7 @@
   display: flex;
   height: 8px;
   margin: 10px 0 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--pass-card-rule);
   overflow: hidden;
 }
@@ -108,7 +108,7 @@
 .pass-card-bar > i,
 .pass-card .passport-stamp-bar > span {
   display: block;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--yellow);
 }
 
@@ -169,7 +169,7 @@
   display: block;
   height: 5px;
   margin-bottom: 3px;
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
   background: var(--pass-card-rule);
   overflow: hidden;
 }
@@ -217,7 +217,7 @@
   min-height: 44px;
   margin: 10px 0 0;
   border: 1.5px solid var(--yellow);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   padding: 10px 12px;
   color: var(--yellow);
@@ -304,7 +304,7 @@
   min-height: 128px;
   margin: 0;
   border: 2px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 10px;
   color: var(--ink);
@@ -391,14 +391,14 @@
 .pass-screen .passport-prize {
   margin-top: 18px;
   border-width: 2px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 14px;
 }
 
 .pass-screen .passport-unlock {
   min-height: 52px;
   border-width: 2.5px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-shadow: var(--app-press);
   color: #221c13;
   white-space: normal;

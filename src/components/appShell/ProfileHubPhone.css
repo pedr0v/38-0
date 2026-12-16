@@ -78,7 +78,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 14px 0 0;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
 }
 
@@ -129,7 +129,7 @@
   height: 31px;
   margin: 0;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--radius-pill);
   background: rgba(var(--ink-rgb), 0.28);
   padding: 0;
   transition: background-color 160ms;
@@ -170,7 +170,7 @@
   grid-auto-columns: minmax(44px, auto);
   grid-auto-flow: column;
   border: 1.5px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -330,7 +330,7 @@
   height: 44px;
   margin: 0;
   border: 0;
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   background: rgba(var(--ink-rgb), 0.1);
   padding: 0;
   color: var(--ink);

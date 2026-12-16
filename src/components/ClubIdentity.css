@@ -7,6 +7,8 @@
 .club-broadcast-side{display:flex;align-items:center;gap:8px;justify-content:center}.club-broadcast-side .club-crest{width:30px;height:34px}.club-broadcast-side .club-crest>span{font-size:10px}
 .club-entry{position:fixed;z-index:90;bottom:max(80px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;display:flex;gap:12px;align-items:center;width:max-content;max-width:min(calc(100vw - 32px),400px);box-sizing:border-box;padding:16px 24px;background:var(--paper);border:3px solid var(--club-primary);box-shadow:5px 5px 0 var(--ink);animation:club-arrive 2.8s both;color:var(--ink)}
 .club-entry strong{font:24px/1.1 'Anton',sans-serif}.club-entry small{display:block;font:11px/1.4 'Courier Prime',monospace}
+/* The corners of a club entry are drawn with its scene (smoke, sparks, confetti, mosaic), off the corner
+   scale on purpose. */
 .club-entry{isolation:isolate;animation:club-banner 2.8s both;border-width:1px;border-radius:3px;box-shadow:0 5px 18px #0002;gap:14px}
 .club-entry-copy{min-width:0}.club-entry strong{font-size:21px;overflow-wrap:anywhere}.club-entry small{margin-top:5px;opacity:.75}
 .club-entry-fx{position:absolute;inset:0;pointer-events:none;z-index:-1}

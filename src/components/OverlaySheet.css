@@ -168,7 +168,7 @@
     content: '';
     width: 44px;
     height: 5px;
-    border-radius: 3px;
+    border-radius: var(--radius-pill);
     background: var(--ink);
     opacity: 0.4;
   }

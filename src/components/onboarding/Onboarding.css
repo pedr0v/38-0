@@ -108,7 +108,7 @@
 .onb-dots i {
   width: 8px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: rgba(var(--ink-rgb), 0.25);
   transition: width 200ms ease, background 200ms ease;
 }
@@ -176,7 +176,7 @@
   max-width: 100%;
   overflow: hidden;
   border: 2.5px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   box-shadow: 4px 4px 0 var(--ink);
 }
@@ -234,7 +234,7 @@
   min-height: 84px;
   padding: 10px;
   border: 2px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
 }
 .onb-seat-name { font-size: 16px; font-weight: 700; line-height: 1.1; }
@@ -259,7 +259,7 @@
   height: 22px;
   padding: 0 8px;
   border: 1.5px solid rgba(var(--ink-rgb), 0.35);
-  border-radius: 11px;
+  border-radius: var(--radius-pill);
   color: var(--ink-soft);
   font: 700 12px/1 'Archivo Narrow', system-ui, sans-serif;
   letter-spacing: 0.04em;
@@ -280,7 +280,7 @@
   margin-top: 18px;
   padding: 12px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
 }
 .onb-room-head {
@@ -300,7 +300,7 @@
   margin: 0 0 14px;
   padding: 12px 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #221c13;
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5);
   color: #f1e7d3;
@@ -362,7 +362,7 @@ html.onboarding-flow .account-member-line { display: none; }
   margin: 16px 0 4px;
   padding: 14px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   color: var(--ink);
   text-align: left;

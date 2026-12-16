@@ -210,7 +210,7 @@
 .app-group,
 .app-card {
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
 }
 
@@ -286,7 +286,7 @@
   gap: 5px;
   height: 24px;
   border: 1.5px solid var(--ink);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 0 8px;
   color: var(--ink);
   font: 700 12px/1 'Archivo Narrow', sans-serif;
@@ -301,7 +301,7 @@
   content: '';
   width: 6px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: 50%;
   background: #fff;
   animation: app-pill-blink 1.2s infinite;
 }
@@ -344,7 +344,7 @@
   width: 40px;
   height: 40px;
   border: 2px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: #19713a;
   color: #faf3e3;
   font: 400 14px/1 'Anton', sans-serif;
@@ -381,7 +381,7 @@
   min-height: 44px;
   margin: 0;
   border: 2px solid var(--ink);
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   background: var(--paper-card);
   padding: 0 14px;
   color: var(--ink);
@@ -397,7 +397,7 @@
 .app-sk {
   display: block;
   position: relative;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--app-skeleton);
   overflow: hidden;
 }
@@ -433,7 +433,7 @@
 
 .app-empty {
   border: 2px dashed rgba(var(--ink-rgb), 0.35);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 26px 18px 22px;
   text-align: center;
 }
@@ -468,7 +468,7 @@
   align-items: flex-start;
   gap: 12px;
   border: 2px solid var(--red);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(189, 51, 39, 0.07);
   padding: 12px 14px;
 }

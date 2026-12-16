@@ -857,8 +857,8 @@ describe('clearFocusedControl with the focus ring at an edge of the scroll area'
     head.style.position = 'sticky'
     area.prepend(head)
     head.append(action)
-    // A control of a sticky head 4px under the top edge, its 5px ring 1px over it (the close button
-    // of the account sheet sat so before #63; it now sits 6px under, its ring 1px inside).
+    // A control of a sticky head, like the close button of the account sheet. It sits 4px under the
+    // top edge here, so its 5px ring runs 1px past it: scrolling still would not bring it in.
     action.getBoundingClientRect = () => rect(ACCOUNT.top + 4, ACCOUNT.top + 4 + ACTION_HEIGHT)
     area.scrollTop = 215
     action.focus()

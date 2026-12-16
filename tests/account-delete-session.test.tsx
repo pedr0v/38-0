@@ -154,6 +154,22 @@ describe('auth.deleteAccount', () => {
     expect(screen.getByTestId('user').textContent).toBe('user-a')
   })
 
+  it('tells a session the login server ended apart from a server that is down', async () => {
+    await mount('user-a')
+    // The refresh token was refused: the client dropped the session and returns the server's answer.
+    getSession.mockResolvedValueOnce({ data: { session: null }, error: Object.assign(new Error('Invalid Refresh Token'), { name: 'AuthApiError' }) })
+    expect(await remove()).toBe('session-ended')
+    expect(invoke).not.toHaveBeenCalled()
+  })
+
+  it('names no other account when the stored session is gone before this tab heard of it', async () => {
+    await mount('user-a')
+    stored = null
+    expect(await remove()).toBe('session-ended')
+    expect(invoke).not.toHaveBeenCalled()
+    expect(signOut).not.toHaveBeenCalled()
+  })
+
   it('deletes nothing when another tab signed in as another account', async () => {
     await mount('user-a')
     otherTab(session('user-b'))
@@ -174,13 +190,13 @@ describe('auth.deleteAccount', () => {
     await mount('user-a')
     otherTab(null)
     await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('none'))
-    expect(await remove()).toBe('account-changed')
+    expect(await remove()).toBe('session-ended')
     expect(invoke).not.toHaveBeenCalled()
   })
 
   it('deletes nothing for a question asked of no account', async () => {
     await mount(null)
-    expect(await remove()).toBe('account-changed')
+    expect(await remove()).toBe('session-ended')
     expect(invoke).not.toHaveBeenCalled()
   })
 

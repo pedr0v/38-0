@@ -1,9 +1,8 @@
 import { useState, type SyntheticEvent } from 'react'
-import { accountDeletionQuestion } from '../../accountDeletion'
+import { accountDeletionFailure, accountDeletionQuestion } from '../../accountDeletion'
 import { accountName } from '../../accountName'
 import { trackEvent } from '../../analytics'
 import { useAuth } from '../../authContext'
-import { failureMessage } from '../../backendStatus'
 import { askConfirm } from '../../confirm'
 import { challengeDayIndex } from '../../engine/daily'
 import { hapticsEnabled, setHapticsEnabled } from '../../hapticsPreference'
@@ -211,8 +210,7 @@ export function ProfileHubPhone({
           return
         }
         void nativeNotify(NotificationType.Error)
-        const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
-        setDeleteError(failureMessage(base, result.error))
+        setDeleteError(accountDeletionFailure(result.error))
       } finally {
         setLeaving(null)
       }

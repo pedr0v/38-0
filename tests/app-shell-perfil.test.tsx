@@ -790,6 +790,19 @@ describe('signing out and deleting the account', () => {
       .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
   })
 
+  // Every language of these sentences is pinned in tests/account-confirm-sheet.test.tsx.
+  it.each([
+    ['account-changed', 'Você entrou em outra conta. Nada foi apagado.'],
+    ['session-ended', 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.'],
+    ['session-unavailable', 'Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.'],
+  ])('a deletion refused as %s is told in a sentence, without the code', async (code, text) => {
+    mount({ auth: account({ deleteAccount: vi.fn(async () => ({ ok: false, error: code })) }) })
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    expect((await screen.findByRole('alert')).textContent).toBe(text)
+    expect(document.body.textContent).not.toContain(code)
+  })
+
   it('a deletion the server refuses says so and leaves the buttons ready again', async () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'rate-limited' })) })
     mount({ auth })

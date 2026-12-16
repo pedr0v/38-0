@@ -144,18 +144,21 @@ export function failureCause(error: { message: string; context?: unknown }): str
   return isBackendUnavailableError(error.context) ? UNAVAILABLE_MESSAGE : error.message
 }
 
+/** The message of an action that failed because the server could not be reached. */
+export function unavailableMessage(base: string): string {
+  return `${base} ${L(
+    'O servidor está indisponível no momento. Tente de novo daqui a pouco.',
+    'The server is unavailable right now. Try again in a moment.',
+    'El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.',
+  )}`
+}
+
 /**
  * The message of a failed action: `base` with its cause in parentheses. A call refused because the
  * backend is down says so in the language of the player, not with the technical text of the fetch.
  */
 export function failureMessage(base: string, cause?: unknown): string {
-  if (isBackendUnavailableError(cause)) {
-    return `${base} ${L(
-      'O servidor está indisponível no momento. Tente de novo daqui a pouco.',
-      'The server is unavailable right now. Try again in a moment.',
-      'El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.',
-    )}`
-  }
+  if (isBackendUnavailableError(cause)) return unavailableMessage(base)
   const detail = typeof cause === 'string' ? cause : cause instanceof Error ? cause.message : ''
   return detail ? `${base} (${detail})` : base
 }

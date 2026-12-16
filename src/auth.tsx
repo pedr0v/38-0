@@ -551,22 +551,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // `account` is the one the player was asked about. Another tab can sign in as someone else, or
   // sign out, while the question is open: then nothing is deleted. The call carries the token of
-  // the session read here, so it cannot pick up a session adopted while it starts.
+  // the session read here, so it cannot pick up a session adopted while it starts. Each refusal has
+  // its own code, told to the player by accountDeletionFailure (src/accountDeletion.ts).
   const deleteAccount = async (account: string | null) => {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
-    if (!account) return { ok: false, error: 'account-changed' }
+    if (!account) {
+      console.warn('[auth] delete-account refused: no account was asked about')
+      return { ok: false, error: 'session-ended' }
+    }
     const { data, error: sessionError } = await supabase.auth.getSession()
     // An expired token that could not be refreshed (the login server is down): the session is not
-    // known, which is not the same as another account having taken it.
-    if (sessionError) {
+    // known, which is not the same as another account having taken it. AuthApiError is the login
+    // server answering that the session is over.
+    if (sessionError && sessionError.name !== 'AuthApiError') {
       console.warn('[auth] delete-account refused: the session could not be read')
       return { ok: false, error: 'session-unavailable' }
     }
     const current = data.session
-    if (!current || current.user.id !== account || identityRef.current !== account) {
-      console.warn('[auth] delete-account refused: the session is no longer the account that was asked about')
+    const shown = identityRef.current
+    if (current && (current.user.id !== account || (shown && shown !== account))) {
+      console.warn('[auth] delete-account refused: another account took over the session')
       return { ok: false, error: 'account-changed' }
+    }
+    if (!current || !shown) {
+      console.warn('[auth] delete-account refused: the session is over')
+      return { ok: false, error: 'session-ended' }
     }
     const { error } = await supabase.functions.invoke('delete-account', {
       body: {},

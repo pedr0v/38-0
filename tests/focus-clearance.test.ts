@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { FOCUS_CLEARANCE_GAP, OVERLAY_SCROLLBAR_STRIP, clearFocusedControl, installFocusClearance } from '../src/focusClearance'
+import { AUTO_RING_REACH, FOCUS_CLEARANCE_GAP, OVERLAY_SCROLLBAR_STRIP, clearFocusedControl, installFocusClearance } from '../src/focusClearance'
 
 // jsdom has no layout. The sheet below is laid out by hand: a scroll area 400px tall at y 100, a
 // sticky head over its first 60px and a sticky foot over its last 60px, and a column of 44px
@@ -272,6 +272,40 @@ describe('clearFocusedControl in a part of a page', () => {
     page.tile.focus()
     clearFocusedControl(page.tile)
     expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + RING + 0.5)
+  })
+
+  // The browser's own ring (`outline: auto`) reaches past its computed width: the club editor's
+  // "VER COMO VISITANTE" button came to rest flush with the bottom of the app header (Chromium at
+  // 1440, 1px of ring under it) or of the "sem conexão" bar under the header (WebKit at 1024, 1180
+  // and 1440, offline or with the server down, 3px of ring under it). Chromium computes that ring
+  // 1px wide; the 0px case stands for any computed width short of the ring that is drawn.
+  it.each([
+    { engine: 'Chromium, online', bar: null, width: 1 },
+    { engine: 'WebKit, offline', bar: { top: SHELL_HEADER.bottom, bottom: 100 }, width: 0 },
+  ])('brings a control with the browser ring flush with the cover down clear of its ring ($engine)', ({ bar, width }) => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    if (bar) overlay(bar, 'sticky').setAttribute('data-focus-cover', '')
+    const edge = bar ? bar.bottom : SHELL_HEADER.bottom
+    document.documentElement.style.setProperty('scroll-padding-top', `${edge}px`)
+    page.tile.style.outlineStyle = 'auto'
+    page.tile.style.outlineWidth = `${width}px`
+    page.tile.style.outlineOffset = '0px'
+    page.place(edge)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(edge + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a control with the browser ring clear of the cover where it is', () => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    page.tile.style.outlineStyle = 'auto'
+    page.tile.style.outlineWidth = '1px'
+    page.place(SHELL_HEADER.bottom + AUTO_RING_REACH + 0.5)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + AUTO_RING_REACH + 0.5)
   })
 
   it('leaves a tile that the tabs do not cover where it is', () => {

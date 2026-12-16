@@ -368,6 +368,10 @@ describe('section tabs of the profile customizer on a phone', () => {
     offline.className = 'app-offline-bar'
     try {
       expect(view.container.querySelector('.club-controls')?.hasAttribute('data-focus-clearance')).toBe(true)
+      // The editor's header too: Tab left "VER COMO VISITANTE" flush with the app header or the
+      // "sem conexão" bar, its ring under them (Chromium at 1440, WebKit at 1024-1440 offline).
+      const visitor = screen.getByRole('button', { name: 'Ver como visitante' })
+      expect(visitor.closest('[data-focus-clearance]')).toBe(view.container.querySelector('.club-customizer-header'))
       expect(declared(root, 'scroll-padding-top')).toBe(phone ? '70px' : undefined)
       expect(declared(view.container.querySelector('#club-crest') as HTMLElement, 'scroll-margin-top')).toBe(phone ? '0' : '24px')
       root.classList.add('app-shell')

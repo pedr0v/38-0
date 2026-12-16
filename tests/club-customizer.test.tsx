@@ -13,6 +13,7 @@ import type { MultiplayerPlayer } from '../src/multiplayer'
 import { setLang } from '../src/i18n'
 import { isNameNotAllowedError, nameNotAllowedMessage } from '../src/nameNotAllowed'
 import { createCssResolver } from './css-computed'
+import { SECTION_SPY_SETTLE_MS } from '../src/useSectionSpy'
 const save = vi.hoisted(() => vi.fn())
 vi.mock('../src/clubProfile', () => ({saveClubProfile: save}))
 // Where the Patrono tier sells (src/patronOffer.ts reads these): the website with PIX by default,
@@ -424,6 +425,177 @@ describe('section tabs of the profile customizer on a phone', () => {
     } finally {
       root.classList.remove('app-shell')
     }
+  })
+})
+
+// The pressed tab follows the scroll (up to 760 px the strip sticks to the top of the screen, and a
+// tab changed only on a tap: "Identidade" stayed pressed over the kit). A 390x664 phone scrolled by
+// the window: the strip sticks at y 0–59, and the nine sections are 380 px tall every 400 px from
+// y 200 of the page, with 160 px of page under the last one.
+describe('pressed section tab of the profile customizer following the scroll', () => {
+  const VIEW = 664
+  const IDS = ['identity', 'frame', 'crest', 'kit', 'stadium', 'theme', 'title', 'entrance', 'medal']
+  const sectionTop = (index: number) => 200 + index * 400
+  const PAGE = sectionTop(IDS.length - 1) + 380 + 160
+  let scrollTop = 0
+  let frames: FrameRequestCallback[] = []
+
+  beforeEach(() => {
+    scrollTop = 0
+    const root = document.documentElement
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = value } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
+    Object.defineProperty(root, 'scrollHeight', { configurable: true, get: () => PAGE })
+    frames = []
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => frames.push(callback))
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+    delete (document as { scrollingElement?: unknown }).scrollingElement
+    for (const key of ['scrollTop', 'clientHeight', 'scrollHeight']) delete (document.documentElement as unknown as Record<string, unknown>)[key]
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView
+    delete (window as { onscrollend?: unknown }).onscrollend
+  })
+
+  function editor({ overflowing = false } = {}) {
+    setLang('pt')
+    render(<ClubCustomizer profile={profile} medals={[]} onBack={() => {}} onSaved={() => {}} />)
+    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+    vi.spyOn(nav, 'getBoundingClientRect').mockReturnValue(new DOMRect(14, 0, 362, 59))
+    // 362 px of strip from x 14; with `overflowing` the tabs, 74 px apart, run on past its right edge.
+    Object.defineProperties(nav, { clientLeft: { value: 0 }, clientWidth: { value: 362 }, scrollWidth: { value: overflowing ? 682 : 362 } })
+    // The strip's buttons, in the order of the sections.
+    const tabs = Array.from(nav.querySelectorAll('button'))
+    expect(tabs).toHaveLength(IDS.length)
+    IDS.forEach((id, index) => {
+      const section = document.getElementById(`club-${id}`) as HTMLElement
+      vi.spyOn(section, 'getBoundingClientRect').mockImplementation(() => new DOMRect(14, sectionTop(index) - scrollTop, 362, 380))
+      vi.spyOn(tabs[index], 'getBoundingClientRect').mockImplementation(() => new DOMRect(20 + index * 74 - nav.scrollLeft, 10, 68, 39))
+    })
+    const scrollIntoView = vi.fn()
+    Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, writable: true, value: scrollIntoView })
+    const windowScrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    const pressed = () => IDS[tabs.findIndex((button) => button.getAttribute('aria-pressed') === 'true')]
+    const tab = (id: string) => tabs[IDS.indexOf(id)]
+    return { nav, pressed, tab, scrollIntoView, windowScrollTo }
+  }
+  /** Scrolls the window to a given scrollTop, tells the page and draws the next frame. */
+  const scrollPage = (top: number) => act(() => {
+    scrollTop = top
+    window.dispatchEvent(new Event('scroll'))
+    const due = frames
+    frames = []
+    for (const callback of due) callback(0)
+  })
+  /** The scrollTop that puts the section's top at a given y of the screen. */
+  const sectionAt = (id: string, y: number) => sectionTop(IDS.indexOf(id)) - y
+
+  it('presses the tab of the section right under the strip as the page scrolls', () => {
+    const { pressed } = editor()
+    expect(pressed()).toBe('identity')
+    // Where a tab brings its section: the page's scroll-padding line, 11 px under the strip.
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+    // The next section 30 px under the strip is not under it yet; at 20 px it is.
+    scrollPage(sectionAt('theme', 59 + 30))
+    expect(pressed()).toBe('stadium')
+    scrollPage(sectionAt('theme', 59 + 20))
+    expect(pressed()).toBe('theme')
+    // Back up: an earlier section again.
+    scrollPage(sectionAt('crest', -100))
+    expect(pressed()).toBe('crest')
+    scrollPage(0)
+    expect(pressed()).toBe('identity')
+  })
+
+  it('presses the last tab at the bottom of the page, where the last section cannot reach the strip', () => {
+    const { pressed } = editor()
+    scrollPage(PAGE - VIEW)
+    expect(sectionTop(IDS.length - 1) - scrollTop).toBeGreaterThan(59 + 24)
+    expect(pressed()).toBe('medal')
+  })
+
+  it('keeps the tapped tab pressed through the scroll to its section and after it, until the reader scrolls', () => {
+    const { pressed, tab, scrollIntoView } = editor()
+    fireEvent.click(tab('theme'))
+    expect(pressed()).toBe('theme')
+    expect(scrollIntoView).toHaveBeenCalledOnce()
+    expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById('club-theme'))
+    // The smooth scroll passes the sections on the way: no flicker.
+    for (const id of ['frame', 'crest', 'kit', 'stadium']) {
+      scrollPage(sectionAt(id, 70))
+      expect(pressed()).toBe('theme')
+      act(() => { vi.advanceTimersByTime(50) })
+    }
+    scrollPage(sectionAt('theme', 70))
+    act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS + 40) })
+    expect(pressed()).toBe('theme')
+    // A tab whose section stops short of the strip at the bottom of the page keeps its press.
+    fireEvent.click(tab('entrance'))
+    scrollPage(PAGE - VIEW)
+    act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS + 40) })
+    expect(pressed()).toBe('entrance')
+    // The reader scrolls on their own: the tab follows again.
+    scrollPage(sectionAt('crest', 70))
+    expect(pressed()).toBe('crest')
+  })
+
+  it('waits for the end of the scroll where the browser tells it, through a stall of the smooth scroll', () => {
+    Object.defineProperty(window, 'onscrollend', { configurable: true, writable: true, value: null })
+    const { pressed, tab } = editor()
+    fireEvent.click(tab('theme'))
+    scrollPage(sectionAt('frame', 70))
+    // A busy phone draws no frame of the smooth scroll for longer than the settle time.
+    act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS * 3) })
+    scrollPage(sectionAt('crest', 70))
+    expect(pressed()).toBe('theme')
+    scrollPage(sectionAt('theme', 70))
+    act(() => { window.dispatchEvent(new Event('scrollend')) })
+    expect(pressed()).toBe('theme')
+    // The page came to rest: the next scroll is the reader's.
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
+  it('lets the reader take over a tap at once with a touch or the wheel', () => {
+    const { pressed, tab } = editor()
+    fireEvent.click(tab('medal'))
+    act(() => { window.dispatchEvent(new Event('touchstart')) })
+    scrollPage(sectionAt('frame', 70))
+    expect(pressed()).toBe('frame')
+    fireEvent.click(tab('medal'))
+    act(() => { window.dispatchEvent(new Event('wheel')) })
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
+  it('brings the pressed tab inside the strip by scrolling the strip alone, with the focus where it was', () => {
+    const { nav, pressed, windowScrollTo, scrollIntoView } = editor({ overflowing: true })
+    const field = screen.getByLabelText('Nome do clube')
+    field.focus()
+    scrollPage(sectionAt('entrance', 70))
+    expect(pressed()).toBe('entrance')
+    // Entrada at x 538–606 in a strip that ends at x 376: 230 px, plus the 4 px room for its ring.
+    expect(nav.scrollLeft).toBe(606 + 4 - 376)
+    expect(document.activeElement).toBe(field)
+    expect(windowScrollTo).not.toHaveBeenCalled()
+    expect(scrollIntoView).not.toHaveBeenCalled()
+    scrollPage(sectionAt('identity', 70))
+    expect(pressed()).toBe('identity')
+    // Identidade back inside, at x 18–86 with its 4 px of room from the strip's left edge.
+    expect(nav.scrollLeft).toBe(2)
+  })
+
+  it('leaves the strip where it is while the keyboard focus is on another of its tabs', () => {
+    const { nav, pressed, tab } = editor({ overflowing: true })
+    tab('identity').focus()
+    scrollPage(sectionAt('medal', 70))
+    expect(pressed()).toBe('medal')
+    expect(nav.scrollLeft).toBe(0)
+    expect(document.activeElement).toBe(tab('identity'))
   })
 })
 

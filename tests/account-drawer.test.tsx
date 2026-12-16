@@ -2136,3 +2136,79 @@ describe('an action refused while the server is down', () => {
     expect(await screen.findByText('Assinatura da loja ativa: mude o plano na loja.')).toBeTruthy()
   })
 })
+
+// In the apps the Terms and the Privacy policy open over the drawer. The controls they cover were
+// still Tab stops: Shift+Tab out of the document put the focus on a button nobody could see.
+describe('account drawer · the legal document holds the focus', () => {
+  const closeDocument = () => screen.getByRole('button', { name: 'fechar documento' })
+  const legalFrame = () => document.querySelector('.account-legal-frame') as HTMLIFrameElement
+  // What a Tab can reach, as a browser counts it: nothing inside an inert box, nothing at -1.
+  const tabStops = () => [...drawer().querySelectorAll<HTMLElement>('a[href], button, input, textarea, select, iframe, [tabindex]')]
+    .filter((node) => !node.closest('[inert]') && !(node as HTMLButtonElement).disabled && node.tabIndex >= 0)
+
+  async function openTerms(auth: AuthValue) {
+    mocks.native = true
+    mocks.nativeExperience = true
+    renderDrawer(auth)
+    await act(async () => {})
+    const link = within(drawer()).getAllByRole('link', { name: /Termos/ })[0]
+    act(() => link.focus())
+    fireEvent.click(link)
+    await waitFor(() => expect(document.activeElement).toBe(closeDocument()))
+    return link
+  }
+  const signedOut = () => authValue({ userId: null, email: null, isRegistered: false })
+
+  it('leaves two Tab stops, the close button and the document, and a catch that starts the cycle again', async () => {
+    await openTerms(signedOut())
+    const stops = tabStops()
+    expect(stops.slice(0, 2)).toEqual([closeDocument(), legalFrame()])
+    expect(stops).toHaveLength(3)
+
+    // A Tab that leaves the document lands on the last element of the panel, never on the page.
+    act(() => stops[2].focus())
+    expect(document.activeElement).toBe(closeDocument())
+    // Shift+Tab from the close button starts from the catch, right after the document, and the browser
+    // itself steps back into it: nothing cancels the key. Firefox traps the next Shift+Tab inside the
+    // document when a script puts the focus there.
+    const notCancelled = fireEvent.keyDown(closeDocument(), { key: 'Tab', shiftKey: true })
+    expect(notCancelled).toBe(true)
+    expect(document.activeElement).toBe(stops[2])
+    // Once there, a Tab forward out of the document still starts the cycle again.
+    act(() => legalFrame().focus())
+    act(() => stops[2].focus())
+    expect(document.activeElement).toBe(closeDocument())
+  })
+
+  it('makes the sheet and its foot inert only while the document is open, and gives the focus back to the link', async () => {
+    const link = await openTerms(signedOut())
+    const covered = () => [...drawer().querySelectorAll('.account-sheet, .account-sheet-foot')].map((node) => node.hasAttribute('inert'))
+    expect(covered().length).toBeGreaterThan(0)
+    expect(new Set(covered())).toEqual(new Set([true]))
+
+    fireEvent.click(closeDocument())
+    expect(new Set(covered())).toEqual(new Set([false]))
+    await waitFor(() => expect(document.activeElement).toBe(link))
+  })
+
+  it('marks the document when a Tab reaches it, and not when a click does', async () => {
+    await openTerms(signedOut())
+    act(() => legalFrame().focus())
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 5)) })
+    expect(legalFrame().classList.contains('is-tabbed')).toBe(false)
+
+    act(() => closeDocument().focus())
+    fireEvent.keyDown(closeDocument(), { key: 'Tab' })
+    // jsdom does not move the focus on a Tab.
+    act(() => legalFrame().focus())
+    await waitFor(() => expect(legalFrame().classList.contains('is-tabbed')).toBe(true))
+    act(() => closeDocument().focus())
+    await waitFor(() => expect(legalFrame().classList.contains('is-tabbed')).toBe(false))
+  })
+
+  it('takes the Tab stop of the scroll area away, where Firefox drew a clipped outline', async () => {
+    renderDrawer(authValue())
+    await act(async () => {})
+    expect(drawer().querySelector('.overlay-sheet-scroll')?.getAttribute('tabindex')).toBe('-1')
+  })
+})

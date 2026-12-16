@@ -1064,8 +1064,19 @@
   background: var(--paper);
 }
 
-.account-drawer .account-email-row:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 30%, transparent);
+/* The row draws the frame of the e-mail field, so it draws the field's ring too (the ring of
+   index.css). Without :has the input keeps that ring, inside its own box. */
+.account-drawer .account-email-row:has(input:focus-visible) {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 2px;
+}
+
+.account-drawer .account-email-row .account-email-field input:focus-visible {
+  outline-offset: -3px;
+}
+
+.account-drawer .account-email-row:has(input:focus-visible) .account-email-field input {
+  outline: none;
 }
 
 .account-drawer .account-email-field {
@@ -1164,6 +1175,11 @@
 .account-drawer .account-code-step .account-field input.account-code {
   height: 56px;
   border-width: 3px;
+}
+
+/* The ring of index.css takes the place of the pale halo of the other account fields. */
+.account-drawer .account-code-step .account-field input.account-code:focus {
+  box-shadow: none;
 }
 
 .account-drawer .account-confirm {

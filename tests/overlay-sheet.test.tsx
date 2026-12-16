@@ -175,6 +175,27 @@ describe('OverlaySheet', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  // A click on the text of a sheet puts the focus on the scroll area when it takes one (tabIndex -1).
+  it('keeps Shift+Tab in the panel from the scroll area, and takes its Tab stop away only when asked', () => {
+    const sheet = (scrollTabStop?: boolean) => (
+      <OverlaySheet open onClose={() => {}} desktop="drawer" labelledBy="sheet-title" scrollTabStop={scrollTabStop}>
+        <h2 id="sheet-title">Oferta</h2>
+        <button type="button">Primeiro</button>
+        <button type="button">Segundo</button>
+      </OverlaySheet>
+    )
+    const { rerender } = render(sheet())
+    const scroll = document.querySelector('.overlay-sheet-scroll') as HTMLElement
+    expect(scroll.hasAttribute('tabindex')).toBe(false)
+
+    rerender(sheet(false))
+    expect(scroll.getAttribute('tabindex')).toBe('-1')
+    scroll.focus()
+    expect(document.activeElement).toBe(scroll)
+    fireEvent.keyDown(scroll, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Segundo' }))
+  })
+
   it('locks the page scroll while open and restores it after the last sheet closes', () => {
     document.body.style.overflow = 'auto'
     const first = render(<Sheet />)

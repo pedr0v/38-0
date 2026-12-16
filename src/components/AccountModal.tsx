@@ -53,6 +53,7 @@ import {
 } from '../planExpiry'
 import { CARD_CHECKOUT_PENDING, isTrialRefusal, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
+import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
 import { MembershipGiftForm } from './MembershipGiftForm'
 import { PatronMonthlyGift } from './PatronMonthlyGift'
 import {
@@ -104,7 +105,6 @@ type ActiveWooviCheckout = {
 /** A card offer whose Asaas checkout asked for the payer's name and CPF/CNPJ. */
 type PayerCheckout = { plan: CheckoutPlan; userId: string }
 type Notice = { text: string; tone: 'error' | 'info' }
-type LegalPage = { href: string; title: string }
 
 // "27 out" in the current year, "27 out 2027" in another year. The plan chip prints it in capitals.
 function fmtPlanDate(iso: string): string {
@@ -368,7 +368,7 @@ export function AccountModal({
   const appStoreBilling = webRailHidden()
   const storePrices = useNativeMembershipPrices(open && nativeBillingConfigured())
   const nativePrices = storePrices.prices
-  const [legalPage, setLegalPage] = useState<LegalPage | null>(null)
+  const [legalPage, setLegalPage] = useState<AccountLegalPage | null>(null)
   const [profileNameInput, setProfileNameInput] = useState('')
   const [profileNameNextAt, setProfileNameNextAt] = useState<string | null>(null)
   const [clubDraft, setClubDraft] = useState<string | null>(auth.favoriteClub)
@@ -1190,7 +1190,7 @@ export function AccountModal({
   const openLegalDoc = (e: MouseEvent<HTMLAnchorElement>, href: string, title: string) => {
     if (!isNativeExperience()) return
     e.preventDefault()
-    setLegalPage({ href, title })
+    setLegalPage({ href, title, opener: e.currentTarget })
   }
   // Every membership button of the drawer goes through App. A surface asks App for the in-place
   // member offer and names the button for the admin dashboard. `page` asks for the membership page.
@@ -1962,7 +1962,7 @@ export function AccountModal({
     ? null
     : signedIn
       ? (
-        <div className="account-sheet-foot">
+        <div className="account-sheet-foot" inert={!!legalPage}>
           {statusLine}
           <div className="account-sheet-foot-row">
             <button type="button" className="link-btn account-foot-signout" disabled={busy} onClick={() => void signOut()}>
@@ -1975,7 +1975,7 @@ export function AccountModal({
         </div>
       )
       : memberLine
-        ? <div className="account-sheet-foot has-member-line">{memberLine}</div>
+        ? <div className="account-sheet-foot has-member-line" inert={!!legalPage}>{memberLine}</div>
         : null
 
   return (
@@ -1987,8 +1987,10 @@ export function AccountModal({
       mobileTop={MOBILE_TOP}
       className="account-drawer"
       footer={footer ?? undefined}
+      scrollTabStop={false}
     >
-      <div className={`account-sheet${signedOut ? ' is-signed-out' : ''}`}>
+      {/* The legal document covers the sheet and its foot: nothing under it takes the focus. */}
+      <div className={`account-sheet${signedOut ? ' is-signed-out' : ''}`} inert={!!legalPage}>
         <header className="account-sheet-head">
           <h4 id="account-title">{title}</h4>
           <button type="button" className="account-sheet-close" onClick={close} aria-label={L('fechar', 'close', 'cerrar')}>✕</button>
@@ -2039,15 +2041,7 @@ export function AccountModal({
           )}
         </div>
       </div>
-      {legalPage && (
-        <div className="account-legal-panel" role="region" aria-labelledby="account-legal-title">
-          <div className="account-legal-head">
-            <h5 id="account-legal-title">{legalPage.title}</h5>
-            <button type="button" className="account-x" onClick={() => setLegalPage(null)} aria-label={L('fechar documento', 'close document', 'cerrar documento')} autoFocus>×</button>
-          </div>
-          <iframe className="account-legal-frame" src={legalPage.href} title={legalPage.title} tabIndex={0} />
-        </div>
-      )}
+      {legalPage && <AccountLegalPanel page={legalPage} onClose={() => setLegalPage(null)} />}
     </OverlaySheet>
   )
 }

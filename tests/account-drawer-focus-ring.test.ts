@@ -11,9 +11,12 @@
 // green ring of the payment buttons and the plan links (index.css). Where a control sits on another
 // paint the ring changes only its color: yellow on the green player card, the dark text on the
 // yellow offer card and member line. The member line and the foot's links sit against the panel's
-// clipping bottom edge, so their ring is drawn inside the box. jsdom has no :focus-visible nor layout, so this runs the cascade of the
-// :focus-visible rules on a drawer built like AccountModal's and resolves the colors with the theme
-// tokens; the pixels are in the PR.
+// clipping bottom edge, so their ring is drawn inside the box. The e-mail and code fields had only a
+// pale green halo (1.2:1 to 1.6:1) and the gift's fields the browser's own ring. The row of the
+// e-mail draws the ring of its field. No browser matches :focus-visible on an iframe, so a class
+// draws the ring of the legal document. jsdom has no :focus-visible nor layout, so this runs the
+// cascade of the :focus-visible rules on a drawer built like AccountModal's and resolves the colors
+// with the theme tokens; the pixels are in the PR.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -34,6 +37,10 @@ const ALL = rulesOf([INDEX, ACCOUNT, ANNUAL, DISCLOSURE])
 const REVERSED = rulesOf([ACCOUNT, ANNUAL, DISCLOSURE, INDEX])
 
 const FOCUS = ':focus-visible'
+/** The class of a legal document that a Tab reached (AccountLegalPanel.tsx). */
+const TABBED = '.is-tabbed'
+/** The frame of the e-mail field while the field has the focus. */
+const EMAIL_ROW = `.account-drawer .account-email-row:has(input${FOCUS})`
 const PAYMENT = `.account-payment-methods button${FOCUS}`
 /** The controls of the drawer that draw a keyboard ring. */
 const GROUP = [
@@ -51,6 +58,8 @@ const GROUP = [
   '.account-drawer .account-plan-button',
   '.account-drawer .account-member-line',
   '.account-drawer .account-referral-entry input',
+  '.account-drawer .account-email-field input',
+  '.account-drawer .account-code-step input.account-code',
   '.account-drawer .btn.account-social',
   '.account-drawer .account-captcha-notice .btn',
   '.account-drawer .link-btn.account-referral-toggle',
@@ -59,12 +68,13 @@ const GROUP = [
   '.account-drawer .link-btn.account-foot-signout',
   '.account-drawer .link-btn.account-foot-delete',
   '.account-drawer .account-x',
-  '.account-drawer .account-legal-frame',
   '.account-drawer .annual-switch-offer-dismiss',
   '.account-drawer .subscription-disclosure a',
   '.account-drawer .subscription-disclosure .link-btn',
+  '.account-drawer .gift-form-field input',
+  '.account-drawer .gift-form-field textarea',
   '.account-drawer .gift-form-cta',
-].map((control) => `${control}${FOCUS}`)
+].map((control) => `${control}${FOCUS}`).concat(`.account-drawer .account-legal-frame${TABBED}`)
 
 const px = (text: string) => {
   const match = /^(-?\d+(?:\.\d+)?)px$/.exec(text)
@@ -78,7 +88,7 @@ function ringOf(control: Element, rules = ALL) {
   const won = new Map<string, { value: string; specificity: number[]; order: number }>()
   rules.forEach((rule, order) => {
     for (const selector of selectorsOf(rule.selector)) {
-      if (!selector.endsWith(FOCUS) || !control.matches(selector.slice(0, -FOCUS.length))) continue
+      if (!(selector.includes(FOCUS) || selector.endsWith(TABBED)) || !control.matches(selector.replaceAll(FOCUS, ''))) continue
       expect(rule.media, selector).toBeNull()
       const own = specificity(selector)
       const set = (property: string, value: string) => {
@@ -88,7 +98,7 @@ function ringOf(control: Element, rules = ALL) {
       }
       for (const { property, value } of declarations(rule.body)) {
         if (property === 'outline') {
-          const [width, style, ...color] = value.split(/\s+/)
+          const [width, style, ...color] = value === 'none' ? ['0px', 'none', 'currentcolor'] : value.split(/\s+/)
           set('outline-width', width)
           set('outline-style', style)
           set('outline-color', color.join(' '))
@@ -104,9 +114,9 @@ function ringOf(control: Element, rules = ALL) {
   }
 }
 
-const control = (name: string, markup: string) => markup.replace(/^<(button|input|a|iframe) /, `<$1 data-control="${name}" `)
+const control = (name: string, markup: string) => markup.replace(/^<(button|input|textarea|a|iframe|div) /, `<$1 data-control="${name}" `)
 /** Elements that hold no child of their own: the probe of their ring sits beside them. */
-const EMPTY = new Set(['INPUT', 'IFRAME'])
+const EMPTY = new Set(['INPUT', 'TEXTAREA', 'IFRAME'])
 
 /** The drawer as AccountModal renders it, every state at once: head, player card, profile, plan with
  * the annual offer, offer with the store's price retry and legal links, career, actions with the
@@ -147,6 +157,8 @@ function mount(theme: 'light' | 'dark') {
           ${control('career', '<button type="button" class="account-career">Career</button>')}
           <div class="account-actions">${control('action', '<button type="button" class="account-action">Discord</button>')}</div>
           <div class="account-tier-extras"><section class="gift-form">
+            <label class="gift-form-field"><span>Link</span>${control('gift-link', '<input type="text">')}</label>
+            <label class="gift-form-field"><span>Note</span>${control('gift-note', '<textarea rows="2"></textarea>')}</label>
             ${control('gift', '<button type="button" class="btn btn-primary gift-form-cta">Gift</button>')}
           </section></div>
           <div class="account-socials">
@@ -155,7 +167,11 @@ function mount(theme: 'light' | 'dark') {
           </div>
           <div class="account-referral-entry"><label>Code</label>${control('referral', '<input type="text">')}</div>
           ${control('referral-toggle', '<button type="button" class="link-btn account-referral-toggle">Influencer code?</button>')}
-          <div class="account-email"><div class="account-email-row">
+          <section class="patron-gift"><div class="gift-form patron-gift-form">
+            <label class="gift-form-field"><span>Link</span>${control('patron-link', '<input type="text">')}</label>
+            <label class="gift-form-field"><span>Note</span>${control('patron-note', '<textarea rows="2"></textarea>')}</label>
+          </div></section>
+          <div class="account-email">${control('email', '<div class="account-email-row">')}
             <label class="account-email-field"><input type="email"></label>
             ${control('send', '<button type="button" class="account-send">Send code</button>')}
           </div>
@@ -163,6 +179,7 @@ function mount(theme: 'light' | 'dark') {
           </div>
           <p class="account-terms account-auth-terms">By continuing ${control('terms', '<a href="#terms">Terms</a>')} and ${control('privacy', '<a href="#privacy">Privacy</a>')}.</p>
           <div class="account-code-step">
+            <label class="account-field"><span>Code</span>${control('code', '<input class="account-code" inputmode="numeric">')}</label>
             ${control('confirm', '<button type="button" class="account-confirm">Confirm</button>')}
             ${control('back', '<button type="button" class="link-btn account-back">Back</button>')}
           </div>
@@ -178,7 +195,7 @@ function mount(theme: 'light' | 'dark') {
       </div></div></div>
       <div class="account-legal-panel" role="region"><div class="account-legal-head"><h5>Terms</h5>
         ${control('legal-close', '<button type="button" class="account-x">×</button>')}
-      </div>${control('legal-frame', '<iframe class="account-legal-frame" title="Terms" tabindex="0"></iframe>')}</div>
+      </div>${control('legal-frame', '<iframe class="account-legal-frame is-tabbed" title="Terms" tabindex="0"></iframe>')}</div>
     </div>`
   return createCssResolver([INDEX, SHEET, ACCOUNT, ANNUAL, DISCLOSURE], { width: 360 })
 }
@@ -221,25 +238,60 @@ describe('account drawer · one keyboard ring for every control', () => {
       { property: 'outline-offset', value: '2px' },
     ])
     // No other rule sets the whole ring of a drawer control: the yellow ring is gone.
-    const whole = ALL.filter((rule) => rule !== shared[0] && rule.selector.includes('.account-drawer')
+    const whole = ALL.filter((rule) => rule !== shared[0] && rule.selector !== EMAIL_ROW && rule.selector.includes('.account-drawer')
       && declarations(rule.body).some(({ property, value }) => ['outline', 'outline-width', 'outline-style'].includes(property)
         && !['none', '0'].includes(value)))
     expect(whole.map((rule) => rule.selector)).toEqual([])
+    // The frame of the e-mail field repeats the ring in a rule of its own: a browser that does not
+    // know :has drops the whole rule it is in.
+    expect(ALL.filter((rule) => rule.selector.includes(':has(') && selectorsOf(rule.selector).some((selector) => GROUP.includes(selector)))).toEqual([])
+    const row = ALL.filter((rule) => rule.selector === EMAIL_ROW)
+    expect(row).toHaveLength(1)
+    expect(declarations(row[0].body)).toEqual(declarations(shared[0].body))
   })
 
-  it('keeps every ring of the drawer on :focus-visible only, so a click or a tap shows none', () => {
+  it('draws one ring for the e-mail: around its row, or inside the field where :has is unknown', () => {
+    mount('light')
+    const input = document.querySelector('.account-email-field input') as Element
+    for (const rules of [ALL, REVERSED]) {
+      expect(ringOf(input, rules).style).toBe('none')
+      const old = ringOf(input, rules.filter((rule) => !rule.selector.includes(':has(')))
+      expect(old).toEqual({ color: 'var(--green-dark)', width: '3px', style: 'solid', offset: '-3px' })
+    }
+  })
+
+  it('leaves no pale halo under the ring of the e-mail, code and gift fields', () => {
+    mount('light')
+    for (const field of document.querySelectorAll('.account-email-field input, .account-code, .gift-form-field input, .gift-form-field textarea')) {
+      for (const rules of [ALL, REVERSED]) {
+        // The winning box-shadow of the rules that match the focused field, or the boxes around it.
+        for (let box: Element | null = field; box && !box.matches('.account-sheet-body'); box = box.parentElement) {
+          let won = { value: 'none', specificity: [0, 0, 0] }
+          for (const rule of rules) for (const selector of selectorsOf(rule.selector)) {
+            if (!/:focus(-within|-visible)?$/.test(selector) || !box.matches(selector.replace(/:focus(-within|-visible)?$/, ''))) continue
+            const own = specificity(selector)
+            const diff = own[0] - won.specificity[0] || own[1] - won.specificity[1] || own[2] - won.specificity[2]
+            for (const { property, value } of declarations(rule.body)) if (property === 'box-shadow' && diff >= 0) won = { value, specificity: own }
+          }
+          expect(won.value, `${field.className || field.tagName} in ${box.className}`).toBe('none')
+        }
+      }
+    }
+  })
+
+  it('keeps every ring of the drawer on :focus-visible or the class of a Tab, so a click or a tap on a button shows none', () => {
     const outlined = ALL.filter((rule) => rule.selector.includes('.account-drawer')
       && declarations(rule.body).some(({ property, value }) => property.startsWith('outline') && value !== 'none' && value !== '0'))
       .flatMap((rule) => selectorsOf(rule.selector))
       .filter((selector) => selector.includes('.account-drawer'))
     expect(outlined.length).toBeGreaterThan(GROUP.length)
-    for (const selector of outlined) expect(selector, selector).toMatch(/:focus-visible$/)
+    for (const selector of outlined) expect(selector, selector).toMatch(/(:focus-visible|:has\(input:focus-visible\)|\.is-tabbed)$/)
   })
 
   it.each(['light', 'dark'] as const)('draws every ring at 3:1 or more against the paint behind it in the %s theme', (theme) => {
     const css = mount(theme)
     const controls = [...document.querySelectorAll('[data-control]')]
-    expect(controls).toHaveLength(34)
+    expect(controls).toHaveLength(40)
     const rows = controls.map((element) => {
       const ring = ringOf(element)
       expect(ring.width, (element as HTMLElement).dataset.control).toBe('3px')
@@ -260,7 +312,7 @@ describe('account drawer · one keyboard ring for every control', () => {
   it('keeps every exception to the ring by specificity, whatever order the stylesheets load in', () => {
     mount('light')
     const controls = [...document.querySelectorAll('[data-control]')]
-    expect(controls).toHaveLength(34)
+    expect(controls).toHaveLength(40)
     // The exceptions: yellow on the player card, the dark text on the yellow cards, inside the box
     // on the foot.
     const rings = controls.map((element) => [(element as HTMLElement).dataset.control, ringOf(element)] as const)

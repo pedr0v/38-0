@@ -8212,9 +8212,10 @@ table.standings {
 /* The one keyboard ring of the account drawer, shared with the payment buttons: the text links of
    its plan (manage, restore, benefits, my subscription), the buttons of its profile and every other
    control of the drawer: the sign-in (Apple, Google, the anti-robot retry, the influencer code, the
-   Terms and Privacy links, back to the e-mail), the foot (sign out, delete account), the legal
-   document's close button and frame, the annual offer's dismiss, the store's legal links and price
-   retry and the gift's button. Dark green holds 3:1 on the paper of both themes, where yellow held
+   e-mail and the code, the Terms and Privacy links, back to the e-mail), the foot (sign out, delete
+   account), the legal document's close button and frame (a class marks a Tab into the frame, see
+   AccountLegalPanel.tsx), the annual offer's dismiss, the store's legal links and price retry and
+   the gift's fields and button. Dark green holds 3:1 on the paper of both themes, where yellow held
    1.7:1 in the light one. Where a control sits on another paint the ring changes only its color
    (AccountModal.css: yellow on the green player card, the dark text on the yellow cards); the foot's
    links draw it inside their box, which the panel's bottom edge would cut. A click or a tap shows no
@@ -8234,6 +8235,8 @@ table.standings {
 .account-drawer .account-plan-button:focus-visible,
 .account-drawer .account-member-line:focus-visible,
 .account-drawer .account-referral-entry input:focus-visible,
+.account-drawer .account-email-field input:focus-visible,
+.account-drawer .account-code-step input.account-code:focus-visible,
 .account-drawer .btn.account-social:focus-visible,
 .account-drawer .account-captcha-notice .btn:focus-visible,
 .account-drawer .link-btn.account-referral-toggle:focus-visible,
@@ -8242,10 +8245,12 @@ table.standings {
 .account-drawer .link-btn.account-foot-signout:focus-visible,
 .account-drawer .link-btn.account-foot-delete:focus-visible,
 .account-drawer .account-x:focus-visible,
-.account-drawer .account-legal-frame:focus-visible,
+.account-drawer .account-legal-frame.is-tabbed,
 .account-drawer .annual-switch-offer-dismiss:focus-visible,
 .account-drawer .subscription-disclosure a:focus-visible,
 .account-drawer .subscription-disclosure .link-btn:focus-visible,
+.account-drawer .gift-form-field input:focus-visible,
+.account-drawer .gift-form-field textarea:focus-visible,
 .account-drawer .gift-form-cta:focus-visible {
   outline: 3px solid var(--green-dark);
   outline-offset: 2px;

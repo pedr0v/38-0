@@ -32,6 +32,8 @@ export interface OverlaySheetProps {
   footer?: ReactNode
   /** Gap in px above the mobile sheet. 0 makes the sheet full screen. Default 70. */
   mobileTop?: number
+  /** Firefox makes every scroll area a Tab stop, and Chromium one that holds no control. False takes that stop away: only for a sheet that always holds a control, whose focus scrolls the area with the keys. Default true. */
+  scrollTabStop?: boolean
   className?: string
   children: ReactNode
 }
@@ -79,7 +81,10 @@ function trapTab(panel: HTMLElement, backwards: boolean): boolean {
     ;(backwards ? last : first).focus()
     return true
   }
-  if (backwards && (active === first || active === panel)) {
+  // The panel and the scroll area can hold the focus themselves (a click on their text), before the
+  // first control: Shift+Tab from there would leave the panel too.
+  const beforeFirst = !!(active.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)
+  if (backwards && (active === first || beforeFirst)) {
     last.focus()
     return true
   }
@@ -98,6 +103,7 @@ export function OverlaySheet({
   labelledBy,
   footer,
   mobileTop = 70,
+  scrollTabStop = true,
   className,
   children,
 }: OverlaySheetProps): JSX.Element | null {
@@ -300,7 +306,7 @@ export function OverlaySheet({
           onPointerUp={onHandlePointerEnd}
           onPointerCancel={onHandlePointerEnd}
         />
-        <div className="overlay-sheet-scroll">{children}</div>
+        <div className="overlay-sheet-scroll" tabIndex={scrollTabStop ? undefined : -1}>{children}</div>
         {footer && <div className="overlay-sheet-footer">{footer}</div>}
       </div>
     </div>,

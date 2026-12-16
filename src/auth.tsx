@@ -46,29 +46,32 @@ function isNativeAuthRedirectUrl(url: string): boolean {
   }
 }
 
-function supabaseProjectRef(): string | null {
+/** Where the Supabase client keeps its session: `sb-<project>-auth-token`. */
+function storedAuthKeys(): string[] {
+  if (!cloudEnabled || typeof localStorage === 'undefined') return []
   try {
-    const raw = import.meta.env.VITE_SUPABASE_URL
-    return raw ? new URL(raw).hostname.split('.')[0] || null : null
+    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))
+    return keys.filter((key): key is string => !!key && key.startsWith('sb-') && key.endsWith('-auth-token') && !!localStorage.getItem(key))
   } catch {
-    return null
+    return []
   }
 }
 
 function hasStoredAuthSession(): boolean {
-  if (!cloudEnabled || typeof localStorage === 'undefined') return false
-  try {
-    const ref = supabaseProjectRef()
-    const exact = ref ? `sb-${ref}-auth-token` : null
-    if (exact && localStorage.getItem(exact)) return true
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i)
-      if (key?.startsWith('sb-') && key.endsWith('-auth-token') && localStorage.getItem(key)) return true
+  return storedAuthKeys().length > 0
+}
+
+/** Removes the stored session of `account`. One of any other account stays. */
+function dropStoredSession(account: string): void {
+  for (const key of storedAuthKeys()) {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key) ?? 'null') as { user?: { id?: string } } | null
+      if (stored?.user?.id === account) localStorage.removeItem(key)
+    } catch (e) {
+      // Only the kind of error: a parse error can quote the stored text.
+      console.warn('[auth] stored session not removed:', e instanceof Error ? e.name : typeof e)
     }
-  } catch {
-    return false
   }
-  return false
 }
 
 function shouldBootAuthNow(): boolean {
@@ -560,15 +563,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.warn('[auth] delete-account refused: no account was asked about')
       return { ok: false, error: 'session-ended' }
     }
-    const { data, error: sessionError } = await supabase.auth.getSession()
-    // An expired token that could not be refreshed (the login server is down): the session is not
-    // known, which is not the same as another account having taken it. AuthApiError is the login
-    // server answering that the session is over.
-    if (sessionError && sessionError.name !== 'AuthApiError') {
+    // An error is a refresh that failed. The second read says what it left behind: no session when
+    // the login server ended it, the one another tab stored meanwhile, or the error again when the
+    // server is down (the client remembers that failure, so it asks nothing twice). Then the
+    // session is not known, which is not the same as another account having taken it.
+    let read = await supabase.auth.getSession()
+    if (read.error) read = await supabase.auth.getSession()
+    if (read.error) {
       console.warn('[auth] delete-account refused: the session could not be read')
       return { ok: false, error: 'session-unavailable' }
     }
-    const current = data.session
+    const current = read.data.session
     const shown = identityRef.current
     if (current && (current.user.id !== account || (shown && shown !== account))) {
       console.warn('[auth] delete-account refused: another account took over the session')
@@ -588,19 +593,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   // After the delete: this device forgets the deleted account, and only it. Another tab can sign in
-  // as someone else before this tab hears of it, so the stored session is read again. A session of
+  // as someone else before this tab hears of it, so the stored session is read again, after the
+  // push device (its removal can wait on the network) and right before the sign-out. A session of
   // another account stays, with its push device, and this tab shows it. Otherwise the sign-out is
   // local: the deleted account's tokens died with it, and a global one would go out with whatever
   // token the client holds.
   const leaveDeletedAccount = async (account: string) => {
     const supabase = await getSupabase()
+    await forgetPushDevice(account)
     const stored = supabase
       ? await supabase.auth.getSession().then(({ data }) => data.session, () => null)
       : null
     const survivor = stored && stored.user.id !== account ? stored : null
-    await forgetPushDevice(account)
     if (supabase && !survivor) {
-      await supabase.auth.signOut({ scope: 'local' }).catch((e) => console.warn('[auth] local sign-out failed:', e))
+      const failure = await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
+      if (failure) {
+        // The client keeps the session when the logout call fails, and a reload would open the
+        // deleted account again.
+        const { name, status } = failure as { name?: string; status?: number }
+        console.warn('[auth] local sign-out failed:', name, status)
+        dropStoredSession(account)
+      }
     }
     if (!survivor) {
       clearPendingReferral()

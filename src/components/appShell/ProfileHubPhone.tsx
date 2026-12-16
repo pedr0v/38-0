@@ -1,9 +1,9 @@
 import { useState, type SyntheticEvent } from 'react'
-import { accountDeletionFailure, accountDeletionQuestion } from '../../accountDeletion'
+import { accountDeletionFailure, accountDeletionLostAccount, accountDeletionQuestion } from '../../accountDeletion'
 import { accountName } from '../../accountName'
 import { trackEvent } from '../../analytics'
 import { useAuth } from '../../authContext'
-import { askConfirm } from '../../confirm'
+import { askConfirm, showNotice } from '../../confirm'
 import { challengeDayIndex } from '../../engine/daily'
 import { hapticsEnabled, setHapticsEnabled } from '../../hapticsPreference'
 import { helpFrameLink, helpFramePageUrl } from '../../helpFrameLinks'
@@ -210,7 +210,11 @@ export function ProfileHubPhone({
           return
         }
         void nativeNotify(NotificationType.Error)
-        setDeleteError(accountDeletionFailure(result.error))
+        const text = accountDeletionFailure(result.error)
+        // The App mounts this tab again when the account leaves the device, with no line and, for
+        // a visitor, no place for one: that is told in the notice of the App.
+        if (accountDeletionLostAccount(result.error)) void showNotice({ text, surface: 'profile_hub_delete' })
+        else setDeleteError(text)
       } finally {
         setLeaving(null)
       }

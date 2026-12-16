@@ -135,6 +135,47 @@ describe('auth.deleteAccount', () => {
     await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-b'))
   })
 
+  it('keeps the account another tab signed in to while the push device was being forgotten', async () => {
+    await mount('user-a')
+    // That wait is up to 2.5 s of network, between the delete and the sign-out.
+    mocks.forgetPushDevice.mockImplementationOnce(async () => { stored = session('user-b') })
+    expect(await remove()).toBe('ok')
+    expect(signOut).not.toHaveBeenCalled()
+    expect(stored?.user.id).toBe('user-b')
+    await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-b'))
+  })
+
+  describe('when the client could not sign out', () => {
+    const STORAGE_KEY = 'sb-test-auth-token'
+    const serverError = () => Object.assign(new Error('secret detail'), { name: 'AuthApiError', status: 500 })
+
+    it.each([
+      ['resolves with an error', async () => ({ error: serverError() })],
+      ['rejects', async () => { throw serverError() }],
+    ])('%s: the deleted account does not come back on a reload, and the log has no detail', async (_, fail) => {
+      await mount('user-a')
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(session('user-a')))
+      signOut.mockImplementation(fail)
+      expect(await remove()).toBe('ok')
+      expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+      expect(screen.getByTestId('user').textContent).toBe('none')
+      const logged = vi.mocked(console.warn).mock.calls
+      expect(logged).toContainEqual(['[auth] local sign-out failed:', 'AuthApiError', 500])
+      for (const detail of ['secret detail', 'user-a', 'token-']) expect(JSON.stringify(logged)).not.toContain(detail)
+    })
+
+    it('leaves alone the session of another account stored during the logout call', async () => {
+      await mount('user-a')
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(session('user-a')))
+      signOut.mockImplementation(async () => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(session('user-b')))
+        return { error: serverError() }
+      })
+      expect(await remove()).toBe('ok')
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).user.id).toBe('user-b')
+    })
+  })
+
   it('still leaves the deleted account when the stored session is already gone', async () => {
     await mount('user-a')
     invoke.mockImplementation(async () => { stored = null; return { data: { ok: true }, error: null } })
@@ -146,20 +187,35 @@ describe('auth.deleteAccount', () => {
 
   it('tells an unreadable session apart from another account, and deletes nothing', async () => {
     await mount('user-a')
-    // An expired token while the login server is down: no session, with an error.
-    getSession.mockResolvedValueOnce({ data: { session: null }, error: new Error('Failed to fetch') })
+    // An expired token while the login server is down: no session, with an error, at every read.
+    getSession.mockResolvedValue({ data: { session: null }, error: new Error('Failed to fetch') })
     expect(await remove()).toBe('session-unavailable')
     expect(invoke).not.toHaveBeenCalled()
     expect(signOut).not.toHaveBeenCalled()
     expect(screen.getByTestId('user').textContent).toBe('user-a')
   })
 
-  it('tells a session the login server ended apart from a server that is down', async () => {
+  it.each(['AuthApiError', 'AuthSessionMissingError'])('tells a session the login server ended (%s) apart from a server that is down', async (name) => {
     await mount('user-a')
-    // The refresh token was refused: the client dropped the session and returns the server's answer.
-    getSession.mockResolvedValueOnce({ data: { session: null }, error: Object.assign(new Error('Invalid Refresh Token'), { name: 'AuthApiError' }) })
+    // The refresh was refused: the client dropped the session and returns the server's answer.
+    getSession.mockImplementationOnce(async () => {
+      stored = null
+      return { data: { session: null }, error: Object.assign(new Error('refused'), { name }) }
+    })
     expect(await remove()).toBe('session-ended')
     expect(invoke).not.toHaveBeenCalled()
+  })
+
+  it('names the other account when it was stored while the token was being refreshed', async () => {
+    await mount('user-a')
+    // The client discards its refresh and keeps what the other tab stored.
+    getSession.mockImplementationOnce(async () => {
+      stored = session('user-b')
+      return { data: { session: null }, error: Object.assign(new Error('discarded'), { name: 'AuthRefreshDiscardedError' }) }
+    })
+    expect(await remove()).toBe('account-changed')
+    expect(invoke).not.toHaveBeenCalled()
+    expect(signOut).not.toHaveBeenCalled()
   })
 
   it('names no other account when the stored session is gone before this tab heard of it', async () => {

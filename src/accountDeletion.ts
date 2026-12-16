@@ -67,3 +67,8 @@ export function accountDeletionFailure(error?: string): string {
   const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
   return error === 'session-unavailable' ? unavailableMessage(base) : failureMessage(base, error)
 }
+
+/** The refusals that say the account asked about is no longer the one on this device. */
+export function accountDeletionLostAccount(error?: string): boolean {
+  return error === 'account-changed' || error === 'session-ended'
+}

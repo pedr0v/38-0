@@ -790,6 +790,30 @@ describe('signing out and deleting the account', () => {
       .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
   })
 
+  // Every language of these sentences is pinned in tests/account-confirm-sheet.test.tsx.
+  it('a deletion refused as session-unavailable is told in a line, without the code', async () => {
+    mount({ auth: account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'session-unavailable' })) }) })
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    expect((await screen.findByRole('alert')).textContent)
+      .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+    expect(document.body.textContent).not.toContain('session-unavailable')
+  })
+
+  // The account left this device: the notice of the App outlives this tab, which the App mounts
+  // again for the next owner of the storage (tests/account-delete-app.test.tsx).
+  it.each([
+    ['account-changed', 'Você entrou em outra conta. Nada foi apagado.'],
+    ['session-ended', 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.'],
+  ])('a deletion refused as %s is told in a notice, without the code', async (code, text) => {
+    mount({ auth: account({ deleteAccount: vi.fn(async () => ({ ok: false, error: code })) }) })
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    expect(await screen.findByRole('dialog', { name: text })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(document.body.textContent).not.toContain(code)
+  })
+
   it('a deletion the server refuses says so and leaves the buttons ready again', async () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'rate-limited' })) })
     mount({ auth })

@@ -12,7 +12,7 @@ import {
   NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, nativePatronBillingConfigured, nativeValidationFailedSince,
   nativeValidationSettled, restoreNativePurchases, startNativeCheckout, syncNativePurchases,
 } from '../nativeBilling'
-import { accountDeletionQuestion } from '../accountDeletion'
+import { accountDeletionFailure, accountDeletionQuestion } from '../accountDeletion'
 import { useConfirmedAction } from '../useConfirmedAction'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../nativeFeedback'
@@ -1134,8 +1134,7 @@ export function AccountModal({
     setBusy(false)
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
-      const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
-      setMsg(failureMessage(base, r.error))
+      setMsg(accountDeletionFailure(r.error))
     } else {
       trackEvent('account_deleted', { surface: 'account_modal' })
       void nativeNotify(NotificationType.Success)

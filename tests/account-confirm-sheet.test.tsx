@@ -52,7 +52,7 @@ vi.mock('../src/accountPlayerSnapshot', () => ({
   forgetAccountPlayerSnapshots: vi.fn(),
 }))
 
-import { accountDeletionQuestion } from '../src/accountDeletion'
+import { accountDeletionFailure, accountDeletionQuestion } from '../src/accountDeletion'
 import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { AccountModal } from '../src/components/AccountModal'
@@ -361,6 +361,50 @@ describe('what deleting the account says about the subscription', () => {
     const dialog = await openSheet('Apagar sua conta e sala de troféus do 38-0?')
     expect(dialog.textContent).toContain('Sua assinatura Apple/Google ainda está ativa. Use "Gerenciar / cancelar assinatura" para parar futuras cobranças na loja.')
     expect(deleteAccount).not.toHaveBeenCalled()
+  })
+})
+
+// The codes of auth.deleteAccount used to reach the screen: "… agora. (account-changed)" (review of #90).
+// The profile hub shows the same sentences (tests/app-shell-perfil.test.tsx).
+describe('what the player reads when the account was not deleted', () => {
+  const question = QUESTIONS[1]
+  const REFUSALS = {
+    'account-changed': {
+      pt: 'Você entrou em outra conta. Nada foi apagado.',
+      en: 'You are signed in to another account now. Nothing was deleted.',
+      es: 'Ahora estás en otra cuenta. No se borró nada.',
+    },
+    'session-ended': {
+      pt: 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.',
+      en: 'Your session ended. Nothing was deleted. Sign in again to delete the account.',
+      es: 'Tu sesión terminó. No se borró nada. Entra de nuevo para borrar la cuenta.',
+    },
+    'session-unavailable': {
+      pt: 'Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.',
+      en: 'Couldn\'t delete the account right now. The server is unavailable right now. Try again in a moment.',
+      es: 'No pude borrar la cuenta ahora. El servidor no está disponible en este momento. Inténtalo de nuevo en un rato.',
+    },
+  } as const
+  const cases = Object.entries(REFUSALS).flatMap(([code, texts]) =>
+    (['pt', 'en', 'es'] as const).map((lang) => [code, lang, texts[lang]] as const))
+
+  it.each(cases)('%s is a sentence in the drawer, in %s, without the code', async (code, lang, text) => {
+    deleteAccount.mockResolvedValue({ ok: false, error: code })
+    const { opener } = await mount(question, { lang })
+    const copy = question.copy[lang]
+    fireEvent.click(opener)
+    fireEvent.click(within(await openSheet(copy.title)).getByRole('button', { name: copy.yes }))
+    await settle()
+    expect(screen.getByRole('status').textContent).toBe(text)
+    expect(document.body.textContent).not.toContain(code)
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('any other cause reads as before', () => {
+    setLang('pt')
+    expect(accountDeletionFailure('rate-limited')).toBe('Não consegui apagar a conta agora. (rate-limited)')
+    expect(accountDeletionFailure()).toBe('Não consegui apagar a conta agora.')
+    expect(accountDeletionFailure('Failed to fetch: backend unavailable')).toBe(REFUSALS['session-unavailable'].pt)
   })
 })
 

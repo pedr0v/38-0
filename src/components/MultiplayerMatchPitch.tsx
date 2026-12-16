@@ -3,12 +3,14 @@ import type { MultiplayerLiveFixture, MultiplayerLiveSpeed } from '../multiplaye
 import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
 import { multiplayerMatchKits, type KitProfile } from '../match3d/kits'
 import type { MatchPitchStatus } from './MatchPitchViewer'
-import { LazyMatchPitchViewer } from './LazyMatchPitchViewer'
+import { LazyMatchPitchViewer, type PresentationFallbackReason } from './LazyMatchPitchViewer'
 
 interface Props {
   onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
-  onPresentationTimeout: () => void
-  presentationTimedOut: boolean
+  // The scene held a moment for 30 s without acting it out.
+  onPresentationStall: () => void
+  // Why the broadcast gave up on the scene for the rest of the match, if it did.
+  presentationFallback: PresentationFallbackReason | null
   isBroadcastOverlayPending: ComponentProps<typeof LazyMatchPitchViewer>['isBroadcastOverlayPending']
   onStatusChange: (status: MatchPitchStatus | null) => void
   fixture: MultiplayerLiveFixture
@@ -32,20 +34,20 @@ interface Props {
 
 export function MultiplayerMatchPitch({
   fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId,
-  onUnavailable, onPresentationTimeout, presentationTimedOut, onStatusChange, isBroadcastOverlayPending, nextGoal, nextPenalty, onGoal, onPenalty,
+  onUnavailable, onPresentationStall, presentationFallback, onStatusChange, isBroadcastOverlayPending, nextGoal, nextPenalty, onGoal, onPenalty,
 }: Props) {
   const displayClock = Math.min(clock, duration)
   const presenting = nextGoal ?? nextPenalty
   // A scene that never reaches the moment would hold the broadcast forever: drop to the radio.
   useEffect(() => {
-    if (presentationTimedOut) {
-      onUnavailable('presentation-timeout')
+    if (presentationFallback) {
+      onUnavailable(presentationFallback)
       return
     }
     if (!presenting) return
-    const timer = window.setTimeout(onPresentationTimeout, 30_000)
+    const timer = window.setTimeout(onPresentationStall, 30_000)
     return () => window.clearTimeout(timer)
-  }, [presenting, presentationTimedOut, onPresentationTimeout, onUnavailable])
+  }, [presenting, presentationFallback, onPresentationStall, onUnavailable])
 
   return (
     <LazyMatchPitchViewer

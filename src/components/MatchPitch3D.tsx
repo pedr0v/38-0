@@ -1345,8 +1345,8 @@ export function MatchPitch3D({
         const gl = renderer.getContext()
         const identifier = `${timingId}-${++momentSequence.current}`
         frameHud.presentationFrame = identifier
-        let resolve!: (presented: boolean) => void
-        const promise = new Promise<boolean>(done => { resolve = done })
+        let resolve!: (presented?: boolean) => void
+        const promise = new Promise<boolean | undefined>(done => { resolve = done })
         const cancel = afterBroadcastFrame(scoreRef.current, identifier, presented => {
           stopWaitingForFrame = undefined
           resolve(presented)
@@ -1355,7 +1355,9 @@ export function MatchPitch3D({
         }, gl)
         stopWaitingForFrame = () => {
           cancel()
-          resolve(false)
+          // The scene went away (radio, a hidden page) before the frame settled. It did not fail
+          // to show the moment: leave the verdict to the broadcast that follows.
+          resolve(undefined)
         }
         flushSync(() => publishFrame(promise))
         return

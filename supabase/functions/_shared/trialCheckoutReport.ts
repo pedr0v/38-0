@@ -37,7 +37,12 @@ const DB_PAGE = 1000
 /** The longest list of subscriptions one answer carries; the counts always cover all of them. */
 const LISTED_MAX = 200
 const OPEN_STATUSES = new Set(['PENDING', 'OVERDUE'])
-/** The webhook of this project, as its URL ends. */
+/** The status values Asaas documents for a subscription. Any other comes out as `other`. */
+const SUBSCRIPTION_STATUSES = new Set(['ACTIVE', 'EXPIRED', 'INACTIVE'])
+/**
+ * The site's webhook, as its URL ends. The host is not compared: the address registered at Asaas may
+ * be a domain of its own, not `SUPABASE_URL`, and the live webhook would then read as missing.
+ */
 const WEBHOOK_PATH = '/functions/v1/asaas-webhook'
 /** The events that can tell the site a trial checkout was completed. */
 type TrialEvent = 'CHECKOUT_PAID' | 'SUBSCRIPTION_CREATED' | 'PAYMENT_CREATED'
@@ -56,7 +61,7 @@ type TrialState = 'started' | 'refused' | 'unexpected' | 'none'
 
 export interface TrialCheckoutGroup {
   subscriptions: number
-  /** Removed at Asaas. They stay in every other count but `openChargeWithoutTrial`. */
+  /** Removed at Asaas. They stay in every other count but the two of an open charge and no trial. */
   deleted: number
   withCheckoutSession: number
   withExternalReference: number
@@ -70,6 +75,8 @@ export interface TrialCheckoutGroup {
   trial: Record<TrialState, number>
   /** Still there, with an open charge, and the site recorded nothing for it: the card will be charged. */
   openChargeWithoutTrial: number | null
+  /** The same, for a trial the site refused: the subscription stayed and the card can still be charged. */
+  openChargeWithTrialRefused: number | null
 }
 
 export interface TrialCheckoutReport {
@@ -118,7 +125,7 @@ export interface TrialCheckoutReport {
   }[]
   notListed: number
   webhooks: {
-    /** Its address is this project's asaas-webhook. The address itself is not returned. */
+    /** Its address ends as asaas-webhook's does, on any host. The address itself is not returned. */
     isAsaasWebhook: boolean
     enabled: boolean | null
     interrupted: boolean | null
@@ -147,21 +154,37 @@ function readFailure(error: unknown): string {
     ? message : 'asaas-read-failed'
 }
 
-/** Every page of an Asaas list. A list that stops early keeps what it had, with the reason. */
+/**
+ * Every page of an Asaas list, each id once. A list that stops early keeps what it had, with the
+ * reason. Pages go by offset, so a row created or removed during the read can shift the ones after
+ * it: a repeated id is dropped here (the last read stays), and a row created during the read may be
+ * missing.
+ */
 async function asaasList(deps: RailDeps, path: string, filter: Record<string, string>): Promise<{ rows: Row[]; failure?: string }> {
-  const found: Row[] = []
+  const found = new Map<string, Row>()
   try {
     for (let offset = 0; ; offset += PAGE) {
       const query = new URLSearchParams({ ...filter, limit: String(PAGE), offset: String(offset) })
       const body = await asaasGet({ deps }, `${path}?${query}`)
       if (!body || !Array.isArray(body.data)) throw new Error('invalid-asaas-list')
-      found.push(...body.data as Row[])
-      if (!body.hasMore) return { rows: found }
+      for (const row of body.data as Row[]) found.set(asaasText(row.id) ?? `no-id:${found.size}`, row)
+      if (!body.hasMore) return { rows: [...found.values()] }
       if (!body.data.length) throw new Error('incomplete-asaas-list')
     }
   } catch (error) {
-    return { rows: found, failure: readFailure(error) }
+    return { rows: [...found.values()], failure: readFailure(error) }
   }
+}
+
+/**
+ * The subscriptions, oldest first, so one created during the read lands after the pages already read.
+ * Asaas documents `sort` and `order` for this list (not for charges or webhooks) but not the fields
+ * `sort` takes: if it refuses this one, the list is read in the order Asaas gives.
+ */
+async function asaasSubscriptions(deps: RailDeps): Promise<{ rows: Row[]; failure?: string }> {
+  const sorted = await asaasList(deps, '/subscriptions', { includeDeleted: 'true', sort: 'dateCreated', order: 'asc' })
+  const refused = !sorted.rows.length && /^asaas-read-http-(400|5\d\d)$/.test(sorted.failure ?? '')
+  return refused ? await asaasList(deps, '/subscriptions', { includeDeleted: 'true' }) : sorted
 }
 
 async function dbRows(select: () => PagedSelect, order: string, what: string): Promise<Row[]> {
@@ -223,7 +246,7 @@ export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, r
   // What Asaas holds. Its subscription list has no filter by date: every page is read and the older
   // ones are dropped here.
   const hooks = await asaasList(deps, '/webhooks', {})
-  const listedSubscriptions = await asaasList(deps, '/subscriptions', { includeDeleted: 'true' })
+  const listedSubscriptions = await asaasSubscriptions(deps)
   const listedCharges = await asaasList(deps, '/payments', { 'dateCreated[ge]': since })
   const recent = (row: Row) => String(row.dateCreated ?? '').slice(0, 10) >= since
   const charges = listedCharges.rows.filter(recent) as AsaasPayment[]
@@ -243,6 +266,7 @@ export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, r
     const session = asaasText(row.checkoutSession)
     const chargeSession = own.map((charge) => asaasText(charge.checkoutSession)).find((value) => value)
     const reference = asaasText(row.externalReference)
+    const status = asaasText(row.status)
     const linkedBy: Link[] = []
     if (session && checkouts.has(session)) linkedBy.push('subscriptionCheckout')
     if (chargeSession && checkouts.has(chargeSession)) linkedBy.push('chargeCheckout')
@@ -261,7 +285,7 @@ export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, r
     return {
       id, group, linkedBy, likeATrial, firstChargeInDays, checkout, checkoutId,
       account: checkout?.userId ?? (linkedBy.length ? reference : undefined),
-      status: asaasText(row.status) ?? 'unknown', deleted: row.deleted === true,
+      status: !status ? 'unknown' : SUBSCRIPTION_STATUSES.has(status) ? status : 'other', deleted: row.deleted === true,
       session: !!session, reference: !!reference, chargeSession: !!chargeSession,
       charges: kept.length, openCharges: kept.filter((charge) => OPEN_STATUSES.has(String(charge.status))).length,
       trial: trialStates.get(id) ?? 'none' as TrialState,
@@ -292,6 +316,7 @@ export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, r
         unexpected: count((row) => row.trial === 'unexpected'), none: count((row) => row.trial === 'none'),
       },
       openChargeWithoutTrial: fromCharges((row) => !row.deleted && row.openCharges > 0 && row.trial === 'none'),
+      openChargeWithTrialRefused: fromCharges((row) => !row.deleted && row.openCharges > 0 && row.trial === 'refused'),
     }
   }
 

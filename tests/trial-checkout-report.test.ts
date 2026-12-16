@@ -168,7 +168,7 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
       subscriptions: 5, deleted: 0, withCheckoutSession: 3, withExternalReference: 1,
       linkedBy: { subscriptionCheckout: 3, chargeCheckout: 2, externalReference: 1 },
       withCharge: 4, withOpenCharge: 4, withCheckoutSessionOnCharge: 2, firstChargedLikeATrial: 5,
-      trial: { started: 1, refused: 0, unexpected: 0, none: 4 }, openChargeWithoutTrial: 3,
+      trial: { started: 1, refused: 0, unexpected: 0, none: 4 }, openChargeWithoutTrial: 3, openChargeWithTrialRefused: 0,
     })
     expect(report.subscriptions!.otherCheckout).toMatchObject({ subscriptions: 1, linkedBy: { subscriptionCheckout: 1, chargeCheckout: 1 }, firstChargedLikeATrial: 0 })
     expect(report.subscriptions!.noCheckout).toMatchObject({ subscriptions: 1, firstChargedLikeATrial: 1, openChargeWithoutTrial: 1 })
@@ -182,7 +182,7 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
     ])
   })
 
-  it('reads only, with apply too, and returns nothing that names anyone', async () => {
+  it('reads only, and returns nothing that names anyone', async () => {
     const provider = asaas({
       subscriptions: [subscription('sub_a', { checkoutSession: 'chk_a', externalReference: account(1) })],
       payments: [charge('pay_a', 'sub_a', { checkoutSession: 'chk_a' })],
@@ -190,7 +190,7 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
     })
     const tables = { billing_attempts: [checkout('chk_a', 1)], membership_trials: [] }
     const before = JSON.stringify(tables)
-    const { world, report } = await read(tables, provider, { apply: true })
+    const { world, report } = await read(tables, provider)
     expect(world.writes).toEqual([])
     expect(JSON.stringify(tables)).toBe(before)
     expect(provider.calls.map((call) => `${call.method} ${call.path}`)).toEqual(['GET /v3/webhooks', 'GET /v3/subscriptions', 'GET /v3/payments'])
@@ -238,7 +238,7 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
       complete: false, notRead: { webhooks: 'asaas-read-http-403', charges: 'asaas-read-http-500' }, webhooks: null, trialEvents: null, charges: null,
     })
     expect(report.subscriptions!.trialCheckout).toMatchObject({
-      subscriptions: 1, withCharge: null, withOpenCharge: null, openChargeWithoutTrial: null, firstChargedLikeATrial: null,
+      subscriptions: 1, withCharge: null, withOpenCharge: null, openChargeWithoutTrial: null, openChargeWithTrialRefused: null, firstChargedLikeATrial: null,
       linkedBy: { subscriptionCheckout: 1, chargeCheckout: null },
     })
     expect(report.listed[0]).toMatchObject({ charges: null, openCharges: null, firstChargeInDays: null })
@@ -247,6 +247,88 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
     const unread = (await read(tables, broken)).report
     expect(unread.subscriptions).toBeNull()
     expect(unread.notRead).toEqual({ webhooks: 'asaas-read-failed', subscriptions: 'asaas-read-failed', charges: 'asaas-read-failed' })
+  })
+
+  it('is refused next to a mode or flag that can write, or with a value other than true, before anything is read or asked', async () => {
+    const provider = asaas({ subscriptions: [subscription('sub_a', { checkoutSession: 'chk_a' })], payments: [charge('pay_a', 'sub_a')], webhooks: [webhook()] })
+    const world = database({ billing_attempts: [checkout('chk_a', 1)] })
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    const call = edge(world)
+    const doubleChargeRequest = { userId: account(1), refund: ['pay_a'], removeSubscription: ['sub_a'] }
+    const others: Row[] = [
+      { railSteps: true }, { railSteps: false }, { doubleCharge: doubleChargeRequest }, { doubleCharge: null }, { apply: true }, { apply: false }, { apply: 'true' },
+      { railSteps: true, apply: true }, { doubleCharge: doubleChargeRequest, apply: true }, { railSteps: true, doubleCharge: doubleChargeRequest, apply: true },
+    ]
+    const requests: Row[] = [
+      ...others.map((other) => ({ trialCheckouts: true, ...other })),
+      ...['true', 'false', '', 1, 0, false, null, {}, []].flatMap((value) => [{ trialCheckouts: value }, { trialCheckouts: value, apply: true }, { trialCheckouts: value, railSteps: true, apply: true }]),
+    ]
+    for (const body of requests) {
+      const response = await call({ since: SINCE, ...body })
+      expect([response.status, await response.json()], JSON.stringify(body)).toEqual([400, { error: 'invalid-trial-checkouts-request' }])
+    }
+    expect([provider.calls, world.selects, world.writes]).toEqual([[], [], []])
+  })
+
+  it('counts apart a refused trial whose card can still be charged', async () => {
+    const refused = (id: string) => ({ provider: 'asaas', attempt_key: `trial:${id}`, event_type: 'TRIAL_REFUSED', status: 'ignored', created_at: `${CREATED}T16:00:00.000Z` })
+    const { report } = await read({
+      billing_attempts: [checkout('chk_a', 1), checkout('chk_b', 2), checkout('chk_c', 3), refused('sub_open'), refused('sub_removed'), refused('sub_closed')],
+    }, asaas({
+      subscriptions: [
+        subscription('sub_open', { checkoutSession: 'chk_a' }), subscription('sub_removed', { checkoutSession: 'chk_b', deleted: true }),
+        subscription('sub_closed', { checkoutSession: 'chk_c' }),
+      ],
+      payments: [charge('pay_a', 'sub_open'), charge('pay_b', 'sub_removed'), charge('pay_c', 'sub_closed', { deleted: true })],
+    }))
+    expect(report.subscriptions!.trialCheckout).toMatchObject({
+      trial: { refused: 3, none: 0 }, openChargeWithoutTrial: 0, openChargeWithTrialRefused: 1,
+    })
+  })
+
+  it('returns only the subscription statuses Asaas documents', async () => {
+    const statuses = ['ACTIVE', 'EXPIRED', 'INACTIVE', 'owner@example.invalid', undefined]
+    const { report } = await read({ billing_attempts: statuses.map((_, n) => checkout(`chk_${n}`, n)) }, asaas({
+      subscriptions: statuses.map((status, n) => subscription(`sub_${n}`, { checkoutSession: `chk_${n}`, status })),
+    }))
+    expect(report.listed.map((row) => row.status)).toEqual(['ACTIVE', 'EXPIRED', 'INACTIVE', 'other', 'unknown'])
+  })
+
+  it('counts once a row that two pages repeat', async () => {
+    const rows = Array.from({ length: 100 }, (_, n) => n)
+    const { report } = await read({ billing_attempts: rows.map((n) => checkout(`chk_${n}`, n)) }, asaas({
+      // The last of the first page comes again as the first of the second.
+      subscriptions: [...rows, 99].map((n) => subscription(`sub_${n}`, { checkoutSession: `chk_${n}` })),
+      payments: [...rows, 99].map((n) => charge(`pay_${n}`, `sub_${n}`)),
+    }))
+    expect(report).toMatchObject({ complete: true, charges: { created: 100 } })
+    expect(report.subscriptions!.trialCheckout).toMatchObject({ subscriptions: 100, withOpenCharge: 100 })
+    expect(report.listed.map((row) => row.charges)).toEqual(rows.map(() => 1))
+  })
+
+  it('asks for the subscriptions oldest first, and reads them unsorted when Asaas refuses the order', async () => {
+    const lists = { subscriptions: [subscription('sub_a', { checkoutSession: 'chk_a' })] }
+    const tables = { billing_attempts: [checkout('chk_a', 1)] }
+    const asked = (provider: ReturnType<typeof asaas>) => provider.calls.filter((call) => call.path === '/v3/subscriptions')
+      .map((call) => [call.query.get('sort'), call.query.get('order'), call.query.get('includeDeleted')])
+    const sorted = asaas(lists)
+    await read(tables, sorted)
+    expect(asked(sorted)).toEqual([['dateCreated', 'asc', 'true']])
+
+    const refusing = asaas(lists)
+    const { fetchImpl } = refusing
+    refusing.fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const answer = await fetchImpl(input, init)
+      return new URL(new Request(input, init).url).searchParams.has('sort') ? Response.json({}, { status: 400 }) : answer
+    }) as typeof fetch
+    const { report } = await read(tables, refusing)
+    expect(asked(refusing)).toEqual([['dateCreated', 'asc', 'true'], [null, null, 'true']])
+    expect(report).toMatchObject({ complete: true, notRead: {}, subscriptions: { trialCheckout: { subscriptions: 1 } } })
+
+    // A key with no permission is not a refused order: one call, and the reason is kept.
+    const denied = asaas(lists, { subscriptions: 403 })
+    expect((await read(tables, denied)).report.notRead).toEqual({ subscriptions: 'asaas-read-http-403' })
+    expect(asked(denied)).toHaveLength(1)
   })
 
   it('is for the service role only, and refuses a day it cannot read before asking anything', async () => {

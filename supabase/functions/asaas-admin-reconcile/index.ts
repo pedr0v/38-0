@@ -32,6 +32,12 @@ Deno.serve(async (req) => {
   }
   try {
     const body = await req.json()
+    // `trialCheckouts` only reads, so it goes alone. With a mode or a flag that can write, or with a
+    // value that is not `true` (which would fall through to another mode), nothing is read or asked.
+    if (body.trialCheckouts !== undefined && (body.trialCheckouts !== true
+      || [body.railSteps, body.doubleCharge, body.apply].some((other) => other !== undefined))) {
+      return Response.json({ error: 'invalid-trial-checkouts-request' }, { status: 400 })
+    }
     const offset = Number(body.offset ?? 0)
     if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid-offset')
     const apply = body.apply === true
@@ -74,8 +80,9 @@ Deno.serve(async (req) => {
       return Response.json(report)
     }
     // `trialCheckouts`: what Asaas holds for the trial checkouts opened since a day (`since`), and
-    // which events its webhook sends. It only reads, whatever `apply` says: counts and digests of
-    // this call, no id and nothing about a person (`_shared/trialCheckoutReport.ts`).
+    // which events its webhook sends. It only reads, and a request that also carries `apply` was
+    // refused above: counts and digests of this call, no id and nothing about a person
+    // (`_shared/trialCheckoutReport.ts`).
     if (body.trialCheckouts === true) {
       const deps = { ...railDepsFromEnv(), deadline: Date.now() + RAIL_STEPS_BUDGET_MS }
       return Response.json(await trialCheckoutReport(db, deps, { since: body.since }))

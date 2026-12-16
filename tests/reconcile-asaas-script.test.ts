@@ -156,11 +156,27 @@ describe('scripts/reconcile-asaas.mjs --trial-checkouts', () => {
     expect(run.stdout + run.stderr).not.toContain(KEY)
   })
 
-  it('refuses --apply and a missing day before it asks anything', () => {
-    for (const flags of [['--since', '2026-03-02', '--apply'], [], ['--since', 'yesterday']]) {
+  it('refuses a missing day before it asks anything', () => {
+    for (const flags of [[], ['--since', 'yesterday']]) {
       const { run, sent } = runScript(answer, ['--trial-checkouts', ...flags])
       expect(run.status).not.toBe(0)
       expect(sent).toBeNull()
+    }
+  })
+
+  it('refuses --apply and every other mode, in any order, before one of them runs', () => {
+    const others = [
+      ['--apply'], ['--rail-steps'], ['--rail-steps', '--apply'], ['--verify-double-charge', '3ade1cec'],
+      ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', '--apply'], ['--refund', '4b376c'], ['--remove-subscription', '3e6333'],
+    ]
+    const own = ['--trial-checkouts', '--since', '2026-03-02']
+    for (const other of others) {
+      for (const flags of [[...own, ...other], [...other, ...own]]) {
+        const { run, sent } = runScript(answer, flags)
+        expect(run.status, flags.join(' ')).not.toBe(0)
+        expect(run.stderr).toContain('--trial-checkouts only reads: run it without')
+        expect([run.stdout, sent]).toEqual(['', null])
+      }
     }
   })
 

@@ -8211,10 +8211,14 @@ table.standings {
 .account-payment-methods button:hover { border-color: var(--ink); }
 /* The one keyboard ring of the account drawer, shared with the payment buttons: the text links of
    its plan (manage, restore, benefits, my subscription), the buttons of its profile and every other
-   control of the drawer. Dark green holds 3:1 on the paper of both themes, where yellow held 1.7:1
-   in the light one. Where a control sits on another paint the ring changes only its color
-   (AccountModal.css: yellow on the green player card, the dark text on the yellow cards). A click or
-   a tap shows no ring. */
+   control of the drawer: the sign-in (Apple, Google, the anti-robot retry, the influencer code, the
+   Terms and Privacy links, back to the e-mail), the foot (sign out, delete account), the legal
+   document's close button and frame, the annual offer's dismiss, the store's legal links and price
+   retry and the gift's button. Dark green holds 3:1 on the paper of both themes, where yellow held
+   1.7:1 in the light one. Where a control sits on another paint the ring changes only its color
+   (AccountModal.css: yellow on the green player card, the dark text on the yellow cards); the foot's
+   links draw it inside their box, which the panel's bottom edge would cut. A click or a tap shows no
+   ring. */
 .account-payment-methods button:focus-visible,
 .account-drawer .link-btn.account-plan-link:focus-visible,
 .account-drawer .account-profile .btn:focus-visible,
@@ -8229,11 +8233,26 @@ table.standings {
 .account-drawer .account-confirm:focus-visible,
 .account-drawer .account-plan-button:focus-visible,
 .account-drawer .account-member-line:focus-visible,
-.account-drawer .account-referral-entry input:focus-visible {
+.account-drawer .account-referral-entry input:focus-visible,
+.account-drawer .btn.account-social:focus-visible,
+.account-drawer .account-captcha-notice .btn:focus-visible,
+.account-drawer .link-btn.account-referral-toggle:focus-visible,
+.account-drawer .account-auth-terms a:focus-visible,
+.account-drawer .link-btn.account-back:focus-visible,
+.account-drawer .link-btn.account-foot-signout:focus-visible,
+.account-drawer .link-btn.account-foot-delete:focus-visible,
+.account-drawer .account-x:focus-visible,
+.account-drawer .account-legal-frame:focus-visible,
+.account-drawer .annual-switch-offer-dismiss:focus-visible,
+.account-drawer .subscription-disclosure a:focus-visible,
+.account-drawer .subscription-disclosure .link-btn:focus-visible,
+.account-drawer .gift-form-cta:focus-visible {
   outline: 3px solid var(--green-dark);
   outline-offset: 2px;
 }
-.account-drawer .account-offer .link-btn.account-plan-link:focus-visible {
+.account-drawer .account-offer .link-btn.account-plan-link:focus-visible,
+.account-drawer .account-offer .subscription-disclosure a:focus-visible,
+.account-drawer .account-offer .subscription-disclosure .link-btn:focus-visible {
   outline-color: var(--account-dark-text);
 }
 .account-payment-methods button.active {

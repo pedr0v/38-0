@@ -4,11 +4,14 @@
 //
 // The close button, the frames button, the profile's save, ASSINAR, the actions, the career link,
 // the sign-in's send and confirm, the plan buttons, the member line and the referral field drew a
-// yellow ring: 1.7:1 on the paper of the light theme. They now share the dark green ring of the
-// payment buttons and the plan links (index.css). Where a control sits on another paint the ring
-// changes only its color: yellow on the green player card, the dark text on the yellow offer card
-// and member line. The member line fills the foot, flush with the panel's clipping edges, so its
-// ring is drawn inside it. jsdom has no :focus-visible nor layout, so this runs the cascade of the
+// yellow ring: 1.7:1 on the paper of the light theme. The sign-in's Apple and Google buttons, its
+// anti-robot retry, influencer code, Terms and Privacy links and way back, the foot's sign out and
+// delete, the legal document's close button and frame, the annual offer's dismiss, the store's
+// legal links and price retry and the gift's button drew the browser's own. They all share the dark
+// green ring of the payment buttons and the plan links (index.css). Where a control sits on another
+// paint the ring changes only its color: yellow on the green player card, the dark text on the
+// yellow offer card and member line. The member line and the foot's links sit against the panel's
+// clipping bottom edge, so their ring is drawn inside the box. jsdom has no :focus-visible nor layout, so this runs the cascade of the
 // :focus-visible rules on a drawer built like AccountModal's and resolves the colors with the theme
 // tokens; the pixels are in the PR.
 import { readFileSync } from 'node:fs'
@@ -21,8 +24,10 @@ const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf
 const INDEX = read('src/index.css')
 const SHEET = read('src/components/OverlaySheet.css')
 const ACCOUNT = read('src/components/AccountModal.css')
-// index.css loads first (main.tsx), AccountModal.css with the drawer.
-const ALL = [...parseRules(INDEX), ...parseRules(ACCOUNT)].filter((rule) => !rule.keyframes)
+const ANNUAL = read('src/components/AnnualSwitchOffer.css')
+const DISCLOSURE = read('src/components/SubscriptionDisclosure.css')
+// index.css loads first (main.tsx), then the stylesheets of the drawer and of the parts it renders.
+const ALL = [INDEX, ACCOUNT, ANNUAL, DISCLOSURE].flatMap((source) => parseRules(source)).filter((rule) => !rule.keyframes)
 
 const FOCUS = ':focus-visible'
 const PAYMENT = `.account-payment-methods button${FOCUS}`
@@ -42,6 +47,19 @@ const GROUP = [
   '.account-drawer .account-plan-button',
   '.account-drawer .account-member-line',
   '.account-drawer .account-referral-entry input',
+  '.account-drawer .btn.account-social',
+  '.account-drawer .account-captcha-notice .btn',
+  '.account-drawer .link-btn.account-referral-toggle',
+  '.account-drawer .account-auth-terms a',
+  '.account-drawer .link-btn.account-back',
+  '.account-drawer .link-btn.account-foot-signout',
+  '.account-drawer .link-btn.account-foot-delete',
+  '.account-drawer .account-x',
+  '.account-drawer .account-legal-frame',
+  '.account-drawer .annual-switch-offer-dismiss',
+  '.account-drawer .subscription-disclosure a',
+  '.account-drawer .subscription-disclosure .link-btn',
+  '.account-drawer .gift-form-cta',
 ].map((control) => `${control}${FOCUS}`)
 
 const px = (text: string) => {
@@ -82,10 +100,14 @@ function ringOf(control: Element) {
   }
 }
 
-const control = (name: string, markup: string) => markup.replace('<button ', `<button data-control="${name}" `).replace('<input ', `<input data-control="${name}" `)
+const control = (name: string, markup: string) => markup.replace(/^<(button|input|a|iframe) /, `<$1 data-control="${name}" `)
+/** Elements that hold no child of their own: the probe of their ring sits beside them. */
+const EMPTY = new Set(['INPUT', 'IFRAME'])
 
-/** The drawer as AccountModal renders it: head, player card, profile, plan, offer, career, actions,
- * the sign-in's referral, email and code steps, and the member line in the foot. */
+/** The drawer as AccountModal renders it, every state at once: head, player card, profile, plan with
+ * the annual offer, offer with the store's price retry and legal links, career, actions with the
+ * gift form, the sign-in's buttons, referral, e-mail with the anti-robot retry, Terms and code steps,
+ * the store's legal links, the legal document over the panel, and both feet (signed in, member line). */
 function mount(theme: 'light' | 'dark') {
   if (theme === 'dark') document.documentElement.dataset.theme = 'dark'
   else delete document.documentElement.dataset.theme
@@ -107,33 +129,68 @@ function mount(theme: 'light' | 'dark') {
             <div class="account-plan-renewal">${control('renew', '<button type="button" class="account-plan-button">Renew</button>')}</div>
             <div class="account-plan-patron">${control('patron', '<button type="button" class="account-plan-button">Patron</button>')}</div>
             <div class="account-plan-foot"><span class="account-plan-actions">${control('manage', '<button type="button" class="link-btn account-plan-link account-manage">Manage</button>')}</span></div>
+            <section class="annual-switch-offer"><div class="annual-switch-offer-actions">
+              ${control('annual', '<button type="button" class="account-plan-button annual-switch-offer-cta">Annual</button>')}
+              ${control('annual-dismiss', '<button type="button" class="link-btn annual-switch-offer-dismiss">Not now</button>')}
+            </div></section>
           </section>
           <section class="account-offer">
             ${control('cta', '<button type="button" class="account-offer-cta">ASSINAR</button>')}
+            <div class="subscription-disclosure" role="status">${control('offer-retry', '<button type="button" class="link-btn">Retry prices</button>')}</div>
+            <div class="subscription-disclosure"><nav>${control('offer-eula', '<a href="#eula">EULA</a>')}</nav></div>
             <span class="account-offer-links">${control('offer-link', '<button type="button" class="link-btn account-plan-link">Restore</button>')}</span>
           </section>
           ${control('career', '<button type="button" class="account-career">Career</button>')}
           <div class="account-actions">${control('action', '<button type="button" class="account-action">Discord</button>')}</div>
+          <div class="account-tier-extras"><section class="gift-form">
+            ${control('gift', '<button type="button" class="btn btn-primary gift-form-cta">Gift</button>')}
+          </section></div>
+          <div class="account-socials">
+            ${control('apple', '<button type="button" class="btn account-social account-social-apple">Apple</button>')}
+            ${control('google', '<button type="button" class="btn account-social account-social-google">Google</button>')}
+          </div>
           <div class="account-referral-entry"><label>Code</label>${control('referral', '<input type="text">')}</div>
+          ${control('referral-toggle', '<button type="button" class="link-btn account-referral-toggle">Influencer code?</button>')}
           <div class="account-email"><div class="account-email-row">
             <label class="account-email-field"><input type="email"></label>
             ${control('send', '<button type="button" class="account-send">Send code</button>')}
-          </div></div>
-          <div class="account-code-step">${control('confirm', '<button type="button" class="account-confirm">Confirm</button>')}</div>
+          </div>
+          <div class="account-captcha-notice" role="status"><p>Retry</p>${control('captcha', '<button type="button" class="btn mini ghost">Try again</button>')}</div>
+          </div>
+          <p class="account-terms account-auth-terms">By continuing ${control('terms', '<a href="#terms">Terms</a>')} and ${control('privacy', '<a href="#privacy">Privacy</a>')}.</p>
+          <div class="account-code-step">
+            ${control('confirm', '<button type="button" class="account-confirm">Confirm</button>')}
+            ${control('back', '<button type="button" class="link-btn account-back">Back</button>')}
+          </div>
+          <div class="subscription-disclosure"><nav>${control('eula', '<a href="#eula">EULA</a>')}</nav></div>
         </div>
       </div></div>
       <div class="overlay-sheet-footer"><div class="account-sheet-foot has-member-line">
         ${control('member', '<button type="button" class="account-member-line">Member</button>')}
       </div></div>
+      <div class="overlay-sheet-footer"><div class="account-sheet-foot"><div class="account-sheet-foot-row">
+        ${control('signout', '<button type="button" class="link-btn account-foot-signout">Sign out</button>')}
+        ${control('delete', '<button type="button" class="link-btn account-foot-delete">Delete account</button>')}
+      </div></div></div>
+      <div class="account-legal-panel" role="region"><div class="account-legal-head"><h5>Terms</h5>
+        ${control('legal-close', '<button type="button" class="account-x">×</button>')}
+      </div>${control('legal-frame', '<iframe class="account-legal-frame" title="Terms" tabindex="0"></iframe>')}</div>
     </div>`
-  return createCssResolver([INDEX, SHEET, ACCOUNT], { width: 360 })
+  return createCssResolver([INDEX, SHEET, ACCOUNT, ANNUAL, DISCLOSURE], { width: 360 })
 }
 
 /** The paints a ring crosses. Drawn outside the box, it lies on the nearest box that fills its
  * background; the send button fills the email row to its border, so its ring also passes the row
- * onto the paint behind it. Drawn inside the box, it lies on the control's own paint. */
+ * onto the paint behind it. Drawn inside the box, it lies on the control's own paint, or on the
+ * paint showing through it. */
 function paintsBehind(css: ReturnType<typeof createCssResolver>, element: Element, inside: boolean) {
-  if (inside) return [css.background(element).color]
+  if (inside) {
+    for (let box: Element | null = element; box; box = box.parentElement) {
+      const { color } = css.background(box)
+      if (color.a !== 0) return [color]
+    }
+    throw new Error('no background behind the control')
+  }
   const paints = []
   for (let box = element.parentElement; box; box = box.parentElement) {
     const { color } = css.background(box)
@@ -178,7 +235,7 @@ describe('account drawer · one keyboard ring for every control', () => {
   it.each(['light', 'dark'] as const)('draws every ring at 3:1 or more against the paint behind it in the %s theme', (theme) => {
     const css = mount(theme)
     const controls = [...document.querySelectorAll('[data-control]')]
-    expect(controls).toHaveLength(17)
+    expect(controls).toHaveLength(34)
     const rows = controls.map((element) => {
       const ring = ringOf(element)
       expect(ring.width, (element as HTMLElement).dataset.control).toBe('3px')
@@ -186,8 +243,8 @@ describe('account drawer · one keyboard ring for every control', () => {
       // The probe turns the ring's tokens into a color where the control sits.
       const probe = document.createElement('span')
       probe.setAttribute('style', `color: ${ring.color}`)
-      // An input holds no child: its probe sits beside it, under the same tokens.
-      if (element.tagName === 'INPUT') element.parentElement!.append(probe)
+      // An input or a frame holds no child: its probe sits beside it, under the same tokens.
+      if (EMPTY.has(element.tagName)) element.parentElement!.append(probe)
       else element.append(probe)
       const paint = css.textColor(probe)
       const ratios = paintsBehind(css, element, px(ring.offset) < 0).map((behind) => contrastRatio(paint, behind))
@@ -205,6 +262,24 @@ describe('account drawer · one keyboard ring for every control', () => {
     expect(top?.value).toBe('3px solid var(--ink)')
     // The ring's outer edge is the offset plus the width from the box: at least 1px inside the rule.
     expect(px(ring.offset) + px(ring.width!)).toBeLessThanOrEqual(-(px(top!.value.split(/\s+/)[0]) + 1))
+  })
+
+  it.each([null, '@media (max-width: 640px)'])('keeps the ring of the foot\'s links inside the foot, which the panel\'s bottom edge clips (%s)', (media) => {
+    mount('light')
+    const foot = ALL.filter((rule) => rule.media === media && selectorsOf(rule.selector).includes('.account-drawer .account-sheet-foot'))
+      .flatMap((rule) => declarations(rule.body)).filter(({ property }) => property === 'padding').at(-1)
+    // Top and bottom, without the safe area: 4px on a computer, 2px on a phone.
+    const [top, , bottom] = foot!.value.replace(/calc\((\d+px) \+ var\(--safe-bottom\)\)/, '$1').split(/\s+/)
+    for (const name of ['signout', 'delete']) {
+      const ring = ringOf(document.querySelector(`[data-control="${name}"]`) as Element)
+      // How far the ring's outer edge reaches past the box: offset plus width, never below 0.
+      const reach = Math.max(0, px(ring.offset) + px(ring.width!))
+      expect(reach, name).toBeLessThanOrEqual(Math.min(px(top), px(bottom)))
+      // An inset ring keeps clear of the text: the side padding holds the ring and 5px more.
+      const sides = ALL.filter((rule) => rule.media === null && selectorsOf(rule.selector).includes(`.account-drawer .link-btn.account-foot-${name}`))
+        .flatMap((rule) => declarations(rule.body)).filter(({ property }) => property === 'padding').at(-1)
+      expect(px(sides!.value.split(/\s+/)[1]), name).toBeGreaterThanOrEqual(-px(ring.offset) + 5)
+    }
   })
 
   it('leaves room on the player card for the whole ring of the frames button', () => {

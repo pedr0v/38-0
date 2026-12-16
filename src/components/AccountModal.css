@@ -845,11 +845,23 @@
   gap: 12px;
 }
 
+/* 8px of padding, taken back by the margin, so the text stays where it was and the ring below has
+   room inside the box. */
 .account-drawer .link-btn.account-foot-signout,
 .account-drawer .link-btn.account-foot-delete {
   min-height: 44px;
+  margin: 0 -8px;
+  padding: 0 8px;
   font-size: 14px;
   text-decoration: none;
+}
+
+/* The foot keeps 4px above and below its links (2px on a phone) and the panel's bottom edge clips
+   what passes it, so a ring 5px off the box lost its bottom. Drawn just inside the 44px box it
+   clears the text by 5px on the sides and more above and below, and nothing cuts it. */
+.account-drawer .link-btn.account-foot-signout:focus-visible,
+.account-drawer .link-btn.account-foot-delete:focus-visible {
+  outline-offset: -3px;
 }
 
 .account-drawer .link-btn.account-foot-signout {

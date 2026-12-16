@@ -30,7 +30,7 @@ import type { ClubProfile } from '../src/clubProfile'
 import { ClubCustomizer } from '../src/components/ClubCustomizer'
 import { ConfirmSheetHost } from '../src/components/ConfirmSheet'
 import { PlayerActionsSheet } from '../src/components/PlayerActionsSheet'
-import { askConfirm, confirmThen } from '../src/confirm'
+import { askConfirm, confirmThen, showNotice } from '../src/confirm'
 import { resetFriendsStore } from '../src/friendsStore'
 import { setLang } from '../src/i18n'
 import { getSupabase } from '../src/lib/supabase'
@@ -222,6 +222,132 @@ describe('the confirmation sheet of the app shell', () => {
     noSheet()
     expect(askConfirm({ title: 'Sair?' })).toBe(true)
     expect(confirm.mock.calls).toEqual([['Sair?']])
+  })
+})
+
+describe('the notice with one button', () => {
+  const tell = (request: Parameters<typeof showNotice>[0]) => {
+    let closed!: Promise<void>
+    act(() => { closed = showNotice(request) })
+    return closed
+  }
+  const settled = async (promise: Promise<unknown>) => {
+    let done = false
+    void promise.then(() => { done = true })
+    await act(async () => { await Promise.resolve() })
+    return done
+  }
+  const text = 'Você tem um Desafio do Dia em andamento.'
+
+  it('is the browser alert with the shell off, closed before showNotice returns', async () => {
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    mount(null, { shell: false })
+    const closed = showNotice({ text, surface: 'daily_archive' })
+    expect(alert.mock.calls).toEqual([[text]])
+    await expect(closed).resolves.toBeUndefined()
+    noSheet()
+    expect(harness.sheets).toEqual([])
+  })
+
+  it.each([
+    ['pt', 'Entendi'],
+    ['en', 'Got it'],
+    ['es', 'Entendido'],
+  ] as const)('shows the text and one button in a sheet in the app shell (%s)', async (lang, ok) => {
+    setLang(lang)
+    const alert = vi.spyOn(window, 'alert')
+    mount(null, { shell: true })
+    const closed = tell({ text, surface: 'daily_archive' })
+    const dialog = await sheet(text)
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    expect(within(dialog).getAllByRole('button').map((button) => button.textContent)).toEqual([ok])
+    expect(harness.sheets).toEqual([['notice', 'daily_archive']])
+    expect(await settled(closed)).toBe(false)
+    fireEvent.click(within(dialog).getByRole('button', { name: ok }))
+    await expect(closed).resolves.toBeUndefined()
+    noSheet()
+    expect(alert).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['the backdrop', () => { fireEvent.mouseDown(screen.getByTestId('overlay-sheet-backdrop')); fireEvent.click(screen.getByTestId('overlay-sheet-backdrop')) }],
+    ['Escape', () => { fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' }) }],
+    ['the Android back button', () => { window.dispatchEvent(new Event(NATIVE_BACK_REQUEST, { cancelable: true })) }],
+    ['Back of the browser', () => { window.dispatchEvent(new PopStateEvent('popstate', { state: null })) }],
+  ])('is closed as read by %s', async (_name, close) => {
+    mount(null, { shell: true })
+    const closed = tell({ text })
+    await sheet(text)
+    act(() => { close() })
+    await expect(closed).resolves.toBeUndefined()
+    noSheet()
+  })
+
+  it('keeps the focus on its button and gives it back to the control that opened it', async () => {
+    mount(<button type="button">Jogar</button>, { shell: true })
+    const opener = screen.getByRole('button', { name: 'Jogar' })
+    opener.focus()
+    const closed = tell({ text })
+    const dialog = await sheet(text)
+    const ok = within(dialog).getByRole('button', { name: 'Entendi' })
+    expect(document.activeElement).toBe(ok)
+    fireEvent.keyDown(ok, { key: 'Tab' })
+    expect(document.activeElement).toBe(ok)
+    fireEvent.keyDown(ok, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(ok)
+    fireEvent.keyDown(dialog, { key: 'Escape' })
+    await expect(closed).resolves.toBeUndefined()
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('waits behind an open question, which keeps its answer', async () => {
+    mount(null, { shell: true })
+    let answer!: Promise<boolean>
+    act(() => { answer = askConfirm({ title: 'Abandonar a campanha?' }) as Promise<boolean> })
+    const question = await sheet('Abandonar a campanha?')
+    const closed = tell({ text })
+    expect(screen.getAllByRole('dialog')).toHaveLength(1)
+    expect(await settled(answer)).toBe(false)
+    fireEvent.click(within(question).getByRole('button', { name: 'Confirmar' }))
+    await expect(answer).resolves.toBe(true)
+    const notice = await sheet(text)
+    expect(await settled(closed)).toBe(false)
+    fireEvent.click(within(notice).getByRole('button', { name: 'Entendi' }))
+    await expect(closed).resolves.toBeUndefined()
+    noSheet()
+  })
+
+  it('keeps a question asked while it is open waiting, unanswered, until it is closed', async () => {
+    mount(null, { shell: true })
+    const closed = tell({ text })
+    const notice = await sheet(text)
+    let answer!: Promise<boolean>
+    act(() => { answer = askConfirm({ title: 'Abandonar a campanha?' }) as Promise<boolean> })
+    expect(screen.getAllByRole('dialog')).toHaveLength(1)
+    expect(screen.getByRole('dialog', { name: text })).toBe(notice)
+    expect(await settled(answer)).toBe(false)
+    fireEvent.click(within(notice).getByRole('button', { name: 'Entendi' }))
+    await expect(closed).resolves.toBeUndefined()
+    const question = await sheet('Abandonar a campanha?')
+    fireEvent.click(within(question).getByRole('button', { name: 'Confirmar' }))
+    await expect(answer).resolves.toBe(true)
+    expect(harness.sheets).toEqual([['notice', undefined], ['confirm', undefined]])
+  })
+
+  it('closes when the shell goes off, and the next one is the browser alert', async () => {
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    const view = mount(null, { shell: true })
+    const closed = tell({ text })
+    await sheet(text)
+    view.rerender(
+      <AuthCtx.Provider value={account()}>
+        <AppShellProvider value={false}><ConfirmSheetHost /></AppShellProvider>
+      </AuthCtx.Provider>,
+    )
+    await expect(closed).resolves.toBeUndefined()
+    noSheet()
+    await showNotice({ text })
+    expect(alert.mock.calls).toEqual([[text]])
   })
 })
 

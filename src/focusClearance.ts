@@ -20,7 +20,8 @@
 // that part counts as a cover, or a fixed bar of the page that stays put for as long as the part is
 // open and says so (`data-focus-cover`): the editor's save bar, outside its controls, left a field
 // a few pixels under it in WebKit, and the app shell's header, over the page once the tabs stop
-// sticking above 760px wide, kept a ring under it after Shift+Tab. A focus by touch or by mouse,
+// sticking above 760px wide, kept a ring under it after Shift+Tab, as did the "sem conexão" or
+// "servidor indisponível" bar that sticks under the header. A focus by touch or by mouse,
 // and the focus a sheet gives itself when it opens, do not scroll anything. A text field matches
 // `:focus-visible` whatever focused it, so the last input counts too: a focus after a pointer press
 // is never a keyboard focus.
@@ -54,8 +55,9 @@ interface AreaView {
    */
   held: number
   /**
-   * The same at the bottom, as `scroll-padding-bottom` says: the save bar of the club editor, and the
-   * shell's tab bar under it. A pinned box that reaches into it is a foot.
+   * The same at the bottom, as `scroll-padding-bottom` says, on any root scroll area that sets it
+   * (the club editor keeps its save bar and the shell's tab bar under it there). A pinned box that
+   * reaches into it is a foot.
    */
   heldBottom: number
 }
@@ -247,8 +249,8 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   // browser leaves a control flush with an edge, where the edge cuts its ring (3px + 2px offset in
   // the account sheet). So the ring counts as part of the control, and only a cut of a whole pixel
   // or more scrolls: a ring with room to spare, as `scroll-padding` leaves it, scrolls nothing.
-  // A control of a sticky head (the close button of the account sheet, its ring right under the top
-  // edge) stays where it is however far the area scrolls: scrolling would only move the content.
+  // A control of a sticky head, like the close button of the account sheet, stays where it is
+  // however far the area scrolls, wherever it sits in the head: scrolling would only move the content.
   if (pinnedInArea(target, area)) return 0
   if (top - (rect.top - reach) >= 1) return rect.top - top - gap
   if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap

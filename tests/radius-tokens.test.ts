@@ -231,30 +231,87 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
     '.admin-chart-legend i': 'a 9px colour swatch of a chart legend',
     '.admin-method-label i': 'a 9px colour swatch of a chart legend',
   }
-  /** Passport, arena, patron, season and series frames, and the art drawn in them, keep their shapes. */
-  const isFrame = (selector: string) => /frame/.test(selector)
+  /**
+   * Passport, arena, patron, season and series frames, and the art drawn in them, keep their shapes.
+   * A frame is a frame modifier on the player seat, the profile avatar or the medal (`is-champion-frame`,
+   * `is-patron-frame-aurora`...) or one of the parts listed here. Other classes named after frames
+   * (the frame editor, the patron preview, the ranking mark, the legal page frame...) are plain UI.
+   */
+  const FRAME_MODIFIER = /^is-(?:[a-z0-9]+-)*frame$|^is-patron-frame-(?:aurora|brasa|eclipse|mare|prisma|relva)$/
+  const FRAME_PARTS = ['player-actions-profile-frame', 'player-seat-frame-icon']
+  /** Drawn inside a frame only when a frame modifier sits on an ancestor of the selector. */
+  const FRAME_ART = ['multiplayer-medal-icon']
+  /** The classes of the element a selector styles: its last compound, without `:not()` or pseudo-elements. */
+  const subjectClasses = (selector: string) => {
+    let depth = 0
+    let start = 0
+    for (let i = 0; i < selector.length; i++) {
+      if (selector[i] === '(') depth++
+      else if (selector[i] === ')') depth--
+      else if (depth === 0 && /[\s>+~]/.test(selector[i])) start = i + 1
+    }
+    return classesOf(selector.slice(start))
+  }
+  const classesOf = (selector: string) => [...selector.replace(/:not\([^()]*\)/g, '').matchAll(/\.([\w-]+)/g)].map(([, name]) => name)
+  const isFrame = (selector: string) => {
+    const subject = subjectClasses(selector)
+    if (subject.some((name) => FRAME_MODIFIER.test(name) || FRAME_PARTS.includes(name))) return true
+    return subject.some((name) => FRAME_ART.includes(name)) && classesOf(selector).some((name) => FRAME_MODIFIER.test(name))
+  }
   /** A token, a circle, a square or an inherited corner: no length written by hand. */
   const scaled = (value: string) => value
     .replace(/calc\([^)]*\)/g, (calc) => (/var\(--radius-(sm|md|lg|pill)\)/.test(calc) ? '' : calc))
     .replace(/var\(--radius-(sm|md|lg|pill)\)/g, '')
     .split(/\s+/)
     .every((part) => ['', '50%', '0', 'inherit'].includes(part))
-  const radii = (file: string) => parseRules(unwrapSupports(read(file)))
+  const radiiOf = (css: string) => parseRules(unwrapSupports(css))
     .filter((rule) => !rule.keyframes)
     .flatMap((rule) => declarations(rule.body)
       .filter(({ property }) => /^border(-[a-z]+)*-radius$/.test(property))
       .map(({ value }) => ({ selectors: selectorsOf(rule.selector), media: rule.media, value })))
+  const radii = (file: string) => radiiOf(read(file))
+  /** The hand-written corners of a CSS text that are neither a frame nor a kept exception. */
+  const looseIn = (css: string) => radiiOf(css)
+    .filter(({ value }) => !scaled(value))
+    .filter(({ selectors }) => !selectors.every((selector) => isFrame(selector) || selector in KEPT))
 
   it.each(SHEETS)('leaves no hand-written corner outside the kept list in %s', (file) => {
-    const loose = radii(file)
-      .filter(({ value }) => !scaled(value))
-      .filter(({ selectors }) => !selectors.every((selector) => isFrame(selector) || selector in KEPT))
-    expect(loose).toEqual([])
+    expect(looseIn(read(file))).toEqual([])
   })
 
   it('keeps every listed exception in use', () => {
     const used = new Set(SHEETS.flatMap((file) => radii(file).filter(({ value }) => !scaled(value)).flatMap(({ selectors }) => selectors)))
     for (const selector of Object.keys(KEPT)) expect(used, selector).toContain(selector)
+  })
+
+  it('exempts the frames and their art, not the controls named after frames', () => {
+    const frames = [
+      '.player-seat.is-patron-frame-aurora{border-radius:22px 6px 22px 6px}',
+      '.multiplayer-medal.is-passport-season-frame{border-radius:16px}',
+      ':is(.player-seat,.multiplayer-medal):not(.is-patron-frame):not(.is-member-frame).is-champion-frame{border-radius:18px 4px}',
+      '.multiplayer-profile-avatar.player-actions-profile-frame{border-radius:24px 4px}',
+      '.player-seat.is-black-2026-frame .player-seat-frame-icon::after{border-radius:2px}',
+      '.multiplayer-medal.is-series-s5-frame .multiplayer-medal-icon::after{border-radius:3px}',
+    ]
+    expect(looseIn(frames.join('\n'))).toEqual([])
+    const controls = [
+      '.patron-frame-preview button{border-radius:6px}',
+      '.patron-frame-preview{border-radius:6px}',
+      '.multiplayer-profile-frame-editor .btn{border-radius:6px}',
+      '.ranking-frame-mark{border-radius:3px}',
+      '.player-seat.is-member-frame-option{border-radius:6px}',
+      '.player-seat:not(.is-champion-frame){border-radius:6px}',
+      '.player-actions-profile-frame button{border-radius:6px}',
+      '.multiplayer-medal-icon{border-radius:6px}',
+      // One frame in the list does not exempt a control listed with it.
+      '.player-seat.is-champion-frame, .patron-frame-preview .btn{border-radius:6px}',
+    ]
+    for (const rule of controls) expect(looseIn(rule), rule).toHaveLength(1)
+  })
+
+  it('keeps every frame part and art class in use', () => {
+    const used = new Set(SHEETS.flatMap((file) => radii(file).filter(({ value }) => !scaled(value)).flatMap(({ selectors }) => selectors.flatMap(subjectClasses))))
+    for (const name of [...FRAME_PARTS, ...FRAME_ART]) expect(used, name).toContain(name)
   })
 
   it('gives the Career cards, fields and tags the corner of their neighbours', () => {
@@ -283,5 +340,10 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
     expect(find(admin, '.admin-analytics-filters input')['border-radius']).toBe('var(--radius-sm)')
     expect(find(admin, '.admin-apply-filter')['border-radius']).toBe('var(--radius-sm)')
     expect(find(admin, '.admin-chart-tooltip')['border-radius']).toBe('var(--radius-md)')
+    // The referral form is the other admin screen with fields: the same corner as the filters.
+    const referrals = rulesOf('src/components/AdminReferrals.css')
+    expect(find(referrals, '.admin-referral-form input')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(referrals, '.admin-referral-form select')['border-radius']).toBe('var(--radius-sm)')
+    expect(looseIn(read('src/components/AdminReferrals.css'))).toEqual([])
   })
 })

@@ -23,6 +23,7 @@ import {
   recheckBackend,
   resetBackendStatusForTests,
 } from '../src/backendStatus'
+import { FOCUS_CLEARANCE_GAP, clearFocusedControl } from '../src/focusClearance'
 import { setLang } from '../src/i18n'
 import { FunctionsFetchError } from '@supabase/functions-js'
 import { PostgrestClient } from '@supabase/postgrest-js'
@@ -732,6 +733,76 @@ describe('the bar', () => {
       window.dispatchEvent(new Event('offline'))
     })
     expect(screen.getByRole('status').textContent).toBe('Sem conexão. Mostrando o que já estava salvo.')
+  })
+
+  // Above 760px the club editor's tabs don't stick: the shell's header (y 0–48) and the bar under it
+  // (y 48–100) stay over the page, and the page keeps that band free with `scroll-padding-top`.
+  // Offline, Shift+Tab left a control's focus ring under the bar (up to 45px in Firefox at 1024x768
+  // and 1180x820, 13px in WebKit, 2.5px in Chromium): the bar must count as a cover of the page, as
+  // the header does. The banner off the shell sticks over the top of the page the same way.
+  // jsdom has no layout: the boxes and what is drawn at a point are laid out by hand, and the bar
+  // sticks as its stylesheet says.
+  it.each([
+    { bar: '"sem conexão" in the shell', top: 48, show: 'offline' },
+    { bar: '"servidor indisponível" in the shell', top: 48, show: 'shell' },
+    { bar: '"servidor indisponível" off the shell', top: 0, show: 'banner' },
+  ] as const)('the $bar bar is a cover of the page: Shift+Tab brings a control out from under it', async ({ top, show }) => {
+    if (show === 'offline') {
+      const { AppOfflineBar } = await import('../src/components/appShell/AppOfflineBar')
+      online = false
+      render(<AppOfflineBar />)
+    } else {
+      await downWithBar(show)
+    }
+    const bar = screen.getByRole('status').parentElement!
+    expect(bar.matches('[data-focus-cover]')).toBe(true)
+
+    const bottom = top + 52
+    const rect = (from: number, to: number) => ({ top: from, bottom: to, left: 0, right: 1024, width: 1024, height: to - from, x: 0, y: from, toJSON: () => ({}) }) as DOMRect
+    const header = document.createElement('header')
+    header.style.position = 'fixed'
+    header.setAttribute('data-focus-cover', '')
+    header.getBoundingClientRect = () => rect(0, 48)
+    bar.style.position = 'sticky'
+    bar.getBoundingClientRect = () => rect(top, bottom)
+    const part = document.createElement('section')
+    part.setAttribute('data-focus-clearance', '')
+    const tile = document.createElement('button')
+    tile.textContent = 'Círculos'
+    part.append(tile)
+    document.body.append(header, part)
+    const root = document.documentElement
+    let scrollTop = 0
+    const tileAt = 1000
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => 768 })
+    root.style.setProperty('scroll-padding-top', `${bottom}px`)
+    tile.getBoundingClientRect = () => rect(tileAt - scrollTop, tileAt - scrollTop + 95)
+    const elementFromPoint = document.elementFromPoint
+    // The text of the bar answers over its band: the walk up from it finds the sticky bar.
+    const text = screen.getByRole('status')
+    document.elementFromPoint = (_x: number, y: number) => {
+      if (y >= 0 && y < 48 && top > 0) return header
+      if (y >= top && y < bottom) return text
+      if (y >= tileAt - scrollTop && y < tileAt - scrollTop + 95) return tile
+      return y >= 0 && y < 768 ? part : null
+    }
+    try {
+      // Firefox scrolls nothing for a control partly in view: the tile's top is left under the bar.
+      scrollTop = tileAt - (bottom - 40)
+      tile.focus()
+      clearFocusedControl(tile)
+      expect(tile.getBoundingClientRect().top).toBe(bottom + FOCUS_CLEARANCE_GAP)
+    } finally {
+      document.elementFromPoint = elementFromPoint
+      delete (document as { scrollingElement?: unknown }).scrollingElement
+      delete (root as { scrollTop?: unknown }).scrollTop
+      delete (root as { clientHeight?: unknown }).clientHeight
+      root.style.removeProperty('scroll-padding-top')
+      header.remove()
+      part.remove()
+    }
   })
 
   it('"Tentar de novo" still down: "Ainda indisponível"; with the backend back the bar leaves', async () => {

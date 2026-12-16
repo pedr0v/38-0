@@ -22,7 +22,9 @@ const backendUnavailableText = () => L(
  *
  * `shell`: the strip under the header of the app shell of a phone, in the place and look of the "sem
  * conexão" bar (AppOfflineBar renders it). `banner`: the strip on top of the page everywhere else
- * (the site, the rail of a desktop, the store app with the shell off).
+ * (the site, the rail of a desktop, the store app with the shell off). Both stick over the page while
+ * the backend is down, so focus clearance counts them as a cover of the page (`data-focus-cover`,
+ * src/focusClearance.ts).
  */
 export function BackendUnavailableBar({ variant }: { variant: 'shell' | 'banner' }) {
   const online = useOnline()
@@ -66,7 +68,7 @@ export function BackendUnavailableBar({ variant }: { variant: 'shell' | 'banner'
 
   if (variant === 'shell') {
     return (
-      <div className="app-offline-bar is-backend">
+      <div className="app-offline-bar is-backend" data-focus-cover="">
         <p className="app-offline-text" role="status" aria-live="polite">{backendUnavailableText()}</p>
         <button
           type="button"
@@ -81,7 +83,7 @@ export function BackendUnavailableBar({ variant }: { variant: 'shell' | 'banner'
   }
 
   return (
-    <div className="backend-unavailable-banner">
+    <div className="backend-unavailable-banner" data-focus-cover="">
       <p className="backend-unavailable-text" role="status" aria-live="polite">{backendUnavailableText()}</p>
       <button
         type="button"

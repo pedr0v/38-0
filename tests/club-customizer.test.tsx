@@ -266,16 +266,20 @@ describe('section tabs of the profile customizer on a phone', () => {
     const button = tab(name, left, width)
     const scrollIntoView = vi.fn()
     Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, writable: true, value: scrollIntoView })
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
-    nav.scrollLeft = scrolled
-    press(button)
-    expect(document.activeElement).toBe(button)
-    expect(nav.scrollLeft).toBe(expected)
-    expect(nav.scrollTop).toBe(0)
-    expect(scrollIntoView).not.toHaveBeenCalled()
-    expect(scrollTo).not.toHaveBeenCalled()
-    expect(within(nav).getByRole('button', { name: 'Identidade' }).getAttribute('aria-pressed')).toBe('true')
-    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView
+    try {
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+      nav.scrollLeft = scrolled
+      press(button)
+      expect(document.activeElement).toBe(button)
+      expect(nav.scrollLeft).toBe(expected)
+      expect(nav.scrollTop).toBe(0)
+      expect(scrollIntoView).not.toHaveBeenCalled()
+      expect(scrollTo).not.toHaveBeenCalled()
+      expect(within(nav).getByRole('button', { name: 'Identidade' }).getAttribute('aria-pressed')).toBe('true')
+    } finally {
+      // A failed expectation must not leave the stub to the tests after it.
+      delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView
+    }
   })
 
   it('leaves a tab focused by a pointer where it is', () => {
@@ -303,15 +307,19 @@ describe('section tabs of the profile customizer on a phone', () => {
     const other = document.createElement('div')
     other.className = 'app'
     document.body.append(other)
-    const resolver = createCssResolver(css, { width, hover: false })
-    const declared = (element: Element, property: string) => resolver.winners(element).get(property)?.value
-    const app = view.container.querySelector('.app') as HTMLElement
-    const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
-    expect(declared(nav, 'position')).toBe('sticky')
-    expect(declared(nav, 'top')).toBe('0')
-    expect(declared(app, 'overflow-x')).toBe(width <= 640 ? 'clip' : undefined)
-    expect(declared(other, 'overflow-x')).toBe(width <= 640 ? 'hidden' : undefined)
-    other.remove()
+    try {
+      const resolver = createCssResolver(css, { width, hover: false })
+      const declared = (element: Element, property: string) => resolver.winners(element).get(property)?.value
+      const app = view.container.querySelector('.app') as HTMLElement
+      const nav = screen.getByRole('navigation', { name: 'Seções do perfil' })
+      expect(declared(nav, 'position')).toBe('sticky')
+      expect(declared(nav, 'top')).toBe('0')
+      expect(declared(app, 'overflow-x')).toBe(width <= 640 ? 'clip' : undefined)
+      expect(declared(other, 'overflow-x')).toBe(width <= 640 ? 'hidden' : undefined)
+    } finally {
+      // A failed expectation must not leave the extra `.app` to the tests after it.
+      other.remove()
+    }
   })
 
   // The strip clips what passes its sides, and with no padding the ring of the first tab at the start

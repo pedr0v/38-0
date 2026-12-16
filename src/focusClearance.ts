@@ -247,8 +247,8 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   // browser leaves a control flush with an edge, where the edge cuts its ring (3px + 2px offset in
   // the account sheet). So the ring counts as part of the control, and only a cut of a whole pixel
   // or more scrolls: a ring with room to spare, as `scroll-padding` leaves it, scrolls nothing.
-  // A control of a sticky head (the close button of the account sheet, its ring right under the top
-  // edge) stays where it is however far the area scrolls: scrolling would only move the content.
+  // A control of a sticky head, like the close button of the account sheet, stays where it is
+  // however far the area scrolls, wherever it sits in the head: scrolling would only move the content.
   if (pinnedInArea(target, area)) return 0
   if (top - (rect.top - reach) >= 1) return rect.top - top - gap
   if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap

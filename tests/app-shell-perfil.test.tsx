@@ -93,6 +93,7 @@ import { writeDailyStreak } from '../src/persistence'
 import { effectiveCareer, loadCareer, loadRecords, type CareerStats, type RecordEntry } from '../src/records'
 import { Trophies } from '../src/screens/Trophies'
 import { trophyTotals } from '../src/trophyTotals'
+import { loseFocus } from './lostFocus'
 
 const USER = '38000000-0000-4000-8000-000000000016'
 
@@ -812,6 +813,40 @@ describe('signing out and deleting the account', () => {
     expect(await screen.findByRole('dialog', { name: text })).toBeTruthy()
     expect(screen.queryByRole('alert')).toBeNull()
     expect(document.body.textContent).not.toContain(code)
+  })
+
+  // The buttons are disabled while the call runs, and a browser drops the focus of a disabled button
+  // to the top of the page (QA of #90). The drawer is in tests/account-confirm-sheet.test.tsx.
+  async function failedDeletion(error: string, whileRunning: () => void = () => {}) {
+    let finish: (value: { ok: boolean; error?: string }) => void = () => {}
+    const answer = new Promise<{ ok: boolean; error?: string }>((resolve) => { finish = resolve })
+    mount({ auth: account({ deleteAccount: vi.fn(() => answer) }) })
+    const button = row('Apagar conta') as HTMLButtonElement
+    fireEvent.click(button)
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    await waitFor(() => expect(button.disabled).toBe(true))
+    loseFocus()
+    whileRunning()
+    await act(async () => { finish({ ok: false, error }) })
+    expect(button.disabled).toBe(false)
+    return button
+  }
+
+  it('a deletion that failed gives the lost focus back to the button', async () => {
+    const button = await failedDeletion('rate-limited')
+    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(document.activeElement).toBe(button)
+  })
+
+  it('a deletion that failed leaves the focus on the control the player moved to', async () => {
+    await failedDeletion('rate-limited', () => row('Abrir conta').focus())
+    expect(document.activeElement).toBe(row('Abrir conta'))
+  })
+
+  it('a refusal told in a notice leaves the focus on the notice', async () => {
+    await failedDeletion('session-ended')
+    const notice = await screen.findByRole('dialog', { name: 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.' })
+    expect(notice.contains(document.activeElement)).toBe(true)
   })
 
   it('a deletion the server refuses says so and leaves the buttons ready again', async () => {

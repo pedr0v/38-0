@@ -63,6 +63,7 @@ import { NATIVE_BACK_REQUEST } from '../src/native'
 import { Subscription } from '../src/screens/Subscription'
 import { showNotice } from '../src/confirm'
 import { useConfirmedAction } from '../src/useConfirmedAction'
+import { loseFocus } from './lostFocus'
 import { StrictMode, type ReactNode } from 'react'
 
 const deleteAccount = vi.fn()
@@ -405,6 +406,45 @@ describe('what the player reads when the account was not deleted', () => {
     expect(accountDeletionFailure('rate-limited')).toBe('Não consegui apagar a conta agora. (rate-limited)')
     expect(accountDeletionFailure()).toBe('Não consegui apagar a conta agora.')
     expect(accountDeletionFailure('Failed to fetch: backend unavailable')).toBe(REFUSALS['session-unavailable'].pt)
+  })
+})
+
+// The buttons are disabled while the call runs, and a browser drops the focus of a disabled button
+// to the top of the page (QA of #90). The profile hub is in tests/app-shell-perfil.test.tsx.
+describe('the focus after a deletion that failed in the drawer', () => {
+  const question = QUESTIONS[1]
+
+  async function failing(whileRunning: (opener: HTMLButtonElement) => void, shell = true) {
+    let finish: (value: { ok: boolean; error?: string }) => void = () => {}
+    deleteAccount.mockReturnValue(new Promise((resolve) => { finish = resolve }))
+    if (!shell) vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const { opener } = await mount(question, { shell })
+    fireEvent.click(opener)
+    if (shell) fireEvent.click(within(await openSheet(question.copy.pt.title)).getByRole('button', { name: question.copy.pt.yes }))
+    await waitFor(() => expect(opener.disabled).toBe(true))
+    loseFocus()
+    whileRunning(opener)
+    await act(async () => { finish({ ok: false, error: 'rate-limited' }) })
+    expect(screen.getByRole('status').textContent).toContain('Não consegui apagar a conta agora.')
+    expect(opener.disabled).toBe(false)
+    return opener
+  }
+
+  it.each([true, false])('goes back to the button when it was lost (shell: %s)', async (shell) => {
+    const opener = await failing(() => {}, shell)
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('stays on the control the player moved to', async () => {
+    let other: HTMLElement | undefined
+    await failing((opener) => {
+      const dialog = opener.closest<HTMLElement>('[role="dialog"]')!
+      other = [...dialog.querySelectorAll<HTMLElement>('button, a[href], input')]
+        .find((node) => node !== opener && !(node as HTMLButtonElement).disabled)!
+      other.focus()
+      expect(document.activeElement).toBe(other)
+    })
+    expect(document.activeElement).toBe(other)
   })
 })
 

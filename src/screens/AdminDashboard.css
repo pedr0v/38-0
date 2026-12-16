@@ -322,6 +322,14 @@
   color: var(--admin-ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+/* The bleed above centres a 100vw band on the page, which is right only while the page is
+   centred in the viewport. Beside the desktop rail the page is the column right of the rail,
+   so the band ran under the rail and past the right edge (118 px of sideways scroll at 1440).
+   There the plane stays inside the column; a table wider than it scrolls in its own wrap. */
+html.app-shell-rail .admin-members-analytics {
+  margin-inline: 0;
+  padding-inline: 16px;
+}
 .admin-members-analytics h2,
 .admin-members-analytics h3,
 .admin-members-analytics strong,
@@ -365,6 +373,12 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 18px;
+}
+/* Beside the rail the plane is 980 px at most, so six columns leave 155 px cards and a value that
+   cannot wrap ("Indisponível", "R$ 123.456,78") ran 40 to 87 px past its card into the next one.
+   The rail starts at 1024 px, so this never meets the phone's two columns. */
+html.app-shell-rail .admin-analytics-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .admin-analytics-stat {
   min-width: 0;

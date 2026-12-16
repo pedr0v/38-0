@@ -45,6 +45,22 @@ describe('admin members plane beside the desktop rail', () => {
     }
   })
 
+  it('gives the stat cards three columns under the rail', () => {
+    // Six columns in the 980 px column leave 155 px cards, too narrow for a value that cannot wrap
+    // ("Indisponível", "R$ 123.456,78"), which then runs into the next card.
+    const columns = (selector: string) => {
+      const rules = RULES.filter((rule) => !rule.media && selectorsOf(rule.selector).includes(selector))
+      expect(rules, selector).toHaveLength(1)
+      return declared(rules[0])['grid-template-columns']
+    }
+    expect(columns('.admin-analytics-stats')).toBe('repeat(6, minmax(0, 1fr))')
+    expect(columns('html.app-shell-rail .admin-analytics-stats')).toBe('repeat(3, minmax(0, 1fr))')
+    // No media query under the rail widens it back.
+    for (const rule of RULES.filter((item) => item.media && selectorsOf(item.selector).includes('html.app-shell-rail .admin-analytics-stats'))) {
+      expect(declared(rule)['grid-template-columns'], rule.media ?? '').toBe('repeat(3, minmax(0, 1fr))')
+    }
+  })
+
   it('sets the rail class the selector names on the root element', () => {
     expect(read('src/App.tsx')).toMatch(/root\.classList\.toggle\('app-shell-rail', shellRail\)/)
   })

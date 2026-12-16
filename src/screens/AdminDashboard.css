@@ -374,6 +374,12 @@ html.app-shell-rail .admin-members-analytics {
   gap: 10px;
   margin-bottom: 18px;
 }
+/* Beside the rail the plane is 980 px at most, so six columns leave 155 px cards and a value that
+   cannot wrap ("Indisponível", "R$ 123.456,78") ran 40 to 87 px past its card into the next one.
+   The rail starts at 1024 px, so this never meets the phone's two columns. */
+html.app-shell-rail .admin-analytics-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .admin-analytics-stat {
   min-width: 0;
   padding: 15px;

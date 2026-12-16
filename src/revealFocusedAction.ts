@@ -1,4 +1,5 @@
 import type { FocusEvent } from 'react'
+import { matchesFocusVisible } from './focusVisible'
 
 const FOCUS_OUTLINE_CLEARANCE = 4
 
@@ -28,6 +29,6 @@ export function revealInStrip(strip: HTMLElement, item: Element) {
  * keeps its vertical position. A button focused by a pointer is left where it is.
  */
 export function revealFocusedAction({ currentTarget, target }: FocusEvent<HTMLElement>) {
-  if (!(target instanceof HTMLButtonElement) || !target.matches(':focus-visible')) return
+  if (!(target instanceof HTMLButtonElement) || !matchesFocusVisible(target, false)) return
   revealInStrip(currentTarget, target)
 }

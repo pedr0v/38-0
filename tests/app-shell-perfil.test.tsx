@@ -79,7 +79,6 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { withoutSiteNav } from '../scripts/site-content.mjs'
-import { accountDeletionWarning } from '../src/accountDeletion'
 import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { ConfirmSheetHost } from '../src/components/ConfirmSheet'
@@ -745,6 +744,10 @@ describe('Ajuda', () => {
 })
 
 describe('signing out and deleting the account', () => {
+  // The question of src/accountDeletion.ts, the same one the account drawer asks: its three texts
+  // are pinned in tests/account-confirm-sheet.test.tsx.
+  const DELETE_QUESTION = 'Apagar sua conta e sala de troféus do 38-0?'
+
   it('Sair da conta asks first: no leaves the account alone, yes signs out', async () => {
     const { auth } = mount()
     fireEvent.click(row('Sair da conta'))
@@ -763,7 +766,7 @@ describe('signing out and deleting the account', () => {
   it('Excluir conta says what it does not cancel, in red, and deletes only after a yes', async () => {
     const { auth } = mount()
     fireEvent.click(row('Excluir conta'))
-    const question = await screen.findByRole('dialog', { name: 'Excluir conta?' })
+    const question = await screen.findByRole('dialog', { name: DELETE_QUESTION })
     expect(question.textContent).toContain('Essa ação não cancela assinaturas ativas nos provedores de pagamento.')
     expect(within(question).getByRole('button', { name: 'Excluir conta' }).className).toContain('red')
     fireEvent.click(within(question).getByRole('button', { name: 'Cancelar' }))
@@ -771,7 +774,7 @@ describe('signing out and deleting the account', () => {
     expect(auth.deleteAccount).not.toHaveBeenCalled()
 
     fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir conta?' })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
     await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(harness.events).toContainEqual(['account_deleted', { surface: 'profile_hub' }]))
     expect(auth.signOut).not.toHaveBeenCalled()
@@ -782,7 +785,7 @@ describe('signing out and deleting the account', () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'Failed to fetch: backend unavailable' })) })
     mount({ auth })
     fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir conta?' })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
     expect((await screen.findByRole('alert')).textContent)
       .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
   })
@@ -791,7 +794,7 @@ describe('signing out and deleting the account', () => {
     const auth = account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'rate-limited' })) })
     mount({ auth })
     fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir conta?' })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
     expect((await screen.findByRole('alert')).textContent).toBe('Não consegui apagar a conta agora. (rate-limited)')
     expect(harness.events.some(([name]) => name === 'account_deleted')).toBe(false)
     expect((row('Excluir conta') as HTMLButtonElement).disabled).toBe(false)
@@ -803,32 +806,16 @@ describe('signing out and deleting the account', () => {
     harness.online = false
     const { auth } = mount()
     fireEvent.click(row('Excluir conta'))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir conta?' })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Excluir conta' }))
     expect((await screen.findByRole('alert')).textContent).toBe('Sem internet. Conecte-se para apagar a conta pelo app.')
     expect(auth.deleteAccount).not.toHaveBeenCalled()
   })
 
-  it('the question names an Apple or Google subscription that is still active', () => {
-    expect(accountDeletionWarning({ provider: 'apple', subscriptionActive: true })).toContain('Sua assinatura Apple/Google ainda está ativa.')
-    expect(accountDeletionWarning({ provider: 'google', subscriptionActive: true })).toContain('Gerenciar / cancelar assinatura')
-    expect(accountDeletionWarning({ provider: 'apple', subscriptionActive: false })).toContain('Apagar sua conta e sala de troféus do 38-0?')
-    expect(accountDeletionWarning({ provider: 'stripe', subscriptionActive: true })).not.toContain('Apple/Google ainda está ativa')
-    setLang('en')
-    expect(accountDeletionWarning({ provider: null, subscriptionActive: false })).toBe('Delete your 38-0 account and trophy room? This does not cancel active subscriptions with payment providers.')
-  })
-
-  it('the texts of the question are the ones the account drawer prints', () => {
-    const drawer = readFileSync(resolve(__dirname, '../src/components/AccountModal.tsx'), 'utf8')
-    for (const lang of ['pt', 'en', 'es'] as const) {
-      setLang(lang)
-      for (const text of [
-        accountDeletionWarning({ provider: 'apple', subscriptionActive: true }),
-        accountDeletionWarning({ provider: null, subscriptionActive: false }),
-      ]) {
-        // The drawer writes its apostrophes and quotes as the source does.
-        expect(drawer.replace(/\\'/g, "'"), text).toContain(text)
-      }
-    }
+  it('the question names an Apple or Google subscription that is still active', async () => {
+    mount({ auth: account({ provider: 'apple', subscriptionActive: true }) })
+    fireEvent.click(row('Excluir conta'))
+    const question = await screen.findByRole('dialog', { name: DELETE_QUESTION })
+    expect(question.textContent).toContain('Sua assinatura Apple/Google ainda está ativa. Use "Gerenciar / cancelar assinatura" para parar futuras cobranças na loja.')
   })
 })
 

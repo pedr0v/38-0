@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useAuth } from '../authContext'
 import { L, getLang } from '../i18n'
 import { trackEvent, trackPosthogEvent } from '../analytics'
 import { manageSubscription, pixRecurringAvailable } from '../billing'
 import { manageNativeSubscription, nativePatronBillingConfigured } from '../nativeBilling'
+import { useConfirmedAction } from '../useConfirmedAction'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { BackButton } from '../components/BackButton'
 import { MemberTrialBlock } from '../components/MemberTrialBlock'
@@ -99,6 +100,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const [status, setStatus] = useState<SubscriptionStatus | null>(null)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
+  const confirmedAction = useConfirmedAction(auth.userId)
   const [msg, setMsg] = useState<string | null>(null)
   const [cancelOpen, setCancelOpen] = useState(false)
   const [mandate, setMandate] = useState<{ brCode: string | null } | null>(null)
@@ -223,14 +225,22 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     onBenefits(PATRON_SUBSCRIPTION_PAGE_SURFACE)
   }
 
-  const downgrade = async () => {
+  const downgrade = async (event: MouseEvent<HTMLButtonElement>) => {
     if (!webBilling) return
-    const confirmed = confirm(L(
-      'Voltar para Membro quando o Patrono atual acabar?',
-      'Go back to Member when the current Patron period ends?',
-      '¿Volver a Miembro cuando termine el Patrono actual?',
-    ))
-    if (!confirmed) return
+    await confirmedAction(event.currentTarget, {
+      title: L(
+        'Voltar para Membro quando o Patrono atual acabar?',
+        'Go back to Member when the current Patron period ends?',
+        '¿Volver a Miembro cuando termine el Patrono actual?',
+      ),
+      text: L('Você segue Patrono até lá.', 'You stay a Patron until then.', 'Sigues siendo Patrono hasta entonces.'),
+      confirmLabel: L('Voltar para Membro', 'Go back to Member', 'Volver a Miembro'),
+      cancelLabel: L('Continuar Patrono', 'Stay a Patron', 'Seguir como Patrono'),
+      surface: 'subscription_downgrade',
+    }, confirmDowngrade)
+  }
+
+  const confirmDowngrade = async () => {
     setBusy(true)
     const result = await scheduleDowngrade()
     setBusy(false)

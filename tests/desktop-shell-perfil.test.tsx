@@ -208,7 +208,7 @@ describe('the Perfil tab beside the side rail', () => {
     fireEvent.click(within(await screen.findByRole('dialog', { name: 'Sair da conta?' })).getByRole('button', { name: 'Sair' }))
     await waitFor(() => expect(auth.signOut).toHaveBeenCalledTimes(1))
     fireEvent.click(within(right()).getByRole('button', { name: 'Excluir conta' }))
-    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir conta?' })).getByRole('button', { name: 'Excluir conta' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Apagar sua conta e sala de troféus do 38-0?' })).getByRole('button', { name: 'Excluir conta' }))
     await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledTimes(1))
   })
 

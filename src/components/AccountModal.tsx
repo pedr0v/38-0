@@ -12,6 +12,8 @@ import {
   NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, nativePatronBillingConfigured, nativeValidationFailedSince,
   nativeValidationSettled, restoreNativePurchases, startNativeCheckout, syncNativePurchases,
 } from '../nativeBilling'
+import { accountDeletionQuestion } from '../accountDeletion'
+import { useConfirmedAction } from '../useConfirmedAction'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../nativeFeedback'
 import { useNativeBackHandler } from '../nativeBack'
@@ -389,6 +391,7 @@ export function AccountModal({
   const activeUserIdRef = useRef(auth.userId)
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
+  const confirmedAction = useConfirmedAction(auth.userId)
   const setMsg = (text: string | null) => setNotice(text ? { text, tone: 'error' } : null)
   const setInfo = (text: string) => setNotice({ text, tone: 'info' })
   const captchaRequired = !!turnstileSiteKey
@@ -907,10 +910,24 @@ export function AccountModal({
     }
   }
 
-  const manage = async () => {
+  const manage = async (event: MouseEvent<HTMLButtonElement>) => {
     if (appStoreBilling && auth.provider !== 'apple' && auth.provider !== 'google') return
     // Domestic providers have no hosted portal — cancel happens in place, so confirm first.
-    if ((auth.provider === 'asaas' || auth.provider === 'abacatepay' || auth.provider === 'woovi') && !confirm(L('Cancelar sua assinatura de membro?', 'Cancel your membership?', '¿Cancelar tu membresía?'))) return
+    if (auth.provider === 'asaas' || auth.provider === 'abacatepay' || auth.provider === 'woovi') {
+      await confirmedAction(event.currentTarget, {
+        title: L('Cancelar sua assinatura de membro?', 'Cancel your membership?', '¿Cancelar tu membresía?'),
+        text: L('Você segue membro até o fim do período pago.', 'You stay a member until the end of the paid period.', 'Sigues siendo miembro hasta el fin del período pagado.'),
+        confirmLabel: L('Cancelar assinatura', 'Cancel subscription', 'Cancelar suscripción'),
+        cancelLabel: L('Manter assinatura', 'Keep subscription', 'Mantener suscripción'),
+        danger: true,
+        surface: 'account_cancel',
+      }, openManagement)
+      return
+    }
+    await openManagement()
+  }
+
+  const openManagement = async () => {
     void nativeImpact(ImpactStyle.Light)
     if ((auth.provider === 'apple' || auth.provider === 'google') && blockNativeOffline()) return
     setBusy(true); setRunningAction('manage'); setMsg(null)
@@ -1097,20 +1114,14 @@ export function AccountModal({
     setInfo(L('Time removido.', 'Club removed.', 'Equipo eliminado.'))
   }
 
-  const deleteAccount = async () => {
-    const activeStoreSubscription = (auth.provider === 'apple' || auth.provider === 'google') && auth.subscriptionActive
-    const warning = activeStoreSubscription
-      ? L('Sua assinatura Apple/Google ainda está ativa. Use "Gerenciar / cancelar assinatura" para parar futuras cobranças na loja. Apagar a conta agora remove só os dados do 38-0. Continuar?',
-          'Your Apple/Google subscription is still active. Use "Manage / cancel subscription" to stop future store billing. Deleting now only removes 38-0 app data. Continue?',
-          'Tu suscripción Apple/Google sigue activa. Usa "Gestionar / cancelar suscripción" para parar futuros cobros de la tienda. Borrar ahora solo elimina los datos de 38-0. ¿Continuar?')
-      : nativeBillingConfigured()
-        ? L('Apagar sua conta e sala de troféus do 38-0? Essa ação não cancela assinaturas ativas na Apple/Google.',
-            'Delete your 38-0 account and trophy room? This does not cancel active Apple/Google subscriptions.',
-            '¿Borrar tu cuenta y sala de trofeos de 38-0? Esto no cancela suscripciones activas de Apple/Google.')
-        : L('Apagar sua conta e sala de troféus do 38-0? Essa ação não cancela assinaturas ativas nos provedores de pagamento.',
-            'Delete your 38-0 account and trophy room? This does not cancel active subscriptions with payment providers.',
-            '¿Borrar tu cuenta y sala de trofeos de 38-0? Esto no cancela suscripciones activas con proveedores de pago.')
-    if (!confirm(warning)) return
+  const deleteAccount = (event: MouseEvent<HTMLButtonElement>) => confirmedAction(event.currentTarget, {
+    ...accountDeletionQuestion(auth),
+    confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
+    danger: true,
+    surface: 'account_delete',
+  }, removeAccount)
+
+  const removeAccount = async () => {
     void nativeImpact(ImpactStyle.Medium)
     if (blockNativeOffline()) return
     setBusy(true); setMsg(null)

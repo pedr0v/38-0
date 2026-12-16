@@ -52,8 +52,10 @@ describe('account deletion compliance', () => {
   })
 
   it('keeps the account UI clear that deletion is separate from provider cancellation', () => {
-    const account = read('src/components/AccountModal.tsx')
+    // The drawer asks the question of src/accountDeletion.ts.
+    const account = read('src/components/AccountModal.tsx') + read('src/accountDeletion.ts')
 
+    expect(account).toContain('accountDeletionQuestion(auth)')
     expect(account).toContain('Delete your 38-0 account and trophy room?')
     expect(account).toContain('This does not cancel active Apple/Google subscriptions.')
     expect(account).toContain('This does not cancel active subscriptions with payment providers.')

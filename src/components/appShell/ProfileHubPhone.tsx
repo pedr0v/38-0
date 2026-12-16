@@ -1,5 +1,5 @@
 import { useState, type SyntheticEvent } from 'react'
-import { accountDeletionWarning } from '../../accountDeletion'
+import { accountDeletionQuestion } from '../../accountDeletion'
 import { accountName } from '../../accountName'
 import { trackEvent } from '../../analytics'
 import { useAuth } from '../../authContext'
@@ -177,8 +177,7 @@ export function ProfileHubPhone({
     if (leaving) return
     setDeleteError(null)
     const yes = await askConfirm({
-      title: L('Excluir conta?', 'Delete account?', '¿Borrar la cuenta?'),
-      text: accountDeletionWarning(auth),
+      ...accountDeletionQuestion(auth),
       confirmLabel: L('Excluir conta', 'Delete account', 'Borrar cuenta'),
       danger: true,
       surface: 'profile_hub_delete',

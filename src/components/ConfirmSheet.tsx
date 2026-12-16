@@ -102,7 +102,7 @@ export function ConfirmSheetHost() {
         <p id="notice-sheet-text">{current.request.text}</p>
         <div className="confirm-sheet-actions">
           <button type="button" className="btn green" onClick={() => answer(false)}>
-            {current.request.okLabel ?? L('Entendi', 'Got it', 'Entendido')}
+            {L('Entendi', 'Got it', 'Entendido')}
           </button>
         </div>
       </div>

@@ -22,8 +22,6 @@ export type ConfirmHost = (request: ConfirmRequest) => Promise<boolean>
 export interface NoticeRequest {
   /** What happened and what to do. It is also the whole text of the browser's alert(). */
   text: string
-  /** The one button. "Got it" when there is none. */
-  okLabel?: string
   /** The screen that tells, for the `sheet_open` event (a slug). */
   surface?: string
 }

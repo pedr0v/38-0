@@ -334,6 +334,51 @@ describe('the notice with one button', () => {
     expect(harness.sheets).toEqual([['notice', undefined], ['confirm', undefined]])
   })
 
+  it('closes only itself on one Back, and hands the focus to the question behind it, then back to the opener', async () => {
+    mount(<button type="button">Jogar</button>, { shell: true })
+    const opener = screen.getByRole('button', { name: 'Jogar' })
+    opener.focus()
+    const closed = tell({ text })
+    await sheet(text)
+    let answer!: Promise<boolean>
+    act(() => { answer = askConfirm({ title: 'Abandonar a campanha?' }) as Promise<boolean> })
+    act(() => { window.dispatchEvent(new PopStateEvent('popstate', { state: null })) })
+    await expect(closed).resolves.toBeUndefined()
+    // The same Back does not reach the question: it is on screen, unanswered.
+    const question = await sheet('Abandonar a campanha?')
+    expect(screen.getAllByRole('dialog')).toHaveLength(1)
+    expect(await settled(answer)).toBe(false)
+    // A sheet of its own: it takes the focus, which the notice gave back to the opener on closing.
+    await waitFor(() => expect(question.contains(document.activeElement)).toBe(true))
+    fireEvent.click(within(question).getByRole('button', { name: 'Cancelar' }))
+    await expect(answer).resolves.toBe(false)
+    noSheet()
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('answers no to a question waiting behind it when a newer one is asked, which never shows the first', async () => {
+    mount(null, { shell: true })
+    const closed = tell({ text, surface: 'daily_archive' })
+    const notice = await sheet(text)
+    let first!: Promise<boolean>
+    let second!: Promise<boolean>
+    act(() => { first = askConfirm({ title: 'Primeira?', surface: 'first' }) as Promise<boolean> })
+    act(() => { second = askConfirm({ title: 'Segunda?', surface: 'second' }) as Promise<boolean> })
+    // The first question is answered no while the notice is still up, and the notice stays.
+    expect(await settled(first)).toBe(true)
+    await expect(first).resolves.toBe(false)
+    expect(screen.getByRole('dialog', { name: text })).toBe(notice)
+    expect(await settled(second)).toBe(false)
+    fireEvent.click(within(notice).getByRole('button', { name: 'Entendi' }))
+    await expect(closed).resolves.toBeUndefined()
+    const question = await sheet('Segunda?')
+    expect(screen.queryByRole('dialog', { name: 'Primeira?' })).toBeNull()
+    fireEvent.click(within(question).getByRole('button', { name: 'Confirmar' }))
+    await expect(second).resolves.toBe(true)
+    noSheet()
+    expect(harness.sheets).toEqual([['notice', 'daily_archive'], ['confirm', 'second']])
+  })
+
   it('closes when the shell goes off, and the next one is the browser alert', async () => {
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
     const view = mount(null, { shell: true })

@@ -19,6 +19,7 @@ import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../na
 import { useNativeBackHandler } from '../nativeBack'
 import { nativeOffline } from '../network'
 import { failureMessage } from '../backendStatus'
+import { sendCodeFailureMessage, thrownSignInFailure, verifyCodeFailureMessage } from '../signInFailure'
 import {
   CAPTCHA_BRIDGE_READY_TIMEOUT_MS, captchaBridgeUrl, loadTurnstile, readCaptchaBridgeMessage, resetCaptchaBridge,
   turnstileSiteKey,
@@ -481,7 +482,7 @@ export function AccountModal({
     if (!captchaBridgeActive || captchaBridgeReady) return
     const timer = window.setTimeout(() => {
       setCaptchaBridgeTimedOut(true)
-      trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'captcha_bridge_timeout' })
+      trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'captcha_bridge_timeout', reason: 'captcha' })
     }, CAPTCHA_BRIDGE_READY_TIMEOUT_MS)
     return () => window.clearTimeout(timer)
   }, [captchaBridgeActive, captchaBridgeReady, captchaBridgeAttempt])
@@ -684,14 +685,14 @@ export function AccountModal({
     if (busy || !email.trim()) return
     // Supabase Auth rejects a code request without a token. Do not send it.
     if (captchaRequired && !captchaToken) {
-      trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'captcha_missing' })
+      trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'captcha_missing', reason: 'captcha' })
       return
     }
     trackAuthMethod('email_code')
     trackEvent('auth_code_requested', { surface: 'account_modal', checkout_pending: !!pendingCheckout })
     void nativeImpact(ImpactStyle.Light)
     setBusy(true); setMsg(null)
-    const r = await auth.signInWithEmail(email.trim(), captchaToken ?? undefined)
+    const r = await auth.signInWithEmail(email.trim(), captchaToken ?? undefined).catch(thrownSignInFailure)
     setBusy(false)
     resetCaptcha()
     if (r.ok) {
@@ -699,17 +700,9 @@ export function AccountModal({
       void nativeNotify(NotificationType.Success)
       setStep('code')
     } else {
-      trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'request_code' })
+      trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'request_code', reason: r.reason ?? 'other' })
       void nativeNotify(NotificationType.Error)
-      if (r.error && /captcha/i.test(r.error)) {
-        setMsg(L(
-          'A verificação anti-robô expirou. Confirme de novo e toque em Enviar código.',
-          'The anti-robot check expired. Confirm it again and tap Send code.',
-          'La verificación anti-robot expiró. Confírmala de nuevo y toca Enviar código.',
-        ))
-        return
-      }
-      setMsg(failureMessage(L('Não consegui enviar o código.', 'Couldn\'t send the code.', 'No pude enviar el código.'), r.error))
+      setMsg(sendCodeFailureMessage(r.reason, r.error))
     }
   }
 
@@ -717,7 +710,7 @@ export function AccountModal({
     if (code.trim().length < 6) return
     void nativeImpact(ImpactStyle.Light)
     setBusy(true); setMsg(null)
-    const r = await auth.verifyEmailCode(email.trim(), code.trim())
+    const r = await auth.verifyEmailCode(email.trim(), code.trim()).catch(thrownSignInFailure)
     setBusy(false)
     if (r.ok) {
       // is_new_account goes to PostHog only (3rd argument): the GA4 payload stays the same.
@@ -725,9 +718,9 @@ export function AccountModal({
       void nativeNotify(NotificationType.Success)
     }
     else {
-      trackEvent('auth_failed', { surface: 'account_modal', method: 'email_code', stage: 'verify_code' })
+      trackEvent('auth_failed', { surface: 'account_modal', method: 'email_code', stage: 'verify_code', reason: r.reason ?? 'other' })
       void nativeNotify(NotificationType.Error)
-      setMsg(L('Código inválido ou expirado. Tenta de novo.', 'Invalid or expired code. Try again.', 'Código inválido o vencido. Intenta otra vez.'))
+      setMsg(verifyCodeFailureMessage(r.reason, r.error))
     }
     // On success, onAuthStateChange swaps this modal to the signed-in view automatically.
   }

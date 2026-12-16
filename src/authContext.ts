@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import type { BillingProvider } from './billing'
+import type { SignInFailure } from './signInFailure'
 
 export interface AuthValue {
   ready: boolean // The session is resolved.
@@ -37,9 +38,10 @@ export interface AuthValue {
   favoriteClubPrompted: boolean // the player answered the favorite club prompt; true until the profile loads
   cloudEnabled: boolean
   wakeAuth: () => void
-  signInWithEmail: (email: string, captchaToken?: string) => Promise<{ ok: boolean; error?: string }> // sends the code
+  // Sends the code. `reason` is the cause of a failure, here and in verifyEmailCode (src/signInFailure.ts).
+  signInWithEmail: (email: string, captchaToken?: string) => Promise<{ ok: boolean; error?: string; reason?: SignInFailure }>
   // Six-digit OTP or longer store-review credential. isNewAccount (analytics only): first sign-in.
-  verifyEmailCode: (email: string, token: string) => Promise<{ ok: boolean; error?: string; isNewAccount?: boolean }>
+  verifyEmailCode: (email: string, token: string) => Promise<{ ok: boolean; error?: string; reason?: SignInFailure; isNewAccount?: boolean }>
   signInWithGoogle: () => Promise<{ ok: boolean; error?: string }>
   signInWithApple: () => Promise<{ ok: boolean; error?: string }>
   signOut: () => Promise<void>

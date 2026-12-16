@@ -11,7 +11,11 @@
   overflow-wrap: anywhere;
 }
 .confirm-sheet-body p { margin: 0; font: 400 16px/1.45 'Archivo Narrow', sans-serif; }
-.confirm-sheet-actions { display: grid; gap: 10px; margin-top: 8px; }
+.confirm-sheet-actions { display: grid; gap: 10px; margin-top: 8px; animation: confirm-sheet-hold 400ms; }
+/* On a phone the sheet rises under the finger that opened it, and its buttons pass below a link at
+   the bottom of the screen ("Delete account"): the second tap of a double tap would answer yes.
+   For its first moments the buttons take no tap. It is no movement, so reduced motion keeps it. */
+@keyframes confirm-sheet-hold { from, to { pointer-events: none; } }
 .confirm-sheet .btn { width: 100%; min-height: 50px; white-space: normal; }
 
 @media (max-width: 640px) {

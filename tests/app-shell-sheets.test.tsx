@@ -766,8 +766,19 @@ describe('the stamp detail of the Passport', () => {
 
 describe('the styles of the sheets', () => {
   const css = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-  // Every selector of a rule (the at-rules aside).
-  const selectors = (code: string) => [...code.matchAll(/(^|[{}])\s*([^{}@]+?)\s*\{/g)].flatMap((match) => match[2].split(',').map((selector) => selector.trim())).filter(Boolean)
+  // Every selector of a rule (the at-rules and the steps of a @keyframes aside).
+  const selectors = (code: string) => [...code.matchAll(/(^|[{}])\s*([^{}@]+?)\s*\{/g)].flatMap((match) => match[2].split(',').map((selector) => selector.trim())).filter((selector) => selector && !/^(?:from|to|[\d.]+%)$/.test(selector))
+
+  // On a phone the sheet rises under the finger: the second tap of a double tap on "Apagar conta",
+  // at the bottom of the account drawer, landed on the red button of its own question.
+  it('the buttons of a confirmation take no tap while the sheet comes in', () => {
+    const code = css('src/components/ConfirmSheet.css')
+    expect(code).toMatch(/\.confirm-sheet-actions \{[^}]*animation: confirm-sheet-hold 400ms;/)
+    expect(code).toMatch(/@keyframes confirm-sheet-hold \{ from, to \{ pointer-events: none; \} \}/)
+    // The sheet has arrived before the hold ends.
+    const rise = css('src/components/OverlaySheet.css').match(/overlay-sheet-from-bottom (\d+)ms/)
+    expect(Number(rise?.[1])).toBeLessThan(400)
+  })
 
   it.each([
     ['src/components/ConfirmSheet.css', ['.confirm-sheet']],

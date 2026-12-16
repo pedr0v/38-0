@@ -17,7 +17,11 @@ export interface ConfirmRequest {
   surface?: string
 }
 
-export type ConfirmHost = (request: ConfirmRequest) => Promise<boolean>
+/**
+ * `signal`, when given, withdraws the question: the sheet closes, the answer is no, and the other
+ * questions and notices in the queue keep their place.
+ */
+export type ConfirmHost = (request: ConfirmRequest, signal?: AbortSignal) => Promise<boolean>
 
 export interface NoticeRequest {
   /** What happened and what to do. It is also the whole text of the browser's alert(). */
@@ -42,10 +46,11 @@ export function setConfirmHost(next: ConfirmHost): () => void {
 /**
  * Asks the player. With the shell off the browser's confirm() answers before this returns: `true`
  * or `false`. In the app shell the question is a sheet: the promise of its answer, and closing the
- * sheet answers no.
+ * sheet answers no. An aborted `signal` withdraws the question: no, and the sheet closes.
  */
-export function askConfirm(request: ConfirmRequest): boolean | Promise<boolean> {
-  if (host) return host(request)
+export function askConfirm(request: ConfirmRequest, signal?: AbortSignal): boolean | Promise<boolean> {
+  if (signal?.aborted) return false
+  if (host) return host(request, signal)
   return window.confirm(request.text ? `${request.title} ${request.text}` : request.title)
 }
 

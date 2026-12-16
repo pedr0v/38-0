@@ -138,7 +138,11 @@ export function OverlaySheet({
     scrollLocks += 1
     // Before the focus below: the first node of a sheet can be a text field.
     watchSheetFields()
-    ;(focusableIn(panel)[0] ?? panel).focus({ preventScroll: true })
+    // The first focusable node takes the focus, or the one the content marks with
+    // data-sheet-initial-focus (the cancel button of a question that drops something).
+    const focusable = focusableIn(panel)
+    ;(focusable.find((node) => node.hasAttribute('data-sheet-initial-focus')) ?? focusable[0] ?? panel)
+      .focus({ preventScroll: true })
 
     // The panel handles the keys of its own content (see onPanelKeyDown). This listener handles a
     // key whose target is outside every modal dialog, for example after the focused node left the

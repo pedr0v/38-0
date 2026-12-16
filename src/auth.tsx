@@ -549,12 +549,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setNativeStoreUserId(null)
   }
 
-  const deleteAccount = async () => {
+  // `account` is the one the player was asked about. Another tab can sign in as someone else, or
+  // sign out, while the question is open: then nothing is deleted. The call carries the token of
+  // the session read here, so it cannot pick up a session adopted while it starts.
+  const deleteAccount = async (account: string | null) => {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
-    const { error } = await supabase.functions.invoke('delete-account', { body: {} })
+    if (!account) return { ok: false, error: 'account-changed' }
+    const { data } = await supabase.auth.getSession()
+    const current = data.session
+    if (!current || current.user.id !== account || identityRef.current !== account) {
+      console.warn('[auth] delete-account refused: the session is no longer the account that was asked about')
+      return { ok: false, error: 'account-changed' }
+    }
+    const { error } = await supabase.functions.invoke('delete-account', {
+      body: {},
+      headers: { Authorization: `Bearer ${current.access_token}` },
+    })
     if (error) return { ok: false, error: failureCause(error) }
-    await signOut()
+    // Signs out the deleted account only: a session another tab adopted meanwhile stays.
+    if (identityRef.current === account) await signOut()
     return { ok: true }
   }
 

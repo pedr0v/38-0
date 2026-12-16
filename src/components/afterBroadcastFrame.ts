@@ -19,11 +19,14 @@ export function broadcastElementInView(element: HTMLElement | null): boolean {
 
 // A pitch fence covers the WebGL draw. A shootout overlay instead prefers its
 // own paint entry, or a visible rendering opportunity without Element Timing.
+// With `releaseOutOfView`, an overlay the player scrolled away from settles unconfirmed on
+// the next rendering opportunity instead of holding the moment for the whole timeout.
 export function afterBroadcastFrame(
   element: HTMLElement | null,
   identifier: string,
   onSettled: (presented: boolean) => void,
   mode: BroadcastFrameMode = 'radio',
+  { releaseOutOfView = false }: { releaseOutOfView?: boolean } = {},
 ): () => void {
   let observer: PerformanceObserver | undefined
   let frame: number | undefined
@@ -60,6 +63,10 @@ export function afterBroadcastFrame(
         return
       }
       overlayFrameSeen = true
+    } else if (releaseOutOfView && !document.hidden) {
+      // Nobody can see this frame: waiting for it only slows the moment down.
+      finish(false)
+      return
     } else {
       overlayFrameSeen = false
       overlayVisibleSince = undefined

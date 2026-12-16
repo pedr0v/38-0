@@ -198,3 +198,65 @@ it('waits for new visible frames when Element Timing reports an empty intersecti
   vi.advanceTimersByTime(48)
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
 })
+
+const belowFold = () => new DOMRect(0, window.innerHeight + 1, 10, 10)
+
+it.each([true, false])('releases an overlay out of view on its next rendering opportunity when asked (Element Timing support: %s)', supported => {
+  vi.useFakeTimers()
+  stubElementTiming(supported)
+  const score = visibleScore()
+  vi.mocked(score.getBoundingClientRect).mockReturnValue(belowFold())
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay', { releaseOutOfView: true })
+
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.advanceTimersToNextFrame()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+  vi.runAllTimers()
+  expect(onSettled).toHaveBeenCalledOnce()
+})
+
+it('releases an overlay the player scrolls away from while it waits', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  let nextFrame: FrameRequestCallback = () => {}
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    nextFrame = callback
+    return 1
+  })
+  const score = visibleScore()
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay', { releaseOutOfView: true })
+
+  nextFrame(16)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.mocked(score.getBoundingClientRect).mockReturnValue(belowFold())
+  nextFrame(32)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})
+
+it('still confirms an overlay in view when asked to release one out of view', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  const onSettled = vi.fn()
+  afterBroadcastFrame(visibleScore(), 'goal', onSettled, 'overlay', { releaseOutOfView: true })
+
+  vi.advanceTimersByTime(64)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.advanceTimersByTime(48)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(true)
+})
+
+it('keeps a hidden page waiting for the timeout even when asked to release an overlay out of view', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  const score = visibleScore()
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay', { releaseOutOfView: true })
+
+  vi.advanceTimersByTime(1000)
+  expect(onSettled).not.toHaveBeenCalled()
+  vi.runAllTimers()
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})

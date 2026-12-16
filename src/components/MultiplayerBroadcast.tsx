@@ -438,7 +438,7 @@ export function MultiplayerBroadcast({
             announce(cue)
             index++
             advance()
-          }, 'overlay')
+          }, 'overlay', { releaseOutOfView: true })
           return
         }
         announce(cue)

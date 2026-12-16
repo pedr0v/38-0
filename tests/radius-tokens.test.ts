@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { declared, parseRules, selectorsOf, type CssRule } from './css-rules'
+import { declarations, declared, parseRules, selectorsOf, unwrapSupports, type CssRule } from './css-rules'
 
 const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
 const rulesOf = (path: string) => parseRules(read(path)).filter((rule) => !rule.keyframes)
@@ -207,5 +207,77 @@ describe('radius tokens', () => {
     const overlay = find(INDEX, '.callup-overlay')
     expect(overlay['align-items']).toBeUndefined()
     expect(find(INDEX, '.callup-overlay > *')['margin-block']).toBe('auto')
+  })
+})
+
+// The main stylesheet and the Career sheets: neighbouring cards and buttons had corners written by
+// hand (3, 5, 6, 7 and 10px) and rounded differently. A value equal to a token is the token; a value
+// off the scale took the token its neighbours of the same kind use (a top-level card --radius-lg, an
+// inner card or a popup --radius-md, a button, a field or a tag --radius-sm; the Career fields
+// --radius-md, like the Career fields already on the scale). What stays by hand is listed with why.
+describe('radius tokens · no hand-written corner in the main and Career sheets', () => {
+  const SHEETS = [
+    'src/index.css',
+    'src/components/career/CareerSeasonDesk.css',
+    'src/screens/CareerHub.css',
+    'src/screens/CareerDraft.css',
+  ]
+  const KEPT: Record<string, string> = {
+    '.tie-row .tie-team-line': 'a thin row highlight inside the tie box, not a card',
+    '.forma-cell': 'a drawn bar of the form chart',
+    '.admin-chart-legend i': 'a 9px colour swatch of a chart legend',
+    '.admin-method-label i': 'a 9px colour swatch of a chart legend',
+  }
+  /** Passport, arena, patron, season and series frames, and the art drawn in them, keep their shapes. */
+  const isFrame = (selector: string) => /frame/.test(selector)
+  /** A token, a circle, a square or an inherited corner: no length written by hand. */
+  const scaled = (value: string) => value
+    .replace(/calc\([^)]*\)/g, (calc) => (/var\(--radius-(sm|md|lg|pill)\)/.test(calc) ? '' : calc))
+    .replace(/var\(--radius-(sm|md|lg|pill)\)/g, '')
+    .split(/\s+/)
+    .every((part) => ['', '50%', '0', 'inherit'].includes(part))
+  const radii = (file: string) => parseRules(unwrapSupports(read(file)))
+    .filter((rule) => !rule.keyframes)
+    .flatMap((rule) => declarations(rule.body)
+      .filter(({ property }) => /^border(-[a-z]+)*-radius$/.test(property))
+      .map(({ value }) => ({ selectors: selectorsOf(rule.selector), media: rule.media, value })))
+
+  it.each(SHEETS)('leaves no hand-written corner outside the kept list in %s', (file) => {
+    const loose = radii(file)
+      .filter(({ value }) => !scaled(value))
+      .filter(({ selectors }) => !selectors.every((selector) => isFrame(selector) || selector in KEPT))
+    expect(loose).toEqual([])
+  })
+
+  it('keeps every listed exception in use', () => {
+    const used = new Set(SHEETS.flatMap((file) => radii(file).filter(({ value }) => !scaled(value)).flatMap(({ selectors }) => selectors)))
+    for (const selector of Object.keys(KEPT)) expect(used, selector).toContain(selector)
+  })
+
+  it('gives the Career cards, fields and tags the corner of their neighbours', () => {
+    const draft = rulesOf('src/screens/CareerDraft.css')
+    const hub = rulesOf('src/screens/CareerHub.css')
+    for (const card of ['.career-draft-bars', '.career-draft-card', '.career-draft-done-box', '.career-draft-roster']) {
+      expect(find(draft, card)['border-radius'], card).toBe('var(--radius-lg)')
+    }
+    expect(find(DESK, '.career-desk')['border-radius']).toBe('var(--radius-lg)')
+    expect(find(DESK, '.career-desk-kpi')['border-radius']).toBe('var(--radius-md)')
+    expect(find(DESK, '.career-desk-item')['border-radius']).toBe('var(--radius-md)')
+    for (const field of ['.career-create input', '.career-bid-form input', '.career-tactics-grid select']) {
+      expect(find(hub, field)['border-radius'], field).toBe('var(--radius-md)')
+    }
+    expect(find(DESK, '.career-desk-bid-form input')['border-radius']).toBe('var(--radius-md)')
+    expect(find(DESK, '.career-desk-form-grid select')['border-radius']).toBe('var(--radius-md)')
+    expect(find(draft, '.career-draft-pos')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(draft, '.career-draft-chip')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(hub, '.career-news-tag')['border-radius']).toBe('var(--radius-sm)')
+  })
+
+  it('gives the admin analytics cards, controls and tooltip the scale', () => {
+    expect(find(INDEX, '.admin-analytics-stat')['border-radius']).toBe('var(--radius-lg)')
+    expect(find(INDEX, '.admin-analytics-filters')['border-radius']).toBe('var(--radius-lg)')
+    expect(find(INDEX, '.admin-analytics-filters input')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(INDEX, '.admin-apply-filter')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(INDEX, '.admin-chart-tooltip')['border-radius']).toBe('var(--radius-md)')
   })
 })

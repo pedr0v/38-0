@@ -4,7 +4,7 @@
   margin: 12px 0;
   padding: 14px 16px;
   border: 2px solid var(--ink);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--paper-card);
   box-shadow: var(--shadow);
 }
@@ -31,7 +31,7 @@
 .career-desk-window {
   padding: 4px 10px;
   border: 1.5px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font: 700 0.74rem/1.2 var(--font-mono, monospace);
 }
 
@@ -60,7 +60,7 @@
   gap: 2px;
   padding: 8px 10px;
   border: 1px solid rgba(var(--ink-rgb), 0.25);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -101,7 +101,7 @@
   height: 18px;
   margin-left: 6px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--yellow);
   border: 1px solid var(--ink);
   color: #111;
@@ -219,7 +219,7 @@
 .career-desk-xp-bar {
   width: 46px;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(var(--ink-rgb), 0.15);
   overflow: hidden;
 }
@@ -260,7 +260,7 @@
   min-height: 44px;
   padding: 6px 8px;
   border: 2px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -268,7 +268,7 @@
 
 .career-desk-banner {
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(32, 148, 72, 0.14);
   font-size: 0.85rem;
 }
@@ -307,7 +307,7 @@
 
 .career-desk-mission-chip {
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(var(--ink-rgb), 0.3);
   background: var(--paper);
   font-size: 0.78rem;
@@ -325,7 +325,7 @@
   gap: 12px;
   padding: 10px 12px;
   border: 1px solid rgba(var(--ink-rgb), 0.28);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -366,7 +366,7 @@
   min-height: 34px;
   padding: 4px 8px;
   border: 2px solid var(--ink);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--ink);
   font: inherit;
@@ -394,7 +394,7 @@
 .career-desk-news-tag {
   padding: 1px 6px;
   border: 1px solid var(--ink);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font: 700 0.72rem/1.3 var(--font-mono, monospace);
 }
 
@@ -417,7 +417,7 @@
 
 .career-press-outlet {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(var(--ink-rgb), 0.28);
   font: 700 0.68rem/1.3 var(--font-mono, monospace);
   text-transform: uppercase;

@@ -43,7 +43,7 @@
   gap: 12px;
   padding: 14px 16px;
   border: 2px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--paper-card);
   box-shadow: var(--shadow);
 }
@@ -65,7 +65,7 @@
 
 .career-draft-meter {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(var(--ink-rgb), 0.14);
   overflow: hidden;
 }
@@ -91,7 +91,7 @@
   place-items: center;
   padding: 6px 4px;
   border: 1px solid rgba(var(--ink-rgb), 0.28);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper);
 }
 
@@ -113,7 +113,7 @@
   margin: 0;
   padding: 10px 14px;
   border: 2px solid var(--red);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(210, 45, 45, 0.08);
   font-size: 0.88rem;
   font-weight: 700;
@@ -146,7 +146,7 @@
   gap: 12px;
   padding: 16px;
   border: 2px solid var(--ink);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--paper-card);
   box-shadow: var(--shadow);
 }
@@ -166,7 +166,7 @@
 
 .career-draft-pos {
   padding: 3px 8px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   border: 1.5px solid var(--ink);
   font: 800 0.74rem/1.2 var(--font-mono, monospace);
   background: var(--paper);
@@ -183,7 +183,7 @@
   gap: 5px;
   padding: 4px 10px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--yellow);
   color: #111;
 }
@@ -224,7 +224,7 @@
 
 .career-draft-meta span {
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: rgba(var(--ink-rgb), 0.08);
 }
 
@@ -262,7 +262,7 @@
   gap: 12px;
   padding: 24px;
   border: 2px solid var(--ink);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--paper-card);
   box-shadow: var(--shadow);
 }
@@ -280,7 +280,7 @@
 .career-draft-roster {
   padding: 14px 16px;
   border: 2px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--paper-card);
   display: grid;
   gap: 10px;
@@ -303,7 +303,7 @@
   gap: 5px;
   padding: 4px 8px;
   border: 1px solid rgba(var(--ink-rgb), 0.3);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--paper);
   font-size: 0.8rem;
 }

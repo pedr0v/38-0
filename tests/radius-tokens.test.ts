@@ -175,6 +175,7 @@ describe('radius tokens', () => {
       'src/components/appShell/ProfileHubPhone.css',
       'src/components/appShell/AppKit.css',
       'src/components/OverlaySheet.css',
+      'src/screens/AdminDashboard.css',
     ]
     expect(files.flatMap((file) => silentSquareCorners(read(file)).map((line) => `${file}:${line}`))).toEqual([])
   })
@@ -215,12 +216,14 @@ describe('radius tokens', () => {
 // off the scale took the token its neighbours of the same kind use (a top-level card --radius-lg, an
 // inner card or a popup --radius-md, a button, a field or a tag --radius-sm; the Career fields
 // --radius-md, like the Career fields already on the scale). What stays by hand is listed with why.
-describe('radius tokens · no hand-written corner in the main and Career sheets', () => {
+// The admin sheet holds the panel's rules that left the main stylesheet, under the same check.
+describe('radius tokens · no hand-written corner in the main, Career and admin sheets', () => {
   const SHEETS = [
     'src/index.css',
     'src/components/career/CareerSeasonDesk.css',
     'src/screens/CareerHub.css',
     'src/screens/CareerDraft.css',
+    'src/screens/AdminDashboard.css',
   ]
   const KEPT: Record<string, string> = {
     '.tie-row .tie-team-line': 'a thin row highlight inside the tie box, not a card',
@@ -274,10 +277,11 @@ describe('radius tokens · no hand-written corner in the main and Career sheets'
   })
 
   it('gives the admin analytics cards, controls and tooltip the scale', () => {
-    expect(find(INDEX, '.admin-analytics-stat')['border-radius']).toBe('var(--radius-lg)')
-    expect(find(INDEX, '.admin-analytics-filters')['border-radius']).toBe('var(--radius-lg)')
-    expect(find(INDEX, '.admin-analytics-filters input')['border-radius']).toBe('var(--radius-sm)')
-    expect(find(INDEX, '.admin-apply-filter')['border-radius']).toBe('var(--radius-sm)')
-    expect(find(INDEX, '.admin-chart-tooltip')['border-radius']).toBe('var(--radius-md)')
+    const admin = rulesOf('src/screens/AdminDashboard.css')
+    expect(find(admin, '.admin-analytics-stat')['border-radius']).toBe('var(--radius-lg)')
+    expect(find(admin, '.admin-analytics-filters')['border-radius']).toBe('var(--radius-lg)')
+    expect(find(admin, '.admin-analytics-filters input')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(admin, '.admin-apply-filter')['border-radius']).toBe('var(--radius-sm)')
+    expect(find(admin, '.admin-chart-tooltip')['border-radius']).toBe('var(--radius-md)')
   })
 })

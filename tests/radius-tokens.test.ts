@@ -40,6 +40,64 @@ function silentSquareCorners(source: string): number[] {
   return silent
 }
 
+/**
+ * The plain rules of a CSS text: the blocks of `@supports`, `@layer` and `@container` opened (their
+ * rules read as if the block were not there; `@media` keeps its query) and nested rules taken out of
+ * their parent, `&` read as the parent and a selector with no `&` as a descendant of it.
+ */
+function flatRules(css: string): CssRule[] {
+  let text = unwrapSupports(css.replace(/\/\*[\s\S]*?\*\//g, ''))
+  // `@layer a, b;` only orders the layers.
+  text = text.replace(/@layer[^{};]*;/g, '')
+  for (let at = text.search(/@(layer|container)\b/); at !== -1; at = text.search(/@(layer|container)\b/)) {
+    const open = text.indexOf('{', at)
+    let depth = 1
+    let close = open + 1
+    for (; close < text.length && depth > 0; close++) {
+      if (text[close] === '{') depth++
+      else if (text[close] === '}') depth--
+    }
+    text = text.slice(0, at) + text.slice(open + 1, close - 1) + text.slice(close)
+  }
+  const flat: CssRule[] = []
+  const take = (rules: CssRule[], parent: string | null, parentMedia: string | null) => {
+    for (const rule of rules) {
+      if (rule.keyframes) continue
+      const selector = parent === null ? rule.selector : selectorsOf(rule.selector)
+        .map((nested) => nested.includes('&') ? nested.replaceAll('&', `:is(${parent})`) : `:is(${parent}) ${nested}`)
+        .join(', ')
+      const media = [parentMedia, rule.media].filter(Boolean).join(' ') || null
+      // The rule's own declarations, and its nested rules apart.
+      let own = ''
+      let nested = ''
+      let depth = 0
+      let start = 0
+      for (let i = 0; i < rule.body.length; i++) {
+        const char = rule.body[i]
+        if (char === '{') {
+          if (depth === 0) {
+            const head = Math.max(rule.body.lastIndexOf(';', i), rule.body.lastIndexOf('}', i)) + 1
+            own += rule.body.slice(start, Math.max(head, start))
+            start = Math.max(head, start)
+          }
+          depth++
+        } else if (char === '}' && --depth === 0) {
+          nested += rule.body.slice(start, i + 1)
+          start = i + 1
+        }
+      }
+      own += rule.body.slice(start)
+      flat.push({ ...rule, selector, media, body: own })
+      if (nested) take(parseRules(nested), selector, media)
+    }
+  }
+  take(parseRules(text), null, null)
+  return flat
+}
+
+/** How many corner declarations a CSS text writes, wherever they sit. Text inside comments is ignored. */
+const cornersWritten = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '').match(/(?<![-\w])border(-[a-z]+)*-radius\s*:/g)?.length ?? 0
+
 const MOBILE = '@media (max-width: 640px)'
 const DESKTOP = '@media (min-width: 641px)'
 
@@ -334,8 +392,7 @@ describe('radius tokens · no hand-written corner in any stylesheet', () => {
     .replace(/var\(--radius-(sm|md|lg|pill)\)/g, '')
     .split(/\s+/)
     .every((part) => ['', '50%', '0', 'inherit'].includes(part))
-  const radiiOf = (css: string) => parseRules(unwrapSupports(css))
-    .filter((rule) => !rule.keyframes)
+  const radiiOf = (css: string) => flatRules(css)
     .flatMap((rule) => declarations(rule.body)
       .filter(({ property }) => /^border(-[a-z]+)*-radius$/.test(property))
       .map(({ value }) => ({ selectors: selectorsOf(rule.selector), media: rule.media, value })))
@@ -347,6 +404,42 @@ describe('radius tokens · no hand-written corner in any stylesheet', () => {
 
   it.each(SHEETS)('leaves no hand-written corner outside the kept list in %s', (file) => {
     expect(looseIn(read(file))).toEqual([])
+    // Every corner written in the sheet is one the check above read.
+    expect(radiiOf(read(file))).toHaveLength(cornersWritten(read(file)))
+  })
+
+  it('reads the corners inside @layer, @container and nested rules', () => {
+    for (const css of [
+      '@layer base{.zz{border-radius:6px}}',
+      '@layer base, app; @layer app{.zz{border-radius:6px}}',
+      '@container (min-width: 1px){.zz{border-radius:6px}}',
+      '@layer base{@container card (min-width: 1px){@media (min-width: 641px){.zz{border-radius:6px}}}}',
+      '.zz{color:red; .yy{border-radius:6px}}',
+      '.zz{color:red; &:hover{border-radius:6px}}',
+      '.zz{@media (min-width: 641px){.yy{border-radius:6px}}}',
+    ]) {
+      expect(looseIn(css), css).toHaveLength(1)
+      expect(radiiOf(css), css).toHaveLength(cornersWritten(css))
+    }
+    // A corner the readers above cannot place still shows in the count.
+    expect(cornersWritten('.zz{@media (min-width: 641px){border-radius:6px}}')).toBe(1)
+    expect(radiiOf('.zz{@media (min-width: 641px){border-radius:6px}}')).toHaveLength(0)
+    // Nested selectors keep their parent: a frame part nested in a frame stays exempt, a control does not.
+    expect(looseIn('.player-seat.is-champion-frame{ .player-seat-frame-icon{border-radius:2px} }')).toEqual([])
+    expect(looseIn('.player-seat.is-champion-frame{ & + .btn{border-radius:6px} }')).toHaveLength(1)
+  })
+
+  it('defines the radius tokens only on the plain :root of index.css and of the first-paint CSS', () => {
+    const html = read('index.html')
+    const critical = html.slice(html.indexOf('>', html.indexOf('<style id="critical-shell-css"')) + 1, html.indexOf('</style>'))
+    const definitions = (file: string, css: string) => flatRules(css)
+      .filter((rule) => declarations(rule.body).some(({ property }) => property.startsWith('--radius-')))
+      .map((rule) => `${file} ${rule.media ?? ''} ${rule.selector}`.replace(/\s+/g, ' '))
+    expect([...SHEETS.flatMap((file) => definitions(file, read(file))), ...definitions('index.html', critical)])
+      .toEqual(['src/index.css :root', 'index.html :root'])
+    for (const css of ['.x{--radius-sm:6px}', '@media (min-width: 9999px){:root{--radius-md:6px}}', '@layer base{:root{--radius-md:6px}}', '.x{ .y{--radius-sm:6px} }']) {
+      expect(definitions('src/x.css', css), css).toHaveLength(1)
+    }
   })
 
   it('reads every stylesheet of src/', () => {
@@ -362,11 +455,15 @@ describe('radius tokens · no hand-written corner in any stylesheet', () => {
     const html = readFileSync(resolve(__dirname, '../index.html'), 'utf8')
     const critical = html.slice(html.indexOf('>', html.indexOf('<style id="critical-shell-css"')) + 1, html.indexOf('</style>'))
     expect(looseIn(critical)).toEqual([])
-    const tokens = (css: string) => new Map([...css.matchAll(/(--radius-[a-z]+):\s*([^;]+);/g)].map((match) => [match[1], match[2]]))
+    // The tokens of the plain :root, not the last definition in the text: a redefinition inside a media
+    // query must not hide a different value on :root.
+    const tokens = (css: string) => find(parseRules(css), ':root')
     const here = tokens(critical)
     const used = new Set([...critical.matchAll(/var\((--radius-[a-z]+)\)/g)].map((match) => match[1]))
     expect(used.size).toBeGreaterThan(2)
-    for (const name of used) expect(here.get(name), name).toBe(tokens(read('src/index.css')).get(name))
+    for (const name of used) expect(here[name], name).toBe(tokens(read('src/index.css'))[name])
+    const shadowed = ':root{--radius-md: 6px}\n@media (min-width: 9999px) { :root { --radius-md: 8px; } }'
+    expect(tokens(shadowed)['--radius-md']).toBe('6px')
   })
 
   it('keeps every listed exception in use', () => {

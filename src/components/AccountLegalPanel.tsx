@@ -52,7 +52,8 @@ export function AccountLegalPanel({ page, onClose }: { page: AccountLegalPage; o
 
   const stepBackIntoFrame = (event: ReactKeyboardEvent) => {
     if (event.key !== 'Tab' || !event.shiftKey) return
-    // Keeps the shell from moving the focus itself: the default action of the key does it.
+    // The default action of the key moves the focus. When the shell hears the key the guard already
+    // has the focus, so its trap leaves it alone: this only keeps the shell out of it.
     event.stopPropagation()
     steppingBackRef.current = true
     guardRef.current?.focus()

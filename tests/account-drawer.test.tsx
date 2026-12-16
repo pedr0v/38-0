@@ -2206,6 +2206,17 @@ describe('account drawer · the legal document holds the focus', () => {
     await waitFor(() => expect(legalFrame().classList.contains('is-tabbed')).toBe(false))
   })
 
+  it('lays the document over the panel, after the foot and outside the scroll area', async () => {
+    // iOS kept the document inside the touch scroll area, and the member line of the foot painted over
+    // the bottom of its ring.
+    await openTerms(signedOut())
+    const legal = drawer().querySelector('.account-legal-panel')!
+    expect(legal.parentElement).toBe(drawer())
+    expect(legal.closest('.overlay-sheet-scroll')).toBeNull()
+    const foot = drawer().querySelector('.overlay-sheet-footer')!
+    expect(foot.compareDocumentPosition(legal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('takes the Tab stop of the scroll area away, where Firefox drew a clipped outline', async () => {
     renderDrawer(authValue())
     await act(async () => {})

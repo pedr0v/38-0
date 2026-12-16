@@ -30,6 +30,8 @@ export interface OverlaySheetProps {
   labelledBy: string
   /** Fixed area at the bottom of the panel, outside the scroll area. It has no padding: pad the content with var(--safe-bottom). */
   footer?: ReactNode
+  /** Laid over the whole panel, after the footer and outside the scroll area: a document that covers the sheet. iOS keeps a positioned box drawn inside a touch scroll area within that area, under the footer, even when it is placed on the panel. */
+  cover?: ReactNode
   /** Gap in px above the mobile sheet. 0 makes the sheet full screen. Default 70. */
   mobileTop?: number
   /** Firefox makes every scroll area a Tab stop, and Chromium one that holds no control. False takes that stop away: only for a sheet that always holds a control, whose focus scrolls the area with the keys. Default true. */
@@ -102,6 +104,7 @@ export function OverlaySheet({
   anchor,
   labelledBy,
   footer,
+  cover,
   mobileTop = 70,
   scrollTabStop = true,
   className,
@@ -308,6 +311,7 @@ export function OverlaySheet({
         />
         <div className="overlay-sheet-scroll" tabIndex={scrollTabStop ? undefined : -1}>{children}</div>
         {footer && <div className="overlay-sheet-footer">{footer}</div>}
+        {cover}
       </div>
     </div>,
     document.body,

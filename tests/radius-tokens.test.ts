@@ -241,22 +241,85 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
   const FRAME_PARTS = ['player-actions-profile-frame', 'player-seat-frame-icon']
   /** Drawn inside a frame only when a frame modifier sits on an ancestor of the selector. */
   const FRAME_ART = ['multiplayer-medal-icon']
-  /** The classes of the element a selector styles: its last compound, without `:not()` or pseudo-elements. */
-  const subjectClasses = (selector: string) => {
+  /** The compounds of a complex selector, split at its top-level combinators. */
+  const compoundsOf = (selector: string) => {
+    const compounds: string[] = []
     let depth = 0
     let start = 0
-    for (let i = 0; i < selector.length; i++) {
-      if (selector[i] === '(') depth++
-      else if (selector[i] === ')') depth--
-      else if (depth === 0 && /[\s>+~]/.test(selector[i])) start = i + 1
+    for (let i = 0; i <= selector.length; i++) {
+      const char = selector[i]
+      if (char === '(' || char === '[') depth++
+      else if (char === ')' || char === ']') depth--
+      else if (i === selector.length || (depth === 0 && /[\s>+~]/.test(char))) {
+        if (i > start) compounds.push(selector.slice(start, i))
+        start = i + 1
+      }
     }
-    return classesOf(selector.slice(start))
+    return compounds
   }
-  const classesOf = (selector: string) => [...selector.replace(/:not\([^()]*\)/g, '').matchAll(/\.([\w-]+)/g)].map(([, name]) => name)
+  /** The selectors of a list, split at its top-level commas. */
+  const alternativesOf = (list: string) => {
+    const alternatives: string[] = []
+    let depth = 0
+    let start = 0
+    for (let i = 0; i <= list.length; i++) {
+      const char = list[i]
+      if (char === '(' || char === '[') depth++
+      else if (char === ')' || char === ']') depth--
+      else if (i === list.length || (depth === 0 && char === ',')) {
+        alternatives.push(list.slice(start, i).trim())
+        start = i + 1
+      }
+    }
+    return alternatives
+  }
+  /**
+   * The parts of a compound: its own classes, and the selector lists of its `:is()` and `:where()`.
+   * `:not()`, `:has()` and every other function add nothing the element is sure to carry.
+   */
+  const partsOf = (compound: string) => {
+    const classes: string[] = []
+    const lists: string[] = []
+    for (let i = 0; i < compound.length; i++) {
+      if (compound[i] === '[') {
+        while (i < compound.length && compound[i] !== ']') i++
+      } else if (compound[i] === '.') {
+        const name = /^[\w-]+/.exec(compound.slice(i + 1))?.[0] ?? ''
+        classes.push(name)
+        i += name.length
+      } else if (compound[i] === ':') {
+        const pseudo = /^:{1,2}([\w-]+)/.exec(compound.slice(i))!
+        i += pseudo[0].length
+        if (compound[i] !== '(') { i--; continue }
+        let depth = 0
+        const open = i
+        for (; i < compound.length; i++) {
+          if (compound[i] === '(') depth++
+          else if (compound[i] === ')' && --depth === 0) break
+        }
+        if (pseudo[1] === 'is' || pseudo[1] === 'where') lists.push(compound.slice(open + 1, i))
+      }
+    }
+    return { classes, lists }
+  }
+  /**
+   * Whether the element a compound styles surely carries a class that passes `test`: one of its own, or
+   * one that the element each selector of an `:is()` or `:where()` in it styles carries.
+   */
+  const carries = (compound: string, test: (name: string) => boolean): boolean => {
+    const { classes, lists } = partsOf(compound)
+    return classes.some(test) || lists.some((list) => alternativesOf(list).every((alternative) => carries(compoundsOf(alternative).at(-1) ?? '', test)))
+  }
+  /** The classes named in a selector's subject (its last compound) and in the subjects of its `:is()` lists. */
+  const subjectClasses = (selector: string): string[] => {
+    const { classes, lists } = partsOf(compoundsOf(selector).at(-1) ?? '')
+    return [...classes, ...lists.flatMap((list) => alternativesOf(list).flatMap(subjectClasses))]
+  }
+  const isModifier = (name: string) => FRAME_MODIFIER.test(name)
   const isFrame = (selector: string) => {
-    const subject = subjectClasses(selector)
-    if (subject.some((name) => FRAME_MODIFIER.test(name) || FRAME_PARTS.includes(name))) return true
-    return subject.some((name) => FRAME_ART.includes(name)) && classesOf(selector).some((name) => FRAME_MODIFIER.test(name))
+    const subject = compoundsOf(selector).at(-1) ?? ''
+    if (carries(subject, (name) => isModifier(name) || FRAME_PARTS.includes(name))) return true
+    return carries(subject, (name) => FRAME_ART.includes(name)) && compoundsOf(selector).some((compound) => carries(compound, isModifier))
   }
   /** A token, a circle, a square or an inherited corner: no length written by hand. */
   const scaled = (value: string) => value
@@ -292,6 +355,9 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
       '.multiplayer-profile-avatar.player-actions-profile-frame{border-radius:24px 4px}',
       '.player-seat.is-black-2026-frame .player-seat-frame-icon::after{border-radius:2px}',
       '.multiplayer-medal.is-series-s5-frame .multiplayer-medal-icon::after{border-radius:3px}',
+      // Every selector of the :is() styles a frame.
+      '.player-seat:is(.is-champion-frame, .is-runner-up-frame)::before{border-radius:18px 4px}',
+      '.player-seat:where(.x .is-top-10-frame, .is-participant-frame){border-radius:18px 4px}',
     ]
     expect(looseIn(frames.join('\n'))).toEqual([])
     const controls = [
@@ -305,6 +371,12 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
       '.multiplayer-medal-icon{border-radius:6px}',
       // One frame in the list does not exempt a control listed with it.
       '.player-seat.is-champion-frame, .patron-frame-preview .btn{border-radius:6px}',
+      // A frame named only inside :has(), a nested :not() or an :is() the element may skip.
+      '.btn:has(.is-champion-frame){border-radius:6px}',
+      '.btn:not(:is(.is-champion-frame)){border-radius:6px}',
+      '.btn:is(.x .is-champion-frame, .y){border-radius:6px}',
+      '.btn:is(.is-champion-frame .x){border-radius:6px}',
+      '.btn:where(.is-champion-frame, .y){border-radius:6px}',
     ]
     for (const rule of controls) expect(looseIn(rule), rule).toHaveLength(1)
   })

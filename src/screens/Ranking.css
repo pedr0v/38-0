@@ -68,7 +68,8 @@ main.ranking-screen .ranking-mode-pill.active {
   color: var(--paper);
 }
 main.ranking-screen .ranking-mode-pill:focus-visible {
-  outline: 3px solid var(--yellow);
+  /* Drawn inside the pill, on its own fill (paper, or ink when active): its text color contrasts with it. */
+  outline: 3px solid currentColor;
   outline-offset: -6px;
 }
 .ranking-mode-kicker {
@@ -123,7 +124,7 @@ main.ranking-screen .ranking-board-pill.active {
 :root[data-theme='dark'] main.ranking-screen .ranking-board-pill.active { color: var(--paper); }
 main.ranking-screen .ranking-board-pill:focus-visible,
 main.ranking-screen .ranking-period-pill:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .ranking-subbar-tools {
@@ -270,7 +271,7 @@ button.ranking-side-card {
 }
 button.ranking-side-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ranking-shadow); }
 button.ranking-side-card:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

@@ -224,7 +224,7 @@
 .passport-page-play.is-locked,
 :root[data-theme='dark'] .passport-page-play.is-locked { color: var(--passport-gold); }
 .passport-page-play:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .passport-page-done {

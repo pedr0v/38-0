@@ -26,6 +26,7 @@
 }
 
 .manager-match-pitch-controls .btn:focus-visible {
+  /* Keep yellow: the controls sit on the night pitch, #101a17 in both themes (9.4:1). */
   outline: 2px solid var(--yellow);
   outline-offset: 2px;
 }

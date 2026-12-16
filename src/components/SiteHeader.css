@@ -48,7 +48,7 @@
 .site-header-logo:focus-visible,
 .site-header-crumb button:focus-visible,
 .site-header-actions button:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 

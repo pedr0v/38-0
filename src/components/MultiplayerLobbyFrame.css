@@ -307,8 +307,13 @@
 }
 
 .mpl-code:focus-within {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* Keep yellow: the join card of the lobby is --mpl-pitch (dark green in light, #264a2c in dark: 5.2:1, 5.3:1). */
+.mpl-join .mpl-code:focus-within {
+  outline-color: var(--yellow);
 }
 
 .mpl-code button {

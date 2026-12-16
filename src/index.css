@@ -7,6 +7,10 @@
   --ink-rgb: 34, 28, 19;
   --green: #19713a;
   --green-dark: #0e4f27;
+  /* The keyboard ring on the paper of the page and its cards: 7.9:1 on --paper, 8.8:1 on --paper-card.
+     The yellow it replaces held 1.5:1 there in the light theme. A ring drawn on a dark or green
+     surface keeps the yellow, with its reason beside it. */
+  --focus-ring: var(--green-dark);
   --yellow: #f0b313;
   --red: #bd3327;
   --blue: #1f4e9c;
@@ -36,6 +40,7 @@
   --ink-rgb: 234, 223, 198;
   --green: #2d9152;
   --green-dark: #5fc886;
+  --focus-ring: var(--green-dark);
   --yellow: #f0b313;
   --red: #e25548;
   --blue: #7da4e8;
@@ -155,7 +160,7 @@ button {
 }
 
 .masthead .logo:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -1524,7 +1529,7 @@ body .app:has(.multiplayer-screen) {
   box-shadow: var(--shadow-sm);
 }
 .player-seat.is-actionable:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .player-seat.is-me {
@@ -1622,7 +1627,7 @@ body .app:has(.multiplayer-screen) {
   text-transform: uppercase;
 }
 .player-seat-frame-change:focus-visible {
-  outline: 2px solid var(--yellow);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .player-seat.is-offline {
@@ -2004,7 +2009,7 @@ body .app:has(.multiplayer-screen) {
   color: var(--ink);
 }
 .friends-chat-tabs > button:focus-visible {
-  outline: 2px solid var(--yellow);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -4px;
 }
 .friends-chat-tabs > button.is-active {
@@ -3401,7 +3406,7 @@ body .app:has(.multiplayer-screen) {
   color: var(--ink);
 }
 
-.name-input:focus { outline: 3px solid var(--yellow); }
+.name-input:focus { outline: 3px solid var(--focus-ring); }
 
 .toggle-row {
   display: flex;
@@ -8468,6 +8473,8 @@ table.standings {
 .plan-card-patron .plan-card-note{background:rgba(240,179,19,.16);border-left-color:var(--yellow);color:#f7ecd2}
 .plan-card-patron .plan-card-owned-flag{border-color:#5d5136}
 .plan-card-patron .plan-card-owned-flag span{color:var(--yellow)}
+/* Keep yellow: the night card is #241d10 in both themes (8.9:1); the dark green ring holds 1.6:1 there. */
+.plan-card-patron .subscription-disclosure a:focus-visible,.plan-card-patron .subscription-disclosure .link-btn:focus-visible{outline-color:var(--yellow)}
 .plan-card-cta-patron{background:var(--yellow);border-color:#241d10;color:#241d10}
 :root[data-theme='dark'] .plan-card-price strong{color:var(--green)}
 :root[data-theme='dark'] .plan-card-patron .plan-card-price strong{color:var(--yellow)}
@@ -14003,7 +14010,7 @@ table.standings {
   background: rgba(240, 179, 19, 0.16);
 }
 .live-draft-player:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .live-draft-player:disabled {

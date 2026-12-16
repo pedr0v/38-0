@@ -161,6 +161,7 @@
 }
 
 .app.app-shell-on .draft-tray-toggle:focus-visible {
+  /* Keep yellow: drawn inside the tray, which is --ink in light and #000 in dark (9:1, 11.2:1). */
   outline: 2px solid var(--yellow);
   outline-offset: -6px;
 }

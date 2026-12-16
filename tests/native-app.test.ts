@@ -149,7 +149,8 @@ describe('native app configuration', () => {
     expect(auth).toContain('skipBrowserRedirect: true')
     expect(auth).toContain('await Browser.open({ url: data.url })')
     expect(auth).toContain('await Browser.close().catch(() => {})')
-    expect(auth).not.toContain('access_token')
+    // Tokens must never be read from the callback URL; a stored session's own token is fine.
+    expect(auth).not.toMatch(/['"`]#?(access|refresh)_token/)
     expect(auth).not.toContain('supabase.auth.setSession')
     expect(auth).toContain("CapacitorApp.addListener('appUrlOpen'")
     expect(auth).toContain('CapacitorApp.getLaunchUrl()')

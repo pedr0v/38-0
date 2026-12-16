@@ -31,7 +31,8 @@ import { createHash } from 'node:crypto'
  * Ad and measurement hosts whose failure does not take the game down. Exact hostnames, never a
  * suffix or a substring ("google" also matched every lookalike host). Each one is in the CSP of
  * functions/_middleware.ts; a host outside this list that fails is reported with its name, and
- * adding it here is a reviewed one-line change.
+ * adding it here is a reviewed one-line change. The CSP report Google's frames send to
+ * csp.withgoogle.com is the one exception, by request and not by host (GOOGLE_CSP_REPORT_HOST).
  */
 export const OPTIONAL_THIRD_PARTY_HOSTS = new Set([
   // Cloudflare Web Analytics: the beacon the edge injects into the HTML and its RUM endpoint.
@@ -61,6 +62,22 @@ export const OPTIONAL_THIRD_PARTY_HOSTS = new Set([
   'www.google-analytics.com',
   'region1.google-analytics.com',
 ])
+
+/**
+ * One request to a host outside the list is optional by itself: the report of a CSP violation that
+ * the browser sends for a frame of Google's (an ad or the consent message) to Google's collector,
+ * POST https://csp.withgoogle.com/csp/<policy>/<id>. The policy is Google's own, carried by the
+ * frame's response with its report-uri; the game sends no CSP report, and the browser posts it
+ * whatever our CSP says, so the host is not in functions/_middleware.ts and must not be added there.
+ * The collector answers without a MIME type and Chrome drops the answer (net::ERR_BLOCKED_BY_ORB),
+ * which stopped two healthy rollouts (December 2026). Only that report is excused: the exact
+ * hostname, POST, a path under /csp/, a request the browser made itself (type Other or
+ * CSPViolationReport, no script initiator). A script, a stylesheet, a GET or a fetch to the host, and
+ * any lookalike of it, stay unknown.
+ */
+const GOOGLE_CSP_REPORT_HOST = 'csp.withgoogle.com'
+const GOOGLE_CSP_REPORT_PATH = '/csp/'
+const BROWSER_REPORT_TYPES = new Set(['Other', 'CSPViolationReport'])
 
 /** Paths the Cloudflare edge serves on every zone: on the origin, but not a file of the release. */
 const EDGE_INJECTED_PREFIX = '/cdn-cgi/'
@@ -372,6 +389,16 @@ function optionalInitiatorHost(record, optionalHosts) {
   return host && (initiator.stack ?? []).every(optionalHostOf) ? host : null
 }
 
+/** The CSP report a Google frame has the browser send to Google (see GOOGLE_CSP_REPORT_HOST). */
+function isGoogleCspReport(record, url) {
+  return /^https?:$/.test(url.protocol)
+    && url.hostname === GOOGLE_CSP_REPORT_HOST
+    && url.pathname.startsWith(GOOGLE_CSP_REPORT_PATH)
+    && record.method === 'POST'
+    && BROWSER_REPORT_TYPES.has(record.type)
+    && (!record.initiator || record.initiator.type === 'other')
+}
+
 /**
  * The class of a request. It comes from the URL that was asked for: a redirect cannot move a
  * request out of it. Who asked matters in one case only (production, 30/11/2026: the ad code
@@ -388,6 +415,7 @@ function classifyRecord(record, context) {
   // Unknown is also a request with no URL or with one that is not of the network: those have no host.
   const url = requested ? parseUrl(requested) : null
   if (!url || !/^(?:https?|wss?):$/.test(url.protocol)) return byUrl
+  if (isGoogleCspReport(record, url)) return { class: 'optional', role: null, browserReport: GOOGLE_CSP_REPORT_HOST }
   const optionalInitiator = optionalInitiatorHost(record, context.optionalHosts ?? OPTIONAL_THIRD_PARTY_HOSTS)
   return optionalInitiator ? { class: 'optional', role: null, optionalInitiator } : byUrl
 }
@@ -441,6 +469,7 @@ function describeRecord(record, classification) {
     class: classification.class,
     ...(classification.role ? { role: classification.role } : {}),
     ...(classification.optionalInitiator ? { optionalInitiator: classification.optionalInitiator } : {}),
+    ...(classification.browserReport ? { browserReport: classification.browserReport } : {}),
     url: record.url,
     ...(record.requestedUrl && record.requestedUrl !== record.url ? { requestedUrl: record.requestedUrl } : {}),
     method: record.method,
@@ -742,7 +771,9 @@ export function formatFinding(finding) {
     request.cache.prefetch && 'prefetch cache',
     ...Object.entries(request.cache.headers).filter(([name]) => name !== 'etag').map(([name, value]) => `${name}: ${value}`),
   ].filter(Boolean)
-  const asked = request.optionalInitiator ? `: asked for by a script of ${request.optionalInitiator}` : ''
+  const asked = request.optionalInitiator
+    ? `: asked for by a script of ${request.optionalInitiator}`
+    : request.browserReport ? `: a CSP report of a Google frame to ${request.browserReport}` : ''
   const parts = [
     `[${request.class}${request.role ? ` ${request.role}` : ''}${asked}] ${finding.message}${finding.count > 1 ? ` (${finding.count} times)` : ''}`,
     `${request.method ?? 'GET'} ${request.url ?? '<no URL: the request was never announced>'}`,

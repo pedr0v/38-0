@@ -69,29 +69,33 @@ function focusableIn(panel: HTMLElement): HTMLElement[] {
   return rendered.length > 0 ? rendered : nodes
 }
 
+// The shell moves the focus for a key, so the control shows its ring. WebKit goes by what had the
+// focus before: after a click on the text of the sheet, it drew no ring on the control.
+const BY_KEY: FocusOptions = { focusVisible: true }
+
 // Tab and Shift+Tab stay in the panel. The return value tells if the shell moved the focus.
 function trapTab(panel: HTMLElement, backwards: boolean): boolean {
   const nodes = focusableIn(panel)
   if (nodes.length === 0) {
-    panel.focus()
+    panel.focus(BY_KEY)
     return true
   }
   const first = nodes[0]
   const last = nodes[nodes.length - 1]
   const active = document.activeElement
   if (!active || !panel.contains(active)) {
-    ;(backwards ? last : first).focus()
+    ;(backwards ? last : first).focus(BY_KEY)
     return true
   }
   // The panel and the scroll area can hold the focus themselves (a click on their text), before the
   // first control: Shift+Tab from there would leave the panel too.
   const beforeFirst = !!(active.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)
   if (backwards && (active === first || beforeFirst)) {
-    last.focus()
+    last.focus(BY_KEY)
     return true
   }
   if (!backwards && active === last) {
-    first.focus()
+    first.focus(BY_KEY)
     return true
   }
   return false

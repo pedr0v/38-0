@@ -1,5 +1,8 @@
 const ELEMENT_TIMING_TIMEOUT_MS = 2000
 const OVERLAY_RENDER_GRACE_MS = 80
+// How long an overlay may stay out of view before a wait that releases it gives up: room for
+// an overlay the player is scrolling into view to get its confirmed frame.
+const OUT_OF_VIEW_GRACE_MS = 100
 
 type BroadcastFrameMode = 'radio' | 'overlay' | WebGLRenderingContext | WebGL2RenderingContext
 
@@ -19,8 +22,8 @@ export function broadcastElementInView(element: HTMLElement | null): boolean {
 
 // A pitch fence covers the WebGL draw. A shootout overlay instead prefers its
 // own paint entry, or a visible rendering opportunity without Element Timing.
-// With `releaseOutOfView`, an overlay the player scrolled away from settles unconfirmed on
-// the next rendering opportunity instead of holding the moment for the whole timeout.
+// With `releaseOutOfView`, an overlay that stays out of view on a visible page for a short grace
+// settles unconfirmed instead of holding the moment for the whole timeout.
 export function afterBroadcastFrame(
   element: HTMLElement | null,
   identifier: string,
@@ -55,21 +58,29 @@ export function afterBroadcastFrame(
   const canPresent = () => broadcastElementInView(element)
   let overlayVisibleSince = overlay && canPresent() ? performance.now() : undefined
   let overlayFrameSeen = false
+  let outOfViewSince: number | undefined
   const beforeOverlayPaint = (timestamp: number) => {
     if (canPresent()) {
+      outOfViewSince = undefined
       overlayVisibleSince ??= timestamp
       if (overlayFrameSeen && timestamp - overlayVisibleSince >= OVERLAY_RENDER_GRACE_MS) {
         finish(true)
         return
       }
       overlayFrameSeen = true
-    } else if (releaseOutOfView && !document.hidden) {
-      // Nobody can see this frame: waiting for it only slows the moment down.
-      finish(false)
-      return
     } else {
       overlayFrameSeen = false
       overlayVisibleSince = undefined
+      if (releaseOutOfView && !document.hidden) {
+        // Nobody can see this frame: past the grace, waiting only slows the moment down.
+        outOfViewSince ??= timestamp
+        if (timestamp - outOfViewSince >= OUT_OF_VIEW_GRACE_MS) {
+          finish(false)
+          return
+        }
+      } else {
+        outOfViewSince = undefined
+      }
     }
     frame = window.requestAnimationFrame(beforeOverlayPaint)
   }

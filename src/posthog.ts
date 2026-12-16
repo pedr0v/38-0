@@ -50,7 +50,9 @@ const NATIVE_VERSION_TIMEOUT_MS = 3000
 type QueuedCall =
   // `handed` runs when the SDK took the event (it then sends it, at the latest when the page goes
   // away). An event still waiting here when the page goes away is lost, and `handed` never runs.
-  | { kind: 'capture'; event: string; properties: PosthogProperties; handed?: () => void }
+  // `beacon` sends the event at once with sendBeacon instead of the SDK's batch: an event captured
+  // on pagehide, after the SDK already sent its batch for the page that goes away.
+  | { kind: 'capture'; event: string; properties: PosthogProperties; handed?: () => void; beacon?: boolean }
   | { kind: 'exception'; error: unknown; properties: PosthogProperties }
   | { kind: 'identity'; id: string | null; set?: PosthogProperties; setOnce?: PosthogProperties }
 
@@ -497,7 +499,9 @@ function run(ph: PostHog, call: QueuedCall): void {
     // app_version again at send time: in the app, events queued before the native version was
     // known carry the web build id.
     if (call.kind === 'capture') {
-      ph.capture(call.event, { ...call.properties, app_version: appVersion() })
+      const properties = { ...call.properties, app_version: appVersion() }
+      if (call.beacon) ph.capture(call.event, properties, { transport: 'sendBeacon' })
+      else ph.capture(call.event, properties)
       call.handed?.()
     } else if (call.kind === 'exception') ph.captureException(call.error, { ...call.properties, app_version: appVersion() })
     else {
@@ -525,10 +529,24 @@ function enqueue(call: QueuedCall): void {
 
 // `handed` is for an event that must not be lost with the page (the exposure of a remote flag):
 // it runs once the SDK has the event, which may be seconds later (the SDK loads late), or never.
-export function capturePosthog(event: string, properties: PosthogProperties = {}, handed?: () => void): void {
+// `beacon` is for an event captured while the page goes away (pagehide): the SDK sends it at once
+// with sendBeacon. Its own pagehide handler may already have sent the batch, and a queued event
+// would be lost with the page. Before the SDK loaded it is lost anyway, like any queued event.
+export function capturePosthog(
+  event: string,
+  properties: PosthogProperties = {},
+  handed?: () => void,
+  options?: { beacon?: boolean },
+): void {
   try {
     if (!posthogConfigured() || analyticsOptedOut()) return
-    enqueue({ kind: 'capture', event, properties: { ...properties, ...posthogSuperProperties() }, ...(handed ? { handed } : {}) })
+    enqueue({
+      kind: 'capture',
+      event,
+      properties: { ...properties, ...posthogSuperProperties() },
+      ...(handed ? { handed } : {}),
+      ...(options?.beacon ? { beacon: true } : {}),
+    })
   } catch {
     // Fail-open.
   }

@@ -755,14 +755,19 @@ function withoutNullish(target: Record<string, unknown>, source: Record<string, 
 // PostHog gets the GA payload translated by the adapter (src/posthogEvents.ts), plus the device's
 // first campaign touch. Never throws. app_error becomes $exception, sent with the raw error (from
 // posthogParams.error) so the SDK can attach the stack trace.
-function sendToPosthog(name: AdapterEventName, payload: Record<string, unknown>, posthogParams?: Record<string, unknown>): void {
+function sendToPosthog(
+  name: AdapterEventName,
+  payload: Record<string, unknown>,
+  posthogParams?: Record<string, unknown>,
+  options?: { beacon?: boolean },
+): void {
   try {
     const merged = posthogParams ? withoutNullish({ ...payload }, posthogParams) : payload
     const mapped = toPosthogEvent(name, merged)
     if (!mapped) return
     const properties = { ...getFirstTouchContext(), ...mapped.properties }
     if (mapped.event === '$exception') capturePosthogException(posthogParams?.error, properties)
-    else capturePosthog(mapped.event, properties)
+    else capturePosthog(mapped.event, properties, undefined, options)
   } catch {
     // Fail-open.
   }
@@ -802,12 +807,17 @@ function withLandingCampaign(payload: Record<string, unknown>): Record<string, u
 }
 
 // Events that only PostHog receives (leagues, friendships, Apple/Google sign-in). Same automatic
-// properties and adapter as trackEvent, but GA4 is never called. Never throws.
-export function trackPosthogEvent(name: PosthogOnlyEventName, params: Record<string, unknown> = {}): void {
+// properties and adapter as trackEvent, but GA4 is never called. Never throws. `beacon`: the event
+// is captured while the page goes away (pagehide) and is sent at once (capturePosthog).
+export function trackPosthogEvent(
+  name: PosthogOnlyEventName,
+  params: Record<string, unknown> = {},
+  options?: { beacon?: boolean },
+): void {
   try {
     const payload = withoutNullish({ ...analyticsBasePayload(), ...experimentArmsFor(name), locale: getLang() }, params)
     if (DEBUG) console.debug('[analytics:posthog]', name, payload)
-    sendToPosthog(name, payload)
+    sendToPosthog(name, payload, undefined, options)
   } catch {
     // Analytics must never break the app.
   }

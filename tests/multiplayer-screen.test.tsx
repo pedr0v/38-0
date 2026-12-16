@@ -30,6 +30,7 @@ import { multiplayerFixtureHoldMs } from '../src/multiplayerLive'
 import { multiplayerRoomCatalogRevision } from '../src/multiplayerCatalog'
 import { BR_WINS_TIEBREAK_FROM_ENGINE_VERSION } from '../src/engine/engineVersion'
 import { posthogQueueForTests, resetPosthogForTests } from '../src/posthog'
+import { resetMultiplayerRoomLeftForTests } from '../src/multiplayerRoomLeft'
 import { finalRankByPlayer } from '../supabase/functions/_shared/multiplayerResultRows'
 import type { Row } from '../supabase/functions/_shared/rowValues'
 import { Multiplayer, parseChatBanError, multiplayerRailLabel } from '../src/screens/Multiplayer'
@@ -8851,4 +8852,182 @@ describe('Copa Sudamericana room · the knockout play-off has the name the solo 
       }
     })
   }
+})
+
+// multiplayer_room_left (PostHog only): the ways out of a room between its start and its end.
+// tests/multiplayer-room-left.test.ts covers the phase, the properties and the once-per-seat store.
+describe('multiplayer_room_left (PostHog)', () => {
+  const session = { roomCode: 'ABC123', playerId: 'p1', playerToken: 'token-1' }
+  const roomLeft = () => posthogQueueForTests().flatMap((call) =>
+    call.kind === 'capture' && call.event === 'multiplayer_room_left' ? [call] : [])
+
+  beforeEach(() => {
+    vi.stubEnv('VITE_POSTHOG_KEY', 'phc_multiplayerScreenTest')
+    resetPosthogForTests()
+    resetMultiplayerRoomLeftForTests()
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    resetPosthogForTests()
+    resetMultiplayerRoomLeftForTests()
+  })
+
+  function serve(snapshot: MultiplayerSnapshot, answers: Record<string, unknown> = {}) {
+    multiplayerMocks.sessions.set('ABC123', session)
+    multiplayerMocks.request.mockImplementation(async (action: string) => {
+      if (action in answers) return answers[action] as never
+      if (action === 'join_room') return { ok: true, snapshot, session }
+      if (action === 'leave_room') return { ok: true }
+      if (action === 'list_chat') return { ok: true, messages: [] }
+      if (action === 'heartbeat') return { ok: true }
+      return { ok: true, rooms: [], activeRooms: [] }
+    })
+  }
+
+  async function openRoom(snapshot: MultiplayerSnapshot, answers: Record<string, unknown> = {}) {
+    serve(snapshot, answers)
+    const view = renderMultiplayer(authValue({ paid: true }), { initialCode: 'ABC123' })
+    expect(await screen.findByRole('heading', { name: /World Cup · Classic/ })).toBeTruthy()
+    return view
+  }
+
+  function expectNoIds() {
+    const payload = JSON.stringify(roomLeft())
+    for (const value of ['ABC123', 'room-1', 'token-1', 'p1', 'Host', 'Rival', 'Lia']) expect(payload).not.toContain(value)
+  }
+
+  it('sends left_kept_seat once when the player just leaves the draft, and nothing after', async () => {
+    const view = await openRoom(draftingSnapshotWithConfirmedRoster())
+    fireEvent.click(screen.getByRole('button', { name: /Leave room/i }))
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Leave the room' })).getByRole('button', { name: 'Just leave (keep my seat)' }))
+    await waitFor(() => expect(screen.queryByRole('heading', { name: /World Cup · Classic/ })).toBeNull())
+
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+    view.unmount()
+    expect(roomLeft()).toHaveLength(1)
+    expect(roomLeft()[0].properties).toMatchObject({
+      exit: 'left_kept_seat',
+      phase: 'draft',
+      seat_kept: true,
+      participant_role: 'host',
+      room_kind: 'private',
+    })
+    expect(roomLeft()[0].beacon).toBeUndefined()
+    expectNoIds()
+  })
+
+  it('sends abandoned when the player abandons the seat for good', async () => {
+    await openRoom(draftingSnapshotWithConfirmedRoster())
+    fireEvent.click(screen.getByRole('button', { name: /Leave room/i }))
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Leave the room' })).getByRole('button', { name: 'Abandon for good' }))
+    await waitFor(() => expect(multiplayerMocks.sessions.has('ABC123')).toBe(false))
+
+    expect(roomLeft().map((call) => call.properties)).toEqual([expect.objectContaining({ exit: 'abandoned', phase: 'draft', seat_kept: false })])
+    expectNoIds()
+  })
+
+  it('sends page_closed with the beacon when the page goes away in a live room', async () => {
+    await openRoom(liveSnapshot())
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+
+    expect(roomLeft()).toHaveLength(1)
+    expect(roomLeft()[0]).toMatchObject({ beacon: true, properties: { exit: 'page_closed', phase: 'knockout', seat_kept: true } })
+    expect(roomLeft()[0].properties.since_start_msec).toBeTypeOf('number')
+    expectNoIds()
+  })
+
+  it('sends navigated_away when the screen closes with the seat still in the room', async () => {
+    const view = await openRoom(liveSnapshot())
+    expect(roomLeft()).toHaveLength(0)
+    view.unmount()
+    expect(roomLeft().map((call) => call.properties.exit)).toEqual(['navigated_away'])
+  })
+
+  it('sends room_gone when the server no longer has the room', async () => {
+    await openRoom(liveSnapshot(), { heartbeat: { ok: false, error: 'room-not-found' } })
+    await waitFor(() => expect(roomLeft()).toHaveLength(1))
+    expect(roomLeft()[0].properties).toMatchObject({ exit: 'room_gone', seat_kept: false, phase: 'knockout' })
+  })
+
+  it('sends seat_lost when the server refuses the seat and the reclaim fails', async () => {
+    let joins = 0
+    const live = liveSnapshot()
+    serve(live, {})
+    multiplayerMocks.request.mockImplementation(async (action: string) => {
+      if (action === 'join_room') {
+        joins += 1
+        return joins === 1 ? { ok: true, snapshot: live, session } : { ok: false, error: 'room-full' }
+      }
+      if (action === 'heartbeat') return { ok: false, error: 'player-left' }
+      if (action === 'list_chat') return { ok: true, messages: [] }
+      return { ok: true, rooms: [], activeRooms: [] }
+    })
+    renderMultiplayer(authValue({ paid: true }), { initialCode: 'ABC123' })
+    await waitFor(() => expect(roomLeft()).toHaveLength(1))
+    expect(roomLeft()[0].properties).toMatchObject({ exit: 'seat_lost', seat_kept: false })
+  })
+
+  it('sends draft_abandoned when the draft grace ran out for the seat', async () => {
+    let joins = 0
+    const drafting = draftingSnapshotWithConfirmedRoster()
+    serve(drafting)
+    multiplayerMocks.request.mockImplementation(async (action: string) => {
+      if (action === 'join_room') {
+        joins += 1
+        return joins === 1 ? { ok: true, snapshot: drafting, session } : { ok: false, error: 'draft-abandoned' }
+      }
+      if (action === 'heartbeat') return { ok: false, error: 'draft-abandoned' }
+      if (action === 'list_chat') return { ok: true, messages: [] }
+      return { ok: true, rooms: [], activeRooms: [] }
+    })
+    renderMultiplayer(authValue({ paid: true }), { initialCode: 'ABC123' })
+    await waitFor(() => expect(roomLeft()).toHaveLength(1))
+    expect(roomLeft()[0].properties).toMatchObject({ exit: 'draft_abandoned', phase: 'draft', seat_kept: false })
+  })
+
+  it('sends nothing for a room that has not started or has ended', async () => {
+    const base = liveSnapshot()
+    const lobby: MultiplayerSnapshot = { ...base, room: { ...base.room, status: 'lobby', current_round: 0, live_state: null, started_at: null } }
+    const lobbyView = await openRoom(lobby)
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+    lobbyView.unmount()
+
+    const finished: MultiplayerSnapshot = {
+      ...base,
+      room: { ...base.room, status: 'finished', live_state: { ...base.room.live_state!, phase: 'finished', tournamentComplete: true } },
+    }
+    const finishedView = await openRoom(finished)
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+    finishedView.unmount()
+    expect(roomLeft()).toHaveLength(0)
+  })
+
+  it('counts the first way out only, and marks the completion of a seat that came back', async () => {
+    const live = liveSnapshot()
+    const first = await openRoom(live)
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+    first.unmount()
+
+    // The player opens the room again (the reload after the pagehide) and plays it to the end.
+    let pushSnapshot: ((snapshot: MultiplayerSnapshot) => void) | null = null
+    multiplayerMocks.watch.mockImplementation(async (_roomId: string, _code: string, onChange: (snapshot: MultiplayerSnapshot) => void) => {
+      pushSnapshot = onChange
+      return () => {}
+    })
+    const second = await openRoom(live)
+    await waitFor(() => expect(pushSnapshot).toBeTypeOf('function'))
+    act(() => {
+      pushSnapshot?.({
+        ...live,
+        room: { ...live.room, status: 'finished', live_state: { ...live.room.live_state!, phase: 'finished', tournamentComplete: true } },
+      })
+    })
+    const completed = () => posthogQueueForTests().flatMap((call) =>
+      call.kind === 'capture' && call.event === 'multiplayer_room_completed' ? [call.properties] : [])
+    await waitFor(() => expect(completed()).toHaveLength(1))
+    expect(completed()[0].returned_after_exit).toBe(true)
+    second.unmount()
+    expect(roomLeft().map((call) => call.properties.exit)).toEqual(['page_closed'])
+  })
 })

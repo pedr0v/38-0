@@ -1199,9 +1199,11 @@
   margin: 0;
 }
 
-/* The legal document covers the whole panel, the footer included. */
+/* The legal document covers the whole panel, the footer included. It sits on the panel, outside the
+   scroll area, and keeps the foot's room for the home indicator, so the bottom of its ring shows. */
 .account-drawer .account-legal-panel {
   z-index: 4;
+  padding-bottom: calc(16px + var(--safe-bottom));
 }
 
 /* ─── phone: the bottom sheet ─── */

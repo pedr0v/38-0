@@ -2003,6 +2003,8 @@ export function AccountModal({
       mobileTop={MOBILE_TOP}
       className="account-drawer"
       footer={footer ?? undefined}
+      // Over the sheet and its foot, outside the scroll area: on iOS the foot painted over its bottom.
+      cover={legalPage && <AccountLegalPanel page={legalPage} onClose={() => setLegalPage(null)} />}
       scrollTabStop={false}
     >
       {/* The legal document covers the sheet and its foot: nothing under it takes the focus. */}
@@ -2057,7 +2059,6 @@ export function AccountModal({
           )}
         </div>
       </div>
-      {legalPage && <AccountLegalPanel page={legalPage} onClose={() => setLegalPage(null)} />}
     </OverlaySheet>
   )
 }

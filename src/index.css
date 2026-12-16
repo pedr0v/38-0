@@ -8209,9 +8209,19 @@ table.standings {
   cursor: pointer;
 }
 .account-payment-methods button:hover { border-color: var(--ink); }
-.account-payment-methods button:focus-visible {
+/* The keyboard ring of the payment buttons, shared by the text links of the account drawer's plan
+   (manage, restore, benefits, my subscription) and the buttons of its profile, which drew the
+   browser's own ring. Dark green holds 3:1 on the paper of both themes; the yellow offer card takes
+   its dark text color instead (below). A click or a tap shows no ring. */
+.account-payment-methods button:focus-visible,
+.account-drawer .link-btn.account-plan-link:focus-visible,
+.account-drawer .account-profile .btn:focus-visible,
+.account-drawer .account-profile .link-btn:focus-visible {
   outline: 3px solid var(--green-dark);
   outline-offset: 2px;
+}
+.account-drawer .account-offer .link-btn.account-plan-link:focus-visible {
+  outline-color: var(--account-dark-text);
 }
 .account-payment-methods button.active {
   border-color: var(--ink);

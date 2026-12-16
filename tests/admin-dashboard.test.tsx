@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
 import { setLang } from '../src/i18n'
 import {
@@ -166,10 +166,9 @@ describe('dashboard membership list', () => {
     expect(ems('1 · Cliques na chamada')).toBe('2.56')
   })
 
-  it('brings a focused member cell fully into the scrolled table', async () => {
-    // Tab from "Valor" on the right to "Histórico" in the first column left the label off the wrap's
-    // left edge whenever part of the summary was still in view, since the browser then does not scroll;
-    // Shift+Tab back left "Valor" cut off on the right the same way.
+  // A 700 px wrap at x 300 over a 760 px table scrolled 60 px: the first cell spans 0-280 of the
+  // table and Valor's 600-720, so the summary is 60 px off the left edge and Valor 20 px off the right.
+  async function membersTable() {
     vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: dashboardData() })
     render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
     await screen.findByRole('region', { name: 'Todos os membros ativos' })
@@ -177,22 +176,50 @@ describe('dashboard membership list', () => {
     const summary = screen.getByText('Histórico (1)')
     const valor = screen.getByRole('button', { name: /^Ordenar por Valor/ })
     const wrap = summary.closest<HTMLElement>('.admin-analytics-table-wrap')!
-    let scrollLeft = 60
-    Object.defineProperty(wrap, 'scrollLeft', { configurable: true, get: () => scrollLeft, set: (value: number) => { scrollLeft = value } })
-    // A 700 px wrap at x 300 over a 760 px table: the first cell spans 0-280 and Valor's 600-720 of it.
+    const table = { scrollLeft: 60 }
+    Object.defineProperty(wrap, 'scrollLeft', { configurable: true, get: () => table.scrollLeft, set: (value: number) => { table.scrollLeft = value } })
     const place = (element: Element, from: number, width: number) => {
-      element.getBoundingClientRect = () => DOMRect.fromRect({ x: 300 + from - scrollLeft, y: 0, width, height: 40 })
+      element.getBoundingClientRect = () => DOMRect.fromRect({ x: 300 + from - table.scrollLeft, y: 0, width, height: 40 })
     }
     wrap.getBoundingClientRect = () => DOMRect.fromRect({ x: 300, y: 0, width: 700, height: 400 })
     place(summary.closest('td')!, 0, 280)
     place(valor.closest('th')!, 600, 120)
+    return { summary, valor, table }
+  }
+
+  // jsdom never matches :focus-visible; a browser does for keyboard focus and not for a click or tap.
+  function focusVisible(visible: boolean) {
+    const original = Element.prototype.matches
+    const spy = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector: string) {
+      return selector === ':focus-visible' ? visible && this === document.activeElement : original.call(this, selector)
+    })
+    onTestFinished(() => spy.mockRestore())
+  }
+
+  it('brings a keyboard-focused member cell fully into the scrolled table', async () => {
+    // Tab from "Valor" on the right to "Histórico" in the first column left the label off the wrap's
+    // left edge whenever part of the summary was still in view, since the browser then does not scroll;
+    // Shift+Tab back left "Valor" cut off on the right the same way.
+    const { summary, valor, table } = await membersTable()
+    focusVisible(true)
     act(() => summary.focus())
-    expect(scrollLeft).toBe(0)
+    expect(table.scrollLeft).toBe(0)
     act(() => valor.focus())
-    expect(scrollLeft).toBe(20)
+    expect(table.scrollLeft).toBe(20)
     // A cell already in view stays where it is.
     act(() => { valor.blur(); valor.focus() })
-    expect(scrollLeft).toBe(20)
+    expect(table.scrollLeft).toBe(20)
+  })
+
+  it('leaves the table where it is when a click or tap focuses a half-hidden cell', async () => {
+    // A click focuses the sort button on mousedown; scrolling then slid it from under the pointer
+    // before mouseup, so the click was lost and the column did not sort.
+    const { summary, valor, table } = await membersTable()
+    focusVisible(false)
+    act(() => valor.focus())
+    expect(table.scrollLeft).toBe(60)
+    act(() => summary.focus())
+    expect(table.scrollLeft).toBe(60)
   })
 })
 

@@ -236,16 +236,27 @@ function AnalyticsStats({ children }: { children: ReactNode }) {
  * Tab between the first column ("Histórico") and the sort buttons on the right of a scrolled table
  * left the focused control cut off at the wrap's edge whenever part of it was still in view, since
  * a browser only scrolls what is fully hidden. Bring the whole focused cell into view, its start
- * first when it is wider than the wrap.
+ * first when it is wider than the wrap. Only for keyboard focus: a mouse click or a tap focuses a
+ * button on mousedown, and scrolling then would slide a half-hidden sort button away from the
+ * pointer before mouseup, losing the click.
  */
 function revealFocusedCell(event: FocusEvent<HTMLElement>) {
   const wrap = event.currentTarget
-  const target = event.target instanceof Element ? event.target.closest('td, th') ?? event.target : null
+  if (!(event.target instanceof Element) || !matchesFocusVisible(event.target)) return
+  const target = event.target.closest('td, th') ?? event.target
   if (!target || target === wrap) return
   const view = wrap.getBoundingClientRect()
   const cell = target.getBoundingClientRect()
   if (cell.left < view.left) wrap.scrollLeft -= view.left - cell.left
   else if (cell.right > view.right) wrap.scrollLeft += Math.min(cell.right - view.right, cell.left - view.left)
+}
+
+function matchesFocusVisible(element: Element): boolean {
+  try {
+    return element.matches(':focus-visible')
+  } catch {
+    return false
+  }
 }
 
 function shortDay(day: string): string {

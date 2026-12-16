@@ -45,20 +45,26 @@ describe('admin members plane beside the desktop rail', () => {
     }
   })
 
-  it('gives the stat cards three columns under the rail', () => {
-    // Six columns in the 980 px column leave 155 px cards, too narrow for a value that cannot wrap
-    // ("Indisponível", "R$ 123.456,78"), which then runs into the next card.
-    const columns = (selector: string) => {
-      const rules = RULES.filter((rule) => !rule.media && selectorsOf(rule.selector).includes(selector))
-      expect(rules, selector).toHaveLength(1)
-      return declared(rules[0])['grid-template-columns']
-    }
-    expect(columns('.admin-analytics-stats')).toBe('repeat(6, minmax(0, 1fr))')
-    expect(columns('html.app-shell-rail .admin-analytics-stats')).toBe('repeat(3, minmax(0, 1fr))')
-    // No media query under the rail widens it back.
-    for (const rule of RULES.filter((item) => item.media && selectorsOf(item.selector).includes('html.app-shell-rail .admin-analytics-stats'))) {
-      expect(declared(rule)['grid-template-columns'], rule.media ?? '').toBe('repeat(3, minmax(0, 1fr))')
-    }
+  it('sizes the stat cards from their longest value, with or without the rail', () => {
+    // Six fixed columns left 155 to 190 px cards, too narrow for a value that cannot wrap
+    // ("Indisponível", "R$ 1.234.567,89"), which then ran into the next card, with or without the rail.
+    const stats = RULES.filter((rule) => selectorsOf(rule.selector).includes('.admin-analytics-stats'))
+    const top = stats.filter((rule) => !rule.media)
+    expect(top).toHaveLength(1)
+    const grid = declared(top[0])
+    expect(grid['--admin-stat-card-min']).toBe('calc(var(--admin-stat-ems, 5) * var(--admin-stat-value-size) + 32px)')
+    expect(grid['grid-template-columns']).toBe('repeat(auto-fill, minmax(min(100%, max(var(--admin-stat-card-min), (100% - 55px) / 6)), 1fr))')
+    // One rule for every width: only the phone keeps its two columns, and nothing keys on the rail.
+    expect(stats.filter((rule) => rule.media).map((rule) => [rule.media, declared(rule)['grid-template-columns']]))
+      .toEqual([['@media (max-width: 760px)', 'repeat(2, minmax(0, 1fr))']])
+    expect(RULES.some((rule) => selectorsOf(rule.selector).some((selector) => /app-shell-rail .*admin-analytics-stat/.test(selector)))).toBe(false)
+  })
+
+  it('shrinks a long value to its card where the columns are fixed', () => {
+    const card = RULES.find((rule) => !rule.media && rule.selector === '.admin-analytics-stat')!
+    expect(declared(card)['container-type']).toBe('inline-size')
+    const value = RULES.find((rule) => !rule.media && rule.selector === '.admin-analytics-stat-value')!
+    expect(declared(value)['font-size']).toBe('min(var(--admin-stat-value-size, 34px), 100cqi / var(--admin-stat-ems, 5))')
   })
 
   it('sets the rail class the selector names on the root element', () => {

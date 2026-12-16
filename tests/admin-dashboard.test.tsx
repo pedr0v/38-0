@@ -138,6 +138,62 @@ describe('dashboard membership list', () => {
     expect(screen.queryByText('Uma linha por cobrança distinta no intervalo.')).toBeNull()
     expect(screen.getByText('Uma linha por conta com vencimento no intervalo.')).toBeTruthy()
   })
+
+  it('tells each stat grid how wide its longest value is, so the cards fit it', async () => {
+    // The CSS sizes the cards from --admin-stat-ems; "R$ 1.234.567,89" ran out of six-across cards.
+    const data = dashboardData()
+    Object.assign(data.analytics!, { business: {
+      monthlyRevenue: [],
+      churn30d: { status: 'unavailable', windowStart: '2026-08-16', windowEnd: '2026-09-15', count: 0, activeAtWindowStart: 0, rate: null },
+      renewalByMethod: { eligibilityDays: 35, byMethod: {
+        card: { eligibleMembers: 0, renewedMembers: 0, rate: null },
+        pix: { eligibleMembers: 0, renewedMembers: 0, rate: null },
+        store: { eligibleMembers: 0, renewedMembers: 0, rate: null },
+      } },
+      arpu30d: { windowStart: '2026-08-16', windowEnd: '2026-09-15', revenueBrl: 1234567.89, activeMembers: 10, valueBrl: 123456.78 },
+      cycleDistribution: { first: 2, second: 0, third: 0, fourPlus: 0, totalMembers: 2, unsequenced: 0 },
+      memberFunnel: { windowStart: '2026-08-16', windowEnd: '2026-09-15', ctaClicks: 1200, billingStarted: 30, approved: 2, ctaToStartedRate: 0.025, startedToApprovedRate: 0.07 },
+    } })
+    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data })
+    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    const grid = (text: string) => screen.getByText(text).closest<HTMLElement>('.admin-analytics-stats')!
+    const ems = (label: string) => grid(label).style.getPropertyValue('--admin-stat-ems')
+    await screen.findByText('Receita registrada · 30d')
+    expect(grid('R$ 1.234.567,89')).toBe(grid('Receita registrada · 30d'))
+    // R and $ 0.64 em each, the space 0.34, nine digits 0.64 and ". . ," 0.34.
+    expect(ems('Receita registrada · 30d')).toBe('8.40')
+    expect(ems('Membros ativos')).toBe('0.64')
+    expect(ems('1 · Cliques na chamada')).toBe('2.56')
+  })
+
+  it('brings a focused member cell fully into the scrolled table', async () => {
+    // Tab from "Valor" on the right to "Histórico" in the first column left the label off the wrap's
+    // left edge whenever part of the summary was still in view, since the browser then does not scroll;
+    // Shift+Tab back left "Valor" cut off on the right the same way.
+    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: dashboardData() })
+    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    await screen.findByRole('region', { name: 'Todos os membros ativos' })
+    fireEvent.click(screen.getByRole('button', { name: 'No período' }))
+    const summary = screen.getByText('Histórico (1)')
+    const valor = screen.getByRole('button', { name: /^Ordenar por Valor/ })
+    const wrap = summary.closest<HTMLElement>('.admin-analytics-table-wrap')!
+    let scrollLeft = 60
+    Object.defineProperty(wrap, 'scrollLeft', { configurable: true, get: () => scrollLeft, set: (value: number) => { scrollLeft = value } })
+    // A 700 px wrap at x 300 over a 760 px table: the first cell spans 0-280 and Valor's 600-720 of it.
+    const place = (element: Element, from: number, width: number) => {
+      element.getBoundingClientRect = () => DOMRect.fromRect({ x: 300 + from - scrollLeft, y: 0, width, height: 40 })
+    }
+    wrap.getBoundingClientRect = () => DOMRect.fromRect({ x: 300, y: 0, width: 700, height: 400 })
+    place(summary.closest('td')!, 0, 280)
+    place(valor.closest('th')!, 600, 120)
+    act(() => summary.focus())
+    expect(scrollLeft).toBe(0)
+    act(() => valor.focus())
+    expect(scrollLeft).toBe(20)
+    // A cell already in view stays where it is.
+    act(() => { valor.blur(); valor.focus() })
+    expect(scrollLeft).toBe(20)
+  })
 })
 
 describe('dashboard chat report moderation', () => {

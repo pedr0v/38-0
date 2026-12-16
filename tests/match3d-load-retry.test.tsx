@@ -48,7 +48,7 @@ vi.mock('../src/components/MatchPitch3D', () => {
 })
 
 const fallback = '3D unavailable. Continuing on radio.'
-// A viewer that failed to load on the web stays failed until the page reloads.
+// What the web says when the viewer itself failed to load.
 const reloadHint = "Couldn't load the 3D. Reload the page after the match to try again."
 const props = { ...broadcastProps, clock: 20, score: { home: 0, away: 0 } }
 const playMatch = (id: string) => render(<MultiplayerBroadcast {...props} fixture={{ ...fixture, id }} />)

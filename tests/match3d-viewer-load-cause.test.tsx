@@ -113,6 +113,29 @@ describe('viewerLoadCause', () => {
     expect(entryScriptInHtml('<script src="/legacy.js"></script><script type="module">inline()</script>')).toBeNull()
   })
 
+  // The published page (scripts/career-dist.mjs) only declares the bootstrap, at the end of the body.
+  // The bootstrap then appends the real entry to the head, so the first module script of the running
+  // page is never the one in the served HTML.
+  it.each([
+    ['unknown', 'the same release', '/assets/career-bootstrap-running.js'],
+    ['release_replaced', 'another release', '/assets/career-bootstrap-next.js'],
+  ] as const)('answers %s on the composed release page when the server has %s', async (loadCause, _case, served) => {
+    const bootstrap = document.createElement('script')
+    bootstrap.type = 'module'
+    bootstrap.setAttribute('src', '/assets/career-bootstrap-running.js')
+    document.body.append(bootstrap)
+    try {
+      expect([...document.querySelectorAll('script')].map((script) => script.getAttribute('src')))
+        .toEqual([RUNNING, '/assets/career-bootstrap-running.js'])
+      fetchMock.mockResolvedValue(new Response(
+        `<!doctype html><html><head></head><body><div id="root"></div><script type="module" crossorigin src="${served}"></script></body></html>`,
+      ))
+      await expect(viewerLoadCause()).resolves.toBe(loadCause)
+    } finally {
+      bootstrap.remove()
+    }
+  })
+
   it('answers unknown when the check outlasts its deadline', async () => {
     vi.useFakeTimers()
     fetchMock.mockReturnValue(new Promise(() => {}))

@@ -71,8 +71,9 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
     if (reason === 'webgl-unavailable') rememberMissingWebGL()
     setFailure(previous => previous ?? reason)
   }, [])
-  // On the web, a viewer that failed to load stays failed until the page reloads (a tab from before
-  // a deploy, or a dropped connection). In the app the file is local and a reload changes nothing.
+  // On the web, a tab from before a deploy fails on every match until the page reloads. After a
+  // dropped connection the next match may load it, and a reload helps too. In the app the file is
+  // local and a reload changes nothing.
   const reloadHelps = failure === 'viewer-load' && !isNativeApp()
   useEffect(() => {
     if (!failure || reported.current) return

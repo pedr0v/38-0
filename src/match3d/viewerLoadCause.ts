@@ -3,8 +3,8 @@
 // A tab opened before a deploy still asks for the old hashed chunk, which the new deploy no longer
 // serves (functions/_asset-guard.ts answers 404), so it fails the same way on every match until the
 // page reloads. A network drop fails the same `import()` with the same browser error, so the error
-// itself cannot tell them apart. One uncached fetch of the app shell can: a different entry script
-// means the release this tab runs was replaced.
+// itself cannot tell them apart. One uncached fetch of the app shell can: an entry script this page
+// does not have means the release this tab runs was replaced.
 //
 // Only a fixed value leaves this module: never a URL, a script name or an error text.
 export type ViewerLoadCause = 'release_replaced' | 'network' | 'unknown'
@@ -30,19 +30,23 @@ export function entryScriptInHtml(html: string): string | null {
   return null
 }
 
-/** The `src` of the entry script this page is running, as written in its HTML. */
-export function runningEntryScript(doc: Document = document): string | null {
-  return doc.querySelector('script[type="module"][src]')?.getAttribute('src') || null
+/**
+ * The `src` of every module script in this page. The published HTML only declares the career
+ * bootstrap (scripts/career-dist.mjs), which then appends the real entry to the head, so the first
+ * one in the document is not the one the HTML was served with.
+ */
+function runningModuleScripts(): string[] {
+  return Array.from(document.querySelectorAll('script[type="module"][src]'), (script) => script.getAttribute('src') ?? '')
 }
 
 /**
- * Fetches the app shell once, bypassing the cache, and compares its entry script with the running
- * one. Never rejects and never takes longer than `timeoutMs`.
+ * Fetches the app shell once, bypassing the cache, and looks for its entry script among the ones in
+ * this page. Never rejects and never takes longer than `timeoutMs`.
  */
 export async function viewerLoadCause(timeoutMs = VIEWER_LOAD_CAUSE_TIMEOUT_MS): Promise<ViewerLoadCause> {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'network'
-  const running = runningEntryScript()
-  if (!running || typeof fetch !== 'function') return 'unknown'
+  const running = runningModuleScripts()
+  if (running.length === 0 || typeof fetch !== 'function') return 'unknown'
   const controller = typeof AbortController === 'function' ? new AbortController() : null
   let timer: ReturnType<typeof setTimeout> | undefined
   // A check still running at the deadline says nothing either way.
@@ -57,7 +61,7 @@ export async function viewerLoadCause(timeoutMs = VIEWER_LOAD_CAUSE_TIMEOUT_MS):
       const response = await fetch('/', { cache: 'no-store', credentials: 'same-origin', signal: controller?.signal })
       if (!response.ok) return 'unknown'
       const served = entryScriptInHtml(await response.text())
-      if (!served || served === running) return 'unknown'
+      if (!served || running.includes(served)) return 'unknown'
       return 'release_replaced'
     } catch {
       // The shell itself did not arrive: the chunk most likely failed the same way.

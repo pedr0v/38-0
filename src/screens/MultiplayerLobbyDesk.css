@@ -133,6 +133,9 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--drawer > .mul
 
 :root[data-theme='dark'] .app.app-shell-rail .multi-desk-card.is-weekend { background: #234f91; }
 
+/* On the blue and on the black the ring token of the kit's buttons falls under 3:1 by day. */
+.app.app-shell-rail .multi-desk-card.is-weekend > .app-btn:focus-visible { outline-color: #fff; }
+
 .app.app-shell-rail .multi-desk-card.is-weekend .multi-desk-kicker { color: #d5e5ff; }
 
 .app.app-shell-rail .multi-desk-card.is-weekend .multi-desk-card-sub { color: rgba(255, 255, 255, 0.86); }

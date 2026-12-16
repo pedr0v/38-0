@@ -200,11 +200,18 @@
 .perfil-switch:focus-visible,
 .perfil-miniseg button:focus-visible,
 .perfil-help-close:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
 .perfil-miniseg button:focus-visible { outline-offset: -3px; }
+
+/* The pressed segment is filled with the ink, where the ring token holds 1.7:1 (light) and 1.6:1
+   (dark): the ring takes the paper of its text, with the ink on both sides of it. */
+.perfil-miniseg button[aria-pressed='true']:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -6px;
+}
 
 /* The switches of the phone alerts wear the switch of this tab, so the group has one switch. */
 .perfil-settings .site-menu-switch {

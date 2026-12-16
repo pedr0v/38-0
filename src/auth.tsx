@@ -556,7 +556,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
     if (!account) return { ok: false, error: 'account-changed' }
-    const { data } = await supabase.auth.getSession()
+    const { data, error: sessionError } = await supabase.auth.getSession()
+    // An expired token that could not be refreshed (the login server is down): the session is not
+    // known, which is not the same as another account having taken it.
+    if (sessionError) {
+      console.warn('[auth] delete-account refused: the session could not be read')
+      return { ok: false, error: 'session-unavailable' }
+    }
     const current = data.session
     if (!current || current.user.id !== account || identityRef.current !== account) {
       console.warn('[auth] delete-account refused: the session is no longer the account that was asked about')
@@ -567,9 +573,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       headers: { Authorization: `Bearer ${current.access_token}` },
     })
     if (error) return { ok: false, error: failureCause(error) }
-    // Signs out the deleted account only: a session another tab adopted meanwhile stays.
-    if (identityRef.current === account) await signOut()
+    await leaveDeletedAccount(account)
     return { ok: true }
+  }
+
+  // After the delete: this device forgets the deleted account, and only it. Another tab can sign in
+  // as someone else before this tab hears of it, so the stored session is read again. A session of
+  // another account stays, with its push device, and this tab shows it. Otherwise the sign-out is
+  // local: the deleted account's tokens died with it, and a global one would go out with whatever
+  // token the client holds.
+  const leaveDeletedAccount = async (account: string) => {
+    const supabase = await getSupabase()
+    const stored = supabase
+      ? await supabase.auth.getSession().then(({ data }) => data.session, () => null)
+      : null
+    const survivor = stored && stored.user.id !== account ? stored : null
+    await forgetPushDevice(account)
+    if (supabase && !survivor) {
+      await supabase.auth.signOut({ scope: 'local' }).catch((e) => console.warn('[auth] local sign-out failed:', e))
+    }
+    if (!survivor) {
+      clearPendingReferral()
+      setNativeStoreUserId(null)
+    }
+    if (identityRef.current === account) adoptSession(survivor)
   }
 
   const updateDisplayName = async (nextDisplayName: string) => {

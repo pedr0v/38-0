@@ -457,12 +457,17 @@ describe('asaas-checkout opens a trial checkout whose first charge is on day 7',
     expect(db.rpcCalls('membership_trial_checkout')).toEqual([{ p_user_id: userId, p_plan: 'card' }])
     const body = checkoutBody(asaas)
     expect(body.subscription).toEqual({ cycle: 'MONTHLY', nextDueDate: firstDue })
-    expect((body.items as Row[])[0]).toEqual({
-      name: 'Membro 38-0',
-      description: `Membro 38-0 · assinatura mensal 7 dias grátis: a 1ª cobrança é em ${printed}.`,
+    // The Asaas page shows the full price and "Pagar": its item says the trial first.
+    const item = (body.items as Row[])[0]
+    expect(item).toEqual({
+      name: 'Membro 38-0 · 7 dias grátis',
+      description: `7 dias grátis, 1ª cobrança em ${printed}. Membro 38-0 · assinatura mensal`,
       quantity: 1,
       value: 10,
     })
+    // The limits of the Asaas API.
+    expect(String(item.name).length).toBeLessThanOrEqual(30)
+    expect(String(item.description).length).toBeLessThanOrEqual(150)
     expect(db.attempt('checkout:chk_1')).toMatchObject({
       status: 'started', user_id: userId, plan: 'card', checkout_id: 'chk_1',
       context: { trial: { days: 7, firstDue }, trialSweep: 'pending' },

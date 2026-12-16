@@ -14,6 +14,7 @@ import {
 } from '../nativeBilling'
 import { accountDeletionQuestion } from '../accountDeletion'
 import { useConfirmedAction } from '../useConfirmedAction'
+import { useMemberTrialIntro } from '../useMemberTrialIntro'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../nativeFeedback'
 import { useNativeBackHandler } from '../nativeBack'
@@ -35,6 +36,7 @@ import { isNameNotAllowedError, nameNotAllowedMessage } from '../nameNotAllowed'
 import { PixNoticeBar } from './PixNoticeBar'
 import { RenewalNotice } from './RenewalNotice'
 import { MemberTrialPlanLine } from './MemberTrialBlock'
+import { MemberTrialIntro } from './MemberTrialIntro'
 import { trialRuns, useMemberTrialState } from '../memberTrialStatus'
 import { useNativeMembershipPrices } from '../useNativeMembershipPrices'
 import { SubscriptionLegalLinks, StorePriceStatus } from './SubscriptionDisclosure'
@@ -53,7 +55,7 @@ import { storeRenewalCopy, storeSubscriptionCopy } from '../storeSubscription'
 import {
   DAY_MS, RENEWAL_NOTICE_DAYS, patronEndsInStore, patronNoticeEnd, patronPeriodEnd, planRenewsByItself, type PlanClocks,
 } from '../planExpiry'
-import { CARD_CHECKOUT_PENDING, isTrialRefusal, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
 import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
 import { MembershipGiftForm } from './MembershipGiftForm'
@@ -392,6 +394,8 @@ export function AccountModal({
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
   const confirmedAction = useConfirmedAction(auth.userId)
+  // The sheet between a trial intent and the Asaas page. It closes with the drawer.
+  const trialIntro = useMemberTrialIntro(open ? auth.userId : null)
   const setMsg = (text: string | null) => setNotice(text ? { text, tone: 'error' } : null)
   const setInfo = (text: string) => setNotice({ text, tone: 'info' })
   const captchaRequired = !!turnstileSiteKey
@@ -827,7 +831,9 @@ export function AccountModal({
           ? await startNativeCheckout(intent.cycle, auth.userId)
           : { ok: false, error: 'not-signed-in' }
         : intent.trial
-          ? await startMemberTrialCheckout(checkoutUserId, () => startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true }))
+          ? await startMemberTrialCheckout(checkoutUserId, () => trialIntro.run((confirmFirstCharge) => (
+            startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true, confirmFirstCharge })
+          )))
           : await startCheckout(checkoutPlanFor(intent.cycle, intent.method))
       if (!r.ok && appStorePurchase && auth.userId && (r.code === NATIVE_ALREADY_SUBSCRIBED || r.code === NATIVE_ORDER_TIMEOUT)) {
         // The store order did not end: the store account already holds the plan (StoreKit says
@@ -862,6 +868,8 @@ export function AccountModal({
               'Esta cuenta de tienda ya tiene este plan. Toca Restaurar compras para vincularlo a esta cuenta de 38-0.'))
         return false
       }
+      // Back on the sheet before the trial checkout: nothing failed.
+      if (r.code === CHECKOUT_LEFT) return false
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         // A store subscription refusal already says where the plan changes (0184), and another try gets
@@ -1152,6 +1160,12 @@ export function AccountModal({
     modalOpenRef.current = false
     forgetCheckoutForOAuth()
     setLegalPage(null); setPendingCheckout(null); setPendingPlan(null); setGiftOpen(false); setInlineCheckout(null); setPayerCheckout(null); resetEmail(); onClose()
+  }
+  // Back on the sheet before a trial checkout leaves the drawer too: it only opened for that
+  // purchase, and the visitor returns to the button they tapped.
+  const leaveTrialIntro = () => {
+    trialIntro.leave()
+    close()
   }
   // Escape, the backdrop, the drag handle and the Android back button close the legal document
   // first. The next request closes the drawer.
@@ -2059,6 +2073,7 @@ export function AccountModal({
           )}
         </div>
       </div>
+      {trialIntro.view && <MemberTrialIntro view={trialIntro.view} onContinue={trialIntro.accept} onBack={leaveTrialIntro} />}
     </OverlaySheet>
   )
 }

@@ -1,4 +1,5 @@
-/* The confirmation sheet of the app shell (ConfirmSheet.tsx). Only the shell renders it. */
+/* The confirmation sheet of the app shell (ConfirmSheet.tsx), which only the shell renders,
+   and the sheet before a free trial checkout (MemberTrialIntro.tsx), on the whole site. */
 .confirm-sheet { --overlay-sheet-width: 420px; }
 /* Over the bottom padding OverlaySheet gives a panel without a footer (the safe area alone). */
 .overlay-sheet .overlay-sheet-panel.confirm-sheet .overlay-sheet-scroll { padding: 18px 20px max(20px, calc(var(--safe-bottom) + 12px)); }

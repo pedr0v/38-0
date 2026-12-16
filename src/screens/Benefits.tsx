@@ -550,7 +550,12 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
               aria-label={memberYearCta
                 ? L(`Assinar anual · de ${memberYearCta.from} por ${memberYearCta.to} →`, `Subscribe yearly · was ${memberYearCta.from}, now ${memberYearCta.to} →`, `Suscribirse anual · antes ${memberYearCta.from}, ahora ${memberYearCta.to} →`)
                 : undefined}
-              onClick={() => choice.buy({ onIntent: onSubscribe, onPlan: onCheckoutPlan })}
+              onClick={(event) => {
+                // Safari does not focus a button on a click, and the sheets of the purchase give the
+                // focus back to what had it.
+                event.currentTarget.focus({ preventScroll: true })
+                choice.buy({ onIntent: onSubscribe, onPlan: onCheckoutPlan })
+              }}
             >
               {memberYearCta
                 ? <>{L('Assinar anual · ', 'Subscribe yearly · ', 'Suscribirse anual · ')}<s>{memberYearCta.from}</s> {memberYearCta.to} →</>

@@ -213,6 +213,12 @@ function headerProps(overrides: Partial<SiteHeaderProps> = {}): SiteHeaderProps 
 const gtagEvents = (gtag: ReturnType<typeof vi.fn>, name: string) =>
   gtag.mock.calls.filter(([kind, event]) => kind === 'event' && event === name).map(([, , payload]) => payload as Record<string, unknown>)
 
+/** The sheet before the Asaas page: the visitor goes on (tests/member-trial-intro.test.tsx covers it). */
+async function continueToAsaas() {
+  fireEvent.click(screen.getByRole('button', { name: /Asaas/ }))
+  await settle()
+}
+
 const refusedWith = (code: string, status: number) => ({
   data: null,
   error: { message: 'Edge Function returned a non-2xx status code', context: new Response(JSON.stringify({ error: code }), { status }) },
@@ -764,6 +770,7 @@ describe('the checkout request', () => {
     const before = location.href
     renderWith(auth, <><TrialProbe /><AccountModal open onClose={() => {}} initialCheckoutIntent={{ method: 'card', cycle: 'monthly', trial: true }} /></>)
     await settle()
+    await continueToAsaas()
     expect(offered()).toBe('false')
     await waitFor(() => expect(screen.getByText(text)).toBeTruthy())
     expect(asaasBodies()).toEqual([expect.objectContaining({ plan: 'card', trial: true })])
@@ -858,6 +865,7 @@ describe('the arm claim before the offer and before a trial checkout', () => {
 
     await act(async () => release())
     await settle()
+    await continueToAsaas()
     expect(asaasBodies()).toEqual([expect.objectContaining({ plan: 'card', trial: true })])
     expect(readAccountArm(auth.userId!)).toMatchObject({ variant: 'trial' })
     expect(screen.queryByText(NOT_OFFERED)).toBeNull()

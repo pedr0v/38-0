@@ -1,6 +1,6 @@
 import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
-import { CARD_CHECKOUT_PENDING, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
 import { failureCause } from './backendStatus'
 import { cloudEnabled, getSupabase } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
@@ -424,7 +424,7 @@ export type CheckoutResult = {
    * for any plan, so a caller shows it as it is. The native codes say the store order did not end:
    * the store account already holds the plan, or the store gave no answer in time.
    */
-  code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | TrialRefusalCode
+  code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | typeof CHECKOUT_LEFT | TrialRefusalCode
     | typeof NATIVE_ALREADY_SUBSCRIBED | typeof NATIVE_ORDER_TIMEOUT
   /** A checkout that started the 7-day trial: the server's day of the first charge. */
   trial?: { days: number; firstChargeAt: string }
@@ -456,6 +456,11 @@ export interface CheckoutOptions {
   payer?: { name: string; cpfCnpj: string }
   /** The 7-day free trial of the monthly card plan: only `card` on Asaas sells it. */
   trial?: boolean
+  /**
+   * Asked with the server's day of the first charge of a trial, before the page leaves for the
+   * checkout. A no stays on the page and answers `CHECKOUT_LEFT`.
+   */
+  confirmFirstCharge?: (firstChargeAt: string) => Promise<boolean>
   /**
    * PIX Automático offered to a one-off PIX payer: the mandate starts when the period already paid
    * ends. The account drawer hands it to the PIX checkout screen, which sends it to woovi-checkout.
@@ -596,6 +601,9 @@ export async function startCheckout(
   if (trial && typeof started?.firstChargeAt !== 'string') {
     console.error('[billing] checkout answered without the trial it was asked for')
     return { ok: false, error: offerErrorMessage('billing-trial-not-offered'), code: 'billing-trial-not-offered' }
+  }
+  if (typeof started?.firstChargeAt === 'string' && options.confirmFirstCharge && !(await options.confirmFirstCharge(started.firstChargeAt))) {
+    return { ok: false, code: CHECKOUT_LEFT }
   }
   await measureCheckout()
   trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier, ...(trial ? { trial: true } : {}) }, { product })

@@ -23,6 +23,9 @@ export const PAYER_INVALID = 'billing-payer-invalid'
  */
 export const CARD_CHECKOUT_PENDING = 'billing-card-checkout-pending'
 
+/** Not a refusal: the visitor went back on the sheet before a trial checkout. There is nothing to say. */
+export const CHECKOUT_LEFT = 'checkout-left'
+
 /**
  * The refusals of the 7-day trial (`asaas-checkout` with `trial: true`, docs/member-trial.md): the
  * window closed, the account is in the control arm, already had a trial or a membership, the payer

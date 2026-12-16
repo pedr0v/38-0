@@ -34,8 +34,9 @@ describe('account sheet · the ring of a control at the bottom of the scroll are
   const AREA = '.account-drawer .overlay-sheet-scroll'
 
   it('keeps room below the scroll position for the whole ring of the account actions', () => {
-    const outline = settings(ACCOUNT, ACTION, 'outline')
-    const offset = settings(ACCOUNT, ACTION, 'outline-offset')
+    // The ring is the drawer's one rule, in index.css.
+    const outline = settings(INDEX, ACTION, 'outline')
+    const offset = settings(INDEX, ACTION, 'outline-offset')
     expect(outline.length).toBeGreaterThan(0)
     expect(offset.length).toBeGreaterThan(0)
     // The ring reaches its width plus its offset past the box, at every size.
@@ -68,7 +69,7 @@ describe('account sheet · the ring of the close button at the top of the scroll
   const padding = (media: string | null) => settings(ACCOUNT, HEAD, 'padding').filter((setting) => setting.media === media).map(({ value }) => value.split(/\s+/))
 
   it('keeps the whole ring of the close button inside the scroll area on a phone', () => {
-    const reach = px(settings(ACCOUNT, CLOSE_FOCUS, 'outline')[0].value.split(/\s+/)[0]) + px(settings(ACCOUNT, CLOSE_FOCUS, 'outline-offset')[0].value)
+    const reach = px(settings(INDEX, CLOSE_FOCUS, 'outline')[0].value.split(/\s+/)[0]) + px(settings(INDEX, CLOSE_FOCUS, 'outline-offset')[0].value)
     expect(reach).toBe(5)
     const phone = padding(PHONE)
     expect(phone).toHaveLength(1)

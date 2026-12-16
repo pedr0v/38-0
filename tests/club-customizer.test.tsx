@@ -560,6 +560,42 @@ describe('pressed section tab of the profile customizer following the scroll', (
     expect(pressed()).toBe('kit')
   })
 
+  // The QA of #70 saw the strip run over the sections on the way in Chromium at 390 px on a loaded
+  // machine: the smooth scroll started some 356 ms after the tap, the settle time had let the tab go,
+  // and the first frame of the scroll pressed the next section's tab.
+  it('holds the tab where the browser tells the end of a scroll, when the smooth scroll starts after the settle time', () => {
+    Object.defineProperty(window, 'onscrollend', { configurable: true, writable: true, value: null })
+    const { pressed, tab } = editor()
+    fireEvent.click(tab('theme'))
+    act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS + 60) })
+    for (const id of ['identity', 'frame', 'crest', 'kit', 'stadium']) {
+      scrollPage(sectionAt(id, 70))
+      expect(pressed()).toBe('theme')
+      act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS * 2) })
+    }
+    scrollPage(sectionAt('theme', 70))
+    act(() => { window.dispatchEvent(new Event('scrollend')) })
+    expect(pressed()).toBe('theme')
+    // At rest: the next scroll is the reader's.
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
+  it.each([
+    { browser: 'that tells the end of a scroll', scrollEnd: true },
+    { browser: 'without scrollend', scrollEnd: false },
+  ])('lets the reader take over a tap at once with a key, in a browser $browser', ({ scrollEnd }) => {
+    if (scrollEnd) Object.defineProperty(window, 'onscrollend', { configurable: true, writable: true, value: null })
+    const { pressed, tab } = editor()
+    fireEvent.click(tab('medal'))
+    scrollPage(sectionAt('frame', 70))
+    expect(pressed()).toBe('medal')
+    // A key on the page (an arrow, Page Down, Space) scrolls it: the tab follows from there.
+    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }) })
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
   it('lets the reader take over a tap at once with a touch or the wheel', () => {
     const { pressed, tab } = editor()
     fireEvent.click(tab('medal'))

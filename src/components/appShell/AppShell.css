@@ -105,7 +105,7 @@ html.app-shell {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 22px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink);
 }
@@ -135,7 +135,7 @@ html.app-shell {
   min-width: 18px;
   height: 18px;
   border: 2px solid var(--paper);
-  border-radius: 9px;
+  border-radius: var(--radius-pill);
   background: var(--red);
   padding: 0 4px;
   color: #fff;
@@ -224,7 +224,7 @@ html.app-shell .app-tabbar.has-career-tab { grid-template-columns: repeat(5, min
   min-width: 16px;
   height: 16px;
   border-color: var(--paper-card);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 10px;
   line-height: 12px;
 }
@@ -432,7 +432,7 @@ html.app-shell-rail #root > .app {
   width: 100%;
   min-height: var(--rail-item-h);
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   padding: var(--rail-item-pad);
   color: var(--ink-soft);
@@ -570,7 +570,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   width: 100%;
   min-height: 44px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: transparent;
   padding: 6px 4px;
   color: var(--ink);
@@ -590,7 +590,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   width: 100%;
   min-height: 54px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 6px;
   color: var(--ink);
@@ -723,7 +723,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   position: static;
   z-index: auto;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 12px 14px;
   view-transition-name: none;
@@ -749,7 +749,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   align-items: center;
   min-height: 32px;
   border: 1.5px solid var(--ink);
-  border-radius: 16px;
+  border-radius: var(--radius-pill);
   background: transparent;
   padding: 0 10px;
   color: var(--ink);
@@ -766,7 +766,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   gap: 3px;
   margin: 10px 0 12px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 3px;
 }
@@ -780,7 +780,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   min-width: 0;
   min-height: 38px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   background: transparent;
   padding: 0 6px;
   color: var(--ink-soft);

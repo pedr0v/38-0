@@ -1,7 +1,7 @@
 .manager-match-pitch {
   margin-block: 0 0.75rem;
   overflow: hidden;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   background: #101a17;
   color: #f3f5f0;
 }

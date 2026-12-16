@@ -48,7 +48,7 @@
 
 .app.app-shell-on .match-board {
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: #204b2d;
   overflow: hidden;
 }
@@ -97,7 +97,7 @@
   flex-direction: column;
   min-height: 220px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   overflow: hidden;
 }
@@ -316,7 +316,7 @@ html.app-shell .season-sheet-final-paper { --overlay-sheet-width: 940px; }
   position: sticky;
   top: calc(var(--shell-top) + 8px);
   z-index: 20;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
@@ -452,7 +452,7 @@ html.app-shell .season-sheet-final-paper { --overlay-sheet-width: 940px; }
   gap: 12px 18px;
   margin-top: 16px;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 14px 16px;
 }

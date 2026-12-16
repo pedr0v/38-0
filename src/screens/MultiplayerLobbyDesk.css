@@ -33,7 +33,7 @@
   min-height: 50px;
   margin: 0;
   border: 2px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 0 16px;
   color: var(--ink);
@@ -168,7 +168,7 @@ html.app-shell-rail .mpl-comps.is-desk-grid {
 html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp {
   justify-content: flex-start;
   min-height: 68px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   background: var(--paper-card);
   padding: 10px 12px 11px;
   transition: transform 80ms, box-shadow 80ms;

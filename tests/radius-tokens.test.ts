@@ -1,7 +1,7 @@
 // The corner scale: every dialog and sheet uses --radius-md, a button --radius-sm (or a pill), and
 // a short landscape window never pushes a popup's top out of reach.
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { declarations, declared, parseRules, selectorsOf, unwrapSupports, type CssRule } from './css-rules'
 
@@ -211,25 +211,29 @@ describe('radius tokens', () => {
   })
 })
 
-// The main stylesheet and the Career sheets: neighbouring cards and buttons had corners written by
-// hand (3, 5, 6, 7 and 10px) and rounded differently. A value equal to a token is the token; a value
+// Every stylesheet of src/: neighbouring cards and buttons had corners written by hand (2 to 22px)
+// and rounded differently. A value equal to a token is the token; a value
 // off the scale took the token its neighbours of the same kind use (a top-level card --radius-lg, an
 // inner card or a popup --radius-md, a button, a field or a tag --radius-sm; the Career fields
-// --radius-md, like the Career fields already on the scale). What stays by hand is listed with why.
-// The admin sheet holds the panel's rules that left the main stylesheet, under the same check.
-describe('radius tokens · no hand-written corner in the main, Career and admin sheets', () => {
-  const SHEETS = [
-    'src/index.css',
-    'src/components/career/CareerSeasonDesk.css',
-    'src/screens/CareerHub.css',
-    'src/screens/CareerDraft.css',
-    'src/screens/AdminDashboard.css',
-  ]
+// --radius-md, like the Career fields already on the scale). A corner of half the height of its box is
+// --radius-pill. What stays by hand is listed with why.
+describe('radius tokens · no hand-written corner in any stylesheet', () => {
+  // Read from the folder, so a new stylesheet is under the check from its first day.
+  const SHEETS = readdirSync(resolve(__dirname, '../src'), { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => `src/${file.replaceAll('\\', '/')}`)
+    .sort()
   const KEPT: Record<string, string> = {
     '.tie-row .tie-team-line': 'a thin row highlight inside the tie box, not a card',
     '.forma-cell': 'a drawn bar of the form chart',
     '.admin-chart-legend i': 'a 9px colour swatch of a chart legend',
     '.admin-method-label i': 'a 9px colour swatch of a chart legend',
+    '.club-entry': 'the club entry is a drawn scene of the club, each kind with its own shape',
+    '.club-entry.is-flare .club-entry-fx': 'the area that clips the smoke of the club entry',
+    '.club-entry.is-fireworks .club-entry-fx i': 'a 4px spark of the club entry',
+    '.club-entry.is-confetti .club-entry-fx': 'the area that clips the confetti of the club entry',
+    '.club-entry.is-confetti .club-entry-fx i': 'a 7px paper bit of the club entry',
+    '.club-entry.is-tifo .club-entry-copy': 'the name plate laid on the mosaic of the club entry',
   }
   /**
    * Passport, arena, patron, season and series frames, and the art drawn in them, keep their shapes.
@@ -238,7 +242,7 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
    * (the frame editor, the patron preview, the ranking mark, the legal page frame...) are plain UI.
    */
   const FRAME_MODIFIER = /^is-(?:[a-z0-9]+-)*frame$|^is-patron-frame-(?:aurora|brasa|eclipse|mare|prisma|relva)$/
-  const FRAME_PARTS = ['player-actions-profile-frame', 'player-seat-frame-icon']
+  const FRAME_PARTS = ['player-actions-profile-frame', 'player-seat-frame-icon', 'player-actions-frame-medal']
   /** Drawn inside a frame only when a frame modifier sits on an ancestor of the selector. */
   const FRAME_ART = ['multiplayer-medal-icon']
   /** The compounds of a complex selector, split at its top-level combinators. */
@@ -318,12 +322,15 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
   const isModifier = (name: string) => FRAME_MODIFIER.test(name)
   const isFrame = (selector: string) => {
     const subject = compoundsOf(selector).at(-1) ?? ''
-    if (carries(subject, (name) => isModifier(name) || FRAME_PARTS.includes(name))) return true
-    return carries(subject, (name) => FRAME_ART.includes(name)) && compoundsOf(selector).some((compound) => carries(compound, isModifier))
+    const inFrame = compoundsOf(selector).some((compound) => carries(compound, isModifier))
+    return carries(subject, (name) => isModifier(name) || FRAME_PARTS.includes(name) || (inFrame && FRAME_ART.includes(name)))
   }
-  /** A token, a circle, a square or an inherited corner: no length written by hand. */
+  /**
+   * A token, a token less the border around it (the corner inside that border), a circle, a square or an
+   * inherited corner: no length written by hand.
+   */
   const scaled = (value: string) => value
-    .replace(/calc\([^)]*\)/g, (calc) => (/var\(--radius-(sm|md|lg|pill)\)/.test(calc) ? '' : calc))
+    .replace(/calc\(var\(--radius-(sm|md|lg)\) - [1-4]px\)/g, '')
     .replace(/var\(--radius-(sm|md|lg|pill)\)/g, '')
     .split(/\s+/)
     .every((part) => ['', '50%', '0', 'inherit'].includes(part))
@@ -340,6 +347,26 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
 
   it.each(SHEETS)('leaves no hand-written corner outside the kept list in %s', (file) => {
     expect(looseIn(read(file))).toEqual([])
+  })
+
+  it('reads every stylesheet of src/', () => {
+    for (const file of ['src/index.css', 'src/components/appShell/AppShell.css', 'src/components/onboarding/Onboarding.css', 'src/screens/PassportApp.css']) {
+      expect(SHEETS).toContain(file)
+    }
+    for (const value of ['4px', '6px', '8px', '12px', '999px', '0.5rem', '8px 8px 0 0', 'calc(var(--radius-sm) + 2px)']) {
+      expect(looseIn(`.app-card{border-radius:${value}}`), value).toHaveLength(1)
+    }
+  })
+
+  it('holds in the first-paint CSS of index.html, which has the tokens before any stylesheet loads', () => {
+    const html = readFileSync(resolve(__dirname, '../index.html'), 'utf8')
+    const critical = html.slice(html.indexOf('>', html.indexOf('<style id="critical-shell-css"')) + 1, html.indexOf('</style>'))
+    expect(looseIn(critical)).toEqual([])
+    const tokens = (css: string) => new Map([...css.matchAll(/(--radius-[a-z]+):\s*([^;]+);/g)].map((match) => [match[1], match[2]]))
+    const here = tokens(critical)
+    const used = new Set([...critical.matchAll(/var\((--radius-[a-z]+)\)/g)].map((match) => match[1]))
+    expect(used.size).toBeGreaterThan(2)
+    for (const name of used) expect(here.get(name), name).toBe(tokens(read('src/index.css')).get(name))
   })
 
   it('keeps every listed exception in use', () => {
@@ -403,6 +430,30 @@ describe('radius tokens · no hand-written corner in the main, Career and admin 
     expect(find(draft, '.career-draft-pos')['border-radius']).toBe('var(--radius-sm)')
     expect(find(draft, '.career-draft-chip')['border-radius']).toBe('var(--radius-sm)')
     expect(find(hub, '.career-news-tag')['border-radius']).toBe('var(--radius-sm)')
+  })
+
+  it('gives the app shell buttons, fields and tags the small corner, and its cards the medium one', () => {
+    const corner = (file: string, selector: string) => find(rulesOf(file), selector)['border-radius']
+    for (const [file, selector] of [
+      ['src/components/BackendUnavailableBar.css', '.backend-unavailable-retry'],
+      ['src/components/appShell/AppOfflineBar.css', 'html.app-shell .app-offline-retry'],
+      ['src/components/appShell/AppShell.css', ".app-seg [role='tab']"],
+      ['src/components/appShell/AppKit.css', '.app-mark'],
+      ['src/components/appShell/ProfileHubPhone.css', '.perfil-miniseg'],
+      ['src/components/PassportAchievements.css', '.achievement-action'],
+      ['src/screens/HomeJogar.css', '.jogar-code-form input'],
+      ['src/screens/HomeJogar.css', '.jogar-hero-status'],
+      ['src/screens/HomeJogarDesk.css', '.app.app-shell-rail .jogar-continue'],
+      ['src/screens/PassportApp.css', '.pass-card-step'],
+      ['src/screens/PassportApp.css', '.pass-screen .passport-unlock'],
+    ]) expect(corner(file, selector), selector).toBe('var(--radius-sm)')
+    for (const [file, selector] of [
+      ['src/components/MatchPitch3D.css', '.match-pitch-3d'],
+      ['src/components/onboarding/Onboarding.css', '.onb-seat'],
+      ['src/screens/HomeJogarDesk.css', '.app.app-shell-rail .jogar-comp-card'],
+      ['src/screens/MultiplayerLobbyDesk.css', 'html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp'],
+      ['src/screens/PassportApp.css', '.pass-stamp-open'],
+    ]) expect(corner(file, selector), selector).toBe('var(--radius-md)')
   })
 
   it('gives the admin analytics cards, controls and tooltip the scale', () => {

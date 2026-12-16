@@ -189,6 +189,38 @@ if (process.argv.includes('--rail-steps')) {
   if (left) console.log(JSON.stringify({ left, note: 'The time of the call ended before these steps ran. Nothing was changed for them: run the command again.' }))
   process.exit(0)
 }
+// --trial-checkouts --since YYYY-MM-DD: what Asaas holds for the trial checkouts opened since that
+// day. It only reads, and refuses --apply. Everything it prints is a count, an event name or a
+// digest keyed for that one answer, so the output can go into a card; nothing in it is an id.
+//
+// How to read it. `trialCheckout` are the subscriptions that lead back to a trial checkout and
+// `linkedBy` says through which field: the site finds them by `chargeCheckout` only, so one linked
+// by `subscriptionCheckout` or `externalReference` alone is a completed checkout it cannot see.
+// `noCheckout.firstChargedLikeATrial` are the ones no field leads back to a checkout. Both at zero
+// with `complete: true` means no trial checkout ended in a subscription. In
+// `trialCheckout`, `openChargeWithoutTrial` are cards that will be charged with no trial given.
+if (process.argv.includes('--trial-checkouts')) {
+  if (apply) throw new Error('--trial-checkouts only reads: run it without --apply.')
+  const since = process.argv.includes('--since') ? process.argv[process.argv.indexOf('--since') + 1] : undefined
+  if (!since || !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new Error('Say since which day: --since YYYY-MM-DD.')
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ trialCheckouts: true, since }), signal: AbortSignal.timeout(120_000),
+  })
+  const body = await result.json()
+  // A function deployed before this mode answers its default read, which names accounts: not printed.
+  if (!result.ok || body.trialCheckouts !== true) {
+    throw new Error(`Trial checkouts read failed (HTTP ${result.status}): ${String(body.error ?? 'the deployed function does not have this read yet').slice(0, 80)}`)
+  }
+  for (const entry of body.listed) console.log(JSON.stringify(entry))
+  for (const webhook of body.webhooks ?? []) console.log(JSON.stringify({ webhook }))
+  for (const [group, counts] of Object.entries(body.subscriptions ?? {})) console.log(JSON.stringify({ group, ...counts }))
+  console.log(JSON.stringify({
+    since: body.since, complete: body.complete, notRead: body.notRead, recorded: body.recorded, charges: body.charges,
+    trialEvents: body.trialEvents, listed: body.listed.length, notListed: body.notListed,
+  }))
+  process.exit(0)
+}
 const users = new Map()
 let offset = 0
 let receipts = 0

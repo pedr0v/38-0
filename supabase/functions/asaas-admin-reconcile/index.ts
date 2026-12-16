@@ -4,12 +4,14 @@ import { applyAsaasPayment, asaasPaid, asaasPaymentAt, asaasText, firstAsaasPaym
 import { doubleCharge } from '../_shared/doubleCharge.ts'
 import { railDepsFromEnv, renewalPriceStepsReport } from '../_shared/membershipRails.ts'
 import { railReplacementsReport } from '../_shared/railReplacementRetry.ts'
+import { trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 
-// One `railSteps` or `doubleCharge` call has this long for everything it asks of Asaas and Woovi,
+// One `railSteps`, `doubleCharge` or `trialCheckouts` call has this long for everything it asks of Asaas and Woovi,
 // so its answer leaves before the platform ends the request (150 s) and before
 // scripts/reconcile-asaas.mjs stops waiting for it (120 s). What `railSteps` did not get to is
-// counted in the answer, for the next call; `doubleCharge` refuses what it had no time for.
+// counted in the answer, for the next call; `doubleCharge` refuses what it had no time for, and
+// `trialCheckouts` names the list it cut short.
 const RAIL_STEPS_BUDGET_MS = 100_000
 
 // Maintenance requires the service role. The default operation only reads data.
@@ -70,6 +72,13 @@ Deno.serve(async (req) => {
         removeSubscription: request.removeSubscription as string[] | undefined,
       })
       return Response.json(report)
+    }
+    // `trialCheckouts`: what Asaas holds for the trial checkouts opened since a day (`since`), and
+    // which events its webhook sends. It only reads, whatever `apply` says: counts and digests of
+    // this call, no id and nothing about a person (`_shared/trialCheckoutReport.ts`).
+    if (body.trialCheckouts === true) {
+      const deps = { ...railDepsFromEnv(), deadline: Date.now() + RAIL_STEPS_BUDGET_MS }
+      return Response.json(await trialCheckoutReport(db, deps, { since: body.since }))
     }
     const subscriptions = new Map<string, string>()
     for (let page = 0; ; page += 1000) {

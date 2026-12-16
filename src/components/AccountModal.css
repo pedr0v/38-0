@@ -276,8 +276,8 @@
   cursor: pointer;
 }
 
-/* The drawer's dark green ring is the paint of this card in the light theme (1:1). The card's
-   yellow holds 5:1 on it in both themes. */
+/* Keep yellow: the card is dark green in both themes (5:1), and the drawer's dark green ring is its
+   own paint in light (1:1). */
 .account-drawer .account-player-card .account-player-frames:focus-visible {
   outline-color: var(--yellow);
 }

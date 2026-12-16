@@ -3,6 +3,20 @@ const OVERLAY_RENDER_GRACE_MS = 80
 
 type BroadcastFrameMode = 'radio' | 'overlay' | WebGLRenderingContext | WebGL2RenderingContext
 
+// Whether the element can be painted where the player sees it now: a visible page, with the
+// element inside the visual viewport.
+export function broadcastElementInView(element: HTMLElement | null): boolean {
+  if (document.hidden || !element) return false
+  const bounds = element.getBoundingClientRect()
+  const viewport = window.visualViewport
+  const left = viewport?.offsetLeft ?? 0
+  const top = viewport?.offsetTop ?? 0
+  const right = left + (viewport?.width ?? window.innerWidth)
+  const bottom = top + (viewport?.height ?? window.innerHeight)
+  return bounds.width > 0 && bounds.height > 0 && bounds.bottom > top &&
+    bounds.top < bottom && bounds.right > left && bounds.left < right
+}
+
 // A pitch fence covers the WebGL draw. A shootout overlay instead prefers its
 // own paint entry, or a visible rendering opportunity without Element Timing.
 export function afterBroadcastFrame(
@@ -35,17 +49,7 @@ export function afterBroadcastFrame(
   }
 
   const overlay = mode === 'overlay'
-  const canPresent = () => {
-    if (document.hidden || !element) return false
-    const bounds = element.getBoundingClientRect()
-    const viewport = window.visualViewport
-    const left = viewport?.offsetLeft ?? 0
-    const top = viewport?.offsetTop ?? 0
-    const right = left + (viewport?.width ?? window.innerWidth)
-    const bottom = top + (viewport?.height ?? window.innerHeight)
-    return bounds.width > 0 && bounds.height > 0 && bounds.bottom > top &&
-      bounds.top < bottom && bounds.right > left && bounds.left < right
-  }
+  const canPresent = () => broadcastElementInView(element)
   let overlayVisibleSince = overlay && canPresent() ? performance.now() : undefined
   let overlayFrameSeen = false
   const beforeOverlayPaint = (timestamp: number) => {
@@ -101,7 +105,7 @@ export function afterBroadcastFrame(
   } else if (typeof mode === 'string' || fence) {
     frame = window.requestAnimationFrame(beforePaint)
   }
-  // If the overlay is still unconfirmed, let the caller continue on Radio.
+  // Still unconfirmed: the caller decides whether that moment alone is lost.
   const deadline = window.setTimeout(() => finish(paintOpportunity), ELEMENT_TIMING_TIMEOUT_MS)
   return cancel
 }

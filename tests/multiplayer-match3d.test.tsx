@@ -10,6 +10,11 @@ import type { MultiplayerLiveState, MultiplayerRoom } from '../src/multiplayer'
 import { broadcastProps as base, fixture, green, white } from './fixtures/multiplayer-3d/fixture'
 
 const renderer = vi.hoisted(() => ({ enabled: false, available: true, loaded: vi.fn(), props: vi.fn() }))
+const analytics = vi.hoisted(() => ({ track: vi.fn() }))
+vi.mock('../src/analytics', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/analytics')>(),
+  trackPosthogEvent: analytics.track,
+}))
 const sounds = vi.hoisted(() => ({ heard: [] as string[], trackEnvelopes: false }))
 vi.mock('../src/engine/sound', async (importOriginal) => {
   const engine = await importOriginal<typeof import('../src/engine/sound')>()
@@ -47,6 +52,7 @@ beforeEach(() => {
   renderer.enabled = false
   renderer.available = true
   renderer.props.mockClear()
+  analytics.track.mockClear()
   sounds.heard = []
   sounds.trackEnvelopes = false
 })
@@ -512,6 +518,7 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     act(() => vi.advanceTimersByTime(1))
     expect(screen.getByText('3D unavailable. Continuing on radio.')).toBeTruthy()
     expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+    expect(analytics.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'presentation-stall' })
     expect(sounds.heard).toEqual([])
     expect(screen.getByText('1 × 1')).toBeTruthy()
     expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('30′')
@@ -538,6 +545,118 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     paintRadio()
     expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle', 'groan'])
     expect(screen.getByText('2 × 1')).toBeTruthy()
+  })
+
+  const fallbackNotice = '3D unavailable. Continuing on radio.'
+  const settled = async () => { await act(async () => { await Promise.resolve() }) }
+
+  it('loses only the moment of a frame the renderer did not confirm, and plays the next one in 3D', async () => {
+    const { view, at } = await live(20)
+    view.rerender(at(40, { home: 2, away: 1 }))
+    act(() => scene().onGoal?.(scene().nextGoal!, Promise.resolve(false)))
+    await settled()
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
+    expect(sounds.heard).toEqual(['groan'])
+    expect(screen.getByText('1 × 0')).toBeTruthy()
+
+    tick()
+    expect(scene().nextGoal).toMatchObject({ index: 1, event: { scorer: 'Sam' } })
+    act(() => scene().onGoal?.(scene().nextGoal!, Promise.resolve(true)))
+    await settled()
+    expect(sounds.heard).toEqual(['groan', 'roar'])
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+
+    // A confirmed frame clears the count: one more miss still keeps the scene.
+    tick(9)
+    const call = scene().nextPenalty!
+    expect(call).toMatchObject({ kind: 'call', index: 0 })
+    act(() => scene().onPenalty?.(call, Promise.resolve(false)))
+    await settled()
+    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle'])
+    expect(screen.getByText(/Penalty/)).toBeTruthy()
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
+    expect(analytics.track).not.toHaveBeenCalled()
+  })
+
+  it('turns the 3D off after unconfirmed frames in a row, and the radio plays what is left', async () => {
+    const { view, at } = await live(20)
+    view.rerender(at(30, { home: 1, away: 1 }))
+    act(() => scene().onGoal?.(scene().nextGoal!, Promise.resolve(false)))
+    await settled()
+    tick()
+    act(() => scene().onGoal?.(scene().nextGoal!, Promise.resolve(false)))
+    await settled()
+    expect(screen.getByText(fallbackNotice)).toBeTruthy()
+    expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+    expect(analytics.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'scene-frame-unconfirmed' })
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+    paint()
+    expect(sounds.heard).toEqual(['groan', 'roar'])
+    expect(screen.getByText(/Sam/)).toBeTruthy()
+  })
+
+  it('keeps the 3D when the page hides while a goal frame waits for its confirmation', async () => {
+    const { view, at } = await live(20)
+    view.rerender(at(30, { home: 1, away: 1 }))
+    let settle!: (shown: boolean) => void
+    act(() => scene().onGoal?.(scene().nextGoal!, new Promise<boolean>(done => { settle = done })))
+    const visibility = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    // The hidden page settles the frame unconfirmed before the broadcast hears of the change.
+    await act(async () => {
+      settle(false)
+      await Promise.resolve()
+    })
+    act(() => { fireEvent(document, new Event('visibilitychange')) })
+    expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
+    visibility.mockReturnValue(false)
+    act(() => { fireEvent(document, new Event('visibilitychange')) })
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
+    expect(sounds.heard).toEqual(['groan', 'roar'])
+    expect(screen.getByText('1 × 1')).toBeTruthy()
+
+    // The hidden page did not count against the scene: one more miss still keeps it.
+    view.rerender(at(36, { home: 2, away: 1 }))
+    const call = scene().nextPenalty!
+    expect(call).toMatchObject({ kind: 'call', index: 0 })
+    act(() => scene().onPenalty?.(call, Promise.resolve(false)))
+    await settled()
+    expect(sounds.heard).toEqual(['groan', 'roar', 'penalty whistle'])
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
+    expect(analytics.track).not.toHaveBeenCalled()
+  })
+
+  it('plays shootout kicks the player scrolled away from without counting them against the scene', async () => {
+    const { view, at } = await live(120, { fixture })
+    vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockReturnValue(new DOMRect(0, window.innerHeight + 1, 10, 10))
+    view.rerender(at(128, { home: 1, away: 1 }, { shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true }))
+    paint()
+    expect(sounds.heard).toEqual([])
+    act(() => vi.advanceTimersByTime(2000))
+    expect(sounds.heard).toEqual(['roar'])
+    paint()
+    act(() => vi.advanceTimersByTime(2000))
+    expect(sounds.heard).toEqual(['roar', 'groan'])
+    expect(screen.getByText(/Out on penalties/i)).toBeTruthy()
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    expect(screen.getByLabelText('Fixture pitch')).toBeTruthy()
+    expect(analytics.track).not.toHaveBeenCalled()
+  })
+
+  it('turns the 3D off when shootout kicks in view never get a frame, kick after kick', async () => {
+    const { view, at } = await live(120, { fixture })
+    const frames = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1)
+    view.rerender(at(128, { home: 1, away: 1 }, { shownKicks: 2, penaltyScore: { home: 1, away: 0 }, final: true }))
+    act(() => vi.advanceTimersByTime(2000))
+    expect(sounds.heard).toEqual(['roar'])
+    expect(screen.queryByText(fallbackNotice)).toBeNull()
+    act(() => vi.advanceTimersByTime(2000))
+    expect(screen.getByText(fallbackNotice)).toBeTruthy()
+    expect(analytics.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'shootout-overlay-unconfirmed' })
+    frames.mockRestore()
   })
 
   it.each([false, true])('plays every unheard timeout cue before releasing the round (hidden: %s)', async hidden => {

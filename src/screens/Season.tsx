@@ -9,7 +9,7 @@ import { unavailableReason } from '../components/lockerRoomRules'
 import { StickerCard } from '../components/StickerCard'
 import { DialogOverlay } from '../components/DialogOverlay'
 import { MatchResultMark } from '../components/MatchResultMark'
-import { LazyMatchPitchViewer, MatchPitchMode } from '../components/LazyMatchPitchViewer'
+import { LazyMatchPitchViewer, MatchPitchMode, type PresentationFallbackReason } from '../components/LazyMatchPitchViewer'
 import type { MatchPitchStatus } from '../components/MatchPitchViewer'
 import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
 import type { PeriodEndRequest } from '../match3d/period'
@@ -534,10 +534,12 @@ export function Season({
     return () => { active = false }
   }, [kitAccount, matchKey])
   const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
-  const fallBackAfterPitchTimeout = useCallback(() => {
+  const fallBackAfterPitch = useCallback((reason: PresentationFallbackReason) => {
     setPitchTimedOut(matchKey)
-    trackPosthogEvent('match_3d_fallback', { mode: pitchMode, reason: 'presentation-timeout' })
+    trackPosthogEvent('match_3d_fallback', { mode: pitchMode, reason })
   }, [matchKey, pitchMode])
+  // The broadcast waited 30 s for the scene to act out a moment.
+  const fallBackAfterPitchTimeout = useCallback(() => fallBackAfterPitch('presentation-stall'), [fallBackAfterPitch])
   const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
   const [pitchClock, setPitchClock] = useState<{ matchKey: string; minute: number; label: string } | null>(null)
   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
@@ -547,11 +549,11 @@ export function Season({
   useEffect(() => {
     if (!liveMatch?.secondHalfKickoffPending || !pitchOnScreen || pitchStatus?.matchKey !== matchKey) return
     const timer = window.setTimeout(() => {
-      fallBackAfterPitchTimeout()
+      fallBackAfterPitch('second-half-kickoff-timeout')
       setLiveMatch((match) => match ? { ...match, secondHalfKickoffPending: false } : match)
     }, 10_000)
     return () => window.clearTimeout(timer)
-  }, [liveMatch?.secondHalfKickoffPending, pitchOnScreen, pitchStatus?.matchKey, matchKey, fallBackAfterPitchTimeout])
+  }, [liveMatch?.secondHalfKickoffPending, pitchOnScreen, pitchStatus?.matchKey, matchKey, fallBackAfterPitch])
   const showMatchSegment = (key: MatchSegment) => {
     if (matchKey !== null) setSegmentPick({ match: matchKey, key })
   }

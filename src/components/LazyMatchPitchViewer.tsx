@@ -15,7 +15,17 @@ function savePitch(show: boolean) {
 }
 
 type ViewerProps = ComponentProps<typeof import('./MatchPitchViewer').MatchPitchViewer>
-type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load' | 'presentation-timeout'
+// Why a broadcast gave up on a scene that loaded, for the rest of the match.
+export type PresentationFallbackReason =
+  // A moment the scene never acted out within 30 s.
+  | 'presentation-stall'
+  // Goal or penalty frames the renderer did not confirm, several in a row.
+  | 'scene-frame-unconfirmed'
+  // Shootout kicks whose overlay never painted in view, several in a row.
+  | 'shootout-overlay-unconfirmed'
+  // A solo second half the scene did not kick off within 10 s.
+  | 'second-half-kickoff-timeout'
+type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load' | PresentationFallbackReason
 interface ModeProps {
   children: (onUnavailable: (reason: FallbackReason) => void) => ReactNode
   mode: 'career' | 'manager' | 'campaign' | 'practice' | 'daily' | 'multiplayer'

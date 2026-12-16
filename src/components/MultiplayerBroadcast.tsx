@@ -30,10 +30,10 @@ import {
   resumeBroadcastAudio,
 } from '../engine/sound'
 import type { MatchPitchStatus } from './MatchPitchViewer'
-import { afterBroadcastFrame } from './afterBroadcastFrame'
+import { afterBroadcastFrame, broadcastElementInView } from './afterBroadcastFrame'
 import { L } from '../i18n'
 import { match3dEnabled } from '../match3d/flag'
-import { MatchPitchMode } from './LazyMatchPitchViewer'
+import { MatchPitchMode, type PresentationFallbackReason } from './LazyMatchPitchViewer'
 import { MultiplayerMatchPitch } from './MultiplayerMatchPitch'
 import {
   BroadcastCommentary,
@@ -51,6 +51,8 @@ export type MultiplayerPresentationState = 'playing' | 'held' | 'ended'
 // next round: longer than the closing sound it plays (the full-time whistle, 1.25 s, or the crowd
 // on the last shootout kick, 1.6 s), so neither the frame nor its sound is cut by the next round.
 export const MULTIPLAYER_ENDING_HOLD_MS = 1800
+// Unconfirmed goal, penalty or shootout frames in a row that turn the 3D off for the match.
+export const MAX_UNCONFIRMED_FRAMES = 2
 
 interface MultiplayerBroadcastProps {
   homeIdentity?: ClubIdentity
@@ -209,8 +211,21 @@ export function MultiplayerBroadcast({
   // missed penalties. The broadcast pins the first revealed, unplayed moment so a clock tick or a
   // fresh room snapshot cannot replace it while it plays.
   const [sceneReady, setSceneReady] = useState(false)
-  const [sceneTimedOut, setSceneTimedOut] = useState(false)
-  const onPresentationTimeout = useCallback(() => setSceneTimedOut(true), [])
+  // Once set, the rest of the match goes on radio.
+  const [sceneFallback, setSceneFallback] = useState<PresentationFallbackReason | null>(null)
+  const sceneTimedOut = sceneFallback !== null
+  const onPresentationStall = useCallback(() => setSceneFallback(current => current ?? 'presentation-stall'), [])
+  // A frame the scene or the shootout overlay did not confirm in time costs only its moment: the
+  // sound plays and the match goes on in 3D. Only MAX_UNCONFIRMED_FRAMES in a row give up on the
+  // scene. A hidden page, or an overlay the player scrolled away from, is not counted.
+  const unconfirmedFrames = useRef(0)
+  const frameUnconfirmed = useCallback((reason: PresentationFallbackReason, counts: boolean) => {
+    if (!counts) return false
+    unconfirmedFrames.current += 1
+    if (unconfirmedFrames.current < MAX_UNCONFIRMED_FRAMES) return false
+    setSceneFallback(current => current ?? reason)
+    return true
+  }, [])
   const handleStatus = useCallback((status: MatchPitchStatus | null) => setSceneReady(!!status), [])
   const [entryMinute, setEntryMinute] = useState(clock)
   if (!sceneReady && entryMinute !== clock) setEntryMinute(clock)
@@ -418,10 +433,8 @@ export function MultiplayerBroadcast({
           pendingOverlay.current = true
           stopWaitingForKick = afterBroadcastFrame(shootoutRef.current, shootoutFrame ?? '', shown => {
             pendingOverlay.current = false
-            if (!shown) {
-              onPresentationTimeout()
-              return
-            }
+            if (shown) unconfirmedFrames.current = 0
+            else if (frameUnconfirmed('shootout-overlay-unconfirmed', broadcastElementInView(shootoutRef.current))) return
             announce(cue)
             index++
             advance()
@@ -434,10 +447,8 @@ export function MultiplayerBroadcast({
       }
       const afterMoment = (shown?: boolean | void) => {
         if (!current) return
-        if (shown === false) {
-          onPresentationTimeout()
-          return
-        }
+        if (shown === true) unconfirmedFrames.current = 0
+        else if (shown === false && frameUnconfirmed('scene-frame-unconfirmed', !document.hidden)) return
         lastSoundedFrame.current = frame
         advance()
       }
@@ -500,7 +511,7 @@ export function MultiplayerBroadcast({
       stopWaitingForLine?.()
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented, queue3DKicks, shown3DKicks, visibleKicks, shootoutFrame, radioCue, radioFrame, radioTime, radioAudioUnavailable, onPresentationTimeout])
+  }, [broadcastFinal, cueKey, playSounds, fixture, mySide, sceneReady, sceneTimedOut, queue.presented, queue3DKicks, shown3DKicks, visibleKicks, shootoutFrame, radioCue, radioFrame, radioTime, radioAudioUnavailable, frameUnconfirmed])
 
   const radioWhistles = radioCatchUp ? [90, ...(duration > 90 ? [duration] : [])]
     .filter(minute => cues.includes(`fulltime:${minute}`) && radioCueShown(`fulltime:${minute}`))
@@ -619,8 +630,8 @@ export function MultiplayerBroadcast({
         <MatchPitchMode key={fixture.id} mode="multiplayer">{onUnavailable => (
             <MultiplayerMatchPitch
               onUnavailable={onUnavailable}
-              onPresentationTimeout={onPresentationTimeout}
-              presentationTimedOut={sceneTimedOut}
+              onPresentationStall={onPresentationStall}
+              presentationFallback={sceneFallback}
               onStatusChange={handleStatus}
               isBroadcastOverlayPending={isBroadcastOverlayPending}
               fixture={fixture}

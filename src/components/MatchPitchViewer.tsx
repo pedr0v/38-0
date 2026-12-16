@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
+import { Suspense, useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { isWebGLAvailable } from '../match3d/support'
+import { retryableLazy } from './retryableLazy'
 import './MatchPitch3D.css'
 
 function UnavailablePitch({ onUnavailable }: { onUnavailable: (reason: 'scene-load') => void }) {
@@ -9,20 +10,19 @@ function UnavailablePitch({ onUnavailable }: { onUnavailable: (reason: 'scene-lo
 
 type PitchSceneProps = ComponentProps<typeof import('./MatchPitch3D').MatchPitch3D>
 
-const LazyMatchPitch3D = lazy<(props: PitchSceneProps) => ReactNode>(() => import('./MatchPitch3D').then(
-  ({ MatchPitch3D }) => ({ default: MatchPitch3D }),
-  (error: unknown) => {
-    console.warn('[match-3d] Could not load the pitch scene. Continuing on radio.', error)
-    return { default: UnavailablePitch }
-  },
-))
+// A failed scene import is not kept: the next viewer, in the next match, imports it again.
+const pitchScene = retryableLazy<(props: PitchSceneProps) => ReactNode>(
+  () => import('./MatchPitch3D').then(({ MatchPitch3D }) => MatchPitch3D),
+  UnavailablePitch,
+  '[match-3d] Could not load the pitch scene. Continuing on radio.',
+)
 
 export interface MatchPitchStatus {
   matchKey: string
   replaying: boolean
 }
 
-interface Props extends Omit<ComponentProps<typeof LazyMatchPitch3D>, 'onReady' | 'onUnavailable' | 'onReplayAvailable' | 'onReplayEnd' | 'isReplay'> {
+interface Props extends Omit<PitchSceneProps, 'onReady' | 'onUnavailable' | 'onReplayAvailable' | 'onReplayEnd' | 'isReplay'> {
   matchKey: string
   canReplay: boolean
   onUnavailable: (reason: 'webgl-unavailable' | 'scene-load' | 'renderer' | 'context-lost') => void
@@ -31,6 +31,8 @@ interface Props extends Omit<ComponentProps<typeof LazyMatchPitch3D>, 'onReady' 
 
 export function MatchPitchViewer({ matchKey, canReplay, onUnavailable, onStatusChange, ...props }: Props) {
   const [webglOk] = useState(() => isWebGLAvailable())
+  // Picked once per viewer, so a scene that loads late never swaps under a mounted match.
+  const [LazyMatchPitch3D] = useState(pitchScene)
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [ready, setReady] = useState(false)
   const [replayMinute, setReplayMinute] = useState<number | null>(null)

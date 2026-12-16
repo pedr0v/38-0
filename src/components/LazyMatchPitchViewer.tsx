@@ -1,6 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { Suspense, useCallback, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { trackPosthogEvent } from '../analytics'
 import { L } from '../i18n'
+import { rememberMissingWebGL, webglKnownMissing } from '../match3d/missingWebGL'
+import { retryableLazy, retryFailedImports } from './retryableLazy'
 import './MatchPitchMode.css'
 
 // Only Multiplayer remembers the broadcast view. Solo matches always open on radio.
@@ -36,21 +38,26 @@ function UnavailableViewer({ onUnavailable }: { onUnavailable: (reason: 'viewer-
   return null
 }
 
-const Viewer = lazy<(props: Omit<ViewerProps, 'onUnavailable'> & {
+// A failed viewer import stays with its match: the next match, or picking 3D again, imports it again.
+const pitchViewer = retryableLazy<(props: Omit<ViewerProps, 'onUnavailable'> & {
   onUnavailable: (reason: FallbackReason) => void
-}) => ReactNode>(() => import('./MatchPitchViewer').then(
-  ({ MatchPitchViewer }) => ({ default: MatchPitchViewer }),
-  (error: unknown) => {
-    console.warn('[match-3d] Could not load the pitch viewer. Continuing on radio.', error)
-    return { default: UnavailableViewer }
-  },
-))
+}) => ReactNode>(
+  () => import('./MatchPitchViewer').then(({ MatchPitchViewer }) => MatchPitchViewer),
+  UnavailableViewer,
+  '[match-3d] Could not load the pitch viewer. Continuing on radio.',
+)
 
 export function MatchPitchMode({ mode, children }: ModeProps) {
   const remember = mode === 'multiplayer'
+  // A new match tries again whatever failed to load in the last one.
+  useState(retryFailedImports)
   const [savedPitch, setSavedPitch] = useState(() => remember && readSavedPitch())
-  const [showPitch, setShowPitch] = useState(savedPitch)
+  // Known before the match starts, so a saved 3D choice opens on radio without a new attempt.
+  const [noWebGL] = useState(webglKnownMissing)
+  const [showPitch, setShowPitch] = useState(() => savedPitch && !noWebGL)
+  const noWebGLNote = useId()
   function chooseView(show: boolean) {
+    if (show) retryFailedImports()
     setShowPitch(show)
     if (!remember) return
     setSavedPitch(show)
@@ -59,6 +66,7 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
   const [failure, setFailure] = useState<FallbackReason | null>(null)
   const reported = useRef(false)
   const onUnavailable = useCallback((reason: FallbackReason) => {
+    if (reason === 'webgl-unavailable') rememberMissingWebGL()
     setFailure(previous => previous ?? reason)
   }, [])
   useEffect(() => {
@@ -90,8 +98,14 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
           {L('Rádio', 'Radio', 'Radio')}
         </button>
         <button type="button" className={`btn mini ${showPitch ? 'green' : 'ghost'}`}
-          aria-pressed={showPitch} onClick={() => chooseView(true)}>3D</button>
+          aria-pressed={showPitch} disabled={noWebGL} aria-describedby={noWebGL ? noWebGLNote : undefined}
+          onClick={() => chooseView(true)}>3D</button>
       </div>
+      {noWebGL && <p id={noWebGLNote} className="match-pitch-note">{L(
+        '3D indisponível: este navegador não tem WebGL. Recarregue a página para tentar de novo.',
+        '3D unavailable: this browser has no WebGL. Reload the page to try again.',
+        '3D no disponible: este navegador no tiene WebGL. Recarga la página para intentarlo de nuevo.',
+      )}</p>}
       {showPitch && children(onUnavailable)}
     </div>
   )
@@ -100,5 +114,7 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
 export function LazyMatchPitchViewer(props: Omit<ViewerProps, 'onUnavailable'> & {
   onUnavailable: (reason: FallbackReason) => void
 }) {
+  // Picked once per mount, so a viewer that loads late never swaps under a mounted match.
+  const [Viewer] = useState(pitchViewer)
   return <Suspense fallback={null}><Viewer {...props} /></Suspense>
 }

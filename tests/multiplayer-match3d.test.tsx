@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MULTIPLAYER_ENDING_HOLD_MS, MultiplayerBroadcast } from '../src/components/MultiplayerBroadcast'
+import { forgetMissingWebGL } from '../src/match3d/missingWebGL'
 import { setLang } from '../src/i18n'
 import type { MultiplayerSnapshot } from '../src/multiplayer'
 import type { MultiplayerLiveState, MultiplayerRoom } from '../src/multiplayer'
@@ -47,6 +48,8 @@ vi.mock('../src/components/MatchPitch3D', () => {
 })
 
 beforeEach(() => {
+  // Each test is a fresh page load: a page that found no WebGL keeps 3D off until a reload.
+  forgetMissingWebGL()
   localStorage.clear()
   setLang('en')
   renderer.enabled = false

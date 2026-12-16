@@ -9,3 +9,9 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+.match-pitch-note {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}

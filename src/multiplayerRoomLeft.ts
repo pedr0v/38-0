@@ -22,9 +22,8 @@ import { analyticsOptedOut } from './posthog'
  * - `left_kept_seat`: "Só sair (guardar vaga)" in the leave sheet, or an abandon whose request
  *   failed. Seat kept, unless the server handled an abandon whose answer was lost.
  * - `navigated_away`: the room went off screen inside the app (another tab or screen, browser Back
- *   off the room, another room's link). Seat kept.
- * - `account_changed`: sign-out or another account on this device. The seat stays the other
- *   account's.
+ *   off the room, another room's link). Seat kept. Also a sign-out or another account on the device:
+ *   App remounts the screen for each account, so it unmounts like any other change of screen.
  * - `page_closed`: the page went away (pagehide: tab or window closed, a reload, another site in
  *   the tab). It cannot tell a reload from a tab closed for good, so the seat is kept. A hidden
  *   tab the system kills fires no pagehide and sends nothing.
@@ -38,7 +37,6 @@ export const MULTIPLAYER_ROOM_EXITS = [
   'abandoned',
   'left_kept_seat',
   'navigated_away',
-  'account_changed',
   'page_closed',
   'draft_abandoned',
   'seat_lost',
@@ -51,7 +49,6 @@ const SEAT_KEPT: Record<MultiplayerRoomExit, boolean> = {
   abandoned: false,
   left_kept_seat: true,
   navigated_away: true,
-  account_changed: true,
   page_closed: true,
   draft_abandoned: false,
   seat_lost: false,

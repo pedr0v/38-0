@@ -2905,7 +2905,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     previousInitialCodeRef.current = nextInitialCode
     const clearedLoadedDeepLink = !!previousInitialCode && !nextInitialCode && !!loadedRoomCode
     if (!firstRun && !identityChanged && !clearedLoadedDeepLink && (!nextInitialCode || nextInitialCode === loadedRoomCode)) return
-    if (!firstRun && loadedRoomCode) trackRoomLeft(identityChanged ? 'account_changed' : 'navigated_away', { roomCode: loadedRoomCode })
+    if (!firstRun && loadedRoomCode) trackRoomLeft('navigated_away', { roomCode: loadedRoomCode })
     identityTransitionInitializedRef.current = true
     authUserRef.current = auth.userId
     setRoomAuthUserId(auth.userId)
@@ -3272,7 +3272,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     window.addEventListener('pagehide', onPageHide)
     return () => {
       window.removeEventListener('pagehide', onPageHide)
-      // The screen went away with the room on it (another tab or screen of the app).
+      // The screen went away with the room on it: another tab or screen of the app, or another
+      // account (App keys the screen by the account).
       trackRoomLeft('navigated_away')
     }
   }, [trackRoomLeft])

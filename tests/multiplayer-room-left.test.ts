@@ -139,7 +139,7 @@ describe('multiplayerRoomLeftProperties', () => {
   it('keeps the seat only for the ways out the player can come back from', async () => {
     const { roomLeft } = await loadModules()
     const kept = roomLeft.MULTIPLAYER_ROOM_EXITS.filter((exit) => roomLeft.multiplayerRoomLeftProperties(seat(), exit)?.seat_kept)
-    expect(kept).toEqual(['left_kept_seat', 'navigated_away', 'account_changed', 'page_closed'])
+    expect(kept).toEqual(['left_kept_seat', 'navigated_away', 'page_closed'])
   })
 
   it('sends nothing for a spectator, a lobby or a room that ended', async () => {

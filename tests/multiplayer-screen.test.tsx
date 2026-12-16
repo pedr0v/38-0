@@ -8937,6 +8937,25 @@ describe('multiplayer_room_left (PostHog)', () => {
     expectNoIds()
   })
 
+  // App gives the screen the account as its key, so each account gets a screen of its own.
+  it.each([['a sign-out', null], ['another account', 'user-2']])('sends navigated_away once on %s', async (_name, nextUserId) => {
+    serve(liveSnapshot())
+    const ui = (userId: string | null) => (
+      <AuthCtx.Provider value={authValue({ paid: true, userId })}>
+        <Multiplayer key={userId ?? 'anonymous'} initialCode="ABC123" onBack={() => {}} onSignIn={() => {}} />
+      </AuthCtx.Provider>
+    )
+    const view = render(ui('user-1'))
+    expect(await screen.findByRole('heading', { name: /World Cup · Classic/ })).toBeTruthy()
+    multiplayerMocks.sessions.clear()
+    view.rerender(ui(nextUserId))
+
+    expect(roomLeft().map((call) => call.properties)).toEqual([
+      expect.objectContaining({ exit: 'navigated_away', phase: 'knockout', seat_kept: true }),
+    ])
+    expectNoIds()
+  })
+
   it('sends navigated_away when the screen closes with the seat still in the room', async () => {
     const view = await openRoom(liveSnapshot())
     expect(roomLeft()).toHaveLength(0)

@@ -50,7 +50,11 @@ export function ConfirmSheetHost() {
 
   useEffect(() => {
     if (!shell) return
-    const releaseConfirm = setConfirmHost((request) => new Promise<boolean>((resolve) => {
+    const releaseConfirm = setConfirmHost((request, signal) => new Promise<boolean>((resolve) => {
+      if (signal?.aborted) {
+        resolve(false)
+        return
+      }
       // One question at a time: a new one answers no to the question asked before, on screen or
       // waiting. A notice keeps its place.
       const kept = queueRef.current.filter((entry) => {
@@ -58,7 +62,24 @@ export function ConfirmSheetHost() {
         entry.settle(false)
         return false
       })
-      update([...kept, { id: nextId.current++, kind: 'confirm', request, settle: resolve }])
+      // Withdrawn by whoever asked (it left the screen, or the account changed): this question
+      // closes with a no, and only this one.
+      const withdraw = () => {
+        if (!queueRef.current.includes(entry)) return
+        update(queueRef.current.filter((other) => other !== entry))
+        resolve(false)
+      }
+      const entry: Entry = {
+        id: nextId.current++,
+        kind: 'confirm',
+        request,
+        settle: (yes) => {
+          signal?.removeEventListener('abort', withdraw)
+          resolve(yes)
+        },
+      }
+      signal?.addEventListener('abort', withdraw, { once: true })
+      update([...kept, entry])
     }))
     const releaseNotice = setNoticeHost((request) => new Promise<void>((resolve) => {
       update([...queueRef.current, { id: nextId.current++, kind: 'notice', request, settle: resolve }])

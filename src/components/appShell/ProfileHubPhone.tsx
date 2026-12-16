@@ -199,12 +199,12 @@ export function ProfileHubPhone({
       confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
       danger: true,
       surface: 'profile_hub_delete',
-    }, async () => {
+    }, async (asked) => {
       void nativeImpact(ImpactStyle.Medium)
       if (blockOffline()) return
       setLeaving('delete')
       try {
-        const result = await auth.deleteAccount()
+        const result = await auth.deleteAccount(asked)
         if (result.ok) {
           trackEvent('account_deleted', { surface: 'profile_hub' })
           void nativeNotify(NotificationType.Success)

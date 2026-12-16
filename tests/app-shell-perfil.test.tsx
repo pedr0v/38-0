@@ -775,7 +775,7 @@ describe('signing out and deleting the account', () => {
 
     fireEvent.click(row('Apagar conta'))
     fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
-    await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledExactlyOnceWith(USER))
     await waitFor(() => expect(harness.events).toContainEqual(['account_deleted', { surface: 'profile_hub' }]))
     expect(auth.signOut).not.toHaveBeenCalled()
     expect(screen.queryByRole('alert')).toBeNull()
@@ -843,6 +843,47 @@ describe('signing out and deleting the account', () => {
     expect(first.deleteAccount).not.toHaveBeenCalled()
     expect(second.deleteAccount).not.toHaveBeenCalled()
     expect((row('Apagar conta') as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  // What the App does on a sign-in or sign-out in another tab: the storage owner settles again
+  // and the whole tab unmounts and mounts anew (QA of #90 on 900740d).
+  const remount = (view: ReturnType<typeof mount>, next: AuthValue, hub = true) => view.rerender(
+    <AuthCtx.Provider value={next}>
+      <AppShellProvider value>
+        {hub && <ProfileHub key={next.userId ?? 'visitor'} lang="pt" theme="light" {...view.on} />}
+        <ConfirmSheetHost />
+      </AppShellProvider>
+    </AuthCtx.Provider>,
+  )
+
+  it.each<[string, () => AuthValue, boolean]>([
+    ['the tab is remounted for another account', () => account({ userId: 'other-user', email: 'other@example.test' }), true],
+    ['the account signs out and the tab is remounted', visitor, true],
+    ['the tab leaves the screen', () => account(), false],
+  ])('the question closes when %s, and its yes deletes nothing', async (_, next, hub) => {
+    const first = account()
+    const view = mount({ auth: first })
+    fireEvent.click(row('Apagar conta'))
+    const yes = within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' })
+    const second = next()
+    remount(view, second, hub)
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    fireEvent.click(yes)
+    await act(async () => { await new Promise((done) => setTimeout(done, 0)) })
+    expect(first.deleteAccount).not.toHaveBeenCalled()
+    expect(second.deleteAccount).not.toHaveBeenCalled()
+  })
+
+  it('the remounted tab asks again for its own account', async () => {
+    const view = mount()
+    fireEvent.click(row('Apagar conta'))
+    await screen.findByRole('dialog', { name: DELETE_QUESTION })
+    const second = account({ userId: 'other-user', email: 'other@example.test' })
+    remount(view, second)
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    await waitFor(() => expect(second.deleteAccount).toHaveBeenCalledExactlyOnceWith('other-user'))
   })
 
   it('a second tap while the question is open asks nothing more', async () => {

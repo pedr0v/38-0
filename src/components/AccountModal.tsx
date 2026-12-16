@@ -1126,11 +1126,11 @@ export function AccountModal({
     }, removeAccount)
   }
 
-  const removeAccount = async () => {
+  const removeAccount = async (account: string | null) => {
     void nativeImpact(ImpactStyle.Medium)
     if (blockNativeOffline()) return
     setBusy(true); setMsg(null)
-    const r = await auth.deleteAccount()
+    const r = await auth.deleteAccount(account)
     setBusy(false)
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)

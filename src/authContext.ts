@@ -43,7 +43,8 @@ export interface AuthValue {
   signInWithGoogle: () => Promise<{ ok: boolean; error?: string }>
   signInWithApple: () => Promise<{ ok: boolean; error?: string }>
   signOut: () => Promise<void>
-  deleteAccount: () => Promise<{ ok: boolean; error?: string }>
+  // Deletes `account` only while it is the session of this client, with that session's own token.
+  deleteAccount: (account: string | null) => Promise<{ ok: boolean; error?: string }>
   refreshProfile: () => Promise<boolean> // resolves to the current paid state (for post-checkout polling)
   updateDisplayName: (displayName: string) => Promise<{ ok: boolean; error?: string; nextDisplayNameChangeAt?: string | null }>
   setFavoriteClub: (clubId: string | null) => Promise<{ ok: boolean; error?: string }> // null = skip or clear

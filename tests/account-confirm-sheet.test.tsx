@@ -61,6 +61,9 @@ import { setLang, type Lang } from '../src/i18n'
 import type { SubscriptionStatus } from '../src/membershipTiers'
 import { NATIVE_BACK_REQUEST } from '../src/native'
 import { Subscription } from '../src/screens/Subscription'
+import { showNotice } from '../src/confirm'
+import { useConfirmedAction } from '../src/useConfirmedAction'
+import { StrictMode, type ReactNode } from 'react'
 
 const deleteAccount = vi.fn()
 const onClose = vi.fn()
@@ -256,6 +259,8 @@ describe.each(QUESTIONS)('$name', (question) => {
     fireEvent.click(within(await openSheet(pt.title)).getByRole('button', { name: pt.yes }))
     await settle()
     expect(server).toHaveBeenCalledOnce()
+    // The drawer deletes the account it asked about, not whatever session is current.
+    if (server === deleteAccount) expect(deleteAccount).toHaveBeenCalledWith('user-1')
     expect(sheet()).toBeNull()
   })
 
@@ -305,12 +310,15 @@ describe.each(QUESTIONS)('$name', (question) => {
     await act(async () => { finish({ ok: true }) })
   })
 
-  it('a yes given after the account changed does nothing', async () => {
+  it('closes the question when the account changes, and a yes on it does nothing', async () => {
     const { opener, rerender } = await mount(question)
     fireEvent.click(opener)
     const dialog = await openSheet(pt.title)
+    const yes = within(dialog).getByRole('button', { name: pt.yes })
     rerender(tree(question, authOf(question, { userId: 'user-2' }), true))
-    fireEvent.click(within(dialog).getByRole('button', { name: pt.yes }))
+    await settle()
+    expect(sheet()).toBeNull()
+    fireEvent.click(yes)
     await settle()
     expect(server).not.toHaveBeenCalled()
   })
@@ -379,6 +387,130 @@ describe('deleting the account in the drawer without a connection', () => {
     await settle()
     expect(screen.getByRole('status').textContent).toContain('Sem internet.')
     expect(deleteAccount).not.toHaveBeenCalled()
+  })
+})
+
+describe('a question belongs to the account and the component that asked (QA of #90 on 900740d)', () => {
+  // A sign-in in another tab remounts the whole Perfil tab (App.tsx waits for the storage owner),
+  // so the component that asked is gone while its sheet is still up.
+  const QUESTION = { title: 'Apagar sua conta?', confirmLabel: 'Apagar conta', danger: true }
+  const action = vi.fn<(account: string | null) => Promise<void>>(async () => {})
+
+  function Owner({ userId }: { userId: string | null }) {
+    const ask = useConfirmedAction(userId)
+    return <button type="button" onClick={(event) => void ask(event.currentTarget, QUESTION, action)}>Ask</button>
+  }
+
+  // The host stays mounted; only the owner comes and goes, as in the App.
+  const page = (owner: ReactNode) => (
+    <AppShellProvider value>
+      {owner}
+      <ConfirmSheetHost />
+    </AppShellProvider>
+  )
+
+  async function ask(view: ReturnType<typeof render>) {
+    fireEvent.click(view.getByRole('button', { name: 'Ask' }))
+    const dialog = await openSheet(QUESTION.title)
+    return within(dialog).getByRole('button', { name: 'Apagar conta' })
+  }
+
+  beforeEach(() => {
+    setLang('pt')
+    action.mockClear()
+  })
+
+  it('a yes runs the action once, with the account that was asked about', async () => {
+    const view = render(page(<Owner userId="user-a" />))
+    fireEvent.click(await ask(view))
+    await settle()
+    expect(action.mock.calls).toEqual([['user-a']])
+    expect(sheet()).toBeNull()
+  })
+
+  it('still asks and answers under StrictMode, which mounts the owner twice', async () => {
+    const view = render(<StrictMode>{page(<Owner userId="user-a" />)}</StrictMode>)
+    fireEvent.click(await ask(view))
+    await settle()
+    expect(action.mock.calls).toEqual([['user-a']])
+  })
+
+  it('closes with a no when the owner leaves the screen, and a yes on it does nothing', async () => {
+    const view = render(page(<Owner userId="user-a" />))
+    const yes = await ask(view)
+    view.rerender(page(null))
+    await settle()
+    expect(sheet()).toBeNull()
+    fireEvent.click(yes)
+    await settle()
+    expect(action).not.toHaveBeenCalled()
+  })
+
+  it('closes when the owner is remounted for another account', async () => {
+    const view = render(page(<Owner key="user-a" userId="user-a" />))
+    const yes = await ask(view)
+    view.rerender(page(<Owner key="user-b" userId="user-b" />))
+    await settle()
+    expect(sheet()).toBeNull()
+    fireEvent.click(yes)
+    await settle()
+    expect(action).not.toHaveBeenCalled()
+    // The new owner asks for its own account.
+    fireEvent.click(await ask(view))
+    await settle()
+    expect(action.mock.calls).toEqual([['user-b']])
+  })
+
+  it('closes when the account signs out while the owner stays', async () => {
+    const view = render(page(<Owner userId="user-a" />))
+    const yes = await ask(view)
+    view.rerender(page(<Owner userId={null} />))
+    await settle()
+    expect(sheet()).toBeNull()
+    fireEvent.click(yes)
+    await settle()
+    expect(action).not.toHaveBeenCalled()
+  })
+
+  it('closes when the account changes while the owner stays', async () => {
+    const view = render(page(<Owner userId="user-a" />))
+    const yes = await ask(view)
+    view.rerender(page(<Owner userId="user-b" />))
+    await settle()
+    expect(sheet()).toBeNull()
+    fireEvent.click(yes)
+    await settle()
+    expect(action).not.toHaveBeenCalled()
+  })
+
+  it('withdraws only its own question: a notice in the queue keeps its place', async () => {
+    const view = render(page(<Owner userId="user-a" />))
+    // A notice up first; the question waits behind it.
+    let read = false
+    await act(async () => { void showNotice({ text: 'Aviso de outra tela.' }).then(() => { read = true }) })
+    await screen.findByRole('dialog', { name: 'Aviso de outra tela.' })
+    fireEvent.click(view.getByRole('button', { name: 'Ask' }))
+    await settle()
+    view.rerender(page(null))
+    await settle()
+    expect(screen.getByRole('dialog', { name: 'Aviso de outra tela.' })).toBeTruthy()
+    expect(read).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: 'Entendi' }))
+    await settle()
+    expect(read).toBe(true)
+    // The withdrawn question does not come up after the notice.
+    expect(sheet()).toBeNull()
+    expect(action).not.toHaveBeenCalled()
+  })
+
+  it('withdraws only its own question: a notice asked after it shows once the question closes', async () => {
+    const view = render(page(<Owner userId="user-a" />))
+    await ask(view)
+    await act(async () => { void showNotice({ text: 'Aviso de outra tela.' }) })
+    await settle()
+    view.rerender(page(null))
+    expect(await screen.findByRole('dialog', { name: 'Aviso de outra tela.' })).toBeTruthy()
+    expect(action).not.toHaveBeenCalled()
   })
 })
 

@@ -22,6 +22,7 @@ import { claimPendingReferral, clearPendingReferral, prepareReferralSignup } fro
 import { forgetPushDevice } from './pushNotifications'
 import { ANALYTICS_OPT_OUT_KEY } from './posthog'
 import { syncAnalyticsOptOut } from './analyticsOptOutSync'
+import { reviewSignInFailure, signInFailure } from './signInFailure'
 import { clearPendingOAuth, isNewAccount, rememberPendingOAuth, trackOAuthCompletedOnce } from './analytics'
 import { onTabReturn } from './tabReturn'
 
@@ -464,7 +465,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const detail = error.message && error.message !== '{}'
         ? error.message
         : `${error.name ?? 'error'}${'status' in error && error.status ? ` (${error.status})` : ''}`
-      return { ok: false, error: detail }
+      return { ok: false, error: detail, reason: signInFailure(error) }
     }
     return { ok: true }
   }
@@ -490,11 +491,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       const tokenHash = review.data?.token_hash
       if (review.error || !tokenHash) {
-        return { ok: false, error: review.error?.message ?? 'review-login-unavailable' }
+        return {
+          ok: false,
+          error: review.error ? failureCause(review.error) : 'review-login-unavailable',
+          reason: reviewSignInFailure(review.error),
+        }
       }
       ({ data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'email' }))
     }
-    if (error) return { ok: false, error: error.message }
+    if (error) return { ok: false, error: error.message, reason: signInFailure(error) }
     adoptSession(data.session)
     setReady(true)
     return { ok: true, isNewAccount: isNewAccount(data.session?.user, 'email_code', Date.now() - 5 * 60 * 1000) }

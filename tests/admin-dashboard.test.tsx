@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
 import { setLang } from '../src/i18n'
 import {
@@ -137,6 +137,89 @@ describe('dashboard membership list', () => {
     await act(async () => { finishOlder({ ok: true, data: first }); await older })
     expect(screen.queryByText('Uma linha por cobrança distinta no intervalo.')).toBeNull()
     expect(screen.getByText('Uma linha por conta com vencimento no intervalo.')).toBeTruthy()
+  })
+
+  it('tells each stat grid how wide its longest value is, so the cards fit it', async () => {
+    // The CSS sizes the cards from --admin-stat-ems; "R$ 1.234.567,89" ran out of six-across cards.
+    const data = dashboardData()
+    Object.assign(data.analytics!, { business: {
+      monthlyRevenue: [],
+      churn30d: { status: 'unavailable', windowStart: '2026-08-16', windowEnd: '2026-09-15', count: 0, activeAtWindowStart: 0, rate: null },
+      renewalByMethod: { eligibilityDays: 35, byMethod: {
+        card: { eligibleMembers: 0, renewedMembers: 0, rate: null },
+        pix: { eligibleMembers: 0, renewedMembers: 0, rate: null },
+        store: { eligibleMembers: 0, renewedMembers: 0, rate: null },
+      } },
+      arpu30d: { windowStart: '2026-08-16', windowEnd: '2026-09-15', revenueBrl: 1234567.89, activeMembers: 10, valueBrl: 123456.78 },
+      cycleDistribution: { first: 2, second: 0, third: 0, fourPlus: 0, totalMembers: 2, unsequenced: 0 },
+      memberFunnel: { windowStart: '2026-08-16', windowEnd: '2026-09-15', ctaClicks: 1200, billingStarted: 30, approved: 2, ctaToStartedRate: 0.025, startedToApprovedRate: 0.07 },
+    } })
+    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data })
+    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    const grid = (text: string) => screen.getByText(text).closest<HTMLElement>('.admin-analytics-stats')!
+    const ems = (label: string) => grid(label).style.getPropertyValue('--admin-stat-ems')
+    await screen.findByText('Receita registrada · 30d')
+    expect(grid('R$ 1.234.567,89')).toBe(grid('Receita registrada · 30d'))
+    // R and $ 0.64 em each, the space 0.34, nine digits 0.64 and ". . ," 0.34.
+    expect(ems('Receita registrada · 30d')).toBe('8.40')
+    expect(ems('Membros ativos')).toBe('0.64')
+    expect(ems('1 · Cliques na chamada')).toBe('2.56')
+  })
+
+  // A 700 px wrap at x 300 over a 760 px table scrolled 60 px: the first cell spans 0-280 of the
+  // table and Valor's 600-720, so the summary is 60 px off the left edge and Valor 20 px off the right.
+  async function membersTable() {
+    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: dashboardData() })
+    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    await screen.findByRole('region', { name: 'Todos os membros ativos' })
+    fireEvent.click(screen.getByRole('button', { name: 'No período' }))
+    const summary = screen.getByText('Histórico (1)')
+    const valor = screen.getByRole('button', { name: /^Ordenar por Valor/ })
+    const wrap = summary.closest<HTMLElement>('.admin-analytics-table-wrap')!
+    const table = { scrollLeft: 60 }
+    Object.defineProperty(wrap, 'scrollLeft', { configurable: true, get: () => table.scrollLeft, set: (value: number) => { table.scrollLeft = value } })
+    const place = (element: Element, from: number, width: number) => {
+      element.getBoundingClientRect = () => DOMRect.fromRect({ x: 300 + from - table.scrollLeft, y: 0, width, height: 40 })
+    }
+    wrap.getBoundingClientRect = () => DOMRect.fromRect({ x: 300, y: 0, width: 700, height: 400 })
+    place(summary.closest('td')!, 0, 280)
+    place(valor.closest('th')!, 600, 120)
+    return { summary, valor, table }
+  }
+
+  // jsdom never matches :focus-visible; a browser does for keyboard focus and not for a click or tap.
+  function focusVisible(visible: boolean) {
+    const original = Element.prototype.matches
+    const spy = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (this: Element, selector: string) {
+      return selector === ':focus-visible' ? visible && this === document.activeElement : original.call(this, selector)
+    })
+    onTestFinished(() => spy.mockRestore())
+  }
+
+  it('brings a keyboard-focused member cell fully into the scrolled table', async () => {
+    // Tab from "Valor" on the right to "Histórico" in the first column left the label off the wrap's
+    // left edge whenever part of the summary was still in view, since the browser then does not scroll;
+    // Shift+Tab back left "Valor" cut off on the right the same way.
+    const { summary, valor, table } = await membersTable()
+    focusVisible(true)
+    act(() => summary.focus())
+    expect(table.scrollLeft).toBe(0)
+    act(() => valor.focus())
+    expect(table.scrollLeft).toBe(20)
+    // A cell already in view stays where it is.
+    act(() => { valor.blur(); valor.focus() })
+    expect(table.scrollLeft).toBe(20)
+  })
+
+  it('leaves the table where it is when a click or tap focuses a half-hidden cell', async () => {
+    // A click focuses the sort button on mousedown; scrolling then slid it from under the pointer
+    // before mouseup, so the click was lost and the column did not sort.
+    const { summary, valor, table } = await membersTable()
+    focusVisible(false)
+    act(() => valor.focus())
+    expect(table.scrollLeft).toBe(60)
+    act(() => summary.focus())
+    expect(table.scrollLeft).toBe(60)
   })
 })
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Children, isValidElement, useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import {
   adminProviderPaymentMethod,
   compareMemberTableRows,
@@ -194,6 +194,69 @@ function AnalyticsStat({ label, value, detail, help }: { label: string; value: R
       {detail && <small>{detail}</small>}
     </div>
   )
+}
+
+type AnalyticsStatProps = Parameters<typeof AnalyticsStat>[0]
+
+/** A value's width in em, taken from the widest common sans (DejaVu): digits and most letters
+ *  0.64 em, "." "," and spaces 0.34, narrow letters 0.42, "%", "—", "m" and "w" 0.9. */
+function valueEms(value: string): number {
+  let ems = 0
+  for (const char of value) {
+    if (/[.,:;\s]/.test(char)) ems += 0.34
+    else if (/[iíïIlj!|frt]/.test(char)) ems += 0.42
+    else if (/[%—mwMW]/.test(char)) ems += 0.9
+    else ems += 0.64
+  }
+  return ems
+}
+
+/** The em width of the longest stat value of a grid. The CSS sizes the cards and the values from
+ *  it, so "R$ 1.234.567,89" gets fewer, wider cards and a short count keeps six across. */
+function longestStatValue(children: ReactNode): number {
+  let longest = 0
+  Children.forEach(children, (child) => {
+    if (!isValidElement<AnalyticsStatProps>(child)) return
+    const { value } = child.props
+    if (typeof value === 'string' || typeof value === 'number') longest = Math.max(longest, valueEms(String(value)))
+  })
+  return longest
+}
+
+function AnalyticsStats({ children }: { children: ReactNode }) {
+  const ems = longestStatValue(children)
+  return (
+    <div className="admin-analytics-stats" style={ems ? { '--admin-stat-ems': ems.toFixed(2) } as CSSProperties : undefined}>
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Tab between the first column ("Histórico") and the sort buttons on the right of a scrolled table
+ * left the focused control cut off at the wrap's edge whenever part of it was still in view, since
+ * a browser only scrolls what is fully hidden. Bring the whole focused cell into view, its start
+ * first when it is wider than the wrap. Only for keyboard focus: a mouse click or a tap focuses a
+ * button on mousedown, and scrolling then would slide a half-hidden sort button away from the
+ * pointer before mouseup, losing the click.
+ */
+function revealFocusedCell(event: FocusEvent<HTMLElement>) {
+  const wrap = event.currentTarget
+  if (!(event.target instanceof Element) || !matchesFocusVisible(event.target)) return
+  const target = event.target.closest('td, th') ?? event.target
+  if (!target || target === wrap) return
+  const view = wrap.getBoundingClientRect()
+  const cell = target.getBoundingClientRect()
+  if (cell.left < view.left) wrap.scrollLeft -= view.left - cell.left
+  else if (cell.right > view.right) wrap.scrollLeft += Math.min(cell.right - view.right, cell.left - view.left)
+}
+
+function matchesFocusVisible(element: Element): boolean {
+  try {
+    return element.matches(':focus-visible')
+  } catch {
+    return false
+  }
 }
 
 function shortDay(day: string): string {
@@ -655,11 +718,11 @@ function Ga4Section({ ga4, funnel }: { ga4: Ga4Panel | undefined; funnel: Busine
         <div><span className="admin-analytics-eyebrow">Aquisição</span><h2 id="admin-ga4-title">Google Analytics 4</h2><p>Cache de uma hora; atualizado em {fmtDate(ga4.fetchedAt)}.</p></div>
         <span className="admin-analytics-version">GA4 ao vivo</span>
       </div>
-      <div className="admin-analytics-stats">
+      <AnalyticsStats>
         <AnalyticsStat label="Usuários ativos · 1d" value={ga4.activeUsers.oneDay} />
         <AnalyticsStat label="Usuários ativos · 7d" value={ga4.activeUsers.sevenDays} />
         <AnalyticsStat label="Usuários ativos · 28d" value={ga4.activeUsers.twentyEightDays} />
-      </div>
+      </AnalyticsStats>
       <div className="admin-analytics-charts"><Ga4TimelineChart rows={ga4.timeline30d} /></div>
       <figure className="admin-chart">
         <div className="admin-chart-head"><div><h3>Eventos GA4 × dados próprios</h3><p>Contagens dos últimos 30 dias; diferenças ajudam a detectar perda de instrumentação.</p></div></div>
@@ -700,7 +763,7 @@ function BusinessSection({ business, ga4 }: { business: BusinessMetrics; ga4: Ga
       <div className="admin-analytics-title">
         <div><span className="admin-analytics-eyebrow">Negócio</span><h2 id="admin-business-title">Receita, retenção e conversão</h2><p>Métricas calculadas no servidor com dados próprios e calendário de São Paulo.</p></div>
       </div>
-      <div className="admin-analytics-stats">
+      <AnalyticsStats>
         <AnalyticsStat
           label="Churn 30d"
           value={business.churn30d.status === 'unavailable' ? 'Indisponível' : fmtRate(business.churn30d.rate)}
@@ -710,7 +773,7 @@ function BusinessSection({ business, ga4 }: { business: BusinessMetrics; ga4: Ga
         <AnalyticsStat label="ARPU 30d" value={fmtBrl(business.arpu30d.valueBrl)} detail={`${fmtBrl(business.arpu30d.revenueBrl)} / ${business.arpu30d.activeMembers} ativos`} />
         <AnalyticsStat label="Receita registrada · 30d" value={fmtBrl(business.arpu30d.revenueBrl)} detail="valores conhecidos em BRL, antes de taxas" />
         <AnalyticsStat label="Base atual" value={cycle.totalMembers} detail={cycle.unsequenced ? `${cycle.unsequenced} sem histórico sequenciado` : 'todos com ciclo identificado'} />
-      </div>
+      </AnalyticsStats>
       <div className="admin-analytics-charts">
         <MonthlyRevenueChart rows={business.monthlyRevenue} />
         <SmallMetricBars title="Recompra por método" subtitle={`Primeira compra há ${business.renewalByMethod.eligibilityDays} dias no mensal ou 370 dias no anual; mostra quem pagou novamente.`} rows={renewalRows} metric="share" />
@@ -718,11 +781,11 @@ function BusinessSection({ business, ga4 }: { business: BusinessMetrics; ga4: Ga
       </div>
       <figure className="admin-chart" aria-labelledby="admin-member-funnel-title">
         <div className="admin-chart-head"><div><h3 id="admin-member-funnel-title">Funil de membro · dados próprios</h3><p>Checkouts distintos iniciados entre {funnel.windowStart} e {funnel.windowEnd}.</p></div></div>
-        <div className="admin-analytics-stats">
+        <AnalyticsStats>
           <AnalyticsStat label="1 · Cliques na chamada" value={funnel.ctaClicks} detail="eventos, não pessoas únicas" />
           <AnalyticsStat label="2 · Checkout iniciado" value={funnel.billingStarted} detail={`${fmtRate(funnel.ctaToStartedRate)} dos cliques`} />
           <AnalyticsStat label="3 · Aprovado" value={funnel.approved} detail={`${fmtRate(funnel.startedToApprovedRate)} dos iniciados`} />
-        </div>
+        </AnalyticsStats>
       </figure>
       <p className="admin-estimate-footnote">
         <strong>Definições.</strong> A base atual segue o acesso do app, incluindo acessos sem vencimento. Receita soma cobranças distintas com valor conhecido em BRL. Recompra usa o método da primeira compra registrada e não mede renovação automática. O funil conta checkouts distintos e exclui eventos de webhook e cobranças de renovação. Os indicadores de 30 dias não mudam com o filtro da tabela.
@@ -1347,7 +1410,7 @@ export function AdminDashboard({ onHome, onSignIn }: Props) {
                 <span className="admin-analytics-version">dados v{analytics.version}</span>
               </div>
 
-              <div className="admin-analytics-stats">
+              <AnalyticsStats>
                 <AnalyticsStat label="Membros ativos" value={analytics.headline.activeMembers} detail="acesso válido, inclusive sem vencimento" />
                 <AnalyticsStat label="Novos em 7 dias" value={analytics.headline.newThisWeek} detail="primeiro pagamento registrado" />
                 <AnalyticsStat label="Vencem em 7 dias" value={analytics.headline.expiringIn7Days} detail="inclui hoje" />
@@ -1355,7 +1418,7 @@ export function AdminDashboard({ onHome, onSignIn }: Props) {
                 <AnalyticsStat label="PIX" value={analytics.headline.activeByMethod.pix} detail="ativos" />
                 <AnalyticsStat label="Loja" value={analytics.headline.activeByMethod.store} detail="ativos" />
                 <AnalyticsStat label="Método não identificado" value={analytics.headline.activeByMethod.unknown} detail="incluídos no total de ativos" />
-              </div>
+              </AnalyticsStats>
 
               <div className="admin-analytics-filters" aria-label="Filtros da seção de membros">
                 <fieldset>
@@ -1402,7 +1465,7 @@ export function AdminDashboard({ onHome, onSignIn }: Props) {
                   </div>
                   <strong>{visibleMemberCount} {visibleMemberCount === 1 ? 'membro' : 'membros'} · {memberRows.length} {memberRows.length === 1 ? 'registro' : 'registros'}</strong>
                 </div>
-                <div className="admin-analytics-table-wrap">
+                <div className="admin-analytics-table-wrap" onFocus={revealFocusedCell}>
                   <table className="admin-analytics-table admin-members-table">
                     <thead>
                       <tr>

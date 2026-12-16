@@ -368,20 +368,23 @@ html.app-shell-rail .admin-members-analytics {
   text-transform: uppercase;
 }
 .admin-analytics-version { white-space: nowrap; }
+/* A stat value cannot wrap ("Indisponível", "R$ 1.234.567,89"), so a card must be as wide as the
+   longest value of its grid. AnalyticsStats sets --admin-stat-ems to that value's width in em, read
+   from the widest common sans (DejaVu); the 32 px are the card's padding and border. The grid then
+   fits as many such cards as the plane holds, six at most (five 10 px gaps, plus 5 px against
+   rounding), with or without the rail: a count keeps six across, and "R$ 1.234.567,89" gets three
+   wider cards from 1100 to 1440 px and two beside the rail at 1024 px. */
 .admin-analytics-stats {
+  --admin-stat-value-size: clamp(25px, 3vw, 34px);
+  --admin-stat-card-min: calc(var(--admin-stat-ems, 5) * var(--admin-stat-value-size) + 32px);
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--admin-stat-card-min), (100% - 55px) / 6)), 1fr));
   gap: 10px;
   margin-bottom: 18px;
 }
-/* Beside the rail the plane is 980 px at most, so six columns leave 155 px cards and a value that
-   cannot wrap ("Indisponível", "R$ 123.456,78") ran 40 to 87 px past its card into the next one.
-   The rail starts at 1024 px, so this never meets the phone's two columns. */
-html.app-shell-rail .admin-analytics-stats {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 .admin-analytics-stat {
   min-width: 0;
+  container-type: inline-size;
   padding: 15px;
   border: 1px solid var(--admin-border);
   border-radius: var(--radius-lg);
@@ -398,7 +401,9 @@ html.app-shell-rail .admin-analytics-stats {
   display: block;
   margin: 5px 0 3px;
   color: var(--admin-ink);
-  font-size: clamp(25px, 3vw, 34px);
+  /* The phone keeps two columns, so there a long value shrinks to its card instead (100cqi is the
+     card's content width). Wherever the grid above chose the columns, this stays at the full size. */
+  font-size: min(var(--admin-stat-value-size, 34px), 100cqi / var(--admin-stat-ems, 5));
   font-weight: 500;
   line-height: 1;
 }
@@ -649,6 +654,5 @@ html.app-shell-rail .admin-analytics-stats {
 }
 
 @media (min-width: 761px) and (max-width: 1040px) {
-  .admin-analytics-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .admin-analytics-filters { flex-wrap: wrap; }
 }

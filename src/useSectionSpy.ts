@@ -12,9 +12,10 @@ import { revealInStrip } from './revealFocusedAction'
 export const SECTION_SPY_SLACK = 24
 
 /**
- * How long the page must stay still after a tap on a tab before a scroll is the reader's own, in ms. Where
- * the browser tells when a scroll ends (`scrollend`), only a tap that scrolled nothing waits for it: a
- * smooth scroll may stall longer than this on a busy phone, and the tab flickered when it did.
+ * How long the page must stay still after a tap on a tab before a scroll is the reader's own, in ms, in a
+ * browser that does not tell when a scroll ends. Where it does (`scrollend`), no timer counts: a smooth
+ * scroll may start, or stall, later than this on a busy phone, and the tab flickered over the sections
+ * on the way when it did. There the end of the scroll lets the tab go, or the reader's wheel, touch or key.
  */
 export const SECTION_SPY_SETTLE_MS = 300
 
@@ -55,8 +56,9 @@ export function sectionUnderStrip(strip: HTMLElement, ids: readonly string[], pr
 export function useSectionSpy(strip: RefObject<HTMLElement | null>, ids: readonly string[], prefix: string) {
   const [active, setActive] = useState(ids[0])
   // A tap holds its tab until the page has come to rest and then scrolls again, or until the reader
-  // takes over (a wheel, a touch, a key). At rest: its scroll ended, or it stayed still for a moment.
-  const held = useRef<{ settled: boolean; moved: boolean; timer: number } | null>(null)
+  // takes over (a wheel, a touch, a key). At rest: its scroll ended, as `scrollend` tells, or, in a
+  // browser without it, the page stayed still for a moment.
+  const held = useRef<{ settled: boolean; timer: number } | null>(null)
   const key = ids.join('\n')
 
   const release = useCallback(() => {
@@ -70,8 +72,9 @@ export function useSectionSpy(strip: RefObject<HTMLElement | null>, ids: readonl
     if (!hold) return
     window.clearTimeout(hold.timer)
     hold.settled = false
+    if (tellsScrollEnd()) return
     hold.timer = window.setTimeout(() => {
-      if (!(hold.moved && tellsScrollEnd())) hold.settled = true
+      hold.settled = true
     }, SECTION_SPY_SETTLE_MS)
   }, [])
 
@@ -88,7 +91,6 @@ export function useSectionSpy(strip: RefObject<HTMLElement | null>, ids: readonl
     const onScroll = () => {
       const hold = held.current
       if (hold && !hold.settled) {
-        hold.moved = true
         settleLater()
         return
       }
@@ -134,7 +136,7 @@ export function useSectionSpy(strip: RefObject<HTMLElement | null>, ids: readonl
 
   const choose = useCallback((id: string) => {
     release()
-    held.current = { settled: false, moved: false, timer: 0 }
+    held.current = { settled: false, timer: 0 }
     settleLater()
     setActive(id)
     document.getElementById(prefix + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })

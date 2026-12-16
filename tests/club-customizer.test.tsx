@@ -568,6 +568,60 @@ describe('pressed section tab of the profile customizer following the scroll', (
     expect(pressed()).toBe('kit')
   })
 
+  // The QA of #70 saw the strip run over the sections on the way in Chromium at 390 px on a loaded
+  // machine: the smooth scroll started some 356 ms after the tap, the settle time had let the tab go,
+  // and the first frame of the scroll pressed the next section's tab.
+  it('holds the tab where the browser tells the end of a scroll, when the smooth scroll starts after the settle time', () => {
+    Object.defineProperty(window, 'onscrollend', { configurable: true, writable: true, value: null })
+    const { pressed, tab } = editor()
+    fireEvent.click(tab('theme'))
+    act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS + 60) })
+    for (const id of ['identity', 'frame', 'crest', 'kit', 'stadium']) {
+      scrollPage(sectionAt(id, 70))
+      expect(pressed()).toBe('theme')
+      act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS * 2) })
+    }
+    scrollPage(sectionAt('theme', 70))
+    act(() => { window.dispatchEvent(new Event('scrollend')) })
+    expect(pressed()).toBe('theme')
+    // At rest: the next scroll is the reader's.
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
+  it.each([
+    { browser: 'that tells the end of a scroll', scrollEnd: true },
+    { browser: 'without scrollend', scrollEnd: false },
+  ])('lets the reader take over a tap at once with a key, in a browser $browser', ({ scrollEnd }) => {
+    if (scrollEnd) Object.defineProperty(window, 'onscrollend', { configurable: true, writable: true, value: null })
+    const { pressed, tab } = editor()
+    fireEvent.click(tab('medal'))
+    scrollPage(sectionAt('frame', 70))
+    expect(pressed()).toBe('medal')
+    // A key on the page (an arrow, Page Down, Space) scrolls it: the tab follows from there.
+    act(() => { fireEvent.keyDown(window, { key: 'ArrowDown' }) })
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
+  // At the bottom of the page a tap on a section that cannot scroll any further scrolls nothing: no scroll
+  // and no scrollend come. The tab stays the tapped one, and the reader's next gesture lets it go.
+  it.each([
+    { browser: 'that tells the end of a scroll', scrollEnd: true },
+    { browser: 'without scrollend', scrollEnd: false },
+  ])('keeps a tap that scrolls nothing on its tab until the next gesture, in a browser $browser', ({ scrollEnd }) => {
+    if (scrollEnd) Object.defineProperty(window, 'onscrollend', { configurable: true, writable: true, value: null })
+    const { pressed, tab } = editor()
+    scrollPage(PAGE - VIEW)
+    expect(pressed()).toBe('medal')
+    fireEvent.click(tab('theme'))
+    act(() => { vi.advanceTimersByTime(SECTION_SPY_SETTLE_MS * 10) })
+    expect(pressed()).toBe('theme')
+    act(() => { window.dispatchEvent(new Event('touchstart')) })
+    scrollPage(sectionAt('kit', 70))
+    expect(pressed()).toBe('kit')
+  })
+
   it('lets the reader take over a tap at once with a touch or the wheel', () => {
     const { pressed, tab } = editor()
     fireEvent.click(tab('medal'))

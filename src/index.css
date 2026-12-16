@@ -7940,13 +7940,14 @@ table.standings {
 .account-field input {
   font: inherit; font-size: 16px; width: 100%; box-sizing: border-box;
   padding: 11px 13px; color: var(--ink); background: var(--paper);
-  border: 2px solid var(--ink); border-radius: var(--radius-sm); outline: none;
-  transition: box-shadow 0.12s, border-color 0.12s;
+  border: 2px solid var(--ink); border-radius: var(--radius-sm);
+  transition: border-color 0.12s;
 }
 .account-field input::placeholder { color: rgba(var(--ink-rgb), 0.4); }
-.account-field input:focus {
+.account-field input:focus-visible {
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(25, 113, 58, 0.2);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 .account-code {
   text-align: center; font-family: 'Courier Prime', monospace !important;
@@ -12376,8 +12377,9 @@ table.standings {
 .club-picker { position: relative; }
 .club-picker .club-picker-field { margin-bottom: 0; }
 .favorite-club-field .club-picker { margin-bottom: 7px; }
+/* Below the field's focus ring, which reaches 5px. */
 .club-picker-list {
-  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5;
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5;
   margin: 0; padding: 0; list-style: none;
   max-height: 290px; overflow-y: auto;
   background: var(--paper-card); border: 2px solid var(--ink);

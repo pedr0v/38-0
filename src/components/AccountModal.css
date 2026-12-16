@@ -369,6 +369,10 @@
   font-size: 17px;
 }
 
+.account-drawer .account-field input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
 .account-drawer .account-club {
   display: flex;
   flex-direction: column;
@@ -1175,11 +1179,6 @@
 .account-drawer .account-code-step .account-field input.account-code {
   height: 56px;
   border-width: 3px;
-}
-
-/* The ring of index.css takes the place of the pale halo of the other account fields. */
-.account-drawer .account-code-step .account-field input.account-code:focus {
-  box-shadow: none;
 }
 
 .account-drawer .account-confirm {

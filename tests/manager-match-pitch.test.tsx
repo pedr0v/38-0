@@ -165,7 +165,7 @@ it('keeps the Manager scoreboard, commentary and clock after the 3D import rejec
   await waitFor(() => expect(consoleWarn).toHaveBeenCalledWith(
     '[match-3d] Could not load the pitch scene. Continuing on radio.', expect.any(Error),
   ))
-  expect(await screen.findByText('3D unavailable. Continuing on radio.')).toBeTruthy()
+  expect(await screen.findByText("Couldn't load the 3D. Reload the page after the match to try again.")).toBeTruthy()
   expect(screen.queryByRole('button', { name: '3D', exact: true })).toBeNull()
   expect(calls.loadPitch).toHaveBeenCalledOnce()
   await waitFor(() => expect(screen.getByText(/Opening Goal/)).toBeTruthy())

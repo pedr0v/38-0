@@ -79,19 +79,9 @@
   color: var(--paper-card);
 }
 
-.account-drawer .account-sheet-close:focus-visible,
-.account-drawer .account-player-frames:focus-visible,
-.account-drawer .account-profile-save:focus-visible,
-.account-drawer .account-offer-cta:focus-visible,
-.account-drawer .account-action:focus-visible,
-.account-drawer .account-career:focus-visible,
-.account-drawer .account-send:focus-visible,
-.account-drawer .account-confirm:focus-visible,
-.account-drawer .account-plan-button:focus-visible,
-.account-drawer .account-member-line:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
-}
+/* The keyboard ring of every control of the drawer (3px of dark green, 2px off the box) is the one
+   of the payment buttons, in index.css. The rules below change only its color where a control sits
+   on another paint. */
 
 /* Tab scrolls a control only until its box meets the bottom of the scroll area, so the 5px of the
    ring above (3px + 2px offset) were cut by the foot below it. Keep room for the whole ring. */
@@ -284,6 +274,12 @@
   text-align: left;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* The drawer's dark green ring is the paint of this card in the light theme (1:1). The card's
+   yellow holds 5:1 on it in both themes. */
+.account-drawer .account-player-card .account-player-frames:focus-visible {
+  outline-color: var(--yellow);
 }
 
 .account-drawer .account-player-frame-name {
@@ -674,9 +670,10 @@
   cursor: not-allowed;
 }
 
-/* The shared ring above is yellow, the color of this card, so ASSINAR's ring could not be seen. The
-   card's dark text color draws it here: ink on yellow in the light theme, paper on yellow in the dark
-   one. Same width and offset as every other ring of the drawer. */
+/* On this yellow card the dark green ring of the drawer holds 1.1:1 in the dark theme, and the old
+   yellow one could not be seen at all. The card's dark text color draws it here: ink on yellow in
+   the light theme, paper on yellow in the dark one. Same width and offset as every other ring of the
+   drawer. */
 .account-drawer .account-offer .account-offer-cta:focus-visible {
   outline-color: var(--account-dark-text);
 }
@@ -897,6 +894,14 @@
   cursor: pointer;
 }
 
+/* The line fills the foot, flush with the panel's sides and bottom, which clip what passes them, so
+   its ring is drawn inside the box: 5px in, past the 3px top rule. It takes the dark text color of
+   the yellow, as on the offer card. */
+.account-drawer .account-sheet-foot .account-member-line:focus-visible {
+  outline-color: var(--account-dark-text);
+  outline-offset: -8px;
+}
+
 .account-drawer .account-member-line-copy {
   display: flex;
   flex-direction: column;
@@ -984,11 +989,6 @@
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-}
-
-.account-drawer .account-referral-entry input:focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 2px;
 }
 
 .account-drawer .account-referral-entry small {

@@ -421,12 +421,12 @@ describe('the surfaces that ask the launch rules', () => {
       for (const league of SEASON_7_LEAGUES) expect(leagueClosedNotice(league), `${lang}/${league}`).toBeNull()
     }
     setLang('pt')
-    // The start of a game shows it when the access says no without a member offer.
+    // The start of a game shows it when the access says no without a member offer (played on the
+    // whole app in tests/app-fixes.test.tsx, as an alert on the site and a sheet in the app shell).
     const app = read('src/App.tsx')
     const start = app.slice(app.indexOf('const handleStart = async'), app.indexOf('if (cfg.daily !== undefined) {', app.indexOf('const handleStart = async')))
     expect(start).toContain('if (access.shouldUpsell) openSoloLockOffer(cfg)')
     expect(start).toContain('const notice = leagueClosedNotice(cfg.league)')
-    expect(start).toContain('if (notice) window.alert(notice)')
   })
 
   it('lists the Passport pages of season 7 on the server only from the start of engine v8, whatever the client', () => {

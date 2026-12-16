@@ -3,10 +3,11 @@
 // engine-version notice on challenge links minted by an older engine.
 import './dom-setup'
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { AuthValue } from '../src/authContext'
 import { encodeChallenge, makeChallenge } from '../src/engine/challenge'
 import { setLang } from '../src/i18n'
+import { closeSeason7 } from './season7'
 
 const appMocks = vi.hoisted(() => ({
   checkDailyClientCurrent: vi.fn(async () => ({ status: 'current' as const })),
@@ -78,10 +79,12 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
 }
 
 async function renderApp(authOverrides: Partial<AuthValue> = {}) {
-  const [{ default: App }, { AuthCtx }] = await Promise.all([
+  const [{ default: App }, { AuthCtx }, { refreshRemoteFlags }] = await Promise.all([
     import('../src/App'),
     import('../src/authContext'),
+    import('../src/remoteFlags'),
   ])
+  await refreshRemoteFlags()
   render(
     <AuthCtx.Provider value={authValue(authOverrides)}>
       <App />
@@ -250,6 +253,116 @@ describe('challenge links across engine versions', () => {
 
     expect(await screen.findByRole('heading', { name: /Beat this run/i })).toBeTruthy()
     expect(screen.queryByText(/earlier version of the game/i)).toBeNull()
+  })
+})
+
+/** The site on a phone with the app shell: a 640px window and mobile_web_shell on. */
+function phoneShell() {
+  localStorage.setItem('38-0:flags:override:v1', JSON.stringify({ mobile_web_shell: true }))
+  vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+    matches: query === '(max-width: 640px)',
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }))
+}
+
+const notice = (text: RegExp) => screen.findByRole('dialog', { name: text })
+
+describe('the notices of a start in the app shell', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    localStorage.setItem('38-0:lang', 'en')
+    setLang('en')
+    window.history.pushState(null, '', '/')
+    phoneShell()
+  })
+  afterEach(() => { vi.restoreAllMocks() })
+
+  it('says the storage is full in the sheet, with the loading gone and no second start behind it', async () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    await renderApp()
+    const play = await screen.findByRole('button', { name: /Play the challenge/i })
+    fireEvent.click(play)
+
+    const dialog = await notice(/storage is full or blocked/i)
+    expect(within(dialog).getAllByRole('button').map((button) => button.textContent)).toEqual(['Got it'])
+    expect(document.querySelector('.draw-loading')).toBeNull()
+    // The start stays taken while the notice is up: a second tap behind it starts nothing.
+    fireEvent.click(play)
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)) })
+    expect(appMocks.startDraftFlow).toHaveBeenCalledTimes(1)
+    fireEvent.keyDown(dialog, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(alertSpy).not.toHaveBeenCalled()
+
+    // Closed, the Daily can be tried again.
+    fireEvent.click(screen.getByRole('button', { name: /Play the challenge/i }))
+    await waitFor(() => expect(appMocks.startDraftFlow).toHaveBeenCalledTimes(2))
+    expect(await notice(/storage is full or blocked/i)).toBeTruthy()
+  })
+
+  it('reloads a stale web client only after the player closed the notice', async () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    appMocks.checkDailyClientCurrent.mockResolvedValueOnce({
+      status: 'stale',
+      mismatches: ['client-build'],
+      serverClientBuildId: '2026-08-08.2',
+      serverEngineVersion: 7,
+      serverEngineFingerprint: 'a'.repeat(64),
+    })
+    await renderApp()
+    fireEvent.click(await screen.findByRole('button', { name: /Play the challenge/i }))
+
+    const dialog = await notice(/page will reload/i)
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)) })
+    expect(appMocks.reloadForCurrentClientBuild).not.toHaveBeenCalled()
+    expect(document.querySelector('.draw-loading')).toBeNull()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Got it' }))
+    await waitFor(() => expect(appMocks.reloadForCurrentClientBuild).toHaveBeenCalledWith('2026-08-08.2'))
+    expect(appMocks.startDraftFlow).not.toHaveBeenCalled()
+    expect(alertSpy).not.toHaveBeenCalled()
+  })
+})
+
+describe('a challenge link of a competition that has not opened', () => {
+  const link = () => encodeChallenge(makeChallenge({
+    league: 'bundesliga', mode: 'roundRobin', seed: 123456, stars: false,
+    team: 'Bayern', pts: 80, w: 25, d: 5, l: 4, gd: 60, pos: 1,
+  }))
+
+  beforeEach(async () => {
+    localStorage.clear()
+    localStorage.setItem('38-0:lang', 'en')
+    setLang('en')
+    await closeSeason7()
+  })
+  afterEach(() => { vi.restoreAllMocks() })
+
+  it('says so in the browser alert on the site, and starts nothing', async () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    window.history.pushState(null, '', `/?challenge=${link()}`)
+    await renderApp()
+    fireEvent.click(await screen.findByRole('button', { name: /Try to beat this run/i }))
+    await waitFor(() => expect(alertSpy.mock.calls).toEqual([['This competition has not opened yet.']]))
+    expect(appMocks.startDraftFlow).not.toHaveBeenCalled()
+  })
+
+  it('says so in the sheet in the app shell, and starts nothing', async () => {
+    phoneShell()
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    window.history.pushState(null, '', `/?challenge=${link()}`)
+    await renderApp()
+    fireEvent.click(await screen.findByRole('button', { name: /Try to beat this run/i }))
+    const dialog = await notice(/has not opened yet/)
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Got it' }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(alertSpy).not.toHaveBeenCalled()
+    expect(appMocks.startDraftFlow).not.toHaveBeenCalled()
   })
 })
 

@@ -160,7 +160,7 @@ import { AppHeader, AppLargeTitle, AppLogo, type AppHeaderBack } from './compone
 import { AppPageHead, AppRail } from './components/appShell/AppRail'
 import { AppTabBar } from './components/appShell/AppTabBar'
 import { ConfirmSheetHost } from './components/ConfirmSheet'
-import { askConfirm } from './confirm'
+import { askConfirm, showNotice } from './confirm'
 import { fanGameNote } from './siteLinks'
 import { remoteFlag, remoteFlagsReady, selectCareerAtBoot } from './remoteFlags'
 import { FIRST_OPEN_FLAG_WAIT_MS, FIRST_OPEN_SPLASH_LIMIT_MS, firstOpenCandidate, nativeBootPlan } from './onboarding'
@@ -1764,7 +1764,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           // No free practice of a Daily this account can still play ranked.
           const day = { group: groupForDaily(cfg.league, cfg.mode), dayIndex: challengeDayFromNumber(cfg.daily), league: cfg.league, mode: cfg.mode }
           if (dailyRematchWaitsForRanked(day, paidAtStart, owner, now)) {
-            window.alert(dailyRematchWaitText())
+            await showNotice({ text: dailyRematchWaitText(), surface: 'daily_rematch' })
             return
           }
         } else if (!auth.patron) {
@@ -1783,7 +1783,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         // One draft and one campaign are kept at a time. A ranked Daily that already used its
         // attempt stays: the replay waits for it.
         if (rankedDailyRunInProgress(owner)) {
-          window.alert(rematchStart
+          await showNotice({ surface: rematchStart ? 'daily_rematch' : 'daily_archive', text: rematchStart
             ? L(
                 'Você tem um Desafio do Dia em andamento. Termine-o antes de jogar a revanche.',
                 'You have a Daily Challenge in progress. Finish it before you play the rematch.',
@@ -1793,7 +1793,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
                 'Você tem um Desafio do Dia em andamento. Termine-o antes de jogar um Desafio do Arquivo.',
                 'You have a Daily Challenge in progress. Finish it before you play one from the archive.',
                 'Tienes un Desafío del Día en curso. Termínalo antes de jugar uno del Archivo.',
-              ))
+              ) })
           return
         }
       }
@@ -1817,7 +1817,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           // A challenge link of a competition before its date, or of one this store binary does not
           // declare (src/competitionLaunch.ts): the button says why nothing starts.
           const notice = leagueClosedNotice(cfg.league)
-          if (notice) window.alert(notice)
+          if (notice) await showNotice({ text: notice, surface: 'competition_closed' })
         }
         return
       }
@@ -1828,18 +1828,20 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           if (isNativeApp()) {
             const updateApplied = await applyLatestOtaUpdateNow()
             if (!updateApplied) {
-              window.alert(L(
+              await showNotice({ surface: 'daily_update', text: L(
                 'Este Desafio do Dia exige a versão mais recente do app. Atualize o aplicativo e tente novamente.',
                 'This Daily Challenge requires the latest app version. Update the app and try again.',
                 'Este Desafío del Día requiere la versión más reciente de la app. Actualiza la aplicación e inténtalo de nuevo.',
-              ))
+              ) })
             }
           } else {
-            window.alert(L(
+            // The reload waits for the player to close the notice: the sheet, unlike alert(), does
+            // not stop the code while it is open.
+            await showNotice({ surface: 'daily_update', text: L(
               'O jogo foi atualizado. A página será recarregada para iniciar o Desafio do Dia na versão mais recente.',
               'The game has been updated. The page will reload before starting the Daily Challenge on the latest version.',
               'El juego se actualizó. La página se recargará antes de iniciar el Desafío del Día con la versión más reciente.',
-            ))
+            ) })
             await reloadForCurrentClientBuild(clientGate.serverClientBuildId)
           }
           return
@@ -1951,12 +1953,15 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           (error.message === 'daily-draft-persistence-failed' || error.message === 'daily-attempt-persistence-failed')) {
         // Starting a Daily could not persist its resumable draft / attempt charge (storage full or
         // blocked). Nothing was consumed (see dailyLifecycle) — tell the player instead of just
-        // dropping the spinner. Native dialog: the same channel goHome's confirm already uses.
-        window.alert(L(
+        // dropping the spinner: the alert() on the site, the sheet in the app shell, as goHome's
+        // question. The loading screen goes first, so it never stays behind the sheet; the start
+        // stays taken until the notice closes, so nothing starts behind it.
+        setDrawLoading(null)
+        await showNotice({ surface: 'daily_storage', text: L(
           'Não deu pra iniciar o Desafio do Dia: o armazenamento do navegador está cheio ou bloqueado. Libere espaço e tente de novo.',
           "Couldn't start the Daily Challenge: your browser storage is full or blocked. Free up some space and try again.",
           'No se pudo iniciar el Desafío del Día: el almacenamiento del navegador está lleno o bloqueado. Libera espacio e inténtalo de nuevo.',
-        ))
+        ) })
         return
       }
       throw error

@@ -53,7 +53,9 @@ export function AppOfflineBar() {
   }
 
   return (
-    <div className="app-offline-bar">
+    // It sticks under the header for as long as the device is offline, so focus clearance counts it
+    // as a cover of the page, like the header (src/focusClearance.ts).
+    <div className="app-offline-bar" data-focus-cover="">
       <p className="app-offline-text" role="status" aria-live="polite">
         {L(
           'Sem conexão. Mostrando o que já estava salvo.',

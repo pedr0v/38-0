@@ -316,3 +316,28 @@ it('keeps a hidden page waiting for the timeout even when asked to release an ov
   vi.runAllTimers()
   expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
 })
+
+it('counts the out-of-view grace from zero again when the page was hidden in the middle of it', () => {
+  vi.useFakeTimers()
+  stubElementTiming(false)
+  const frameAt = manualFrames()
+  const score = visibleScore()
+  const hidden = vi.spyOn(document, 'hidden', 'get')
+  vi.mocked(score.getBoundingClientRect).mockReturnValue(belowFold())
+  const onSettled = vi.fn()
+  afterBroadcastFrame(score, 'goal', onSettled, 'overlay', { releaseOutOfView: true })
+
+  // Out of view on a visible page from 16 ms, short of the grace.
+  frameAt(16)
+  frameAt(80)
+  // The page is hidden before the grace ends: nobody is waiting on this frame any more.
+  hidden.mockReturnValue(true)
+  frameAt(96)
+  // Visible again, still out of view: the grace counts from 112 ms, not from 16 ms.
+  hidden.mockReturnValue(false)
+  frameAt(112)
+  frameAt(180)
+  expect(onSettled).not.toHaveBeenCalled()
+  frameAt(212)
+  expect(onSettled).toHaveBeenCalledExactlyOnceWith(false)
+})

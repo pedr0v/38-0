@@ -308,6 +308,35 @@ describe('clearFocusedControl in a part of a page', () => {
     expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + AUTO_RING_REACH + 0.5)
   })
 
+  // The 4px floor is the reach of the browser's own ring, and of that ring alone. At rest 2.5px under
+  // the header, a ring that reaches 4px is 1.5px under it and one that reaches 3px is clear; a solid
+  // ring of 1 or 2px, which reaches as far as its computed width says, is clear too.
+  const UNDER_HEADER = SHELL_HEADER.bottom + 2.5
+
+  it('brings down a control whose browser ring reaches 4px, though its computed width is 1px', () => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    page.tile.style.outlineStyle = 'auto'
+    page.tile.style.outlineWidth = '1px'
+    page.tile.style.outlineOffset = '0px'
+    page.place(UNDER_HEADER)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it.each([1, 2])('leaves a control with a solid %spx ring that clears the cover where it is', (width) => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    page.tile.style.outlineStyle = 'solid'
+    page.tile.style.outlineWidth = `${width}px`
+    page.tile.style.outlineOffset = '0px'
+    page.place(UNDER_HEADER)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top).toBe(UNDER_HEADER)
+  })
+
   it('leaves a tile that the tabs do not cover where it is', () => {
     const page = buildPage()
     page.place(300)

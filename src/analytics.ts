@@ -767,7 +767,8 @@ function sendToPosthog(
     if (!mapped) return
     const properties = { ...getFirstTouchContext(), ...mapped.properties }
     if (mapped.event === '$exception') capturePosthogException(posthogParams?.error, properties)
-    else capturePosthog(mapped.event, properties, undefined, options)
+    else if (options) capturePosthog(mapped.event, properties, undefined, options)
+    else capturePosthog(mapped.event, properties)
   } catch {
     // Fail-open.
   }

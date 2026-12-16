@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // multiplayer_room_left (PostHog only, src/multiplayerRoomLeft.ts): the phase of a room in
-// progress, the fixed properties of the event, once per room and seat, and the pagehide beacon.
+// progress, the fixed properties of the event, what each seat may send, and the pagehide beacon.
 // tests/multiplayer-screen.test.tsx covers the ways out of the screen itself.
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -56,6 +56,14 @@ async function loadModules() {
   const roomLeft = await import('../src/multiplayerRoomLeft')
   posthog.resetPosthogForTests()
   roomLeft.resetMultiplayerRoomLeftForTests()
+  return { posthog, roomLeft }
+}
+
+// A new page of the same device: fresh modules, the same localStorage.
+async function loadModulesKeepingStore() {
+  const posthog = await import('../src/posthog')
+  const roomLeft = await import('../src/multiplayerRoomLeft')
+  posthog.resetPosthogForTests()
   return { posthog, roomLeft }
 }
 
@@ -143,11 +151,11 @@ describe('multiplayerRoomLeftProperties', () => {
 })
 
 describe('trackMultiplayerRoomLeft', () => {
-  it('sends once per room and seat, also after a reload of the page', async () => {
+  it('sends one way out that kept the seat per room and seat, also after a reload of the page', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', KEY)
     const { posthog, roomLeft } = await loadModules()
     expect(roomLeft.trackMultiplayerRoomLeft(seat(), 'page_closed', { beacon: true })).toBe(true)
-    expect(roomLeft.trackMultiplayerRoomLeft(seat(), 'abandoned')).toBe(false)
+    expect(roomLeft.trackMultiplayerRoomLeft(seat(), 'navigated_away')).toBe(false)
     expect(roomLeftCalls(posthog)).toHaveLength(1)
     expect(roomLeftCalls(posthog)[0]).toMatchObject({ properties: { exit: 'page_closed', phase: 'groups' }, beacon: true })
 
@@ -163,6 +171,33 @@ describe('trackMultiplayerRoomLeft', () => {
     expect(again.trackMultiplayerRoomLeft(seat({ room: room({ id: 'other-room' }) }), 'left_kept_seat')).toBe(true)
     expect(roomLeftCalls(posthogAgain)).toHaveLength(2)
     expect(localStorage.getItem('38-0:mp-room-left:v1')).not.toBeNull()
+  })
+
+  it('sends the way out that gave the seat up after one that kept it, and nothing after that', async () => {
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    const { roomLeft } = await loadModules()
+    expect(roomLeft.trackMultiplayerRoomLeft(seat({ room: room({ status: 'drafting', live_state: null }) }), 'page_closed')).toBe(true)
+
+    // The page after the reload: the seat is abandoned in the knockout.
+    vi.resetModules()
+    const second = await loadModulesKeepingStore()
+    const knockout = seat({ room: room({ live_state: liveState({ phase: 'knockout' }) }) })
+    expect(second.roomLeft.trackMultiplayerRoomLeft(knockout, 'abandoned')).toBe(true)
+    expect(roomLeftCalls(second.posthog).map((call) => call.properties)).toEqual([
+      expect.objectContaining({ exit: 'abandoned', phase: 'knockout', seat_kept: false }),
+    ])
+    for (const exit of second.roomLeft.MULTIPLAYER_ROOM_EXITS) {
+      expect(second.roomLeft.trackMultiplayerRoomLeft(knockout, exit), exit).toBe(false)
+    }
+
+    // Nothing more on a third page either, and the seat takes one entry of the store.
+    vi.resetModules()
+    const third = await loadModulesKeepingStore()
+    expect(third.roomLeft.multiplayerRoomLeftSent(room().id, 'p2')).toBe(true)
+    for (const exit of third.roomLeft.MULTIPLAYER_ROOM_EXITS) {
+      expect(third.roomLeft.trackMultiplayerRoomLeft(knockout, exit), exit).toBe(false)
+    }
+    expect(JSON.parse(localStorage.getItem('38-0:mp-room-left:v1')!)).toHaveLength(1)
   })
 
   it('stores nothing and sends nothing for a spectator or a room that is not running', async () => {

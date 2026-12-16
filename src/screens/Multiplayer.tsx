@@ -2771,12 +2771,16 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // The seat on screen, for multiplayer_room_left (src/multiplayerRoomLeft.ts): the ways out below
   // read the seat of the last render, including the ones that run after the room left the screen.
   const roomLeftSeatRef = useRef<MultiplayerRoomLeftSeat | null>(null)
+  // Code of the room whose "Abandonar de vez" waits for the server. The server records the leave
+  // before it answers, so a snapshot or a refusal can report the lost seat first: still an abandon.
+  const abandoningRoomRef = useRef<string | null>(null)
   const trackRoomLeft = useCallback((exit: MultiplayerRoomExit, options?: { roomCode?: string; roomId?: string; beacon?: boolean }) => {
     const seat = roomLeftSeatRef.current
     if (!seat) return
     if (options?.roomCode && seat.room.code !== options.roomCode) return
     if (options?.roomId && seat.room.id !== options.roomId) return
-    trackMultiplayerRoomLeft(seat, exit, options?.beacon ? { beacon: true } : undefined)
+    const abandoning = abandoningRoomRef.current === seat.room.code && (exit === 'draft_abandoned' || exit === 'seat_lost')
+    trackMultiplayerRoomLeft(seat, abandoning ? 'abandoned' : exit, options?.beacon ? { beacon: true } : undefined)
   }, [])
 
   const clearRoomTimers = useCallback(() => {
@@ -5430,6 +5434,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     if (!canChooseLeaveMode || !session) return
     const abandonedSession = session
     const abandonedSeat = roomLeftSeatRef.current
+    abandoningRoomRef.current = abandonedSession.roomCode
     setBusy(true)
     setMsg(null)
     let errorMessage: string | null = null
@@ -5440,6 +5445,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     } finally {
       // A refused abandon leaves the seat on the server, like "Só sair" (leaveLocalRoom below).
       if (abandonedSeat) trackMultiplayerRoomLeft(abandonedSeat, errorMessage ? 'left_kept_seat' : 'abandoned')
+      if (abandoningRoomRef.current === abandonedSession.roomCode) abandoningRoomRef.current = null
       removeMultiplayerSession(abandonedSession.roomCode, auth.userId)
       setSavedSessions(loadMultiplayerSessions(auth.userId))
       leaveLocalRoom()

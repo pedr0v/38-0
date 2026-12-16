@@ -8855,7 +8855,7 @@ describe('Copa Sudamericana room · the knockout play-off has the name the solo 
 })
 
 // multiplayer_room_left (PostHog only): the ways out of a room between its start and its end.
-// tests/multiplayer-room-left.test.ts covers the phase, the properties and the once-per-seat store.
+// tests/multiplayer-room-left.test.ts covers the phase, the properties and what each seat may send.
 describe('multiplayer_room_left (PostHog)', () => {
   const session = { roomCode: 'ABC123', playerId: 'p1', playerToken: 'token-1' }
   const roomLeft = () => posthogQueueForTests().flatMap((call) =>
@@ -9003,7 +9003,104 @@ describe('multiplayer_room_left (PostHog)', () => {
     expect(roomLeft()).toHaveLength(0)
   })
 
-  it('counts the first way out only, and marks the completion of a seat that came back', async () => {
+  async function openRoomWithWatch(snapshot: MultiplayerSnapshot) {
+    let pushSnapshot: ((snapshot: MultiplayerSnapshot) => void) | null = null
+    multiplayerMocks.watch.mockImplementation(async (_roomId: string, _code: string, onChange: (snapshot: MultiplayerSnapshot) => void) => {
+      pushSnapshot = onChange
+      return () => {}
+    })
+    const view = await openRoom(snapshot)
+    await waitFor(() => expect(pushSnapshot).toBeTypeOf('function'))
+    return { view, push: (next: MultiplayerSnapshot) => act(() => { pushSnapshot?.(next) }) }
+  }
+
+  // In a live room the button waits for the request of the round that is out (`busy`).
+  async function clickAbandon() {
+    fireEvent.click(screen.getByRole('button', { name: /Leave room/i }))
+    const button = within(screen.getByRole('dialog', { name: 'Leave the room' })).getByRole('button', { name: 'Abandon for good' })
+    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(button)
+  }
+
+  // "Abandonar de vez" with the answer of the server held back until `answer` runs.
+  async function abandonWithoutAnswer() {
+    const answerRef: { current: ((value: unknown) => void) | null } = { current: null }
+    const served = multiplayerMocks.request.getMockImplementation()!
+    multiplayerMocks.request.mockImplementation((async (...args: Parameters<typeof served>) => {
+      if (args[0] === 'leave_room') return await new Promise((resolve) => { answerRef.current = resolve })
+      return await served(...args)
+    }) as typeof served)
+    await clickAbandon()
+    await waitFor(() => expect(answerRef.current).toBeTypeOf('function'))
+    return async (value: unknown) => { await act(async () => { answerRef.current!(value) }) }
+  }
+
+  it('sends the abandon in the knockout of a seat that reloaded the page in the draft', async () => {
+    const first = await openRoom(draftingSnapshotWithConfirmedRoster())
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+    first.unmount()
+
+    const second = await openRoom(liveSnapshot())
+    await clickAbandon()
+    await waitFor(() => expect(roomLeft()).toHaveLength(2))
+    act(() => { window.dispatchEvent(new Event('pagehide')) })
+    second.unmount()
+
+    expect(roomLeft().map((call) => call.properties)).toEqual([
+      expect.objectContaining({ exit: 'page_closed', phase: 'draft', seat_kept: true }),
+      expect.objectContaining({ exit: 'abandoned', phase: 'knockout', seat_kept: false }),
+    ])
+    expectNoIds()
+  })
+
+  it('sends abandoned when a snapshot shows the seat left before the abandon is answered', async () => {
+    const drafting = draftingSnapshotWithConfirmedRoster()
+    const { view, push } = await openRoomWithWatch(drafting)
+    const answer = await abandonWithoutAnswer()
+    push({
+      ...drafting,
+      players: drafting.players.map((player) => player.id === 'p1' ? { ...player, draft_status: 'left' as const } : player),
+    })
+    await waitFor(() => expect(roomLeft()).toHaveLength(1))
+    await answer({ ok: true })
+    view.unmount()
+    expect(roomLeft().map((call) => call.properties)).toEqual([expect.objectContaining({ exit: 'abandoned', phase: 'draft', seat_kept: false })])
+  })
+
+  it('sends abandoned when the server refuses the seat before the abandon is answered', async () => {
+    const live = liveSnapshot()
+    let refuseSeat: ((value: unknown) => void) | null = null
+    let joins = 0
+    multiplayerMocks.sessions.set('ABC123', session)
+    multiplayerMocks.request.mockImplementation(async (action: string) => {
+      if (action === 'join_room') {
+        joins += 1
+        return joins === 1 ? { ok: true, snapshot: live, session } : { ok: false, error: 'room-full' }
+      }
+      if (action === 'heartbeat') return await new Promise((resolve) => { refuseSeat = resolve })
+      if (action === 'list_chat') return { ok: true, messages: [] }
+      return { ok: true, rooms: [], activeRooms: [] }
+    })
+    renderMultiplayer(authValue({ paid: true }), { initialCode: 'ABC123' })
+    expect(await screen.findByRole('heading', { name: /World Cup · Classic/ })).toBeTruthy()
+    await waitFor(() => expect(refuseSeat).toBeTypeOf('function'))
+    const answer = await abandonWithoutAnswer()
+    await act(async () => { refuseSeat!({ ok: false, error: 'player-left' }) })
+    await waitFor(() => expect(roomLeft()).toHaveLength(1))
+    await answer({ ok: true })
+    expect(roomLeft().map((call) => call.properties)).toEqual([expect.objectContaining({ exit: 'abandoned', phase: 'knockout', seat_kept: false })])
+  })
+
+  it('sends abandoned after navigated_away when the screen closes before the abandon is answered', async () => {
+    const view = await openRoom(liveSnapshot())
+    const answer = await abandonWithoutAnswer()
+    view.unmount()
+    expect(roomLeft().map((call) => call.properties.exit)).toEqual(['navigated_away'])
+    await answer({ ok: true })
+    await waitFor(() => expect(roomLeft().map((call) => call.properties.exit)).toEqual(['navigated_away', 'abandoned']))
+  })
+
+  it('counts the ways out that kept the seat once, and marks the completion of a seat that came back', async () => {
     const live = liveSnapshot()
     const first = await openRoom(live)
     act(() => { window.dispatchEvent(new Event('pagehide')) })

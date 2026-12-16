@@ -42,8 +42,9 @@ export type PosthogOnlyEventName =
   // The app shell and the first open (src/shellEvents.ts): a step of the first-open flow, a change
   // of tab, a sheet that opened, and the first room a device created within a day of its first open.
   | 'onboarding_step' | 'tab_switch' | 'sheet_open' | 'first_room_created_d0'
-  // A seat left a multiplayer room between its start and its end (src/multiplayerRoomLeft.ts): at
-  // most one per room and seat, with the phase of the room and the way out (`exit`).
+  // A seat left a multiplayer room between its start and its end (src/multiplayerRoomLeft.ts), with
+  // the phase of the room and the way out (`exit`): per room and seat, at most one that kept the
+  // seat and one that gave it up.
   | 'multiplayer_room_left'
 
 export type AdapterEventName = AnalyticsEventName | PosthogOnlyEventName

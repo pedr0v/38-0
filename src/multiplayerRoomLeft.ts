@@ -2,9 +2,11 @@
 // ended. multiplayer_room_completed only reaches the seats on screen when the room ends; this says
 // where the others went. Analytics only: nothing here changes the game, the screen or the server.
 //
-// At most one event per room and seat, the first way out. The rooms whose event went out are kept
-// on the device (room and seat ids, never sent), so a reload, a reopened tab or a later abandon of
-// the same seat sends nothing more, and multiplayer_room_completed can say that the seat came back.
+// Per room and seat, at most one event of each kind: the first way out that kept the seat
+// (`seat_kept: true`) and the one that gave it up (`seat_kept: false`). The second can follow the
+// first (a reload in the draft, an abandon in the knockout); nothing follows the second. What each
+// seat sent is kept on the device (room and seat ids, never sent), so it holds across reloads and
+// reopened tabs, and multiplayer_room_completed can say that the seat came back.
 // Spectators have no seat and send nothing. The properties are fixed values and counts: never a
 // room id, an invite code, a name or a player id.
 
@@ -17,7 +19,8 @@ import { analyticsOptedOut } from './posthog'
  * The ways out of a room in progress. `seat_kept` on the event says whether the server still holds
  * the seat, so the player can come back to it (true) or not (false):
  * - `abandoned`: "Abandonar de vez" in the leave sheet. The CPU takes the team. Seat not kept.
- * - `left_kept_seat`: "Só sair (guardar vaga)" in the leave sheet. Seat kept.
+ * - `left_kept_seat`: "Só sair (guardar vaga)" in the leave sheet, or an abandon whose request
+ *   failed. Seat kept, unless the server handled an abandon whose answer was lost.
  * - `navigated_away`: the room went off screen inside the app (another tab or screen, browser Back
  *   off the room, another room's link). Seat kept.
  * - `account_changed`: sign-out or another account on this device. The seat stays the other
@@ -127,8 +130,16 @@ const STORE_KEY = '38-0:mp-room-left:v1'
 const STORE_LIMIT = 40
 const memorySent = new Set<string>()
 
+// One entry per seat: its key after a way out that kept the seat, the key with this suffix after
+// the one that gave it up.
+const GONE_SUFFIX = ':gone'
+
 function seatKey(roomId: string, playerId: string): string {
   return `${roomId}:${playerId}`
+}
+
+function wasSent(entry: string): boolean {
+  return memorySent.has(entry) || readStore().includes(entry)
 }
 
 function readStore(): string[] {
@@ -152,12 +163,13 @@ function writeStore(keys: string[]): void {
 /** The seat already sent its multiplayer_room_left, on this page or an earlier one of this device. */
 export function multiplayerRoomLeftSent(roomId: string, playerId: string): boolean {
   const key = seatKey(roomId, playerId)
-  return memorySent.has(key) || readStore().includes(key)
+  return wasSent(key) || wasSent(key + GONE_SUFFIX)
 }
 
 /**
- * Sends multiplayer_room_left for the seat, once per room and seat. `beacon` for the pagehide,
- * when the page goes away. Returns whether it sent. Never throws.
+ * Sends multiplayer_room_left for the seat: once for a way out that keeps the seat, once for one
+ * that gives it up, and nothing after that one. `beacon` for the pagehide, when the page goes away.
+ * Returns whether it sent. Never throws.
  */
 export function trackMultiplayerRoomLeft(
   seat: MultiplayerRoomLeftSeat,
@@ -169,9 +181,11 @@ export function trackMultiplayerRoomLeft(
     const properties = multiplayerRoomLeftProperties(seat, exit, options?.now)
     if (!properties) return false
     const key = seatKey(seat.room.id, seat.me.id)
-    if (multiplayerRoomLeftSent(seat.room.id, seat.me.id)) return false
-    memorySent.add(key)
-    writeStore([...readStore().filter((item) => item !== key), key])
+    const gone = key + GONE_SUFFIX
+    if (wasSent(gone) || (SEAT_KEPT[exit] && wasSent(key))) return false
+    const entry = SEAT_KEPT[exit] ? key : gone
+    memorySent.add(entry)
+    writeStore([...readStore().filter((item) => item !== key && item !== gone), entry])
     trackPosthogEvent('multiplayer_room_left', properties, options?.beacon ? { beacon: true } : undefined)
     return true
   } catch {

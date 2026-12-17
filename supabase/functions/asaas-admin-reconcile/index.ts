@@ -5,6 +5,7 @@ import { doubleCharge } from '../_shared/doubleCharge.ts'
 import { railDepsFromEnv, renewalPriceStepsReport } from '../_shared/membershipRails.ts'
 import { railReplacementsReport } from '../_shared/railReplacementRetry.ts'
 import { trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
+import { asaasWebhookQueueReport } from '../_shared/asaasWebhookQueue.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 
 // One `railSteps`, `doubleCharge` or `trialCheckouts` call has this long for everything it asks of Asaas and Woovi,
@@ -32,6 +33,15 @@ Deno.serve(async (req) => {
   }
   try {
     const body = await req.json()
+    // `webhookQueue`: the queue of the Asaas webhook that sends to asaas-webhook, alone; with `apply`
+    // it reactivates the queue and subscribes PAYMENT_CREATED (`_shared/asaasWebhookQueue.ts`).
+    if (body.webhookQueue !== undefined) {
+      if (body.webhookQueue !== true || (body.apply !== undefined && typeof body.apply !== 'boolean')
+        || [body.railSteps, body.doubleCharge, body.trialCheckouts].some((other) => other !== undefined)) {
+        return Response.json({ error: 'invalid-webhook-queue-request' }, { status: 400 })
+      }
+      return Response.json(await asaasWebhookQueueReport({ ...railDepsFromEnv(), deadline: Date.now() + 30_000 }, { apply: body.apply === true }))
+    }
     // `trialCheckouts` only reads, so it goes alone. With a mode or a flag that can write, or with a
     // value that is not `true` (which would fall through to another mode), nothing is read or asked.
     if (body.trialCheckouts !== undefined && (body.trialCheckouts !== true

@@ -3,6 +3,12 @@
 // Checkout events use the initial payment when the provider lookup succeeds.
 // The checkout grant remains a fallback when the provider lookup fails.
 // Deploy asaas-webhook with --no-verify-jwt. The provider sends asaas-access-token.
+//
+// Asaas sends the events one at a time and interrupts the whole queue after 15 failed answers in a
+// row (any answer but success, or none within 10 s). So an event that cannot be processed is never
+// failed forever: a body that is not an event, or a checkout with no id, is recorded and answered;
+// a failure of the grant is retried while the event is young and then recorded as an error and
+// answered (`_shared/asaasWebhookQueue.ts`); and the calls to Asaas made here stop in time.
 import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
@@ -12,6 +18,7 @@ import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, resolveBil
 import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memberTrial.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
+import { asaasEventPastRetryWindow, boundedFetch } from '../_shared/asaasWebhookQueue.ts'
 
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN')
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')
@@ -20,6 +27,11 @@ const db = asBillingDbClient(admin)
 
 const PAYMENT_GRANTS = new Set(['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'])
 const CHECKOUT_GRANTS = new Set(['CHECKOUT_PAID'])
+// Asaas waits 10 s for the answer. What this function asks of Asaas (the payment lists, the reads of
+// a trial start) ends by this many ms after the request arrived, and each list page waits 4 s at most:
+// a lookup that does not answer in time falls back as a failed one does.
+const ASAAS_CALLS_BUDGET_MS = 7_000
+const ASAAS_LIST_PAGE_MS = 4_000
 
 type AsaasObject = Record<string, unknown>
 
@@ -32,15 +44,27 @@ function amount(v: unknown): number | undefined {
 }
 
 Deno.serve(async (req) => {
-  // Auth: the token we configured on the Asaas webhook arrives in this header.
-  if (!WEBHOOK_TOKEN) return new Response('missing webhook token', { status: 500 })
-  if (!timingSafeEqual(req.headers.get('asaas-access-token') ?? '', WEBHOOK_TOKEN)) {
+  const deadline = Date.now() + ASAAS_CALLS_BUDGET_MS
+  // Auth: the token we configured on the Asaas webhook arrives in this header. Both refusals stay
+  // refusals (a request without the token is not from Asaas), and both are logged: if the token
+  // configured at Asaas and this one ever differ, every event fails and Asaas interrupts the queue.
+  if (!WEBHOOK_TOKEN) {
+    console.error('[asaas-webhook] refused: ASAAS_WEBHOOK_TOKEN is not set')
+    return new Response('missing webhook token', { status: 500 })
+  }
+  const presented = req.headers.get('asaas-access-token')
+  if (!timingSafeEqual(presented ?? '', WEBHOOK_TOKEN)) {
+    console.error('[asaas-webhook] refused: bad token', JSON.stringify({ tokenHeader: presented === null ? 'absent' : 'present' }))
     return new Response('bad token', { status: 401 })
   }
 
-  const body: { id?: string; event?: string; payment?: AsaasObject; checkout?: AsaasObject } =
-    await req.json().catch(() => null)
-  if (!body) return new Response('bad body', { status: 400 })
+  const body: { id?: string; event?: string; dateCreated?: string; payment?: AsaasObject; checkout?: AsaasObject } | null =
+    await req.json().then((value) => value && typeof value === 'object' && !Array.isArray(value) ? value : null).catch(() => null)
+  // Sent again, the same body fails the same way: answered, so it does not hold the queue.
+  if (!body) {
+    console.error('[asaas-webhook] body is not an event; answered so the queue goes on')
+    return new Response('ignored: bad body', { status: 200 })
+  }
 
   const event = body.event ?? ''
   const p = body.payment
@@ -106,7 +130,7 @@ Deno.serve(async (req) => {
     const trialCheckout = text(p?.checkoutSession)
     if (event === 'PAYMENT_CREATED' && p && text(p.subscription) && trialCheckout) {
       try {
-        await startCardTrial(db, { payment: p, checkoutId: trialCheckout }, memberTrialDepsFromEnv())
+        await startCardTrial(db, { payment: p, checkoutId: trialCheckout }, { ...memberTrialDepsFromEnv(), deadline })
       } catch (error) {
         console.error('[asaas-webhook] trial start threw', error instanceof Error ? error.name : 'unknown-error')
       }
@@ -135,7 +159,7 @@ Deno.serve(async (req) => {
       if (subscription) {
         initialPaymentId = undefined
         try {
-          const payments = await listAsaasPayments(ASAAS_KEY ?? '', { subscription })
+          const payments = await listAsaasPayments(ASAAS_KEY ?? '', { subscription }, boundedFetch(deadline, ASAAS_LIST_PAGE_MS))
           initialPaymentId = text(firstAsaasPayment(payments)?.id)
         } catch (error) {
           console.warn('[asaas-webhook] initial payment lookup failed; granting confirmed payment', String(error))
@@ -151,10 +175,15 @@ Deno.serve(async (req) => {
 
     const checkout = c
     const checkoutSession = text(checkout?.id)
-    if (!checkoutSession) return new Response('bad checkout', { status: 400 })
+    if (!checkoutSession) {
+      // Sent again, it has no id again: recorded and answered, so it does not hold the queue.
+      await recordBillingAttempt(db, 'asaas', { ...audit, status: 'error', error: 'checkout-without-id' })
+      console.error('[asaas-webhook] checkout event without a checkout id; recorded and answered', JSON.stringify({ event, eventId: body.id ?? null }))
+      return new Response('ignored: bad checkout', { status: 200 })
+    }
     let checkoutPayments: AsaasObject[] = []
     try {
-      checkoutPayments = await listAsaasPayments(ASAAS_KEY ?? '', { checkoutSession })
+      checkoutPayments = await listAsaasPayments(ASAAS_KEY ?? '', { checkoutSession }, boundedFetch(deadline, ASAAS_LIST_PAGE_MS))
     } catch (error) {
       console.warn('[asaas-webhook] checkout payment list failed', String(error))
     }
@@ -175,7 +204,7 @@ Deno.serve(async (req) => {
         console.log('[asaas-webhook] trial checkout: no grant', JSON.stringify({ checkoutSession, event }))
         // Starts the trial like PAYMENT_CREATED does (never throws); without the charge listed,
         // the scheduled sweep starts it.
-        if (payment) await startCardTrial(db, { payment, checkoutId: checkoutSession }, memberTrialDepsFromEnv())
+        if (payment) await startCardTrial(db, { payment, checkoutId: checkoutSession }, { ...memberTrialDepsFromEnv(), deadline })
         return new Response('ignored', { status: 200 })
       }
     }
@@ -234,8 +263,23 @@ Deno.serve(async (req) => {
     })
     if (result === 'duplicate') console.log('[asaas-webhook] duplicate grant ignored', JSON.stringify({ grantKey, event }))
   } catch (e) {
-    console.error('[asaas-webhook] grant failed', String(e))
-    return new Response(`db error: ${e}`, { status: 500 })
+    // Failed while the event is young, so Asaas sends it again (the database may be back by then).
+    // Past that window, failing it again would only run up the failures that interrupt the queue and
+    // hold every event behind it: the failure is recorded on a row of its own (the event's row may
+    // already say more), logged, and answered. asaas-admin-reconcile grants a paid payment whose
+    // event was lost from the subscription's payments at Asaas.
+    if (!asaasEventPastRetryWindow(body.dateCreated)) {
+      console.error('[asaas-webhook] grant failed; Asaas will retry', String(e))
+      return new Response('db error', { status: 500 })
+    }
+    const reason = String(e).slice(0, 300)
+    await recordBillingAttempt(db, 'asaas', {
+      ...audit, attempt_key: `webhook-failed:${body.id ?? attemptKey}`, status: 'error', error: reason,
+    })
+    console.error('[asaas-webhook] grant failed past the retry window; recorded and answered, needs reconcile', JSON.stringify({
+      event, eventId: body.id ?? null, paymentId: auditPaymentId ?? null, checkoutId: auditCheckoutSession ?? null, reason,
+    }))
+    return new Response('recorded: grant failed', { status: 200 })
   }
   return new Response('ok', { status: 200 })
 })

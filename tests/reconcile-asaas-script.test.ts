@@ -362,3 +362,59 @@ describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
     expect(unknown.asked).toEqual([])
   })
 })
+
+describe('scripts/reconcile-asaas.mjs --webhook-queue', () => {
+  const interrupted = {
+    enabled: true, interrupted: true, penalizedRequests: 15, sendType: 'SEQUENTIALLY', hasAuthToken: true,
+    events: ['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'], missingEvents: ['PAYMENT_CREATED'],
+  }
+  const running = { ...interrupted, interrupted: false, penalizedRequests: 0, events: ['PAYMENT_CONFIRMED', 'PAYMENT_CREATED', 'PAYMENT_RECEIVED'], missingEvents: [] }
+  // Fields a function could answer by mistake: the script prints none of them.
+  const leaky = { url: 'https://abcdefghijklmnopqrst.supabase.co/functions/v1/asaas-webhook', authToken: 'whsec-fake-token', email: 'ops@example.test', id: 'wh_live_1' }
+
+  it('only reads by default, prints states and event names only, and fails the run while the queue is interrupted', () => {
+    const { run, lines, sent } = runScript({ webhookQueue: true, apply: false, state: 'interrupted', otherWebhooks: 1, webhooks: [{ ...interrupted, ...leaky }] }, ['--webhook-queue'])
+    expect(sent.url).toBe('https://abcdefghijklmnopqrst.supabase.co/functions/v1/asaas-admin-reconcile')
+    expect(sent.body).toEqual({ webhookQueue: true, apply: false })
+    expect(lines).toEqual([{ apply: false, state: 'interrupted', otherWebhooks: 1, webhooks: [interrupted] }])
+    expect(run.status).toBe(1)
+    for (const secret of [...Object.values(leaky), KEY]) expect(run.stdout + run.stderr).not.toContain(secret)
+  })
+
+  it('exits 0 on a read of a running queue', () => {
+    const { run } = runScript({ webhookQueue: true, apply: false, state: 'ok', otherWebhooks: 0, webhooks: [running] }, ['--webhook-queue'])
+    expect(run.status, run.stderr).toBe(0)
+  })
+
+  it('with --apply asks for the change and exits 0 only when the read after it confirms the queue running', () => {
+    const before = { webhookQueue: true, apply: true, state: 'interrupted', otherWebhooks: 0, webhooks: [interrupted] }
+    const done = runScript({ ...before, applied: { result: 'updated', confirmed: true, after: { state: 'ok', otherWebhooks: 0, webhooks: [{ ...running, ...leaky }] } } }, ['--webhook-queue', '--apply'])
+    expect(done.sent.body).toEqual({ webhookQueue: true, apply: true })
+    expect(done.run.status, done.run.stderr).toBe(0)
+    expect(done.lines[0].applied).toEqual({ result: 'updated', confirmed: true, after: { state: 'ok', otherWebhooks: 0, webhooks: [running] } })
+    expect(done.run.stdout).not.toContain(leaky.url)
+
+    const ignored = runScript({ ...before, applied: { result: 'updated', confirmed: false, after: { state: 'interrupted', otherWebhooks: 0, webhooks: [interrupted] } } }, ['--webhook-queue', '--apply'])
+    expect(ignored.run.status).toBe(1)
+    const refused = runScript({ ...before, state: 'ambiguous', applied: { result: 'refused', reason: 'webhook-ambiguous', confirmed: false } }, ['--webhook-queue', '--apply'])
+    expect(refused.run.status).toBe(1)
+    expect(refused.lines[0].applied).toEqual({ result: 'refused', reason: 'webhook-ambiguous', confirmed: false })
+  })
+
+  it('refuses every other mode before it asks anything', () => {
+    for (const other of ['--trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription']) {
+      const { run, sent } = runScript({ webhookQueue: true }, ['--webhook-queue', other, '--apply'])
+      expect(run.status, other).not.toBe(0)
+      expect(run.stderr).toContain('--webhook-queue goes alone')
+      expect(sent).toBeNull()
+    }
+  })
+
+  it('prints nothing of the default read an older deployed function answers with', () => {
+    const { run, lines } = runScript({ users: [{ userId: USER, email: 'someone@example.test' }] }, ['--webhook-queue'])
+    expect(run.status).not.toBe(0)
+    expect(lines).toEqual([])
+    expect(run.stdout + run.stderr).not.toContain(USER)
+    expect(run.stderr).toContain('does not have this mode yet')
+  })
+})

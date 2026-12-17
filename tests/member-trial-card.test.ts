@@ -29,6 +29,7 @@ import * as woovi from '../supabase/functions/_shared/woovi'
 import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 const { trialOf, trialPayerHash } = memberTrial
 
@@ -324,6 +325,7 @@ function webhookHandler(db: MemoryDb) {
     '../_shared/memberTrial.ts': memberTrial,
     '../_shared/membership.ts': membership,
     '../_shared/webhookSecret.ts': webhookSecret,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/referralBilling.ts': referralBilling,
   }, env)
 }
@@ -391,6 +393,7 @@ function reconcileWorker(db: MemoryDb) {
     '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
     '../_shared/wooviBilling.ts': wooviBilling,
     '../_shared/patronUpgrade.ts': patronUpgrade,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/wooviCron.ts': { isWooviCronAuthorizedRequest: () => true },
   }, env)
   return async () => {
@@ -1191,11 +1194,11 @@ describe('the scheduled sweep starts the trials no event started and removes the
     expect(db.attempt('checkout:chk_1')!.context).toEqual({ trial: { days: 7, firstDue }, trialSweep: 'done' })
     expect(asaas.calls).toEqual(expect.arrayContaining(['GET /v3/payments', `GET /v3/customers/${CUSTOMER}`, 'GET /v3/subscriptions/sub_trial']))
     expect(providerWrites(asaas)).toEqual(['POST /v3/checkouts'])
-    // The next runs find nothing to do and ask Asaas nothing.
+    // The next runs find nothing to do and ask Asaas nothing but the webhook queue check.
     const calls = asaas.calls.length
     at(20 * MINUTE)
     expect(await run()).toMatchObject({ ok: true, trialsStarted: 0, trialSweepLeft: 0 })
-    expect(asaas.calls.length).toBe(calls)
+    expect(asaas.calls.slice(calls)).toEqual(['GET /v3/webhooks'])
     expect(db.rpcCalls('start_membership_trial')).toHaveLength(1)
     expect(logs.error).not.toHaveBeenCalled()
   })
@@ -1378,14 +1381,15 @@ describe('the scheduled sweep starts the trials no event started and removes the
     expect(db.attempt('checkout:chk_seed_1')!.context).toMatchObject({ trialSweep: 'pending' })
   })
 
-  it('makes no Asaas call when there is nothing to do', async () => {
+  it('makes no Asaas call when there is nothing to do, besides the webhook queue check', async () => {
     quiet()
     const db = memoryDb()
-    const fetchSpy = vi.fn(async () => new Response('{}'))
+    const fetchSpy = vi.fn<typeof fetch>(async () => new Response('{}'))
     vi.stubGlobal('fetch', fetchSpy)
     expect(await sweep(db)).toEqual({ started: 0, removed: 0, closed: 0, left: 0 })
-    expect(await reconcileWorker(db)()).toMatchObject({ ok: true, claimed: 0, trialsStarted: 0, trialRemovals: 0, trialSweepLeft: 0 })
     expect(fetchSpy).not.toHaveBeenCalled()
+    expect(await reconcileWorker(db)()).toMatchObject({ ok: true, claimed: 0, trialsStarted: 0, trialRemovals: 0, trialSweepLeft: 0 })
+    expect(fetchSpy.mock.calls.map(([input, init]) => `${init?.method ?? 'GET'} ${new URL(String(input)).pathname}`)).toEqual(['GET /v3/webhooks'])
   })
 
   it('never throws and never holds the worker: a database that fails the read leaves the rest of the run alone', async () => {

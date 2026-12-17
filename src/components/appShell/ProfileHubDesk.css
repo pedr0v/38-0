@@ -56,4 +56,9 @@
 
 .app.app-shell-rail .perfil-desk .perfil-leave-error { text-align: left; }
 
+/* Scrolled into view when it appears: above the strip of the anchor ad, on a page that may show it. */
+html.app-shell-rail:has(.app-rail.has-anchor-zone) .perfil-desk .perfil-leave-error {
+  scroll-margin-bottom: calc(var(--shell-anchor-zone) + 8px);
+}
+
 .app.app-shell-rail .perfil-desk-customize { white-space: nowrap; }

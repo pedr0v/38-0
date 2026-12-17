@@ -542,10 +542,11 @@ export async function startCheckout(
   // PostHog only: a checkout with a recipient is a gift, so gifts are not counted as the buyer's
   // membership (GA4 keeps its separate gift_* events).
   const product = options.recipient ? 'gift' : 'membership'
-  const measureCheckout = () => Promise.race([recordEmailFunnelEvent('checkout_started', intent.method === 'pix-recurring' ? 'pix' : intent.method, intent.cycle), new Promise<void>((resolve) => setTimeout(resolve, 1200))])
+  const measureCheckout = () => recordEmailFunnelEvent('checkout_started', intent.method === 'pix-recurring' ? 'pix' : intent.method, intent.cycle)
+  const waitForMeasurement = (event: Promise<void>) => Promise.race([event, new Promise<void>((resolve) => setTimeout(resolve, 1200))])
   if (provider === 'woovi' && isWooviCheckoutPlan(plan)) {
     const attemptId = getOrCreateWooviAttempt(session.user.id, plan, options.recipient)
-    await measureCheckout()
+    await waitForMeasurement(measureCheckout())
     trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier }, { product })
     rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
     return {
@@ -561,7 +562,7 @@ export async function startCheckout(
     }
   }
   if (provider === 'apple' || provider === 'google') {
-    await measureCheckout()
+    await waitForMeasurement(measureCheckout())
     // checkout_started / membership_purchased are tracked inside startNativeCheckout, which the
     // account modal also calls directly.
     return startNativeCheckout(
@@ -611,8 +612,15 @@ export async function startCheckout(
   if (typeof started?.firstChargeAt === 'string' && options.confirmFirstCharge && !(await options.confirmFirstCharge(started.firstChargeAt))) {
     return { ok: false, code: CHECKOUT_LEFT }
   }
-  await measureCheckout()
-  if (options.stillLeaving && !options.stillLeaving()) return { ok: false, code: CHECKOUT_LEFT }
+  if (options.stillLeaving) {
+    // Back can still cancel the trial while the email visit is pending.
+    await waitForMeasurement(recordEmailFunnelEvent('visited'))
+    if (!options.stillLeaving()) return { ok: false, code: CHECKOUT_LEFT }
+    // Send both events and start navigation in the same turn.
+    void measureCheckout()
+  } else {
+    await waitForMeasurement(measureCheckout())
+  }
   trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier, ...(trial ? { trial: true } : {}) }, { product })
   rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
   setPendingProvider(provider)

@@ -37,7 +37,7 @@ vi.mock('../src/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/analytics')>()),
   trackEvent: mocks.trackEvent,
 }))
-// The email funnel's `checkout_started`, which the page waits for (up to 1.2 s) before it leaves.
+// Simulate a slow email visit before the checkout starts.
 vi.mock('../src/emailAttribution', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/emailAttribution')>()),
   recordEmailFunnelEvent: mocks.funnel,
@@ -335,6 +335,7 @@ describe('the ways out', () => {
     fireEvent.click(goOn())
     await settle()
     expect(checkouts()).toHaveLength(1)
+    expect(mocks.funnel.mock.calls.filter(([stage]) => stage === 'checkout_started')).toEqual([['checkout_started', 'card', 'monthly']])
     expect(started()).toHaveLength(1)
     expect(left()).toBe(true)
   })
@@ -359,6 +360,7 @@ describe('the ways out', () => {
     await settle()
     expect(left()).toBe(false)
     expect(started()).toEqual([])
+    expect(mocks.funnel.mock.calls.map(([stage]) => stage)).toEqual(['visited'])
     expect(sessionStorage.length).toBe(0)
     expect(stop).not.toHaveBeenCalled()
     expect(document.activeElement).toBe(button)
